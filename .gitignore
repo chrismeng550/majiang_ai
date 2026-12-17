@@ -15,6 +15,7 @@ data/games/*
 
 # 本地 AI 工作区数据与编辑器配置
 .workbuddy-ai/
+.workbuddy/
 .streamlit/
 .vscode/
 .idea/
