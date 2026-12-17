@@ -15,11 +15,15 @@ from __future__ import annotations
 
 import json
 import time
+import urllib.request
+import zlib
 from pathlib import Path
 from typing import Any, Optional
 
+import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 from mahjong.annotation import (
     annotation_checklist,
@@ -38,6 +42,16 @@ from mahjong.events import (
 )
 from mahjong.game_io import GameDocument
 from mahjong.inference import remaining_tile_counts
+from mahjong.live import (
+    DOC_MODE,
+    SIM_MODE,
+    analyze_state,
+    build_replay_document,
+)
+from mahjong.live_server import (
+    get_existing_live_server,
+    get_live_server,
+)
 from mahjong.probability import InferenceRequest, UniformMonteCarloPredictor
 from mahjong.replay import ReplaySession
 from mahjong.rules import (
@@ -49,6 +63,7 @@ from mahjong.rules import (
 )
 from mahjong.tiles import ALL_TILE_NAMES, format_tiles, parse_tiles, sort_tiles
 from mahjong.video import (
+    VideoFrameReader,
     extract_frames_detailed,
     load_frame_manifest,
     read_frame_at_time,
@@ -118,6 +133,59 @@ def _show_flash() -> None:
         st.info(text)
 
 
+def _cleanup_live_session() -> None:
+    """注销本地实时分析大屏会话（不会停止本地服务线程）。"""
+    session_id = st.session_state.get("live_session_id")
+    if session_id:
+        server = get_existing_live_server()
+        if server is not None:
+            server.unregister_session(session_id)
+    st.session_state["live_session_id"] = None
+    st.session_state["live_base_url"] = None
+    st.session_state.pop("_live_error", None)
+
+
+def _close_rt_reader() -> None:
+    reader = st.session_state.get("rt_reader")
+    if reader is not None:
+        try:
+            reader.close()
+        except Exception:
+            reader = None
+    st.session_state["rt_reader"] = None
+
+
+def _embed_iframe(url: str, height: int = 950) -> None:
+    """嵌入本地实时分析大屏页面（新版 Streamlit 用 st.iframe，旧版回退 components.html）。"""
+    if hasattr(st, "iframe"):
+        try:
+            st.iframe(url, width="stretch", height=height)
+            return
+        except TypeError:
+            st.iframe(url, height=height)
+            return
+    components.html(
+        f'<iframe src="{url}" title="Mahjong AI 实时分析大屏" '
+        f'style="width:100%;height:{int(height)}px;border:0;border-radius:12px;'
+        'background:#0b1020;display:block;" allowfullscreen></iframe>',
+        height=int(height) + 10,
+    )
+
+
+def _fetch_live_snapshot(base_url: str, session_id: str, timestamp: float, width: int = 960) -> Any:
+    """从本地实时服务取当前时点 JPEG 快照并解码为 BGR 帧（服务端即用即关，不长期占用视频文件）。"""
+    import cv2
+
+    url = f"{base_url}/frame/{session_id}?t={float(timestamp):.3f}&w={int(width)}"
+    with urllib.request.urlopen(url, timeout=8) as response:
+        payload = response.read()
+    array = np.frombuffer(payload, dtype=np.uint8)
+    frame = cv2.imdecode(array, cv2.IMREAD_COLOR)
+    if frame is None:
+        raise RuntimeError("快照解码失败")
+    return frame
+
+
 def _reset_annotation_state() -> None:
     st.session_state["ref_frame"] = None
     st.session_state["frame_manifest"] = None
@@ -126,8 +194,12 @@ def _reset_annotation_state() -> None:
     st.session_state.pop("ev_timestamp", None)
     st.session_state["_applied_ref_id"] = None
     # 实时模拟与纠错相关状态
+    _cleanup_live_session()
+    _close_rt_reader()
     st.session_state["replay"] = None
     st.session_state["rt_replay_video"] = None
+    st.session_state["rt_replay_doc"] = None
+    st.session_state.pop("rt_replay_mode", None)
     st.session_state["rt_prediction"] = None
     st.session_state["rt_frame_cache"] = None
     st.session_state.pop("pending_annotation_time", None)
@@ -239,16 +311,17 @@ def _set_document(doc: GameDocument, manifest: Optional[dict[str, Any]] = None) 
 
 
 def _realtime_body(video_path_str: str, info: dict[str, Any]) -> None:
-    """实时模拟面板主体（每秒自动 tick 一次，推进虚拟时钟）。"""
-    doc_now: GameDocument = st.session_state.doc
+    """逐秒控制面板主体（每秒自动 tick 一次，推进虚拟时钟）。
+
+    流畅播放由上方“实时分析大屏”承担；这里保留步进、事件录入、概率基线与纠错联动，
+    并通过常开解码器 ``VideoFrameReader`` 读取画面，避免反复打开视频造成卡顿。
+    """
     replay: Optional[ReplaySession] = st.session_state.get("replay")
     if replay is None:
         st.info("尚未开始模拟。")
         return
-    if replay.doc is not doc_now:
-        st.session_state.replay = None
-        st.info("牌局已切换，请重新开始模拟。")
-        return
+    replay_doc: GameDocument = replay.doc
+    is_simulated = st.session_state.get("rt_replay_mode") == SIM_MODE
 
     # 播放中：按真实经过时间推进虚拟时钟（replay.advance 内部做上限保护）
     if replay.playing:
@@ -263,13 +336,14 @@ def _realtime_body(video_path_str: str, info: dict[str, Any]) -> None:
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("虚拟时间", _format_seconds(replay.current_time))
     m2.metric("片段", f"{_format_seconds(replay.start_time)} ~ {_format_seconds(replay.end_time)}")
-    m3.metric("可见事件", f"{len(visible)} / {len(doc_now.events)}")
+    m3.metric("可见事件", f"{len(visible)} / {len(replay_doc.events)}")
     m4.metric("牌墙剩余", str(state.wall_remaining))
     m5.metric("守恒校验", "通过" if conservation["ok"] else "失败")
     st.progress(replay.progress)
     st.caption(
         f"当前虚拟时间：{replay.current_time:.3f}s｜未来事件已隐藏：{replay.future_events_count()} 条"
         "（只使用当前时点及之前的事件，避免偷看未来）"
+        + ("｜当前为模拟推演数据（演示模式），非真实识牌结果" if is_simulated else "｜数据源：当前牌局事件")
     )
 
     # ------------------------------------------------------------------ 播放控制
@@ -324,7 +398,21 @@ def _realtime_body(video_path_str: str, info: dict[str, Any]) -> None:
             try:
                 import cv2
 
-                frame = read_frame_at_time(video_path_str, replay.current_time)
+                frame = None
+                live_sid = st.session_state.get("live_session_id")
+                live_base = st.session_state.get("live_base_url")
+                if live_sid and live_base:
+                    try:
+                        frame = _fetch_live_snapshot(live_base, live_sid, replay.current_time)
+                    except Exception:
+                        frame = None
+                if frame is None:
+                    reader = st.session_state.get("rt_reader")
+                    if reader is None or getattr(reader, "path", None) != str(video_path_str):
+                        _close_rt_reader()
+                        reader = VideoFrameReader(video_path_str)
+                        st.session_state["rt_reader"] = reader
+                    frame = reader.read_at(replay.current_time)
                 height, width = frame.shape[:2]
                 target_width = 960
                 if width > target_width:
@@ -373,6 +461,17 @@ def _realtime_body(video_path_str: str, info: dict[str, Any]) -> None:
                 f"牌张不守恒：牌墙={conservation['wall_remaining']}，"
                 f"超限={conservation['tile_overflows']}，负手牌={conservation['hand_negative']}"
             )
+        with st.expander("实时分析提示（公开信息 + 启发式）", expanded=True):
+            live_data = analyze_state(
+                state,
+                visible,
+                replay_doc.effective_rules(),
+                replay.current_time,
+                is_simulated=is_simulated,
+                future_hidden=replay.future_events_count(),
+            )
+            for note in live_data["analysis_notes"]:
+                st.write(f"- {note}")
 
     # ------------------------------------------------------------------ 最近事件
     st.markdown("**当前时点之前的事件（最近 8 条）**")
@@ -405,7 +504,7 @@ def _realtime_body(video_path_str: str, info: dict[str, Any]) -> None:
     with a2:
         if st.button("对当前时点运行概率基线", key="rt_run_pred"):
             try:
-                doc_rules_now = doc_now.effective_rules()
+                doc_rules_now = replay_doc.effective_rules()
                 request = InferenceRequest.from_state(
                     state, doc_rules_now, own_hand=None, seed=7, information_set="system",
                 )
@@ -425,7 +524,7 @@ def _realtime_body(video_path_str: str, info: dict[str, Any]) -> None:
             rt_selected = st.selectbox(
                 "选择当前时点之前的事件",
                 options=visible_ids,
-                format_func=lambda eid: _format_event_option(doc_now.get_event(eid)) if doc_now.get_event(eid) else eid,
+                format_func=lambda eid: _format_event_option(replay_doc.get_event(eid)) if replay_doc.get_event(eid) else eid,
                 key="rt_event_select",
             )
         with b2:
@@ -508,13 +607,22 @@ if "rt_frame_cache" not in st.session_state:
     st.session_state.rt_frame_cache = None
 if "rt_replay_video" not in st.session_state:
     st.session_state["rt_replay_video"] = None
+if "rt_replay_doc" not in st.session_state:
+    st.session_state["rt_replay_doc"] = None
+if "rt_reader" not in st.session_state:
+    st.session_state["rt_reader"] = None
+if "live_session_id" not in st.session_state:
+    st.session_state["live_session_id"] = None
+if "live_base_url" not in st.session_state:
+    st.session_state["live_base_url"] = None
 
 doc: GameDocument = st.session_state.doc
 
 st.title("Mahjong AI｜海南麻将离线复盘工作台")
 st.caption(
-    "当前版本 v1.2：第一视角视频实时模拟（虚拟时钟/防未来泄漏）+ 人工标注/纠错留痕 + 标准牌局 JSON + 公开牌局状态机 + 牌张守恒 + 概率基线接口。"
-    "自动识牌模型、完整海南麻将规则引擎、真实手机/眼镜端尚未实现。"
+    "当前版本 v1.3：实时分析大屏（上传视频流畅播放 + 四家出牌实时记录 + 模拟推演分析/危险牌提示）"
+    "+ 人工标注/纠错留痕 + 标准牌局 JSON + 公开牌局状态机 + 牌张守恒 + 概率基线接口。"
+    "自动识牌模型、完整海南麻将规则引擎、真实手机/眼镜端尚未实现；大屏默认使用明确标注的模拟推演数据。"
 )
 
 # ---------------------------------------------------------------------------
@@ -581,15 +689,36 @@ tab_realtime, tab_video, tab_events, tab_analysis, tab_help = st.tabs(
 # 0. 实时模拟（眼镜视角）
 # ===========================================================================
 with tab_realtime:
-    st.subheader("0. 实时模拟：把第一视角视频当作智能眼镜的实时输入")
+    st.subheader("0. 实时分析大屏：上传视频，边播边记录四家出牌并实时分析")
     st.caption(
-        "虚拟时钟按播放速度推进；任意时刻的分析只使用当前时点及之前的事件，未来事件全部隐藏。"
-        "发现分析不对，可把事件带到“牌局事件”页纠错，保存后后续状态自动重算。"
-        "当前尚未接入自动牌面识别模型：视频用于提供第一视角画面，事件仍由人工/后续模型补录。"
+        "浏览器内流畅播放（常驻解码 + MJPEG 推流，不再逐秒 seek 抽帧卡顿）；"
+        "播放时自动记录每家出牌、牌河、副露，并实时给出听牌风险与危险牌提示（启发式）。"
+        "当前尚未接入自动识牌模型：默认使用“模拟推演（演示）”生成四家出牌与分析数据，"
+        "也可切换为“当前牌局事件”使用人工录入/已载入的事件。"
     )
+    rt_upload = st.file_uploader(
+        "上传视频（≤200MB 可直接上传；更大的视频请复制到 data/uploads/ 后在下方选择）",
+        type=["mp4", "mov", "m4v", "mkv", "avi"],
+        key="rt_video_uploader",
+    )
+    if rt_upload is not None:
+        target_path = UPLOADS / Path(rt_upload.name).name
+        payload = rt_upload.getvalue()
+        sig = (target_path.name, len(payload))
+        if st.session_state.get("_rt_uploaded_sig") != sig:
+            if (not target_path.exists()) or target_path.stat().st_size != len(payload):
+                target_path.write_bytes(payload)
+            st.session_state["_rt_uploaded_sig"] = sig
+            st.session_state["_pending_rt_video"] = target_path.name
+
+    pending_rt_video = st.session_state.pop("_pending_rt_video", None)
     local_videos = _local_videos()
+    if pending_rt_video and any(p.name == pending_rt_video for p in local_videos):
+        # 必须在下方 selectbox 创建前写入，才能切换默认选中项
+        st.session_state["rt_video_name"] = pending_rt_video
+
     if not local_videos:
-        st.info("data/uploads/ 下没有本地视频。请先在“视频与画面”页上传，或把视频复制到 data/uploads/。")
+        st.info("data/uploads/ 下没有本地视频。请先在上方上传，或把视频复制到 data/uploads/。")
     else:
         video_names = [p.name for p in local_videos]
         default_video_idx = 0
@@ -614,16 +743,20 @@ with tab_realtime:
 
         replay = st.session_state.get("replay")
         if replay is not None and st.session_state.get("rt_replay_video") != str(video_path_rt):
+            _cleanup_live_session()
+            _close_rt_reader()
             st.session_state.replay = None
+            st.session_state["rt_replay_doc"] = None
+            st.session_state.pop("rt_replay_mode", None)
             st.session_state["rt_prediction"] = None
             st.session_state["rt_frame_cache"] = None
             replay = None
 
         if info_rt is not None:
             if replay is None:
-                st.markdown("**选择要模拟的片段**")
+                st.markdown("**选择要模拟的片段与数据源**")
                 video_key = f"{video_names.index(selected_rt_name)}"
-                sc1, sc2, sc3 = st.columns(3)
+                sc1, sc2, sc3, sc4 = st.columns([1, 1, 1.6, 0.8])
                 with sc1:
                     start_t = st.number_input(
                         "起始时间（秒）", min_value=0.0,
@@ -636,6 +769,18 @@ with tab_realtime:
                         value=180.0, step=30.0, key=f"rt_len_input_{video_key}",
                     )
                 with sc3:
+                    mode_labels = {
+                        SIM_MODE: "模拟推演（演示：自动生成四家出牌与实时分析）",
+                        DOC_MODE: "当前牌局事件（人工录入 / 已载入）",
+                    }
+                    selected_mode = st.selectbox(
+                        "分析数据源",
+                        [SIM_MODE, DOC_MODE],
+                        format_func=lambda m: mode_labels[m],
+                        key=f"rt_mode_{video_key}",
+                        help="尚无自动识牌模型：选“模拟推演”可立即看到完整的四家出牌记录与实时分析效果。",
+                    )
+                with sc4:
                     st.write("")
                     st.write("")
                     if st.button("开始实时模拟", type="primary", key="rt_start_btn"):
@@ -643,28 +788,90 @@ with tab_realtime:
                         if end_t <= float(start_t):
                             st.error("起始时间已到视频结尾，请调小起始时间。")
                         else:
-                            st.session_state.replay = ReplaySession(
+                            _cleanup_live_session()
+                            _close_rt_reader()
+                            seed = zlib.crc32(f"{selected_rt_name}:{float(start_t):.1f}".encode("utf-8"))
+                            replay_doc, _ = build_replay_document(
                                 doc,
+                                start_time=float(start_t),
+                                end_time=end_t,
+                                mode=selected_mode,
+                                seed=seed,
+                                video_name=selected_rt_name,
+                            )
+                            st.session_state.replay = ReplaySession(
+                                replay_doc,
                                 start_time=float(start_t),
                                 end_time=end_t,
                                 current_time=float(start_t),
                                 speed=1.0,
                                 step_seconds=1.0,
                             )
+                            st.session_state["rt_replay_doc"] = replay_doc
+                            st.session_state["rt_replay_mode"] = selected_mode
                             st.session_state["rt_replay_video"] = str(video_path_rt)
                             st.session_state["rt_prediction"] = None
                             st.session_state["rt_frame_cache"] = None
-                            _flash("info", f"实时模拟已开始：{_format_seconds(start_t)} ~ {_format_seconds(end_t)}。")
+                            # 启动本地实时分析大屏服务（失败时自动回退到逐秒面板）
+                            try:
+                                server = get_live_server()
+                                session_id = server.register_session(
+                                    str(video_path_rt),
+                                    replay_doc,
+                                    float(start_t),
+                                    end_t,
+                                    mode=selected_mode,
+                                    video_name=selected_rt_name,
+                                )
+                                st.session_state["live_session_id"] = session_id
+                                st.session_state["live_base_url"] = server.base_url
+                                st.session_state.pop("_live_error", None)
+                            except Exception as exc:  # 界面层统一降级提示
+                                st.session_state["live_session_id"] = None
+                                st.session_state["live_base_url"] = None
+                                st.session_state["_live_error"] = str(exc)
+                            mode_text = "模拟推演（演示）" if selected_mode == SIM_MODE else "当前牌局事件"
+                            _flash(
+                                "info",
+                                f"实时分析已开始：{_format_seconds(start_t)} ~ {_format_seconds(end_t)}，"
+                                f"数据源：{mode_text}。",
+                            )
                             st.rerun()
                 st.info(
-                    "建议先用 180 秒片段试跑：点击“播放”后虚拟时钟按真实时间推进；"
-                    "暂停后可步进、补录事件或纠错，系统会按当前时点重新计算状态。"
+                    "点击“开始实时模拟”后，上方会出现流畅的实时分析大屏："
+                    "播放时四家出牌记录、牌河、副露与危险牌提示会随时间自动更新；"
+                    "大屏支持暂停、拖动、倍速，并可导出本片段全部出牌记录 CSV/JSON。"
+                    "下方“逐秒控制面板”保留步进、事件录入、概率基线与纠错联动。"
                 )
             else:
-                realtime_fragment(str(video_path_rt), info_rt)
+                session_id = st.session_state.get("live_session_id")
+                base_url = st.session_state.get("live_base_url")
+                if session_id and base_url:
+                    live_url = f"{base_url}/live/{session_id}"
+                    st.markdown(
+                        f"**实时分析大屏**（独立本地页面：流畅播放 + 四家出牌实时记录 + 实时分析）"
+                    )
+                    _embed_iframe(live_url, height=980)
+                    st.caption(
+                        f"大屏地址：{live_url}（仅本机访问，随工作台进程自动停止；画面为静音推流，"
+                        "用于实时分析，原声可在“视频与画面”页播放）。"
+                        "若内嵌页面没有自动刷新，可点击下方按钮在新窗口打开。"
+                    )
+                    st.link_button("在新窗口打开实时分析大屏", live_url)
+                elif st.session_state.get("_live_error"):
+                    st.warning(
+                        "实时分析大屏服务启动失败，已回退到逐秒面板："
+                        f"{st.session_state.get('_live_error')}"
+                    )
+                with st.expander("逐秒控制面板（步进 / 事件录入 / 概率基线 / 纠错联动）", expanded=True):
+                    realtime_fragment(str(video_path_rt), info_rt)
                 st.divider()
                 if st.button("结束当前片段并重新选择", key="rt_end_btn"):
+                    _cleanup_live_session()
+                    _close_rt_reader()
                     st.session_state.replay = None
+                    st.session_state["rt_replay_doc"] = None
+                    st.session_state.pop("rt_replay_mode", None)
                     st.session_state["rt_prediction"] = None
                     st.session_state["rt_frame_cache"] = None
                     st.rerun()
@@ -674,10 +881,10 @@ with tab_realtime:
 # ===========================================================================
 with tab_video:
     _show_flash()
-    st.subheader("1. 导入第一视角视频并抽取关键帧")
+    st.subheader("1. 导入第一视角视频并抽取关键帧（人工标注辅助）")
     st.caption(
-        "支持 MP4/MOV 上传、元信息读取、按秒抽帧、旋转/裁剪/缩放，并生成 frames_manifest.json。"
-        "当前只做抽帧，不自动识别牌面。"
+        "这里用于按秒抽帧、生成人工标注参考帧（frames_manifest.json），支持旋转/裁剪/缩放。"
+        "想要流畅播放并实时记录每家出牌与分析，请到第 0 个标签页“实时模拟（眼镜视角）”使用实时分析大屏。"
     )
 
     video_file = st.file_uploader(
@@ -717,6 +924,10 @@ with tab_video:
                 "width": info["width"],
                 "height": info["height"],
             })
+            if st.button("用此视频打开实时分析大屏", key="video_to_realtime_btn"):
+                st.session_state["_pending_rt_video"] = video_path.name
+                _flash("info", f"已选择视频 {video_path.name}，请切换到第 0 个标签页“实时模拟（眼镜视角）”，点击“开始实时模拟”。")
+                st.rerun()
         except Exception as exc:
             st.error(f"视频信息读取失败：{exc}")
 
@@ -1336,20 +1547,23 @@ with tab_help:
     st.subheader("当前实现边界")
     st.markdown("""
 **已实现并经过测试**
+- 实时分析大屏：本地 HTTP 服务常驻解码 + MJPEG 推流，浏览器内流畅播放视频片段；播放时按虚拟时间实时记录四家出牌、牌河、副露、暗手张数与当前行动方，并给出启发式分析（牌河分布、缺门花色、听牌风险提示、危险牌提示），支持暂停/拖动/倍速与出牌记录 CSV/JSON 导出。
+- 模拟推演（演示）：按真实 136 张牌池与轮转规则自动模拟四家摸/打/碰/暗杠，时间轴铺满所选片段；所有数据明确标注为模拟推演，不是真实识牌结果。
 - 牌张模型：基础 34 种 + 可选 8 张花牌，支持 136 / 144 牌池。
 - 规则配置：结构化 `hainan_rules.json`，区分工作假设与待核实项，18 项规则核实清单。
 - 事件模型：摸、打、吃、碰、明杠、暗杠、补杠、补花、胡、自摸、点炮、过、未知；完整副露牌张、来源玩家、帧号/帧路径/bbox、置信度、确认状态。
 - 状态机：四家暗手张数、牌河（被鸣牌自动移除）、公开副露、暗杠、花牌、牌墙、轮次、结果；牌张守恒报告。
+- 实时模拟回放（虚拟时钟）：播放/暂停/步进/跳转/速度；按时间切片重放；未来事件隐藏；纠错留痕与后续状态重算。
 - 标准牌局 JSON（`mahjong_game/v1`）读写、CSV 导出、命令行校验与统计。
 - 视频抽帧：按秒抽帧、旋转/裁剪/缩放、时间戳、帧清单。
 - 视觉接口：`VisionRecognizer`、`TemporalEventStabilizer` 多帧确认、低置信度隔离、候选事件人工确认。
 - 概率接口：`HiddenHandPredictor`、`BehaviorModel`、`RiskAnalyzer` 抽象接口与均匀蒙特卡洛基线（明确未校准）。
 
 **尚未实现**
-- 自动牌面检测/分类模型训练与推理（YOLO/ONNX 等）。
+- 自动牌面检测/分类模型训练与推理（YOLO/ONNX 等）：当前“实时分析大屏”的默认出牌记录与分析是模拟推演演示数据，不是从视频画面真实识别的牌。
 - 自动座位识别、动作识别、手部遮挡处理。
 - 完整海南麻将胡牌判定、番型与计分规则引擎。
-- 行为模型、贝叶斯/粒子滤波、听牌概率与出牌风险分析（当前只有接口和均匀基线）。
+- 行为模型、贝叶斯/粒子滤波、听牌概率与出牌风险分析（当前只有接口、均匀基线与启发式提示）。
 - 手机实时版与智能眼镜 HUD。
 - 真实牌局回测与概率校准（Brier Score 等评估流程）。
 """)
@@ -1384,4 +1598,4 @@ with tab_help:
 - 行为特征只能作为弱证据，不能替代牌局规则和公开牌张信息。
 - 概率输出必须附带假设与不确定性说明；没有真实标签时不得宣称预测准确率。
 """)
-    st.caption("Mahjong AI v1.1 · 离线复盘与接口基础设施阶段")
+    st.caption("Mahjong AI v1.3 · 实时分析大屏（模拟推演）+ 离线复盘与接口基础设施")

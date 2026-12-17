@@ -341,3 +341,85 @@ def read_frame_at_time(
     if not ok or frame is None:
         raise RuntimeError(f"无法读取 {timestamp:.3f} 秒处的视频帧（可能超出视频时长）")
     return apply_transform(frame, rotation=rotation, crop=crop, resize=resize)
+
+
+class VideoFrameReader:
+    """常开解码器的读帧器，避免反复打开/定位大视频造成卡顿。
+
+    旧实现每次读帧都新建 ``VideoCapture`` 并 seek，长 HEVC 视频每次要重新初始化
+    解码器（实测 0.4~0.8 秒/帧），在界面上表现为“一帧一帧地卡”。本类保持
+    ``VideoCapture`` 常开，顺序读帧与按时间定位都复用同一个解码器。
+    """
+
+    def __init__(self, video_path: str | Path) -> None:
+        cv = _require_cv2()
+        self._cv = cv
+        path = Path(video_path)
+        if not path.exists():
+            raise RuntimeError(f"视频文件不存在：{path}")
+        self.path = str(path)
+        self._cap = cv.VideoCapture(self.path)
+        if not self._cap.isOpened():
+            self._cap.release()
+            raise RuntimeError("无法打开视频。建议将视频转码为 H.264 编码的 MP4 文件。")
+        self._fps = _clean_number(self._cap.get(cv.CAP_PROP_FPS), 25.0) or 25.0
+        self._last_timestamp: Optional[float] = None
+
+    @property
+    def fps(self) -> float:
+        return self._fps
+
+    def is_open(self) -> bool:
+        return self._cap is not None and self._cap.isOpened()
+
+    def close(self) -> None:
+        cap, self._cap = self._cap, None
+        if cap is not None:
+            try:
+                cap.release()
+            except Exception:
+                cap = None
+
+    def read_at(
+        self,
+        timestamp_seconds: float,
+        rotation: int = 0,
+        crop: Optional[Sequence[int]] = None,
+        resize: Optional[Sequence[int]] = None,
+    ) -> Any:
+        """定位到指定时间并读取一帧（复用常开解码器）。"""
+        if self._cap is None or not self._cap.isOpened():
+            raise RuntimeError("视频读取器已关闭")
+        try:
+            timestamp = float(timestamp_seconds)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("timestamp_seconds 必须是数字") from exc
+        if not math.isfinite(timestamp) or timestamp < 0:
+            raise ValueError("timestamp_seconds 必须是非负有限数字")
+        cv = self._cv
+        self._cap.set(cv.CAP_PROP_POS_MSEC, timestamp * 1000.0)
+        ok, frame = self._cap.read()
+        if not ok or frame is None:
+            raise RuntimeError(f"无法读取 {timestamp:.3f} 秒处的视频帧（可能超出视频时长）")
+        self._last_timestamp = timestamp
+        return apply_transform(frame, rotation=rotation, crop=crop, resize=resize)
+
+    def read_next(
+        self,
+        rotation: int = 0,
+        crop: Optional[Sequence[int]] = None,
+        resize: Optional[Sequence[int]] = None,
+    ) -> Any:
+        """顺序读取下一帧；到达结尾返回 None。"""
+        if self._cap is None or not self._cap.isOpened():
+            raise RuntimeError("视频读取器已关闭")
+        ok, frame = self._cap.read()
+        if not ok or frame is None:
+            return None
+        return apply_transform(frame, rotation=rotation, crop=crop, resize=resize)
+
+    def __del__(self) -> None:  # pragma: no cover - 解释器退出时的清理
+        try:
+            self.close()
+        except Exception:
+            self._cap = None
