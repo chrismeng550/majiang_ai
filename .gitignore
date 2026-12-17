@@ -1,0 +1,23 @@
+# Python 与测试缓存
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache_wheels/
+
+# 运行期产生的上传视频、抽帧与牌局文件（保留目录占位）
+data/uploads/*
+!data/uploads/.gitkeep
+data/frames/*
+!data/frames/.gitkeep
+data/games/*
+!data/games/.gitkeep
+
+# 本地 AI 工作区数据与编辑器配置
+.workbuddy-ai/
+.streamlit/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.1",
+  "rule_id": "hainan_default_pending",
+  "name": "海南麻将（待核实规则模板）",
+  "description": "可运行、可校验的规则配置骨架。顶层数值是当前程序运行所采用的“工作假设”，不代表已核实的海南麻将官方或视频玩法规则。verification 与 pending_questions 明确记录每项待确认内容；在全部确认前，本配置只能用于数据采集、复盘与测试，不得用于实战策略判断。",
+  "verification_status": "pending",
+  "verified_against": null,
+  "source_video": {
+    "url": "https://www.bilibili.com/video/BV1hrNkeCEhr/",
+    "title": null,
+    "checked_at": null,
+    "evidence_notes": "仅作为待研究素材，未凭标题或标签认定任何规则。"
+  },
+  "players": 4,
+  "seats": ["我", "下家", "对家", "上家"],
+  "turn_order": ["我", "下家", "对家", "上家"],
+  "turn_direction_note": "工作假设：按“我 → 下家 → 对家 → 上家”逆时针轮转；具体方向与庄家关系待视频核实。",
+  "tile_set": "basic_136",
+  "copies_per_tile": 4,
+  "initial_hand_size": 13,
+  "dealer": {
+    "rule": "pending",
+    "initial_extra_tile": false,
+    "first_draw": "dealer_draws_first",
+    "note": "工作假设：四家均起手 13 张，庄家先摸第 14 张；是否庄家起手 14 张、是否连庄、如何定庄均待确认。"
+  },
+  "flowers": {
+    "enabled": false,
+    "tile_names": ["春", "夏", "秋", "冬", "梅", "兰", "竹", "菊"],
+    "copies_per_tile": 1,
+    "replacement_draw": true,
+    "count_as_exposed": true,
+    "note": "当前 tile_set=basic_136，不启用花牌；若视频使用 8 花 144 张，请把 tile_set 改为 basic_136_plus_flowers_144 并同步更新 verification。"
+  },
+  "wildcards": {
+    "enabled": null,
+    "tiles": [],
+    "note": "是否存在混牌、癞子、百搭或特殊万能牌尚未核实；null 表示未知，不等于“没有”。"
+  },
+  "allowed_actions": [
+    "draw", "discard", "chi", "peng", "ming_gang", "an_gang", "bu_gang",
+    "gang", "flower", "hu", "zimo", "dianpao", "pass", "unknown"
+  ],
+  "meld_rules": {
+    "chi": {"allowed": null, "from_previous_only": null, "status": "pending"},
+    "peng": {"allowed": null, "status": "pending"},
+    "ming_gang": {"allowed": null, "from_any_discard": null, "status": "pending"},
+    "an_gang": {"allowed": null, "status": "pending"},
+    "bu_gang": {"allowed": null, "rob_kong_allowed": null, "status": "pending"},
+    "flower": {"allowed": null, "replacement_draw": null, "status": "pending"}
+  },
+  "win_rules": {
+    "base_pattern": null,
+    "min_fan": null,
+    "zimo_allowed": null,
+    "dianpao_allowed": null,
+    "multiple_winners": null,
+    "seven_pairs": null,
+    "thirteen_orphans": null,
+    "must_have_flowers": null,
+    "status": "pending"
+  },
+  "special_rules": {
+    "gang_flower": null,
+    "rob_kong": null,
+    "last_tile_draw": null,
+    "last_tile_discard": null,
+    "heavenly_hand": null,
+    "earthly_hand": null,
+    "status": "pending"
+  },
+  "scoring": {
+    "system": null,
+    "base_score": null,
+    "fan_table": [],
+    "payment": null,
+    "status": "pending"
+  },
+  "verification": {
+    "tile_set": {"status": "pending", "source": null, "note": "是否使用花牌/特殊牌/癞子尚未核实"},
+    "copies_per_tile": {"status": "pending", "source": null, "note": "每种牌 4 张只是基础假设"},
+    "initial_hand_size": {"status": "pending", "source": null, "note": "起手 13 张待核实"},
+    "dealer": {"status": "pending", "source": null, "note": "定庄、连庄、起手张数待核实"},
+    "turn_order": {"status": "pending", "source": null, "note": "摸打顺序待核实"},
+    "chi": {"status": "pending", "source": null, "note": "是否允许吃牌待核实"},
+    "peng": {"status": "pending", "source": null, "note": "碰牌限制待核实"},
+    "gang": {"status": "pending", "source": null, "note": "明杠/暗杠/补杠及抢杠规则待核实"},
+    "flower": {"status": "pending", "source": null, "note": "是否补花、如何补花待核实"},
+    "win_condition": {"status": "pending", "source": null, "note": "胡牌基本条件与特殊牌型待核实"},
+    "zimo_dianpao": {"status": "pending", "source": null, "note": "自摸/点炮/一炮多响待核实"},
+    "special_rules": {"status": "pending", "source": null, "note": "杠上开花、抢杠胡、海底等待核实"},
+    "scoring": {"status": "pending", "source": null, "note": "番型、计分与结算方式待核实"},
+    "local_rules": {"status": "pending", "source": null, "note": "地方性特殊规则待核实"}
+  },
+  "pending_questions": [
+    {"id": "Q01", "question": "麻将牌的完整组成是什么？是否含花牌、特殊牌？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q02", "question": "是否使用花牌？花牌有哪些、每种几张？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q03", "question": "是否有混牌、癞子或特殊万能牌？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q04", "question": "每位玩家的起手牌数量是多少？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q05", "question": "庄家如何确定？是否连庄？庄家是否起手多一张？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q06", "question": "摸牌顺序是什么？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q07", "question": "出牌顺序是什么？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q08", "question": "是否允许吃牌？吃牌是否只能吃上家？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q09", "question": "碰牌规则是什么？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q10", "question": "明杠、暗杠、补杠规则分别是什么？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q11", "question": "补花规则是什么？补花后如何补牌？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q12", "question": "胡牌基本条件是什么？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q13", "question": "自摸和点炮规则是什么？是否允许一炮多响？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q14", "question": "有哪些特殊胡牌牌型？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q15", "question": "杠上开花、抢杠胡、海底等特殊规则是否采用？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q16", "question": "番型如何计算？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q17", "question": "输赢如何结算？", "status": "pending", "answer": null, "evidence": null},
+    {"id": "Q18", "question": "有哪些地方性特殊规则？", "status": "pending", "answer": null, "evidence": null}
+  ],
+  "notes": [
+    "顶层数值是程序运行的工作假设，不是对海南麻将规则的认定。",
+    "确认任何一项规则后，请同时更新对应字段、verification 中该项状态/来源/证据，以及 pending_questions 中的 answer。",
+    "规则引擎与计分模块将在规则核实后实现；当前只做结构校验、事件校验和牌张守恒。"
+  ]
+}

@@ -1,0 +1,6 @@
+# Mahjong AI v1.1 运行与测试依赖（全部免费开源，可本地离线运行）
+streamlit>=1.36
+opencv-python-headless>=4.9
+pandas>=2.2
+numpy>=1.26
+pytest>=8.0
