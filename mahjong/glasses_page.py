@@ -298,14 +298,42 @@ button.warn{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.4);col
 input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
 select{background:#152036;color:var(--text);border:1px solid #26365a;border-radius:8px;padding:5px 7px;font-size:12px}
 label.ck{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:11px;white-space:nowrap}
-.drawer{position:fixed;left:0;right:0;bottom:56px;z-index:40;background:rgba(8,13,24,.97);
-  border-top:1px solid var(--line);box-shadow:0 -12px 40px rgba(0,0,0,.55);transition:transform .2s}
+.drawer{position:fixed;left:0;right:0;top:48px;bottom:56px;z-index:40;background:rgba(6,10,19,.985);
+  border-top:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.55);overflow:auto}
 .drawer.hidden{display:none}
-.drawer-inner{padding:12px 16px 14px;max-width:1180px;margin:0 auto}
+.drawer-inner{padding:12px 16px 24px;max-width:1320px;margin:0 auto}
 .drawer-head{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#d7f9f1;margin-bottom:10px}
 .drawer-head b{color:var(--accent2)}
 .drawer-head button{margin-left:auto}
 .drawer-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{background:#10192c;border:1px solid #26365a;color:var(--muted);font-weight:700;padding:8px 14px;border-radius:8px;font-size:12.5px}
+.tab.active{background:rgba(45,212,191,.16);border-color:var(--accent);color:#d7f9f1}
+.tabpane{display:flex;flex-direction:column;gap:10px}
+.tabpane.hidden{display:none}
+.pane-grid{display:grid;grid-template-columns:0.95fr 1.25fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#121c30;border:1px solid #26365a;color:var(--text);border-radius:999px;padding:6px 13px;font-size:12px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip.active{background:linear-gradient(135deg,#0d9488,#0284c7);border-color:transparent;color:#fff;font-weight:800}
+.tile-pad{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.tp-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tp-label{font-size:11px;color:var(--muted);width:24px;flex:0 0 24px}
+.tile-btn{min-width:44px;height:40px;border-radius:7px;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;
+  font-weight:800;font-size:12px;padding:0 6px;justify-content:center}
+.tile-btn:hover{border-color:var(--accent);background:#ecfeff;color:#0f172a}
+.tile-btn.wan{color:#b91c1c}.tile-btn.tong{color:#1d4ed8}.tile-btn.tiao{color:#15803d}.tile-btn.zi{color:#7e22ce}
+.q-list{display:flex;flex-direction:column;gap:4px;max-height:230px;overflow:auto;margin-top:4px}
+.q-row{display:flex;align-items:center;gap:8px;font-size:12px;background:rgba(15,23,42,.55);
+  border:1px solid rgba(148,163,184,.18);border-radius:6px;padding:4px 8px}
+.q-row .muted{margin-left:auto;font-size:11px}
+button.mini{padding:3px 9px;font-size:11px;border-radius:6px}
+button.danger{background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.4);color:#fda4af}
+button.danger:hover{border-color:#fb7185;color:#fff}
+.river{margin-bottom:6px}
+.river-h{font-size:11px;color:#dbeafe;margin-bottom:2px}
+.meld-chip{display:inline-block;font-size:10px;padding:1px 5px;border-radius:4px;background:rgba(96,165,250,.16);
+  color:#bfdbfe;border:1px solid rgba(96,165,250,.35);margin:1px 2px 1px 0}
 .box{background:rgba(18,28,48,.85);border:1px solid var(--line);border-radius:10px;padding:10px}
 .box-t{font-size:11.5px;color:#a5f3e5;font-weight:700;margin-bottom:7px}
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -328,10 +356,15 @@ body.clean .hud-bottom{left:16px;right:16px}
   .cell{height:25px}.cell .tl{font-size:7px}.cell .rn{font-size:10.5px}
   #hud-panel{width:280px}
   .hud-bottom{left:208px;right:300px}
-  .drawer-grid{grid-template-columns:1fr}
+  .drawer-grid,.pane-grid{grid-template-columns:1fr}
 }
 @media (max-height:720px){
   #counter-panel{max-height:36vh}
+}
+@media (min-width:1600px){
+  #hud-panel{width:390px}
+  #counter-panel{width:230px}
+  .hud-bottom{left:252px;right:414px}
 }
 </style>
 </head>
@@ -377,8 +410,8 @@ body.clean .hud-bottom{left:16px;right:16px}
         <div id="opponents"><span class="muted">暂无识别结果</span></div>
       </div>
       <div class="sec">
-        <div class="sec-t">已标记动作（出牌 / 吃 / 碰 / 杠，已被学习库记住）</div>
-        <div id="marked-events"><span class="muted">暂无标记；在【录入】里标记后会显示在这里，并在以后的新会话自动恢复</span></div>
+        <div class="sec-t">已标记动作 / 牌河（按顺序标记；谁打的和数量以这里为准）</div>
+        <div id="marked-events"><span class="muted">暂无标记；点【录入】→“顺序标记”按顺序点牌，会自动记住到本视频学习库</span></div>
       </div>
       <div class="sec">
         <div class="sec-t">分析提示</div>
@@ -404,61 +437,77 @@ body.clean .hud-bottom{left:16px;right:16px}
   </select>
   <label class="ck"><input type="checkbox" id="hud-toggle" checked> HUD</label>
   <label class="ck"><input type="checkbox" id="panel-toggle" checked> 侧栏</label>
-  <button id="btn-entry" class="warn">✎ 录入</button>
+  <button id="btn-fullscreen" title="全屏显示（F 键切换，Esc 退出）">⛶ 全屏</button>
+  <button id="btn-entry" class="warn">✎ 录入 / 纠错</button>
   <a class="btn" href="/">⟵ 选择玩法</a>
 </footer>
 
 <div class="drawer hidden" id="entry-drawer">
   <div class="drawer-inner">
-    <div class="drawer-head">录入当前画面（记录时间点 = <b id="entry-time">00:00</b>）
-      <span class="muted" style="font-weight:400">打开录入时视频已暂停；关闭后点播放继续</span>
+    <div class="drawer-head">标记与纠错 · 当前视频时间 <b id="entry-time">00:00</b>
+      <span class="muted" style="font-weight:400">打开后视频已暂停；关闭后点播放继续；标记与纠正自动记住</span>
       <button id="btn-close-entry">✕ 关闭</button></div>
-    <div class="drawer-grid">
+    <div class="tabs">
+      <button class="tab active" id="tab-btn-mark" data-tab="mark">⚡ 顺序标记（按顺序点牌，谁打的/数量以此为准）</button>
+      <button class="tab" id="tab-btn-correct" data-tab="correct">✏ 纠错识别（手牌 / 桌面牌改名·归属·删除）</button>
+    </div>
+
+    <section class="tabpane" id="pane-mark">
       <div class="box">
-        <div class="box-t">本家手牌（空格分隔，如：1万 2万 3万 东风；只填你能看清的手牌）</div>
-        <div class="row">
-          <input id="hand-input" type="text" placeholder="例如：1万 2万 3万 4万 5万 6万 7万 8万 9万 1筒 2筒 3筒 东风">
-          <button id="btn-save-hand" class="primary">保存手牌</button>
-          <button id="btn-clear-hand">清空</button>
-          <label class="ck"><input type="checkbox" id="hand-remember" checked> 记住这次纠正（写入学习库）</label>
-        </div>
-        <div class="hint">自动识别开启时，手动保存手牌会覆盖当前会话的自动结果（用于纠错）；勾选“记住这次纠正”会写入本视频学习库，以后同一视频自动按正确手牌显示，改错的牌面截图还会作为样本帮助后续帧纠错。点“清空”可恢复自动识别。不会改动视频。</div>
-      </div>
-      <div class="box" style="grid-column:1/-1">
-        <div class="box-t">桌面牌纠错（可改牌名 / 改归属玩家“哪家打的” / 忽略误检；保存后立即生效并记住）</div>
-        <div id="table-corr-list" class="corr-list"><span class="muted">当前画面暂无自动识别的桌面牌（可先播放/暂停到有牌的画面，再点【录入】）</span></div>
-        <div class="row" style="margin-top:8px">
-          <button id="btn-save-table-corr" class="primary">保存桌面牌纠错并学习</button>
-          <span id="corr-msg"></span>
-        </div>
-        <div class="hint">例：把“南风”改成“北风”、把归属从“对家”改成“上家”、勾选“忽略”去掉误检。保存后写入本视频学习库（SQLite + 样本裁剪图）：以后同一视频自动按纠正显示；改过牌名的牌面截图会作为学习样本，后续帧里相似的牌会自动按样本纠正。</div>
+        <div class="box-t">1. 谁的动作（出牌后自动轮到下家；吃/碰/明杠后自动轮到该玩家再出牌）</div>
+        <div class="chips" id="q-player-chips"></div>
       </div>
       <div class="box">
-        <div class="box-t">记录桌面动作（发生在当前视频时间点；出牌/吃/碰/杠/胡可单独标记）</div>
-        <div class="row">
-          <select id="ev-player"></select>
-          <select id="ev-action">
-            <option value="discard">出牌</option>
-            <option value="chi">吃</option>
-            <option value="peng">碰</option>
-            <option value="ming_gang">明杠</option>
-            <option value="an_gang">暗杠</option>
-            <option value="bu_gang">补杠</option>
-            <option value="zimo">自摸</option>
-            <option value="dianpao">点炮胡</option>
-          </select>
-          <select id="ev-tile"></select>
-          <select id="ev-from" title="来源玩家（吃选上家；碰/杠/点炮时选）"></select>
-          <input id="ev-tiles" type="text" placeholder="吃：三张牌，如 3万 4万 5万" style="display:none;min-width:170px;flex:1">
-          <button id="btn-add-event" class="primary">记录</button>
+        <div class="box-t">2. 动作（出牌 / 吃 / 碰 / 杠 / 胡 可单独标记）</div>
+        <div class="chips" id="q-action-chips"></div>
+        <div class="row" id="q-from-row" style="margin-top:6px">
+          <label class="ck">来源玩家</label>
+          <select id="q-from"></select>
+          <span class="muted" id="q-hint">点下面牌面立即记录；吃需要依次点三张牌</span>
         </div>
-        <div class="row" style="margin-top:8px">
-          <button id="btn-undo">撤销最近一条</button>
+      </div>
+      <div class="box">
+        <div class="box-t">3. 点牌记录（<span id="q-current-label"></span>）</div>
+        <div id="q-tile-pad" class="tile-pad"></div>
+        <div class="row" style="margin-top:6px">
+          <span class="muted" id="q-selected"></span>
+          <button id="q-clear-sel" style="display:none">清除选择</button>
           <span id="entry-msg"></span>
         </div>
-        <div class="hint">按视频里看到的顺序录入：先录出牌，再录吃/碰/杠/胡。标记会立即显示在右侧“已标记动作”，并记住到本视频学习库（下次打开同一视频自动恢复，不需要重复标记）。</div>
       </div>
-    </div>
+      <div class="box">
+        <div class="box-t">已标记记录（按顺序；单条可删除，删除会同步学习库）</div>
+        <div class="row" style="margin-bottom:6px"><button id="btn-undo">撤销最近一条</button></div>
+        <div id="q-event-list" class="q-list"><span class="muted">暂无标记</span></div>
+      </div>
+    </section>
+
+    <section class="tabpane hidden" id="pane-correct">
+      <div class="pane-grid">
+        <div class="box">
+          <div class="box-t">本家手牌纠错（空格分隔，只填你能看清的手牌）</div>
+          <div class="row">
+            <input id="hand-input" type="text" placeholder="例如：1万 2万 3万 4万 5万 6万 7万 8万 9万 1筒 2筒 3筒 东风">
+            <button id="btn-save-hand" class="primary">保存手牌</button>
+            <button id="btn-clear-hand">清空</button>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <label class="ck"><input type="checkbox" id="hand-remember" checked> 记住这次纠正（写入学习库）</label>
+          </div>
+          <div class="hint">保存后当前会话立即覆盖自动结果；勾选“记住这次纠正”会写入本视频学习库，以后同一视频自动按正确手牌显示；改错的牌面裁剪图会作为样本帮助后续帧纠错。点“清空”恢复自动识别。</div>
+        </div>
+        <div class="box">
+          <div class="box-t">桌面牌纠错（认错的牌改牌名/归属；桌面上没打的牌点“删除”；保存/删除后立即生效并记住）</div>
+          <div id="table-corr-list" class="corr-list"><span class="muted">当前画面暂无自动识别的桌面牌（可先播放/暂停到有牌的画面，再点【录入】）</span></div>
+          <div class="row" style="margin-top:8px">
+            <button id="btn-save-table-corr" class="primary">保存桌面牌纠错并学习</button>
+            <button id="btn-delete-all-table" class="danger" title="把本帧自动识别到的桌面牌全部删掉（写入学习库，本帧及随后数秒不再显示）">本帧全部删除</button>
+            <span id="corr-msg"></span>
+          </div>
+          <div class="hint">每一行都有“删除”按钮：桌面上没有这张牌/重复/误检时直接点删除，立即生效并写入学习库（本帧及随后数秒同位置不再显示）。改牌名（如 南风→北风）或改归属玩家后点“保存桌面牌纠错并学习”：以后同一视频自动按纠正显示，改过牌名的牌面截图会作为样本继续纠正后续帧的相似牌。</div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -669,14 +718,26 @@ body.clean .hud-bottom{left:16px;right:16px}
   function renderMarkedEvents(records){
     if (!markedEl) return;
     if (!records || !records.length) {
-      markedEl.innerHTML = '<span class="muted">暂无标记；在【录入】里标记后会显示在这里，并在以后的新会话自动恢复</span>';
+      markedEl.innerHTML = '<span class="muted">暂无标记；点下方【录入 / 纠错】→“顺序标记”按顺序点牌，会自动记住到本视频学习库</span>';
       return;
     }
-    markedEl.innerHTML = records.slice(-8).reverse().map(function(r){
-      var tiles = r.tiles ? '（' + esc(r.tiles) + '）' : '';
-      var from = r.from_player ? ' ← ' + esc(r.from_player) : '';
-      return '<div class="opp"><b>' + fmt(r.timestamp) + '</b> ' + esc(r.player) + ' ' +
-        esc(r.action_label || r.action) + ' ' + esc(r.tile || '') + tiles + from + '</div>';
+    var order = PLAYERS.slice();
+    records.forEach(function(r){
+      if (r && r.player && order.indexOf(r.player) < 0) order.push(r.player);
+    });
+    markedEl.innerHTML = order.map(function(p){
+      var items = records.filter(function(r){ return r && r.player === p; });
+      if (!items.length) return '';
+      var discards = items.filter(function(r){ return r.action === 'discard'; });
+      var melds = items.filter(function(r){ return r.action !== 'discard'; });
+      var chips = discards.map(function(r){ return tileChip(r.tile, false); }).join('');
+      var meldHtml = melds.map(function(r){
+        return '<span class="meld-chip">' + esc(r.action_label || r.action) +
+          (r.tile ? ' ' + esc(r.tile) : '') + (r.from_player ? ' ←' + esc(r.from_player) : '') + '</span>';
+      }).join('');
+      return '<div class="river"><div class="river-h"><b>' + esc(p) + '</b> ' +
+        '<span class="muted">已出 ' + discards.length + ' 张</span></div>' +
+        '<div class="hand-row">' + (chips || '<span class="muted">暂无出牌</span>') + meldHtml + '</div></div>';
     }).join('');
   }
 
@@ -742,6 +803,9 @@ body.clean .hud-bottom{left:16px;right:16px}
     renderHidden(data.hidden_inference || null);
     renderOpponents(data.opponents || [], data);
     renderMarkedEvents(data.records || []);
+    if (drawer && !drawer.classList.contains('hidden')) {
+      renderQuickEventList(data.records || []);
+    }
     notesEl.innerHTML = (data.notes || []).map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('');
 
     var latest = data.latest_event ? data.latest_event.text : (
@@ -755,15 +819,152 @@ body.clean .hud-bottom{left:16px;right:16px}
     }
   }
 
-  // ---------------- 录入抽屉 ----------------
-  function fillSelects(){
-    var pSel = $('ev-player'), fSel = $('ev-from'), tSel = $('ev-tile');
-    pSel.innerHTML = PLAYERS.map(function(p){ return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
-    fSel.innerHTML = '<option value="">（来源：无/自动）</option>' + PLAYERS.map(function(p){
-      return '<option value="' + esc(p) + '">' + esc(p) + '</option>';
-    }).join('');
-    tSel.innerHTML = TILES.map(function(t){ return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('');
+  // ---------------- 标记与纠错抽屉 ----------------
+  var qPlayer = (PLAYERS && PLAYERS[0]) || '我';
+  var qAction = 'discard';
+  var qSel = [];
+  var Q_ACTIONS = [
+    ['discard', '出牌'], ['chi', '吃'], ['peng', '碰'], ['ming_gang', '明杠'],
+    ['an_gang', '暗杠'], ['bu_gang', '补杠'], ['zimo', '自摸'], ['dianpao', '点炮胡']
+  ];
+  var FROM_ACTIONS = ['chi', 'peng', 'ming_gang', 'dianpao'];
+  var currentTab = 'mark';
+  var _tabParam = /[?&]tab=(mark|correct)/.exec(location.search);
+  if (_tabParam) currentTab = _tabParam[1];
+
+  function postJson(url, body){
+    return fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+      .then(function(res){ return res.json().then(function(d){ return {ok: res.ok, data: d}; }); });
   }
+  function nextPlayer(p){
+    var i = PLAYERS.indexOf(p);
+    return PLAYERS[(i + 1 + PLAYERS.length) % PLAYERS.length];
+  }
+  function prevPlayer(p){
+    var i = PLAYERS.indexOf(p);
+    return PLAYERS[(i - 1 + PLAYERS.length) % PLAYERS.length];
+  }
+  function actionLabelOf(a){
+    for (var i = 0; i < Q_ACTIONS.length; i++) { if (Q_ACTIONS[i][0] === a) return Q_ACTIONS[i][1]; }
+    return a;
+  }
+  function afterPost(result, msgId){
+    var el = $(msgId || 'entry-msg');
+    if (result.ok && result.data && result.data.view) {
+      render(result.data.view);
+      if (el) { el.textContent = result.data.message || '已记录'; el.style.color = '#6ee7b7'; }
+      if (drawer && !drawer.classList.contains('hidden')) {
+        renderTableCorrections();
+        renderQuickEventList(result.data.view.records || []);
+      }
+    } else if (el) {
+      el.textContent = (result.data && result.data.error) || '操作失败';
+      el.style.color = '#fda4af';
+    }
+  }
+
+  function tileGroupOf(t){
+    if (/^[1-9]万$/.test(t)) return '万';
+    if (/^[1-9]筒$/.test(t)) return '筒';
+    if (/^[1-9]条$/.test(t)) return '条';
+    if (['东风', '南风', '西风', '北风', '红中', '发财', '白板'].indexOf(t) >= 0) return '字';
+    return '花';
+  }
+  function buildTilePad(){
+    var pad = $('q-tile-pad');
+    if (!pad) return;
+    var order = ['万', '筒', '条', '字', '花'], groups = {};
+    TILES.forEach(function(t){ var k = tileGroupOf(t); (groups[k] = groups[k] || []).push(t); });
+    pad.innerHTML = order.filter(function(k){ return groups[k] && groups[k].length; }).map(function(k){
+      return '<div class="tp-group"><span class="tp-label">' + k + '</span>' + groups[k].map(function(t){
+        return '<button type="button" class="tile-btn ' + suitClass(t) + '" data-tile="' + esc(t) + '">' + esc(t) + '</button>';
+      }).join('') + '</div>';
+    }).join('');
+  }
+
+  function renderQuickChips(){
+    var pWrap = $('q-player-chips'), aWrap = $('q-action-chips');
+    if (!pWrap || !aWrap) return;
+    pWrap.innerHTML = PLAYERS.map(function(p){
+      return '<button type="button" class="chip' + (p === qPlayer ? ' active' : '') + '" data-player="' + esc(p) + '">' + esc(p) + '</button>';
+    }).join('');
+    aWrap.innerHTML = Q_ACTIONS.map(function(item){
+      return '<button type="button" class="chip' + (item[0] === qAction ? ' active' : '') + '" data-action="' + item[0] + '">' + item[1] + '</button>';
+    }).join('');
+    var needFrom = FROM_ACTIONS.indexOf(qAction) >= 0;
+    var fromRow = $('q-from-row'), fromSel = $('q-from');
+    if (fromRow && fromSel) {
+      fromRow.style.display = needFrom ? '' : 'none';
+      if (needFrom) {
+        var cur = fromSel.value;
+        fromSel.innerHTML = PLAYERS.map(function(p){ return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+        if (cur && PLAYERS.indexOf(cur) >= 0) fromSel.value = cur;
+        else fromSel.value = (qAction === 'chi' && PLAYERS.indexOf('上家') >= 0) ? '上家' : prevPlayer(qPlayer);
+      }
+    }
+    var hint = $('q-hint');
+    if (hint) hint.textContent = qAction === 'chi'
+      ? '吃：依次点三张牌（如 3万 4万 5万），选满三张自动记录'
+      : '点下面牌面立即记录（出牌后自动轮到下家）';
+    var label = $('q-current-label');
+    if (label) label.textContent = '当前：' + qPlayer + ' · ' + actionLabelOf(qAction) + (qAction === 'chi' ? '（已选 ' + qSel.length + '/3）' : '');
+    var selEl = $('q-selected'), clearBtn = $('q-clear-sel');
+    if (selEl) selEl.textContent = (qAction === 'chi' && qSel.length) ? ('已选：' + qSel.join(' ')) : '';
+    if (clearBtn) clearBtn.style.display = (qAction === 'chi' && qSel.length) ? '' : 'none';
+  }
+
+  function submitQuick(tile){
+    var action = qAction, player = qPlayer;
+    var payload = {t: T, player: player, action: action};
+    if (action === 'chi') {
+      if (qSel.length !== 3) return;
+      payload.tiles = qSel.slice();
+    } else {
+      if (!tile) return;
+      payload.tile = tile;
+    }
+    if (FROM_ACTIONS.indexOf(action) >= 0) {
+      var from = $('q-from') ? $('q-from').value : '';
+      if (!from) {
+        $('entry-msg').textContent = '请选择来源玩家';
+        $('entry-msg').style.color = '#fda4af';
+        return;
+      }
+      payload.from_player = from;
+    }
+    postJson('/api/glasses/' + SID + '/event', payload).then(function(res){
+      if (res.ok) {
+        if (action === 'discard') qPlayer = nextPlayer(player);
+        else if (action === 'chi' || action === 'peng' || action === 'ming_gang' || action === 'an_gang' || action === 'bu_gang') qPlayer = player;
+        qAction = 'discard';
+        qSel = [];
+        renderQuickChips();
+      }
+      afterPost(res, 'entry-msg');
+    }).catch(function(){
+      $('entry-msg').textContent = '网络错误';
+      $('entry-msg').style.color = '#fda4af';
+    });
+  }
+
+  function renderQuickEventList(records){
+    var list = $('q-event-list');
+    if (!list) return;
+    if (!records || !records.length) {
+      list.innerHTML = '<span class="muted">暂无标记；选好玩家和动作，点上面牌面即可按顺序记录</span>';
+      return;
+    }
+    list.innerHTML = records.slice().reverse().map(function(r){
+      var tilesTxt = r.tiles ? '（' + esc(r.tiles) + '）' : '';
+      var from = r.from_player ? ' ← ' + esc(r.from_player) : '';
+      return '<div class="q-row"><span class="muted">' + fmt(r.timestamp) + '</span><b>' + esc(r.player) + '</b> ' +
+        esc(r.action_label || r.action) + ' ' + esc(r.tile || '') + tilesTxt + from +
+        '<span class="muted">' + (r.is_simulated ? '模拟' : '已标记') + '</span>' +
+        '<button type="button" class="mini danger q-del-btn" data-ts="' + r.timestamp + '" data-player="' + esc(r.player) +
+        '" data-action="' + esc(r.action) + '" data-tile="' + esc(r.tile || '') + '">删除</button></div>';
+    }).join('');
+  }
+
   function renderTableCorrections(){
     if (!tableCorrEl) return;
     var rows = (lastView && lastView.table_tiles) ? lastView.table_tiles : [];
@@ -782,42 +983,109 @@ body.clean .hud-bottom{left:16px;right:16px}
         '<span class="muted">#' + (i + 1) + '</span>' +
         '<select class="corr-tile" title="牌名">' + optsT + '</select>' +
         '<select class="corr-zone" title="归属玩家（谁打的）">' + optsZ + '</select>' +
-        '<label class="ck"><input type="checkbox" class="corr-del"> 忽略</label>' +
+        '<button type="button" class="mini danger corr-del-btn" data-idx="' + i + '">删除</button>' +
         '<span class="muted">' + (r.corrected ? '已纠正' : '置信 ' + Number(r.conf || 0).toFixed(2)) + '</span>' +
         '</div>';
     }).join('');
   }
+
+  function showDrawerTab(name){
+    currentTab = (name === 'correct') ? 'correct' : 'mark';
+    var btnMark = $('tab-btn-mark'), btnCorr = $('tab-btn-correct');
+    var paneMark = $('pane-mark'), paneCorr = $('pane-correct');
+    if (btnMark) btnMark.classList.toggle('active', currentTab === 'mark');
+    if (btnCorr) btnCorr.classList.toggle('active', currentTab === 'correct');
+    if (paneMark) paneMark.classList.toggle('hidden', currentTab !== 'mark');
+    if (paneCorr) paneCorr.classList.toggle('hidden', currentTab !== 'correct');
+  }
+
   function openEntry(){
     if (playing) setPlaying(false);
     $('hand-input').value = (lastView && lastView.own_hand ? lastView.own_hand.join(' ') : '');
     $('entry-msg').textContent = '';
     if (corrMsg) corrMsg.textContent = '';
+    renderQuickChips();
     renderTableCorrections();
+    renderQuickEventList(lastView && lastView.records ? lastView.records : []);
+    showDrawerTab(currentTab);
     drawer.classList.remove('hidden');
     updateClock();
   }
   function closeEntry(){ drawer.classList.add('hidden'); }
-  function postJson(url, body){
-    return fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
-      .then(function(res){ return res.json().then(function(d){ return {ok: res.ok, data: d}; }); });
-  }
-  function afterPost(result, msgId){
-    var el = $(msgId || 'entry-msg');
-    if (result.ok && result.data && result.data.view) {
-      render(result.data.view);
-      el.textContent = result.data.message || '已记录';
-      el.style.color = '#6ee7b7';
-      if (drawer && !drawer.classList.contains('hidden')) renderTableCorrections();
-    } else {
-      el.textContent = (result.data && result.data.error) || '操作失败';
-      el.style.color = '#fda4af';
-    }
-  }
 
+  // 顺序标记：玩家 / 动作 / 牌面
+  $('q-player-chips').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('[data-player]') : null;
+    if (!btn) return;
+    qPlayer = btn.getAttribute('data-player');
+    renderQuickChips();
+  });
+  $('q-action-chips').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!btn) return;
+    qAction = btn.getAttribute('data-action');
+    qSel = [];
+    renderQuickChips();
+  });
+  $('q-tile-pad').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.tile-btn') : null;
+    if (!btn) return;
+    var tile = btn.getAttribute('data-tile');
+    if (qAction === 'chi') {
+      if (qSel.length >= 3) qSel = [];
+      qSel.push(tile);
+      renderQuickChips();
+      if (qSel.length === 3) submitQuick(null);
+    } else {
+      submitQuick(tile);
+    }
+  });
+  $('q-clear-sel').addEventListener('click', function(){ qSel = []; renderQuickChips(); });
+  $('q-event-list').addEventListener('click', function(e){
+    var btn = e.target && e.target.classList && e.target.classList.contains('q-del-btn') ? e.target : null;
+    if (!btn) return;
+    btn.disabled = true;
+    postJson('/api/glasses/' + SID + '/event_delete', {
+      t: T, timestamp: Number(btn.getAttribute('data-ts')),
+      player: btn.getAttribute('data-player'), action: btn.getAttribute('data-action'),
+      tile: btn.getAttribute('data-tile') || ''
+    }).then(function(res){ afterPost(res, 'entry-msg'); }).catch(function(){ btn.disabled = false; });
+  });
+
+  // 纠错识别：手牌与桌面牌
   $('btn-save-hand').addEventListener('click', function(){
     postJson('/api/glasses/' + SID + '/hand', {
       t: T, tiles: $('hand-input').value, remember: $('hand-remember') ? $('hand-remember').checked : true
-    }).then(afterPost).catch(function(){ $('entry-msg').textContent = '网络错误'; });
+    }).then(function(res){ afterPost(res, 'corr-msg'); }).catch(function(){ corrMsg.textContent = '网络错误'; });
+  });
+  $('btn-clear-hand').addEventListener('click', function(){
+    postJson('/api/glasses/' + SID + '/hand', {t: T, tiles: ''}).then(function(res){ afterPost(res, 'corr-msg'); });
+  });
+  tableCorrEl.addEventListener('click', function(e){
+    var btn = e.target && e.target.classList && e.target.classList.contains('corr-del-btn') ? e.target : null;
+    if (!btn) return;
+    var i = Number(btn.getAttribute('data-idx'));
+    var rows = (lastView && lastView.table_tiles) ? lastView.table_tiles : [];
+    var r = rows[i];
+    if (!r) return;
+    btn.disabled = true;
+    postJson('/api/glasses/' + SID + '/correct', {
+      t: T, table: [{box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: r.tile, zone: r.zone, delete: true}]
+    }).then(function(res){ afterPost(res, 'corr-msg'); }).catch(function(){ btn.disabled = false; corrMsg.textContent = '网络错误'; });
+  });
+  $('btn-delete-all-table').addEventListener('click', function(){
+    var rows = (lastView && lastView.table_tiles) ? lastView.table_tiles : [];
+    if (!rows.length) {
+      corrMsg.textContent = '本帧没有可删除的桌面牌识别结果';
+      corrMsg.style.color = '#fcd34d';
+      return;
+    }
+    var items = rows.map(function(r){
+      return {box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: r.tile, zone: r.zone, delete: true};
+    });
+    postJson('/api/glasses/' + SID + '/correct', {t: T, table: items})
+      .then(function(res){ afterPost(res, 'corr-msg'); })
+      .catch(function(){ corrMsg.textContent = '网络错误'; corrMsg.style.color = '#fda4af'; });
   });
   $('btn-save-table-corr').addEventListener('click', function(){
     var rows = (lastView && lastView.table_tiles) ? lastView.table_tiles : [];
@@ -827,12 +1095,11 @@ body.clean .hud-bottom{left:16px;right:16px}
       var r = rows[i] || {};
       var tile = node.querySelector('.corr-tile').value;
       var zone = node.querySelector('.corr-zone').value;
-      var del = node.querySelector('.corr-del').checked;
-      if (!del && tile === r.tile && zone === r.zone) return;
-      items.push({box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: tile, zone: zone, delete: del});
+      if (tile === r.tile && zone === r.zone) return;
+      items.push({box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: tile, zone: zone});
     });
     if (!items.length) {
-      corrMsg.textContent = '没有改动（先改牌名/归属，或勾选“忽略”）';
+      corrMsg.textContent = '没有改动（改牌名/归属，或直接点某行的“删除”）';
       corrMsg.style.color = '#fcd34d';
       return;
     }
@@ -840,29 +1107,43 @@ body.clean .hud-bottom{left:16px;right:16px}
       .then(function(res){ afterPost(res, 'corr-msg'); })
       .catch(function(){ corrMsg.textContent = '网络错误'; corrMsg.style.color = '#fda4af'; });
   });
-  $('ev-action').addEventListener('change', function(){
-    $('ev-tiles').style.display = ($('ev-action').value === 'chi') ? '' : 'none';
-  });
-  $('btn-clear-hand').addEventListener('click', function(){
-    postJson('/api/glasses/' + SID + '/hand', {t: T, tiles: ''}).then(afterPost);
-  });
-  $('btn-add-event').addEventListener('click', function(){
-    var action = $('ev-action').value;
-    var from = $('ev-from').value || null;
-    if (action === 'dianpao' && !from) { $('entry-msg').textContent = '点炮胡请选择来源玩家'; $('entry-msg').style.color = '#fda4af'; return; }
-    if (action === 'chi' && !String($('ev-tiles').value || '').trim()) {
-      $('entry-msg').textContent = '吃需要填写三张牌（如 3万 4万 5万）'; $('entry-msg').style.color = '#fda4af'; return;
-    }
-    var payload = {t: T, player: $('ev-player').value, action: action, tile: $('ev-tile').value, from_player: from};
-    if (action === 'chi') payload.tiles = $('ev-tiles').value;
-    postJson('/api/glasses/' + SID + '/event', payload).then(afterPost)
-      .catch(function(){ $('entry-msg').textContent = '网络错误'; });
-  });
   $('btn-undo').addEventListener('click', function(){
-    postJson('/api/glasses/' + SID + '/undo', {t: T}).then(afterPost);
+    postJson('/api/glasses/' + SID + '/undo', {t: T}).then(function(res){ afterPost(res, 'entry-msg'); });
   });
+  $('tab-btn-mark').addEventListener('click', function(){ showDrawerTab('mark'); });
+  $('tab-btn-correct').addEventListener('click', function(){ showDrawerTab('correct'); });
+
   $('btn-entry').addEventListener('click', openEntry);
   $('btn-close-entry').addEventListener('click', closeEntry);
+
+  // 全屏显示（按钮 / F 键切换，Esc 退出）
+  var btnFull = $('btn-fullscreen');
+  function toggleFullscreen(){
+    if (!document.fullscreenElement) {
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        try {
+          var maybe = req.call(el);
+          if (maybe && maybe.catch) maybe.catch(function(){});
+        } catch (err) { /* 某些环境不支持全屏 */ }
+      }
+    } else {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        try { exit.call(document); } catch (err) {}
+      }
+    }
+  }
+  function syncFullBtn(){
+    if (!btnFull) return;
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btnFull.textContent = on ? '⤢ 退出全屏' : '⛶ 全屏';
+  }
+  if (btnFull) btnFull.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', syncFullBtn);
+  document.addEventListener('webkitfullscreenchange', syncFullBtn);
+
   phaseBanner.addEventListener('click', function(e){
     var btn = e.target && e.target.id === 'btn-enable-auto' ? e.target : null;
     if (!btn) return;
@@ -893,8 +1174,12 @@ body.clean .hud-bottom{left:16px;right:16px}
     document.body.classList.toggle('clean', !panelToggle.checked);
   });
   document.addEventListener('keydown', function(e){
-    if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT') {
+    var tag = e.target && e.target.tagName;
+    if (e.code === 'Space' && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
       e.preventDefault(); setPlaying(!playing);
+    }
+    if ((e.key === 'f' || e.key === 'F') && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
+      e.preventDefault(); toggleFullscreen();
     }
     if (e.code === 'Escape') closeEntry();
   });
@@ -904,7 +1189,8 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   $('video-name').textContent = META.video_name || '';
   $('t-end').textContent = fmt(END);
-  fillSelects();
+  buildTilePad();
+  renderQuickChips();
   // 支持 ?t=秒 直接定位到指定画面（便于回看/分享某个时刻）
   var _tParam = /[?&]t=([0-9]+(?:\.[0-9]+)?)/.exec(location.search);
   if (_tParam) {

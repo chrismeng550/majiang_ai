@@ -321,7 +321,19 @@ def test_http_correction_learning_and_marks_persist_across_sessions(tmp_path):
         assert any(r["action"] == "chi" for r in view2["records"])
         assert any(r["action"] == "discard" and r["tile"] == "北风" for r in view2["records"])
 
-        # 5) 撤销当前会话最近一条事件（吃）→ 同步从学习库移除
+        # 5) 删除指定标记（不是最近一条）：删掉“上家出牌北风”，保留“下家吃”
+        res = post(f"/api/glasses/{sid}/event_delete", {
+            "t": 1.5, "timestamp": 1.2, "player": "上家", "action": "discard", "tile": "北风",
+        })
+        assert "已删除标记" in res["message"]
+        marks = learning.list_marks(uploads / "tiny.mp4", learning_dir=tmp_path / "learning")
+        assert not any(m["action"] == "discard" for m in marks)
+        assert any(m["action"] == "chi" for m in marks)
+        assert not any(
+            r["action"] == "discard" and r["tile"] == "北风" for r in res["view"]["records"]
+        )
+
+        # 6) 撤销当前会话最近一条事件（吃）→ 同步从学习库移除
         res = post(f"/api/glasses/{sid}/undo", {"t": 1.5})
         assert "已撤销" in res["message"]
         marks = learning.list_marks(uploads / "tiny.mp4", learning_dir=tmp_path / "learning")
@@ -339,5 +351,8 @@ def test_glasses_page_contains_correction_ui():
         "rule": {"id": "hainan_mahjong", "name": "海南麻将", "tile_count": 136,
                  "tile_set": "basic_136", "tiles": ["1万", "北风", "南风"]},
     })
-    for text in ("桌面牌纠错", "记住这次纠正", "保存桌面牌纠错并学习", "已标记动作", "value=\"chi\""):
+    for text in (
+        "桌面牌纠错", "记住这次纠正", "保存桌面牌纠错并学习", "已标记动作",
+        "顺序标记", "corr-del-btn", "q-tile-pad", "删除", "btn-fullscreen",
+    ):
         assert text in html

@@ -1036,6 +1036,30 @@ def _make_handler(server: LiveServer):
                             last.tile, learning_dir=record.learning_dir,
                         )
                     message = f"已撤销并同步学习库：{last.player} {last.action_label} {last.tile or ''}".strip()
+                elif action == "event_delete":
+                    ts = float(payload.get("timestamp", -1.0))
+                    player = str(payload.get("player") or "")
+                    act = str(payload.get("action") or "")
+                    tile = str(payload.get("tile") or "")
+                    target = None
+                    for ev in record.doc.events:
+                        if (
+                            abs(float(ev.timestamp) - ts) < 0.02
+                            and ev.player == player
+                            and ev.action == act
+                            and str(ev.tile or "") == tile
+                        ):
+                            target = ev
+                            break
+                    if target is None:
+                        raise ValueError("未找到要删除的标记（可能已被删除）")
+                    record.doc.remove_event(target.event_id)
+                    with contextlib.suppress(Exception):
+                        delete_mark(
+                            record.video_path, target.timestamp, target.player, target.action,
+                            target.tile, learning_dir=record.learning_dir,
+                        )
+                    message = f"已删除标记并同步学习库：{target.player} {target.action_label} {target.tile or ''}".strip()
                 elif action == "auto":
                     if not server.enable_auto(session_id):
                         self._send_json({"error": "会话不存在"}, status=404)
