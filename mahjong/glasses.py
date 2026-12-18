@@ -462,6 +462,22 @@ def build_glasses_view(
                 "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检，"
                 "区域归属为画面位置推断；可用【录入】修正或作为兜底。"
             )
+            tracks = list(auto.get("table_tracks") or [])
+            if tracks:
+                locked_n = sum(1 for r in tracks if r.get("locked") and not r.get("tentative"))
+                uncertain_n = sum(
+                    1 for r in tracks if not r.get("locked") and not r.get("tentative") and not r.get("occluded")
+                )
+                notes.append(
+                    f"牌桌记忆：已记住 {locked_n} 张桌面牌（锁定后不再重新识别、不会改牌名/改归属）"
+                    + (f"，另有 {uncertain_n} 张待确认" if uncertain_n else "")
+                    + "；新上桌的牌按轮转顺序推断是谁打的（庄家先出、逆时针），牌被吃碰杠拿走会自动换下一位。"
+                )
+            for fx in list(auto.get("auto_fixes") or [])[-2:]:
+                if isinstance(fx, dict) and fx.get("to"):
+                    notes.append(
+                        f"自动纠正：{fx.get('from') or '?'}→{fx.get('to')}（{fx.get('reason') or '规则校验'}）"
+                    )
         else:
             notes.append(
                 f"已记录公开动作 {len(records)} 条；未见牌 {unseen_total} 张；当前轮到 {state.get('current_player', '?')}。"

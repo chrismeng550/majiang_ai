@@ -427,12 +427,19 @@ class GlassesVision:
 
     # ------------------------------------------------------------------ 对外接口
     def analyze_frame(
-        self, frame: np.ndarray, rules: Mapping[str, Any], fast: bool = False
+        self,
+        frame: np.ndarray,
+        rules: Mapping[str, Any],
+        fast: bool = False,
+        known_boxes: Optional[Sequence[Sequence[float]]] = None,
     ) -> dict[str, Any]:
         """识别一帧：本家手牌 + 桌面可见牌（按区域）。
 
         ``fast=True`` 时跳过桌面牌的分类复核（只用检测标签），用于播放时识别线程跟不上、
         需要优先保证画面与结果新鲜的场景；手牌识别流程不受影响。
+
+        ``known_boxes``：牌桌记忆里已锁定的牌框（当前帧坐标）。与这些框重合的桌面牌
+        不再送分类复核（牌名/归属由记忆负责），只保留检测结果用于位置匹配，省分类耗时。
         """
         from .rules import get_tile_spec
 
@@ -524,7 +531,12 @@ class GlassesVision:
             })
         table_rows = _nms_rows(table_rows, TABLE_NMS_IOU)
         if not fast:
-            self._refine_table_rows(frame, table_rows, allowed)
+            if known_boxes:
+                known = [list(b[:4]) for b in known_boxes if b is not None and len(b) >= 4]
+                todo = [r for r in table_rows if not _box_in_known(r["box"], known)]
+            else:
+                todo = table_rows
+            self._refine_table_rows(frame, todo, allowed)
         table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         by_zone: dict[str, list[str]] = {}
         for row in table_rows:
@@ -603,6 +615,23 @@ class GlassesVision:
             if best_tile is not None and best_conf >= TABLE_CLS_MIN:
                 pending[i]["tile"] = best_tile
                 pending[i]["conf"] = round(best_conf, 3)
+
+
+def _box_in_known(box: Sequence[float], known: Sequence[Sequence[float]]) -> bool:
+    """检测框中心是否落在任一已知（已锁定）牌框内（略外扩）——同一张牌的重复检测。"""
+    if not known:
+        return False
+    bcx = (float(box[0]) + float(box[2])) / 2.0
+    bcy = (float(box[1]) + float(box[3])) / 2.0
+    bw = max(1.0, float(box[2]) - float(box[0]))
+    bh = max(1.0, float(box[3]) - float(box[1]))
+    for kb in known:
+        kw = max(1.0, float(kb[2]) - float(kb[0]))
+        kh = max(1.0, float(kb[3]) - float(kb[1]))
+        if (float(kb[0]) - 0.15 * kw <= bcx <= float(kb[2]) + 0.15 * kw
+                and float(kb[1]) - 0.15 * kh <= bcy <= float(kb[3]) + 0.15 * kh):
+            return True
+    return False
 
 
 def _nms_rows(rows: Sequence[dict[str, Any]], iou_thr: float) -> list[dict[str, Any]]:

@@ -282,6 +282,7 @@ def record_table_correction(
     vkey = video_key(p)
     saved = 0
     samples = 0
+    ids: list[int] = []
     with closing(connect(db)) as conn:
         for item in items:
             box = _parse_box(item.get("box"))
@@ -302,16 +303,18 @@ def record_table_correction(
                 crop_path = _save_crop(crops, vkey, t, tile, crop)
                 if crop_path:
                     samples += 1
-            conn.execute(
+            cur = conn.execute(
                 "INSERT INTO corrections (created_at, video_key, video_name, t, kind, zone, prev_zone,"
                 " bbox, predicted, corrected, crop_path, note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                 (_now(), vkey, p.name, float(t), kind, zone, prev_zone,
                  json.dumps(box, ensure_ascii=False) if box else "", pred, corrected,
                  crop_path, note),
             )
+            if cur.lastrowid is not None:
+                ids.append(int(cur.lastrowid))
             saved += 1
         conn.commit()
-    return {"saved": saved, "samples": samples, "video_key": vkey}
+    return {"saved": saved, "samples": samples, "video_key": vkey, "ids": ids}
 
 
 # ---------------------------------------------------------------------------
@@ -379,6 +382,7 @@ def apply_corrections_to_auto(
     learning_dir: Optional[str | Path] = None,
     hand_window: float = 2.5,
     table_window: float = 6.0,
+    include_table: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """把学习库中同一视频的纠正叠加到自动识别结果上（返回新字典，不修改入参）。
 
@@ -386,6 +390,8 @@ def apply_corrections_to_auto(
     - 桌面牌：取最近 ``table_window`` 秒内的单张纠正，按位置/牌名匹配后改牌名/归属，
       ``table_hide`` 删除误检；**只在当前帧真实检测到对应牌时才应用**，不会凭空补行，
       避免牌桌上已无牌时凭历史纠正复活出“幽灵牌”。
+    - ``include_table=False``：桌面牌已由 ``TableMemory`` 轨迹级纠正接管，不再叠加按时间窗的
+      桌面纠正（避免“纠正 6 秒后失效/又犯”）；手牌纠正仍按原逻辑生效。
     """
     info = {"hand": False, "table": 0, "applied": 0}
     if not isinstance(auto, Mapping) or not auto:
@@ -445,7 +451,9 @@ def apply_corrections_to_auto(
             out["hand_corrected"] = True
             info["hand"] = True
 
-    # 2) 桌面牌纠正
+    # 2) 桌面牌纠正（轨迹级纠正由 TableMemory 负责时跳过这一层）
+    if not include_table:
+        return out, info
     table_rows: list[dict[str, Any]] = [dict(r) for r in (out.get("table") or [])]
     used: set[int] = set()
     table_applied = 0
@@ -499,6 +507,59 @@ def apply_corrections_to_auto(
     if info["applied"]:
         out["user_corrections"] = info["applied"]
     return out, info
+
+
+def lookup_track_fix(
+    video_path: str | Path,
+    first_t: float,
+    first_box: Any,
+    learning_dir: Optional[str | Path] = None,
+    time_tol: float = 10.0,
+) -> Optional[dict[str, Any]]:
+    """按“首次出现时间 + 位置”查本视频已保存的桌面牌纠正，用于回放/跳转后恢复轨迹级纠正。
+
+    只匹配首次出现前后 ``time_tol`` 秒内、位置几乎重合的记录：纠正记录的 ``t`` 是用户点击的
+    时间，通常紧跟在牌出现之后；放宽到几十秒会把上一局/另一张牌的纠正误套到新牌上。
+    """
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return None
+    box = _parse_box(first_box)
+    if box is None:
+        return None
+    vkey = video_key(video_path)
+    bcx, bcy = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
+    bw, bh = max(1.0, box[2] - box[0]), max(1.0, box[3] - box[1])
+    try:
+        with closing(connect(db)) as conn:
+            rows = conn.execute(
+                "SELECT id, t, kind, zone, bbox, corrected FROM corrections"
+                " WHERE video_key = ? AND kind IN ('table','table_hide') AND t BETWEEN ? AND ?"
+                " ORDER BY id DESC",
+                (vkey, float(first_t) - float(time_tol), float(first_t) + float(time_tol)),
+            ).fetchall()
+    except Exception:
+        return None
+    best: Optional[sqlite3.Row] = None
+    best_d = 1e9
+    for r in rows:
+        rb = _parse_box(r["bbox"])
+        if rb is None:
+            continue
+        rcx, rcy = (rb[0] + rb[2]) / 2.0, (rb[1] + rb[3]) / 2.0
+        if abs(rcx - bcx) <= 0.6 * bw and abs(rcy - bcy) <= 0.6 * bh:
+            dist = abs(rcx - bcx) / bw + abs(rcy - bcy) / bh + abs(float(r["t"]) - float(first_t)) * 0.01
+            if dist < best_d:
+                best, best_d = r, dist
+    if best is None:
+        return None
+    return {
+        "id": int(best["id"]),
+        "tile": str(best["corrected"] or ""),
+        "zone": str(best["zone"] or ""),
+        "hide": str(best["kind"]) == "table_hide",
+    }
 
 
 # ---------------------------------------------------------------------------
