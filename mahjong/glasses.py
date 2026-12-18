@@ -546,6 +546,8 @@ def build_glasses_view(
             "auto_t": auto.get("t"),
             "last_t": auto.get("last_t"),
             "n_dets": auto.get("n_dets"),
+            "frame_w": auto.get("frame_w"),
+            "frame_h": auto.get("frame_h"),
             "stale_s": float(auto.get("stale_s") or 0.0),
             "fresh": bool(auto.get("fresh", True)),
             "fast": bool(auto.get("fast")),

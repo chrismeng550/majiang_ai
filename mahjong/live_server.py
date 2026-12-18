@@ -44,8 +44,11 @@ from .learning import (
     add_mark,
     apply_corrections_to_auto,
     apply_exemplar_overrides,
+    clear_corrections,
+    delete_correction,
     delete_mark,
     learning_summary,
+    list_corrections,
     load_mark_events,
     record_hand_correction,
     record_table_correction,
@@ -718,6 +721,18 @@ def _make_handler(server: LiveServer):
                 self._send_json({"rulesets": options})
                 return
             if parts[0] == "api" and len(parts) >= 3 and parts[1] == "glasses":
+                if len(parts) >= 4 and parts[3] == "corrections":
+                    record = server.get_session(parts[2])
+                    if record is None:
+                        self._send_json({"error": "会话不存在"}, status=404)
+                    else:
+                        self._send_json({
+                            "ok": True,
+                            "corrections": list_corrections(
+                                record.video_path, learning_dir=record.learning_dir
+                            ),
+                        })
+                    return
                 self._serve_glasses_api(parts[2], qs)
                 return
             if parts[0] == "live" and len(parts) >= 2:
@@ -1060,6 +1075,33 @@ def _make_handler(server: LiveServer):
                             target.tile, learning_dir=record.learning_dir,
                         )
                     message = f"已删除标记并同步学习库：{target.player} {target.action_label} {target.tile or ''}".strip()
+                elif action == "correction_delete":
+                    # 撤销单条纠正（含样本图）：清掉脏数据，立即从后续识别结果中消失
+                    try:
+                        cid = int(payload.get("id"))
+                    except (TypeError, ValueError):
+                        raise ValueError("缺少有效的纠正记录 id")
+                    removed = delete_correction(cid, learning_dir=record.learning_dir)
+                    if not removed:
+                        raise ValueError("未找到该纠正记录（可能已被删除）")
+                    message = f"已撤销纠正记录 #{cid}（含样本），后续识别不再应用"
+                elif action == "correction_clear":
+                    # 清空纠正记录：kinds 可指定只清某几类（如 table/table_hide），None 为全部
+                    kinds_raw = payload.get("kinds")
+                    kinds = None
+                    if kinds_raw is not None:
+                        if not isinstance(kinds_raw, list):
+                            raise ValueError("kinds 必须是列表")
+                        kinds = [str(k) for k in kinds_raw]
+                    allowed_kinds = {"hand", "hand_tile", "table", "table_hide"}
+                    if kinds and any(k not in allowed_kinds for k in kinds):
+                        raise ValueError("kinds 含未知类型")
+                    removed = clear_corrections(
+                        record.video_path, learning_dir=record.learning_dir, kinds=kinds
+                    )
+                    message = f"已清空 {removed} 条纠正记录（含样本），后续识别不再应用"
+                    if not kinds:
+                        record.manual_override = False
                 elif action == "auto":
                     if not server.enable_auto(session_id):
                         self._send_json({"error": "会话不存在"}, status=404)

@@ -384,7 +384,8 @@ def apply_corrections_to_auto(
 
     - 手牌：取最近 ``hand_window`` 秒内的整手纠正，替换手牌序列；
     - 桌面牌：取最近 ``table_window`` 秒内的单张纠正，按位置/牌名匹配后改牌名/归属，
-      ``table_hide`` 删除误检；如果当前帧没检测到该牌但纠正里带位置，则补上一行。
+      ``table_hide`` 删除误检；**只在当前帧真实检测到对应牌时才应用**，不会凭空补行，
+      避免牌桌上已无牌时凭历史纠正复活出“幽灵牌”。
     """
     info = {"hand": False, "table": 0, "applied": 0}
     if not isinstance(auto, Mapping) or not auto:
@@ -478,20 +479,13 @@ def apply_corrections_to_auto(
                 changed = True
             if changed:
                 trow["corrected"] = True
+                # 带上纠正记录 id，供 HUD 对“已纠正”的牌直接撤销（真正删除记录）
+                trow["correction_id"] = int(r["id"])
                 used.add(idx)
                 table_applied += 1
-        elif corrected and zone and (allowed is None or corrected in allowed):
-            row_dict: dict[str, Any] = {
-                "tile": corrected,
-                "zone": zone,
-                "conf": 0.0,
-                "box": list(cbox) if cbox else None,
-                "corrected": True,
-                "user_added": True,
-            }
-            table_rows.append(row_dict)
-            used.add(len(table_rows) - 1)
-            table_applied += 1
+        # 注意：这里刻意不做“当前帧没检测到就凭空补一行”。
+        # 补行会在牌桌上已无牌、或画面已切换时凭历史纠正复活出“幽灵牌”，
+        # 这正是用户看到的“没人打牌却识别了以前的脏数据”。纠正只作用于当前帧真实检测到的牌。
     if table_applied:
         table_rows = [row for row in table_rows if not row.get("_hidden")]
         by_zone: dict[str, list[str]] = {}
@@ -840,3 +834,105 @@ def learning_summary(
         "samples": int(c["s"] or 0),
         "marks": int(m["n"] or 0),
     }
+
+
+# ---------------------------------------------------------------------------
+# 纠正记录管理（查看 / 单条撤销 / 清空）
+# ---------------------------------------------------------------------------
+
+_KIND_LABELS = {
+    "hand": "本家手牌（整手）",
+    "hand_tile": "本家手牌（单张样本）",
+    "table": "桌面牌改名/归属",
+    "table_hide": "忽略误检",
+}
+
+
+def list_corrections(
+    video_path: str | Path,
+    learning_dir: Optional[str | Path] = None,
+) -> list[dict[str, Any]]:
+    """列出本视频已保存的全部纠正记录（按时间、id 排序），供 HUD 查看/撤销。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return []
+    vkey = video_key(video_path)
+    with closing(connect(db)) as conn:
+        rows = conn.execute(
+            "SELECT id, created_at, t, kind, zone, prev_zone, bbox, predicted, corrected, crop_path, note"
+            " FROM corrections WHERE video_key = ? ORDER BY t, id",
+            (vkey,),
+        ).fetchall()
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        item = dict(r)
+        item["kind_label"] = _KIND_LABELS.get(str(item.get("kind") or ""), str(item.get("kind") or ""))
+        out.append(item)
+    return out
+
+
+def _delete_crop(crop_path: Any) -> None:
+    """删除纠正记录对应的样本裁剪图（仅删除 learning 目录下的文件）。"""
+    if not crop_path:
+        return
+    try:
+        path = Path(str(crop_path))
+        # 只删学习库 crops 目录下的文件，避免误删任意路径
+        if "crops" in path.parts and path.is_file():
+            path.unlink()
+    except Exception:
+        pass
+
+
+def delete_correction(
+    correction_id: int,
+    learning_dir: Optional[str | Path] = None,
+) -> int:
+    """按 id 删除单条纠正记录（含样本图），返回删除条数。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return 0
+    with closing(connect(db)) as conn:
+        row = conn.execute(
+            "SELECT crop_path FROM corrections WHERE id = ?", (int(correction_id),)
+        ).fetchone()
+        if row is None:
+            return 0
+        _delete_crop(row["crop_path"])
+        conn.execute("DELETE FROM corrections WHERE id = ?", (int(correction_id),))
+        conn.commit()
+        return 1
+
+
+def clear_corrections(
+    video_path: str | Path,
+    learning_dir: Optional[str | Path] = None,
+    kinds: Optional[Sequence[str]] = None,
+) -> int:
+    """清空本视频的纠正记录（含样本图）。``kinds`` 指定只清某几类，None 表示全部。
+
+    ``kinds`` 传 ``("table", "table_hide")`` 可只清桌面牌相关纠正，保留手牌。
+    """
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return 0
+    vkey = video_key(video_path)
+    with closing(connect(db)) as conn:
+        if kinds:
+            placeholders = ",".join("?" for _ in kinds)
+            sql = f"SELECT id, crop_path FROM corrections WHERE video_key = ? AND kind IN ({placeholders})"
+            params: tuple[Any, ...] = (vkey, *[str(k) for k in kinds])
+            sql_del = f"DELETE FROM corrections WHERE video_key = ? AND kind IN ({placeholders})"
+        else:
+            sql = "SELECT id, crop_path FROM corrections WHERE video_key = ?"
+            params = (vkey,)
+            sql_del = "DELETE FROM corrections WHERE video_key = ?"
+        rows = conn.execute(sql, params).fetchall()
+        for row in rows:
+            _delete_crop(row["crop_path"])
+        conn.execute(sql_del, params)
+        conn.commit()
+        return len(rows)

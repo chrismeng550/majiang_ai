@@ -393,13 +393,21 @@ def test_glasses_payload_shows_slightly_stale_auto_result(tmp_path):
             "ok": True, "t": 1.0, "bucket": 1, "fast": True,
             "hand": [{"tile": "1筒", "conf": 0.9, "box": [0.0, 0.0, 10.0, 10.0]}],
             "hand_tiles": ["1筒"], "hand_conf": 0.9,
-            "table": [], "table_by_zone": {}, "n_dets": 1,
+            "table": [{"tile": "5万", "zone": "对家", "conf": 0.8, "box": [20.0, 30.0, 40.0, 50.0]}],
+            "table_by_zone": {"对家": ["5万"]}, "n_dets": 2,
+            "frame_w": 1920, "frame_h": 1080,
         }
         with urllib.request.urlopen(f"{base}/api/glasses/{sid}?t=4.5", timeout=20) as response:
             view = json.loads(response.read().decode("utf-8"))
         assert view["phase"] == PLAYING
         assert view["own_hand"] == ["1筒"]
         assert view["recognition"]["auto"] is True
+        # 学习模式画框所需的数据：原图宽高 + 带 box 的手牌/桌面牌行
+        assert view["recognition"]["frame_w"] == 1920
+        assert view["recognition"]["frame_h"] == 1080
+        assert view["own_hand_rows"][0]["box"] == [0.0, 0.0, 10.0, 10.0]
+        assert view["table_tiles"][0]["box"] == [20.0, 30.0, 40.0, 50.0]
+        assert view["table_tiles"][0]["zone"] == "对家"
         assert view["recognition"]["stale_s"] == pytest.approx(3.5, abs=0.01)
         assert view["recognition"]["fresh"] is False
         assert view["recognition"]["fast"] is True
@@ -436,5 +444,75 @@ def test_opening_glasses_page_enables_auto_for_legacy_session(tmp_path):
         assert rec.auto_enabled is True
         assert rec.auto_status in ("warming", "running")
         assert rec.auto_thread is not None
+    finally:
+        server.stop()
+
+
+def test_learn_mode_correction_loop_applies_to_auto(tmp_path):
+    """学习模式闭环：点框纠正（POST /hand、/correct）写入学习库后，同视频同帧的自动识别结果自动应用纠正。"""
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    _make_tiny_video(uploads / "tiny.mp4", frames=120, fps=10.0)
+    server = LiveServer("127.0.0.1", 0, uploads_dir=uploads, games_dir=tmp_path / "games")
+    base = server.base_url
+
+    def post(path, data):
+        req = urllib.request.Request(
+            base + path, data=json.dumps(data).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as response:
+                return response.status, json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read().decode("utf-8"))
+
+    def fetch(path):
+        with urllib.request.urlopen(base + path, timeout=10) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    try:
+        sid = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=11.0, auto_enabled=False,
+        )
+        rec = server.get_session(sid)
+        rec.auto_enabled = True
+        rec.auto_status = "running"
+        # 模拟自动识别 t=2.0：手牌识别错一张（5万，实际 6万），桌面牌归属错（对家，实际下家）
+        rec.auto_result = {
+            "ok": True, "t": 2.0, "bucket": 2, "fast": False,
+            "hand": [{"tile": "5万", "conf": 0.7, "box": [0.0, 0.0, 10.0, 10.0]}],
+            "hand_tiles": ["5万"], "hand_conf": 0.7,
+            "table": [{"tile": "9筒", "zone": "对家", "conf": 0.8, "box": [20.0, 30.0, 40.0, 50.0]}],
+            "table_by_zone": {"对家": ["9筒"]}, "n_dets": 2,
+            "frame_w": 1920, "frame_h": 1080,
+        }
+
+        # 用户在画面上点手牌框纠正：5万 → 6万（remember 写入学习库）
+        status, res = post(f"/api/glasses/{sid}/hand", {"t": 2.0, "tiles": "6万", "remember": True})
+        assert status == 200
+        assert "学习库" in res["message"]
+
+        # 用户点桌面牌框纠正：牌名 9筒 → 8筒，归属 对家 → 下家
+        status, res = post(f"/api/glasses/{sid}/correct", {"t": 2.0, "table": [{
+            "box": [20.0, 30.0, 40.0, 50.0], "predicted": "9筒", "prev_zone": "对家",
+            "tile": "8筒", "zone": "下家", "delete": False,
+        }]})
+        assert status == 200
+        assert "学习库" in res["message"]
+
+        # 清除会话内的手动覆盖，模拟“下次打开会话”——纠正应从学习库自动应用到识别结果
+        rec.manual_override = False
+        rec.auto_result["hand_tiles"] = ["5万"]
+        rec.auto_result["hand"][0]["tile"] = "5万"
+        rec.auto_result["table"][0]["tile"] = "9筒"
+        rec.auto_result["table"][0]["zone"] = "对家"
+
+        view = fetch(f"/api/glasses/{sid}?t=2.0")
+        assert view["own_hand"] == ["6万"], view["own_hand"]
+        assert view["table_tiles"][0]["tile"] == "8筒"
+        assert view["table_tiles"][0]["zone"] == "下家"
+        assert view["recognition"]["user_corrections"] >= 1
+        assert view["recognition"]["learning_total"] >= 1
     finally:
         server.stop()

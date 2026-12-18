@@ -277,6 +277,8 @@ def test_vision_auto_analyze_frame_with_mocked_models(monkeypatch, hainan_rules)
     monkeypatch.setattr(engine, "_classify_tensors", fake_classify)
     frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
     res = engine.analyze_frame(frame, hainan_rules)
+    # 原图宽高随结果透出，供 HUD 把检测框映射到 contain 显示的画面
+    assert res["frame_w"] == 1920 and res["frame_h"] == 1080
     # 手牌：单个候选框，分类器给 5万 0.95（首轮置信度够高，不再追加翻转复核）
     assert res["hand_tiles"] == ["5万"]
     assert res["hand_conf"] == pytest.approx(0.95, abs=0.01)

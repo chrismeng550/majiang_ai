@@ -232,6 +232,33 @@ button,select,input{font-family:inherit}
 .corner.bl{left:10px;bottom:10px;border-right:0;border-top:0}
 .corner.br{right:10px;bottom:10px;border-left:0;border-top:0}
 .hud-layer{position:absolute;inset:0;pointer-events:none;z-index:15}
+/* 学习模式：识别框叠加层 */
+#recog-layer{position:absolute;inset:0;pointer-events:none;z-index:14}
+.recog-box{position:absolute;pointer-events:auto;cursor:pointer;border:2px solid var(--accent);
+  border-radius:5px;background:rgba(94,234,212,.08);transition:background .15s,border-color .15s}
+.recog-box:hover{background:rgba(94,234,212,.28);border-color:#fff}
+.recog-box.hand{border-color:var(--accent2);background:rgba(251,191,36,.08)}
+.recog-box.hand:hover{background:rgba(251,191,36,.3)}
+.recog-box.corrected{border-color:var(--ok);background:rgba(52,211,153,.14)}
+.recog-box .lbl{position:absolute;left:-2px;top:-17px;white-space:nowrap;font-size:11px;font-weight:800;
+  padding:1px 5px;border-radius:4px;background:var(--accent);color:#04231f;line-height:1.4}
+.recog-box.hand .lbl{background:var(--accent2);color:#3b2600}
+.recog-box.corrected .lbl{background:var(--ok);color:#04231f}
+.recog-box .lbl small{font-weight:500;opacity:.8}
+.learn-tip{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:16;pointer-events:none;
+  background:rgba(5,10,20,.88);border:1px solid var(--accent);border-radius:8px;padding:5px 12px;
+  font-size:12px;color:#d7f9f1;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.learn-tip.hidden{display:none}
+.learn-card{position:fixed;z-index:60;width:250px;background:var(--panel-solid);border:1px solid var(--accent);
+  border-radius:10px;padding:10px 12px;box-shadow:0 12px 40px rgba(0,0,0,.6);font-size:12px}
+.learn-card.hidden{display:none}
+.learn-card h4{margin:0 0 7px;font-size:13px;color:#d7f9f1}
+.learn-card .lc-row{display:flex;align-items:center;gap:6px;margin:5px 0}
+.learn-card .lc-row label{width:44px;color:var(--muted);font-size:11px;flex:0 0 44px}
+.learn-card select{flex:1;min-width:0}
+.learn-card .lc-btns{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.learn-card .lc-btns button{flex:1;justify-content:center}
+.learn-card .lc-msg{font-size:11px;color:#fcd34d;margin-top:6px;min-height:14px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;
   backdrop-filter:blur(7px);box-shadow:0 6px 26px rgba(0,0,0,.35)}
 .panel-title{font-size:12px;font-weight:800;color:#d7f9f1;display:flex;justify-content:space-between;
@@ -253,7 +280,14 @@ button,select,input{font-family:inherit}
 .cell.rem-low .rn{color:#b45309}
 .cell.rem-full .rn{color:#0f766e}
 #hud-panel{position:absolute;right:12px;top:12px;bottom:96px;width:332px;padding:10px 12px;overflow:auto;pointer-events:auto;
-  display:flex;flex-direction:column;gap:8px}
+  display:flex;flex-direction:column;gap:8px;
+  min-width:200px;min-height:160px;resize:both;
+  background:rgba(9,15,28,var(--hud-alpha,.55));backdrop-filter:none;box-shadow:0 4px 20px rgba(0,0,0,.45)}
+#hud-panel.hud-dragging{user-select:none;opacity:.85;box-shadow:0 10px 34px rgba(0,0,0,.6)}
+.hud-drag{cursor:move;user-select:none;touch-action:none}
+.hud-tools{display:flex;align-items:center;gap:5px;margin-left:auto}
+.hud-tools input[type=range]{width:58px;min-width:58px;accent-color:var(--accent)}
+.hud-tools button{padding:2px 7px;font-size:11px;min-width:24px;justify-content:center}
 .sec{border-top:1px dashed rgba(148,163,184,.2);padding-top:7px}
 .sec:first-of-type{border-top:0;padding-top:0}
 .sec-t{font-size:11px;color:#a5f3e5;font-weight:700;margin-bottom:5px;letter-spacing:.4px}
@@ -347,6 +381,15 @@ button.danger:hover{border-color:#fb7185;color:#fff}
   border:1px solid rgba(148,163,184,.18);border-radius:6px;padding:4px 6px}
 .corr-row select{background:#0d1526;color:var(--text);border:1px solid #26365a;border-radius:6px;padding:3px 5px;font-size:11px}
 .corr-row .muted{font-size:10px}
+.corr-manage{margin-top:10px;border-top:1px dashed rgba(148,163,184,.2);padding-top:10px}
+.cm-list{max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.cm-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11.5px;background:rgba(15,23,42,.55);
+  border:1px solid rgba(148,163,184,.18);border-radius:6px;padding:5px 8px}
+.cm-row .cm-t{color:var(--accent2);font-variant-numeric:tabular-nums;font-weight:700}
+.cm-row .cm-kind{color:var(--muted);font-size:10.5px}
+.cm-row .cm-val{color:#dbeafe}
+.cm-row .cm-del{margin-left:auto}
+.cm-empty{color:var(--muted);font-size:11px;padding:6px 0}
 .hidden-hud .hud-layer{display:none}
 body.clean #counter-panel, body.clean #hud-panel{display:none}
 body.clean .hud-bottom{left:16px;right:16px}
@@ -379,7 +422,9 @@ body.clean .hud-bottom{left:16px;right:16px}
 
 <div class="stage" id="stage">
   <img id="screen" alt="第一视角画面">
+  <div id="recog-layer"></div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="learn-tip hidden" id="learn-tip">学习模式：点画面上的识别框即可纠正，系统会自动记住</div>
   <div class="hud-layer" id="hud-layer">
     <aside class="panel" id="counter-panel">
       <div class="panel-title">记牌器 <span id="counter-sub">剩余张数 = 总张数 − 已见牌</span></div>
@@ -387,7 +432,13 @@ body.clean .hud-bottom{left:16px;right:16px}
     </aside>
 
     <aside class="panel" id="hud-panel">
-      <div class="panel-title">眼镜提示 <span id="phase-chip">等待开局</span></div>
+      <div class="panel-title hud-drag" id="hud-drag" title="拖动标题栏移动面板；右下角可拉伸大小">
+        <span>眼镜提示 <span id="phase-chip">等待开局</span></span>
+        <span class="hud-tools">
+          <input type="range" id="hud-alpha" min="10" max="95" value="55" title="面板透明度（越小越透明，越能看到后面的牌）">
+          <button type="button" id="hud-reset" title="恢复面板默认位置/大小/透明度">↺</button>
+        </span>
+      </div>
       <div class="phase-banner waiting" id="phase-banner"><b>等待开局</b>当前时间点还没有录入牌面事件</div>
       <div class="sec">
         <div class="sec-t">本家手牌（自动识别 / 手动修正）</div>
@@ -438,6 +489,7 @@ body.clean .hud-bottom{left:16px;right:16px}
   <label class="ck"><input type="checkbox" id="hud-toggle" checked> HUD</label>
   <label class="ck"><input type="checkbox" id="panel-toggle" checked> 侧栏</label>
   <button id="btn-fullscreen" title="全屏显示（F 键切换，Esc 退出）">⛶ 全屏</button>
+  <button id="btn-learn" class="warn" title="识别到牌自动暂停，点画面上的框直接纠正并写入学习库">🎓 学习模式：关</button>
   <button id="btn-entry" class="warn">✎ 录入 / 纠错</button>
   <a class="btn" href="/">⟵ 选择玩法</a>
 </footer>
@@ -497,18 +549,41 @@ body.clean .hud-bottom{left:16px;right:16px}
           <div class="hint">保存后当前会话立即覆盖自动结果；勾选“记住这次纠正”会写入本视频学习库，以后同一视频自动按正确手牌显示；改错的牌面裁剪图会作为样本帮助后续帧纠错。点“清空”恢复自动识别。</div>
         </div>
         <div class="box">
-          <div class="box-t">桌面牌纠错（认错的牌改牌名/归属；桌面上没打的牌点“删除”；保存/删除后立即生效并记住）</div>
+          <div class="box-t">桌面牌纠错（认错的牌改牌名/归属；已纠正的点“撤销纠正”真正删除记录，未纠正的误检点“忽略此牌”）</div>
           <div id="table-corr-list" class="corr-list"><span class="muted">当前画面暂无自动识别的桌面牌（可先播放/暂停到有牌的画面，再点【录入】）</span></div>
           <div class="row" style="margin-top:8px">
             <button id="btn-save-table-corr" class="primary">保存桌面牌纠错并学习</button>
-            <button id="btn-delete-all-table" class="danger" title="把本帧自动识别到的桌面牌全部删掉（写入学习库，本帧及随后数秒不再显示）">本帧全部删除</button>
+            <button id="btn-delete-all-table" class="danger" title="把本帧自动识别到的桌面牌全部忽略（写入忽略记录，本帧及随后数秒不再显示）">本帧全部忽略</button>
             <span id="corr-msg"></span>
           </div>
-          <div class="hint">提示：如果只是想准确记录“谁打了什么、打了几张”，推荐用左侧 **⚡ 顺序标记** 页签——标记后自动识别的桌面牌会自动隐藏、记牌器也按你的标记计算，不需要在这里一张张删除。这里的删除/改名用于纠错自动识别本身（会写入学习库，本帧及随后数秒同位置不再显示）。改牌名（如 南风→北风）或改归属玩家后点“保存桌面牌纠错并学习”：以后同一视频自动按纠正显示，改过牌名的牌面截图会作为样本继续纠正后续帧的相似牌。</div>
+          <div class="hint">提示：如果只是想准确记录“谁打了什么、打了几张”，推荐用左侧 **⚡ 顺序标记** 页签——标记后自动识别的桌面牌会自动隐藏、记牌器也按你的标记计算。<b>“撤销纠正”会真正删除这条纠正记录、恢复自动识别</b>（你要删掉的旧纠正用这个）；<b>“忽略此牌”</b>是让当前帧这张误检牌不再显示（写入忽略记录）。改牌名/归属后点“保存桌面牌纠错并学习”即写入学习库。如果你之前反复纠正、积累了很多脏记录，用下方“已保存的纠正记录”逐条撤销或按类型清空。</div>
         </div>
+      </div>
+      <div class="box corr-manage">
+        <div class="box-t">已保存的纠正记录（本视频所有纠正；撤销后不再应用，可清除反复纠正造成的脏数据）</div>
+        <div class="cm-list" id="cm-list"><span class="cm-empty">加载中…</span></div>
+        <div class="row" style="margin-top:6px">
+          <button id="btn-cm-refresh">刷新列表</button>
+          <button id="btn-cm-clear-table" class="danger">清空桌面牌纠正</button>
+          <button id="btn-cm-clear-all" class="danger">清空全部纠正</button>
+          <span id="cm-msg" style="font-size:11px;color:#fcd34d"></span>
+        </div>
+        <div class="hint">纠正只作用于当前帧真实检测到的牌，不会凭空补出“幽灵牌”（牌桌上没牌时不再显示旧纠正）。如果你之前反复纠正同一张牌积累了多条记录，可在上面逐条撤销，或按类型清空。清空后立即生效，不影响本视频的“顺序标记”。</div>
       </div>
     </section>
   </div>
+</div>
+
+<div class="learn-card hidden" id="learn-card">
+  <h4 id="lc-title">纠正识别结果</h4>
+  <div class="lc-row"><label>牌名</label><select id="lc-tile"></select></div>
+  <div class="lc-row"><label>归属</label><select id="lc-zone"></select></div>
+  <div class="lc-btns">
+    <button type="button" id="lc-save" class="primary">更正并记住</button>
+    <button type="button" id="lc-delete" class="danger">忽略误检</button>
+    <button type="button" id="lc-cancel">取消</button>
+  </div>
+  <div class="lc-msg" id="lc-msg"></div>
 </div>
 
 <script>
@@ -546,6 +621,10 @@ body.clean .hud-bottom{left:16px;right:16px}
   var T = START, playing = false, speed = 1.0, lastTs = performance.now(), lastPollTs = 0;
   var lastToast = '', pollBusy = false, seekDragging = false, lastView = null;
   var pollAgain = false;
+  // 学习模式：识别到牌自动暂停 + 点击识别框直接纠正（写入学习库）
+  var learnMode = false, learnPauseT = null, learnCardSel = null, learnLock = false;
+  // 眼镜提示面板：可拖拽 / 拉伸 / 调透明度，位置与透明度存 localStorage
+  var HUD_LAYOUT_KEY = 'mahjong_hud_layout_v1';
 
   function $(id){ return document.getElementById(id); }
   function esc(s){
@@ -755,6 +834,151 @@ body.clean .hud-bottom{left:16px;right:16px}
     }).join('');
   }
 
+  // ---------------- 学习模式：画面识别框 + 点击纠正 ----------------
+  // 把原图坐标的检测框映射到 contain 显示的画面上，返回 {left,top,width,height} 像素
+  function boxToScreen(box, fw, fh){
+    var stage = $('stage'), im = img;
+    var cw = stage.clientWidth, ch = stage.clientHeight;
+    var nw = im.naturalWidth || fw, nh = im.naturalHeight || fh;
+    if (!nw || !nh || !fw || !fh || !box || box.length < 4) return null;
+    var sc = Math.min(cw / nw, ch / nh);
+    var dw = nw * sc, dh = nh * sc;
+    var ox = (cw - dw) / 2, oy = (ch - dh) / 2;
+    // 检测框是原图(fw×fh)坐标；画面内容按 natural 尺寸 contain，比例一致
+    var rx = fw / nw, ry = fh / nh;
+    return {
+      left: ox + (box[0] / rx) * sc,
+      top: oy + (box[1] / ry) * sc,
+      width: ((box[2] - box[0]) / rx) * sc,
+      height: ((box[3] - box[1]) / ry) * sc
+    };
+  }
+
+  function renderLearnBoxes(data){
+    var layer = $('recog-layer');
+    if (!layer) return;
+    if (!learnMode || !data || !data.recognition || !data.recognition.auto){
+      layer.innerHTML = '';
+      return;
+    }
+    var fw = data.recognition.frame_w, fh = data.recognition.frame_h;
+    var handRows = data.own_hand_rows || [];
+    var tableRows = data.table_tiles || [];
+    var html = '';
+    function addBox(row, kind, idx){
+      var r = boxToScreen(row.box, fw, fh);
+      if (!r || r.width < 2 || r.height < 2) return;
+      var corrected = row.corrected ? ' corrected' : '';
+      var label = esc(row.tile || '?') + (row.zone && kind === 'table' ? ' <small>·' + esc(row.zone) + '</small>' : '');
+      html += '<div class="recog-box ' + kind + corrected + '" data-kind="' + kind + '" data-idx="' + idx + '"' +
+        ' style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) + 'px;width:' + r.width.toFixed(1) +
+        'px;height:' + r.height.toFixed(1) + 'px" title="点击纠正这张牌">' +
+        '<span class="lbl">' + label + '</span></div>';
+    }
+    handRows.forEach(function(row, i){ addBox(row, 'hand', i); });
+    tableRows.forEach(function(row, i){ addBox(row, 'table', i); });
+    layer.innerHTML = html;
+  }
+
+  // 识别到新牌面（画面稳定）时自动暂停，方便用户逐张纠正
+  function maybeLearnPause(data){
+    if (!learnMode || !playing || learnLock) return;
+    var rec = data.recognition || {};
+    if (!rec.auto || rec.auto_t == null || rec.fresh !== true) return;
+    var hasFace = (data.own_hand || []).length > 0 || (data.table_tiles || []).length > 0;
+    if (!hasFace) return;
+    // 同一帧只暂停一次；每次暂停后需要用户手动继续（learnLock 由 setPlaying(true) 解除）
+    if (learnPauseT != null && Math.abs(Number(rec.auto_t) - learnPauseT) < 0.6) return;
+    learnPauseT = Number(rec.auto_t);
+    setPlaying(false);
+    var tip = $('learn-tip');
+    if (tip){
+      tip.textContent = '已暂停在 t=' + Number(rec.auto_t).toFixed(1) + 's：点画面上的识别框纠正，或点播放继续';
+      tip.classList.remove('hidden');
+    }
+  }
+
+  function fillLearnSelect(sel, values, current){
+    sel.innerHTML = values.map(function(v){
+      return '<option value="' + esc(v) + '"' + (v === current ? ' selected' : '') + '>' + esc(v) + '</option>';
+    }).join('');
+  }
+
+  function openLearnCard(kind, idx, ev){
+    var data = lastView;
+    if (!data) return;
+    var rows = kind === 'hand' ? (data.own_hand_rows || []) : (data.table_tiles || []);
+    var row = rows[idx];
+    if (!row) return;
+    learnCardSel = {kind: kind, idx: idx, row: row};
+    var card = $('learn-card');
+    $('lc-title').textContent = '纠正识别 · ' + (kind === 'hand' ? '本家手牌' : '桌面牌') +
+      '（原识别：' + (row.tile || '?') + '）';
+    fillLearnSelect($('lc-tile'), TILES, row.tile);
+    var zoneSel = $('lc-zone');
+    zoneSel.parentElement.style.display = kind === 'table' ? '' : 'none';
+    if (kind === 'table') fillLearnSelect(zoneSel, PLAYERS, row.zone || '我');
+    $('lc-msg').textContent = '';
+    var x = Math.min(Math.max(8, ev.clientX || 80), window.innerWidth - 266);
+    var y = Math.min(Math.max(56, ev.clientY || 120), window.innerHeight - 240);
+    card.style.left = x + 'px';
+    card.style.top = y + 'px';
+    card.classList.remove('hidden');
+  }
+
+  function closeLearnCard(){
+    $('learn-card').classList.add('hidden');
+    learnCardSel = null;
+  }
+
+  function postLearnCorrection(payload){
+    return fetch('/api/glasses/' + SID + '/' + payload.action, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload.body)
+    }).then(function(res){ return res.json().then(function(j){ return {ok: res.ok, data: j}; }); });
+  }
+
+  function saveLearnCorrection(deleteMode){
+    if (!learnCardSel || learnLock) return;
+    var sel = learnCardSel, row = sel.row;
+    var tile = $('lc-tile').value;
+    var zone = $('lc-zone').value;
+    var body = {t: tStamp()};
+    learnLock = true;
+    $('lc-msg').textContent = '保存中…';
+    var req;
+    if (sel.kind === 'hand'){
+      // 手牌接口按整手提交：复制当前手牌，替换被点的那张
+      var tiles = (lastView && lastView.own_hand ? lastView.own_hand.slice() : []);
+      while (tiles.length <= sel.idx) tiles.push('');
+      tiles[sel.idx] = deleteMode ? '' : tile;
+      tiles = tiles.filter(function(x){ return x; });
+      req = postLearnCorrection({action: 'hand', body: {t: tStamp(), tiles: tiles.join(' '), remember: !deleteMode}});
+    } else {
+      req = postLearnCorrection({action: 'correct', body: {
+        t: tStamp(),
+        table: [{box: row.box, predicted: row.tile, prev_zone: row.zone, tile: deleteMode ? '' : tile,
+                 zone: zone || row.zone || '我', delete: !!deleteMode}]
+      }});
+    }
+    req.then(function(out){
+      if (!out.ok || out.data.error){ $('lc-msg').textContent = out.data.error || '保存失败'; return; }
+      $('lc-msg').textContent = out.data.message || '已记住';
+      closeLearnCard();
+      poll();
+    }).catch(function(e){ $('lc-msg').textContent = '保存失败：' + e; })
+      .then(function(){ learnLock = false; });
+  }
+
+  function setLearnMode(on){
+    learnMode = !!on;
+    $('btn-learn').textContent = '🎓 学习模式：' + (learnMode ? '开' : '关');
+    $('btn-learn').style.background = learnMode ? 'linear-gradient(135deg,#0d9488,#0284c7)' : '';
+    $('learn-tip').classList.toggle('hidden', !learnMode);
+    if (!learnMode){ $('recog-layer').innerHTML = ''; closeLearnCard(); learnPauseT = null; }
+    else poll();
+  }
+
   function render(data){
     lastView = data;
     var rule = data.rule || {};
@@ -831,6 +1055,8 @@ body.clean .hud-bottom{left:16px;right:16px}
       lastToast = latest;
       toast.textContent = '最新：' + latest;
     }
+    renderLearnBoxes(data);
+    maybeLearnPause(data);
   }
 
   // ---------------- 标记与纠错抽屉 ----------------
@@ -993,14 +1219,63 @@ body.clean .hud-bottom{left:16px;right:16px}
       var optsZ = PLAYERS.map(function(p){
         return '<option value="' + esc(p) + '"' + (p === r.zone ? ' selected' : '') + '>' + esc(p) + '</option>';
       }).join('');
+      // 已纠正的牌：显示“撤销纠正”并带 correction_id，点击真正删除记录；未纠正的牌：显示“忽略此牌”
+      var isCorr = r.corrected && r.correction_id;
+      var delBtn = isCorr
+        ? '<button type="button" class="mini danger corr-undo-btn" data-id="' + esc(r.correction_id) +
+          '" title="真正删除这条纠正记录，恢复自动识别">撤销纠正</button>'
+        : '<button type="button" class="mini danger corr-del-btn" data-idx="' + i +
+          '" title="忽略当前帧这张误检牌（写入忽略记录）">忽略此牌</button>';
       return '<div class="corr-row" data-idx="' + i + '">' +
         '<span class="muted">#' + (i + 1) + '</span>' +
         '<select class="corr-tile" title="牌名">' + optsT + '</select>' +
         '<select class="corr-zone" title="归属玩家（谁打的）">' + optsZ + '</select>' +
-        '<button type="button" class="mini danger corr-del-btn" data-idx="' + i + '">删除</button>' +
+        delBtn +
         '<span class="muted">' + (r.corrected ? '已纠正' : '置信 ' + Number(r.conf || 0).toFixed(2)) + '</span>' +
         '</div>';
     }).join('');
+  }
+
+  // 已保存的纠正记录：查看 / 单条撤销 / 按类型清空（清除脏数据）
+  function loadCorrectionList(){
+    var list = $('cm-list');
+    if (!list) return;
+    list.innerHTML = '<span class="cm-empty">加载中…</span>';
+    fetch('/api/glasses/' + SID + '/corrections', {cache: 'no-store'})
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(d){
+        if (!d || !d.corrections){ list.innerHTML = '<span class="cm-empty">加载失败</span>'; return; }
+        var rows = d.corrections;
+        if (!rows.length){ list.innerHTML = '<span class="cm-empty">本视频暂无已保存的纠正记录</span>'; return; }
+        list.innerHTML = rows.map(function(r){
+          var detail = [];
+          if (r.predicted) detail.push('原：' + r.predicted);
+          if (r.corrected) detail.push('改为：' + r.corrected);
+          if (r.zone) detail.push('归属：' + r.zone);
+          if (r.kind === 'table_hide') detail = ['忽略误检'];
+          return '<div class="cm-row">' +
+            '<span class="cm-t">' + fmt(Number(r.t)) + '</span>' +
+            '<span class="cm-kind">' + esc(r.kind_label || r.kind) + '</span>' +
+            '<span class="cm-val">' + esc(detail.join('，') || '—') + '</span>' +
+            '<button type="button" class="mini danger cm-del" data-id="' + esc(r.id) + '">撤销</button>' +
+            '</div>';
+        }).join('');
+      })
+      .catch(function(){ list.innerHTML = '<span class="cm-empty">加载失败，请重试</span>'; });
+  }
+
+  function cmAction(action, extra){
+    var body = Object.assign({t: tStamp()}, extra || {});
+    var msg = $('cm-msg');
+    if (msg) msg.textContent = '处理中…';
+    return fetch('/api/glasses/' + SID + '/' + action, {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+    }).then(function(res){ return res.json().then(function(j){ return {ok: res.ok, data: j}; }); })
+      .then(function(out){
+        if (msg) msg.textContent = out.data.error || out.data.message || (out.ok ? '完成' : '失败');
+        if (out.ok){ loadCorrectionList(); poll(); }
+        return out;
+      }).catch(function(e){ if (msg) msg.textContent = '失败：' + e; });
   }
 
   function showDrawerTab(name){
@@ -1011,6 +1286,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     if (btnCorr) btnCorr.classList.toggle('active', currentTab === 'correct');
     if (paneMark) paneMark.classList.toggle('hidden', currentTab !== 'mark');
     if (paneCorr) paneCorr.classList.toggle('hidden', currentTab !== 'correct');
+    if (currentTab === 'correct') loadCorrectionList();
   }
 
   function openEntry(){
@@ -1076,7 +1352,19 @@ body.clean .hud-bottom{left:16px;right:16px}
     postJson('/api/glasses/' + SID + '/hand', {t: tStamp(), tiles: ''}).then(function(res){ afterPost(res, 'corr-msg'); });
   });
   tableCorrEl.addEventListener('click', function(e){
-    var btn = e.target && e.target.classList && e.target.classList.contains('corr-del-btn') ? e.target : null;
+    var el = e.target;
+    if (!el || !el.classList) return;
+    // 已纠正的牌：真正删除纠正记录（不是再写一条忽略记录）
+    var undoBtn = el.classList.contains('corr-undo-btn') ? el : null;
+    if (undoBtn){
+      undoBtn.disabled = true;
+      postJson('/api/glasses/' + SID + '/correction_delete', {t: tStamp(), id: Number(undoBtn.getAttribute('data-id'))})
+        .then(function(res){ afterPost(res, 'corr-msg'); loadCorrectionList(); })
+        .catch(function(){ undoBtn.disabled = false; corrMsg.textContent = '网络错误'; });
+      return;
+    }
+    // 未纠正的牌：忽略当前帧这张误检
+    var btn = el.classList.contains('corr-del-btn') ? el : null;
     if (!btn) return;
     var i = Number(btn.getAttribute('data-idx'));
     var rows = (lastView && lastView.table_tiles) ? lastView.table_tiles : [];
@@ -1127,6 +1415,23 @@ body.clean .hud-bottom{left:16px;right:16px}
   $('tab-btn-mark').addEventListener('click', function(){ showDrawerTab('mark'); });
   $('tab-btn-correct').addEventListener('click', function(){ showDrawerTab('correct'); });
 
+  // 纠正记录管理：刷新 / 单条撤销 / 按类型清空
+  $('btn-cm-refresh').addEventListener('click', loadCorrectionList);
+  $('cm-list').addEventListener('click', function(e){
+    var btn = e.target && e.target.classList && e.target.classList.contains('cm-del') ? e.target : null;
+    if (!btn) return;
+    btn.disabled = true;
+    cmAction('correction_delete', {id: Number(btn.getAttribute('data-id'))});
+  });
+  $('btn-cm-clear-table').addEventListener('click', function(){
+    if (!window.confirm('清空本视频所有“桌面牌改名/归属”与“忽略误检”纠正？此操作不可撤销。')) return;
+    cmAction('correction_clear', {kinds: ['table', 'table_hide']});
+  });
+  $('btn-cm-clear-all').addEventListener('click', function(){
+    if (!window.confirm('清空本视频全部纠正记录（含手牌纠正与学习样本）？此操作不可撤销。')) return;
+    cmAction('correction_clear', {});
+  });
+
   $('btn-entry').addEventListener('click', openEntry);
   $('btn-close-entry').addEventListener('click', closeEntry);
 
@@ -1169,7 +1474,34 @@ body.clean .hud-bottom{left:16px;right:16px}
     }).catch(function(){ btn.disabled = false; btn.textContent = '开启自动识别'; });
   });
 
-  btnPlay.addEventListener('click', function(){ setPlaying(!playing); });
+  btnPlay.addEventListener('click', function(){
+    // 学习模式：用户主动继续播放时解除暂停锁，允许在下一段新画面再次自动暂停
+    if (!playing && learnMode){ learnLock = false; learnPauseT = null; }
+    setPlaying(!playing);
+  });
+
+  // 学习模式开关
+  $('btn-learn').addEventListener('click', function(){ setLearnMode(!learnMode); });
+  // 识别框点击：弹出纠正卡片
+  $('recog-layer').addEventListener('click', function(e){
+    var box = e.target && e.target.closest ? e.target.closest('.recog-box') : null;
+    if (!box || !learnMode) return;
+    e.stopPropagation();
+    openLearnCard(box.getAttribute('data-kind'), Number(box.getAttribute('data-idx')), e);
+  });
+  $('lc-save').addEventListener('click', function(){ saveLearnCorrection(false); });
+  $('lc-delete').addEventListener('click', function(){ saveLearnCorrection(true); });
+  $('lc-cancel').addEventListener('click', closeLearnCard);
+  // 窗口尺寸变化时重画识别框（contain 映射随布局变化）
+  window.addEventListener('resize', function(){ if (lastView) renderLearnBoxes(lastView); });
+  document.addEventListener('click', function(e){
+    var card = $('learn-card');
+    if (card.classList.contains('hidden')) return;
+    if (e.target.closest && e.target.closest('.learn-card')) return;
+    if (e.target.closest && e.target.closest('.recog-box')) return;
+    closeLearnCard();
+  });
+
   $('btn-back').addEventListener('click', function(){ seekTo(T - 5); });
   $('btn-fwd').addEventListener('click', function(){ seekTo(T + 5); });
   seek.addEventListener('input', function(){ seekDragging = true; });
@@ -1187,6 +1519,99 @@ body.clean .hud-bottom{left:16px;right:16px}
   panelToggle.addEventListener('change', function(){
     document.body.classList.toggle('clean', !panelToggle.checked);
   });
+
+  // ---- 眼镜提示面板：拖拽移动 / 拉伸 / 透明度（本地保存）----
+  (function(){
+    var panel = $('hud-panel'), handle = $('hud-drag');
+    var alphaInput = $('hud-alpha'), resetBtn = $('hud-reset');
+    if (!panel || !handle) return;
+    function loadLayout(){
+      try { return JSON.parse(localStorage.getItem(HUD_LAYOUT_KEY) || '{}') || {}; }
+      catch (e) { return {}; }
+    }
+    function saveLayout(){
+      try {
+        localStorage.setItem(HUD_LAYOUT_KEY, JSON.stringify({
+          left: Math.round(panel.offsetLeft), top: Math.round(panel.offsetTop),
+          width: Math.round(panel.offsetWidth), height: Math.round(panel.offsetHeight),
+          alpha: alphaInput ? Number(alphaInput.value) : 55,
+        }));
+      } catch (e) {}
+    }
+    function applyAlpha(){
+      var a = alphaInput ? Number(alphaInput.value) : 55;
+      panel.style.setProperty('--hud-alpha', String(Math.min(0.95, Math.max(0.1, a / 100))));
+    }
+    function applyLayout(){
+      var s = loadLayout();
+      applyAlpha();
+      if (s.left != null && s.top != null && !isNaN(s.left) && !isNaN(s.top)){
+        panel.style.left = Number(s.left) + 'px';
+        panel.style.top = Number(s.top) + 'px';
+        panel.style.right = 'auto';
+        panel.style.bottom = 'auto';
+      }
+      if (s.width != null && !isNaN(s.width)) panel.style.width = Math.max(200, Number(s.width)) + 'px';
+      if (s.height != null && !isNaN(s.height)) panel.style.height = Math.max(160, Number(s.height)) + 'px';
+    }
+    applyLayout();
+
+    // 拖拽：按住标题栏移动（不要让透明度滑块/按钮触发拖拽）
+    var dragging = false, startX = 0, startY = 0, baseLeft = 0, baseTop = 0;
+    handle.addEventListener('pointerdown', function(e){
+      if (e.target.closest && e.target.closest('input,button')) return;
+      if (e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX; startY = e.clientY;
+      baseLeft = panel.offsetLeft; baseTop = panel.offsetTop;
+      // 先固定当前宽高，再解除 right/bottom 定位，避免拖动时面板高度被内容撑开
+      panel.style.width = panel.offsetWidth + 'px';
+      panel.style.height = panel.offsetHeight + 'px';
+      panel.style.right = 'auto'; panel.style.bottom = 'auto';
+      panel.classList.add('hud-dragging');
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    handle.addEventListener('pointermove', function(e){
+      if (!dragging) return;
+      var stage = $('stage');
+      var maxL = stage.clientWidth - 60, maxT = stage.clientHeight - 60;
+      var nl = Math.max(0, Math.min(maxL, baseLeft + (e.clientX - startX)));
+      var nt = Math.max(0, Math.min(maxT, baseTop + (e.clientY - startY)));
+      panel.style.left = nl + 'px'; panel.style.top = nt + 'px';
+    });
+    function endDrag(){
+      if (!dragging) return;
+      dragging = false;
+      panel.classList.remove('hud-dragging');
+      saveLayout();
+    }
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+
+    if (alphaInput){
+      alphaInput.addEventListener('input', function(){ applyAlpha(); });
+      alphaInput.addEventListener('change', saveLayout);
+    }
+    if (resetBtn){
+      resetBtn.addEventListener('click', function(){
+        try { localStorage.removeItem(HUD_LAYOUT_KEY); } catch (e) {}
+        panel.style.left = ''; panel.style.top = ''; panel.style.right = '';
+        panel.style.bottom = ''; panel.style.width = ''; panel.style.height = '';
+        if (alphaInput) alphaInput.value = 55;
+        applyAlpha();
+      });
+    }
+    // 拉伸大小后记住尺寸（resize:both 由 CSS 提供）
+    if (typeof ResizeObserver !== 'undefined'){
+      var roTimer = null;
+      var ro = new ResizeObserver(function(){
+        clearTimeout(roTimer);
+        roTimer = setTimeout(saveLayout, 300);
+      });
+      ro.observe(panel);
+    }
+  })();
   document.addEventListener('keydown', function(e){
     var tag = e.target && e.target.tagName;
     if (e.code === 'Space' && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {

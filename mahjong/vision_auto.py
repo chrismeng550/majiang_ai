@@ -540,6 +540,9 @@ class GlassesVision:
             "table": table_rows,
             "table_by_zone": by_zone,
             "n_dets": len(dets),
+            # 原图宽高：HUD 把检测框（原图坐标）映射到 contain 显示的画面时使用
+            "frame_w": int(w),
+            "frame_h": int(h),
         }
 
     def _refine_table_rows(

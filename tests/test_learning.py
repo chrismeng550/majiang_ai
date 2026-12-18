@@ -131,7 +131,7 @@ def test_table_correction_rename_zone_hide_and_append(tmp_path):
     assert out["table"][0]["corrected"] is True
     assert out["table_by_zone"] == {"上家": ["北风"]}
 
-    # 当前帧模型没检测到该位置时，按纠正补上一行（记住“这里有一张北风”）
+    # 当前帧该位置没有检测到牌时，不再凭历史纠正补出“幽灵牌”（牌桌上没牌就不显示旧数据）
     auto_missing = {
         "ok": True, "t": 91.0, "hand": [], "hand_tiles": [],
         "table": [{"tile": "南风", "zone": "对家", "conf": 0.5, "box": [400, 200, 460, 300]}],
@@ -140,7 +140,8 @@ def test_table_correction_rename_zone_hide_and_append(tmp_path):
     out2, info2 = learning.apply_corrections_to_auto(
         video, 91.0, auto_missing, rules, learning_dir=tmp_path / "learning",
     )
-    assert any(r["tile"] == "北风" and r.get("user_added") for r in out2["table"])
+    assert not any(r.get("user_added") for r in out2["table"])
+    assert not any(r["tile"] == "北风" for r in out2["table"])
 
 
 # ---------------------------------------------------------------------------
@@ -397,3 +398,145 @@ def test_glasses_page_contains_correction_ui():
         "顺序标记", "corr-del-btn", "q-tile-pad", "删除", "btn-fullscreen",
     ):
         assert text in html
+    # 纠正记录管理：查看 / 单条撤销 / 按类型清空（清除脏数据）
+    for text in (
+        "已保存的纠正记录", "cm-list", "btn-cm-clear-table", "btn-cm-clear-all",
+        "loadCorrectionList", "correction_delete", "correction_clear",
+    ):
+        assert text in html
+
+
+def test_http_correction_management_and_no_ghost_tile(tmp_path):
+    """HTTP：列出/单条撤销/清空纠正；撤销后当前帧不再复活“幽灵牌”。"""
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    _make_tiny_video(uploads / "tiny.mp4")
+    server = LiveServer("127.0.0.1", 0, uploads_dir=uploads, games_dir=tmp_path / "games")
+    base = server.base_url
+
+    def post(path, payload):
+        req = urllib.request.Request(
+            base + path, data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    def get(path):
+        with urllib.request.urlopen(base + path, timeout=20) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    try:
+        sid = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=6.0, auto_enabled=False,
+        )
+        rec = server.get_session(sid)
+        rec.auto_enabled = True
+        rec.auto_status = "running"
+        rec.auto_result = {
+            "ok": True, "t": 2.0, "bucket": 2, "fast": False, "n_dets": 1,
+            "hand": [], "hand_tiles": [], "hand_conf": 0.0,
+            "table": [{"tile": "南风", "zone": "对家", "conf": 0.8, "box": [200, 80, 260, 180]}],
+            "table_by_zone": {"对家": ["南风"]},
+        }
+
+        # 纠正：南风→北风
+        res = post(f"/api/glasses/{sid}/correct", {
+            "t": 2.0,
+            "table": [{"box": [200, 80, 260, 180], "prev_tile": "南风", "prev_zone": "对家",
+                       "tile": "北风", "zone": "上家"}],
+        })
+        assert res["view"]["table_tiles"][0]["tile"] == "北风"
+
+        # GET 列出纠正记录
+        data = get(f"/api/glasses/{sid}/corrections")
+        assert data["ok"] and len(data["corrections"]) == 1
+        cid = data["corrections"][0]["id"]
+
+        # 当前帧该位置还有牌 → 纠正生效（北风），且带 correction_id 供 HUD 直接撤销
+        view = get(f"/api/glasses/{sid}?t=2.0")
+        assert view["table_tiles"][0]["tile"] == "北风"
+        assert view["table_tiles"][0].get("corrected") is True
+        assert view["table_tiles"][0].get("correction_id") == cid
+
+        # 当前帧该位置没牌（换成别的框）→ 不凭空补出北风（无幽灵牌）
+        rec.auto_result = {
+            "ok": True, "t": 2.5, "bucket": 2, "fast": False, "n_dets": 1,
+            "hand": [], "hand_tiles": [], "hand_conf": 0.0,
+            "table": [], "table_by_zone": {},
+        }
+        view2 = get(f"/api/glasses/{sid}?t=2.5")
+        assert view2["table_tiles"] == [], view2["table_tiles"]
+
+        # 单条撤销 → 纠正记录消失，后续不再应用；当前帧恢复原始识别（南风/对家）
+        res = post(f"/api/glasses/{sid}/correction_delete", {"t": 2.0, "id": cid})
+        assert "已撤销" in res["message"]
+        data = get(f"/api/glasses/{sid}/corrections")
+        assert data["corrections"] == []
+        rec.auto_result = {
+            "ok": True, "t": 2.0, "bucket": 2, "fast": False, "n_dets": 1,
+            "hand": [], "hand_tiles": [], "hand_conf": 0.0,
+            "table": [{"tile": "南风", "zone": "对家", "conf": 0.8, "box": [200, 80, 260, 180]}],
+            "table_by_zone": {"对家": ["南风"]},
+        }
+        view3 = get(f"/api/glasses/{sid}?t=2.0")
+        assert view3["table_tiles"][0]["tile"] == "南风"
+        assert not view3["table_tiles"][0].get("corrected")
+
+        # 再写两条桌面牌纠正，用 kinds 清空
+        post(f"/api/glasses/{sid}/correct", {
+            "t": 3.0, "table": [{"box": [200, 80, 260, 180], "prev_tile": "南风", "prev_zone": "对家",
+                                 "tile": "北风", "zone": "上家"}],
+        })
+        post(f"/api/glasses/{sid}/correct", {
+            "t": 3.5, "table": [{"box": [200, 80, 260, 180], "prev_tile": "南风", "prev_zone": "对家",
+                                 "tile": "西风", "zone": "下家"}],
+        })
+        assert len(get(f"/api/glasses/{sid}/corrections")["corrections"]) == 2
+        res = post(f"/api/glasses/{sid}/correction_clear", {"t": 3.5, "kinds": ["table", "table_hide"]})
+        assert "已清空 2 条" in res["message"]
+        assert get(f"/api/glasses/{sid}/corrections")["corrections"] == []
+    finally:
+        server.stop()
+
+
+def test_correction_list_delete_and_clear(tmp_path):
+    """纠正记录可查看、按 id 单条撤销、按类型清空（用于清除反复纠正的脏数据）。"""
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"x" * 100)
+    ldir = tmp_path / "learning"
+
+    # 写入 2 条桌面牌纠正 + 1 条手牌纠正
+    learning.record_table_correction(
+        video, 90.0,
+        [
+            {"box": [50, 50, 110, 150], "predicted": "南风", "prev_zone": "对家",
+             "tile": "北风", "zone": "上家"},
+            {"box": [220, 50, 280, 150], "predicted": "红中", "prev_zone": "下家",
+             "tile": "红中", "zone": "下家", "delete": True},
+        ],
+        learning_dir=ldir,
+    )
+    learning.record_hand_correction(video, 90.0, ["1万"], ["2万"], learning_dir=ldir)
+
+    rows = learning.list_corrections(video, learning_dir=ldir)
+    assert len(rows) == 3
+    assert all("kind_label" in r and "id" in r for r in rows)
+    assert learning.learning_summary(video, learning_dir=ldir)["corrections"] == 3
+
+    # 单条撤销
+    first_id = rows[0]["id"]
+    assert learning.delete_correction(first_id, learning_dir=ldir) == 1
+    assert learning.delete_correction(first_id, learning_dir=ldir) == 0  # 幂等
+    assert len(learning.list_corrections(video, learning_dir=ldir)) == 2
+
+    # 只清桌面牌相关，保留手牌
+    removed = learning.clear_corrections(video, learning_dir=ldir, kinds=("table", "table_hide"))
+    assert removed == 1  # 上一条已单条删掉一张桌面牌
+    left = learning.list_corrections(video, learning_dir=ldir)
+    assert len(left) == 1 and left[0]["kind"] == "hand"
+
+    # 清空全部
+    assert learning.clear_corrections(video, learning_dir=ldir) == 1
+    assert learning.list_corrections(video, learning_dir=ldir) == []
+    assert learning.learning_summary(video, learning_dir=ldir)["corrections"] == 0
