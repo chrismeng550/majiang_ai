@@ -40,6 +40,16 @@ from .glasses import (
     ruleset_meta,
 )
 from .glasses_page import render_glasses_page, render_landing_page
+from .learning import (
+    add_mark,
+    apply_corrections_to_auto,
+    apply_exemplar_overrides,
+    delete_mark,
+    learning_summary,
+    load_mark_events,
+    record_hand_correction,
+    record_table_correction,
+)
 from .live import (
     SIM_MODE,
     SYNC_MODE,
@@ -79,6 +89,19 @@ def _require_cv2() -> Any:
     return cv2
 
 
+def _parse_box_safe(value: Any) -> Optional[list[float]]:
+    """把前端传来的 bbox 解析成 [x1,y1,x2,y2]；无效返回 None。"""
+    if not value or not isinstance(value, (list, tuple)) or len(value) < 4:
+        return None
+    try:
+        box = [float(v) for v in value[:4]]
+    except (TypeError, ValueError):
+        return None
+    if box[2] <= box[0] or box[3] <= box[1]:
+        return None
+    return box
+
+
 def _q_float(qs: dict[str, list[str]], key: str, default: float) -> float:
     values = qs.get(key)
     if not values:
@@ -111,6 +134,7 @@ class LiveSessionRecord:
     rule_name: str = "海南麻将"
     own_hand: list[str] = field(default_factory=list)
     doc_path: Optional[str] = None
+    learning_dir: Optional[str] = None
     auto_enabled: bool = False
     auto_result: Optional[dict[str, Any]] = None
     auto_history: list[dict[str, Any]] = field(default_factory=list)
@@ -308,6 +332,13 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             })
             record.auto_history = record.auto_history[-40:]
 
+    def _analyze(frame: Any, rules: Any, fast: bool) -> dict[str, Any]:
+        """模型识别 + 用户纠正样本学习复核（同一视频的纠正样本会自动纠正同类牌面）。"""
+        res = engine.analyze_frame(frame, rules, fast=fast)
+        with contextlib.suppress(Exception):
+            apply_exemplar_overrides(res, frame, rules=rules, learning_dir=record.learning_dir)
+        return res
+
     try:
         reader = VideoFrameReader(record.video_path)
         last_bucket: Optional[int] = None
@@ -330,7 +361,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     if frame is None:
                         time.sleep(0.1)
                         continue
-                    res = engine.analyze_frame(frame, record.doc.effective_rules(), fast=False)
+                    res = _analyze(frame, record.doc.effective_rules(), False)
                     last_fast = False
                     _store(res, bucket, False, t=t)
                 else:
@@ -361,7 +392,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             fast = (chase > 0) or (
                 last_t_seen is not None and (t - last_t_seen) >= AUTO_FAST_LAG
             ) or (last_bucket is not None and (t - float(last_bucket)) >= AUTO_FAST_LAG)
-            res = engine.analyze_frame(frame, rules, fast=fast)
+            res = _analyze(frame, rules, fast=fast)
             last_bucket = bucket
             last_fast = fast
             last_t_seen = t
@@ -388,6 +419,7 @@ class LiveServer:
         port: int = 8765,
         uploads_dir: Optional[str | Path] = None,
         games_dir: Optional[str | Path] = None,
+        learning_dir: Optional[str | Path] = None,
     ) -> None:
         self.host = str(host)
         self.sessions: dict[str, LiveSessionRecord] = {}
@@ -397,6 +429,10 @@ class LiveServer:
         self.port = int(port)
         self.uploads_dir = Path(uploads_dir) if uploads_dir is not None else DEFAULT_UPLOADS_DIR
         self.games_dir = Path(games_dir) if games_dir is not None else DEFAULT_GAMES_DIR
+        # 学习库目录：默认与 games 同级的 data/learning（测试传临时 games_dir 时自动隔离）
+        self.learning_dir = (
+            Path(learning_dir) if learning_dir is not None else (self.games_dir.parent / "learning")
+        )
         self._start()
 
     def _start(self) -> None:
@@ -461,6 +497,20 @@ class LiveServer:
     ) -> str:
         session_id = uuid.uuid4().hex[:12]
         name = video_name or Path(video_path).name
+        # 真实同步会话：把学习库里记住的用户动作标记（出牌/吃/碰/杠/胡）回放进牌局文档
+        if mode == SYNC_MODE:
+            with contextlib.suppress(Exception):
+                rules = doc.effective_rules()
+                existing = {
+                    (round(float(e.timestamp), 2), e.player, e.action, e.tile or "")
+                    for e in doc.events
+                }
+                for ev in load_mark_events(video_path, rules, learning_dir=self.learning_dir):
+                    key = (round(float(ev.timestamp), 2), ev.player, ev.action, ev.tile or "")
+                    if key in existing:
+                        continue
+                    doc.add_event(ev)
+                    existing.add(key)
         analysis = LiveAnalysisSession(
             doc,
             start_time=float(start_time),
@@ -481,6 +531,7 @@ class LiveServer:
             rule_name=rule_name or "海南麻将",
             own_hand=list(own_hand or []),
             doc_path=doc_path,
+            learning_dir=str(self.learning_dir),
             auto_enabled=bool(auto_enabled),
             auto_status="warming" if auto_enabled else "off",
             target_t=float(start_time),
@@ -778,6 +829,18 @@ def _make_handler(server: LiveServer):
                         auto["hand"] = list(best.get("hand") or [])
                         auto["hand_conf"] = float(best.get("hand_conf") or 0.0)
                         auto["hand_from_t"] = best.get("t")
+                    # 用户纠正记忆（同一视频的纠正自动应用：手牌序列、桌面牌名/归属、忽略误检）
+                    with contextlib.suppress(Exception):
+                        auto, _corr = apply_corrections_to_auto(
+                            record.video_path, t, auto, rules, learning_dir=record.learning_dir,
+                        )
+                        auto["stale_s"] = round(stale_s, 2)
+                        auto["fresh"] = stale_s <= AUTO_FRESH_TOL
+                    with contextlib.suppress(Exception):
+                        summary = learning_summary(record.video_path, learning_dir=record.learning_dir)
+                        auto["learning_total"] = summary.get("corrections", 0)
+                        auto["learning_samples"] = summary.get("samples", 0)
+                        auto["learning_marks"] = summary.get("marks", 0)
                     if manual_override:
                         auto["hand_tiles"] = []
                         auto["hand"] = []
@@ -853,20 +916,126 @@ def _make_handler(server: LiveServer):
                 message = ""
                 if action == "hand":
                     tiles = normalize_hand_input(payload.get("tiles", ""), rules)
+                    remember = bool(payload.get("remember"))
+                    learned_msg = ""
+                    if remember and tiles:
+                        raw_auto: Optional[dict[str, Any]] = None
+                        with record.auto_lock:
+                            raw_auto = dict(record.auto_result) if record.auto_result else None
+                        if raw_auto and abs(float(raw_auto.get("t", -99.0)) - t) <= 8.0:
+                            predicted = [str(x) for x in (raw_auto.get("hand_tiles") or [])]
+                            if predicted != tiles:
+                                boxes = [r.get("box") for r in (raw_auto.get("hand") or [])]
+                                frame = None
+                                with contextlib.suppress(Exception):
+                                    frame = read_frame_at_time(record.video_path, t)
+                                saved = record_hand_correction(
+                                    record.video_path, t, predicted, tiles,
+                                    frame=frame, boxes=boxes, learning_dir=record.learning_dir,
+                                )
+                                learned_msg = (
+                                    f"；已写入学习库（纠正 {saved['saved']} 条、样本 {saved['samples']} 张）"
+                                )
+                        else:
+                            saved = record_hand_correction(
+                                record.video_path, t, [], tiles, learning_dir=record.learning_dir,
+                            )
+                            learned_msg = f"；已写入学习库（纠正 {saved['saved']} 条）"
                     record.own_hand = tiles
                     record.manual_override = bool(tiles)
-                    message = f"本家手牌已保存（{len(tiles)} 张，手动覆盖自动识别）" if tiles else "本家手牌已清空（恢复自动识别）"
+                    message = (
+                        f"本家手牌已保存（{len(tiles)} 张，手动覆盖自动识别）" if tiles
+                        else "本家手牌已清空（恢复自动识别）"
+                    ) + learned_msg
+                elif action == "correct":
+                    items = payload.get("table") or []
+                    if not isinstance(items, list) or not items:
+                        raise ValueError("没有需要保存的桌面牌纠正")
+                    allowed_tiles = set(get_tile_spec(rules).tiles)
+                    allowed_zones = {"我", "下家", "对家", "上家"}
+                    with record.auto_lock:
+                        raw_auto = dict(record.auto_result) if record.auto_result else None
+                    raw_rows = list((raw_auto or {}).get("table") or [])
+
+                    def _find_raw_row(box: Any) -> Optional[dict[str, Any]]:
+                        parsed = _parse_box_safe(box)
+                        if parsed is None or not raw_rows:
+                            return None
+                        bcx, bcy = (parsed[0] + parsed[2]) / 2.0, (parsed[1] + parsed[3]) / 2.0
+                        bw = max(1.0, parsed[2] - parsed[0])
+                        bh = max(1.0, parsed[3] - parsed[1])
+                        for row in raw_rows:
+                            rb = _parse_box_safe(row.get("box"))
+                            if rb is None:
+                                continue
+                            rcx, rcy = (rb[0] + rb[2]) / 2.0, (rb[1] + rb[3]) / 2.0
+                            if abs(rcx - bcx) <= 0.65 * bw and abs(rcy - bcy) <= 0.65 * bh:
+                                return row
+                        return None
+
+                    prepared: list[dict[str, Any]] = []
+                    need_frame = False
+                    for item in items:
+                        if not isinstance(item, dict):
+                            continue
+                        box = item.get("box")
+                        raw_row = _find_raw_row(box)
+                        pred = str(raw_row.get("tile")) if raw_row else str(item.get("prev_tile") or "")
+                        raw_zone = str(raw_row.get("zone")) if raw_row else str(item.get("prev_zone") or "")
+                        delete = bool(item.get("delete"))
+                        tile = "" if delete else str(item.get("tile") or "").strip()
+                        zone = str(item.get("zone") or raw_zone).strip() or raw_zone
+                        if zone not in allowed_zones:
+                            raise ValueError(f"归属玩家无效：{zone}（可选：我/下家/对家/上家）")
+                        if not delete:
+                            if tile not in allowed_tiles:
+                                raise ValueError(f"牌 {tile} 不在当前玩法牌池中")
+                            if tile == pred and zone == raw_zone:
+                                continue
+                        prepared.append({
+                            "box": box, "predicted": pred, "prev_zone": raw_zone,
+                            "tile": tile, "zone": zone, "delete": delete,
+                        })
+                        if tile != pred and not delete:
+                            need_frame = True
+                    if not prepared:
+                        message = "桌面牌没有改动"
+                    else:
+                        frame = None
+                        if need_frame:
+                            with contextlib.suppress(Exception):
+                                frame = read_frame_at_time(record.video_path, t)
+                        saved = record_table_correction(
+                            record.video_path, t, prepared,
+                            frame=frame, learning_dir=record.learning_dir,
+                        )
+                        message = f"已保存桌面牌纠正 {saved['saved']} 条"
+                        if saved["samples"]:
+                            message += f"、学习样本 {saved['samples']} 张"
+                        message += "（立即生效并写入学习库）"
                 elif action == "event":
                     event = build_event_from_payload(payload, rules)
                     record.doc.add_event(event)
-                    message = f"已记录：{event.player} {event.action_label} {event.tile}"
+                    with contextlib.suppress(Exception):
+                        mark_tiles = list(event.tiles) if event.tiles else ([event.tile] if event.tile else [])
+                        add_mark(
+                            record.video_path, event.timestamp, event.player, event.action,
+                            tile=event.tile, tiles=mark_tiles, from_player=event.from_player,
+                            note="HUD 录入", learning_dir=record.learning_dir,
+                        )
+                    message = f"已记录并记住：{event.player} {event.action_label} {event.tile or ''}".strip()
                 elif action == "undo":
                     ordered = sorted(record.doc.events, key=lambda e: (e.timestamp, e.seq or 0))
                     if not ordered:
                         raise ValueError("没有可撤销的事件")
                     last = ordered[-1]
                     record.doc.remove_event(last.event_id)
-                    message = f"已撤销：{last.player} {last.action_label} {last.tile or ''}".strip()
+                    with contextlib.suppress(Exception):
+                        delete_mark(
+                            record.video_path, last.timestamp, last.player, last.action,
+                            last.tile, learning_dir=record.learning_dir,
+                        )
+                    message = f"已撤销并同步学习库：{last.player} {last.action_label} {last.tile or ''}".strip()
                 elif action == "auto":
                     if not server.enable_auto(session_id):
                         self._send_json({"error": "会话不存在"}, status=404)

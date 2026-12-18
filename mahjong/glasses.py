@@ -414,6 +414,18 @@ def build_glasses_view(
                     f"识别结果对应 t={float(auto.get('t') or 0.0):.1f}s，比当前画面滞后约 {stale_s:.1f} 秒"
                     "（播放时识别线程正在追赶，暂停后会自动补一次完整识别）。"
                 )
+            corr_n = int(auto.get("user_corrections") or 0)
+            learned_n = int(auto.get("learned_applied") or 0)
+            ltotal = int(auto.get("learning_total") or 0)
+            if corr_n or learned_n or ltotal:
+                parts: list[str] = []
+                if corr_n:
+                    parts.append(f"用户纠正记忆 {corr_n} 处")
+                if learned_n:
+                    parts.append(f"纠正样本自动纠正 {learned_n} 处")
+                if ltotal:
+                    parts.append(f"本视频学习库已记住 {ltotal} 条纠正")
+                notes.append("自我纠正学习：" + "、".join(parts) + "。")
             notes.append(
                 "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检，"
                 "区域归属为画面位置推断；可用【录入】修正或作为兜底。"
@@ -505,6 +517,10 @@ def build_glasses_view(
             "stale_s": float(auto.get("stale_s") or 0.0),
             "fresh": bool(auto.get("fresh", True)),
             "fast": bool(auto.get("fast")),
+            "user_corrections": int(auto.get("user_corrections") or 0),
+            "learned": int(auto.get("learned_applied") or 0),
+            "learning_total": int(auto.get("learning_total") or 0),
+            "learning_samples": int(auto.get("learning_samples") or 0),
             "hand_source": hand_source,
             "label": (
                 "自动识别 · 本地 ONNX 视觉模型（本家手牌 + 桌面可见牌）"
@@ -570,16 +586,40 @@ def build_event_from_payload(payload: Mapping[str, Any], rules: Mapping[str, Any
         from_player = str(from_player).strip() or None
     t = float(payload.get("t", 0.0) or 0.0)
 
-    if action not in ("discard", "peng", "ming_gang", "an_gang", "bu_gang", "zimo", "dianpao", "hu"):
-        raise ValueError(f"不支持的录入动作：{action}（支持出牌/碰/明杠/暗杠/补杠/自摸/点炮/胡）")
-    if tile is None:
-        raise ValueError("请选择一张牌")
-    if action in ("peng",):
-        tiles = [tile] * 3
-    elif action in ("ming_gang", "an_gang", "bu_gang"):
-        tiles = [tile] * 4
+    if action not in ("discard", "chi", "peng", "ming_gang", "an_gang", "bu_gang", "zimo", "dianpao", "hu"):
+        raise ValueError(
+            f"不支持的录入动作：{action}（支持出牌/吃/碰/明杠/暗杠/补杠/自摸/点炮/胡）"
+        )
+    tiles: list[str] = []
+    if action == "chi":
+        raw_tiles = payload.get("tiles")
+        if isinstance(raw_tiles, str):
+            tokens = raw_tiles.replace(",", " ").replace("，", " ").split()
+        elif isinstance(raw_tiles, (list, tuple)):
+            tokens = [str(x).strip() for x in raw_tiles if str(x).strip()]
+        else:
+            tokens = []
+        if len(tokens) != 3:
+            raise ValueError("吃需要填写三张牌（如：3万 4万 5万）")
+        from .rules import get_tile_spec
+
+        try:
+            tiles = parse_tiles(tokens, allowed_tiles=get_tile_spec(rules).tiles)
+        except ValueError as exc:
+            raise ValueError(str(exc)) from exc
+        if tile is None:
+            tile = tiles[1] if len(tiles) == 3 else tiles[0]
+        if from_player is None:
+            from_player = "上家"
     else:
-        tiles = [tile]
+        if tile is None:
+            raise ValueError("请选择一张牌")
+        if action in ("peng",):
+            tiles = [tile] * 3
+        elif action in ("ming_gang", "an_gang", "bu_gang"):
+            tiles = [tile] * 4
+        else:
+            tiles = [tile]
     event = Event(
         timestamp=max(0.0, t),
         player=player,

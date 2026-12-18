@@ -242,7 +242,9 @@ def test_build_event_from_payload():
     gang = build_event_from_payload({"t": 14, "player": "我", "action": "an_gang", "tile": "9筒"}, cfg)
     assert gang.tiles == ["9筒"] * 4 and gang.from_player is None
     with pytest.raises(ValueError, match="不支持"):
-        build_event_from_payload({"t": 1, "player": "我", "action": "chi", "tile": "1万"}, cfg)
+        build_event_from_payload({"t": 1, "player": "我", "action": "draw", "tile": "1万"}, cfg)
+    with pytest.raises(ValueError, match="三张牌"):
+        build_event_from_payload({"t": 1, "player": "我", "action": "chi", "tiles": "1万 2万"}, cfg)
     with pytest.raises(ValueError, match="点炮"):
         build_event_from_payload({"t": 1, "player": "我", "action": "dianpao", "tile": "1万"}, cfg)
     with pytest.raises(ValueError, match="不在当前牌集合"):

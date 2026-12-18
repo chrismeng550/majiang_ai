@@ -12,6 +12,8 @@ data/frames/*
 !data/frames/.gitkeep
 data/games/*
 !data/games/.gitkeep
+# 用户纠正与学习库（本地个人数据，不入库）
+data/learning/
 
 # 本地 AI 工作区数据与编辑器配置
 .workbuddy-ai/

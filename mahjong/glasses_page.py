@@ -313,6 +313,12 @@ label.ck{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:11
   border-radius:8px;padding:7px 9px;font-size:12.5px}
 .hint{font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5}
 #entry-msg{font-size:11px;color:#fcd34d;margin-left:6px}
+#corr-msg{font-size:11px;color:#fcd34d;margin-left:6px}
+.corr-list{max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.corr-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;background:rgba(15,23,42,.55);
+  border:1px solid rgba(148,163,184,.18);border-radius:6px;padding:4px 6px}
+.corr-row select{background:#0d1526;color:var(--text);border:1px solid #26365a;border-radius:6px;padding:3px 5px;font-size:11px}
+.corr-row .muted{font-size:10px}
 .hidden-hud .hud-layer{display:none}
 body.clean #counter-panel, body.clean #hud-panel{display:none}
 body.clean .hud-bottom{left:16px;right:16px}
@@ -371,6 +377,10 @@ body.clean .hud-bottom{left:16px;right:16px}
         <div id="opponents"><span class="muted">暂无识别结果</span></div>
       </div>
       <div class="sec">
+        <div class="sec-t">已标记动作（出牌 / 吃 / 碰 / 杠，已被学习库记住）</div>
+        <div id="marked-events"><span class="muted">暂无标记；在【录入】里标记后会显示在这里，并在以后的新会话自动恢复</span></div>
+      </div>
+      <div class="sec">
         <div class="sec-t">分析提示</div>
         <ul id="notes"><li>正在加载…</li></ul>
       </div>
@@ -410,15 +420,26 @@ body.clean .hud-bottom{left:16px;right:16px}
           <input id="hand-input" type="text" placeholder="例如：1万 2万 3万 4万 5万 6万 7万 8万 9万 1筒 2筒 3筒 东风">
           <button id="btn-save-hand" class="primary">保存手牌</button>
           <button id="btn-clear-hand">清空</button>
+          <label class="ck"><input type="checkbox" id="hand-remember" checked> 记住这次纠正（写入学习库）</label>
         </div>
-        <div class="hint">自动识别开启时，手动保存手牌会覆盖自动结果（用于纠错）；点“清空”可恢复自动识别。不会改动视频。</div>
+        <div class="hint">自动识别开启时，手动保存手牌会覆盖当前会话的自动结果（用于纠错）；勾选“记住这次纠正”会写入本视频学习库，以后同一视频自动按正确手牌显示，改错的牌面截图还会作为样本帮助后续帧纠错。点“清空”可恢复自动识别。不会改动视频。</div>
+      </div>
+      <div class="box" style="grid-column:1/-1">
+        <div class="box-t">桌面牌纠错（可改牌名 / 改归属玩家“哪家打的” / 忽略误检；保存后立即生效并记住）</div>
+        <div id="table-corr-list" class="corr-list"><span class="muted">当前画面暂无自动识别的桌面牌（可先播放/暂停到有牌的画面，再点【录入】）</span></div>
+        <div class="row" style="margin-top:8px">
+          <button id="btn-save-table-corr" class="primary">保存桌面牌纠错并学习</button>
+          <span id="corr-msg"></span>
+        </div>
+        <div class="hint">例：把“南风”改成“北风”、把归属从“对家”改成“上家”、勾选“忽略”去掉误检。保存后写入本视频学习库（SQLite + 样本裁剪图）：以后同一视频自动按纠正显示；改过牌名的牌面截图会作为学习样本，后续帧里相似的牌会自动按样本纠正。</div>
       </div>
       <div class="box">
-        <div class="box-t">记录桌面动作（发生在当前视频时间点）</div>
+        <div class="box-t">记录桌面动作（发生在当前视频时间点；出牌/吃/碰/杠/胡可单独标记）</div>
         <div class="row">
           <select id="ev-player"></select>
           <select id="ev-action">
             <option value="discard">出牌</option>
+            <option value="chi">吃</option>
             <option value="peng">碰</option>
             <option value="ming_gang">明杠</option>
             <option value="an_gang">暗杠</option>
@@ -427,14 +448,15 @@ body.clean .hud-bottom{left:16px;right:16px}
             <option value="dianpao">点炮胡</option>
           </select>
           <select id="ev-tile"></select>
-          <select id="ev-from" title="来源玩家（碰/杠/点炮时选）"></select>
+          <select id="ev-from" title="来源玩家（吃选上家；碰/杠/点炮时选）"></select>
+          <input id="ev-tiles" type="text" placeholder="吃：三张牌，如 3万 4万 5万" style="display:none;min-width:170px;flex:1">
           <button id="btn-add-event" class="primary">记录</button>
         </div>
         <div class="row" style="margin-top:8px">
           <button id="btn-undo">撤销最近一条</button>
           <span id="entry-msg"></span>
         </div>
-        <div class="hint">按视频里看到的顺序录入：先录出牌，再录碰/杠/胡。未录入的时间点不会显示任何牌。</div>
+        <div class="hint">按视频里看到的顺序录入：先录出牌，再录吃/碰/杠/胡。标记会立即显示在右侧“已标记动作”，并记住到本视频学习库（下次打开同一视频自动恢复，不需要重复标记）。</div>
       </div>
     </div>
   </div>
@@ -465,6 +487,9 @@ body.clean .hud-bottom{left:16px;right:16px}
   var handAnalysisEl = document.getElementById('hand-analysis');
   var hiddenEl = document.getElementById('hidden-inference');
   var opponentsEl = document.getElementById('opponents');
+  var markedEl = document.getElementById('marked-events');
+  var tableCorrEl = document.getElementById('table-corr-list');
+  var corrMsg = document.getElementById('corr-msg');
   var notesEl = document.getElementById('notes');
   var phaseBanner = document.getElementById('phase-banner');
   var phaseChip = document.getElementById('phase-chip');
@@ -641,6 +666,20 @@ body.clean .hud-bottom{left:16px;right:16px}
     opponentsEl.innerHTML = html;
   }
 
+  function renderMarkedEvents(records){
+    if (!markedEl) return;
+    if (!records || !records.length) {
+      markedEl.innerHTML = '<span class="muted">暂无标记；在【录入】里标记后会显示在这里，并在以后的新会话自动恢复</span>';
+      return;
+    }
+    markedEl.innerHTML = records.slice(-8).reverse().map(function(r){
+      var tiles = r.tiles ? '（' + esc(r.tiles) + '）' : '';
+      var from = r.from_player ? ' ← ' + esc(r.from_player) : '';
+      return '<div class="opp"><b>' + fmt(r.timestamp) + '</b> ' + esc(r.player) + ' ' +
+        esc(r.action_label || r.action) + ' ' + esc(r.tile || '') + tiles + from + '</div>';
+    }).join('');
+  }
+
   function render(data){
     lastView = data;
     var rule = data.rule || {};
@@ -702,6 +741,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     renderHandAnalysis(data.hand_analysis || null);
     renderHidden(data.hidden_inference || null);
     renderOpponents(data.opponents || [], data);
+    renderMarkedEvents(data.records || []);
     notesEl.innerHTML = (data.notes || []).map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('');
 
     var latest = data.latest_event ? data.latest_event.text : (
@@ -724,10 +764,35 @@ body.clean .hud-bottom{left:16px;right:16px}
     }).join('');
     tSel.innerHTML = TILES.map(function(t){ return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('');
   }
+  function renderTableCorrections(){
+    if (!tableCorrEl) return;
+    var rows = (lastView && lastView.table_tiles) ? lastView.table_tiles : [];
+    if (!rows.length) {
+      tableCorrEl.innerHTML = '<span class="muted">当前画面暂无自动识别的桌面牌（可先播放/暂停到有牌的画面，再点【录入】）</span>';
+      return;
+    }
+    tableCorrEl.innerHTML = rows.map(function(r, i){
+      var optsT = TILES.map(function(t){
+        return '<option value="' + esc(t) + '"' + (t === r.tile ? ' selected' : '') + '>' + esc(t) + '</option>';
+      }).join('');
+      var optsZ = PLAYERS.map(function(p){
+        return '<option value="' + esc(p) + '"' + (p === r.zone ? ' selected' : '') + '>' + esc(p) + '</option>';
+      }).join('');
+      return '<div class="corr-row" data-idx="' + i + '">' +
+        '<span class="muted">#' + (i + 1) + '</span>' +
+        '<select class="corr-tile" title="牌名">' + optsT + '</select>' +
+        '<select class="corr-zone" title="归属玩家（谁打的）">' + optsZ + '</select>' +
+        '<label class="ck"><input type="checkbox" class="corr-del"> 忽略</label>' +
+        '<span class="muted">' + (r.corrected ? '已纠正' : '置信 ' + Number(r.conf || 0).toFixed(2)) + '</span>' +
+        '</div>';
+    }).join('');
+  }
   function openEntry(){
     if (playing) setPlaying(false);
     $('hand-input').value = (lastView && lastView.own_hand ? lastView.own_hand.join(' ') : '');
     $('entry-msg').textContent = '';
+    if (corrMsg) corrMsg.textContent = '';
+    renderTableCorrections();
     drawer.classList.remove('hidden');
     updateClock();
   }
@@ -736,20 +801,47 @@ body.clean .hud-bottom{left:16px;right:16px}
     return fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
       .then(function(res){ return res.json().then(function(d){ return {ok: res.ok, data: d}; }); });
   }
-  function afterPost(result){
+  function afterPost(result, msgId){
+    var el = $(msgId || 'entry-msg');
     if (result.ok && result.data && result.data.view) {
       render(result.data.view);
-      $('entry-msg').textContent = result.data.message || '已记录';
-      $('entry-msg').style.color = '#6ee7b7';
+      el.textContent = result.data.message || '已记录';
+      el.style.color = '#6ee7b7';
+      if (drawer && !drawer.classList.contains('hidden')) renderTableCorrections();
     } else {
-      $('entry-msg').textContent = (result.data && result.data.error) || '操作失败';
-      $('entry-msg').style.color = '#fda4af';
+      el.textContent = (result.data && result.data.error) || '操作失败';
+      el.style.color = '#fda4af';
     }
   }
 
   $('btn-save-hand').addEventListener('click', function(){
-    postJson('/api/glasses/' + SID + '/hand', {t: T, tiles: $('hand-input').value}).then(afterPost)
-      .catch(function(){ $('entry-msg').textContent = '网络错误'; });
+    postJson('/api/glasses/' + SID + '/hand', {
+      t: T, tiles: $('hand-input').value, remember: $('hand-remember') ? $('hand-remember').checked : true
+    }).then(afterPost).catch(function(){ $('entry-msg').textContent = '网络错误'; });
+  });
+  $('btn-save-table-corr').addEventListener('click', function(){
+    var rows = (lastView && lastView.table_tiles) ? lastView.table_tiles : [];
+    var nodes = tableCorrEl.querySelectorAll('.corr-row');
+    var items = [];
+    nodes.forEach(function(node, i){
+      var r = rows[i] || {};
+      var tile = node.querySelector('.corr-tile').value;
+      var zone = node.querySelector('.corr-zone').value;
+      var del = node.querySelector('.corr-del').checked;
+      if (!del && tile === r.tile && zone === r.zone) return;
+      items.push({box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: tile, zone: zone, delete: del});
+    });
+    if (!items.length) {
+      corrMsg.textContent = '没有改动（先改牌名/归属，或勾选“忽略”）';
+      corrMsg.style.color = '#fcd34d';
+      return;
+    }
+    postJson('/api/glasses/' + SID + '/correct', {t: T, table: items})
+      .then(function(res){ afterPost(res, 'corr-msg'); })
+      .catch(function(){ corrMsg.textContent = '网络错误'; corrMsg.style.color = '#fda4af'; });
+  });
+  $('ev-action').addEventListener('change', function(){
+    $('ev-tiles').style.display = ($('ev-action').value === 'chi') ? '' : 'none';
   });
   $('btn-clear-hand').addEventListener('click', function(){
     postJson('/api/glasses/' + SID + '/hand', {t: T, tiles: ''}).then(afterPost);
@@ -758,9 +850,13 @@ body.clean .hud-bottom{left:16px;right:16px}
     var action = $('ev-action').value;
     var from = $('ev-from').value || null;
     if (action === 'dianpao' && !from) { $('entry-msg').textContent = '点炮胡请选择来源玩家'; $('entry-msg').style.color = '#fda4af'; return; }
-    postJson('/api/glasses/' + SID + '/event', {
-      t: T, player: $('ev-player').value, action: action, tile: $('ev-tile').value, from_player: from
-    }).then(afterPost).catch(function(){ $('entry-msg').textContent = '网络错误'; });
+    if (action === 'chi' && !String($('ev-tiles').value || '').trim()) {
+      $('entry-msg').textContent = '吃需要填写三张牌（如 3万 4万 5万）'; $('entry-msg').style.color = '#fda4af'; return;
+    }
+    var payload = {t: T, player: $('ev-player').value, action: action, tile: $('ev-tile').value, from_player: from};
+    if (action === 'chi') payload.tiles = $('ev-tiles').value;
+    postJson('/api/glasses/' + SID + '/event', payload).then(afterPost)
+      .catch(function(){ $('entry-msg').textContent = '网络错误'; });
   });
   $('btn-undo').addEventListener('click', function(){
     postJson('/api/glasses/' + SID + '/undo', {t: T}).then(afterPost);
@@ -809,6 +905,12 @@ body.clean .hud-bottom{left:16px;right:16px}
   $('video-name').textContent = META.video_name || '';
   $('t-end').textContent = fmt(END);
   fillSelects();
+  // 支持 ?t=秒 直接定位到指定画面（便于回看/分享某个时刻）
+  var _tParam = /[?&]t=([0-9]+(?:\.[0-9]+)?)/.exec(location.search);
+  if (_tParam) {
+    var _tn = Number(_tParam[1]);
+    if (isFinite(_tn)) T = Math.min(END, Math.max(START, _tn));
+  }
   updateClock();
   showSnapshot(T);
   poll();
@@ -818,6 +920,9 @@ body.clean .hud-bottom{left:16px;right:16px}
   setInterval(function(){ if (!playing) poll(); }, 900);
   if (/[?&]autoplay=1/.test(location.search)) {
     setTimeout(function(){ if (!playing) setPlaying(true); }, 350);
+  }
+  if (/[?&]entry=1/.test(location.search)) {
+    setTimeout(openEntry, 900);
   }
 })();
 </script>
