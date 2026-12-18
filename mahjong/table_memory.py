@@ -248,6 +248,10 @@ class TileTrack:
     hidden: bool = False           # 用户标记“不是牌”
     removed: bool = False          # 已离开桌面（被吃/碰/杠拿走、换局）
     conflict: bool = False         # 规则矛盾且无法自动解决，等用户处理
+    settled: bool = False          # 落定：连续稳定若干帧后冻结位置，抖动不再改写
+    settled_box: Optional[list[float]] = None   # 落定时冻结的框
+    stable_streak: int = 0         # 连续稳定帧数
+    move_streak: int = 0           # 落定后连续大位移帧数（超过阈值则解锁重识别）
 
     @property
     def live(self) -> bool:
@@ -275,6 +279,10 @@ class TableMemory:
         fast_weight: float = 0.50,    # 快速模式（只有检测牌名）的证据权重
         hand_window: float = 8.0,     # 本家出牌后几秒内出现的新牌算作这次出牌
         reset_gap: float = 30.0,      # 向前跳超过多少秒视为换了一段画面，整桌重来
+        settle_frames: int = 6,       # 连续稳定多少帧后“落定”（冻结位置）
+        settle_tol: float = 0.25,     # 帧间位移小于多少张牌算稳定
+        unlock_move: float = 0.70,    # 落定后位移超过多少张牌算被推动
+        unlock_frames: int = 3,       # 连续几帧都大位移才解锁重识别（防单帧抖动）
         memory_lookup: Optional[Callable[[float, Sequence[float]], Optional[Mapping[str, Any]]]] = None,
         on_user_fix: Optional[Callable[[TileTrack, str, Any], Optional[int]]] = None,
     ) -> None:
@@ -294,6 +302,10 @@ class TableMemory:
         self.fast_weight = float(fast_weight)
         self.hand_window = float(hand_window)
         self.reset_gap = float(reset_gap)
+        self.settle_frames = int(settle_frames)
+        self.settle_tol = float(settle_tol)
+        self.unlock_move = float(unlock_move)
+        self.unlock_frames = int(unlock_frames)
         self.memory_lookup = memory_lookup
         self.on_user_fix = on_user_fix
         self._lock = threading.RLock()
@@ -338,6 +350,42 @@ class TableMemory:
             "from": old or "", "to": track.label or "", "reason": reason,
         })
         self.fixes = self.fixes[-20:]
+
+    def _update_settle(
+        self, track: TileTrack, prev_box: Sequence[float], box: Sequence[float], t: float
+    ) -> None:
+        """落定即锁定：连续稳定 ``settle_frames`` 帧后冻结位置，检测抖动不再改写；
+        被后续打的牌顶走（连续 ``unlock_frames`` 帧位移超过 ``unlock_move`` 张牌）才解锁重新识别。
+        用户手动确认过的轨迹不自动解锁。
+        """
+        if track.label is None or track.user_fixed:
+            return
+        if track.settled:
+            ref = track.settled_box if track.settled_box else prev_box
+            if tile_distance(box, ref) > self.unlock_move:
+                track.move_streak += 1
+                if track.move_streak >= self.unlock_frames:
+                    old = track.label
+                    track.settled = False
+                    track.settled_box = None
+                    track.move_streak = 0
+                    track.stable_streak = 0
+                    track.label = None
+                    track.label_source = ""
+                    track.votes = {}
+                    track.hits = 1
+                    self._add_fix(t, track, old, "位置大幅移动，解锁重新识别")
+            else:
+                track.move_streak = 0
+            return
+        if tile_distance(box, prev_box) <= self.settle_tol:
+            track.stable_streak += 1
+            if track.stable_streak >= self.settle_frames:
+                track.settled = True
+                track.settled_box = [round(float(v), 1) for v in box]
+                track.move_streak = 0
+        else:
+            track.stable_streak = 0
 
     def _live(self) -> list[TileTrack]:
         return [tr for tr in self._tracks.values() if tr.live]
@@ -478,13 +526,14 @@ class TableMemory:
             "conf": round(share if not locked else max(share, 0.999 if track.user_fixed else share), 3),
             "share": round(share, 3),
             "uncertain": bool(not track.user_fixed and share < self.lock_share),
-            "box": [round(v, 1) for v in track.box],
+            "box": [round(v, 1) for v in (track.settled_box if (track.settled and track.settled_box) else track.box)],
             "zone": track.zone,
             "zone_source": track.zone_source,
             "track_id": track.track_id,
             "seq": track.seq,
             "first_t": round(float(track.first_t), 3),
             "locked": locked,
+            "settled": bool(track.settled),
             "tentative": track.state == TENTATIVE,
             "occluded": track.state == OCCLUDED,
             "user": track.user_fixed,
@@ -588,6 +637,7 @@ class TableMemory:
                     elif tr.misses >= self.occlude_after:
                         tr.state = OCCLUDED
                     continue
+                prev_box = list(tr.box)
                 tr.box = list(d["box"])
                 tr.last_t = t
                 tr.hits += 1
@@ -595,6 +645,7 @@ class TableMemory:
                 tr.state = ACTIVE
                 if tr.label is None and d["tile"]:
                     tr.votes[d["tile"]] = tr.votes.get(d["tile"], 0.0) + d["conf"] * weight
+                self._update_settle(tr, prev_box, d["box"], t)
 
             new_dets = [d for d in dets if d["new"]]
             if fast:

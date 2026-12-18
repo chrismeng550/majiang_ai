@@ -266,3 +266,87 @@ def test_record_and_lookup_track_fix_and_include_table_flag(tmp_path):
     assert out_without["table"][0]["tile"] == "5万"
     out_with, _ = apply_corrections_to_auto(video, 10.0, auto, learning_dir=ldir)
     assert out_with["table"][0]["tile"] == "6万"
+
+
+def test_settle_freezes_box_and_ignores_jitter():
+    """落定即锁定：连续稳定 6 帧后冻结位置，检测抖动不再改写框和牌名。"""
+    mem = _mem()
+    mem.update(1.0, [_det("5万", 100, conf=0.9)])
+    out = mem.update(2.0, [_det("5万", 100, conf=0.9)])
+    assert out[0]["locked"] is True and out[0]["settled"] is False
+    for i in range(6):
+        out = mem.update(3.0 + i, [_det("5万", 100, conf=0.9)])
+    assert out[0]["settled"] is True
+    frozen = list(out[0]["box"])
+    # 之后检测抖动 ±6px（< 0.25 张牌宽）不改写框，牌名保持
+    for i, dx in enumerate((6, -5, 4, -6, 3)):
+        out = mem.update(10.0 + i, [_det("5万", 100 + dx, conf=0.9)])
+        assert out[0]["tile"] == "5万" and out[0]["locked"] is True
+        assert out[0]["box"] == frozen
+
+
+def test_settled_track_unlocks_when_pushed_and_reidentifies():
+    """落定后被顶走（连续 3 帧位移 > 0.7 张牌）才解锁重识别；单帧抖动不解锁。"""
+    mem = _mem()
+    mem.update(1.0, [_det("5万", 100, conf=0.9)])
+    mem.update(2.0, [_det("5万", 100, conf=0.9)])
+    for i in range(6):
+        out = mem.update(3.0 + i, [_det("5万", 100, conf=0.9)])
+    assert out[0]["settled"] is True
+    # 单帧大位移：不解锁
+    out = mem.update(9.5, [_det("6万", 160, conf=0.9)])
+    assert out[0]["tile"] == "5万" and out[0]["settled"] is True
+    # 回到原位：位移计数清零
+    out = mem.update(9.8, [_det("5万", 100, conf=0.9)])
+    assert out[0]["tile"] == "5万" and out[0]["settled"] is True
+    # 被顶走 60px（0.75 张牌宽，仍在匹配门限 0.8 内）连续 3 帧：解锁，牌名清空等待重新识别
+    for i in range(3):
+        out = mem.update(10.0 + i, [_det("6万", 160, conf=0.9)])
+    assert out[0]["tile"] == "?" and out[0]["locked"] is False
+    assert any("位置大幅移动" in f["reason"] for f in mem.fixes)
+    # 新位置连续两帧 6万：重新锁定为新牌名
+    mem.update(13.0, [_det("6万", 160, conf=0.9)])
+    out = mem.update(14.0, [_det("6万", 160, conf=0.9)])
+    assert out[0]["tile"] == "6万" and out[0]["locked"] is True
+
+
+def test_settle_freezes_box_and_ignores_jitter():
+    """落定即锁定：连续稳定 6 帧后冻结位置，检测抖动不再改写框和牌名。"""
+    mem = _mem()
+    mem.update(1.0, [_det("5万", 100, conf=0.9)])
+    out = mem.update(2.0, [_det("5万", 100, conf=0.9)])
+    assert out[0]["locked"] is True and out[0]["settled"] is False
+    for i in range(6):
+        out = mem.update(3.0 + i, [_det("5万", 100, conf=0.9)])
+    assert out[0]["settled"] is True
+    frozen = list(out[0]["box"])
+    # 之后检测抖动 ±6px（< 0.25 张牌宽）不改写框，牌名保持
+    for i, dx in enumerate((6, -5, 4, -6, 3)):
+        out = mem.update(10.0 + i, [_det("5万", 100 + dx, conf=0.9)])
+        assert out[0]["tile"] == "5万" and out[0]["locked"] is True
+        assert out[0]["box"] == frozen
+
+
+def test_settled_track_unlocks_when_pushed_and_reidentifies():
+    """落定后被顶走（连续 3 帧位移 > 0.7 张牌）才解锁重识别；单帧抖动不解锁。"""
+    mem = _mem()
+    mem.update(1.0, [_det("5万", 100, conf=0.9)])
+    mem.update(2.0, [_det("5万", 100, conf=0.9)])
+    for i in range(6):
+        out = mem.update(3.0 + i, [_det("5万", 100, conf=0.9)])
+    assert out[0]["settled"] is True
+    # 单帧大位移：不解锁
+    out = mem.update(9.5, [_det("6万", 160, conf=0.9)])
+    assert out[0]["tile"] == "5万" and out[0]["settled"] is True
+    # 回到原位：位移计数清零
+    out = mem.update(9.8, [_det("5万", 100, conf=0.9)])
+    assert out[0]["tile"] == "5万" and out[0]["settled"] is True
+    # 被顶走 60px（0.75 张牌宽，仍在匹配门限 0.8 内）连续 3 帧：解锁，牌名清空等待重新识别
+    for i in range(3):
+        out = mem.update(10.0 + i, [_det("6万", 160, conf=0.9)])
+    assert out[0]["tile"] == "?" and out[0]["locked"] is False
+    assert any("位置大幅移动" in f["reason"] for f in mem.fixes)
+    # 新位置连续两帧 6万：重新锁定为新牌名
+    mem.update(13.0, [_det("6万", 160, conf=0.9)])
+    out = mem.update(14.0, [_det("6万", 160, conf=0.9)])
+    assert out[0]["tile"] == "6万" and out[0]["locked"] is True
