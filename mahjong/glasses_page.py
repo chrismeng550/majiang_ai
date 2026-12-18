@@ -406,7 +406,7 @@ body.clean .hud-bottom{left:16px;right:16px}
         <div id="hidden-inference"><span class="muted">根据未见牌池推断暗牌可能是什么</span></div>
       </div>
       <div class="sec">
-        <div class="sec-t">桌面可见牌 / 对手（自动识别）</div>
+        <div class="sec-t" id="opponents-title">桌面可见牌 / 对手（自动识别，仅供参考）</div>
         <div id="opponents"><span class="muted">暂无识别结果</span></div>
       </div>
       <div class="sec">
@@ -504,7 +504,7 @@ body.clean .hud-bottom{left:16px;right:16px}
             <button id="btn-delete-all-table" class="danger" title="把本帧自动识别到的桌面牌全部删掉（写入学习库，本帧及随后数秒不再显示）">本帧全部删除</button>
             <span id="corr-msg"></span>
           </div>
-          <div class="hint">每一行都有“删除”按钮：桌面上没有这张牌/重复/误检时直接点删除，立即生效并写入学习库（本帧及随后数秒同位置不再显示）。改牌名（如 南风→北风）或改归属玩家后点“保存桌面牌纠错并学习”：以后同一视频自动按纠正显示，改过牌名的牌面截图会作为样本继续纠正后续帧的相似牌。</div>
+          <div class="hint">提示：如果只是想准确记录“谁打了什么、打了几张”，推荐用左侧 **⚡ 顺序标记** 页签——标记后自动识别的桌面牌会自动隐藏、记牌器也按你的标记计算，不需要在这里一张张删除。这里的删除/改名用于纠错自动识别本身（会写入学习库，本帧及随后数秒同位置不再显示）。改牌名（如 南风→北风）或改归属玩家后点“保存桌面牌纠错并学习”：以后同一视频自动按纠正显示，改过牌名的牌面截图会作为样本继续纠正后续帧的相似牌。</div>
         </div>
       </div>
     </section>
@@ -559,6 +559,8 @@ body.clean .hud-bottom{left:16px;right:16px}
     var mm = String(m).padStart(2,'0'), ss = String(s).padStart(2,'0');
     return h > 0 ? String(h).padStart(2,'0') + ':' + mm + ':' + ss : mm + ':' + ss;
   }
+  // 提交给后端的时间与轮询一致（毫秒精度），避免暂停时刚标记的事件因浮点舍入落到“未来”而被隐藏
+  function tStamp(){ return Number(T.toFixed(3)); }
   function fmtT(sec){ return Number(sec).toFixed(1) + 's'; }
   function suitClass(tile){
     if (tile === '东风' || tile === '南风' || tile === '西风' || tile === '北风'
@@ -696,6 +698,17 @@ body.clean .hud-bottom{left:16px;right:16px}
   }
 
   function renderOpponents(opponents, data){
+    var title = $('opponents-title');
+    var markedMode = !!(data && (data.river_source === 'marked' || (data.records && data.records.length)));
+    if (title) {
+      title.textContent = markedMode
+        ? '牌河（已按你的顺序标记为准，自动桌面牌已隐藏）'
+        : '桌面可见牌 / 对手（自动识别，仅供参考）';
+    }
+    if (markedMode) {
+      opponentsEl.innerHTML = '<span class="muted">已采用你的顺序标记作为牌河和记牌依据，自动识别的桌面牌（可能有重复/误检）已隐藏、不参与记牌；牌河见下方“已标记动作 / 牌河”。</span>';
+      return;
+    }
     var tableByZone = (data && data.table_by_zone) || {};
     var zones = ['上家', '对家', '下家', '我'];
     var html = zones.map(function(zone){
@@ -725,7 +738,8 @@ body.clean .hud-bottom{left:16px;right:16px}
     records.forEach(function(r){
       if (r && r.player && order.indexOf(r.player) < 0) order.push(r.player);
     });
-    markedEl.innerHTML = order.map(function(p){
+    var head = '<div class="muted" style="margin-bottom:4px">共 ' + records.length + ' 条标记（谁打的和数量以此为准）</div>';
+    markedEl.innerHTML = head + order.map(function(p){
       var items = records.filter(function(r){ return r && r.player === p; });
       if (!items.length) return '';
       var discards = items.filter(function(r){ return r.action === 'discard'; });
@@ -915,7 +929,7 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   function submitQuick(tile){
     var action = qAction, player = qPlayer;
-    var payload = {t: T, player: player, action: action};
+    var payload = {t: tStamp(), player: player, action: action};
     if (action === 'chi') {
       if (qSel.length !== 3) return;
       payload.tiles = qSel.slice();
@@ -1046,7 +1060,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     if (!btn) return;
     btn.disabled = true;
     postJson('/api/glasses/' + SID + '/event_delete', {
-      t: T, timestamp: Number(btn.getAttribute('data-ts')),
+      t: tStamp(), timestamp: Number(btn.getAttribute('data-ts')),
       player: btn.getAttribute('data-player'), action: btn.getAttribute('data-action'),
       tile: btn.getAttribute('data-tile') || ''
     }).then(function(res){ afterPost(res, 'entry-msg'); }).catch(function(){ btn.disabled = false; });
@@ -1055,11 +1069,11 @@ body.clean .hud-bottom{left:16px;right:16px}
   // 纠错识别：手牌与桌面牌
   $('btn-save-hand').addEventListener('click', function(){
     postJson('/api/glasses/' + SID + '/hand', {
-      t: T, tiles: $('hand-input').value, remember: $('hand-remember') ? $('hand-remember').checked : true
+      t: tStamp(), tiles: $('hand-input').value, remember: $('hand-remember') ? $('hand-remember').checked : true
     }).then(function(res){ afterPost(res, 'corr-msg'); }).catch(function(){ corrMsg.textContent = '网络错误'; });
   });
   $('btn-clear-hand').addEventListener('click', function(){
-    postJson('/api/glasses/' + SID + '/hand', {t: T, tiles: ''}).then(function(res){ afterPost(res, 'corr-msg'); });
+    postJson('/api/glasses/' + SID + '/hand', {t: tStamp(), tiles: ''}).then(function(res){ afterPost(res, 'corr-msg'); });
   });
   tableCorrEl.addEventListener('click', function(e){
     var btn = e.target && e.target.classList && e.target.classList.contains('corr-del-btn') ? e.target : null;
@@ -1070,7 +1084,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     if (!r) return;
     btn.disabled = true;
     postJson('/api/glasses/' + SID + '/correct', {
-      t: T, table: [{box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: r.tile, zone: r.zone, delete: true}]
+      t: tStamp(), table: [{box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: r.tile, zone: r.zone, delete: true}]
     }).then(function(res){ afterPost(res, 'corr-msg'); }).catch(function(){ btn.disabled = false; corrMsg.textContent = '网络错误'; });
   });
   $('btn-delete-all-table').addEventListener('click', function(){
@@ -1083,7 +1097,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     var items = rows.map(function(r){
       return {box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: r.tile, zone: r.zone, delete: true};
     });
-    postJson('/api/glasses/' + SID + '/correct', {t: T, table: items})
+    postJson('/api/glasses/' + SID + '/correct', {t: tStamp(), table: items})
       .then(function(res){ afterPost(res, 'corr-msg'); })
       .catch(function(){ corrMsg.textContent = '网络错误'; corrMsg.style.color = '#fda4af'; });
   });
@@ -1103,12 +1117,12 @@ body.clean .hud-bottom{left:16px;right:16px}
       corrMsg.style.color = '#fcd34d';
       return;
     }
-    postJson('/api/glasses/' + SID + '/correct', {t: T, table: items})
+    postJson('/api/glasses/' + SID + '/correct', {t: tStamp(), table: items})
       .then(function(res){ afterPost(res, 'corr-msg'); })
       .catch(function(){ corrMsg.textContent = '网络错误'; corrMsg.style.color = '#fda4af'; });
   });
   $('btn-undo').addEventListener('click', function(){
-    postJson('/api/glasses/' + SID + '/undo', {t: T}).then(function(res){ afterPost(res, 'entry-msg'); });
+    postJson('/api/glasses/' + SID + '/undo', {t: tStamp()}).then(function(res){ afterPost(res, 'entry-msg'); });
   });
   $('tab-btn-mark').addEventListener('click', function(){ showDrawerTab('mark'); });
   $('tab-btn-correct').addEventListener('click', function(){ showDrawerTab('correct'); });
@@ -1149,7 +1163,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     if (!btn) return;
     btn.disabled = true;
     btn.textContent = '正在开启…';
-    postJson('/api/glasses/' + SID + '/auto', {t: T}).then(function(result){
+    postJson('/api/glasses/' + SID + '/auto', {t: tStamp()}).then(function(result){
       if (result.ok && result.data && result.data.view) { render(result.data.view); poll(); }
       else { btn.disabled = false; btn.textContent = '开启自动识别'; }
     }).catch(function(){ btn.disabled = false; btn.textContent = '开启自动识别'; });

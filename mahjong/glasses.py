@@ -331,21 +331,48 @@ def build_glasses_view(
         effective_own = manual_hand
         hand_source = "manual" if manual_hand else "none"
 
-    if auto_available:
+    # 用户已按顺序标记时，牌河与记牌以标记为准（自动识别的桌面牌只作参考，不参与记牌）
+    if events:
+        counter = compute_tile_counter(rules, events, effective_own)
+        river_source = "marked"
+        extra_visible = []
+    elif auto_available:
         extra_visible = [str(row.get("tile")) for row in auto_table if row.get("tile")]
-        # 自动识别模式下，桌面可见牌已包含弃牌/副露；手动事件仅在无自动结果时参与
         counter = compute_tile_counter(rules, [], effective_own, extra_visible)
+        river_source = "auto"
     else:
         extra_visible = []
-        counter = compute_tile_counter(rules, events, effective_own)
+        counter = compute_tile_counter(rules, [], effective_own)
+        river_source = "none"
     remaining = {row["tile"]: int(row["remaining"]) for row in counter}
     unseen_total = sum(remaining.values())
+
+    marked_rivers: dict[str, dict[str, Any]] = {}
+    for _p in PLAYERS:
+        marked_rivers[_p] = {"discards": [], "melds": []}
+    for _e in events:
+        slot = marked_rivers.setdefault(_e.player, {"discards": [], "melds": []})
+        if _e.action == "discard":
+            if _e.tile:
+                slot["discards"].append(_e.tile)
+        else:
+            slot["melds"].append({
+                "action": _e.action,
+                "action_label": _e.action_label,
+                "tile": _e.tile or "",
+                "tiles": list(_e.tiles or []),
+                "from_player": _e.from_player or "",
+                "timestamp": round(float(_e.timestamp), 3),
+            })
+    marked_rivers = {
+        p: v for p, v in marked_rivers.items() if v["discards"] or v["melds"]
+    }
 
     state = analysis.get("state") or {}
     records = list(analysis.get("records") or [])
     observer = str(state.get("observer") or PLAYERS[0])
     players = list(state.get("players") or [])
-    if not records and not effective_own and not auto_table:
+    if not records and not effective_own and not auto_table and not events:
         phase = WAITING
     elif state.get("status") == "finished":
         phase = FINISHED
@@ -426,6 +453,11 @@ def build_glasses_view(
                 if ltotal:
                     parts.append(f"本视频学习库已记住 {ltotal} 条纠正")
                 notes.append("自我纠正学习：" + "、".join(parts) + "。")
+            if river_source == "marked":
+                notes.append(
+                    "已按你的顺序标记作为牌河与记牌依据：自动识别的桌面牌已隐藏、不参与记牌，"
+                    "避免重复/误检干扰；手牌仍由自动识别提供（可纠错并记住）。"
+                )
             notes.append(
                 "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检，"
                 "区域归属为画面位置推断；可用【录入】修正或作为兜底。"
@@ -540,6 +572,8 @@ def build_glasses_view(
             "conservation_ok": state.get("conservation_ok", True),
         },
         "records": records,
+        "river_source": river_source,
+        "marked_rivers": marked_rivers,
         "latest_event": analysis.get("latest_event"),
         "tile_counter": counter,
         "tile_groups": group_tile_counter(counter),

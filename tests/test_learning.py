@@ -342,6 +342,47 @@ def test_http_correction_learning_and_marks_persist_across_sessions(tmp_path):
         server.stop()
 
 
+def test_ordered_marks_override_auto_table_and_counter():
+    """用户按顺序标记后：牌河/记牌以标记为准，自动桌面牌不参与记牌（避免重复误检干扰）。"""
+    from mahjong.events import Event
+    from mahjong.game_io import GameDocument
+    from mahjong.glasses import build_glasses_view
+    from mahjong.live import SYNC_MODE, LiveAnalysisSession
+
+    cfg = load_ruleset_config("hainan_mahjong")
+    doc = GameDocument.create_new(cfg, notes="marks override test")
+    doc.add_event(Event(10.0, "我", "discard", "西风", tiles=["西风"], source="manual", confirmed=True))
+    doc.add_event(Event(11.0, "下家", "discard", "西风", tiles=["西风"], source="manual", confirmed=True))
+    doc.add_event(Event(12.0, "对家", "discard", "南风", tiles=["南风"], source="manual", confirmed=True))
+    session = LiveAnalysisSession(doc, 0.0, 60.0, mode=SYNC_MODE, video_name="v.mp4")
+    auto = {
+        "ok": True, "t": 12.0,
+        "hand": [{"tile": "1万", "conf": 0.9, "box": [0, 0, 10, 10]}],
+        "hand_tiles": ["1万"], "hand_conf": 0.9,
+        "table": [
+            {"tile": "西风", "zone": "下家", "conf": 0.8, "box": [1, 1, 9, 9]},
+            {"tile": "西风", "zone": "我", "conf": 0.8, "box": [2, 2, 8, 8]},
+            {"tile": "红中", "zone": "对家", "conf": 0.7, "box": [3, 3, 7, 7]},
+        ],
+        "table_by_zone": {"下家": ["西风"], "我": ["西风"], "对家": ["红中"]}, "n_dets": 3,
+    }
+    view = build_glasses_view(
+        doc, doc.effective_rules(), session.analysis_at(12.0), [], 12.0,
+        {"session_id": "s", "video_name": "v.mp4", "start_time": 0.0, "end_time": 60.0,
+         "mode": SYNC_MODE, "rule": {"id": "hainan_mahjong", "name": "海南麻将", "tile_count": 136, "tiles": []}},
+        auto_result=auto,
+    )
+    assert view["river_source"] == "marked"
+    assert view["marked_rivers"]["我"]["discards"] == ["西风"]
+    assert view["marked_rivers"]["下家"]["discards"] == ["西风"]
+    assert view["marked_rivers"]["对家"]["discards"] == ["南风"]
+    assert [r["player"] for r in view["records"]] == ["我", "下家", "对家"]
+    rem = {row["tile"]: row["remaining"] for row in view["tile_counter"]}
+    # 两张西风、一张南风按标记计为已见；自动桌面里的“红中”不参与记牌（仍剩 4 张）
+    assert rem["西风"] == 2 and rem["南风"] == 3 and rem["红中"] == 4
+    assert any("已按你的顺序标记作为牌河与记牌依据" in n for n in view["notes"])
+
+
 def test_glasses_page_contains_correction_ui():
     from mahjong.glasses_page import render_glasses_page
 
