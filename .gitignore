@@ -22,3 +22,10 @@ data/games/*
 *.log
 Thumbs.db
 .DS_Store
+
+# 第三方 ONNX 模型二进制不入库（体积大、后续会替换），下载方式见 models/README.md
+models/*.onnx
+models/*.pt
+models/*.pth
+models/*.engine
+models/*.tflite

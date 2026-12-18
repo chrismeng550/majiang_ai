@@ -111,4 +111,19 @@ def test_normalize_tile_name_errors():
 
 
 def test_tile_sets_mapping_contains_expected_ids():
-    assert set(TILE_SETS) == {"basic_136", "basic_136_plus_flowers_144"}
+    assert set(TILE_SETS) == {
+        "basic_136",
+        "basic_136_plus_flowers_144",
+        "basic_108_plus_zhong_112",
+    }
+
+
+def test_qiqihar_112_tile_set():
+    spec = get_tile_set("basic_108_plus_zhong_112")
+    assert spec.total == 112
+    assert len(spec.tiles) == 28
+    assert spec.flowers == ()
+    pool = Counter(build_tile_pool("basic_108_plus_zhong_112"))
+    assert sum(pool.values()) == 112
+    assert pool["1万"] == 4 and pool["红中"] == 4
+    assert pool["东风"] == 0 and pool["发财"] == 0 and pool["春"] == 0

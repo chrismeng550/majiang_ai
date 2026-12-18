@@ -45,6 +45,7 @@ from mahjong.inference import remaining_tile_counts
 from mahjong.live import (
     DOC_MODE,
     SIM_MODE,
+    SYNC_MODE,
     analyze_state,
     build_replay_document,
 )
@@ -618,11 +619,11 @@ if "live_base_url" not in st.session_state:
 
 doc: GameDocument = st.session_state.doc
 
-st.title("Mahjong AI｜海南麻将离线复盘工作台")
+st.title("Mahjong AI｜麻将规则库与智能眼镜模拟工作台")
 st.caption(
-    "当前版本 v1.3：实时分析大屏（上传视频流畅播放 + 四家出牌实时记录 + 模拟推演分析/危险牌提示）"
-    "+ 人工标注/纠错留痕 + 标准牌局 JSON + 公开牌局状态机 + 牌张守恒 + 概率基线接口。"
-    "自动识牌模型、完整海南麻将规则引擎、真实手机/眼镜端尚未实现；大屏默认使用明确标注的模拟推演数据。"
+    "当前版本：智能眼镜模拟（先选择玩法 → 第一视角视频 HUD：记牌器 / 本家手牌 / 规则校验 / 危险牌；"
+    "真实事件同步、不编造牌面）+ 规则知识库（海南麻将 / 齐齐哈尔麻将）+ 人工标注/纠错留痕 + 标准牌局 JSON + 状态机/守恒/概率基线接口。"
+    "自动识牌模型、完整胡牌/番种/听牌规则引擎、真实眼镜硬件端尚未实现；HUD 只显示人工录入/已标注的真实事件。"
 )
 
 # ---------------------------------------------------------------------------
@@ -689,12 +690,23 @@ tab_realtime, tab_video, tab_events, tab_analysis, tab_help = st.tabs(
 # 0. 实时模拟（眼镜视角）
 # ===========================================================================
 with tab_realtime:
-    st.subheader("0. 实时分析大屏：上传视频，边播边记录四家出牌并实时分析")
+    st.markdown("### 智能眼镜模拟（先选择玩法）")
     st.caption(
-        "浏览器内流畅播放（常驻解码 + MJPEG 推流，不再逐秒 seek 抽帧卡顿）；"
-        "播放时自动记录每家出牌、牌河、副露，并实时给出听牌风险与危险牌提示（启发式）。"
-        "当前尚未接入自动识牌模型：默认使用“模拟推演（演示）”生成四家出牌与分析数据，"
-        "也可切换为“当前牌局事件”使用人工录入/已载入的事件。"
+        "推荐入口：先选择麻将玩法（海南麻将 / 齐齐哈尔麻将 …），再进入模拟智能眼镜 HUD 画面："
+        "第一视角视频 + 自动识别本家手牌与桌面可见牌 + 记牌器 + 手牌分析（向听/进张/推荐打牌）+ 暗牌概率推断。"
+        "自动识别由本地 ONNX 视觉模型完成，被手遮挡或倾斜的牌可能漏检/误判，可用【录入】修正或作为兜底。"
+    )
+    try:
+        _entry_server = get_live_server()
+        _embed_iframe(f"{_entry_server.base_url}/", height=800)
+        st.link_button("在新窗口打开：选择玩法 → 智能眼镜模拟", f"{_entry_server.base_url}/")
+    except Exception as exc:
+        st.warning(f"智能眼镜入口启动失败：{exc}")
+    st.divider()
+    st.subheader("离线调试面板（旧版实时模拟 / 人工录入）")
+    st.caption(
+        "浏览器内流畅播放（常驻解码 + MJPEG 推流）；播放时自动记录每家出牌、牌河、副露，并实时给出听牌风险与危险牌提示（启发式）。"
+        "默认使用“真实事件同步”（不生成模拟牌面）；如需查看旧版演示效果，可在“分析数据源”中手动切换到“模拟推演（演示）”。"
     )
     rt_upload = st.file_uploader(
         "上传视频（≤200MB 可直接上传；更大的视频请复制到 data/uploads/ 后在下方选择）",
@@ -770,15 +782,17 @@ with tab_realtime:
                     )
                 with sc3:
                     mode_labels = {
-                        SIM_MODE: "模拟推演（演示：自动生成四家出牌与实时分析）",
+                        SYNC_MODE: "真实事件同步（推荐：只显示人工录入/标注事件，不编造牌面）",
+                        SIM_MODE: "模拟推演（演示：自动生成四家出牌，仅调试用）",
                         DOC_MODE: "当前牌局事件（人工录入 / 已载入）",
                     }
                     selected_mode = st.selectbox(
                         "分析数据源",
-                        [SIM_MODE, DOC_MODE],
+                        [SYNC_MODE, SIM_MODE, DOC_MODE],
                         format_func=lambda m: mode_labels[m],
+                        index=0,
                         key=f"rt_mode_{video_key}",
-                        help="尚无自动识牌模型：选“模拟推演”可立即看到完整的四家出牌记录与实时分析效果。",
+                        help="尚无自动识牌模型：“真实事件同步”只显示人工录入/标注事件（不会在开局前编造牌面）；“模拟推演”仅用于调试旧版演示效果。",
                     )
                 with sc4:
                     st.write("")
@@ -830,7 +844,11 @@ with tab_realtime:
                                 st.session_state["live_session_id"] = None
                                 st.session_state["live_base_url"] = None
                                 st.session_state["_live_error"] = str(exc)
-                            mode_text = "模拟推演（演示）" if selected_mode == SIM_MODE else "当前牌局事件"
+                            mode_text = {
+                                SYNC_MODE: "真实事件同步",
+                                SIM_MODE: "模拟推演（演示）",
+                                DOC_MODE: "当前牌局事件",
+                            }.get(selected_mode, selected_mode)
                             _flash(
                                 "info",
                                 f"实时分析已开始：{_format_seconds(start_t)} ~ {_format_seconds(end_t)}，"
@@ -847,9 +865,9 @@ with tab_realtime:
                 session_id = st.session_state.get("live_session_id")
                 base_url = st.session_state.get("live_base_url")
                 if session_id and base_url:
-                    live_url = f"{base_url}/live/{session_id}"
+                    live_url = f"{base_url}/glasses/{session_id}"
                     st.markdown(
-                        f"**实时分析大屏**（独立本地页面：流畅播放 + 四家出牌实时记录 + 实时分析）"
+                        "**智能眼镜模拟画面**（第一视角视频 + 记牌器 + 本家手牌 + 规则校验 + 危险牌）"
                     )
                     _embed_iframe(live_url, height=980)
                     st.caption(
@@ -857,7 +875,7 @@ with tab_realtime:
                         "用于实时分析，原声可在“视频与画面”页播放）。"
                         "若内嵌页面没有自动刷新，可点击下方按钮在新窗口打开。"
                     )
-                    st.link_button("在新窗口打开实时分析大屏", live_url)
+                    st.link_button("在新窗口打开智能眼镜模拟画面", live_url)
                 elif st.session_state.get("_live_error"):
                     st.warning(
                         "实时分析大屏服务启动失败，已回退到逐秒面板："

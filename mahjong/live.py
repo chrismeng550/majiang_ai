@@ -44,6 +44,7 @@ SIM_EVENT_NOTE = "模拟推演事件（演示数据，非真实识牌）"
 SIM_DOC_NOTE = "模拟推演牌局：由程序按真实牌池与轮转规则生成，用于演示实时分析链路，不是真实视频识牌结果。"
 SIM_MODE = "simulated"
 DOC_MODE = "document"
+SYNC_MODE = "sync"  # 智能眼镜模拟：只用真实录入/标注事件，不生成任何模拟牌面
 MAX_SIM_TURNS = 84
 # 出牌记录默认包含的公开动作（摸牌不进入公开记录）
 PUBLIC_RECORD_ACTIONS = (
@@ -308,7 +309,25 @@ def build_replay_document(
         return sim_doc, SIM_MODE
     if mode == DOC_MODE:
         return doc, DOC_MODE
-    raise ValueError("mode 只能是 'simulated' 或 'document'")
+    if mode == SYNC_MODE:
+        rules = doc.effective_rules()
+        video = dict(doc.video or {})
+        if video_name:
+            video.setdefault("path", video_name)
+        sync_doc = GameDocument.create_new(
+            rules,
+            video=video,
+            game_id=f"sync_{int(start_time)}_{int(end_time)}",
+            notes="真实事件同步：只使用人工录入/已标注事件，不生成任何模拟牌面。",
+        )
+        sync_doc.metadata = {
+            "synthetic": False,
+            "mode": SYNC_MODE,
+            "start_time": float(start_time),
+            "end_time": float(end_time),
+        }
+        return sync_doc, SYNC_MODE
+    raise ValueError("mode 只能是 'simulated'、'document' 或 'sync'")
 
 
 # ---------------------------------------------------------------------------

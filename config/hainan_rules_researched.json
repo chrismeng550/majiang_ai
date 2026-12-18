@@ -1,0 +1,744 @@
+{
+  "schema_version": "1.1",
+  "rule_id": "hainan_mahjong_researched_v1",
+  "name": "海南麻将（综合整理版）（规则库导出，待视频确认）",
+  "description": "由规则数据库 data/rules/mahjong_rules.db 导出的运行配置。结构已通过 validate_rules_config 校验；差异项与待确认问题见 verification / pending_questions。",
+  "research_status": "researched",
+  "verification_status": "pending",
+  "verified_against": null,
+  "source_video": {
+    "url": null,
+    "title": null,
+    "checked_at": null,
+    "evidence_notes": "待用户提供对应玩法的视频后逐项核对规则库中的 open_questions。"
+  },
+  "players": 4,
+  "seats": [
+    "我",
+    "下家",
+    "对家",
+    "上家"
+  ],
+  "turn_order": [
+    "我",
+    "下家",
+    "对家",
+    "上家"
+  ],
+  "turn_order_note": "逆时针：我 → 下家 → 对家 → 上家。",
+  "tile_set": "basic_136",
+  "copies_per_tile": 4,
+  "initial_hand_size": 13,
+  "dealer": {
+    "rule": "庄家胡牌或黄庄（流局）则连庄；闲家胡牌则庄家的下家坐庄",
+    "initial_extra_tile": true,
+    "first_draw": "dealer_discards_first",
+    "note": "庄家起手 14 张、闲家 13 张，庄家先打 1 张。"
+  },
+  "flowers": {
+    "enabled": false,
+    "tile_names": [
+      "春",
+      "夏",
+      "秋",
+      "冬",
+      "梅",
+      "兰",
+      "竹",
+      "菊"
+    ],
+    "copies_per_tile": 1,
+    "replacement_draw": false,
+    "count_as_exposed": true,
+    "note": "当前牌池 basic_136（136 张）不启用花牌。"
+  },
+  "wildcards": {
+    "enabled": false,
+    "tiles": [],
+    "note": "主流海南麻将无癞子；海南癞子麻将等衍生玩法需单独规则集。"
+  },
+  "allowed_actions": [
+    "draw",
+    "discard",
+    "chi",
+    "peng",
+    "ming_gang",
+    "an_gang",
+    "bu_gang",
+    "gang",
+    "flower",
+    "hu",
+    "zimo",
+    "dianpao",
+    "pass",
+    "unknown"
+  ],
+  "meld_rules": {
+    "chi": {
+      "allowed": false,
+      "from_previous_only": false,
+      "status": "researched"
+    },
+    "peng": {
+      "allowed": true,
+      "status": "researched"
+    },
+    "ming_gang": {
+      "allowed": true,
+      "from_any_discard": true,
+      "status": "researched"
+    },
+    "an_gang": {
+      "allowed": true,
+      "status": "researched"
+    },
+    "bu_gang": {
+      "allowed": true,
+      "rob_kong_allowed": true,
+      "status": "researched"
+    },
+    "flower": {
+      "allowed": false,
+      "replacement_draw": false,
+      "status": "researched"
+    }
+  },
+  "win_rules": {
+    "base_pattern": "4 个面子（顺子/刻子/杠）+ 1 对将牌；特殊型：七对、十三幺",
+    "min_fan": 1,
+    "zimo_allowed": true,
+    "dianpao_allowed": true,
+    "multiple_winners": false,
+    "seven_pairs": true,
+    "thirteen_orphans": true,
+    "must_have_flowers": false,
+    "jiang_258": "fan_condition",
+    "status": "researched"
+  },
+  "special_rules": {
+    "gang_flower": true,
+    "rob_kong": true,
+    "last_tile_draw": true,
+    "last_tile_discard": null,
+    "heavenly_hand": true,
+    "earthly_hand": true,
+    "status": "researched"
+  },
+  "scoring": {
+    "system": "fan_additive",
+    "base_score": null,
+    "fan_table": [
+      {
+        "code": "ping_hu",
+        "name": "平胡",
+        "aliases": [
+          "鸡胡",
+          "屁胡",
+          "基础胡"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "zi_mo",
+        "name": "自摸",
+        "aliases": [
+          "自摸胡"
+        ],
+        "fan_min": 0.0,
+        "fan_max": 2.0,
+        "fan_default": 1.0,
+        "unit": "fan_or_multiplier",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "men_qing",
+        "name": "门清",
+        "aliases": [
+          "门前清"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "peng_peng_hu",
+        "name": "碰碰胡",
+        "aliases": [
+          "对对胡",
+          "大对子"
+        ],
+        "fan_min": 2.0,
+        "fan_max": 5.0,
+        "fan_default": 3.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "hun_yi_se",
+        "name": "混一色",
+        "aliases": [
+          "混色"
+        ],
+        "fan_min": 2.0,
+        "fan_max": 5.0,
+        "fan_default": 3.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "qing_yi_se",
+        "name": "清一色",
+        "aliases": [
+          "清色"
+        ],
+        "fan_min": 2.0,
+        "fan_max": 10.0,
+        "fan_default": 5.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "qi_dui",
+        "name": "七对",
+        "aliases": [
+          "七对子",
+          "暗七对"
+        ],
+        "fan_min": 2.0,
+        "fan_max": 10.0,
+        "fan_default": 3.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "hao_hua_qi_dui",
+        "name": "豪华七对",
+        "aliases": [
+          "龙七对",
+          "清七对",
+          "清龙七对"
+        ],
+        "fan_min": 3.0,
+        "fan_max": 20.0,
+        "fan_default": 4.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "shi_san_yao",
+        "name": "十三幺",
+        "aliases": [
+          "十三烂",
+          "国士无双"
+        ],
+        "fan_min": 7.0,
+        "fan_max": 20.0,
+        "fan_default": 10.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "da_san_yuan",
+        "name": "大三元",
+        "aliases": [],
+        "fan_min": 5.0,
+        "fan_max": 20.0,
+        "fan_default": 8.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "xiao_san_yuan",
+        "name": "小三元",
+        "aliases": [],
+        "fan_min": 5.0,
+        "fan_max": 10.0,
+        "fan_default": 5.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "da_si_xi",
+        "name": "大四喜",
+        "aliases": [],
+        "fan_min": 10.0,
+        "fan_max": 30.0,
+        "fan_default": 10.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "xiao_si_xi",
+        "name": "小四喜",
+        "aliases": [],
+        "fan_min": 6.0,
+        "fan_max": 20.0,
+        "fan_default": 6.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "er_wu_ba_jiang",
+        "name": "二五八将",
+        "aliases": [
+          "有眼",
+          "二五八做将"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "jian_ke",
+        "name": "箭刻",
+        "aliases": [
+          "箭牌刻子"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "confirmed"
+      },
+      {
+        "code": "men_feng_ke",
+        "name": "门风刻",
+        "aliases": [
+          "自位风刻",
+          "风刻牌"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "confirmed"
+      },
+      {
+        "code": "ling_feng_ke",
+        "name": "令风刻",
+        "aliases": [
+          "圈风刻",
+          "令牌刻子"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "confirmed"
+      },
+      {
+        "code": "qiang_gang_hu",
+        "name": "抢杠胡",
+        "aliases": [
+          "抢杠"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 5.0,
+        "fan_default": 2.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "gang_shang_kai_hua",
+        "name": "杠上开花",
+        "aliases": [
+          "杠开",
+          "杠上花"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 5.0,
+        "fan_default": 1.0,
+        "unit": "fan_or_multiplier",
+        "is_win_requirement": true,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "hua_shang_tian_hua",
+        "name": "花上添花",
+        "aliases": [
+          "杠上添花"
+        ],
+        "fan_min": 3.0,
+        "fan_max": 3.0,
+        "fan_default": 3.0,
+        "unit": "multiplier",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "hai_di_lao_yue",
+        "name": "海底捞月",
+        "aliases": [
+          "海底胡"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 5.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "tian_hu",
+        "name": "天胡",
+        "aliases": [],
+        "fan_min": 2.0,
+        "fan_max": 10.0,
+        "fan_default": 3.0,
+        "unit": "fan_or_multiplier",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "di_hu",
+        "name": "地胡",
+        "aliases": [],
+        "fan_min": 2.0,
+        "fan_max": 10.0,
+        "fan_default": 3.0,
+        "unit": "fan_or_multiplier",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "fan_hua_dui_wei",
+        "name": "番花对位",
+        "aliases": [
+          "花牌对位"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "hua_hu",
+        "name": "花胡",
+        "aliases": [
+          "同色四花",
+          "七花",
+          "八花"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 2.0,
+        "fan_default": 1.0,
+        "unit": "multiplier",
+        "is_win_requirement": false,
+        "scope": "platform",
+        "status": "variant"
+      },
+      {
+        "code": "quan_feng_xiang",
+        "name": "全风向",
+        "aliases": [
+          "字一色"
+        ],
+        "fan_min": null,
+        "fan_max": null,
+        "fan_default": null,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "platform",
+        "status": "pending"
+      },
+      {
+        "code": "jin_gou_diao",
+        "name": "金钩钓",
+        "aliases": [],
+        "fan_min": 4.0,
+        "fan_max": 4.0,
+        "fan_default": 4.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "platform",
+        "status": "variant"
+      },
+      {
+        "code": "dai_yao",
+        "name": "带幺",
+        "aliases": [
+          "全带幺"
+        ],
+        "fan_min": 4.0,
+        "fan_max": 4.0,
+        "fan_default": 4.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "platform",
+        "status": "variant"
+      },
+      {
+        "code": "jiang_dui",
+        "name": "将对",
+        "aliases": [],
+        "fan_min": 16.0,
+        "fan_max": 16.0,
+        "fan_default": 16.0,
+        "unit": "fan",
+        "is_win_requirement": true,
+        "scope": "platform",
+        "status": "variant"
+      }
+    ],
+    "payment": "自摸三家付；点炮点炮者付（部分规则加点炮分）；杠钱与包牌细则见规则库。",
+    "fan_cap": null,
+    "status": "researched"
+  },
+  "verification": {
+    "tile_set": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiongya、shengsheng_hainan、sogou_baike_hainan、user_rules_text",
+      "note": "主流 136 张：万/筒/条各 36 张 + 字牌（东南西北中发白）28 张；另有 144 张玩法再加 8 张花牌。"
+    },
+    "copies_per_tile": {
+      "status": "confirmed",
+      "source": "规则库：Q01",
+      "note": "基础牌每种 4 张；花牌每种 1 张（仅含花牌模式）。"
+    },
+    "initial_hand_size": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiongya、sogou_baike_hainan、user_rules_text",
+      "note": "庄家 14 张，闲家各 13 张；庄家先打出 1 张。"
+    },
+    "dealer": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiongya、sogou_baike_hainan、user_rules_text、wechat_competition_rules",
+      "note": "首局随机/指定；庄家胡牌或黄庄连庄；闲家胡牌由庄家下家坐庄；庄家起手 14 张。"
+    },
+    "turn_order": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiongya、sogou_baike_hainan、user_rules_text",
+      "note": "逆时针；起手每次拿两墩（4 张），之后逐张摸牌；杠牌/补花从牌墙末端补 1 张。；逆时针：我 → 下家 → 对家 → 上家，与摸牌同向。"
+    },
+    "chi": {
+      "status": "pending",
+      "source": "规则库：baidu_baike_qiongya、sogou_baike_hainan、user_rules_text、wechat_competition_rules、wechat_platform_rules",
+      "note": "存在冲突：用户资料称传统不允许吃；搜狗百科、琼崖百科、竞赛规则、平台规则允许吃且仅限上家。主规则默认“不允许吃”，待视频确认。"
+    },
+    "peng": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiongya、sogou_baike_hainan、user_rules_text",
+      "note": "可碰任意一家打出的牌，组成明刻并亮出；碰/杠优先于吃。"
+    },
+    "gang": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiongya、user_rules_text、wechat_platform_rules",
+      "note": "明杠（直杠）：手中 3 张 + 他家打出第 4 张；暗杠：手中 4 张扣放；补杠（加杠）：碰后摸到第 4 张补杠；杠后从牌墙末端补 1 张；补杠可被抢杠。"
+    },
+    "flower": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiongya、sogou_baike_hainan、user_rules_text、wechat_competition_rules",
+      "note": "136 张玩法不用花牌；144 张玩法用 8 花：春、夏、秋、冬、梅、兰、菊、竹，每种 1 张。；144 张模式：摸到花牌亮出，从牌墙末端补 1 张；起手花牌在摸好 13 张后补；补到花牌重复补。"
+    },
+    "win_condition": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiongya、sogou_baike_hainan、user_rules_text、hainan_guize_hedafa_cam、hainan_suanyoufan_cam",
+      "note": "4 个面子（顺子/刻子/杠）+ 1 对将牌，或特殊型七对/十三幺；核心前提是“有番才能胡”。；七对、豪华七对、十三幺、碰碰胡、清一色、混一色、大三元/小三元、大四喜/小四喜、全风向（个别资料）等。"
+    },
+    "zimo_dianpao": {
+      "status": "pending",
+      "source": "规则库：hainan_youfan_asia、sogou_baike_hainan、user_rules_text、wechat_platform_rules",
+      "note": "自摸可胡、三家共同支付；点炮可胡、点炮者支付（部分规则加点炮分）；自摸常算番或按胡法加倍。传统按截胡（逆时针最近者优先，一炮单响），个别资料称可一炮多响。"
+    },
+    "special_rules": {
+      "status": "confirmed",
+      "source": "规则库：hainan_suanyoufan_cam、user_rules_text、wechat_competition_rules、wechat_platform_rules",
+      "note": "采用：抢杠胡、杠上开花、海底捞月、天胡、地胡、花上添花（144 模式）；部分平台另有杠上炮、花胡。番值/倍率各源不同。"
+    },
+    "scoring": {
+      "status": "pending",
+      "source": "规则库：baidu_baike_qiongya、hainan_suanyoufan_cam、hainan_youfan_asia、user_rules_text、wechat_competition_rules、wechat_platform_rules、xianya_hainan、shengsheng_hainan",
+      "note": "存在三套：番数累加（用户资料，给参考区间）、经典牌型分倍率（平台/百科）、番数累乘（部分攻略站）。各番种数值差异大（如碰碰胡 2-5、清一色 2-10、七对 2-10、十三幺 7-20/满番），需按视频或平台确定。；自摸三家付、点炮点炮者付（+点炮分）；杠钱（明杠每家 1 倍牌型分、暗杠 2 倍、补杠 1 倍）；包牌（三道/四道）；部分平台有基础分=底分+闲庄+连庄次数、封顶、花胡、查叫。底分与封顶需按玩法约定。"
+    },
+    "local_rules": {
+      "status": "pending",
+      "source": "规则库：baidu_baike_qiongya、user_rules_text、game_4399_qiongya、sogou_baike_hainan、wechat_competition_rules、wechat_platform_rules",
+      "note": "主流海南麻将没有癞子/万能牌；线上平台另有“海南癞子麻将”等衍生玩法，需单独规则集。；包牌（三道/四道/首轮被杠/被抢杠/剩 20 张点炮）、截胡、黄庄（七墩半/剩 16 张/摸完）、查叫、封顶、报听（个别）、番花对位、花胡、金钩钓/带幺/将对（平台扩展）；平台另有上噶/跟庄（竞赛规则明确不采用）。"
+    }
+  },
+  "pending_questions": [
+    {
+      "id": "Q01",
+      "question": "麻将牌的完整组成是什么？是否含花牌、特殊牌？",
+      "status": "confirmed",
+      "answer": "主流 136 张：万/筒/条各 36 张 + 字牌（东南西北中发白）28 张；另有 144 张玩法再加 8 张花牌。",
+      "evidence": "用户资料 + 搜狗百科/琼崖百科/圣盛/闲雅等；136 与 144 两种说法并存，默认 136。"
+    },
+    {
+      "id": "Q02",
+      "question": "是否使用花牌？花牌有哪些、每种几张？",
+      "status": "confirmed",
+      "answer": "136 张玩法不用花牌；144 张玩法用 8 花：春、夏、秋、冬、梅、兰、菊、竹，每种 1 张。",
+      "evidence": "用户资料、搜狗百科、琼崖百科、竞赛规则。"
+    },
+    {
+      "id": "Q03",
+      "question": "是否有混牌、癞子或特殊万能牌？",
+      "status": "pending",
+      "answer": "主流海南麻将没有癞子/万能牌；线上平台另有“海南癞子麻将”等衍生玩法，需单独规则集。",
+      "evidence": "用户资料未提癞子；琼崖百科列出海南癞子麻将等衍生模式。"
+    },
+    {
+      "id": "Q04",
+      "question": "每位玩家的起手牌数量是多少？",
+      "status": "confirmed",
+      "answer": "庄家 14 张，闲家各 13 张；庄家先打出 1 张。",
+      "evidence": "用户资料、搜狗百科、琼崖百科、圣盛。与现有状态机工作假设（四家 13 张、庄先摸）不同。"
+    },
+    {
+      "id": "Q05",
+      "question": "庄家如何确定？是否连庄？庄家是否起手多一张？",
+      "status": "confirmed",
+      "answer": "首局随机/指定；庄家胡牌或黄庄连庄；闲家胡牌由庄家下家坐庄；庄家起手 14 张。",
+      "evidence": "用户资料、搜狗百科、琼崖百科、竞赛规则。"
+    },
+    {
+      "id": "Q06",
+      "question": "摸牌顺序是什么？",
+      "status": "confirmed",
+      "answer": "逆时针；起手每次拿两墩（4 张），之后逐张摸牌；杠牌/补花从牌墙末端补 1 张。",
+      "evidence": "用户资料、搜狗百科、琼崖百科。"
+    },
+    {
+      "id": "Q07",
+      "question": "出牌顺序是什么？",
+      "status": "confirmed",
+      "answer": "逆时针：我 → 下家 → 对家 → 上家，与摸牌同向。",
+      "evidence": "用户资料、搜狗百科、琼崖百科。"
+    },
+    {
+      "id": "Q08",
+      "question": "是否允许吃牌？吃牌是否只能吃上家？",
+      "status": "pending",
+      "answer": "存在冲突：用户资料称传统不允许吃；搜狗百科、琼崖百科、竞赛规则、平台规则允许吃且仅限上家。主规则默认“不允许吃”，待视频确认。",
+      "evidence": "用户资料 vs 搜狗百科/琼崖百科/竞赛规则/平台规则。"
+    },
+    {
+      "id": "Q09",
+      "question": "碰牌规则是什么？",
+      "status": "confirmed",
+      "answer": "可碰任意一家打出的牌，组成明刻并亮出；碰/杠优先于吃。",
+      "evidence": "用户资料、搜狗百科、琼崖百科。"
+    },
+    {
+      "id": "Q10",
+      "question": "明杠、暗杠、补杠规则分别是什么？",
+      "status": "confirmed",
+      "answer": "明杠（直杠）：手中 3 张 + 他家打出第 4 张；暗杠：手中 4 张扣放；补杠（加杠）：碰后摸到第 4 张补杠；杠后从牌墙末端补 1 张；补杠可被抢杠。",
+      "evidence": "用户资料、琼崖百科、平台规则。"
+    },
+    {
+      "id": "Q11",
+      "question": "补花规则是什么？补花后如何补牌？",
+      "status": "confirmed",
+      "answer": "144 张模式：摸到花牌亮出，从牌墙末端补 1 张；起手花牌在摸好 13 张后补；补到花牌重复补。",
+      "evidence": "用户资料、搜狗百科、琼崖百科。"
+    },
+    {
+      "id": "Q12",
+      "question": "胡牌基本条件是什么？",
+      "status": "confirmed",
+      "answer": "4 个面子（顺子/刻子/杠）+ 1 对将牌，或特殊型七对/十三幺；核心前提是“有番才能胡”。",
+      "evidence": "用户资料、搜狗百科、琼崖百科。"
+    },
+    {
+      "id": "Q13",
+      "question": "自摸和点炮规则是什么？是否允许一炮多响？",
+      "status": "pending",
+      "answer": "自摸可胡、三家共同支付；点炮可胡、点炮者支付（部分规则加点炮分）；自摸常算番或按胡法加倍。传统按截胡（逆时针最近者优先，一炮单响），个别资料称可一炮多响。",
+      "evidence": "用户资料、搜狗百科、平台规则 vs 有番攻略站。"
+    },
+    {
+      "id": "Q14",
+      "question": "有哪些特殊胡牌牌型？",
+      "status": "confirmed",
+      "answer": "七对、豪华七对、十三幺、碰碰胡、清一色、混一色、大三元/小三元、大四喜/小四喜、全风向（个别资料）等。",
+      "evidence": "用户资料 + 搜狗百科/琼崖百科/算番站/规则和打法。"
+    },
+    {
+      "id": "Q15",
+      "question": "杠上开花、抢杠胡、海底等特殊规则是否采用？",
+      "status": "confirmed",
+      "answer": "采用：抢杠胡、杠上开花、海底捞月、天胡、地胡、花上添花（144 模式）；部分平台另有杠上炮、花胡。番值/倍率各源不同。",
+      "evidence": "用户资料、平台规则、竞赛规则、算番站。"
+    },
+    {
+      "id": "Q16",
+      "question": "番型如何计算？",
+      "status": "pending",
+      "answer": "存在三套：番数累加（用户资料，给参考区间）、经典牌型分倍率（平台/百科）、番数累乘（部分攻略站）。各番种数值差异大（如碰碰胡 2-5、清一色 2-10、七对 2-10、十三幺 7-20/满番），需按视频或平台确定。",
+      "evidence": "用户资料 + 各来源汇总，详见 fan_types 与 scoring_models。"
+    },
+    {
+      "id": "Q17",
+      "question": "输赢如何结算？",
+      "status": "pending",
+      "answer": "自摸三家付、点炮点炮者付（+点炮分）；杠钱（明杠每家 1 倍牌型分、暗杠 2 倍、补杠 1 倍）；包牌（三道/四道）；部分平台有基础分=底分+闲庄+连庄次数、封顶、花胡、查叫。底分与封顶需按玩法约定。",
+      "evidence": "用户资料、平台规则、琼崖百科、圣盛。"
+    },
+    {
+      "id": "Q18",
+      "question": "有哪些地方性特殊规则？",
+      "status": "pending",
+      "answer": "包牌（三道/四道/首轮被杠/被抢杠/剩 20 张点炮）、截胡、黄庄（七墩半/剩 16 张/摸完）、查叫、封顶、报听（个别）、番花对位、花胡、金钩钓/带幺/将对（平台扩展）；平台另有上噶/跟庄（竞赛规则明确不采用）。",
+      "evidence": "用户资料 + 各平台/竞赛/攻略资料。"
+    }
+  ],
+  "notes": [
+    "本配置由规则数据库导出，数值与差异项以数据库为准。",
+    "verification_status 仍为 pending：桌面资料已整理，但存在差异的规则仍需按用户视频确认。",
+    "导出仅用于结构校验、复盘与后续规则引擎开发，不构成已核实规则。"
+  ]
+}

@@ -91,10 +91,37 @@ def _make_spec(set_id: str, flowers: Sequence[str] = ()) -> TileSetSpec:
                        flowers=tuple(flowers), total=total)
 
 
-# 当前支持的两套牌集合：136 张基础牌 / 144 张含 8 花
+def _make_custom_spec(
+    set_id: str,
+    tiles: Sequence[str],
+    copies: int = 4,
+    flowers: Sequence[str] = (),
+) -> TileSetSpec:
+    """构造自定义牌张集合：基础牌每种 copies 张，花牌每种 1 张。"""
+    base_tiles = tuple(tiles)
+    flower_tiles = tuple(flowers)
+    copy_map = {tile: copies for tile in base_tiles}
+    for flower in flower_tiles:
+        copy_map[flower] = 1
+    return TileSetSpec(
+        set_id=set_id,
+        tiles=base_tiles + flower_tiles,
+        copies=copy_map,
+        flowers=flower_tiles,
+        total=sum(copy_map.values()),
+    )
+
+
+# 当前支持的牌集合：
+# - basic_136：34 种基础牌 × 4 张；
+# - basic_136_plus_flowers_144：基础牌 + 8 花（每种 1 张）；
+# - basic_108_plus_zhong_112：齐齐哈尔麻将，万/筒/条 27 种 × 4 + 红中 × 4（无风牌、无花牌）。
 TILE_SETS: dict[str, TileSetSpec] = {
     "basic_136": _make_spec("basic_136"),
     "basic_136_plus_flowers_144": _make_spec("basic_136_plus_flowers_144", FLOWER_TILE_NAMES),
+    "basic_108_plus_zhong_112": _make_custom_spec(
+        "basic_108_plus_zhong_112", NUMBER_TILES + ("红中",)
+    ),
 }
 
 

@@ -4,3 +4,6 @@ opencv-python-headless>=4.9
 pandas>=2.2
 numpy>=1.26
 pytest>=8.0
+# 自动识别（智能眼镜 HUD）：ONNX 推理 + easydetect 检测器封装
+onnxruntime>=1.18
+easydetect>=0.8

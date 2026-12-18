@@ -30,13 +30,30 @@ from pathlib import Path
 from typing import Any, Optional
 from urllib.parse import parse_qs, urlparse
 
+from .game_io import GameDocument
+from .glasses import (
+    build_event_from_payload,
+    build_glasses_view,
+    list_ruleset_options,
+    load_ruleset_config,
+    normalize_hand_input,
+    ruleset_meta,
+)
+from .glasses_page import render_glasses_page, render_landing_page
 from .live import (
     SIM_MODE,
+    SYNC_MODE,
     LiveAnalysisSession,
     discard_records_csv_bytes,
 )
 from .live_page import render_live_page
-from .video import read_frame_at_time
+from .rules import get_tile_spec
+from .video import read_frame_at_time, video_info
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_UPLOADS_DIR = PROJECT_ROOT / "data" / "uploads"
+DEFAULT_GAMES_DIR = PROJECT_ROOT / "data" / "games"
+VIDEO_EXTS = (".mp4", ".mov", ".m4v", ".mkv", ".avi", ".webm")
 
 try:  # 与 video.py 一致：OpenCV 延迟/可选导入
     import cv2  # type: ignore
@@ -81,12 +98,37 @@ class LiveSessionRecord:
     video_name: str
     analysis: LiveAnalysisSession
     created_at: float = field(default_factory=time.time)
+    rule_set_id: str = "hainan_mahjong"
+    rule_name: str = "海南麻将"
+    own_hand: list[str] = field(default_factory=list)
+    doc_path: Optional[str] = None
+    auto_enabled: bool = False
+    auto_result: Optional[dict[str, Any]] = None
+    auto_history: list[dict[str, Any]] = field(default_factory=list)
+    auto_status: str = "off"
+    auto_error: Optional[str] = None
+    manual_override: bool = False
+    target_t: float = 0.0
+    auto_lock: threading.Lock = field(default_factory=threading.Lock)
+    auto_stop: threading.Event = field(default_factory=threading.Event)
+    auto_thread: Optional[threading.Thread] = None
 
     @property
     def is_simulated(self) -> bool:
         return self.mode == SIM_MODE
 
     def meta(self) -> dict[str, Any]:
+        rules: dict[str, Any] = {}
+        try:
+            rules = self.doc.effective_rules()
+        except Exception:
+            rules = {}
+        tile_count, tile_set, tiles = 0, "", []
+        try:
+            spec = get_tile_spec(rules)
+            tile_count, tile_set, tiles = spec.total, spec.set_id, list(spec.tiles)
+        except Exception:
+            pass
         return {
             "session_id": self.session_id,
             "video_name": self.video_name,
@@ -94,6 +136,16 @@ class LiveSessionRecord:
             "end_time": self.end_time,
             "mode": self.mode,
             "is_simulated": self.is_simulated,
+            "rule_set_id": self.rule_set_id,
+            "rule_name": self.rule_name,
+            "rule": {
+                "id": self.rule_set_id,
+                "name": self.rule_name,
+                "tile_count": tile_count,
+                "tile_set": tile_set,
+                "tiles": tiles,
+            },
+            "own_hand": list(self.own_hand),
         }
 
 
@@ -173,19 +225,113 @@ def _iter_mjpeg(
 
 
 # ---------------------------------------------------------------------------
+# 自动识别后台线程（每个眼镜会话一个）
+# ---------------------------------------------------------------------------
+
+_vision_warmup_lock = threading.Lock()
+_vision_warmup_started = False
+
+
+def _ensure_vision_warmup() -> None:
+    """进程内只预热一次自动识别模型（首次推理 ONNX 需要数秒）。"""
+    global _vision_warmup_started
+    with _vision_warmup_lock:
+        if _vision_warmup_started:
+            return
+        _vision_warmup_started = True
+
+    def _run() -> None:
+        try:
+            from .vision_auto import get_vision_engine
+
+            get_vision_engine().warmup()
+        except Exception:
+            return
+
+    threading.Thread(target=_run, daemon=True, name="glasses-vision-warmup").start()
+
+
+def _auto_worker(record: "LiveSessionRecord") -> None:
+    """持续识别 ``record.target_t`` 指向的画面，把结果写入 record.auto_result。"""
+    try:
+        from .vision_auto import get_vision_engine
+        from .video import VideoFrameReader
+    except Exception as exc:  # pragma: no cover
+        record.auto_status = "unavailable"
+        record.auto_error = str(exc)
+        return
+    engine = get_vision_engine()
+    if not engine.available:
+        record.auto_status = "unavailable"
+        record.auto_error = "自动识别模型文件缺失（models/ 下需要 ONNX 模型）"
+        return
+    record.auto_status = "warming"
+    if not engine.warmup():
+        record.auto_status = "unavailable"
+        record.auto_error = engine.load_error or "模型预热失败"
+        return
+    record.auto_status = "running"
+    reader = None
+    try:
+        reader = VideoFrameReader(record.video_path)
+        last_bucket = None
+        while not record.auto_stop.is_set():
+            t = float(record.target_t)
+            t = min(max(t, record.start_time), max(record.start_time, record.end_time - 0.05))
+            bucket = int(t)
+            if bucket == last_bucket:
+                time.sleep(0.05)
+                continue
+            frame = reader.read_at(t)
+            if frame is None:
+                time.sleep(0.1)
+                continue
+            rules = record.doc.effective_rules()
+            res = engine.analyze_frame(frame, rules)
+            res["t"] = round(t, 3)
+            res["ok"] = True
+            res["bucket"] = bucket
+            with record.auto_lock:
+                record.auto_result = res
+                record.auto_history.append({
+                    "t": res["t"],
+                    "hand_tiles": list(res.get("hand_tiles") or []),
+                    "hand": list(res.get("hand") or []),
+                    "hand_conf": float(res.get("hand_conf") or 0.0),
+                })
+                record.auto_history = record.auto_history[-40:]
+            last_bucket = bucket
+    except Exception as exc:  # pragma: no cover - 取决于视频/模型
+        record.auto_status = "error"
+        record.auto_error = str(exc)
+    finally:
+        if reader is not None:
+            with contextlib.suppress(Exception):
+                reader.close()
+
+
+# ---------------------------------------------------------------------------
 # 本地 HTTP 服务
 # ---------------------------------------------------------------------------
 
 class LiveServer:
     """线程化的本地实时分析服务。"""
 
-    def __init__(self, host: str = "127.0.0.1", port: int = 8765) -> None:
+    def __init__(
+        self,
+        host: str = "127.0.0.1",
+        port: int = 8765,
+        uploads_dir: Optional[str | Path] = None,
+        games_dir: Optional[str | Path] = None,
+    ) -> None:
         self.host = str(host)
         self.sessions: dict[str, LiveSessionRecord] = {}
         self._lock = threading.Lock()
         self._httpd: Optional[ThreadingHTTPServer] = None
         self._thread: Optional[threading.Thread] = None
         self.port = int(port)
+        self.uploads_dir = Path(uploads_dir) if uploads_dir is not None else DEFAULT_UPLOADS_DIR
+        self.games_dir = Path(games_dir) if games_dir is not None else DEFAULT_GAMES_DIR
         self._start()
 
     def _start(self) -> None:
@@ -242,6 +388,11 @@ class LiveServer:
         end_time: float,
         mode: str = SIM_MODE,
         video_name: str = "",
+        rule_set_id: Optional[str] = None,
+        rule_name: Optional[str] = None,
+        own_hand: Optional[Sequence[str]] = None,
+        doc_path: Optional[str] = None,
+        auto_enabled: bool = False,
     ) -> str:
         session_id = uuid.uuid4().hex[:12]
         name = video_name or Path(video_path).name
@@ -261,9 +412,94 @@ class LiveServer:
             mode=mode,
             video_name=name,
             analysis=analysis,
+            rule_set_id=rule_set_id or "hainan_mahjong",
+            rule_name=rule_name or "海南麻将",
+            own_hand=list(own_hand or []),
+            doc_path=doc_path,
+            auto_enabled=bool(auto_enabled),
+            auto_status="warming" if auto_enabled else "off",
+            target_t=float(start_time),
         )
         with self._lock:
             self.sessions[session_id] = record
+        if auto_enabled:
+            _ensure_vision_warmup()
+            thread = threading.Thread(
+                target=_auto_worker, args=(record,), daemon=True,
+                name=f"glasses-auto-{session_id}",
+            )
+            record.auto_thread = thread
+            thread.start()
+        return session_id
+
+    def list_available_videos(self) -> list[Path]:
+        """返回 uploads 目录下的视频文件（按文件名排序）。"""
+        directory = Path(self.uploads_dir)
+        if not directory.exists():
+            return []
+        return sorted(
+            p for p in directory.iterdir()
+            if p.is_file() and p.suffix.lower() in VIDEO_EXTS and not p.name.startswith(".")
+        )
+
+    def create_glasses_session(
+        self,
+        rule_set_id: str,
+        video_name: Optional[str] = None,
+        start: float = 0.0,
+        end: float = 300.0,
+        auto_enabled: bool = True,
+    ) -> str:
+        """为“智能眼镜模拟”创建真实事件同步会话（不生成任何模拟牌面）。"""
+        cfg = load_ruleset_config(rule_set_id)
+        meta = ruleset_meta(cfg, rule_set_id=rule_set_id)
+        videos = self.list_available_videos()
+        if not videos:
+            raise ValueError("data/uploads/ 下暂无视频，请先上传或复制视频文件")
+        video_path: Optional[Path] = None
+        if video_name:
+            for candidate in videos:
+                if candidate.name == video_name:
+                    video_path = candidate
+                    break
+        if video_path is None:
+            video_path = videos[0]
+        try:
+            info = video_info(video_path)
+            duration = float(info.get("duration_seconds") or 0.0)
+        except Exception:
+            duration = 0.0
+        start_t = max(0.0, float(start))
+        end_t = max(start_t + 1.0, float(end))
+        if duration > 0:
+            start_t = min(start_t, max(0.0, duration - 1.0))
+            end_t = min(end_t, duration)
+            if end_t <= start_t:
+                end_t = min(duration, start_t + 1.0)
+        doc = GameDocument.create_new(
+            cfg,
+            video={"path": str(video_path), "name": video_path.name},
+            game_id=f"glasses_{uuid.uuid4().hex[:8]}",
+            notes="智能眼镜模拟：真实事件同步（只使用手动录入/已标注事件，不生成模拟牌面）。",
+        )
+        doc.metadata = {
+            "synthetic": False,
+            "mode": SYNC_MODE,
+            "rule_set_id": rule_set_id,
+            "purpose": "智能眼镜模拟（真实事件同步）",
+        }
+        short_name = str(meta["name"]).split("（")[0]
+        session_id = self.register_session(
+            video_path, doc, start_t, end_t, mode=SYNC_MODE,
+            video_name=video_path.name, rule_set_id=rule_set_id,
+            rule_name=short_name, own_hand=[], auto_enabled=bool(auto_enabled),
+        )
+        record = self.get_session(session_id)
+        if record is not None:
+            self.games_dir.mkdir(parents=True, exist_ok=True)
+            record.doc_path = str(self.games_dir / f"glasses_{session_id}.json")
+            with contextlib.suppress(Exception):
+                doc.save(record.doc_path)
         return session_id
 
     def get_session(self, session_id: str) -> Optional[LiveSessionRecord]:
@@ -274,7 +510,12 @@ class LiveServer:
         if not session_id:
             return
         with self._lock:
-            self.sessions.pop(session_id, None)
+            record = self.sessions.pop(session_id, None)
+        if record is not None:
+            record.auto_stop.set()
+            thread = record.auto_thread
+            if thread is not None and thread.is_alive():
+                thread.join(timeout=1.5)
 
 
 def _make_handler(server: LiveServer):
@@ -329,6 +570,22 @@ def _make_handler(server: LiveServer):
             if not parts:
                 self._send_index()
                 return
+            if parts == ["glasses"]:
+                self._create_glasses_and_redirect(qs)
+                return
+            if parts[0] == "glasses" and len(parts) >= 2:
+                self._serve_glasses_page(parts[1])
+                return
+            if parts == ["api", "rulesets"]:
+                options = [
+                    {k: v for k, v in item.items() if k != "config"}
+                    for item in list_ruleset_options()
+                ]
+                self._send_json({"rulesets": options})
+                return
+            if parts[0] == "api" and len(parts) >= 3 and parts[1] == "glasses":
+                self._serve_glasses_api(parts[2], qs)
+                return
             if parts[0] == "live" and len(parts) >= 2:
                 self._serve_live_page(parts[1])
                 return
@@ -356,19 +613,175 @@ def _make_handler(server: LiveServer):
         def _send_index(self) -> None:
             with server._lock:
                 items = list(server.sessions.values())
-            rows = "".join(
-                f'<li><a href="/live/{rec.session_id}">{rec.video_name}</a> '
-                f'（{rec.start_time:.0f}s ~ {rec.end_time:.0f}s，{"模拟推演" if rec.is_simulated else "当前牌局事件"}）</li>'
-                for rec in items
+            sessions = [rec.meta() for rec in items]
+            try:
+                options = list_ruleset_options()
+            except Exception:
+                options = []
+            landing_options = [
+                {k: v for k, v in item.items() if k != "config"} for item in options
+            ]
+            videos = [p.name for p in server.list_available_videos()]
+            self._send_html(render_landing_page(landing_options, videos, sessions))
+
+        # ------------------------------------------------------------------ 智能眼镜模拟
+        def _create_glasses_and_redirect(self, qs: dict[str, list[str]]) -> None:
+            rule = (qs.get("rule") or ["hainan_mahjong"])[0]
+            video = (qs.get("video") or [None])[0]
+            start = _q_float(qs, "start", 0.0)
+            end = _q_float(qs, "end", start + 300.0)
+            auto_flag = (qs.get("auto") or ["1"])[0].lower() not in ("0", "false", "off", "no")
+            try:
+                session_id = server.create_glasses_session(
+                    rule, video, start, end, auto_enabled=auto_flag
+                )
+            except Exception as exc:
+                html = (
+                    "<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'></head>"
+                    "<body style='background:#070b16;color:#eaf1ff;font-family:sans-serif;padding:40px'>"
+                    "<h2>无法进入智能眼镜模拟</h2>"
+                    f"<p>{exc}</p><p><a style='color:#5eead4' href='/'>← 返回选择玩法</a></p></body></html>"
+                )
+                self._send_html(html, status=400)
+                return
+            autoplay = (qs.get("autoplay") or [""])[0]
+            location = f"/glasses/{session_id}" + ("?autoplay=1" if autoplay in ("1", "true") else "")
+            self.send_response(302)
+            self.send_header("Location", location)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def _serve_glasses_page(self, session_id: str) -> None:
+            record = server.get_session(session_id)
+            if record is None:
+                self._send_html(
+                    "<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'></head>"
+                    "<body style='background:#05080f;color:#eaf3ff;font-family:sans-serif;padding:40px'>"
+                    "<h2>会话不存在或已结束</h2><p><a style='color:#5eead4' href='/'>← 返回选择玩法</a></p>"
+                    "</body></html>",
+                    status=404,
+                )
+                return
+            self._send_html(render_glasses_page(session_id, record.meta()))
+
+        def _glasses_payload(self, record: LiveSessionRecord, t: float) -> dict[str, Any]:
+            analysis = record.analysis.analysis_at(t)
+            rules = record.doc.effective_rules()
+            auto: Optional[dict[str, Any]] = None
+            with record.auto_lock:
+                res = dict(record.auto_result) if record.auto_result else None
+                history = [dict(h) for h in record.auto_history]
+                status = record.auto_status
+                manual_override = record.manual_override
+            if record.auto_enabled:
+                if res is not None and abs(float(res.get("t", -99.0)) - float(t)) <= 3.0:
+                    auto = res
+                    # 当前帧手牌被遮挡时，沿用最近 6 秒内更完整的一次手牌识别
+                    best = None
+                    for h in history:
+                        if abs(float(h.get("t", -99.0)) - float(res.get("t", 0.0))) <= 6.0:
+                            if best is None or (len(h.get("hand_tiles") or []), h.get("hand_conf", 0.0)) > (
+                                len(best.get("hand_tiles") or []), best.get("hand_conf", 0.0)
+                            ):
+                                best = h
+                    if best and len(best.get("hand_tiles") or []) > len(auto.get("hand_tiles") or []):
+                        auto["hand_tiles"] = list(best.get("hand_tiles") or [])
+                        auto["hand"] = list(best.get("hand") or [])
+                        auto["hand_conf"] = float(best.get("hand_conf") or 0.0)
+                        auto["hand_from_t"] = best.get("t")
+                    if manual_override:
+                        auto["hand_tiles"] = []
+                        auto["hand"] = []
+                        auto["hand_conf"] = 0.0
+                    auto["status"] = status
+                else:
+                    auto = {"ok": False, "status": status, "warming": status == "warming", "t": None}
+            view = build_glasses_view(
+                record.doc, rules, analysis, record.own_hand, t, record.meta(),
+                auto_result=auto,
             )
-            html = (
-                "<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>"
-                "<title>Mahjong AI Live</title></head><body>"
-                "<h2>Mahjong AI 实时分析大屏</h2>"
-                f"<ul>{rows or '<li>暂无活动会话，请先在 Streamlit 工作台点击“开始实时模拟”。</li>'}</ul>"
-                "</body></html>"
-            )
-            self._send_html(html)
+            view["auto_status"] = status
+            if record.auto_error:
+                view["auto_error"] = record.auto_error
+            return view
+
+        def _serve_glasses_api(self, session_id: str, qs: dict[str, list[str]]) -> None:
+            record = server.get_session(session_id)
+            if record is None:
+                self._send_json({"error": "会话不存在"}, status=404)
+                return
+            t = _q_float(qs, "t", record.start_time)
+            if record.auto_enabled:
+                record.target_t = float(t)
+            try:
+                payload = self._glasses_payload(record, t)
+            except Exception as exc:
+                self._send_json({"error": f"分析失败：{exc}"}, status=500)
+                return
+            self._send_json(payload)
+
+        def _save_record(self, record: LiveSessionRecord) -> None:
+            if record.doc_path:
+                with contextlib.suppress(Exception):
+                    record.doc.save(record.doc_path)
+
+        # ------------------------------------------------------------------ POST：智能眼镜手动录入
+        def do_POST(self) -> None:
+            parsed = urlparse(self.path)
+            parts = [p for p in parsed.path.split("/") if p]
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except (TypeError, ValueError):
+                length = 0
+            raw = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                payload = json.loads(raw.decode("utf-8") or "{}")
+                if not isinstance(payload, dict):
+                    raise ValueError("请求体必须是 JSON 对象")
+            except Exception as exc:
+                self._send_json({"error": f"请求 JSON 无效：{exc}"}, status=400)
+                return
+
+            if not (parts[:2] == ["api", "glasses"] and len(parts) >= 4):
+                self._send_json({"error": "not found", "path": parsed.path}, status=404)
+                return
+            session_id, action = parts[2], parts[3]
+            record = server.get_session(session_id)
+            if record is None:
+                self._send_json({"error": "会话不存在"}, status=404)
+                return
+            t = _q_float({"t": [str(payload.get("t", record.start_time))]}, "t", record.start_time)
+            try:
+                rules = record.doc.effective_rules()
+                message = ""
+                if action == "hand":
+                    tiles = normalize_hand_input(payload.get("tiles", ""), rules)
+                    record.own_hand = tiles
+                    record.manual_override = bool(tiles)
+                    message = f"本家手牌已保存（{len(tiles)} 张，手动覆盖自动识别）" if tiles else "本家手牌已清空（恢复自动识别）"
+                elif action == "event":
+                    event = build_event_from_payload(payload, rules)
+                    record.doc.add_event(event)
+                    message = f"已记录：{event.player} {event.action_label} {event.tile}"
+                elif action == "undo":
+                    ordered = sorted(record.doc.events, key=lambda e: (e.timestamp, e.seq or 0))
+                    if not ordered:
+                        raise ValueError("没有可撤销的事件")
+                    last = ordered[-1]
+                    record.doc.remove_event(last.event_id)
+                    message = f"已撤销：{last.player} {last.action_label} {last.tile or ''}".strip()
+                else:
+                    self._send_json({"error": f"未知操作：{action}"}, status=404)
+                    return
+                self._save_record(record)
+                view = self._glasses_payload(record, t)
+            except ValueError as exc:
+                self._send_json({"error": str(exc)}, status=400)
+                return
+            except Exception as exc:
+                self._send_json({"error": f"操作失败：{exc}"}, status=500)
+                return
+            self._send_json({"ok": True, "message": message, "view": view})
 
         def _serve_live_page(self, session_id: str) -> None:
             record = server.get_session(session_id)

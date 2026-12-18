@@ -1,0 +1,616 @@
+{
+  "schema_version": "1.1",
+  "rule_id": "qiqihar_mahjong_researched_v1",
+  "name": "齐齐哈尔麻将（综合整理版）（规则库导出，待视频确认）",
+  "description": "由规则数据库 data/rules/mahjong_rules.db 导出的运行配置。结构已通过 validate_rules_config 校验；差异项与待确认问题见 verification / pending_questions。",
+  "research_status": "researched",
+  "verification_status": "pending",
+  "verified_against": null,
+  "source_video": {
+    "url": null,
+    "title": null,
+    "checked_at": null,
+    "evidence_notes": "待用户提供对应玩法的视频后逐项核对规则库中的 open_questions。"
+  },
+  "players": 4,
+  "seats": [
+    "我",
+    "下家",
+    "对家",
+    "上家"
+  ],
+  "turn_order": [
+    "我",
+    "下家",
+    "对家",
+    "上家"
+  ],
+  "turn_order_note": "逆时针：我 → 下家 → 对家 → 上家。",
+  "tile_set": "basic_108_plus_zhong_112",
+  "copies_per_tile": 4,
+  "initial_hand_size": 13,
+  "dealer": {
+    "rule": "庄家胡牌或荒庄（流局）则连庄；闲家胡牌则由庄家的下家坐庄（逆时针）",
+    "initial_extra_tile": true,
+    "first_draw": "dealer_discards_first",
+    "note": "庄家起手 14 张、闲家 13 张，庄家先打 1 张。"
+  },
+  "flowers": {
+    "enabled": false,
+    "tile_names": [
+      "春",
+      "夏",
+      "秋",
+      "冬",
+      "梅",
+      "兰",
+      "竹",
+      "菊"
+    ],
+    "copies_per_tile": 1,
+    "replacement_draw": false,
+    "count_as_exposed": true,
+    "note": "当前牌池 basic_108_plus_zhong_112（112 张）不启用花牌。"
+  },
+  "wildcards": {
+    "enabled": true,
+    "tiles": [
+      "宝牌"
+    ],
+    "note": "宝牌（牌墙最后一张）在听牌后自摸时可作万能牌，详见 special_rules。"
+  },
+  "allowed_actions": [
+    "draw",
+    "discard",
+    "chi",
+    "peng",
+    "ming_gang",
+    "an_gang",
+    "bu_gang",
+    "gang",
+    "flower",
+    "hu",
+    "zimo",
+    "dianpao",
+    "pass",
+    "unknown"
+  ],
+  "meld_rules": {
+    "chi": {
+      "allowed": true,
+      "from_previous_only": true,
+      "status": "researched"
+    },
+    "peng": {
+      "allowed": true,
+      "status": "researched"
+    },
+    "ming_gang": {
+      "allowed": true,
+      "from_any_discard": true,
+      "status": "researched"
+    },
+    "an_gang": {
+      "allowed": true,
+      "status": "researched"
+    },
+    "bu_gang": {
+      "allowed": true,
+      "rob_kong_allowed": true,
+      "status": "researched"
+    },
+    "flower": {
+      "allowed": false,
+      "replacement_draw": false,
+      "status": "researched"
+    }
+  },
+  "win_rules": {
+    "base_pattern": "标准型：4 个面子（顺子或刻子/杠）+ 1 对将牌；七小对：7 个对子；飘胡：全部由刻子（或杠）+ 1 对将牌",
+    "min_fan": 0,
+    "zimo_allowed": true,
+    "dianpao_allowed": true,
+    "multiple_winners": false,
+    "seven_pairs": true,
+    "thirteen_orphans": false,
+    "must_have_flowers": false,
+    "jiang_258": "none",
+    "status": "researched",
+    "must_ting": true,
+    "must_open": true,
+    "must_have_yaojiu": true,
+    "must_have_ke": true,
+    "no_shoubayi": true,
+    "color_rule": "清一色是否允许存在差异：用户资料允许并 +2 番（需配置开关）；经典/百科称清一色不能胡，必须两门以上（红中不算色）",
+    "hongzhong_rule": "红中 4 张，不算花色；单张红中可代替“带幺九”条件，一对红中可代替“有刻牌”条件；平台另有红中加倍/红中满天飞等选项"
+  },
+  "special_rules": {
+    "gang_flower": true,
+    "rob_kong": true,
+    "last_tile_draw": true,
+    "last_tile_discard": null,
+    "heavenly_hand": true,
+    "earthly_hand": true,
+    "status": "researched",
+    "bao_generation": "发牌后，牌墙的最后一张牌即为“宝牌”；听牌前保密（暗宝），只有听牌玩家可以查看并锁定",
+    "bao_view_lock": "玩家宣布听牌后可以查看并当场锁定当前宝牌；此后宝牌对该玩家公开；换宝后已听牌玩家的宝牌保持不变（用户资料）",
+    "bao_wildcard": "只有听牌玩家在自己摸牌时摸到宝牌，才能将其视为任意一张牌来胡牌；别人打出的宝牌、听牌前摸到的宝牌均不具备此功能",
+    "huan_bao": "牌池中（包括玩家吃、碰、杠出的牌）出现了三张宝牌，系统自动触发换宝，将牌墙最后一张作为新宝牌",
+    "mo_bao": "听牌玩家摸到宝牌可以直接胡牌（+1 番 / ×2）",
+    "dui_bao": "听牌玩家锁定的宝牌正好是自己要胡的那张牌，可以直接胡牌（+1 番）",
+    "bao_zhong_bao": "夹胡（夹/边/吊）且对宝或摸宝成功，或飘胡摸宝，称为宝中宝，番数更高（+2 番，在对宝/摸宝基础上再翻倍）",
+    "dian_hei_pao": "未听牌的玩家点炮，需包三家输分（+2 番）",
+    "ting_declare": "玩家必须在抓牌后、打牌前宣布听牌；宣布后手牌锁定，不允许再换牌/换听",
+    "ting_lock": "听牌后手牌不能变动：不能吃、碰、换牌/换听，系统自动摸打；是否允许杠存在差异"
+  },
+  "scoring": {
+    "system": "fan_power_of_two",
+    "base_score": null,
+    "fan_table": [
+      {
+        "code": "ping_hu",
+        "name": "平胡",
+        "aliases": [
+          "屁胡",
+          "边胡",
+          "基础胡"
+        ],
+        "fan_min": 0.0,
+        "fan_max": 0.0,
+        "fan_default": 0.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "zi_mo",
+        "name": "自摸",
+        "aliases": [
+          "自摸和"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "confirmed"
+      },
+      {
+        "code": "jia_hu",
+        "name": "夹胡",
+        "aliases": [
+          "坎夹",
+          "夹边吊",
+          "3/7 夹",
+          "单吊夹"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "piao_hu",
+        "name": "飘胡",
+        "aliases": [
+          "漂胡",
+          "碰碰胡"
+        ],
+        "fan_min": 2.0,
+        "fan_max": 2.0,
+        "fan_default": 2.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "confirmed"
+      },
+      {
+        "code": "qi_xiao_dui",
+        "name": "七小对",
+        "aliases": [
+          "七对",
+          "暗七对"
+        ],
+        "fan_min": 3.0,
+        "fan_max": 3.0,
+        "fan_default": 3.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "zhuang_jia",
+        "name": "庄家",
+        "aliases": [
+          "庄家加倍"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "confirmed"
+      },
+      {
+        "code": "dian_pao",
+        "name": "点炮",
+        "aliases": [
+          "放炮"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 2.0,
+        "fan_default": 2.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "dian_hei_pao",
+        "name": "点黑炮",
+        "aliases": [
+          "黑炮"
+        ],
+        "fan_min": 2.0,
+        "fan_max": 2.0,
+        "fan_default": 2.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "confirmed"
+      },
+      {
+        "code": "mo_bao",
+        "name": "摸宝",
+        "aliases": [
+          "摸宝胡"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "confirmed"
+      },
+      {
+        "code": "dui_bao",
+        "name": "对宝",
+        "aliases": [
+          "漏宝"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "bao_zhong_bao",
+        "name": "宝中宝",
+        "aliases": [],
+        "fan_min": 2.0,
+        "fan_max": 4.0,
+        "fan_default": 2.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "gang_shang_kai_hua",
+        "name": "杠上开花",
+        "aliases": [
+          "杠开"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "core",
+        "status": "variant"
+      },
+      {
+        "code": "qing_yi_se",
+        "name": "清一色",
+        "aliases": [
+          "清色"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 2.0,
+        "fan_default": 2.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "yi_tiao_long",
+        "name": "一条龙",
+        "aliases": [
+          "龙"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 2.0,
+        "fan_default": 2.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "tian_hu",
+        "name": "天胡",
+        "aliases": [
+          "天和",
+          "开牌炸"
+        ],
+        "fan_min": null,
+        "fan_max": null,
+        "fan_default": null,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "extended",
+        "status": "variant"
+      },
+      {
+        "code": "chun_zhong_chun",
+        "name": "纯中纯",
+        "aliases": [],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "platform",
+        "status": "variant"
+      },
+      {
+        "code": "hong_zhong_jia_bei",
+        "name": "红中加倍",
+        "aliases": [
+          "红中翻倍",
+          "红中满天飞"
+        ],
+        "fan_min": 1.0,
+        "fan_max": 1.0,
+        "fan_default": 1.0,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "platform",
+        "status": "variant"
+      },
+      {
+        "code": "kai_pai_zha",
+        "name": "开牌炸",
+        "aliases": [],
+        "fan_min": null,
+        "fan_max": null,
+        "fan_default": null,
+        "unit": "fan",
+        "is_win_requirement": false,
+        "scope": "platform",
+        "status": "variant"
+      }
+    ],
+    "payment": "自摸三家付；点炮点炮者付（部分规则加点炮分）；杠钱与包牌细则见规则库。",
+    "fan_cap": null,
+    "status": "researched"
+  },
+  "verification": {
+    "tile_set": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、renmin_qipai_008、user_rules_text_qiqihar",
+      "note": "112 张：万、筒、条各 36 张（1-9 各 4 张）+ 红中 4 张；无东南西北、发财、白板，无花牌。"
+    },
+    "copies_per_tile": {
+      "status": "confirmed",
+      "source": "规则库：Q01",
+      "note": "基础牌每种 4 张；花牌每种 1 张（仅含花牌模式）。"
+    },
+    "initial_hand_size": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、hzbianqu_qqhe_1334、user_rules_text_qiqihar",
+      "note": "庄家 14 张，闲家各 13 张；庄家先打出 1 张。"
+    },
+    "dealer": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、hzbianqu_article_1410、jxmj_qqhe、user_rules_text_qiqihar",
+      "note": "首局随机/指定；庄家胡牌或荒庄连庄；闲家胡牌由庄家下家坐庄；庄家起手 14 张；庄家胡牌或放炮输赢翻倍。"
+    },
+    "turn_order": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、user_rules_text_qiqihar",
+      "note": "逆时针；庄 14 闲 13 起手，行牌摸一张打一张；吃碰杠后按规则继续。；逆时针：我 → 下家 → 对家 → 上家。"
+    },
+    "chi": {
+      "status": "pending",
+      "source": "规则库：hzbianqu_qqhe_1334、renmin_qipai_008、sogou_baike_qiqihar、user_rules_text_qiqihar",
+      "note": "允许吃牌，仅限上家；若吃完即可听牌可吃任意一家（抢听）；平台有“听牌可以吃三家”。"
+    },
+    "peng": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、renmin_qipai_008、user_rules_text_qiqihar",
+      "note": "可碰任意一家打出的牌，组成明刻并亮出；优先级低于胡与上听、高于吃。"
+    },
+    "gang": {
+      "status": "pending",
+      "source": "规则库：hzbianqu_qqhe_1334、sogou_baike_qiqihar、user_rules_text_qiqihar",
+      "note": "明杠（直杠）、暗杠、补杠均可；暗杠不算开门；杠后补牌；听牌后能否杠存在差异（用户资料不允许，搜狗/边锋称可以，杠后胡牌算杠上开花）。"
+    },
+    "flower": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、user_rules_text_qiqihar",
+      "note": "不使用花牌；字牌只有红中 4 张。"
+    },
+    "win_condition": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、hzbianqu_qqhe_1334、renmin_qipai_008、user_rules_text_qiqihar、sogou_baike_qiqihar、hzbianqu_qqhe_156",
+      "note": "必须开门（吃/碰/明杠一组；暗杠不算；七对除外）、带幺九（红中可代；飘胡/七对除外）、有刻牌（一对红中可代；一条龙可免刻）、不能手把一（飘胡除外）；清一色是否允许存在差异。；标准型（4 面子+1 将）、七小对（7 对）、飘胡（刻子/杠+1 将）；只有在听牌状态下才可和牌（七对除外；天胡不需要先上听但必须具备和牌条件）。；平胡/夹胡/飘胡、七小对、一条龙、清一色（开关）、天胡（平台）；平台另有开牌炸、金钩钓等扩展。"
+    },
+    "zimo_dianpao": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、hzbianqu_qqhe_156、sogou_baike_qiqihar、user_rules_text_qiqihar",
+      "note": "自摸可胡（+1 番，三家付）；点炮可胡（+2 番，点炮者付）；未听牌玩家点炮为“点黑炮”需包三家；不允许一炮多响，多家同时胡按逆时针离点炮者最近者优先。"
+    },
+    "special_rules": {
+      "status": "confirmed",
+      "source": "规则库：baidu_baike_qiqihar、renmin_qipai_008、sogou_baike_qiqihar、user_rules_text_qiqihar",
+      "note": "采用：暗宝（牌墙最后一张）、听牌后查看锁定、听牌后自摸摸到宝牌可当万能牌、换宝（三张宝牌出现后换牌墙最后一张）、摸宝、对宝、宝中宝；另有杠上开花、抢杠、天胡。"
+    },
+    "scoring": {
+      "status": "pending",
+      "source": "规则库：hzbianqu_qqhe_1334、hzbianqu_qqhe_156、renmin_qipai_008、user_rules_text_qiqihar、jxmj_qqhe、sogou_baike_qiqihar",
+      "note": "用户资料：得分 = 底分 × 2^N，N 为所有加番数之和；番表：平胡0、自摸1、夹胡1、飘胡2、七小对3、庄家1、点炮2、点黑炮2、摸宝1、对宝1、宝中宝2、杠上开花1、清一色2、一条龙2。平台口径为倍率乘积 + 杠分，具体倍率有差异（见 fan_types.value_notes）。；点炮者付（+2 番）；点黑炮包三家；自摸三家付；杠分与胡牌分分开（明杠每人 2 分、暗杠每人 4 分）；庄家翻倍；荒庄结算杠分。底分与封顶需按玩法约定。"
+    },
+    "local_rules": {
+      "status": "pending",
+      "source": "规则库：baidu_baike_qiqihar、renmin_qipai_008、user_rules_text_qiqihar、hzbianqu_qqhe_1334、jxmj_qqhe",
+      "note": "有“宝牌”机制：发牌后牌墙最后一张为宝牌（暗宝）；只有听牌玩家自己摸到宝牌时才能将其当任意牌胡牌；别人打出的宝牌、听牌前摸到的宝牌不算。；暗宝、换宝、对宝、摸宝、宝中宝、纯中纯、红中加倍/满天飞、开牌炸、大风、粘听减半、漏宝、跑分、荒庄留 7 摞/剩 4 张等；清一色是否允许、听牌后能否杠、杠分与番数口径存在地域/平台差异。"
+    }
+  },
+  "pending_questions": [
+    {
+      "id": "Q01",
+      "question": "麻将牌的完整组成是什么？是否含花牌、特殊牌？",
+      "status": "confirmed",
+      "answer": "112 张：万、筒、条各 36 张（1-9 各 4 张）+ 红中 4 张；无东南西北、发财、白板，无花牌。",
+      "evidence": "用户资料、百度百科、搜狗百科、人民棋牌、边锋一致。"
+    },
+    {
+      "id": "Q02",
+      "question": "是否使用花牌？花牌有哪些、每种几张？",
+      "status": "confirmed",
+      "answer": "不使用花牌；字牌只有红中 4 张。",
+      "evidence": "用户资料与各百科、平台一致。"
+    },
+    {
+      "id": "Q03",
+      "question": "是否有混牌、癞子或特殊万能牌？",
+      "status": "confirmed",
+      "answer": "有“宝牌”机制：发牌后牌墙最后一张为宝牌（暗宝）；只有听牌玩家自己摸到宝牌时才能将其当任意牌胡牌；别人打出的宝牌、听牌前摸到的宝牌不算。",
+      "evidence": "用户资料、百度百科、人民棋牌。"
+    },
+    {
+      "id": "Q04",
+      "question": "每位玩家的起手牌数量是多少？",
+      "status": "confirmed",
+      "answer": "庄家 14 张，闲家各 13 张；庄家先打出 1 张。",
+      "evidence": "用户资料、百度百科、边锋。"
+    },
+    {
+      "id": "Q05",
+      "question": "庄家如何确定？是否连庄？庄家是否起手多一张？",
+      "status": "confirmed",
+      "answer": "首局随机/指定；庄家胡牌或荒庄连庄；闲家胡牌由庄家下家坐庄；庄家起手 14 张；庄家胡牌或放炮输赢翻倍。",
+      "evidence": "用户资料、百度百科、聚闲、边锋。"
+    },
+    {
+      "id": "Q06",
+      "question": "摸牌顺序是什么？",
+      "status": "confirmed",
+      "answer": "逆时针；庄 14 闲 13 起手，行牌摸一张打一张；吃碰杠后按规则继续。",
+      "evidence": "用户资料、百度百科、搜狗百科。"
+    },
+    {
+      "id": "Q07",
+      "question": "出牌顺序是什么？",
+      "status": "confirmed",
+      "answer": "逆时针：我 → 下家 → 对家 → 上家。",
+      "evidence": "用户资料与各百科、平台一致。"
+    },
+    {
+      "id": "Q08",
+      "question": "是否允许吃牌？吃牌是否只能吃上家？",
+      "status": "pending",
+      "answer": "允许吃牌，仅限上家；若吃完即可听牌可吃任意一家（抢听）；平台有“听牌可以吃三家”。",
+      "evidence": "用户资料 vs 人民棋牌/搜狗百科/边锋。"
+    },
+    {
+      "id": "Q09",
+      "question": "碰牌规则是什么？",
+      "status": "confirmed",
+      "answer": "可碰任意一家打出的牌，组成明刻并亮出；优先级低于胡与上听、高于吃。",
+      "evidence": "用户资料、百度百科、人民棋牌。"
+    },
+    {
+      "id": "Q10",
+      "question": "明杠、暗杠、补杠规则分别是什么？",
+      "status": "pending",
+      "answer": "明杠（直杠）、暗杠、补杠均可；暗杠不算开门；杠后补牌；听牌后能否杠存在差异（用户资料不允许，搜狗/边锋称可以，杠后胡牌算杠上开花）。",
+      "evidence": "用户资料 vs 搜狗百科/边锋。"
+    },
+    {
+      "id": "Q11",
+      "question": "听牌（上听）需要满足哪些条件？",
+      "status": "confirmed",
+      "answer": "必须开门（吃/碰/明杠一组；暗杠不算；七对除外）、带幺九（红中可代；飘胡/七对除外）、有刻牌（一对红中可代；一条龙可免刻）、不能手把一（飘胡除外）；清一色是否允许存在差异。",
+      "evidence": "用户资料、百度百科、人民棋牌、边锋。"
+    },
+    {
+      "id": "Q12",
+      "question": "胡牌基本条件是什么？",
+      "status": "confirmed",
+      "answer": "标准型（4 面子+1 将）、七小对（7 对）、飘胡（刻子/杠+1 将）；只有在听牌状态下才可和牌（七对除外；天胡不需要先上听但必须具备和牌条件）。",
+      "evidence": "用户资料、人民棋牌、搜狗百科、边锋。"
+    },
+    {
+      "id": "Q13",
+      "question": "自摸和点炮规则是什么？是否允许一炮多响？",
+      "status": "confirmed",
+      "answer": "自摸可胡（+1 番，三家付）；点炮可胡（+2 番，点炮者付）；未听牌玩家点炮为“点黑炮”需包三家；不允许一炮多响，多家同时胡按逆时针离点炮者最近者优先。",
+      "evidence": "用户资料、百度百科、搜狗百科、边锋。"
+    },
+    {
+      "id": "Q14",
+      "question": "有哪些特殊胡牌牌型？",
+      "status": "confirmed",
+      "answer": "平胡/夹胡/飘胡、七小对、一条龙、清一色（开关）、天胡（平台）；平台另有开牌炸、金钩钓等扩展。",
+      "evidence": "用户资料、人民棋牌、边锋。"
+    },
+    {
+      "id": "Q15",
+      "question": "宝牌/摸宝/对宝/宝中宝/换宝等特殊规则是否采用？",
+      "status": "confirmed",
+      "answer": "采用：暗宝（牌墙最后一张）、听牌后查看锁定、听牌后自摸摸到宝牌可当万能牌、换宝（三张宝牌出现后换牌墙最后一张）、摸宝、对宝、宝中宝；另有杠上开花、抢杠、天胡。",
+      "evidence": "用户资料、百度百科、人民棋牌、搜狗百科。"
+    },
+    {
+      "id": "Q16",
+      "question": "番型如何计算？",
+      "status": "pending",
+      "answer": "用户资料：得分 = 底分 × 2^N，N 为所有加番数之和；番表：平胡0、自摸1、夹胡1、飘胡2、七小对3、庄家1、点炮2、点黑炮2、摸宝1、对宝1、宝中宝2、杠上开花1、清一色2、一条龙2。平台口径为倍率乘积 + 杠分，具体倍率有差异（见 fan_types.value_notes）。",
+      "evidence": "用户资料 + 人民棋牌/边锋/百科。"
+    },
+    {
+      "id": "Q17",
+      "question": "输赢如何结算？",
+      "status": "pending",
+      "answer": "点炮者付（+2 番）；点黑炮包三家；自摸三家付；杠分与胡牌分分开（明杠每人 2 分、暗杠每人 4 分）；庄家翻倍；荒庄结算杠分。底分与封顶需按玩法约定。",
+      "evidence": "用户资料、搜狗百科、边锋、聚闲。"
+    },
+    {
+      "id": "Q18",
+      "question": "有哪些地方性特殊规则？",
+      "status": "pending",
+      "answer": "暗宝、换宝、对宝、摸宝、宝中宝、纯中纯、红中加倍/满天飞、开牌炸、大风、粘听减半、漏宝、跑分、荒庄留 7 摞/剩 4 张等；清一色是否允许、听牌后能否杠、杠分与番数口径存在地域/平台差异。",
+      "evidence": "用户资料 + 百度百科/人民棋牌/边锋/聚闲。"
+    }
+  ],
+  "notes": [
+    "本配置由规则数据库导出，数值与差异项以数据库为准。",
+    "verification_status 仍为 pending：桌面资料已整理，但存在差异的规则仍需按用户视频确认。",
+    "导出仅用于结构校验、复盘与后续规则引擎开发，不构成已核实规则。",
+    "本玩法要求先听牌（上听）后才能胡牌；当前事件模型尚无 ting 动作、状态机未记录听牌与宝牌状态，后续规则引擎需扩展。"
+  ]
+}
