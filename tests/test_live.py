@@ -315,6 +315,14 @@ def test_live_server_endpoints_and_stream(tmp_path, rules):
         assert "时间(s),玩家,动作" in body.decode("utf-8-sig")
         assert "attachment" in headers.get("Content-Disposition", "")
 
+        # MJPEG 已经取过帧后，再取单帧快照应快速返回，不能挤在推流线程里等待（否则画面会从视频卡住）
+        import time as _time
+        t0 = _time.monotonic()
+        status, _, body = fetch(f"/frame/{session_id}?t=2.0")
+        elapsed = _time.monotonic() - t0
+        assert status == 200 and body[:2] == b"\xff\xd8"
+        assert elapsed < 3.0, f"单帧快照等待了 {elapsed:.1f}s，可能被推流占住了读取锁"
+
         status, _, body = fetch(f"/export/{session_id}.json")
         payload = json.loads(body.decode("utf-8"))
         assert payload["meta"]["session_id"] == session_id
@@ -326,6 +334,65 @@ def test_live_server_endpoints_and_stream(tmp_path, rules):
         assert excinfo.value.code == 404
     finally:
         server.stop()
+
+
+def test_auto_worker_chases_latest_target_and_ignores_stale_results(tmp_path, rules):
+    """拖动进度条后，识别线程应追到最新目标；已写入的更新结果不能被更早的结果覆盖。"""
+    import threading
+    import time as _time
+    from mahjong.live import build_simulated_document
+    from mahjong.live_server import LiveSessionRecord, _auto_worker
+
+    video = _make_tiny_video(tmp_path / "chase.mp4", frames=120, fps=10.0, size=(160, 120))
+    doc = build_simulated_document(rules, 0.0, 12.0, seed=3)
+    results: list[float] = []
+
+    class _FakeEngine:
+        available = True
+
+        def warmup(self):
+            return True
+
+        def analyze_frame(self, frame, rules_, fast=False):
+            results.append(float(frame[0, 0, 0]))
+            return {"hand": [], "hand_tiles": [], "hand_conf": 0.0, "table": [], "table_by_zone": {}, "n_dets": 0}
+
+    record = LiveSessionRecord(
+        session_id="chase01",
+        video_path=str(video),
+        start_time=0.0,
+        end_time=12.0,
+        doc=doc,
+        mode=SIM_MODE,
+        video_name="chase.mp4",
+        analysis=None,  # type: ignore[arg-type]
+        auto_enabled=True,
+        auto_status="warming",
+        target_t=1.0,
+    )
+    # 先放一个 t=9.0 的“更新”结果：被拖走的旧目标（1.0 秒附近）即使算完也不能覆盖它
+    record.auto_result = {"ok": True, "t": 9.0, "hand_tiles": ["一筒"], "hand": [], "table": [], "table_by_zone": {}}
+
+    import mahjong.vision_auto as vision_auto
+
+    orig_get_engine = vision_auto.get_vision_engine
+    vision_auto.get_vision_engine = lambda: _FakeEngine()  # type: ignore[assignment]
+    try:
+        worker = threading.Thread(target=_auto_worker, args=(record,), daemon=True)
+        worker.start()
+        _time.sleep(0.1)
+        record.target_t = 4.2  # 模拟拖动进度条
+        _time.sleep(1.2)
+        record.auto_stop.set()
+        worker.join(timeout=3.0)
+    finally:
+        vision_auto.get_vision_engine = orig_get_engine  # type: ignore[assignment]
+
+    # 追到的是拖动后的目标（t≈4.x），而不是仍停在 1.0 秒
+    assert results, "自动识别线程没有执行推理"
+    assert max(results) >= 3.9, results
+    # 写入保护：已有的 t=9.0 结果没有被旧目标结果覆盖
+    assert record.auto_result is not None and float(record.auto_result["t"]) >= 9.0
 
 
 def test_live_server_document_mode_and_index(tmp_path, rules):

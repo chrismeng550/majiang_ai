@@ -55,6 +55,15 @@ DEFAULT_UPLOADS_DIR = PROJECT_ROOT / "data" / "uploads"
 DEFAULT_GAMES_DIR = PROJECT_ROOT / "data" / "games"
 VIDEO_EXTS = (".mp4", ".mov", ".m4v", ".mkv", ".avi", ".webm")
 
+# 自动识别结果的“新鲜度”：
+# - 与当前时间差 <= AUTO_FRESH_TOL 视为实时；
+# - 播放时识别线程偶尔落后（视频推流与识别共用 CPU），差值 <= AUTO_STALE_TOL 仍展示，
+#   由 HUD 标注“滞后约 X 秒”，避免整块面板退回“等待识别”；
+# - 超过 AUTO_STALE_TOL（例如拖动进度条跳到很远的时点）才丢弃旧结果、回到等待状态。
+AUTO_FRESH_TOL = 3.0
+AUTO_STALE_TOL = 8.0
+AUTO_FAST_LAG = 1.8   # 上一帧处理期间目标时间前进超过该值 → 本帧走快速模式（跳过桌面牌复核）
+
 try:  # 与 video.py 一致：OpenCV 延迟/可选导入
     import cv2  # type: ignore
 except Exception:  # pragma: no cover - 取决于本机环境
@@ -146,6 +155,7 @@ class LiveSessionRecord:
                 "tiles": tiles,
             },
             "own_hand": list(self.own_hand),
+            "auto_enabled": bool(self.auto_enabled),
         }
 
 
@@ -252,7 +262,12 @@ def _ensure_vision_warmup() -> None:
 
 
 def _auto_worker(record: "LiveSessionRecord") -> None:
-    """持续识别 ``record.target_t`` 指向的画面，把结果写入 record.auto_result。"""
+    """持续识别 ``record.target_t`` 指向的画面，把结果写入 record.auto_result。
+
+    播放时若识别线程落后（上一帧处理期间目标时间已前进 >= 1.8 秒），这一帧改走
+    ``fast=True``（跳过桌面牌分类复核）优先把结果追上来；画面暂停/停在当前秒时再把
+    快速结果补成完整识别，避免播放时长期停在“等待识别”。
+    """
     try:
         from .vision_auto import get_vision_engine
         from .video import VideoFrameReader
@@ -272,35 +287,85 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         return
     record.auto_status = "running"
     reader = None
+
+    def _store(res: dict[str, Any], bucket: int, fast: bool, t: Optional[float] = None) -> None:
+        res["ok"] = True
+        res["bucket"] = bucket
+        res["fast"] = bool(fast)
+        if t is not None:
+            res["t"] = round(float(t), 3)
+        with record.auto_lock:
+            # 播放中追赶旧目标时，不要让过时结果覆盖已经更新到更晚时间点的结果
+            prev = record.auto_result
+            if prev is not None and float(res.get("t", 0.0)) < float(prev.get("t", 0.0)):
+                return
+            record.auto_result = res
+            record.auto_history.append({
+                "t": res["t"],
+                "hand_tiles": list(res.get("hand_tiles") or []),
+                "hand": list(res.get("hand") or []),
+                "hand_conf": float(res.get("hand_conf") or 0.0),
+            })
+            record.auto_history = record.auto_history[-40:]
+
     try:
         reader = VideoFrameReader(record.video_path)
-        last_bucket = None
+        last_bucket: Optional[int] = None
+        last_fast = False
+        last_t_seen: Optional[float] = None
         while not record.auto_stop.is_set():
             t = float(record.target_t)
             t = min(max(t, record.start_time), max(record.start_time, record.end_time - 0.05))
             bucket = int(t)
             if bucket == last_bucket:
-                time.sleep(0.05)
+                if last_fast:
+                    # 画面停在当前秒：把刚才的快速结果补成完整识别（含桌面牌分类复核）
+                    time.sleep(0.2)
+                    if int(float(record.target_t)) != bucket:
+                        continue
+                    try:
+                        frame = reader.read_at(t)
+                    except Exception:
+                        frame = None
+                    if frame is None:
+                        time.sleep(0.1)
+                        continue
+                    res = engine.analyze_frame(frame, record.doc.effective_rules(), fast=False)
+                    last_fast = False
+                    _store(res, bucket, False, t=t)
+                else:
+                    time.sleep(0.05)
                 continue
-            frame = reader.read_at(t)
+            rules = record.doc.effective_rules()
+            # 播放中目标时间持续前进：每帧推理约 1 秒，等推理完客户端已把目标推过好几个整数秒。
+            # 这里在推理前先按“当前”目标跳过去（最多 3 次），避免页面一直拿到过时数秒的画面。
+            chase = 0
+            while chase < 3:
+                now_t = float(record.target_t)
+                if now_t - t < 1.0:
+                    break
+                t2 = min(max(now_t, record.start_time), max(record.start_time, record.end_time - 0.05))
+                if int(t2) <= bucket:
+                    break
+                t = t2
+                chase += 1
+            if int(t) != bucket:
+                bucket = int(t)
+            try:
+                frame = reader.read_at(t)
+            except Exception:
+                frame = None
             if frame is None:
                 time.sleep(0.1)
                 continue
-            rules = record.doc.effective_rules()
-            res = engine.analyze_frame(frame, rules)
-            res["t"] = round(t, 3)
-            res["ok"] = True
-            res["bucket"] = bucket
-            with record.auto_lock:
-                record.auto_result = res
-                record.auto_history.append({
-                    "t": res["t"],
-                    "hand_tiles": list(res.get("hand_tiles") or []),
-                    "hand": list(res.get("hand") or []),
-                    "hand_conf": float(res.get("hand_conf") or 0.0),
-                })
-                record.auto_history = record.auto_history[-40:]
+            fast = (chase > 0) or (
+                last_t_seen is not None and (t - last_t_seen) >= AUTO_FAST_LAG
+            ) or (last_bucket is not None and (t - float(last_bucket)) >= AUTO_FAST_LAG)
+            res = engine.analyze_frame(frame, rules, fast=fast)
             last_bucket = bucket
+            last_fast = fast
+            last_t_seen = t
+            _store(res, bucket, fast, t=t)
     except Exception as exc:  # pragma: no cover - 取决于视频/模型
         record.auto_status = "error"
         record.auto_error = str(exc)
@@ -392,7 +457,7 @@ class LiveServer:
         rule_name: Optional[str] = None,
         own_hand: Optional[Sequence[str]] = None,
         doc_path: Optional[str] = None,
-        auto_enabled: bool = False,
+        auto_enabled: bool = True,
     ) -> str:
         session_id = uuid.uuid4().hex[:12]
         name = video_name or Path(video_path).name
@@ -423,14 +488,32 @@ class LiveServer:
         with self._lock:
             self.sessions[session_id] = record
         if auto_enabled:
-            _ensure_vision_warmup()
-            thread = threading.Thread(
-                target=_auto_worker, args=(record,), daemon=True,
-                name=f"glasses-auto-{session_id}",
-            )
-            record.auto_thread = thread
-            thread.start()
+            self._start_auto_worker(record)
         return session_id
+
+    def _start_auto_worker(self, record: LiveSessionRecord) -> None:
+        """为会话启动后台自动识别线程（幂等：线程已在运行时直接返回）。"""
+        if record.auto_thread is not None and record.auto_thread.is_alive():
+            return
+        _ensure_vision_warmup()
+        record.auto_stop.clear()
+        record.auto_enabled = True
+        if record.auto_status in ("off", "", None) or record.auto_status == "error":
+            record.auto_status = "warming"
+        thread = threading.Thread(
+            target=_auto_worker, args=(record,), daemon=True,
+            name=f"glasses-auto-{record.session_id}",
+        )
+        record.auto_thread = thread
+        thread.start()
+
+    def enable_auto(self, session_id: str) -> bool:
+        """在会话运行期间补开自动识别（例如入口创建时未开启，或旧会话需要恢复）。"""
+        record = self.get_session(session_id)
+        if record is None:
+            return False
+        self._start_auto_worker(record)
+        return True
 
     def list_available_videos(self) -> list[Path]:
         """返回 uploads 目录下的视频文件（按文件名排序）。"""
@@ -662,6 +745,9 @@ def _make_handler(server: LiveServer):
                     status=404,
                 )
                 return
+            if not record.auto_enabled:
+                # 从 Streamlit/旧入口创建的会话可能没开自动识别；打开眼镜页时自动补开，避免空白“等待识别”
+                server.enable_auto(session_id)
             self._send_html(render_glasses_page(session_id, record.meta()))
 
         def _glasses_payload(self, record: LiveSessionRecord, t: float) -> dict[str, Any]:
@@ -674,8 +760,11 @@ def _make_handler(server: LiveServer):
                 status = record.auto_status
                 manual_override = record.manual_override
             if record.auto_enabled:
-                if res is not None and abs(float(res.get("t", -99.0)) - float(t)) <= 3.0:
+                stale_s = abs(float(t) - float(res.get("t", -99.0))) if res is not None else 99.0
+                if res is not None and stale_s <= AUTO_STALE_TOL:
                     auto = res
+                    auto["stale_s"] = round(stale_s, 2)
+                    auto["fresh"] = stale_s <= AUTO_FRESH_TOL
                     # 当前帧手牌被遮挡时，沿用最近 6 秒内更完整的一次手牌识别
                     best = None
                     for h in history:
@@ -695,7 +784,15 @@ def _make_handler(server: LiveServer):
                         auto["hand_conf"] = 0.0
                     auto["status"] = status
                 else:
-                    auto = {"ok": False, "status": status, "warming": status == "warming", "t": None}
+                    auto = {
+                        "ok": False,
+                        "status": status,
+                        "warming": status == "warming",
+                        "t": None,
+                        "last_t": res.get("t") if res is not None else None,
+                        "n_dets": res.get("n_dets") if res is not None else None,
+                        "error": record.auto_error,
+                    }
             view = build_glasses_view(
                 record.doc, rules, analysis, record.own_hand, t, record.meta(),
                 auto_result=auto,
@@ -770,6 +867,11 @@ def _make_handler(server: LiveServer):
                     last = ordered[-1]
                     record.doc.remove_event(last.event_id)
                     message = f"已撤销：{last.player} {last.action_label} {last.tile or ''}".strip()
+                elif action == "auto":
+                    if not server.enable_auto(session_id):
+                        self._send_json({"error": "会话不存在"}, status=404)
+                        return
+                    message = "已开启自动识别"
                 else:
                     self._send_json({"error": f"未知操作：{action}"}, status=404)
                     return

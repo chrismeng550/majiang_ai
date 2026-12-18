@@ -836,6 +836,7 @@ with tab_realtime:
                                     end_t,
                                     mode=selected_mode,
                                     video_name=selected_rt_name,
+                                    auto_enabled=True,
                                 )
                                 st.session_state["live_session_id"] = session_id
                                 st.session_state["live_base_url"] = server.base_url

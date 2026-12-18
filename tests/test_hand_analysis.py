@@ -249,20 +249,98 @@ def test_vision_auto_helpers():
     assert _same_tile([100, 700, 250, 850], [400, 700, 550, 850]) is False
 
 
+def _cls_probs(tile_name: str, prob: float = 0.95):
+    """构造分类器输出：指定类别为 prob，其余概率均分。"""
+    from mahjong.vision_auto import CLS_ORDER
+
+    vec = np.full(len(CLS_ORDER), (1.0 - prob) / (len(CLS_ORDER) - 1), dtype=np.float32)
+    vec[CLS_ORDER.index(tile_name)] = prob
+    return vec
+
+
 def test_vision_auto_analyze_frame_with_mocked_models(monkeypatch, hainan_rules):
     engine = GlassesVision()
     dets = [
         {"tile": "5万", "raw_name": "Character 5", "conf": 0.9, "box": [100.0, 700.0, 250.0, 850.0]},
         {"tile": "9筒", "raw_name": "Circle 9", "conf": 0.8, "box": [1400.0, 300.0, 1500.0, 360.0]},
-        {"tile": "东风", "raw_name": "East", "conf": 0.3, "box": [900.0, 300.0, 960.0, 340.0]},  # 低置信度被过滤
+        {"tile": "东风", "raw_name": "East", "conf": 0.3, "box": [900.0, 300.0, 960.0, 340.0]},  # 低置信度 → 分类复核
+        {"tile": "东风", "raw_name": "East", "conf": 0.1, "box": [200.0, 300.0, 260.0, 340.0]},  # 低于桌面牌阈值被过滤
     ]
+    calls = {"n": 0}
+
+    def fake_classify(tensors):
+        calls["n"] += len(tensors)
+        return [_cls_probs("Character 5") for _ in tensors]
+
     monkeypatch.setattr(engine, "_detect", lambda frame: list(dets))
     monkeypatch.setattr(engine, "_detect_hand_yolo", lambda frame: [])
-    monkeypatch.setattr(engine, "_classify_crops", lambda frame, boxes: [("Character 5", 0.95)])
+    monkeypatch.setattr(engine, "_classify_tensors", fake_classify)
     frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
     res = engine.analyze_frame(frame, hainan_rules)
+    # 手牌：单个候选框，分类器给 5万 0.95（首轮置信度够高，不再追加翻转复核）
     assert res["hand_tiles"] == ["5万"]
-    assert res["hand_conf"] == pytest.approx(0.95)
-    assert len(res["table"]) == 1
-    assert res["table"][0]["tile"] == "9筒" and res["table"][0]["zone"] == "下家"
-    assert res["table_by_zone"] == {"下家": ["9筒"]}
+    assert res["hand_conf"] == pytest.approx(0.95, abs=0.01)
+    assert calls["n"] == 2  # 手牌首轮 1 张 + 桌面 0.3 置信度的东风 1 张
+    # 桌面：9筒 置信度 0.8 >= TABLE_TRUST_CONF 直接采用检测标签；东风 0.3 经分类器复核变成 5万
+    tiles = {row["tile"]: row for row in res["table"]}
+    assert set(tiles) == {"9筒", "5万"}
+    assert tiles["9筒"]["zone"] == "下家" and tiles["9筒"]["conf"] == pytest.approx(0.8)
+    assert tiles["5万"]["zone"] == "对家"
+    assert res["table_by_zone"] == {"下家": ["9筒"], "对家": ["5万"]}
+
+    # fast=True：播放时跟不上就跳过桌面牌分类复核，只做手牌识别（手牌结果不变）
+    calls["n"] = 0
+    fast = engine.analyze_frame(frame, hainan_rules, fast=True)
+    assert fast["hand_tiles"] == ["5万"]
+    assert calls["n"] == 1
+    fast_tiles = {row["tile"]: row for row in fast["table"]}
+    assert fast_tiles["东风"]["conf"] == pytest.approx(0.3)  # 未复核，保留检测标签
+
+
+def test_vision_auto_rejects_merged_hand_boxes():
+    """D-FINE 把相邻多张手牌框成一张时（宽高比 > 1.1）应被剔除，只保留单张框。"""
+    engine = GlassesVision()
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    dets = [
+        {"tile": "9条", "conf": 0.9, "box": [1236.0, 659.0, 1579.0, 846.0]},   # 合并框：3 张牌宽 343 / 高 187
+        {"tile": "5筒", "conf": 0.6, "box": [683.0, 655.0, 819.0, 846.0]},     # 单张：宽 136 / 高 191
+        {"tile": "9条", "conf": 0.7, "box": [919.0, 658.0, 1166.0, 842.0]},    # 合并框
+    ]
+    cands = engine._hand_candidates(frame, dets, {"5筒", "9条"})
+    assert [c["box"] for c in cands] == [[683.0, 655.0, 819.0, 846.0]]
+
+
+def test_vision_auto_cluster_and_nms():
+    engine = GlassesVision()
+    cands = [
+        {"tile": "8万", "conf": 0.6, "box": [1194.0, 662.0, 1329.0, 842.0], "src": "det"},
+        {"tile": "5万", "conf": 0.8, "box": [1204.0, 710.0, 1321.0, 833.0], "src": "yolo"},
+        {"tile": "2万", "conf": 0.5, "box": [250.0, 660.0, 380.0, 840.0], "src": "det"},
+    ]
+    clusters = engine._cluster_candidates(cands)
+    assert len(clusters) == 2
+    assert {c["src"] for c in clusters[0]} == {"det", "yolo"}
+
+    from mahjong.vision_auto import _nms_rows
+
+    rows = [
+        {"tile": "3筒", "conf": 0.8, "box": [100.0, 100.0, 200.0, 160.0]},
+        {"tile": "3筒", "conf": 0.4, "box": [105.0, 102.0, 205.0, 162.0]},  # 与上一条重叠，应被去掉
+        {"tile": "红中", "conf": 0.6, "box": [400.0, 100.0, 500.0, 160.0]},
+    ]
+    kept = _nms_rows(rows, 0.45)
+    assert [r["conf"] for r in kept] == [0.8, 0.6]
+
+
+def test_vision_eval_scoring():
+    from mahjong.vision_eval import score_hand, score_table
+
+    s = score_hand(["1筒", "2筒", "3万"], ["1筒", "3万", "5条"])
+    assert s["exact"] is False and s["hit"] == 2
+    assert s["recall"] == pytest.approx(2 / 3, abs=1e-3)
+    assert s["precision"] == pytest.approx(2 / 3, abs=1e-3)
+    assert score_hand(["1筒", "2筒"], ["2筒", "1筒"])["exact"] is True
+
+    t = score_table(["红中", "3筒", "3筒"], [{"tile": "红中"}, {"tile": "3筒"}, {"tile": "9万"}])
+    assert t["hit"] == 2 and t["recall"] == pytest.approx(2 / 3, abs=1e-3)
+    assert score_table(None, [{"tile": "红中"}]) is None

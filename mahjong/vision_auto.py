@@ -4,14 +4,28 @@
 模型
 ----
 - 检测：``models/mahjong-detect-ed-s-640.onnx``（easydetect D-FINE，34 类麻将牌，640 输入）；
-- 分类：``models/mahjong-cls-ed-s-224.onnx``（麻将牌单张分类，224 输入，用于本家手牌复核）。
+- 分类：``models/mahjong-cls-ed-s-224.onnx``（麻将牌单张分类，224 输入，用于手牌/桌面牌复核）；
+- 手牌补充：``models/mahjong-yolo-s.onnx``（YOLO11s，34 类 + UNKNOWN，用于补 D-FINE 漏检的手牌框）。
+
+识别流程（2026-12-18 调优，离线评测见 ``mahjong/vision_eval.py``）
+-----------------------------------------------------------------
+1. 整帧 D-FINE 以较低阈值（``DETECT_CONF``）检测，得到手牌候选与桌面牌候选；
+   easydetect 默认 conf=0.5 会漏掉大量倾斜/偏小的桌面牌。
+2. 本家手牌：合并 D-FINE 与 YOLO 的手牌候选框，剔除把相邻多张牌框成一张的“合并框”
+   （宽高比超出 ``HAND_RATIO``）；同一张牌的多个候选框聚成一簇。
+   首轮每簇用各候选框各裁 1 张（等比补边、上下扩 4%）送分类器、概率取平均；
+   首轮置信度低于 ``HAND_TTA_CONF`` 的牌再用最高置信度框做 3 种裁剪 × 水平翻转共 6 张融合，
+   平均概率最大的类即牌名（低于 ``HAND_CLS_MIN`` 时回退到检测模型牌名）。
+3. 桌面可见牌：低阈值候选 → NMS 去重 → 牌名复核（检测置信度 >= ``TABLE_TRUST_CONF`` 直接采用；
+   否则 0° 单张分类，>= ``TABLE_CLS_ACCEPT`` 采用；仍不确定的取检测置信度最低的至多
+   ``TABLE_TTA_MAX_ROWS`` 张补 90°/180°/270° 复核）→ 按画面区域粗分“我/下家/对家/上家”。
 
 能力与边界
 ----------
-- 本家手牌（画面下方、正面朝向镜头）：检测 + 单张分类复核，可见时自动给出 13/14 张牌；
-- 桌面可见牌：对整帧检测，按画面区域粗略归属（我 / 下家 / 对家 / 上家），
-  被手遮挡、角度过大或太小的牌会漏检，分类也可能出错，界面会标注“自动识别（可见部分）”；
-- 不做动作/回合识别，也不做真实牌面追踪；暗牌推断在 ``hand_analysis`` 中按未见牌池做概率估计。
+- 本家手牌（画面下方、正面朝向镜头）：可见时给出逐张牌名，支持副露后的 7/10/11 张等形态；
+- 桌面可见牌：给出正面可见的牌（含倾斜牌），被手/牌墙完全遮挡的牌仍会漏检；
+- 不做动作/回合追踪，“谁打出的”仍只是按画面坐标粗分，不是逐张出牌记录；
+  暗牌推断在 ``hand_analysis`` 中按未见牌池做概率估计。
 """
 from __future__ import annotations
 
@@ -34,10 +48,27 @@ DETECTOR_MODEL = MODEL_DIR / "mahjong-detect-ed-s-640.onnx"
 CLASSIFIER_MODEL = MODEL_DIR / "mahjong-cls-ed-s-224.onnx"
 HAND_DETECTOR_MODEL = MODEL_DIR / "mahjong-yolo-s.onnx"
 
-_YOLO_NAMES = (
-    [f"{r}m" for r in range(1, 10) for _ in range(1)]  # 占位，下面按模型元数据顺序重建
-)
-_YOLO_NAMES = []
+# ---------------------------------------------------------------- 识别参数
+DETECT_CONF = 0.22            # D-FINE 输出阈值（默认 0.5 会漏掉大量桌面牌）
+HAND_ZONE_Y = 0.67            # 画面纵向超过该比例的区域视为本家手牌区
+HAND_RATIO = (0.45, 1.08)     # 手牌单张宽高比；多张牌被框成一张时宽高比 > 1.1，直接剔除
+HAND_MIN_CONF = 0.20          # 手牌候选框最低检测置信度
+HAND_TTA_CONF = 0.30          # 手牌首轮分类置信度低于该值时，追加翻转/多裁剪融合
+HAND_CLS_MIN = 0.05           # 手牌分类置信度低于该值时回退到检测模型牌名（兜底）
+TABLE_MIN_CONF = 0.25         # 桌面牌最低检测置信度
+TABLE_TRUST_CONF = 0.65       # 桌面牌检测置信度达到该值时直接采用检测模型牌名（省一次分类）
+TABLE_CLS_ACCEPT = 0.50       # 桌面牌 0° 分类置信度达到该值时直接采用
+TABLE_CLS_MIN = 0.35          # 桌面牌四方向复核后采用分类器牌名的最低置信度
+TABLE_TTA_MAX_ROWS = 10       # 每帧最多对多少张“不确定”桌面牌做三方向旋转复核（控制耗时）
+TABLE_NMS_IOU = 0.45          # 桌面牌去重 IoU 阈值
+CLS_INPUT_SIZE = 224
+CLS_BATCH_SIZE = 4            # 分类模型批量大小（实测 4 张/批吞吐最好）
+
+# 手牌裁剪变体：(左右各裁掉的比例, 上下各外扩的比例)
+HAND_CROP_VARIANTS = ((0.0, 0.0), (0.0, 0.04), (0.05, 0.04))
+TABLE_TTA_ROTATIONS = (90, 180, 270)      # 桌面牌不确定时的补充复核方向（0° 首轮已算）
+
+_YOLO_NAMES: list[str] = []
 for _r in range(1, 8):
     _YOLO_NAMES += [f"{_r}m", f"{_r}p", f"{_r}s", f"{_r}z"]
 _YOLO_NAMES += ["8m", "8p", "8s", "9m", "9p", "9s", "UNKNOWN"]
@@ -53,8 +84,9 @@ def _yolo_name_to_tile(name: str) -> Optional[str]:
         return f"{name[0]}{suit}"
     return None
 
+
 # 模型 34 类 → 项目标准牌名
-_CLASS_TO_TILE = {}
+_CLASS_TO_TILE: dict[str, str] = {}
 for _i in range(1, 10):
     _CLASS_TO_TILE[f"Bamboo {_i}"] = f"{_i}条"
     _CLASS_TO_TILE[f"Character {_i}"] = f"{_i}万"
@@ -88,7 +120,7 @@ def zone_of_box(cx: float, cy: float, width: int, height: int) -> str:
     """按画面位置粗略判断牌属于哪个区域（不是精确的玩家归属）。"""
     nx = cx / max(1.0, float(width))
     ny = cy / max(1.0, float(height))
-    if ny >= 0.67:
+    if ny >= HAND_ZONE_Y:
         return "hand"
     if ny >= 0.50 and 0.28 <= nx <= 0.82:
         return "我"
@@ -99,6 +131,52 @@ def zone_of_box(cx: float, cy: float, width: int, height: int) -> str:
     if ny < 0.48:
         return "对家"
     return "对家" if ny < 0.54 else "我"
+
+
+# ---------------------------------------------------------------------------
+# 裁剪 / 预处理
+# ---------------------------------------------------------------------------
+def _crop_region(
+    frame: np.ndarray,
+    box: Sequence[float],
+    trim_x: float = 0.0,
+    pad_y: float = 0.0,
+    rot_k: int = 0,
+) -> Optional[np.ndarray]:
+    """按框裁剪牌面：``trim_x`` 左右各收进的比例，``pad_y`` 上下各外扩的比例。"""
+    h, w = frame.shape[:2]
+    x1, y1, x2, y2 = (float(v) for v in box[:4])
+    bw, bh = max(1.0, x2 - x1), max(1.0, y2 - y1)
+    cx1 = max(0, int(round(x1 + bw * trim_x)))
+    cx2 = min(w, int(round(x2 - bw * trim_x)))
+    cy1 = max(0, int(round(y1 - bh * pad_y)))
+    cy2 = min(h, int(round(y2 + bh * pad_y)))
+    if cx2 <= cx1 or cy2 <= cy1:
+        return None
+    crop = frame[cy1:cy2, cx1:cx2]
+    if crop.size == 0:
+        return None
+    if rot_k % 4:
+        crop = np.rot90(crop, rot_k).copy()
+    return crop
+
+
+def _to_cls_tensor(crop: np.ndarray, mode: str = "letter", size: int = CLS_INPUT_SIZE) -> np.ndarray:
+    """把 BGR 裁剪图转成分类模型输入（CHW，[-1, 1]）。
+
+    ``letter`` 保持长宽比、四周补灰边（不把竖长的牌压扁）；``stretch`` 直接拉伸到正方形。
+    """
+    ch, cw = crop.shape[:2]
+    if mode == "stretch":
+        img = cv2.resize(crop, (size, size))
+    else:
+        r = min(size / max(1, ch), size / max(1, cw))
+        nh, nw = max(1, int(round(ch * r))), max(1, int(round(cw * r)))
+        img = np.full((size, size, 3), 114, dtype=np.uint8)
+        top, left = (size - nh) // 2, (size - nw) // 2
+        img[top:top + nh, left:left + nw] = cv2.resize(crop, (nw, nh))
+    rgb = img[:, :, ::-1].astype(np.float32) / 127.5 - 1.0
+    return np.transpose(rgb, (2, 0, 1))
 
 
 class GlassesVision:
@@ -137,7 +215,7 @@ class GlassesVision:
         from easydetect import Detector  # 延迟导入
         import onnxruntime as ort
 
-        self._detector = Detector(str(self.detector_path))
+        self._detector = Detector(str(self.detector_path), verbose=False)
         self._classifier = ort.InferenceSession(
             str(self.classifier_path), providers=["CPUExecutionProvider"]
         )
@@ -157,7 +235,7 @@ class GlassesVision:
                 self._ensure_loaded()
                 blank = np.zeros((640, 640, 3), dtype=np.uint8)
                 with contextlib.redirect_stdout(io.StringIO()):
-                    self._detector(blank)
+                    self._detector(blank, conf=DETECT_CONF)
                 self._classifier.run(None, {"image": np.zeros((1, 3, 224, 224), dtype=np.float32)})
                 if self._hand_detector is not None:
                     self._hand_detector.run(
@@ -173,7 +251,7 @@ class GlassesVision:
     def _detect(self, frame: np.ndarray) -> list[dict[str, Any]]:
         self._ensure_loaded()
         with contextlib.redirect_stdout(io.StringIO()):
-            result = self._detector(frame)[0]
+            result = self._detector(frame, conf=DETECT_CONF)[0]
         dets: list[dict[str, Any]] = []
         for item in result.summary():
             box = item.get("box") or {}
@@ -222,50 +300,140 @@ class GlassesVision:
                 continue
             bx, by, bw_, bh_ = xywh[i]
             ccx, ccy = bx + bw_ / 2, by + bh_ / 2
-            if ccy < 0.67 * h:
+            if ccy < HAND_ZONE_Y * h:
                 continue
             if bw_ < 0.025 * w or bw_ > 0.18 * w or bh_ < 0.10 * h or bh_ > 0.25 * h:
                 continue
-            if not (0.50 <= bw_ / max(1.0, bh_) <= 2.0):
+            if not (HAND_RATIO[0] <= bw_ / max(1.0, bh_) <= HAND_RATIO[1] + 0.07):
                 continue
             rows.append({
                 "tile": tile,
                 "raw_name": tile,
                 "conf": float(confs[i]),
                 "box": [float(bx), float(by), float(bx + bw_), float(by + bh_)],
+                "src": "yolo",
             })
         return rows
 
-    def _classify_crops(self, frame: np.ndarray, boxes: Sequence[Sequence[float]]) -> list[tuple[str, float]]:
-        """对裁剪出的牌面做单张分类，返回 (tile, prob)。"""
-        if not boxes:
+    def _classify_tensors(self, tensors: Sequence[np.ndarray], batch_size: int = CLS_BATCH_SIZE) -> list[np.ndarray]:
+        """对一批已预处理的分类输入（CHW，[-1, 1]）做推理，返回每张图的 34 维概率向量。"""
+        if not tensors:
             return []
         self._ensure_loaded()
-        h, w = frame.shape[:2]
-        batch = []
-        for x1, y1, x2, y2 in boxes:
-            bw, bh = max(1.0, x2 - x1), max(1.0, y2 - y1)
-            pad_x, pad_y = bw * 0.06, bh * 0.06
-            cx1 = max(0, int(round(x1 - pad_x)))
-            cy1 = max(0, int(round(y1 - pad_y)))
-            cx2 = min(w, int(round(x2 + pad_x)))
-            cy2 = min(h, int(round(y2 + pad_y)))
-            crop = frame[cy1:cy2, cx1:cx2]
-            if crop.size == 0:
-                crop = np.zeros((224, 224, 3), dtype=np.uint8)
-            img = cv2.resize(crop, (224, 224))
-            rgb = img[:, :, ::-1].astype(np.float32) / 127.5 - 1.0
-            batch.append(np.transpose(rgb, (2, 0, 1)))
-        probs = self._classifier.run(None, {"image": np.stack(batch).astype(np.float32)})[0]
-        out: list[tuple[str, float]] = []
-        for row in probs:
-            idx = int(np.argmax(row))
-            out.append((CLS_ORDER[idx], float(row[idx])))
+        out: list[np.ndarray] = []
+        for start in range(0, len(tensors), batch_size):
+            chunk = tensors[start:start + batch_size]
+            batch = np.stack(chunk).astype(np.float32)
+            probs = self._classifier.run(None, {"image": batch})[0]
+            out.extend(np.asarray(row, dtype=np.float32) for row in probs)
         return out
 
+    def _classify_probs(
+        self, crops: Sequence[np.ndarray], mode: str = "letter", batch_size: int = CLS_BATCH_SIZE
+    ) -> list[np.ndarray]:
+        """对一批 BGR 裁剪图做单张分类，返回每张图的 34 维概率向量。"""
+        if not crops:
+            return []
+        return self._classify_tensors([_to_cls_tensor(c, mode=mode) for c in crops], batch_size)
+
+    def _classify_crops(self, frame: np.ndarray, boxes: Sequence[Sequence[float]]) -> list[tuple[str, float]]:
+        """对裁剪出的牌面做单张分类，返回 (raw_name, prob)；保留旧接口供外部/测试使用。"""
+        crops: list[np.ndarray] = []
+        for box in boxes:
+            crop = _crop_region(frame, box, trim_x=0.06, pad_y=0.06)
+            if crop is None:
+                crop = np.zeros((224, 224, 3), dtype=np.uint8)
+            crops.append(crop)
+        res: list[tuple[str, float]] = []
+        for probs in self._classify_probs(crops):
+            idx = int(np.argmax(probs))
+            res.append((CLS_ORDER[idx], float(probs[idx])))
+        return res
+
+    # ------------------------------------------------------------------ 手牌
+    def _hand_candidates(
+        self, frame: np.ndarray, dets: Sequence[Mapping[str, Any]], allowed: set[str]
+    ) -> list[dict[str, Any]]:
+        """汇总 D-FINE 与 YOLO 的手牌候选框（已剔除合并框与越界框）。"""
+        h, w = frame.shape[:2]
+        cands: list[dict[str, Any]] = []
+        for d in dets:
+            if d["tile"] not in allowed:
+                continue
+            x1, y1, x2, y2 = (float(v) for v in d["box"])
+            bw, bh = x2 - x1, y2 - y1
+            cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+            if cy < HAND_ZONE_Y * h:
+                continue
+            if bw < 0.025 * w or bw > 0.18 * w or bh < 0.10 * h or bh > 0.25 * h:
+                continue
+            if not (HAND_RATIO[0] <= bw / max(1.0, bh) <= HAND_RATIO[1]):
+                continue
+            if float(d.get("conf") or 0.0) < HAND_MIN_CONF:
+                continue
+            cands.append({**d, "src": "det"})
+        for d in self._detect_hand_yolo(frame):
+            if d["tile"] in allowed:
+                cands.append(d)
+        return cands
+
+    @staticmethod
+    def _cluster_candidates(cands: Sequence[Mapping[str, Any]]) -> list[list[dict[str, Any]]]:
+        """把指向同一张牌的多个候选框（不同模型/锚点）聚成一簇。"""
+        clusters: list[list[dict[str, Any]]] = []
+        for c in sorted(cands, key=lambda r: -float(r.get("conf") or 0.0)):
+            for cl in clusters:
+                if _same_tile(c["box"], cl[0]["box"]):
+                    cl.append(dict(c))
+                    break
+            else:
+                clusters.append([dict(c)])
+        return clusters
+
+    @staticmethod
+    def _hand_stage1_tensors(frame: np.ndarray, cluster: Sequence[Mapping[str, Any]]) -> list[np.ndarray]:
+        """手牌首轮：簇内每个候选框裁 1 张（等比补边、上下扩 4%）。"""
+        tensors: list[np.ndarray] = []
+        for cand in cluster:
+            crop = _crop_region(frame, cand["box"], trim_x=0.0, pad_y=0.04)
+            if crop is not None:
+                tensors.append(_to_cls_tensor(crop, mode="letter"))
+        return tensors
+
+    @staticmethod
+    def _hand_tta_tensors(frame: np.ndarray, cluster: Sequence[Mapping[str, Any]]) -> list[np.ndarray]:
+        """手牌复核：最高置信度候选框 × 多种裁剪（含水平翻转），用于首轮置信度低的牌。"""
+        best = max(cluster, key=lambda c: float(c.get("conf") or 0.0))
+        tensors: list[np.ndarray] = []
+        for trim_x, pad_y in HAND_CROP_VARIANTS:
+            base = _crop_region(frame, best["box"], trim_x=trim_x, pad_y=pad_y)
+            if base is None:
+                continue
+            tensors.append(_to_cls_tensor(base, mode="letter"))
+            tensors.append(_to_cls_tensor(cv2.flip(base, 1), mode="letter"))
+        return tensors
+
+    @staticmethod
+    def _table_crop_tensors(
+        frame: np.ndarray, row: Mapping[str, Any], rotations: Sequence[int] = (0,)
+    ) -> list[np.ndarray]:
+        """桌面牌裁剪：等比补边、上下扩 8%，可按旋转角度裁多张。"""
+        tensors: list[np.ndarray] = []
+        for rot in rotations:
+            crop = _crop_region(frame, row["box"], trim_x=0.0, pad_y=0.08, rot_k=int(rot) // 90)
+            if crop is not None:
+                tensors.append(_to_cls_tensor(crop, mode="letter"))
+        return tensors
+
     # ------------------------------------------------------------------ 对外接口
-    def analyze_frame(self, frame: np.ndarray, rules: Mapping[str, Any]) -> dict[str, Any]:
-        """识别一帧：本家手牌 + 桌面可见牌（按区域）。"""
+    def analyze_frame(
+        self, frame: np.ndarray, rules: Mapping[str, Any], fast: bool = False
+    ) -> dict[str, Any]:
+        """识别一帧：本家手牌 + 桌面可见牌（按区域）。
+
+        ``fast=True`` 时跳过桌面牌的分类复核（只用检测标签），用于播放时识别线程跟不上、
+        需要优先保证画面与结果新鲜的场景；手牌识别流程不受影响。
+        """
         from .rules import get_tile_spec
 
         spec = get_tile_spec(rules)
@@ -274,53 +442,68 @@ class GlassesVision:
         with self._lock:
             dets = self._detect(frame)
         dets = [d for d in dets if d["tile"] in allowed]
-        if not dets:
-            return {
-                "hand": [], "hand_tiles": [], "hand_conf": 0.0,
-                "table": [], "table_by_zone": {}, "n_dets": 0,
-            }
 
-        # 1) 本家手牌：画面下方、面积适中、横向排列的牌 → 单张分类复核
-        hand_candidates: list[dict[str, Any]] = []
-        for d in dets:
-            x1, y1, x2, y2 = d["box"]
-            bw, bh = x2 - x1, y2 - y1
-            cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
-            if cy < 0.67 * h:
+        # 1) 本家手牌：候选框聚类 → 分类（低置信度追加翻转/多裁剪复核）→ 按从左到右排序
+        clusters = self._cluster_candidates(self._hand_candidates(frame, dets, allowed))
+        clusters.sort(key=lambda cl: -max(float(c.get("conf") or 0.0) for c in cl))
+        clusters = clusters[:14]
+        clusters.sort(key=lambda cl: min(float(c["box"][0]) for c in cl))
+
+        stage1_tensors: list[np.ndarray] = []
+        stage1_spans: list[tuple[int, int]] = []
+        for cl in clusters:
+            ts = self._hand_stage1_tensors(frame, cl)
+            stage1_spans.append((len(stage1_tensors), len(stage1_tensors) + len(ts)))
+            stage1_tensors.extend(ts)
+        stage1_probs = self._classify_tensors(stage1_tensors)
+        cluster_probs: list[Optional[np.ndarray]] = []
+        for start, end in stage1_spans:
+            chunk = stage1_probs[start:end]
+            cluster_probs.append(np.mean(np.stack(chunk), axis=0) if chunk else None)
+
+        tta_tensors: list[np.ndarray] = []
+        tta_spans: list[tuple[int, int, int]] = []
+        for i, cl in enumerate(clusters):
+            probs = cluster_probs[i]
+            if probs is not None and float(probs.max()) >= HAND_TTA_CONF:
                 continue
-            if bw < 0.025 * w or bw > 0.18 * w or bh < 0.10 * h or bh > 0.25 * h:
-                continue
-            if not (0.50 <= bw / max(1.0, bh) <= 2.0):
-                continue
-            hand_candidates.append(d)
-        # 2) YOLO 手牌模型补充（D-FINE 偶有漏检时补齐）
-        for d in self._detect_hand_yolo(frame):
-            if d["tile"] in allowed:
-                hand_candidates.append(d)
-        hand_candidates.sort(key=lambda d: -d["conf"])
-        # 去重叠：两个检测框中心足够近、尺寸相近时视为同一张牌（不同模型/锚点可能重复）
-        kept: list[dict[str, Any]] = []
-        for d in hand_candidates:
-            if any(_same_tile(d["box"], k["box"]) for k in kept):
-                continue
-            kept.append(d)
-        kept = kept[:14]
-        kept.sort(key=lambda d: d["box"][0])
-        hand_tiles: list[str] = []
+            ts = self._hand_tta_tensors(frame, cl)
+            tta_spans.append((i, len(tta_tensors), len(tta_tensors) + len(ts)))
+            tta_tensors.extend(ts)
+        if tta_tensors:
+            tta_probs = self._classify_tensors(tta_tensors)
+            for i, start, end in tta_spans:
+                chunk = tta_probs[start:end]
+                if chunk:
+                    cluster_probs[i] = np.mean(np.stack(chunk), axis=0)
+
         hand_rows: list[dict[str, Any]] = []
-        if kept:
-            cls_res = self._classify_crops(frame, [d["box"] for d in kept])
-            for d, (cls_raw, cls_prob) in zip(kept, cls_res):
-                cls_tile = class_to_tile(cls_raw)
-                final_tile = cls_tile if (cls_tile in allowed and cls_prob >= 0.20) else d["tile"]
-                hand_rows.append({
-                    "tile": final_tile,
-                    "conf": round(float(cls_prob if final_tile == cls_tile else d["conf"]), 3),
-                    "box": [round(v, 1) for v in d["box"]],
-                })
-                hand_tiles.append(final_tile)
+        for cl, probs in zip(clusters, cluster_probs):
+            best = max(cl, key=lambda c: float(c.get("conf") or 0.0))
+            if probs is None:
+                tile, conf = str(best["tile"]), float(best.get("conf") or 0.0)
+            else:
+                idx = int(np.argmax(probs))
+                conf = float(probs[idx])
+                tile = class_to_tile(CLS_ORDER[idx]) or str(best["tile"])
+                if conf < HAND_CLS_MIN:
+                    tile, conf = str(best["tile"]), float(best.get("conf") or 0.0)
+            if tile not in allowed:
+                continue
+            # 用簇内检测框的并集作为展示框（YOLO 框可能偏紧、D-FINE 框可能偏松）
+            xs1 = min(float(c["box"][0]) for c in cl)
+            ys1 = min(float(c["box"][1]) for c in cl)
+            xs2 = max(float(c["box"][2]) for c in cl)
+            ys2 = max(float(c["box"][3]) for c in cl)
+            hand_rows.append({
+                "tile": tile,
+                "conf": round(float(conf), 3),
+                "box": [round(xs1, 1), round(ys1, 1), round(xs2, 1), round(ys2, 1)],
+            })
+        hand_rows.sort(key=lambda r: r["box"][0])
+        hand_tiles = [r["tile"] for r in hand_rows]
 
-        # 2) 桌面可见牌（手牌区域之外）
+        # 2) 桌面可见牌（手牌区域之外）：低阈值候选 → NMS → 分类复核
         table_rows: list[dict[str, Any]] = []
         for d in dets:
             x1, y1, x2, y2 = d["box"]
@@ -329,7 +512,7 @@ class GlassesVision:
             zone = zone_of_box(cx, cy, w, h)
             if zone == "hand":
                 continue
-            if d["conf"] < 0.45:
+            if float(d["conf"]) < TABLE_MIN_CONF:
                 continue
             if bw < 0.02 * w or bh < 0.015 * h or bw > 0.30 * w:
                 continue
@@ -339,6 +522,9 @@ class GlassesVision:
                 "conf": round(float(d["conf"]), 3),
                 "box": [round(v, 1) for v in d["box"]],
             })
+        table_rows = _nms_rows(table_rows, TABLE_NMS_IOU)
+        if not fast:
+            self._refine_table_rows(frame, table_rows, allowed)
         table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         by_zone: dict[str, list[str]] = {}
         for row in table_rows:
@@ -355,6 +541,75 @@ class GlassesVision:
             "table_by_zone": by_zone,
             "n_dets": len(dets),
         }
+
+    def _refine_table_rows(
+        self, frame: np.ndarray, rows: list[dict[str, Any]], allowed: set[str]
+    ) -> None:
+        """桌面牌牌名复核（原地修改 ``rows``）。
+
+        - 检测置信度 >= ``TABLE_TRUST_CONF``：直接采用检测模型牌名（实测倾斜牌上高置信度标签可靠）；
+        - 其余先做一次 0° 分类，置信度 >= ``TABLE_CLS_ACCEPT`` 直接采用；
+        - 仍不确定的按检测置信度从低到高取前 ``TABLE_TTA_MAX_ROWS`` 张，补 90°/180°/270° 三个方向复核
+          （复用 0° 概率），最高置信度 >= ``TABLE_CLS_MIN`` 才采用，否则保留检测模型牌名。
+        """
+        pending = [r for r in rows if float(r.get("conf") or 0.0) < TABLE_TRUST_CONF]
+        if not pending:
+            return
+        tensors: list[np.ndarray] = []
+        spans: list[tuple[int, int]] = []
+        for row in pending:
+            ts = self._table_crop_tensors(frame, row, rotations=(0,))
+            spans.append((len(tensors), len(tensors) + len(ts)))
+            tensors.extend(ts)
+        probs0 = self._classify_tensors(tensors)
+
+        low: list[tuple[float, int, np.ndarray]] = []
+        for i, (row, (start, end)) in enumerate(zip(pending, spans)):
+            chunk = probs0[start:end]
+            if not chunk:
+                continue
+            p = chunk[0]
+            idx = int(np.argmax(p))
+            tile = class_to_tile(CLS_ORDER[idx])
+            conf = float(p[idx])
+            if tile in allowed and conf >= TABLE_CLS_ACCEPT:
+                row["tile"] = tile
+                row["conf"] = round(conf, 3)
+            else:
+                low.append((float(row.get("conf") or 0.0), i, p))
+        if not low:
+            return
+        low.sort(key=lambda item: item[0])
+        low = low[:TABLE_TTA_MAX_ROWS]
+
+        rot_tensors: list[np.ndarray] = []
+        rot_spans: list[tuple[int, int]] = []
+        for _, i, _ in low:
+            ts = self._table_crop_tensors(frame, pending[i], rotations=TABLE_TTA_ROTATIONS)
+            rot_spans.append((len(rot_tensors), len(rot_tensors) + len(ts)))
+            rot_tensors.extend(ts)
+        rot_probs = self._classify_tensors(rot_tensors)
+        for (_, i, p0), (start, end) in zip(low, rot_spans):
+            best_tile, best_conf = None, 0.0
+            for p in [p0, *rot_probs[start:end]]:
+                idx = int(np.argmax(p))
+                conf = float(p[idx])
+                tile = class_to_tile(CLS_ORDER[idx])
+                if tile in allowed and conf > best_conf:
+                    best_tile, best_conf = tile, conf
+            if best_tile is not None and best_conf >= TABLE_CLS_MIN:
+                pending[i]["tile"] = best_tile
+                pending[i]["conf"] = round(best_conf, 3)
+
+
+def _nms_rows(rows: Sequence[dict[str, Any]], iou_thr: float) -> list[dict[str, Any]]:
+    """按置信度做 NMS，去掉重叠的重复检测框（保留置信度更高的）。"""
+    kept: list[dict[str, Any]] = []
+    for row in sorted(rows, key=lambda r: -float(r.get("conf") or 0.0)):
+        if any(_iou(row["box"], k["box"]) > iou_thr for k in kept):
+            continue
+        kept.append(row)
+    return kept
 
 
 def _same_tile(a: Sequence[float], b: Sequence[float]) -> bool:

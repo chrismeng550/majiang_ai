@@ -376,9 +376,23 @@ def build_glasses_view(
     if phase == WAITING:
         notes.append("等待识别：当前时间点还没有识别到本家手牌或桌面牌。")
         if auto.get("warming"):
-            notes.append("自动识别模型正在预热（首次加载约需数秒），请稍候或点播放。")
+            notes.append("自动识别模型正在预热（首次加载约需 8~15 秒），请稍候或点播放。")
         elif auto.get("status") == "unavailable":
             notes.append("自动识别模型不可用（models/ 下缺少 ONNX 模型文件）；可在【录入】中手动录入。")
+        elif auto.get("status") == "error":
+            notes.append("自动识别线程出错：" + str(auto.get("error") or "未知错误") + "；可刷新页面重试或在【录入】中手动录入。")
+        elif auto.get("t") is not None:
+            n_dets = int(auto.get("n_dets") or 0)
+            notes.append(
+                f"已自动识别 t={float(auto.get('t')):.1f}s 的画面（检测到 {n_dets} 个候选框），"
+                "但未识别到可用的本家手牌或桌面牌：可能画面里牌还扣着/未发完、被手遮挡、角度偏或模型漏检；"
+                "识别线程会随画面变化自动重试，也可用【录入】手动修正。"
+            )
+        elif auto.get("last_t") is not None:
+            notes.append(
+                f"最近一次识别结果对应 t={float(auto.get('last_t')):.1f}s，与当前画面差距较大（可能识别线程正在追赶或刚拖动进度）。"
+                "播放时识别会跳帧追赶，暂停 1~2 秒会自动补一次完整识别。"
+            )
         else:
             notes.append("自动识别线程正在处理当前画面；被手遮挡或角度过大的牌可能暂时识别不到。")
     else:
@@ -394,6 +408,12 @@ def build_glasses_view(
                 f"自动识别（ONNX）：本家手牌 {len(effective_own)} 张（平均置信度 {conf:.2f}）{extra}；"
                 f"桌面可见牌 {len(auto_table)} 张（{zone_counts}）；未见牌 {unseen_total} 张。"
             )
+            stale_s = float(auto.get("stale_s") or 0.0)
+            if stale_s >= 1.5:
+                notes.append(
+                    f"识别结果对应 t={float(auto.get('t') or 0.0):.1f}s，比当前画面滞后约 {stale_s:.1f} 秒"
+                    "（播放时识别线程正在追赶，暂停后会自动补一次完整识别）。"
+                )
             notes.append(
                 "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检，"
                 "区域归属为画面位置推断；可用【录入】修正或作为兜底。"
@@ -480,6 +500,11 @@ def build_glasses_view(
             "warming": bool(auto.get("warming")),
             "status": auto.get("status") or ("running" if auto_available else "idle"),
             "auto_t": auto.get("t"),
+            "last_t": auto.get("last_t"),
+            "n_dets": auto.get("n_dets"),
+            "stale_s": float(auto.get("stale_s") or 0.0),
+            "fresh": bool(auto.get("fresh", True)),
+            "fast": bool(auto.get("fast")),
             "hand_source": hand_source,
             "label": (
                 "自动识别 · 本地 ONNX 视觉模型（本家手牌 + 桌面可见牌）"

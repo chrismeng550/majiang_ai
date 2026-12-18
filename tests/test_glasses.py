@@ -370,3 +370,69 @@ def test_glasses_server_flow(tmp_path):
         assert saved.exists()
     finally:
         server.stop()
+
+
+def test_glasses_payload_shows_slightly_stale_auto_result(tmp_path):
+    """播放时识别线程落后几秒仍展示最近一次结果（带滞后标记），而不是整块退回“等待识别”。"""
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    _make_tiny_video(uploads / "tiny.mp4", frames=120, fps=10.0)
+    server = LiveServer("127.0.0.1", 0, uploads_dir=uploads, games_dir=tmp_path / "games")
+    base = server.base_url
+    try:
+        sid = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=11.0, auto_enabled=False,
+        )
+        rec = server.get_session(sid)
+        # 模拟识别线程已产出 t=1.0 的（快速模式）结果，当前画面已到 t=4.5（滞后 3.5 秒）
+        rec.auto_enabled = True
+        rec.auto_status = "running"
+        rec.auto_result = {
+            "ok": True, "t": 1.0, "bucket": 1, "fast": True,
+            "hand": [{"tile": "1筒", "conf": 0.9, "box": [0.0, 0.0, 10.0, 10.0]}],
+            "hand_tiles": ["1筒"], "hand_conf": 0.9,
+            "table": [], "table_by_zone": {}, "n_dets": 1,
+        }
+        with urllib.request.urlopen(f"{base}/api/glasses/{sid}?t=4.5", timeout=20) as response:
+            view = json.loads(response.read().decode("utf-8"))
+        assert view["phase"] == PLAYING
+        assert view["own_hand"] == ["1筒"]
+        assert view["recognition"]["auto"] is True
+        assert view["recognition"]["stale_s"] == pytest.approx(3.5, abs=0.01)
+        assert view["recognition"]["fresh"] is False
+        assert view["recognition"]["fast"] is True
+        assert any("滞后约 3.5 秒" in n for n in view["notes"])
+
+        # 拖动到很远的时点（滞后 9 秒 > AUTO_STALE_TOL）→ 丢弃旧结果，回到等待状态
+        with urllib.request.urlopen(f"{base}/api/glasses/{sid}?t=10.0", timeout=20) as response:
+            far = json.loads(response.read().decode("utf-8"))
+        assert far["phase"] == WAITING
+        assert far["recognition"]["auto"] is False
+    finally:
+        server.stop()
+
+
+def test_opening_glasses_page_enables_auto_for_legacy_session(tmp_path):
+    """旧入口/Streamlit 创建的会话若未开启自动识别，打开眼镜页时应自动补开，避免一直空白“等待识别”。"""
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    _make_tiny_video(uploads / "tiny.mp4", frames=60, fps=10.0)
+    server = LiveServer("127.0.0.1", 0, uploads_dir=uploads, games_dir=tmp_path / "games")
+    base = server.base_url
+    try:
+        sid = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=5.0, auto_enabled=False,
+        )
+        rec = server.get_session(sid)
+        assert rec.auto_enabled is False and rec.auto_status == "off"
+
+        with urllib.request.urlopen(f"{base}/glasses/{sid}", timeout=20) as response:
+            assert response.status == 200
+            html = response.read().decode("utf-8")
+        assert "智能眼镜模拟" in html
+        # 页面打开后自动识别线程已补开
+        assert rec.auto_enabled is True
+        assert rec.auto_status in ("warming", "running")
+        assert rec.auto_thread is not None
+    finally:
+        server.stop()

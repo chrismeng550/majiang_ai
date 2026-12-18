@@ -237,14 +237,15 @@ button,select,input{font-family:inherit}
 .panel-title{font-size:12px;font-weight:800;color:#d7f9f1;display:flex;justify-content:space-between;
   align-items:center;gap:8px;margin-bottom:6px}
 .panel-title span{font-weight:400;font-size:10px;color:var(--muted)}
-#counter-panel{position:absolute;left:12px;top:12px;bottom:96px;width:262px;padding:10px;overflow:auto;pointer-events:auto}
-.cgroup{margin-bottom:7px}
-.cgroup-title{font-size:10px;color:var(--muted);margin:2px 0 3px;letter-spacing:1px}
-.cgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
-.cell{position:relative;background:rgba(248,250,252,.94);border-radius:5px;height:38px;display:flex;
+#counter-panel{position:absolute;left:6px;top:auto;bottom:62px;width:210px;max-height:42vh;padding:6px;overflow:auto;pointer-events:auto}
+.cgroup{margin-bottom:4px}
+.cgroup:last-child{margin-bottom:0}
+.cgroup-title{font-size:9px;color:var(--muted);margin:1px 0 2px;letter-spacing:1px}
+.cgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
+.cell{position:relative;background:rgba(248,250,252,.94);border-radius:4px;height:28px;display:flex;
   flex-direction:column;align-items:center;justify-content:center;color:#0f172a;border:1px solid #cbd5e1;overflow:hidden}
-.cell .tl{font-size:9px;line-height:1.05;font-weight:700;white-space:nowrap}
-.cell .rn{font-size:15px;line-height:1.05;font-weight:900}
+.cell .tl{font-size:7.5px;line-height:1.05;font-weight:700;white-space:nowrap}
+.cell .rn{font-size:11.5px;line-height:1.05;font-weight:900}
 .cell.wan .tl{color:#b91c1c}.cell.tong .tl{color:#1d4ed8}.cell.tiao .tl{color:#15803d}.cell.zi .tl{color:#7e22ce}
 .cell.rem-0{background:rgba(51,65,85,.55);border-color:rgba(148,163,184,.25);color:#64748b}
 .cell.rem-0 .tl{color:#64748b}
@@ -316,12 +317,15 @@ label.ck{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:11
 body.clean #counter-panel, body.clean #hud-panel{display:none}
 body.clean .hud-bottom{left:16px;right:16px}
 @media (max-width:1150px){
-  #counter-panel{width:212px;padding:7px}
+  #counter-panel{width:190px;bottom:60px;max-height:40vh;padding:5px}
   .cgrid{grid-template-columns:repeat(9,1fr);gap:2px}
-  .cell{height:32px}.cell .tl{font-size:8px}.cell .rn{font-size:12px}
+  .cell{height:25px}.cell .tl{font-size:7px}.cell .rn{font-size:10.5px}
   #hud-panel{width:280px}
-  .hud-bottom{left:232px;right:300px}
+  .hud-bottom{left:208px;right:300px}
   .drawer-grid{grid-template-columns:1fr}
+}
+@media (max-height:720px){
+  #counter-panel{max-height:36vh}
 }
 </style>
 </head>
@@ -467,6 +471,7 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   var T = START, playing = false, speed = 1.0, lastTs = performance.now(), lastPollTs = 0;
   var lastToast = '', pollBusy = false, seekDragging = false, lastView = null;
+  var pollAgain = false;
 
   function $(id){ return document.getElementById(id); }
   function esc(s){
@@ -539,13 +544,16 @@ body.clean .hud-bottom{left:16px;right:16px}
   }
 
   function poll(){
-    if (pollBusy) return;
+    if (pollBusy) { pollAgain = true; return; }
     pollBusy = true;
     fetch('/api/glasses/' + SID + '?t=' + T.toFixed(3), {cache: 'no-store'})
       .then(function(res){ return res.ok ? res.json() : null; })
       .then(function(data){ if (data) render(data); })
       .catch(function(){ /* 忽略瞬时网络错误 */ })
-      .then(function(){ pollBusy = false; });
+      .then(function(){
+        pollBusy = false;
+        if (pollAgain) { pollAgain = false; poll(); }
+      });
   }
 
   function renderCounter(groups){
@@ -644,15 +652,38 @@ body.clean .hud-bottom{left:16px;right:16px}
     phaseChip.textContent = data.phase_label || phase;
     phaseBanner.className = 'phase-banner ' + phase;
     if (phase === 'waiting') {
-      var wt = (rec.warming) ? '自动识别模型预热中…' : (rec.status === 'running' ? '自动识别处理中…' : '尚未识别到牌面');
-      phaseBanner.innerHTML = '<b>等待识别</b>' + wt + '：当前时间点还没有识别到本家手牌或桌面牌。';
+      if (data.auto_status === 'off') {
+        phaseBanner.innerHTML = '<b>未开启自动识别</b>当前会话为手动录入模式。' +
+          '<button type="button" id="btn-enable-auto" class="primary" style="margin-top:6px">开启自动识别</button>';
+      } else {
+        var wt;
+        if (rec.warming) {
+          wt = '自动识别模型预热中（首次加载约 8~15 秒）…';
+        } else if (rec.status === 'running') {
+          if (rec.auto_t != null) {
+            wt = '已识别 t=' + Number(rec.auto_t).toFixed(1) + 's 的画面' +
+              (rec.n_dets != null ? '（检测到 ' + rec.n_dets + ' 个候选框）' : '') +
+              '，但没有识别到可用的本家手牌或桌面牌（可能牌还扣着/被遮挡/角度偏，或模型漏检）';
+          } else if (rec.last_t != null) {
+            wt = '识别结果滞后：最近识别到 t=' + Number(rec.last_t).toFixed(1) + 's，正在追赶当前画面（暂停 1~2 秒会自动补一次完整识别）…';
+          } else {
+            wt = '自动识别处理中…';
+          }
+        } else if (rec.status === 'error') {
+          wt = '自动识别出错' + (data.auto_error ? '：' + esc(data.auto_error) : '');
+        } else {
+          wt = '尚未识别到牌面';
+        }
+        phaseBanner.innerHTML = '<b>等待识别</b>' + wt;
+      }
     } else if (phase === 'finished') {
       phaseBanner.innerHTML = '<b>牌局结束</b>';
     } else {
       var st = data.state || {};
       if (rec.auto) {
+        var staleTxt = (rec.stale_s && rec.stale_s >= 1.5) ? '｜识别滞后约 ' + Number(rec.stale_s).toFixed(1) + ' 秒' : '';
         phaseBanner.innerHTML = '<b>自动识别中</b>本家手牌 ' + (data.own_hand || []).length + ' 张｜未见牌 ' + (st.unseen_total == null ? '—' : st.unseen_total) + ' 张' +
-          (st.unseen_total != null ? '（牌墙约 ' + Math.max(0, st.unseen_total - 39) + ' 张，估算）' : '');
+          (st.unseen_total != null ? '（牌墙约 ' + Math.max(0, st.unseen_total - 39) + ' 张，估算）' : '') + staleTxt;
       } else {
         phaseBanner.innerHTML = '<b>行牌中</b>轮到 ' + esc(st.current_player || '—') + '｜牌墙剩余（按已录入事件估算）' + (st.wall_remaining == null ? '—' : st.wall_remaining) + ' 张';
       }
@@ -673,7 +704,11 @@ body.clean .hud-bottom{left:16px;right:16px}
     renderOpponents(data.opponents || [], data);
     notesEl.innerHTML = (data.notes || []).map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('');
 
-    var latest = data.latest_event ? data.latest_event.text : (phase === 'waiting' ? '等待识别…（自动识别处理中）' : (own.length ? '自动识别：本家手牌 ' + own.length + ' 张' : '等待动作…'));
+    var latest = data.latest_event ? data.latest_event.text : (
+      phase === 'waiting'
+        ? (rec.auto_t != null ? '已识别 t=' + Number(rec.auto_t).toFixed(1) + 's，未检测到可用牌面' : '等待识别…（自动识别处理中）')
+        : (own.length ? '自动识别：本家手牌 ' + own.length + ' 张' : '等待动作…')
+    );
     if (latest !== lastToast) {
       lastToast = latest;
       toast.textContent = '最新：' + latest;
@@ -732,6 +767,16 @@ body.clean .hud-bottom{left:16px;right:16px}
   });
   $('btn-entry').addEventListener('click', openEntry);
   $('btn-close-entry').addEventListener('click', closeEntry);
+  phaseBanner.addEventListener('click', function(e){
+    var btn = e.target && e.target.id === 'btn-enable-auto' ? e.target : null;
+    if (!btn) return;
+    btn.disabled = true;
+    btn.textContent = '正在开启…';
+    postJson('/api/glasses/' + SID + '/auto', {t: T}).then(function(result){
+      if (result.ok && result.data && result.data.view) { render(result.data.view); poll(); }
+      else { btn.disabled = false; btn.textContent = '开启自动识别'; }
+    }).catch(function(){ btn.disabled = false; btn.textContent = '开启自动识别'; });
+  });
 
   btnPlay.addEventListener('click', function(){ setPlaying(!playing); });
   $('btn-back').addEventListener('click', function(){ seekTo(T - 5); });
@@ -768,6 +813,9 @@ body.clean .hud-bottom{left:16px;right:16px}
   showSnapshot(T);
   poll();
   requestAnimationFrame(loop);
+  // 暂停/拖动后仍持续拉取结果：识别线程通常需要 0.5~2 秒才出当前帧结果，
+  // 只在播放时轮询会导致暂停画面一直停在“等待识别”。
+  setInterval(function(){ if (!playing) poll(); }, 900);
   if (/[?&]autoplay=1/.test(location.search)) {
     setTimeout(function(){ if (!playing) setPlaying(true); }, 350);
   }

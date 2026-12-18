@@ -364,6 +364,7 @@ class VideoFrameReader:
             raise RuntimeError("无法打开视频。建议将视频转码为 H.264 编码的 MP4 文件。")
         self._fps = _clean_number(self._cap.get(cv.CAP_PROP_FPS), 25.0) or 25.0
         self._last_timestamp: Optional[float] = None
+        self._max_forward_s = 4.0  # 向前顺序 grab 的最大跨度（秒），超过则重新 seek
 
     @property
     def fps(self) -> float:
@@ -397,10 +398,24 @@ class VideoFrameReader:
         if not math.isfinite(timestamp) or timestamp < 0:
             raise ValueError("timestamp_seconds 必须是非负有限数字")
         cv = self._cv
-        self._cap.set(cv.CAP_PROP_POS_MSEC, timestamp * 1000.0)
-        ok, frame = self._cap.read()
-        if not ok or frame is None:
-            raise RuntimeError(f"无法读取 {timestamp:.3f} 秒处的视频帧（可能超出视频时长）")
+        frame = None
+        # 目标时间在当前位置之后、且跨度不大时，用顺序 grab 前进：HEVC 重新 seek 每次约 0.2~0.5 秒，
+        # 而顺序 grab 约 30 帧/秒只要 0.06 秒（识别线程按秒推进时明显更快）。
+        if self._last_timestamp is not None and timestamp >= self._last_timestamp:
+            delta = int(round((timestamp - self._last_timestamp) * self._fps))
+            max_delta = int(round(self._max_forward_s * self._fps))
+            if 0 <= delta <= max_delta:
+                for _ in range(max(0, delta - 1)):
+                    if not self._cap.grab():
+                        break
+                ok, frame = self._cap.read()
+                if not ok or frame is None:
+                    frame = None
+        if frame is None:
+            self._cap.set(cv.CAP_PROP_POS_MSEC, timestamp * 1000.0)
+            ok, frame = self._cap.read()
+            if not ok or frame is None:
+                raise RuntimeError(f"无法读取 {timestamp:.3f} 秒处的视频帧（可能超出视频时长）")
         self._last_timestamp = timestamp
         return apply_transform(frame, rotation=rotation, crop=crop, resize=resize)
 
@@ -416,6 +431,8 @@ class VideoFrameReader:
         ok, frame = self._cap.read()
         if not ok or frame is None:
             return None
+        if self._last_timestamp is not None:
+            self._last_timestamp += 1.0 / self._fps
         return apply_transform(frame, rotation=rotation, crop=crop, resize=resize)
 
     def __del__(self) -> None:  # pragma: no cover - 解释器退出时的清理
