@@ -1007,6 +1007,12 @@ body.clean .hud-bottom{left:16px;right:16px}
           } else {
             wt = '自动识别处理中…';
           }
+        } else if (rec.status === 'unavailable') {
+          var why = data.auto_error || '自动识别模型不可用';
+          wt = '<b style="color:#fca5a5">自动识别不可用：' + esc(why) + '</b>' +
+            '<div style="margin-top:4px;line-height:1.5">按 <code>models/README.md</code> 下载 3 个 ONNX 模型并安装依赖（<code>onnxruntime</code>、<code>easydetect</code>）后，' +
+            '点下方“开启自动识别”或刷新页面即可恢复；在此之前可用【录入 / 纠错】手动记牌。</div>' +
+            '<button type="button" id="btn-enable-auto" class="primary" style="margin-top:6px">重试自动识别</button>';
         } else if (rec.status === 'error') {
           wt = '自动识别出错' + (data.auto_error ? '：' + esc(data.auto_error) : '');
         } else {
@@ -1048,7 +1054,13 @@ body.clean .hud-bottom{left:16px;right:16px}
 
     var latest = data.latest_event ? data.latest_event.text : (
       phase === 'waiting'
-        ? (rec.auto_t != null ? '已识别 t=' + Number(rec.auto_t).toFixed(1) + 's，未检测到可用牌面' : '等待识别…（自动识别处理中）')
+        ? (rec.status === 'unavailable'
+            ? '自动识别模型不可用（缺 ONNX 模型或依赖），见 models/README.md'
+            : rec.status === 'error'
+              ? '自动识别出错：' + (data.auto_error || '未知错误')
+              : rec.auto_t != null
+                ? '已识别 t=' + Number(rec.auto_t).toFixed(1) + 's，未检测到可用牌面'
+                : '等待识别…（自动识别处理中）')
         : (own.length ? '自动识别：本家手牌 ' + own.length + ' 张' : '等待动作…')
     );
     if (latest !== lastToast) {

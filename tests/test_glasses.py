@@ -440,9 +440,10 @@ def test_opening_glasses_page_enables_auto_for_legacy_session(tmp_path):
             assert response.status == 200
             html = response.read().decode("utf-8")
         assert "智能眼镜模拟" in html
-        # 页面打开后自动识别线程已补开
+        # 页面打开后自动识别线程已补开；模型/依赖缺失时线程会退到 unavailable，
+        # 这也属于“已补开并尝试识别”的结果，只要线程确实启动即可。
         assert rec.auto_enabled is True
-        assert rec.auto_status in ("warming", "running")
+        assert rec.auto_status in ("warming", "running", "unavailable")
         assert rec.auto_thread is not None
     finally:
         server.stop()

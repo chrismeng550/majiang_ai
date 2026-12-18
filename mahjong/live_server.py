@@ -305,7 +305,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     engine = get_vision_engine()
     if not engine.available:
         record.auto_status = "unavailable"
-        record.auto_error = "自动识别模型文件缺失（models/ 下需要 ONNX 模型）"
+        record.auto_error = "自动识别模型文件缺失（models/ 下需要 3 个 ONNX 模型，见 models/README.md）"
         return
     record.auto_status = "warming"
     if not engine.warmup():
@@ -546,13 +546,18 @@ class LiveServer:
         return session_id
 
     def _start_auto_worker(self, record: LiveSessionRecord) -> None:
-        """为会话启动后台自动识别线程（幂等：线程已在运行时直接返回）。"""
+        """为会话启动后台自动识别线程（幂等：线程已在运行时直接返回）。
+
+        ``unavailable``（模型文件缺失/依赖未装）会在后续重试：一旦模型补齐，
+        打开 HUD 或拉起自动识别时即可从该状态恢复，无需关闭会话重开。
+        """
         if record.auto_thread is not None and record.auto_thread.is_alive():
             return
         _ensure_vision_warmup()
         record.auto_stop.clear()
         record.auto_enabled = True
-        if record.auto_status in ("off", "", None) or record.auto_status == "error":
+        if record.auto_status in ("off", "", None) or record.auto_status in ("error", "unavailable"):
+            # 模型此前缺失时线程会直接退出；此时 auto_error 保留现场，等待重试成功再清除
             record.auto_status = "warming"
         thread = threading.Thread(
             target=_auto_worker, args=(record,), daemon=True,
