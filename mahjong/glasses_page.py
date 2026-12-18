@@ -391,6 +391,31 @@ button.danger:hover{border-color:#fb7185;color:#fff}
 .cm-row .cm-del{margin-left:auto}
 .cm-empty{color:var(--muted);font-size:11px;padding:6px 0}
 .hidden-hud .hud-layer{display:none}
+/* 快速记牌条：点牌面即记录当前玩家出牌，自动轮到下家（默认一直显示，可点底栏按钮收起） */
+.quick-bar{position:absolute;left:50%;top:44px;transform:translateX(-50%);z-index:19;
+  background:rgba(5,10,20,.88);border:1px solid rgba(94,234,212,.28);border-radius:10px;
+  padding:5px 8px 6px;display:flex;flex-direction:column;gap:4px;max-width:96%}
+.quick-bar.hidden{display:none}
+.qb-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px}
+.qb-title{color:#a5f3e5;font-weight:700;letter-spacing:.4px}
+.qb-players{display:inline-flex;gap:4px}
+.qb-players .chip{padding:2px 9px;font-size:11px;border-radius:999px}
+.qb-msg{color:var(--muted);font-size:10.5px}
+.qb-pad{display:flex;flex-wrap:wrap;gap:3px;max-width:620px}
+.qb-btn{min-width:29px;height:25px;border-radius:5px;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;
+  font-size:12px;font-weight:700;cursor:pointer;padding:0 3px;line-height:1}
+.qb-btn:hover{border-color:var(--accent);background:#ecfeff}
+.qb-btn.wan{color:#b91c1c}.qb-btn.tong{color:#1d4ed8}.qb-btn.tiao{color:#15803d}.qb-btn.zi{color:#7e22ce}
+.qb-sep{width:1px;background:rgba(148,163,184,.35);margin:2px 2px}
+/* 识别建议条：只显示最近新上桌的 1~3 张牌，点“采纳”才写入牌河 */
+.suggest-bar{position:absolute;left:50%;top:142px;transform:translateX(-50%);z-index:18;
+  display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:72%}
+.suggest-bar.hidden{display:none}
+.sg-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(5,10,20,.86);
+  border:1px solid rgba(251,191,36,.45);border-radius:999px;padding:2px 5px 2px 10px;font-size:11.5px;color:#fde68a}
+.sg-chip button{border:0;border-radius:999px;padding:2px 7px;font-size:10.5px;cursor:pointer;font-weight:700}
+.sg-yes{background:#0d9488;color:#fff}.sg-no{background:#334155;color:#e2e8f0}
+body.clean #quick-bar,body.clean #suggest-bar{display:none}
 body.clean #counter-panel, body.clean #hud-panel{display:none}
 body.clean .hud-bottom{left:16px;right:16px}
 @media (max-width:1150px){
@@ -475,6 +500,17 @@ body.clean .hud-bottom{left:16px;right:16px}
       <div class="hand-strip" id="hand-strip"></div>
     </div>
   </div>
+
+  <div class="quick-bar" id="quick-bar">
+    <div class="qb-head">
+      <span class="qb-title">快速记牌</span>
+      <span class="qb-players" id="qb-players"></span>
+      <button type="button" id="qb-undo" class="mini" title="撤销最近一条标记">撤销上一条</button>
+      <span class="qb-msg" id="qb-msg">点牌面记录当前玩家出牌，自动轮到下家</span>
+    </div>
+    <div class="qb-pad" id="qb-pad"></div>
+  </div>
+  <div class="suggest-bar hidden" id="suggest-bar"></div>
 </div>
 
 <footer class="controls">
@@ -491,6 +527,7 @@ body.clean .hud-bottom{left:16px;right:16px}
   <button id="btn-fullscreen" title="全屏显示（F 键切换，Esc 退出）">⛶ 全屏</button>
   <button id="btn-learn" class="warn" title="识别到牌自动暂停，点画面上的框直接纠正并写入学习库">🎓 学习模式：关</button>
   <button id="btn-entry" class="warn">✎ 录入 / 纠错</button>
+  <button id="btn-quickbar" class="warn" title="显示/隐藏快速记牌条">⌨ 记牌条：开</button>
   <a class="btn" href="/">⟵ 选择玩法</a>
 </footer>
 
@@ -781,20 +818,33 @@ body.clean .hud-bottom{left:16px;right:16px}
     var markedMode = !!(data && (data.river_source === 'marked' || (data.records && data.records.length)));
     if (title) {
       title.textContent = markedMode
-        ? '牌河（已按你的顺序标记为准，自动桌面牌已隐藏）'
+        ? '对手推演（按你的记牌：听牌风险 / 危险牌 / 标签）'
         : '桌面可见牌 / 对手（自动识别，仅供参考）';
     }
     if (markedMode) {
-      opponentsEl.innerHTML = '<span class="muted">已采用你的顺序标记作为牌河和记牌依据，自动识别的桌面牌（可能有重复/误检）已隐藏、不参与记牌；牌河见下方“已标记动作 / 牌河”。</span>';
+      if (!opponents || !opponents.length) {
+        opponentsEl.innerHTML = '<span class="muted">已按你的顺序标记记牌；还没有对手出牌，出牌后这里会给出听牌风险与危险牌推演。</span>';
+        return;
+      }
+      opponentsEl.innerHTML = opponents.map(function(p){
+        var tags = (p.tags || []).map(function(t){ return '<span class="meld-chip">' + esc(t) + '</span>'; }).join('');
+        var danger = (p.danger_tiles || []).map(function(t){ return '<span class="danger-chip">' + esc(t) + '</span>'; }).join('');
+        return '<div class="opp"><b>' + esc(p.name) + '</b>：已出 ' + (p.discard_count || 0) + ' 张' +
+          (p.last_discard ? '，最近 ' + esc(p.last_discard) : '') +
+          '｜听牌风险 ' + esc(p.tenpai_hint || '—') +
+          (tags ? '<div style="margin-top:2px">' + tags + '</div>' : '') +
+          '<div style="margin-top:2px">' + (danger ? '危险牌：' + danger : '<span class="muted">暂无危险牌提示</span>') + '</div></div>';
+      }).join('');
       return;
     }
     var tableByZone = (data && data.table_by_zone) || {};
     var zones = ['上家', '对家', '下家', '我'];
-    var html = zones.map(function(zone){
-      var tiles = tableByZone[zone] || [];
-      var chips = tiles.map(function(t){ return '<span class="tile" style="min-width:22px;height:26px;font-size:11px;margin:1px">' + esc(t) + '</span>'; }).join('');
-      return '<div class="opp"><b>' + esc(zone) + '</b>（' + tiles.length + ' 张）' + (chips || '<span class="muted">未识别到可见牌</span>') + '</div>';
-    }).join('');
+    var counts = zones.map(function(zone){
+      return esc(zone) + ' ' + ((tableByZone[zone] || []).length) + ' 张';
+    }).join('、');
+    var html = '<div class="muted">自动识别只作参考，不直接计入牌河/记牌器：新上桌的牌会以黄色“识别建议”出现在画面上方，点【采纳】才记录；' +
+      '也可用上方【快速记牌】点牌直接记录（更准）。</div>' +
+      '<div class="muted" style="margin-top:3px">当前画面自动检测：' + counts + '</div>';
     if (opponents && opponents.length && opponents[0] && opponents[0].visible_tiles === undefined) {
       html = opponents.map(function(p){
         var danger = (p.danger_tiles || []).map(function(t){ return '<span class="danger-chip">' + esc(t) + '</span>'; }).join('');
@@ -1047,6 +1097,9 @@ body.clean .hud-bottom{left:16px;right:16px}
     renderHidden(data.hidden_inference || null);
     renderOpponents(data.opponents || [], data);
     renderMarkedEvents(data.records || []);
+    syncQuickPlayer(data);
+    renderQuickBar();
+    renderSuggestions(data);
     if (drawer && !drawer.classList.contains('hidden')) {
       renderQuickEventList(data.records || []);
     }
@@ -1131,6 +1184,83 @@ body.clean .hud-bottom{left:16px;right:16px}
       return '<div class="tp-group"><span class="tp-label">' + k + '</span>' + groups[k].map(function(t){
         return '<button type="button" class="tile-btn ' + suitClass(t) + '" data-tile="' + esc(t) + '">' + esc(t) + '</button>';
       }).join('') + '</div>';
+    }).join('');
+  }
+
+  // ---------------- 快速记牌条：点牌面即记录当前玩家出牌（自动轮到下家） ----------------
+  var qPlayerTouched = false;
+  var dismissedSugg = {};
+  function setQbMsg(text){
+    var el = $('qb-msg');
+    if (el) el.textContent = text || '';
+  }
+  function buildQuickPad(){
+    var pad = $('qb-pad');
+    if (!pad) return;
+    // 顺序：万(9)+字(7) 一行，筒(9)+条(9) 一行，避免条太长换行乱
+    var order = ['万', '字', '筒', '条', '花'], groups = {};
+    TILES.forEach(function(t){ var k = tileGroupOf(t); (groups[k] = groups[k] || []).push(t); });
+    var parts = [];
+    order.forEach(function(k){
+      if (!groups[k] || !groups[k].length) return;
+      if (parts.length) parts.push('<span class="qb-sep"></span>');
+      parts.push(groups[k].map(function(t){
+        return '<button type="button" class="qb-btn ' + suitClass(t) + '" data-tile="' + esc(t) + '" title="' + esc(t) + '">' + esc(t) + '</button>';
+      }).join(''));
+    });
+    pad.innerHTML = parts.join('');
+  }
+  function renderQuickBar(){
+    var wrap = $('qb-players');
+    if (!wrap) return;
+    wrap.innerHTML = PLAYERS.map(function(p){
+      return '<button type="button" class="chip' + (p === qPlayer ? ' active' : '') + '" data-player="' + esc(p) + '">' + esc(p) + '</button>';
+    }).join('');
+  }
+  function syncQuickPlayer(data){
+    if (qPlayerTouched) return;
+    var recs = (data && data.records) || [];
+    if (!recs.length) return;
+    var last = recs[recs.length - 1];
+    if (!last || !last.player) return;
+    qPlayer = (last.action === 'discard') ? nextPlayer(last.player) : last.player;
+  }
+  function quickSubmit(tile){
+    var player = qPlayer;
+    postJson('/api/glasses/' + SID + '/event', {t: tStamp(), player: player, action: 'discard', tile: tile})
+      .then(function(res){
+        if (res.ok && res.data && res.data.view) {
+          qPlayer = nextPlayer(player);
+          qPlayerTouched = true;
+          render(res.data.view);
+          renderQuickBar();
+          setQbMsg('已记：' + player + ' 打 ' + tile + ' → 轮到 ' + qPlayer);
+        } else {
+          setQbMsg((res.data && res.data.error) || '记录失败');
+        }
+      }).catch(function(){ setQbMsg('网络错误'); });
+  }
+  function renderSuggestions(data){
+    var bar = $('suggest-bar');
+    if (!bar) return;
+    var rec = (data && data.recognition) || {};
+    var tracks = ((data && data.table_tiles) || []).filter(function(r){
+      return r && r.locked && !r.tentative && r.tile && r.tile !== '?' &&
+        r.track_id != null && !dismissedSugg[r.track_id];
+    });
+    tracks.sort(function(a, b){ return Number(b.first_t || 0) - Number(a.first_t || 0); });
+    tracks = tracks.slice(0, 3);
+    if (!tracks.length || rec.status === 'unavailable' || rec.status === 'off') {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+    bar.classList.remove('hidden');
+    bar.innerHTML = tracks.map(function(r){
+      return '<span class="sg-chip">识别建议：<b>' + esc(r.zone || '?') + ' ' + esc(r.tile) + '</b>' +
+        '<button type="button" class="sg-yes" data-track="' + esc(r.track_id) + '" data-zone="' + esc(r.zone || '') +
+        '" data-tile="' + esc(r.tile) + '" data-t="' + esc(r.first_t) + '">采纳</button>' +
+        '<button type="button" class="sg-no" data-track="' + esc(r.track_id) + '">✗</button></span>';
     }).join('');
   }
 
@@ -1343,6 +1473,66 @@ body.clean .hud-bottom{left:16px;right:16px}
     }
   });
   $('q-clear-sel').addEventListener('click', function(){ qSel = []; renderQuickChips(); });
+
+  // 快速记牌条：玩家切换 / 点牌记录 / 撤销上一条
+  $('qb-players').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('[data-player]') : null;
+    if (!btn) return;
+    qPlayer = btn.getAttribute('data-player');
+    qPlayerTouched = true;
+    renderQuickBar();
+  });
+  $('qb-pad').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.qb-btn') : null;
+    if (!btn) return;
+    quickSubmit(btn.getAttribute('data-tile'));
+  });
+  $('qb-undo').addEventListener('click', function(){
+    var recs = (lastView && lastView.records) || [];
+    var lastRec = recs.length ? recs[recs.length - 1] : null;
+    postJson('/api/glasses/' + SID + '/undo', {t: tStamp()}).then(function(res){
+      if (res.ok && res.data && res.data.view) {
+        if (lastRec && lastRec.player && lastRec.action === 'discard') {
+          qPlayer = lastRec.player;
+          qPlayerTouched = true;
+        }
+        render(res.data.view);
+        renderQuickBar();
+        setQbMsg(res.data.message || '已撤销上一条');
+      } else {
+        setQbMsg((res.data && res.data.error) || '撤销失败');
+      }
+    }).catch(function(){ setQbMsg('网络错误'); });
+  });
+
+  // 识别建议条：采纳才写入牌河；✗ 只隐藏这条建议
+  $('suggest-bar').addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!btn) return;
+    var trackId = btn.getAttribute('data-track');
+    if (btn.classList.contains('sg-no')) {
+      dismissedSugg[trackId] = true;
+      if (lastView) renderSuggestions(lastView);
+      return;
+    }
+    if (!btn.classList.contains('sg-yes')) return;
+    var zone = btn.getAttribute('data-zone') || '';
+    var tile = btn.getAttribute('data-tile') || '';
+    var t0 = Number(btn.getAttribute('data-t') || tStamp());
+    btn.disabled = true;
+    postJson('/api/glasses/' + SID + '/event', {t: t0, player: zone, action: 'discard', tile: tile})
+      .then(function(res){
+        if (res.ok && res.data && res.data.view) {
+          dismissedSugg[trackId] = true;
+          qPlayerTouched = false;
+          render(res.data.view);
+          setQbMsg('已采纳：' + zone + ' 打 ' + tile);
+        } else {
+          btn.disabled = false;
+          setQbMsg((res.data && res.data.error) || '采纳失败');
+        }
+      }).catch(function(){ btn.disabled = false; setQbMsg('网络错误'); });
+  });
   $('q-event-list').addEventListener('click', function(e){
     var btn = e.target && e.target.classList && e.target.classList.contains('q-del-btn') ? e.target : null;
     if (!btn) return;
@@ -1446,6 +1636,13 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   $('btn-entry').addEventListener('click', openEntry);
   $('btn-close-entry').addEventListener('click', closeEntry);
+  $('btn-quickbar').addEventListener('click', function(){
+    var bar = $('quick-bar'), sbar = $('suggest-bar');
+    var hidden = bar.classList.toggle('hidden');
+    if (sbar && hidden) sbar.classList.add('hidden');
+    this.textContent = '⌨ 记牌条：' + (hidden ? '关' : '开');
+    if (!hidden && lastView) renderSuggestions(lastView);
+  });
 
   // 全屏显示（按钮 / F 键切换，Esc 退出）
   var btnFull = $('btn-fullscreen');
@@ -1641,7 +1838,9 @@ body.clean .hud-bottom{left:16px;right:16px}
   $('video-name').textContent = META.video_name || '';
   $('t-end').textContent = fmt(END);
   buildTilePad();
+  buildQuickPad();
   renderQuickChips();
+  renderQuickBar();
   // 支持 ?t=秒 直接定位到指定画面（便于回看/分享某个时刻）
   var _tParam = /[?&]t=([0-9]+(?:\.[0-9]+)?)/.exec(location.search);
   if (_tParam) {

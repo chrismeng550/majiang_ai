@@ -458,6 +458,15 @@ def build_glasses_view(
                     "已按你的顺序标记作为牌河与记牌依据：自动识别的桌面牌已隐藏、不参与记牌，"
                     "避免重复/误检干扰；手牌仍由自动识别提供（可纠错并记住）。"
                 )
+                for p in players:
+                    if p.get("is_observer") or int(p.get("discard_count") or 0) <= 0:
+                        continue
+                    danger = "、".join(p.get("danger_tiles") or []) or "暂无"
+                    tags = "、".join(p.get("tags") or []) or "暂无标签"
+                    notes.append(
+                        f"{p.get('name')}（按记牌推演）：已出 {p.get('discard_count', 0)} 张；{tags}；"
+                        f"听牌风险 {p.get('tenpai_hint', '—')}；危险牌 {danger}。"
+                    )
             notes.append(
                 "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检，"
                 "区域归属为画面位置推断；可用【录入】修正或作为兜底。"
@@ -509,8 +518,29 @@ def build_glasses_view(
             notes.append(f"手牌分析：{hand_analysis.get('note')}")
         notes.append("暗牌推断为均匀先验基线（未结合出牌行为），仅作概率参考；胡牌/番种/听牌判定引擎尚未接入。")
 
-    # 对手信息：自动模式下展示各区域可见牌 + 暗牌推断
-    if auto_available:
+    # 对手信息：已按顺序标记时，用标记出的牌河做推演（危险牌/听牌风险/标签）；
+    # 纯自动模式才展示各区域可见牌 + 暗牌推断
+    if river_source == "marked":
+        opponents = []
+        for p in players:
+            name = p.get("name")
+            if p.get("is_observer") or name not in marked_rivers:
+                continue
+            slot = marked_rivers.get(name) or {}
+            discards = list(slot.get("discards") or [])
+            opp_inf = hidden_inference["by_player"].get(name) or {}
+            opponents.append({
+                "name": name,
+                "discard_count": len(discards),
+                "hand_count": int(p.get("hand_count") or 0),
+                "visible_tiles": discards,
+                "last_discard": discards[-1] if discards else None,
+                "danger_tiles": list(p.get("danger_tiles") or []),
+                "tenpai_hint": p.get("tenpai_hint") or "—",
+                "tags": list(p.get("tags") or []),
+                "hidden_top": list(opp_inf.get("top") or [])[:4],
+            })
+    elif auto_available:
         opponents = []
         for zone in ("下家", "对家", "上家"):
             tiles = list(auto_table_by_zone.get(zone) or [])
@@ -586,7 +616,11 @@ def build_glasses_view(
             "observer": observer,
             "wall_remaining": None if phase == WAITING else (None if auto_available else state.get("wall_remaining")),
             "unseen_total": unseen_total,
-            "discard_count": len(auto_table) if auto_available else state.get("discard_count", 0),
+            "discard_count": (
+                sum(1 for e in events if e.action == "discard")
+                if river_source == "marked"
+                else (len(auto_table) if auto_available else state.get("discard_count", 0))
+            ),
             "conservation_ok": state.get("conservation_ok", True),
         },
         "records": records,

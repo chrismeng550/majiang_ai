@@ -346,3 +346,55 @@ def test_vision_eval_scoring():
     t = score_table(["红中", "3筒", "3筒"], [{"tile": "红中"}, {"tile": "3筒"}, {"tile": "9万"}])
     assert t["hit"] == 2 and t["recall"] == pytest.approx(2 / 3, abs=1e-3)
     assert score_table(None, [{"tile": "红中"}]) is None
+
+
+def test_dedupe_rows_merges_rotated_duplicate_boxes():
+    """同一张牌被检出多个不同角度的框（中心几乎重合）时应只保留置信度最高的一个。"""
+    from mahjong.vision_auto import _dedupe_rows
+
+    rows = [
+        {"tile": "白板", "conf": 0.92, "box": [361.0, 337.0, 463.0, 441.0]},
+        {"tile": "白板", "conf": 0.79, "box": [407.0, 302.0, 537.0, 392.0]},  # 同一张牌的另一角度框
+        {"tile": "3筒", "conf": 0.60, "box": [900.0, 100.0, 1010.0, 160.0]},
+    ]
+    kept = _dedupe_rows(rows)
+    assert [r["tile"] for r in kept] == ["白板", "3筒"]
+    assert kept[0]["conf"] == 0.92
+
+
+def test_looks_like_tile_back_filters_green_wall():
+    np = pytest.importorskip("numpy")
+    from mahjong.vision_auto import _looks_like_tile_back
+
+    green = np.zeros((100, 100, 3), dtype=np.uint8)
+    green[:, :] = (60, 170, 70)  # BGR：饱和绿牌背
+    face = np.full((100, 100, 3), 225, dtype=np.uint8)
+    face[30:70, 30:70] = (30, 30, 200)  # 牌面：米白底 + 红色图案
+    assert _looks_like_tile_back(green, [0, 0, 100, 100]) is True
+    assert _looks_like_tile_back(face, [0, 0, 100, 100]) is False
+
+
+def test_dedupe_rows_merges_rotated_duplicate_boxes():
+    """同一张牌被检出多个不同角度的框（中心几乎重合）时应只保留置信度最高的一个。"""
+    from mahjong.vision_auto import _dedupe_rows
+
+    rows = [
+        {"tile": "白板", "conf": 0.92, "box": [361.0, 337.0, 463.0, 441.0]},
+        {"tile": "白板", "conf": 0.79, "box": [407.0, 302.0, 537.0, 392.0]},  # 同一张牌的另一角度框
+        {"tile": "3筒", "conf": 0.60, "box": [900.0, 100.0, 1010.0, 160.0]},
+    ]
+    kept = _dedupe_rows(rows)
+    assert [r["tile"] for r in kept] == ["白板", "3筒"]
+    assert kept[0]["conf"] == 0.92
+
+
+def test_looks_like_tile_back_filters_green_wall():
+    np = pytest.importorskip("numpy")
+    from mahjong.vision_auto import _looks_like_tile_back
+
+    green = np.zeros((100, 100, 3), dtype=np.uint8)
+    green[:, :] = (60, 170, 70)  # BGR：饱和绿牌背
+    face = np.full((100, 100, 3), 225, dtype=np.uint8)
+    face[30:70, 30:70] = (30, 30, 200)  # 牌面：米白底 + 红色图案
+    assert _looks_like_tile_back(green, [0, 0, 100, 100]) is True
+    assert _looks_like_tile_back(face, [0, 0, 100, 100]) is False

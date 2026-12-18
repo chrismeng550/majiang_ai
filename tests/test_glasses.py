@@ -517,3 +517,69 @@ def test_learn_mode_correction_loop_applies_to_auto(tmp_path):
         assert view["recognition"]["learning_total"] >= 1
     finally:
         server.stop()
+
+
+def test_glasses_view_marked_mode_uses_river_inference():
+    """有顺序标记时：对手信息用标记出的牌河推演（危险牌/听牌风险/标签），不被自动桌面牌覆盖。"""
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+    doc.add_event(Event(1.0, "下家", "discard", "9筒", confirmed=True))
+    doc.add_event(Event(2.0, "对家", "discard", "红中", confirmed=True))
+    auto = {
+        "ok": True, "t": 3.0, "status": "running",
+        "hand_tiles": ["1万"], "hand": [{"tile": "1万", "conf": 0.9, "box": [0, 0, 10, 10]}], "hand_conf": 0.9,
+        "table": [{"tile": "白板", "zone": "上家", "conf": 0.6, "box": [0, 0, 10, 10]}],
+        "table_by_zone": {"上家": ["白板"]}, "n_dets": 1, "frame_w": 1920, "frame_h": 1080,
+    }
+    view = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(3.0), [], 3.0, meta, auto_result=auto,
+    )
+    assert view["river_source"] == "marked"
+    by_name = {o["name"]: o for o in view["opponents"]}
+    assert set(by_name) == {"下家", "对家"}
+    assert by_name["下家"]["visible_tiles"] == ["9筒"]
+    assert by_name["下家"]["discard_count"] == 1
+    assert by_name["下家"]["tenpai_hint"]
+    assert by_name["下家"]["danger_tiles"]
+    assert by_name["下家"]["tags"]
+    assert view["state"]["discard_count"] == 2
+    assert any("按记牌推演" in n for n in view["notes"])
+
+
+def test_glasses_page_has_quick_record_bar_and_suggestions():
+    html = render_glasses_page("sid1", _meta())
+    for token in ('id="quick-bar"', 'id="qb-pad"', 'id="suggest-bar"', 'id="qb-undo"', "renderSuggestions"):
+        assert token in html
+
+
+def test_glasses_view_marked_mode_uses_river_inference():
+    """有顺序标记时：对手信息用标记出的牌河推演（危险牌/听牌风险/标签），不被自动桌面牌覆盖。"""
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+    doc.add_event(Event(1.0, "下家", "discard", "9筒", confirmed=True))
+    doc.add_event(Event(2.0, "对家", "discard", "红中", confirmed=True))
+    auto = {
+        "ok": True, "t": 3.0, "status": "running",
+        "hand_tiles": ["1万"], "hand": [{"tile": "1万", "conf": 0.9, "box": [0, 0, 10, 10]}], "hand_conf": 0.9,
+        "table": [{"tile": "白板", "zone": "上家", "conf": 0.6, "box": [0, 0, 10, 10]}],
+        "table_by_zone": {"上家": ["白板"]}, "n_dets": 1, "frame_w": 1920, "frame_h": 1080,
+    }
+    view = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(3.0), [], 3.0, meta, auto_result=auto,
+    )
+    assert view["river_source"] == "marked"
+    by_name = {o["name"]: o for o in view["opponents"]}
+    assert set(by_name) == {"下家", "对家"}
+    assert by_name["下家"]["visible_tiles"] == ["9筒"]
+    assert by_name["下家"]["discard_count"] == 1
+    assert by_name["下家"]["tenpai_hint"]
+    assert by_name["下家"]["danger_tiles"]
+    assert by_name["下家"]["tags"]
+    assert view["state"]["discard_count"] == 2
+    assert any("按记牌推演" in n for n in view["notes"])
+
+
+def test_glasses_page_has_quick_record_bar_and_suggestions():
+    html = render_glasses_page("sid1", _meta())
+    for token in ('id="quick-bar"', 'id="qb-pad"', 'id="suggest-bar"', 'id="qb-undo"', "renderSuggestions"):
+        assert token in html

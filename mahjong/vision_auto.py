@@ -523,13 +523,15 @@ class GlassesVision:
                 continue
             if bw < 0.02 * w or bh < 0.015 * h or bw > 0.30 * w:
                 continue
+            if _looks_like_tile_back(frame, d["box"]):
+                continue
             table_rows.append({
                 "tile": d["tile"],
                 "zone": zone,
                 "conf": round(float(d["conf"]), 3),
                 "box": [round(v, 1) for v in d["box"]],
             })
-        table_rows = _nms_rows(table_rows, TABLE_NMS_IOU)
+        table_rows = _dedupe_rows(table_rows, TABLE_NMS_IOU)
         if not fast:
             if known_boxes:
                 known = [list(b[:4]) for b in known_boxes if b is not None and len(b) >= 4]
@@ -642,6 +644,60 @@ def _nms_rows(rows: Sequence[dict[str, Any]], iou_thr: float) -> list[dict[str, 
             continue
         kept.append(row)
     return kept
+
+
+def _dedupe_rows(
+    rows: Sequence[dict[str, Any]], iou_thr: float = 0.35, center_ratio: float = 0.60
+) -> list[dict[str, Any]]:
+    """去掉指向同一张牌的重复检测框（保留置信度更高的）。
+
+    桌面牌是斜着摆的，同一个牌面常被检出 2~3 个不同角度/大小的框：它们的 IoU 可能不高，
+    但中心几乎重合（实测同一张牌两个框中心只差 10~60px）。这里同时按 IoU 和
+    “中心落在对方框内（按较小边长比例）”去重，解决一张牌叠好几个框的问题。
+    """
+    kept: list[dict[str, Any]] = []
+    for row in sorted(rows, key=lambda r: -float(r.get("conf") or 0.0)):
+        box = row["box"]
+        dup = False
+        for k in kept:
+            kb = k["box"]
+            if _iou(box, kb) > iou_thr:
+                dup = True
+                break
+            ax, ay = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
+            bx, by = (kb[0] + kb[2]) / 2.0, (kb[1] + kb[3]) / 2.0
+            aw, ah = max(1.0, box[2] - box[0]), max(1.0, box[3] - box[1])
+            bw, bh = max(1.0, kb[2] - kb[0]), max(1.0, kb[3] - kb[1])
+            if (abs(ax - bx) <= center_ratio * min(aw, bw)
+                    and abs(ay - by) <= center_ratio * min(ah, bh)):
+                dup = True
+                break
+        if not dup:
+            kept.append(row)
+    return kept
+
+
+def _looks_like_tile_back(frame: np.ndarray, box: Sequence[float]) -> bool:
+    """检测框里是否主要是绿色牌背/牌墙（不是牌面）。
+
+    牌背是整片饱和绿色，牌面是米白底 + 彩色图案。取框内缩 15% 的区域统计
+    “绿色占优”像素比例，超过一半就当作牌背过滤掉，避免把牌墙当牌面识别。
+    """
+    if cv2 is None or frame is None:
+        return False
+    h, w = frame.shape[:2]
+    x1, y1, x2, y2 = (float(v) for v in box[:4])
+    bw, bh = max(1.0, x2 - x1), max(1.0, y2 - y1)
+    cx1 = max(0, int(x1 + bw * 0.15))
+    cx2 = min(w, int(x2 - bw * 0.15))
+    cy1 = max(0, int(y1 + bh * 0.15))
+    cy2 = min(h, int(y2 - bh * 0.15))
+    if cx2 - cx1 < 4 or cy2 - cy1 < 4:
+        return False
+    crop = frame[cy1:cy2, cx1:cx2].astype(np.float32)
+    b, g, r = crop[:, :, 0], crop[:, :, 1], crop[:, :, 2]
+    green = (g > 1.15 * r) & (g > 1.15 * b) & (g > 45)
+    return bool(float(green.mean()) > 0.5)
 
 
 def _same_tile(a: Sequence[float], b: Sequence[float]) -> bool:
