@@ -1545,8 +1545,13 @@ def list_recognition_events(
     t_max: Optional[float] = None,
     t_min: Optional[float] = None,
     learning_dir: Optional[str | Path] = None,
+    max_id: Optional[int] = None,
 ) -> list[dict[str, Any]]:
-    """读取本视频已保存的识别事件（按时间排序），供分析直接使用。"""
+    """读取本视频已保存的识别事件（按时间排序），供分析直接使用。
+
+    ``max_id`` 给定时只取 id ≤ max_id 的记录（回放只使用开启“已保存结果”时已有的数据，
+    之后实时识别新写入的记录不会混进回放）。
+    """
     ldir = resolve_dir(learning_dir)
     db = ldir / DB_NAME
     if not db.exists():
@@ -1560,6 +1565,9 @@ def list_recognition_events(
     if t_min is not None:
         clauses.append("t >= ?")
         params.append(float(t_min))
+    if max_id is not None:
+        clauses.append("id <= ?")
+        params.append(int(max_id))
     sql = (
         "SELECT id, created_at, t, player, tile, action, source, confidence, box, frame_w, frame_h, note"
         " FROM recognition_events WHERE " + " AND ".join(clauses) + " ORDER BY t, id"
@@ -1696,8 +1704,13 @@ def save_hand_snapshot(
     conf: float = 0.0,
     melds: Optional[Sequence[Mapping[str, Any]]] = None,
     learning_dir: Optional[str | Path] = None,
+    dedupe_window: float = 60.0,
 ) -> int:
-    """保存本家手牌快照（识别清楚时保存一次，后续直接回放）。返回记录 id，重复/空手牌返回 0。"""
+    """保存本家手牌快照（识别到手牌就按秒保存，后续可直接回放）。返回记录 id，重复/空手牌返回 0。
+
+    同一手牌签名（牌 + 副露完全一致）在 ``dedupe_window`` 秒内重复保存会去重（默认 60 秒），
+    超过窗口再存一条；手牌变化时立即保存新快照。
+    """
     clean = [str(x) for x in (tiles or []) if str(x or "").strip()]
     if not clean:
         return 0
@@ -1714,7 +1727,9 @@ def save_hand_snapshot(
             (vkey, LEARNING_VERSION),
         ).fetchone()
         if last is not None and str(last["tiles"]) == " ".join(clean) and str(last["melds"] or "[]") == melds_text:
-            return 0
+            gap = at - float(last["t"] or 0.0)
+            if dedupe_window <= 0 or gap < float(dedupe_window):
+                return 0
         cur = conn.execute(
             "INSERT INTO hand_snapshots (created_at, video_key, video_name, t, tiles, conf, melds, version)"
             " VALUES (?,?,?,?,?,?,?,?)",
@@ -1729,8 +1744,10 @@ def latest_hand_snapshot(
     t_max: Optional[float] = None,
     max_age: Optional[float] = None,
     learning_dir: Optional[str | Path] = None,
+    max_id: Optional[int] = None,
 ) -> Optional[dict[str, Any]]:
-    """取 ``t_max`` 之前最近的一条手牌快照；``max_age`` 限制与 ``t_max`` 的最大时间差。"""
+    """取 ``t_max`` 之前最近的一条手牌快照；``max_age`` 限制与 ``t_max`` 的最大时间差，
+    ``max_id`` 给定时只取 id ≤ max_id 的记录（回放截止线）。"""
     ldir = resolve_dir(learning_dir)
     db = ldir / DB_NAME
     if not db.exists():
@@ -1741,6 +1758,9 @@ def latest_hand_snapshot(
     if t_max is not None:
         clauses.append("t <= ?")
         params.append(float(t_max) + 1e-9)
+    if max_id is not None:
+        clauses.append("id <= ?")
+        params.append(int(max_id))
     sql = (
         "SELECT id, t, tiles, conf, melds FROM hand_snapshots WHERE " + " AND ".join(clauses)
         + " ORDER BY t DESC, id DESC LIMIT 1"
@@ -1810,6 +1830,115 @@ def recognition_summary(
         "t_max": float(ev["t1"]) if ev["t1"] is not None else None,
         "last_event_t": float(ev["t1"]) if ev["t1"] is not None else None,
         "last_hand_t": float(hs["t1"]) if hs["t1"] is not None else None,
+    }
+
+
+def get_recognition_event(
+    event_id: int, learning_dir: Optional[str | Path] = None
+) -> Optional[dict[str, Any]]:
+    """按 id 取一条已保存的识别事件（供“点框纠正已保存结果”写回时定位记录）。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return None
+    try:
+        with closing(connect(db)) as conn:
+            r = conn.execute(
+                "SELECT id, created_at, t, player, tile, action, source, confidence, box, frame_w, frame_h, note"
+                " FROM recognition_events WHERE id = ? AND version >= ?",
+                (int(event_id), LEARNING_VERSION),
+            ).fetchone()
+    except Exception:
+        return None
+    if r is None:
+        return None
+    item = dict(r)
+    item["t"] = round(float(item.get("t") or 0.0), 3)
+    item["confidence"] = float(item.get("confidence") or 0.0)
+    try:
+        item["box"] = json.loads(item["box"]) if isinstance(item.get("box"), str) and item.get("box") else None
+    except Exception:
+        item["box"] = None
+    return item
+
+
+def saved_max_ids(
+    video_path: str | Path, learning_dir: Optional[str | Path] = None
+) -> tuple[int, int]:
+    """本视频已保存识别数据（事件、手牌快照）的最大 id。
+
+    开启“回放已保存结果”时把它作为截止线：之后实时识别新写入的记录不会反过来把当前时段切成回放。
+    """
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return (0, 0)
+    vkey = video_key(video_path)
+    try:
+        with closing(connect(db)) as conn:
+            ev = conn.execute(
+                "SELECT COALESCE(MAX(id), 0) AS mx FROM recognition_events"
+                " WHERE video_key = ? AND version >= ?",
+                (vkey, LEARNING_VERSION),
+            ).fetchone()
+            hs = conn.execute(
+                "SELECT COALESCE(MAX(id), 0) AS mx FROM hand_snapshots"
+                " WHERE video_key = ? AND version >= ?",
+                (vkey, LEARNING_VERSION),
+            ).fetchone()
+    except Exception:
+        return (0, 0)
+    return (int(ev["mx"] or 0), int(hs["mx"] or 0))
+
+
+def saved_near(
+    video_path: str | Path,
+    t: float,
+    tol: float = 5.0,
+    learning_dir: Optional[str | Path] = None,
+    event_max_id: Optional[int] = None,
+    hand_max_id: Optional[int] = None,
+) -> dict[str, Any]:
+    """当前时间点 ±``tol`` 秒内是否有已保存的识别事件/手牌快照（按时段混合回放的判定依据）。
+
+    - ``any``：±tol 秒内存在保存的记录；
+    - ``has_before``：当前时点之前已经有保存的数据。回放是因果的（只用 t 之前的记录），
+      附近只有“未来”的记录时不能切成回放，否则当前时点会空白，应继续实时识别。
+    """
+    empty = {"events": 0, "hand_snapshots": 0, "any": False, "has_before": False}
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return empty
+    vkey = video_key(video_path)
+    at = float(t)
+    window = abs(float(tol))
+    try:
+        with closing(connect(db)) as conn:
+            def _counts(table: str, max_id: Optional[int]) -> tuple[int, int]:
+                clauses = ["video_key = ?", "version >= ?"]
+                params: list[Any] = [vkey, LEARNING_VERSION]
+                if max_id is not None:
+                    clauses.append("id <= ?")
+                    params.append(int(max_id))
+                sql = (
+                    "SELECT"
+                    " COALESCE(SUM(CASE WHEN ABS(t - ?) <= ? THEN 1 ELSE 0 END), 0) AS near_n,"
+                    " COALESCE(SUM(CASE WHEN t <= ? THEN 1 ELSE 0 END), 0) AS before_n"
+                    f" FROM {table} WHERE " + " AND ".join(clauses)
+                )
+                row = conn.execute(sql, (at, window, at + 1e-9, *params)).fetchone()
+                return int(row["near_n"] or 0), int(row["before_n"] or 0)
+
+            ev_near, ev_before = _counts("recognition_events", event_max_id)
+            hs_near, hs_before = _counts("hand_snapshots", hand_max_id)
+    except Exception:
+        return empty
+    return {
+        "events": ev_near,
+        "hand_snapshots": hs_near,
+        "any": bool(ev_near or hs_near),
+        "has_before": bool(ev_before or hs_before),
     }
 
 

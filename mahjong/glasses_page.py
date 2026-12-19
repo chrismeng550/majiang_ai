@@ -626,8 +626,8 @@ body.clean .hud-bottom{left:16px;right:16px}
             <span id="auto-ignore-info" class="muted"></span>
           </div>
           <div class="row" style="margin-top:8px">
-            <label class="ck" title="识别成功的结果会按视频保存；再次打开同一视频直接回放已保存记录，不再重复跑模型">
-              <input type="checkbox" id="saved-mode-toggle" checked> 使用已保存的识别结果（不再重复实时识别）
+            <label class="ck" title="手动开启后：仅当当前时段附近（±5 秒）有已保存的识别记录时回放，其余时段照常实时识别并继续保存">
+              <input type="checkbox" id="saved-mode-toggle"> 使用已保存的识别结果（仅保存记录附近时段回放，其余实时识别）
             </label>
             <button id="btn-saved-clear" class="danger" title="删除本视频已保存的识别事件与手牌快照，之后重新实时识别">清空保存的识别结果</button>
             <span id="saved-mode-info" class="muted"></span>
@@ -1143,7 +1143,9 @@ body.clean .hud-bottom{left:16px;right:16px}
       req = postLearnCorrection({action: 'correct', body: {
         t: tStamp(),
         // zone 留空 = 不改归属（这张牌是谁打的仍按规则判/待确认）
-        table: [{box: row.box, predicted: row.tile, prev_zone: row.zone, tile: deleteMode ? '' : tile,
+        // prev_tile / saved_id：回放出来的已保存行按 id 写回原识别记录（update_recognition_event）
+        table: [{box: row.box, predicted: row.tile, prev_tile: row.tile, prev_zone: row.zone,
+                 saved_id: row.saved_id || 0, tile: deleteMode ? '' : tile,
                  zone: deleteMode ? '' : zone, delete: !!deleteMode}]
       }});
     }
@@ -1320,9 +1322,12 @@ body.clean .hud-bottom{left:16px;right:16px}
         if (rec.hand_locked) badges.push('手牌已锁定');
         if (rec.region_locked) badges.push('区域已锁定');
         var badgeTxt = badges.length ? '（' + badges.join(' · ') + '）' : '';
-        phaseBanner.innerHTML = '<b>' + (rec.saved ? '已保存识别结果 · 直接回放' : '自动识别中') + badgeTxt + '</b>本家手牌 ' + (data.own_hand || []).length + ' 张｜牌河 ' + (st.discard_count || 0) + ' 张' +
+        var resumeBtn = rec.saved
+          ? ' <button type="button" id="btn-resume-live" class="primary" style="margin-left:10px;padding:2px 12px;font-size:12px;vertical-align:middle">恢复实时识别</button>'
+          : '';
+        phaseBanner.innerHTML = '<b>' + (rec.saved ? '已保存识别结果 · 该时段回放' : '自动识别中') + badgeTxt + '</b>本家手牌 ' + (data.own_hand || []).length + ' 张｜牌河 ' + (st.discard_count || 0) + ' 张' +
           '｜未见牌 ' + (st.unseen_total == null ? '—' : st.unseen_total) + ' 张' +
-          (st.unseen_total != null ? '（牌墙约 ' + Math.max(0, st.unseen_total - 39) + ' 张，估算）' : '') + turnTxt + staleTxt;
+          (st.unseen_total != null ? '（牌墙约 ' + Math.max(0, st.unseen_total - 39) + ' 张，估算）' : '') + turnTxt + staleTxt + resumeBtn;
       } else {
         phaseBanner.innerHTML = '<b>行牌中</b>轮到 ' + esc(st.current_player || '—') + '｜牌墙剩余（按已录入事件估算）' + (st.wall_remaining == null ? '—' : st.wall_remaining) + ' 张';
       }
@@ -1573,7 +1578,8 @@ body.clean .hud-bottom{left:16px;right:16px}
       var n = Number(ss.events || 0), hs = Number(ss.hand_snapshots || 0);
       if (n || hs) {
         info.textContent = '已保存 ' + n + ' 条出牌记录（归属未知 ' + Number(ss.unknown || 0) + ' 条）' +
-          (hs ? '、' + hs + ' 条手牌快照' : '') + (data && data.saved_mode ? '，当前直接回放' : '');
+          (hs ? '、' + hs + ' 条手牌快照' : '') +
+          (data && data.saved_mode ? '，当前时段回放' : (data && data.saved_mode_enabled ? '，当前时段实时识别' : ''));
       } else {
         info.textContent = '本视频还没有保存的识别结果';
       }
@@ -2075,6 +2081,16 @@ body.clean .hud-bottom{left:16px;right:16px}
   document.addEventListener('webkitfullscreenchange', syncFullBtn);
 
   phaseBanner.addEventListener('click', function(e){
+    var resume = e.target && e.target.id === 'btn-resume-live' ? e.target : null;
+    if (resume) {
+      resume.disabled = true;
+      resume.textContent = '正在恢复实时识别…';
+      postJson('/api/glasses/' + SID + '/saved_mode', {t: tStamp(), on: false}).then(function(result){
+        if (result.ok && result.data && result.data.view) { render(result.data.view); poll(); }
+        else { resume.disabled = false; resume.textContent = '恢复实时识别'; }
+      }).catch(function(){ resume.disabled = false; resume.textContent = '恢复实时识别'; });
+      return;
+    }
     var btn = e.target && e.target.id === 'btn-enable-auto' ? e.target : null;
     if (!btn) return;
     btn.disabled = true;

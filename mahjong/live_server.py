@@ -57,6 +57,7 @@ from .learning import (
     delete_mark,
     delete_recognition_event,
     delete_recognition_events_near,
+    get_recognition_event,
     latest_hand_snapshot,
     learning_summary,
     legacy_summary,
@@ -73,6 +74,8 @@ from .learning import (
     recognition_summary,
     save_hand_snapshot,
     save_recognition_rows,
+    saved_max_ids,
+    saved_near,
     update_recognition_event,
     update_recognition_event_player,
 )
@@ -110,6 +113,9 @@ VIDEO_EXTS = (".mp4", ".mov", ".m4v", ".mkv", ".avi", ".webm")
 AUTO_FRESH_TOL = 3.0
 AUTO_STALE_TOL = 8.0
 AUTO_FAST_LAG = 1.8   # 上一帧处理期间目标时间前进超过该值 → 本帧走快速模式（跳过桌面牌复核）
+# “回放已保存结果”是按时段混合的：只有当前时间点 ±该窗口内有保存的事件/手牌快照才回放，
+# 其余时段照常实时识别并继续保存；saved_mode 只是用户手动开关（默认关）。
+SAVED_NEAR_TOL = 5.0
 
 try:  # 与 video.py 一致：OpenCV 延迟/可选导入
     import cv2  # type: ignore
@@ -195,7 +201,8 @@ class LiveSessionRecord:
     hand_lock: Any = None
     region_lock: Any = None
     region_locked_t: float = 0.0
-    saved_mode: bool = False   # True：直接使用已保存的识别结果，不再重复实时识别
+    saved_mode: bool = False   # 用户手动开关（默认关）：仅在已保存记录附近时段回放，其余时段实时识别
+    saved_cutoff_ids: tuple[int, int] = (-1, -1)   # 开启回放时的保存数据截止线（事件 max id, 快照 max id）
     legacy_learning: dict = field(default_factory=dict)
     auto_ignore: bool = True   # 自动忽略与用户之前忽略过的误检长得像的检测
     marks: tuple = ()          # 用户标记的出牌 (event_id, 玩家, 牌名, 时间)，牌桌记忆按它对齐轮转
@@ -437,14 +444,95 @@ def _sync_auto_from_memory(record: "LiveSessionRecord") -> None:
                 record.auto_result["auto_ignore"] = bool(record.auto_ignore)
 
 
-def _build_saved_auto(record: "LiveSessionRecord", t: float, rules: Any) -> dict[str, Any]:
+_VIDEO_SIZE_CACHE: dict[str, tuple[int, int]] = {}
+_VIDEO_SIZE_LOCK = threading.Lock()
+
+
+def _video_size_cached(video_path: str) -> tuple[int, int]:
+    """读视频原始宽高（带缓存；仅当保存事件里没有 frame_w/frame_h 时兜底）。"""
+    key = str(video_path)
+    try:
+        st = Path(video_path).stat()
+        key = f"{video_path}|{st.st_mtime_ns}|{st.st_size}"
+    except Exception:
+        pass
+    with _VIDEO_SIZE_LOCK:
+        hit = _VIDEO_SIZE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    try:
+        info = video_info(video_path)
+        size = (int(info.get("width") or 0), int(info.get("height") or 0))
+    except Exception:
+        size = (0, 0)
+    with _VIDEO_SIZE_LOCK:
+        if len(_VIDEO_SIZE_CACHE) > 64:
+            _VIDEO_SIZE_CACHE.clear()
+        _VIDEO_SIZE_CACHE[key] = size
+    return size
+
+
+def _saved_cutoff(record: "LiveSessionRecord") -> tuple[int, int]:
+    """开启回放时的保存数据截止线（首次用到时捕获，之后固定）。
+
+    之后实时识别新写入的事件/快照 id 更大，不会反过来把当前时段切成回放。
+    """
+    ids = getattr(record, "saved_cutoff_ids", (-1, -1))
+    if ids and int(ids[0]) >= 0:
+        return (int(ids[0]), int(ids[1]))
+    try:
+        ids = saved_max_ids(record.video_path, learning_dir=record.learning_dir)
+    except Exception:
+        ids = (0, 0)
+    record.saved_cutoff_ids = (int(ids[0]), int(ids[1]))
+    return record.saved_cutoff_ids
+
+
+def _saved_effective_at(record: "LiveSessionRecord", t: float) -> bool:
+    """当前时点是否该用已保存的识别结果（回放）。
+
+    条件：用户手动开了 saved_mode；当前时间 ±SAVED_NEAR_TOL 内有保存的事件/手牌快照；
+    且当前时点之前已经有保存的数据（回放是因果的，避免附近只有未来记录时当前时点空白）。
+    """
+    if not bool(getattr(record, "saved_mode", False)):
+        return False
+    ev_max, hs_max = _saved_cutoff(record)
+    try:
+        info = saved_near(
+            record.video_path, float(t), tol=SAVED_NEAR_TOL, learning_dir=record.learning_dir,
+            event_max_id=ev_max, hand_max_id=hs_max,
+        )
+    except Exception:
+        return False
+    return bool(info.get("any") and info.get("has_before"))
+
+
+def _build_saved_auto(
+    record: "LiveSessionRecord", t: float, rules: Any,
+    cutoff: Optional[tuple[int, int]] = None,
+) -> dict[str, Any]:
     """用已保存的识别结果（事件 + 手牌快照）构造一份与实时识别同构的 auto 结果。
 
     这样 HUD / 牌河 / 记牌器 / 手牌分析都不用重新跑模型，直接按保存的数据分析；
     归属未知的牌 ``player="?"`` 会进入 ``pending``，用户点一下即可补上（写回同一条记录）。
+    ``cutoff`` = (事件 max id, 快照 max id)：只回放截止线之前保存的数据。
     """
-    events = list_recognition_events(record.video_path, t_max=t, learning_dir=record.learning_dir)
-    snap = latest_hand_snapshot(record.video_path, t_max=t, learning_dir=record.learning_dir)
+    ev_max = int(cutoff[0]) if cutoff and cutoff[0] >= 0 else None
+    hs_max = int(cutoff[1]) if cutoff and len(cutoff) > 1 and cutoff[1] >= 0 else None
+    events = list_recognition_events(
+        record.video_path, t_max=t, learning_dir=record.learning_dir, max_id=ev_max,
+    )
+    snap = latest_hand_snapshot(
+        record.video_path, t_max=t, learning_dir=record.learning_dir, max_id=hs_max,
+    )
+    frame_w, frame_h = 0, 0
+    for ev in reversed(events):
+        fw, fh = int(ev.get("frame_w") or 0), int(ev.get("frame_h") or 0)
+        if fw > 0 and fh > 0:
+            frame_w, frame_h = fw, fh
+            break
+    if not (frame_w and frame_h):
+        frame_w, frame_h = _video_size_cached(record.video_path)
     order = [str(x) for x in (rules.get("turn_order") or ("我", "下家", "对家", "上家"))]
     rows: list[dict[str, Any]] = []
     last_known: Optional[str] = None
@@ -554,6 +642,8 @@ def _build_saved_auto(record: "LiveSessionRecord", t: float, rules: Any) -> dict
         "status": "saved",
         "fast": False,
         "n_dets": len(rows),
+        "frame_w": frame_w or None,
+        "frame_h": frame_h or None,
         "hand": [],
         "hand_tiles": hand_tiles,
         "hand_conf": float(snap["conf"]) if snap else 0.0,
@@ -561,6 +651,7 @@ def _build_saved_auto(record: "LiveSessionRecord", t: float, rules: Any) -> dict
         "hand_lock": hand_lock,
         "hand_lock_t": hand_lock["locked_t"],
         "hand_from_t": float(snap["t"]) if snap else None,
+        "hand_snapshot_t": float(snap["t"]) if snap else None,
         "table": rows,
         "table_tracks": rows,
         "table_by_zone": {},
@@ -569,6 +660,8 @@ def _build_saved_auto(record: "LiveSessionRecord", t: float, rules: Any) -> dict
         "auto_fixes": [],
         "saved_count": len(rows),
         "saved_unknown": unknown,
+        # 当前时点之前还没有任何保存的数据（只有附近的未来记录）：调用方应回退实时识别
+        "saved_empty": not rows and snap is None,
     }
 
 
@@ -639,6 +732,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         for ev in list_recognition_events(record.video_path, learning_dir=record.learning_dir):
             saved_keys.add((round(float(ev["t"]), 1), str(ev["tile"]), str(ev["player"] or "?")))
     last_hand_sig: Optional[str] = None
+    last_hand_save_t: Optional[float] = None
+    resume_reset = False   # 刚从“回放已保存结果”切回实时：下一帧先清空牌桌记忆/手牌，避免拿旧状态续上
 
     def _store(res: dict[str, Any], bucket: int, fast: bool, t: Optional[float] = None) -> None:
         res["ok"] = True
@@ -675,7 +770,16 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
     def _run(frame: Any, t: float, rules: Any, fast: bool) -> dict[str, Any]:
         """单帧识别 + 手牌锁定 + 牌桌记忆（区域锁定 / 手来向 / 轮转归属 / 吃碰杠 / 规则纠错）。"""
-        nonlocal prev_gray, region_lock, last_hand_sig
+        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset
+        if resume_reset:
+            # 中间一段是回放、没跑实时识别：牌桌记忆停在回放前，直接续上会把旧轨迹套到新画面
+            with contextlib.suppress(Exception):
+                memory.reset()
+            hand_stab.reset(record.own_hand if record.manual_override else [])
+            hand_lock.reset(record.own_hand if record.manual_override else [])
+            prev_gray = None
+            recent_frames.clear()
+            resume_reset = False
         last_t = memory.last_t
         jumped = last_t is not None and (t < last_t - 0.5 or t - last_t > memory.reset_gap)
         if jumped:
@@ -826,15 +930,26 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     record.video_path, to_save, frame_size=(frame_w, frame_h),
                     learning_dir=record.learning_dir,
                 )
+        # 手牌快照：只要实时识别到手牌就按秒保存（不再要求先锁定）；同签名 60 秒内去重，
+        # 手牌变化立即保存。这样“回放”才有手牌可用，没有快照的时段回退实时识别手牌。
         with contextlib.suppress(Exception):
-            if hand_lock.locked:
-                sig = " ".join(hand_lock.tiles)
-                if sig != last_hand_sig:
+            hand_now = [str(x) for x in (stable_tiles or []) if str(x or "").strip()]
+            if hand_now:
+                sig = " ".join(hand_now)
+                need_try = (
+                    sig != last_hand_sig
+                    or last_hand_save_t is None
+                    or (t - last_hand_save_t) >= 60.0
+                )
+                if need_try:
+                    snap_conf = hand_lock.lock_conf if hand_lock.locked else float(res.get("hand_conf") or 0.0)
                     save_hand_snapshot(
-                        record.video_path, t, hand_lock.tiles, conf=hand_lock.lock_conf,
-                        melds=hand_lock.melds, learning_dir=record.learning_dir,
+                        record.video_path, t, hand_now, conf=snap_conf,
+                        melds=(hand_lock.melds if hand_lock.locked else None),
+                        learning_dir=record.learning_dir, dedupe_window=60.0,
                     )
                     last_hand_sig = sig
+                    last_hand_save_t = float(t)
 
         visible = [r for r in tracked if not r.get("tentative") and r.get("tile") != "?"]
         by_zone: dict[str, list[str]] = {}
@@ -859,14 +974,33 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         last_fast = False
         last_t_seen: Optional[float] = None
         probes_left = 0   # 画面停在当前秒时，再看这一秒里相邻的两个时刻（见下面的注释）
+        skipped_bucket: Optional[int] = None
+        last_target_t: Optional[float] = None
         while not record.auto_stop.is_set():
-            if record.saved_mode:
-                # 已保存的识别结果模式：不重复跑模型，等用户切回实时识别
-                time.sleep(0.15)
-                continue
             t = float(record.target_t)
             t = min(max(t, record.start_time), max(record.start_time, record.end_time - 0.05))
             bucket = int(t)
+            if last_target_t is not None and t < last_target_t - 0.5:
+                # 往回拖进度条：更晚时点的旧结果不能再用（否则 _store 的“防过时结果覆盖”会把
+                # 新时点的结果一直挡掉）；清掉后重新识别，并重置牌桌记忆/手牌避免拿旧状态续上。
+                with record.auto_lock:
+                    if record.auto_result is not None and float(record.auto_result.get("t", 0.0)) > t + 0.5:
+                        record.auto_result = None
+                resume_reset = True
+            last_target_t = t
+            if _saved_effective_at(record, t):
+                # 混合模式：这个时间桶附近有已保存的识别结果 → 该桶走回放（不重复跑模型），
+                # 但识别线程保持运行；换到没有保存记录的时段、或用户关掉 saved_mode，立即恢复实时识别。
+                if skipped_bucket != bucket:
+                    skipped_bucket = bucket
+                    resume_reset = True
+                    last_bucket = None
+                    last_fast = False
+                    last_t_seen = None
+                    probes_left = 0
+                time.sleep(0.15)
+                continue
+            skipped_bucket = None
             if bucket == last_bucket:
                 if last_fast:
                     # 画面停在当前秒：把刚才的快速结果补成完整识别（含桌面牌分类复核）
@@ -1138,13 +1272,9 @@ class LiveServer:
             auto_status="warming" if auto_enabled else "off",
             target_t=float(start_time),
         )
-        # 本视频已有保存的识别结果（在所选片段内）→ 默认直接回放，不再重复实时识别
+        # 注意：saved_mode 只是用户手动开关（默认关）。会话创建不再因为库里有保存记录就切成回放；
+        # 默认始终实时识别并继续保存，用户主动开启后才在“保存记录附近时段”回放。
         with contextlib.suppress(Exception):
-            saved_in_range = list_recognition_events(
-                video_path, t_min=float(start_time), t_max=float(end_time), learning_dir=self.learning_dir,
-            )
-            if saved_in_range:
-                record.saved_mode = True
             record.legacy_learning = legacy_summary(video_path, learning_dir=self.learning_dir)
             record.region_lock = load_region_lock(video_path, self.learning_dir)
             if record.region_lock is not None:
@@ -1457,19 +1587,69 @@ def _make_handler(server: LiveServer):
             with contextlib.suppress(Exception):
                 saved_summary = recognition_summary(record.video_path, learning_dir=record.learning_dir)
                 legacy = legacy_summary(record.video_path, learning_dir=record.learning_dir)
-            use_saved = bool(
-                record.saved_mode and (saved_summary.get("events") or saved_summary.get("hand_snapshots"))
-            )
+            def _realtime_hand() -> dict[str, Any]:
+                """从最近一次实时识别结果里取手牌（回放没有手牌快照时的兜底）。"""
+                if not isinstance(res, dict):
+                    return {}
+                stale = abs(float(t) - float(res.get("t", -99.0)))
+                if stale > AUTO_STALE_TOL:
+                    return {}
+                tiles = list(res.get("hand_tiles") or [])
+                rows = list(res.get("hand") or [])
+                conf = float(res.get("hand_conf") or 0.0)
+                from_t = res.get("t")
+                best = None
+                for h in history:
+                    if abs(float(h.get("t", -99.0)) - float(res.get("t", 0.0))) <= 6.0:
+                        if best is None or (len(h.get("hand_tiles") or []), h.get("hand_conf", 0.0)) > (
+                            len(best.get("hand_tiles") or []), best.get("hand_conf", 0.0)
+                        ):
+                            best = h
+                if best and len(best.get("hand_tiles") or []) > len(tiles):
+                    tiles = list(best.get("hand_tiles") or [])
+                    rows = list(best.get("hand") or [])
+                    conf = float(best.get("hand_conf") or 0.0)
+                    from_t = best.get("t")
+                if not tiles:
+                    return {}
+                lock = res.get("hand_lock") if isinstance(res.get("hand_lock"), dict) else None
+                return {
+                    "hand_tiles": tiles,
+                    "hand": rows,
+                    "hand_conf": conf,
+                    "hand_from_t": from_t,
+                    "hand_locked": bool(res.get("hand_locked")),
+                    "hand_lock": dict(lock) if lock else {
+                        "locked": bool(res.get("hand_locked")), "tiles": tiles,
+                        "locked_t": res.get("hand_lock_t"), "conf": conf, "melds": [], "warnings": [],
+                    },
+                    "hand_lock_t": res.get("hand_lock_t"),
+                }
+
+            # 混合模式：saved_mode 手动开启后，只有当前时间点 ±SAVED_NEAR_TOL 内有保存的记录、
+            # 且当前时点之前已有保存数据时才用保存结果回放；其余时段照常实时识别。
+            use_saved = _saved_effective_at(record, t)
             if use_saved:
-                # 已保存识别结果模式：直接按保存的事件/手牌分析，不再重复识别
-                auto = _build_saved_auto(record, t, rules)
+                ev_max, hs_max = _saved_cutoff(record)
+                auto = _build_saved_auto(record, t, rules, cutoff=(ev_max, hs_max))
+                if auto.get("saved_empty"):
+                    use_saved = False
+                    auto = None
+            if use_saved and auto is not None:
                 auto["legacy_learning"] = dict(legacy)
                 auto["saved_summary"] = dict(saved_summary)
+                auto["saved_mode_enabled"] = bool(record.saved_mode)
                 auto["status"] = "saved"
                 if manual_override:
                     auto["hand_tiles"] = []
                     auto["hand"] = []
                     auto["hand_conf"] = 0.0
+                elif not auto.get("hand_tiles"):
+                    # 回放取 t_max 最近一条手牌快照；没有快照就退回实时识别手牌
+                    fb = _realtime_hand()
+                    if fb:
+                        auto.update(fb)
+                        auto["hand_from_realtime"] = True
                 status = "saved"
             elif record.auto_enabled or isinstance(res, dict):
                 stale_s = abs(float(t) - float(res.get("t", -99.0))) if res is not None else 99.0
@@ -1673,6 +1853,16 @@ def _make_handler(server: LiveServer):
                                 return row
                         return None
 
+                    def _box_near(a: Any, b: Any) -> bool:
+                        pa, pb = _parse_box_safe(a), _parse_box_safe(b)
+                        if pa is None or pb is None:
+                            return False
+                        acx, acy = (pa[0] + pa[2]) / 2.0, (pa[1] + pa[3]) / 2.0
+                        bcx, bcy = (pb[0] + pb[2]) / 2.0, (pb[1] + pb[3]) / 2.0
+                        aw, ah = max(1.0, pa[2] - pa[0]), max(1.0, pa[3] - pa[1])
+                        bw, bh = max(1.0, pb[2] - pb[0]), max(1.0, pb[3] - pb[1])
+                        return abs(acx - bcx) <= 0.65 * max(aw, bw) and abs(acy - bcy) <= 0.65 * max(ah, bh)
+
                     prepared: list[dict[str, Any]] = []
                     track_rows: list[Optional[dict[str, Any]]] = []
                     memory = record.table_memory
@@ -1681,9 +1871,28 @@ def _make_handler(server: LiveServer):
                         if not isinstance(item, dict):
                             continue
                         box = item.get("box")
-                        raw_row = _find_raw_row(box)
-                        pred = str(raw_row.get("tile")) if raw_row else str(item.get("prev_tile") or "")
-                        raw_zone = str(raw_row.get("zone")) if raw_row else str(item.get("prev_zone") or "")
+                        try:
+                            saved_id = int(item.get("saved_id") or 0)
+                        except (TypeError, ValueError):
+                            saved_id = 0
+                        saved_ev = (
+                            get_recognition_event(saved_id, learning_dir=record.learning_dir)
+                            if saved_id else None
+                        )
+                        raw_row = _find_raw_row(box) if saved_ev is None else None
+                        if saved_ev is not None:
+                            # 回放出来的已保存行：按保存记录本身的牌名/归属判定是否改动
+                            pred = str(saved_ev.get("tile") or "")
+                            raw_zone = str(saved_ev.get("player") or "")
+                            if raw_zone == "?":
+                                raw_zone = ""
+                        elif raw_row is not None:
+                            pred = str(raw_row.get("tile") or "")
+                            raw_zone = str(raw_row.get("zone") or "")
+                        else:
+                            # 兼容 HUD 旧字段（prev_tile）与学习卡片字段（predicted）
+                            pred = str(item.get("prev_tile") or item.get("predicted") or "")
+                            raw_zone = str(item.get("prev_zone") or "")
                         delete = bool(item.get("delete"))
                         tile = "" if delete else str(item.get("tile") or "").strip()
                         chosen = str(item.get("zone") or "").strip()
@@ -1704,6 +1913,7 @@ def _make_handler(server: LiveServer):
                         prepared.append({
                             "box": box, "predicted": pred, "prev_zone": raw_zone,
                             "tile": tile, "zone": zone, "set_zone": set_zone, "delete": delete,
+                            "saved_id": saved_id,
                             # 被推走/碰撞过的轨迹：纠正记录标“移动后纠正”，回放时不再按旧 bbox 套用
                             "moved": bool(tr_now and (tr_now.get("moved") or tr_now.get("collision"))),
                         })
@@ -1722,11 +1932,26 @@ def _make_handler(server: LiveServer):
                             frame=frame, learning_dir=record.learning_dir,
                         )
                         # 把手动纠正落到整条牌桌轨迹上：之后同一张牌一直有效，不再“过几秒又犯”；
-                        # 没有对应轨迹（已保存结果模式 / 当前帧没这张牌）时直接改/删保存的识别记录
+                        # 回放出来的已保存行（带 saved_id）直接用 update_recognition_event 写回原记录；
+                        # 没有对应轨迹时再按时间/牌名/位置找保存的识别记录。
                         ids = list(saved.get("ids") or [])
                         for idx, item in enumerate(prepared):
                             hide = bool(item.get("delete"))
                             tr = track_rows[idx] if idx < len(track_rows) else None
+                            saved_done = False
+                            sid_saved = int(item.get("saved_id") or 0)
+                            if sid_saved:
+                                if hide:
+                                    saved_done = delete_recognition_event(
+                                        sid_saved, learning_dir=record.learning_dir,
+                                    ) > 0
+                                else:
+                                    saved_done = update_recognition_event(
+                                        sid_saved,
+                                        tile=str(item.get("tile") or "") if item.get("tile") else None,
+                                        player=str(item.get("zone") or "") if item.get("set_zone") else None,
+                                        source="user", learning_dir=record.learning_dir,
+                                    )
                             if tr is not None:
                                 info = memory.confirm(
                                     int(tr["track_id"]),
@@ -1740,35 +1965,44 @@ def _make_handler(server: LiveServer):
                                     if track_obj is not None:
                                         track_obj.fix_id = int(ids[idx])
                                 # 同时更新已保存的识别记录，下次直接回放时也是纠正后的牌名/归属
-                                with contextlib.suppress(Exception):
-                                    first_t = float(tr.get("first_t") or t)
-                                    cands = list_recognition_events(
-                                        record.video_path, t_min=first_t - 2.0, t_max=first_t + 2.0,
-                                        learning_dir=record.learning_dir,
-                                    )
-                                    if cands:
-                                        target_ev = min(cands, key=lambda ev: abs(float(ev["t"]) - first_t))
-                                        if hide:
-                                            delete_recognition_event(int(target_ev["id"]), learning_dir=record.learning_dir)
-                                        else:
-                                            update_recognition_event(
-                                                int(target_ev["id"]),
-                                                tile=str(item.get("tile") or "") if item.get("tile") else None,
-                                                player=str(item.get("zone") or "") if item.get("set_zone") else None,
-                                                source="user", learning_dir=record.learning_dir,
-                                            )
+                                if not saved_done:
+                                    with contextlib.suppress(Exception):
+                                        first_t = float(tr.get("first_t") or t)
+                                        cands = list_recognition_events(
+                                            record.video_path, t_min=first_t - 2.0, t_max=first_t + 2.0,
+                                            learning_dir=record.learning_dir,
+                                        )
+                                        if cands:
+                                            target_ev = min(cands, key=lambda ev: abs(float(ev["t"]) - first_t))
+                                            if hide:
+                                                delete_recognition_event(int(target_ev["id"]), learning_dir=record.learning_dir)
+                                            else:
+                                                update_recognition_event(
+                                                    int(target_ev["id"]),
+                                                    tile=str(item.get("tile") or "") if item.get("tile") else None,
+                                                    player=str(item.get("zone") or "") if item.get("set_zone") else None,
+                                                    source="user", learning_dir=record.learning_dir,
+                                                )
+                                continue
+                            if saved_done:
                                 continue
                             with contextlib.suppress(Exception):
                                 saved_evs = list_recognition_events(
                                     record.video_path, t_min=float(t) - 8.0, t_max=float(t) + 8.0,
                                     learning_dir=record.learning_dir,
                                 )
-                                target_ev = None
+                                want_tile = str(item.get("predicted") or "")
+                                box_i = item.get("box")
+                                matches: list[tuple[float, dict[str, Any]]] = []
                                 for ev in saved_evs:
-                                    if str(ev.get("tile") or "") != str(item.get("predicted") or ""):
+                                    by_tile = bool(want_tile) and str(ev.get("tile") or "") == want_tile
+                                    by_box = _box_near(box_i, ev.get("box"))
+                                    if not (by_tile or by_box):
                                         continue
-                                    target_ev = ev
-                                    break
+                                    # 位置对上的优先，其次时间最近的
+                                    score = abs(float(ev.get("t") or 0.0) - float(t)) - (2.0 if by_box else 0.0)
+                                    matches.append((score, ev))
+                                target_ev = min(matches, key=lambda x: x[0])[1] if matches else None
                                 if target_ev is not None:
                                     if hide:
                                         delete_recognition_event(int(target_ev["id"]), learning_dir=record.learning_dir)
@@ -2006,14 +2240,18 @@ def _make_handler(server: LiveServer):
                 elif action == "saved_mode":
                     record.saved_mode = bool(payload.get("on", True))
                     if record.saved_mode:
-                        message = "已开启：使用保存的识别结果（不再重复实时识别）"
+                        # 以此刻已有的保存数据为截止线：之后实时识别新写入的记录不会反过来切成回放
+                        record.saved_cutoff_ids = (-1, -1)
+                        _saved_cutoff(record)
+                        message = "已开启：保存记录附近时段回放，其余时段仍实时识别并继续保存"
                     else:
-                        message = "已关闭：恢复实时自动识别（新识别结果会继续保存）"
+                        message = "已关闭：立即恢复实时自动识别（新识别结果会继续保存）"
                         if record.auto_enabled:
                             server._start_auto_worker(record)
                 elif action == "saved_clear":
                     removed = clear_recognition_data(record.video_path, learning_dir=record.learning_dir)
                     record.saved_mode = False
+                    record.saved_cutoff_ids = (-1, -1)
                     if record.table_memory is not None:
                         with contextlib.suppress(Exception):
                             record.table_memory.reset()

@@ -614,9 +614,15 @@ def build_glasses_view(
             )
             if auto.get("saved"):
                 notes.append(
-                    f"直接使用本视频已保存的识别记录（{int(auto.get('saved_count') or 0)} 条，归属未知 "
-                    f"{int(auto.get('saved_unknown') or 0)} 条），不再重复跑模型；"
-                    "没有保存到的时段可在【录入 / 纠错】里关闭“使用已保存的识别结果”重新识别。"
+                    f"当前时段回放本视频已保存的识别记录（{int(auto.get('saved_count') or 0)} 条，归属未知 "
+                    f"{int(auto.get('saved_unknown') or 0)} 条）；其余时段仍实时识别并继续保存。"
+                    "可点顶部“恢复实时识别”，或在【录入 / 纠错】里关闭“使用已保存的识别结果”立即恢复实时。"
+                )
+                if auto.get("hand_from_realtime"):
+                    notes.append("当前时段没有保存的手牌快照，手牌沿用实时识别结果。")
+            elif auto.get("saved_mode_enabled"):
+                notes.append(
+                    "已开启“使用已保存的识别结果”：当前时段附近没有保存记录，正在实时识别并继续保存。"
                 )
             if hand_locked:
                 lock_t = auto.get("hand_lock_t") or hand_from
@@ -851,7 +857,7 @@ def build_glasses_view(
             "hand_locked": hand_locked,
             "region_locked": bool(region and region.get("locked")),
             "label": (
-                "已保存识别结果 · 直接回放（不再实时识别）"
+                "已保存识别结果 · 该时段回放"
                 if auto.get("saved")
                 else "自动识别 · 本地 ONNX 视觉模型（本家手牌 + 桌面可见牌）"
                 if auto_available
