@@ -397,7 +397,12 @@ def build_rivers(
                 "track_id": r.get("track_id"), "tile": tile, "t": r.get("first_t"),
                 "guess": zone if r.get("zone_uncertain") else "", "box": r.get("box"),
                 "unknown": not (zone if r.get("zone_uncertain") else ""),
+                "owner_unknown": bool(r.get("owner_unknown", r.get("zone_uncertain"))),
+                "owner_source": r.get("zone_source"),
+                "event_id": r.get("event_id"),
                 "saved_id": r.get("saved_id"),
+                "collision": bool(r.get("collision")),
+                "pending_association": bool(r.get("pending_association")),
             })
         else:
             rivers[zone]["auto"].append(tile)
@@ -408,6 +413,7 @@ def build_rivers(
 def _turn_notes(turn: Any, pending: Sequence[Mapping[str, Any]]) -> list[str]:
     """按牌桌记忆的轮转状态给用户一两句话：现在轮到谁、哪里需要他点一下。"""
     out: list[str] = []
+    n_pending = len(pending)
     if isinstance(turn, Mapping) and turn:
         last = turn.get("last_placed") or None
         nxt = turn.get("next_player")
@@ -433,6 +439,18 @@ def _turn_notes(turn: Any, pending: Sequence[Mapping[str, Any]]) -> list[str]:
                 f"有 {n_collision} 张牌在碰撞区（被推走/被挤动）：归属先标问号、不进牌河、不推进轮转；"
                 "点“待确认”里的人物按钮即可确定，后面的牌会跟着重排。"
             )
+        n_assoc = int(turn.get("pending_association") or 0)
+        if n_assoc:
+            out.append(
+                f"有 {n_assoc} 张牌身份待确认（被推走/遮挡后重新出现，可能有多个旧位置对应）："
+                "先不生成出牌事件、不进牌河，点“待确认”确定归属。"
+            )
+        n_moving = int(turn.get("moving") or 0)
+        if n_moving:
+            out.append(f"有 {n_moving} 张牌正在移动：移动中不改牌名，稳定后按连续多帧证据判断。")
+        n_unknown = int(turn.get("owner_unknown") or 0)
+        if n_unknown and not n_pending:
+            out.append(f"有 {n_unknown} 张牌的出牌人不确定（多只手同时动作/缺少证据）：已标为 owner_unknown，不硬猜。")
     n_pending = len(pending)
     if n_pending:
         out.append(

@@ -1145,7 +1145,7 @@ body.clean .hud-bottom{left:16px;right:16px}
         // zone 留空 = 不改归属（这张牌是谁打的仍按规则判/待确认）
         // prev_tile / saved_id：回放出来的已保存行按 id 写回原识别记录（update_recognition_event）
         table: [{box: row.box, predicted: row.tile, prev_tile: row.tile, prev_zone: row.zone,
-                 saved_id: row.saved_id || 0, tile: deleteMode ? '' : tile,
+                 saved_id: row.saved_id || row.event_id || 0, tile: deleteMode ? '' : tile,
                  zone: deleteMode ? '' : zone, delete: !!deleteMode}]
       }});
     }

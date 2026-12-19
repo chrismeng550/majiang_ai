@@ -32,6 +32,7 @@
 """
 from __future__ import annotations
 
+import math
 import threading
 from collections import Counter
 from dataclasses import dataclass, field
@@ -297,6 +298,26 @@ class TileTrack:
     moved_t: float = 0.0         # 最近一次移动的时间
     shift_t: float = 0.0         # 最近一次“单帧内位置大幅变化”的时间（碰撞判定用）
     collision: bool = False      # 碰撞重组：归属待确认（HUD 标问号、不进牌河、不推进轮转）
+    # ---- 物理追踪层：运动状态 / 重出现关联（与牌局事件层分开）----
+    moving: bool = False         # 正在移动：暂停牌名锁定/改判
+    moving_streak: int = 0       # 移动后连续稳定帧数
+    jump_streak: int = 0         # 未落定轨迹连续大位移帧数
+    reid_active: bool = False    # 移动后进入“多帧复核”阶段（证据不足/冲突时保留原牌名）
+    reid_votes: dict[str, float] = field(default_factory=dict)   # 移动后的牌名证据（不直接覆盖旧牌名）
+    reid_hits: int = 0
+    reid_stable: int = 0
+    pending_association: bool = False   # 身份关联有歧义：等确认，不生成牌局事件
+    assoc_candidates: list[int] = field(default_factory=list)
+    reappeared: bool = False     # 遮挡后重新出现
+    vel: tuple[float, float] = (0.0, 0.0)   # 最近稳定速度（张/帧），重出现关联用
+    # ---- 牌局事件层：事件一旦绑定不可被自动改写 ----
+    event_id: Optional[int] = None
+    event_tile: str = ""
+    event_zone: str = ""
+    event_frozen: bool = False
+    # ---- 归属证据状态 ----
+    owner_unknown: bool = False
+    origin_ambiguous: bool = False   # 多只手同时在动：不能靠轮转硬判是谁打的
 
     @property
     def live(self) -> bool:
@@ -374,6 +395,10 @@ class TableMemory:
         transfer_dist: float = 4.0,   # 身份转移允许的最大位移（单位：一张牌）
         transfer_size_ratio: float = 2.0,  # 身份转移时新旧框面积允许相差的倍数
         collision_radius: float = 1.5,  # 碰撞影响半径（单位：一张牌）：落点附近这么多范围内的牌受牵连
+        moving_tol: float = 0.30,     # 帧间位移超过多少张牌算“正在移动”
+        move_settle_frames: int = 2,  # 移动后连续稳定几帧才恢复锁定/复核牌名
+        assoc_margin: float = 0.40,   # 身份关联：第一名与第二名分差小于此值算“多个可能匹配”→ 待确认
+        assoc_min_vel: float = 0.10,  # 速度超过此值才用运动方向连续性（张/帧）
         memory_lookup: Optional[Callable[..., Optional[Mapping[str, Any]]]] = None,
         on_user_fix: Optional[Callable[[TileTrack, str, Any], Optional[int]]] = None,
     ) -> None:
@@ -419,6 +444,10 @@ class TableMemory:
         self.transfer_dist = float(transfer_dist)
         self.transfer_size_ratio = float(transfer_size_ratio)
         self.collision_radius = float(collision_radius)
+        self.moving_tol = float(moving_tol)
+        self.move_settle_frames = int(move_settle_frames)
+        self.assoc_margin = float(assoc_margin)
+        self.assoc_min_vel = float(assoc_min_vel)
         self._hand_seen = False       # 这个片段里是否已经识别到本家手牌（= 已经发牌）
         self._hand_frames = 0         # 连续几帧认到少量手牌（1 张以上、不到 hand_seen_min 张）
         self._deal_t: Optional[float] = None   # 发牌被认出来的时刻（识别到手牌，或用户记了一条出牌）
@@ -459,13 +488,18 @@ class TableMemory:
         return int(self._copies.get(tile, 4))
 
     @staticmethod
-    def _top(track: TileTrack) -> tuple[Optional[str], float, float]:
+    @staticmethod
+    def _top_of(votes: Mapping[str, float]) -> tuple[Optional[str], float, float]:
         """(票数最高的牌名, 它的份额, 总票数)。"""
-        total = float(sum(track.votes.values()))
-        if not track.votes or total <= 0.0:
+        total = float(sum(votes.values()))
+        if not votes or total <= 0.0:
             return None, 0.0, 0.0
-        label = max(track.votes, key=lambda k: track.votes[k])
-        return label, track.votes[label] / total, total
+        label = max(votes, key=lambda k: votes[k])
+        return label, votes[label] / total, total
+
+    def _top(self, track: TileTrack) -> tuple[Optional[str], float, float]:
+        """(票数最高的牌名, 它的份额, 总票数)。"""
+        return self._top_of(track.votes)
 
     def _next_of(self, player: Optional[str]) -> Optional[str]:
         if not player or player not in self.turn_order:
@@ -511,21 +545,69 @@ class TableMemory:
         })
         self.fixes = self.fixes[-20:]
 
+    def _maybe_reid(self, track: TileTrack, t: float) -> None:
+        """移动/碰撞后的多帧牌名复核：证据一致且足够才改判；冲突时保留原牌名与多个候选。"""
+        track.reid_stable = 0
+        if track.user_fixed or track.event_frozen:
+            track.reid_active = False
+            track.reid_votes = {}
+            track.reid_hits = 0
+            return
+        total = float(sum(track.reid_votes.values()))
+        if total <= 0.0:
+            track.reid_active = False
+            return
+        label, share, _total = self._top_of(track.reid_votes)
+        if label and total >= self.lock_votes and share >= self.lock_share and track.reid_hits >= 2:
+            if track.label is not None and label != track.label:
+                old = track.label
+                track.label = label
+                track.label_source = "reid"
+                track.votes = dict(track.reid_votes)
+                self._add_fix(t, track, old, "位置大幅移动后多帧一致改判")
+            track.reid_active = False
+            track.reid_votes = {}
+            track.reid_hits = 0
+        # 证据不足/冲突：保留原牌名与 reid_votes 里的多个候选，不随意选择一个
+
     def _update_settle(
         self, track: TileTrack, prev_box: Sequence[float], box: Sequence[float], t: float
     ) -> None:
-        """落定即锁定：连续稳定 ``settle_frames`` 帧后冻结位置，检测抖动不再改写；
-        被后续打的牌顶走（连续 ``unlock_frames`` 帧位移超过 ``unlock_move`` 张牌）才解锁重新识别。
-        用户手动确认过的轨迹不自动解锁。
+        """落定即锁定：连续稳定 ``settle_frames`` 帧后冻结位置，检测抖动不再改写。
+        被推走（连续 ``unlock_frames`` 帧位移超过 ``unlock_move`` 张牌）不再立即清空牌名，
+        而是进入“移动/复核”状态，等重新稳定后由多帧证据决定是否改判。
+        用户确认过 / 已绑定牌局事件的轨迹只更新位置，牌名与归属不变。
         """
-        if track.label is None or track.user_fixed:
+        if track.user_fixed or track.event_frozen:
+            return
+        if track.moving:
+            track.settled = False
+            track.settled_box = None
+            track.stable_streak = 0
+            track.move_streak = 0
+            return
+        if track.label is None:
             return
         if track.settled:
             ref = track.settled_box if track.settled_box else prev_box
             if tile_distance(box, ref) > self.unlock_move:
                 track.move_streak += 1
+                track.reid_active = True
                 if track.move_streak >= self.unlock_frames:
-                    self._unlock(track, t, "位置大幅移动，解锁重新识别")
+                    # 连续几帧都在别处：认定被推动（不改牌名，进入移动/复核）
+                    track.moving = True
+                    track.moving_streak = 0
+                    track.move_streak = 0
+                    track.settled = False
+                    track.settled_box = None
+                    track.stable_streak = 0
+                    track.moved = True
+                    track.moved_t = float(t)
+                    track.shift_t = float(t)
+                    self.last_change = True
+                    # 已经在新位置稳定下来（当前帧位移很小）且证据足够 → 允许立即按多帧证据改判
+                    if tile_distance(box, prev_box) <= self.settle_tol:
+                        self._maybe_reid(track, t)
             else:
                 track.move_streak = 0
             return
@@ -535,12 +617,13 @@ class TableMemory:
                 track.settled = True
                 track.settled_box = [round(float(v), 1) for v in box]
                 track.move_streak = 0
+                track.reappeared = False
         else:
             track.stable_streak = 0
 
     def _unlock(self, track: TileTrack, t: float, reason: str) -> None:
-        if track.user_fixed or track.mark_key is not None:
-            # 保身份优先：用户确认过 / 绑定了标记的牌，位置可以更新，牌名与归属绝不被自动改写
+        if track.user_fixed or track.mark_key is not None or track.event_frozen:
+            # 保身份优先：用户确认过 / 绑定了标记 / 已写入牌局事件的牌，位置可以更新，牌名与归属绝不被自动改写
             track.moved = True
             track.moved_t = float(t)
             return
@@ -559,9 +642,15 @@ class TableMemory:
         return [tr for tr in self._tracks.values() if tr.live]
 
     def _history(self) -> list[TileTrack]:
-        """已确认的牌（含已离开桌面的），按上桌顺序。"""
-        tracks = [tr for tr in self._tracks.values() if tr.confirmed and tr.live and not tr.retracted]
-        tracks += [tr for tr in self._gone if tr.confirmed and not tr.hidden and not tr.retracted]
+        """已确认的牌（含已离开桌面的），按上桌顺序。身份关联待确认的牌不进牌河顺序。"""
+        tracks = [
+            tr for tr in self._tracks.values()
+            if tr.confirmed and tr.live and not tr.retracted and not tr.pending_association
+        ]
+        tracks += [
+            tr for tr in self._gone
+            if tr.confirmed and not tr.hidden and not tr.retracted and not tr.pending_association
+        ]
         return sorted(tracks, key=lambda tr: tr.seq)
 
     def _missing(self, track: TileTrack) -> bool:
@@ -614,10 +703,10 @@ class TableMemory:
         self._need_reattribute = True
 
     def _chain(self) -> list[TileTrack]:
-        """进入牌河顺序的牌：已确认、不是“开局就有”的东西、不是副露，按上桌顺序。"""
+        """进入牌河顺序的牌：已确认、不是“开局就有”的东西、不是副露、不是身份待确认，按上桌顺序。"""
         return [
             tr for tr in self._history()
-            if not self._is_predeal(tr) and tr.meld_id is None
+            if not self._is_predeal(tr) and tr.meld_id is None and not tr.pending_association
         ]
 
     def _call_lookup(
@@ -665,6 +754,8 @@ class TableMemory:
         if tile:
             track.label = tile
             track.label_source = "memory"
+            if track.event_frozen:
+                track.event_tile = tile
         zone = str(saved.get("zone") or "")
         if zone in ZONES:
             track.zone = zone
@@ -673,6 +764,10 @@ class TableMemory:
             track.decided = True
             track.zone_uncertain = False
             track.collision = False
+            track.pending_association = False
+            track.owner_unknown = False
+            if track.event_frozen:
+                track.event_zone = zone
             if track.confirm_t is None:
                 track.confirm_t = track.first_t
             self._need_reattribute = True
@@ -710,6 +805,7 @@ class TableMemory:
             origin_zone=str(d.get("origin_zone") or ""),
             origin_conf=float(d.get("origin_conf") or 0.0),
             origin_side=str(d.get("origin_side") or ""),
+            origin_ambiguous=bool(d.get("origin_ambiguous")),
         )
         if track.origin_zone not in ZONES:
             track.origin_zone = ""
@@ -718,6 +814,15 @@ class TableMemory:
             # 落点周围正在发生碰撞：新牌归属先标问号，等用户点或证据足够
             track.collision = True
             track.zone_uncertain = True
+            track.owner_unknown = True
+        if d.get("pending_association"):
+            # 身份关联有歧义（多个旧目标都可能匹配 / 无法确认）：先建临时轨迹，
+            # 归属标问号、不进牌河、不推进轮转，也不自动生成牌局事件。
+            track.pending_association = True
+            track.collision = True
+            track.zone_uncertain = True
+            track.owner_unknown = True
+            track.assoc_candidates = [int(x) for x in (d.get("assoc_candidates") or [])]
         self._next_id += 1
         self._next_seq += 1
         track.hits = 1
@@ -731,6 +836,8 @@ class TableMemory:
     def _lock_ready(self, track: TileTrack) -> None:
         if track.label is not None or track.state == TENTATIVE or track.hidden:
             return
+        if track.moving or track.pending_association:
+            return   # 移动中不锁定牌名；身份待确认的牌先不锁定
         label, share, total = self._top(track)
         if not label or track.hits < self.min_hits or total < self.lock_votes:
             return
@@ -756,7 +863,11 @@ class TableMemory:
             limit = self.copies_of(label)
             while count > limit:
                 offenders = sorted(
-                    (tr for tr in tracks if current_label(tr) == label and not tr.user_fixed and tr.mark_key is None),
+                    (
+                        tr for tr in tracks
+                        if current_label(tr) == label and not tr.user_fixed and tr.mark_key is None
+                        and not tr.event_frozen
+                    ),
                     key=lambda tr: self._top(tr)[1],
                 )
                 moved = False
@@ -793,6 +904,9 @@ class TableMemory:
                 if a.user_fixed or b.user_fixed or a.mark_key is not None or b.mark_key is not None:
                     # 保身份优先：用户确认过 / 绑定了标记的轨迹绝不与别的轨迹合并（牌名/归属不被改写）
                     continue
+                if a.event_frozen or b.event_frozen:
+                    # 已写入牌局事件的轨迹身份固定，不能与别的轨迹合并
+                    continue
                 if a.label is None and not a.user_fixed:
                     for tile, v in b.votes.items():
                         a.votes[tile] = a.votes.get(tile, 0.0) + v
@@ -812,6 +926,27 @@ class TableMemory:
                     a.settled, a.settled_box = True, b.settled_box
                 b.removed = True
 
+    @staticmethod
+    def _track_state(track: TileTrack) -> str:
+        """显式的物理追踪状态（HUD/事件层判断用）。"""
+        if track.hidden or track.removed:
+            return "removed"
+        if track.state == TENTATIVE:
+            return "unknown"
+        if track.pending_association:
+            return "pending_association"
+        if track.collision:
+            return "collision"
+        if track.moving:
+            return "moving"
+        if track.state == OCCLUDED:
+            return "occluded"
+        if track.reappeared:
+            return "reappeared"
+        if track.confirmed and track.label is not None:
+            return "stable" if track.settled else "confirmed"
+        return "unknown"
+
     def _row(self, track: TileTrack) -> dict[str, Any]:
         label, share, total = self._top(track)
         locked = track.label is not None
@@ -819,6 +954,15 @@ class TableMemory:
         if not locked and total > 0.0:
             ranked = sorted(track.votes.items(), key=lambda kv: -kv[1])[:3]
             cands = [{"tile": tile, "share": round(v / total, 3)} for tile, v in ranked]
+        # 移动后复核的多帧候选（与当前牌名冲突时保留多个候选，不随意选择）
+        reid_cands: list[dict[str, Any]] = []
+        r_total = float(sum(track.reid_votes.values()))
+        if r_total > 0.0:
+            r_ranked = sorted(track.reid_votes.items(), key=lambda kv: -kv[1])[:3]
+            reid_cands = [{"tile": tile, "share": round(v / r_total, 3)} for tile, v in r_ranked]
+        owner_unknown = bool(
+            not track.user_fixed and (track.owner_unknown or track.zone_uncertain or track.zone not in ZONES)
+        )
         return {
             "tile": track.label or label or "?",
             "conf": round(max(share, 0.999) if track.user_fixed else share, 3),
@@ -828,6 +972,9 @@ class TableMemory:
             "zone": track.zone,
             "zone_source": track.zone_source,
             "zone_uncertain": bool(track.zone_uncertain),
+            "owner_unknown": owner_unknown,
+            "owner_source": track.zone_source,
+            "origin_ambiguous": bool(track.origin_ambiguous),
             "confirmed": bool(track.confirmed),
             "marked": track.mark_key is not None,
             "predeal": not track.hidden and self._is_predeal(track),
@@ -837,7 +984,12 @@ class TableMemory:
             "claimed": bool(track.claimed),
             "claimed_by": track.claimed_by,
             "moved": bool(track.moved),
+            "moving": bool(track.moving),
             "collision": bool(track.collision),
+            "pending_association": bool(track.pending_association),
+            "assoc_candidates": list(track.assoc_candidates),
+            "reappeared": bool(track.reappeared),
+            "track_state": self._track_state(track),
             "meld": track.meld_id is not None,
             "meld_id": track.meld_id,
             "track_id": track.track_id,
@@ -854,6 +1006,11 @@ class TableMemory:
             "conflict": track.conflict,
             "hits": track.hits,
             "candidates": cands,
+            "reid_candidates": reid_cands,
+            "event_id": track.event_id,
+            "event_frozen": bool(track.event_frozen),
+            "event_tile": track.event_tile,
+            "event_zone": track.event_zone,
         }
 
     # ------------------------------------------------------------------ 归属判定
@@ -877,9 +1034,45 @@ class TableMemory:
             prev is not None and self._missing(prev) and not prev.claimed
         )
         origin_zone = tr.origin_zone if tr.origin_zone in ZONES else ""
-        origin_ok = bool(self.use_origin and origin_zone and float(tr.origin_conf) >= self.origin_min_conf)
+        origin_ok = bool(
+            self.use_origin and origin_zone and float(tr.origin_conf) >= self.origin_min_conf
+            and not tr.origin_ambiguous
+        )
         origin_strong = origin_ok and float(tr.origin_conf) >= self.origin_strong_conf
         used_origin = False
+        if tr.event_frozen:
+            # 牌局事件层：已经写入牌局事件的牌，牌名/归属/时间不被自动改写；只作为轮转锚点或不确定断点
+            tr.decided = True
+            tr.conflict = False
+            if tr.zone in ZONES and not tr.zone_uncertain:
+                tr.owner_unknown = False
+                self._last_player = tr.zone
+                self._last_discard_id = tr.track_id
+                self._turn_certain = True
+            else:
+                tr.owner_unknown = True
+                self._last_player = tr.zone if tr.zone in ZONES else None
+                self._last_discard_id = tr.track_id
+                self._turn_certain = False
+            self._claim = False
+            self._next_override = None
+            return
+        if tr.pending_association:
+            # 身份关联有歧义：归属不猜、不推进轮转，等用户点待确认
+            tr.zone, tr.zone_source, tr.zone_uncertain = "", "pending_association", True
+            tr.owner_unknown, tr.decided, tr.conflict = True, True, False
+            tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, False
+            self._last_player, self._last_discard_id = None, tr.track_id
+            self._turn_certain, self._claim, self._next_override = False, False, None
+            return
+        if tr.origin_ambiguous and not hand and not tr.collision:
+            # 多只手同时在动：手来向不可靠，也不能仅凭轮转硬判 → owner_unknown
+            tr.zone, tr.zone_source, tr.zone_uncertain = "", "origin_ambiguous", True
+            tr.owner_unknown, tr.decided, tr.conflict = True, True, False
+            tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, True
+            self._last_player, self._last_discard_id = None, tr.track_id
+            self._turn_certain, self._claim, self._next_override = False, False, None
+            return
         if tr.collision:
             # 碰撞重组：落点周围的牌归属拿不准。只有本家手牌减少（我打的，最可靠）才自动解除，
             # 否则一律标问号：不进任何人的牌河，不把后面的牌带成“确定”的轮转。
@@ -889,6 +1082,7 @@ class TableMemory:
                 tr.zone = origin_zone if origin_ok else tr.det_zone
                 tr.zone_source = "origin" if origin_ok else "collision"
                 tr.zone_uncertain = True
+                tr.owner_unknown = True
                 tr.decided = True
                 tr.conflict = False
                 tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, origin_ok
@@ -951,6 +1145,7 @@ class TableMemory:
         else:
             tr.conflict = False
         tr.zone, tr.zone_source, tr.zone_uncertain = zone, source, uncertain
+        tr.owner_unknown = bool(uncertain) and not tr.user_fixed
         tr.decided = True
         tr.ev_hand, tr.ev_claim, tr.ev_origin = hand, claim, used_origin
         if hand and not replay and self._hand_hint is not None:
@@ -1185,11 +1380,27 @@ class TableMemory:
         self._next_override = None
         history = self._chain()
         for i, tr in enumerate(history):
+            if tr.event_frozen:
+                # 已写入牌局事件的牌：保持事件里的牌名/归属不变，只按它是否确定继续往下推
+                tr.decided = True
+                tr.conflict = False
+                if tr.zone in ZONES and not tr.zone_uncertain:
+                    tr.owner_unknown = False
+                    self._last_player = tr.zone
+                    self._last_discard_id = tr.track_id
+                    self._turn_certain = True
+                else:
+                    tr.owner_unknown = True
+                    self._last_player = tr.zone if tr.zone in ZONES else None
+                    self._last_discard_id = tr.track_id
+                    self._turn_certain = False
+                continue
             if tr.zone in ZONES and tr.zone_source in ("user", "mark"):
                 # 用户指定过归属的牌、用户标记过的牌是锚点，其余的按顺序往下推
                 # （只改了牌名的牌不算锚点：它“是谁打的”仍按规则判）
                 tr.decided = True
                 tr.zone_uncertain = False
+                tr.owner_unknown = False
                 tr.conflict = False
                 self._last_player = tr.zone
                 self._last_discard_id = tr.track_id
@@ -1243,6 +1454,7 @@ class TableMemory:
                 "origin_zone": origin_zone if origin_zone in ZONES else "",
                 "origin_conf": origin_conf,
                 "origin_side": str(r.get("origin_side") or origin.get("side") or ""),
+                "origin_ambiguous": bool(r.get("origin_ambiguous") or origin.get("ambiguous")),
                 "non_tile": bool(r.get("non_tile")),
                 "non_tile_score": r.get("non_tile_score"),
                 "non_tile_from": r.get("non_tile_from"),
@@ -1408,7 +1620,7 @@ class TableMemory:
                 # 落点周围正在碰撞重组：这一帧新出现的牌也标问号（不进牌河、不推进轮转）
                 live_now = self._live()
                 for tr in live_now:
-                    if tr.first_t != t or tr.collision or tr.user_fixed or tr.mark_key is not None:
+                    if tr.first_t != t or tr.collision or tr.user_fixed or tr.mark_key is not None or tr.event_frozen:
                         continue
                     if any(
                         o.collision and o.track_id != tr.track_id
@@ -1470,6 +1682,8 @@ class TableMemory:
                 tr.last_t = t
                 tr.hits += 1
                 tr.misses = 0
+                if tr.state == OCCLUDED:
+                    tr.reappeared = True
                 tr.state = ACTIVE
                 if d is not None and p is not None:
                     # 主框和嫌疑框同时被看到：可能是两张牌，连续几帧都这样才拆开
@@ -1530,15 +1744,72 @@ class TableMemory:
     def _observe(self, tr: TileTrack, d: Mapping[str, Any], t: float) -> None:
         prev_box = list(tr.box)
         tr.box = list(d["box"])
-        if tile_distance(prev_box, d["box"]) > self.unlock_move:
-            tr.shift_t = float(t)
+        delta = tile_distance(prev_box, d["box"])
+        # 记录最近稳定速度（张/帧），供“消失-出现”身份关联做方向连续性
+        pcx, pcy = (prev_box[0] + prev_box[2]) / 2.0, (prev_box[1] + prev_box[3]) / 2.0
+        ncx, ncy = (d["box"][0] + d["box"][2]) / 2.0, (d["box"][1] + d["box"][3]) / 2.0
+        width = max(1.0, float(prev_box[2] - prev_box[0]))
+        if delta <= self.settle_tol * 2.0:
+            vx, vy = (ncx - pcx) / width, (ncy - pcy) / width
+            if abs(vx) + abs(vy) > 0.02:
+                tr.vel = (vx, vy)
+        # 运动状态：未落定的轨迹连续大位移 → moving；已落定的由 _update_settle 按位移计数判断
+        if not tr.settled:
+            if delta > self.moving_tol:
+                tr.shift_t = float(t)
+                tr.reid_active = True
+                tr.jump_streak += 1
+                if tr.jump_streak >= self.move_settle_frames and not tr.moving:
+                    tr.moving = True
+                    tr.moving_streak = 0
+                    tr.settled = False
+                    tr.settled_box = None
+                    tr.stable_streak = 0
+            else:
+                tr.jump_streak = 0
+        else:
+            if tile_distance(d["box"], tr.settled_box or prev_box) > self.unlock_move:
+                tr.reid_active = True
+        if tr.moving:
+            if delta <= self.settle_tol:
+                tr.moving_streak += 1
+                if tr.reid_active and tr.reid_hits >= 2:
+                    # 已经在新位置连续看到两帧且证据足够：可以按多帧一致结果改判（冲突则保留旧牌名）
+                    self._maybe_reid(tr, t)
+                if tr.moving_streak >= self.move_settle_frames:
+                    tr.moving = False
+                    tr.moving_streak = 0
+                    self._maybe_reid(tr, t)
+            else:
+                tr.moving_streak = 0
+        elif tr.reid_active and not tr.settled:
+            if delta <= self.settle_tol:
+                tr.reid_stable += 1
+                if tr.reid_stable >= self.move_settle_frames:
+                    self._maybe_reid(tr, t)
+            else:
+                tr.reid_stable = 0
         # 手来向证据只在轨迹早期（还没判定归属前）补记；判定后不再改
         if not tr.decided and not tr.origin_zone and d.get("origin_zone"):
             tr.origin_zone = str(d["origin_zone"])
             tr.origin_conf = float(d.get("origin_conf") or 0.0)
             tr.origin_side = str(d.get("origin_side") or "")
-        if tr.label is None and d["tile"]:
-            tr.votes[d["tile"]] = tr.votes.get(d["tile"], 0.0) + d["conf"] * self._weight
+        if d.get("origin_ambiguous") and not tr.decided:
+            tr.origin_ambiguous = True
+            tr.origin_conf = max(float(tr.origin_conf or 0.0), float(d.get("origin_conf") or 0.0))
+        # 牌名证据：未锁定 → votes；已锁定但正在移动/复核 → reid_votes（不立即覆盖旧牌名）
+        if d["tile"]:
+            weight = d["conf"] * self._weight
+            if tr.label is None:
+                tr.votes[d["tile"]] = tr.votes.get(d["tile"], 0.0) + weight
+            elif (
+                not tr.user_fixed and not tr.event_frozen
+                and (tr.moving or tr.reid_active or tr.moved or delta > self.moving_tol)
+            ):
+                tr.reid_votes[d["tile"]] = tr.reid_votes.get(d["tile"], 0.0) + weight
+                tr.reid_hits += 1
+        if tr.reid_active and not tr.moving and tr.reid_hits >= 2 and delta <= self.settle_tol:
+            self._maybe_reid(tr, t)
         self._update_settle(tr, prev_box, d["box"], t)
 
     def _split(self, tr: TileTrack, p: Mapping[str, Any], t: float) -> None:
@@ -1564,6 +1835,11 @@ class TableMemory:
         → 判定为同一张牌被推走：新框继承旧轨迹的 seq、牌名、归属与用户标记，
         不新增牌河条目，也不触发“被吃碰”。返回 ``(被消耗的检测序号, {检测序号: 轨迹 id})``。
 
+        关联依据：几何距离、尺寸、牌名候选、消失前运动方向连续性、遮挡间隔。
+        - 只有一个合理候选 → 继承原轨迹；
+        - 多个相似候选 / 多个新框争同一旧轨迹 / 方向相反 → 标 ``pending_association`` 进入待确认，
+          创建临时新轨迹但**不自动生成牌局事件**；
+        - 没有候选 → 正常新牌（真正的出牌）。
         “孤立新框”= 同一帧剩下的自由检测里没有别的框挨着它（挨着出现 2 张以上多半是吃/碰/杠
         那组牌，不是被推走的单张牌）；已被吃碰拿走/隐藏/开局就有的东西不参与转移。
         """
@@ -1599,21 +1875,72 @@ class TableMemory:
                 dist = tile_distance(box, ref)
                 if dist <= max(self.gate, self.handover_dist):
                     continue   # 门限内由主关联匹配；0.45~0.9 张牌的小幅换框交给 handover 逻辑
-                # 牌名一致的旧轨迹优先（推走的是同一张牌，模型在落点多半仍认得出它）；
-                # 牌名不一致不算“相反证据”（斜着的牌常被认错），只是不加分。
+                # 运动方向连续性：旧轨迹消失前有速度时，位移方向应大体一致；明显相反视为相反证据
+                vx, vy = getattr(tr, "vel", (0.0, 0.0))
+                speed = math.hypot(vx, vy)
+                dir_bonus = 0.0
+                if speed >= self.assoc_min_vel:
+                    ref_w = max(1.0, float(ref[2] - ref[0]))
+                    dx = ((box[0] + box[2]) / 2.0 - (ref[0] + ref[2]) / 2.0) / ref_w
+                    dy = ((box[1] + box[3]) / 2.0 - (ref[1] + ref[3]) / 2.0) / ref_w
+                    norm = math.hypot(dx, dy)
+                    if norm > 1e-6:
+                        cos = (dx * vx + dy * vy) / (norm * speed)
+                        if cos < -0.5:
+                            continue   # 运动方向相反：相反证据，不认领
+                        dir_bonus = 0.8 * max(0.0, cos)
+                # 牌名一致的旧轨迹优先；牌名不一致不算“相反证据”（斜着的牌常被认错），只是不加分
                 bonus = 1.5 if (d_tile and tr.label and d_tile == tr.label and d_conf >= 0.5) else 0.0
-                cand.append((dist - bonus, i, tr.track_id))
+                gap = max(0.0, float(t) - float(tr.last_t))
+                # 分数越高越好：距离越近、牌名一致、方向连续、间隔越短越可信
+                cand.append((-dist + bonus + dir_bonus - 0.15 * gap, i, tr.track_id))
+
+        # 没有任何旧轨迹候选的孤立新框：若附近还有刚消失的旧轨迹（只是不满足条件/被方向否决），
+        # 也不能当成“新出牌”自动写事件，先标待确认。
+        for i in free:
+            if not _isolated(i):
+                continue
+            if any(c[1] == i for c in cand):
+                continue
+            box = dets[i]["box"]
+            near_old = [
+                tr.track_id for tr in olds
+                if _adjacent(box, (tr.settled_box if (tr.settled and tr.settled_box) else tr.box),
+                             self.transfer_dist, self.transfer_size_ratio)
+            ]
+            if near_old:
+                dets[i]["pending_association"] = True
+                dets[i]["assoc_candidates"] = near_old[:4]
+                dets[i]["collision"] = True
+
         if not cand:
             return set(), {}
-        cand.sort()
+        # 每个新框的候选按分数从高到低；多个相似候选 / 多个新框争同一旧轨迹 → 歧义 → 待确认
+        by_det: dict[int, list[tuple[float, int]]] = {}
+        for score, i, tid in cand:
+            by_det.setdefault(i, []).append((score, tid))
+        best_for_track: dict[int, list[int]] = {}
+        for i, items in by_det.items():
+            items.sort(reverse=True)
+            best_for_track.setdefault(items[0][1], []).append(i)
         consumed: set[int] = set()
         moved_map: dict[int, int] = {}
         matched = set(used_tracks)
-        for _dist, i, tid in cand:
-            if i in consumed or tid in moved_map.values():
+        for i, items in by_det.items():
+            items.sort(reverse=True)
+            ambiguous = False
+            if len(items) >= 2 and (items[0][0] - items[1][0]) < self.assoc_margin:
+                ambiguous = True
+            if len(best_for_track.get(items[0][1], [])) > 1:
+                ambiguous = True
+            if ambiguous:
+                dets[i]["pending_association"] = True
+                dets[i]["assoc_candidates"] = [tid for _s, tid in items[:4]]
+                dets[i]["collision"] = True
                 continue
+            tid = items[0][1]
             tr = self._tracks.get(tid)
-            if tr is None or not tr.live:
+            if tr is None or not tr.live or tid in moved_map.values():
                 continue
             matched.add(tid)
             self._transfer(tr, dets[i], t, matched)
@@ -1631,6 +1958,13 @@ class TableMemory:
         tr.moved = True
         tr.moved_t = float(t)
         tr.shift_t = float(t)
+        tr.moving = True
+        tr.moving_streak = 0
+        tr.jump_streak = 0
+        tr.reid_active = False
+        tr.reid_votes = {}
+        tr.reid_hits = 0
+        tr.reid_stable = 0
         tr.settled = False
         tr.settled_box = None
         tr.move_streak = 0
@@ -1657,11 +1991,16 @@ class TableMemory:
         不推进轮转），等用户点待确认或手来向证据足够再判定。用户确认过 / 绑定了标记的牌
         保持自己的牌名与归属不变（保身份优先）。返回受影响的轨迹列表。
         """
+        if subject.event_frozen:
+            # 已写入牌局事件的牌：画面位置可以变，牌名/归属/事件不变，也不牵连别人进碰撞重组
+            return []
         matched = set(matched_ids or ())
         matched.add(subject.track_id)
         involved: list[TileTrack] = [subject]
         for tr in self._tracks.values():
             if tr.track_id == subject.track_id or not tr.live or tr.predeal or tr.hidden:
+                continue
+            if tr.event_frozen:
                 continue
             ref = tr.settled_box if (tr.settled and tr.settled_box) else tr.box
             if tile_distance(ref, box) > self.collision_radius:
@@ -1678,10 +2017,11 @@ class TableMemory:
             return []
         marked = 0
         for tr in involved:
-            if tr.user_fixed or tr.mark_key is not None:
-                continue   # 保身份优先：用户确认过/标记过的牌不被标问号、不被改写
+            if tr.user_fixed or tr.mark_key is not None or tr.event_frozen:
+                continue   # 保身份优先：用户确认过/标记过/已写入牌局事件的牌不被标问号、不被改写
             tr.collision = True
             tr.zone_uncertain = True
+            tr.owner_unknown = True
             marked += 1
         if marked:
             self.last_change = True
@@ -1689,8 +2029,9 @@ class TableMemory:
         return involved
 
     def _handover(self, tr: TileTrack, t: float, matched_ids: Optional[set[int]] = None) -> None:
-        """认定是同一张牌换了检测框：轨迹不动，位置跟到新的框上；跳得远就重新认牌名。
-        用户确认过 / 绑定了标记的牌只更新位置，牌名与归属不变（保身份优先）。"""
+        """认定是同一张牌换了检测框：轨迹不动，位置跟到新的框上。
+        大幅移动不再立即清空牌名：用户确认过 / 绑定标记 / 已写入牌局事件的牌只更新位置；
+        其余进入“移动 + 多帧复核”，证据足够且一致才改判，冲突时保留原牌名与多个候选。"""
         old_box, new_box = list(tr.box), list(tr.pending_box or [])
         tr.pending_box, tr.pending_streak, tr.pending_votes = None, 0, {}
         if not new_box:
@@ -1701,8 +2042,18 @@ class TableMemory:
             tr.moved = True
             tr.moved_t = float(t)
             tr.shift_t = float(t)
+            tr.moving = True
+            tr.moving_streak = 0
+            tr.settled = False
+            tr.settled_box = None
+            tr.move_streak = 0
+            tr.stable_streak = 0
             self.last_change = True
-            self._unlock(tr, t, "同一张牌的检测框大幅移动，解锁重新识别")
+            if not (tr.user_fixed or tr.mark_key is not None or tr.event_frozen):
+                tr.reid_active = True
+                tr.reid_votes = {}
+                tr.reid_hits = 0
+                tr.reid_stable = 0
             self._restore_by_tile(tr)
             self._mark_collision(t, tr, new_box, matched_ids)
 
@@ -1738,6 +2089,53 @@ class TableMemory:
                     boxes.append(box)
             return boxes
 
+    def bind_event(
+        self, track_id: int, event_id: int, tile: str, player: str = "", t: float = 0.0
+    ) -> None:
+        """把牌局事件（recognition_events.id）绑定到物理轨迹上：此后位置变化不再改牌名/归属/时间。"""
+        with self._lock:
+            tr = self._tracks.get(int(track_id))
+            if tr is None:
+                return
+            tr.event_id = int(event_id)
+            tr.event_tile = str(tile or tr.label or "")
+            tr.event_zone = str(player or "?")
+            tr.event_frozen = True
+            tr.pending_association = False
+            tr.moving = False
+            tr.moving_streak = 0
+            tr.reid_active = False
+            tr.reid_votes = {}
+            tr.reid_hits = 0
+            if tr.event_tile and not tr.user_fixed:
+                tr.label = tr.event_tile
+                if not tr.label_source:
+                    tr.label_source = "event"
+            if tr.event_zone in ZONES and not tr.user_fixed:
+                tr.zone = tr.event_zone
+                if tr.zone_source not in ("user", "mark"):
+                    tr.zone_source = tr.zone_source or "event"
+                tr.zone_uncertain = False
+                tr.owner_unknown = False
+                tr.decided = True
+            else:
+                tr.event_zone = "?"
+
+    def set_event_zone(self, track_id: int, player: str) -> None:
+        """牌局事件归属从“未知”补成已知玩家（只补未知，不改已确认的归属）。"""
+        with self._lock:
+            tr = self._tracks.get(int(track_id))
+            if tr is None or player not in ZONES:
+                return
+            tr.event_zone = player
+            if not tr.user_fixed and (not tr.zone or tr.zone_uncertain):
+                tr.zone = player
+                tr.zone_uncertain = False
+                tr.owner_unknown = False
+                tr.decided = True
+                if tr.zone_source not in ("user", "mark"):
+                    tr.zone_source = tr.zone_source or "event"
+
     def confirm(
         self, track_id: int, tile: Optional[str] = None, zone: Optional[str] = None,
         hide: bool = False, frame: Any = None,
@@ -1758,10 +2156,13 @@ class TableMemory:
                 track.hidden_by = "user"
                 track.pending_box = None
                 track.collision = False
+                track.pending_association = False
             else:
                 if tile:
                     track.label = str(tile)
                     track.label_source = "user"
+                    if track.event_frozen:
+                        track.event_tile = str(tile)
                 if zone in ZONES:
                     if track.mark_key is not None and str(zone) != track.zone:
                         track.mark_key = None   # 改了归属：和原来绑定的那条标记说法不一样了，解开（标记本身还在，可在列表里删）
@@ -1770,8 +2171,13 @@ class TableMemory:
                     track.decided = True
                     track.zone_uncertain = False
                     track.collision = False
+                    track.pending_association = False
+                    track.owner_unknown = False
+                    if track.event_frozen:
+                        track.event_zone = str(zone)
                 # 只改牌名、没选归属：是谁打的仍按规则判（可能还是“待确认”），不能因为改了牌名就变成确认
                 track.confirmed = True
+                track.origin_ambiguous = False
                 if track.confirm_t is None:
                     track.confirm_t = track.first_t
                 kind = "track"
@@ -1841,6 +2247,8 @@ class TableMemory:
                 target.state = ACTIVE
             target.user_fixed = True
             target.conflict = False
+            target.pending_association = False
+            target.origin_ambiguous = False
             if fix_id is not None:
                 target.fix_id = int(fix_id)
             if hidden:
@@ -1854,12 +2262,17 @@ class TableMemory:
                 if tile:
                     target.label = str(tile)
                     target.label_source = "user"
+                    if target.event_frozen:
+                        target.event_tile = str(tile)
                 if zone in ZONES:
                     target.zone = str(zone)
                     target.zone_source = "user"
                     target.decided = True
                     target.zone_uncertain = False
                     target.collision = False
+                    target.owner_unknown = False
+                    if target.event_frozen:
+                        target.event_zone = str(zone)
                 else:
                     # 归属问号：不指定是谁打的 → 待确认，不进牌河、不推进轮转
                     target.zone = ""
@@ -1867,6 +2280,7 @@ class TableMemory:
                     target.decided = True
                     target.zone_uncertain = True
                     target.collision = True
+                    target.owner_unknown = True
                 target.confirmed = True
                 if target.confirm_t is None:
                     target.confirm_t = float(t)
@@ -2044,6 +2458,10 @@ class TableMemory:
                 "meld_count": len(self.melds),
                 "moved": sum(1 for r in rows if r.get("moved") and not r["tentative"]),
                 "collision": sum(1 for r in rows if r.get("collision") and not r["tentative"]),
+                "moving": sum(1 for r in rows if r.get("moving") and not r["tentative"]),
+                "pending_association": sum(1 for r in rows if r.get("pending_association")),
+                "owner_unknown": sum(1 for r in rows if r.get("owner_unknown") and not r["tentative"]),
+                "events_bound": sum(1 for tr in self._tracks.values() if tr.event_frozen),
                 "transfers": [dict(x) for x in self.transfers[-4:]],
             }
 

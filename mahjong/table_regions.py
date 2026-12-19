@@ -486,12 +486,17 @@ def detect_hand_origin(
     if not votes:
         return empty
     total = sum(votes.values())
-    player = max(votes, key=votes.get)
+    ranked = sorted(votes.items(), key=lambda kv: -kv[1])
+    player, top_votes = ranked[0]
     side = next((s for s, p in SIDE_TO_PLAYER.items() if p == player), "")
+    second = float(ranked[1][1]) if len(ranked) >= 2 else 0.0
+    # 多只手同时在动：第二名票数占比够高时不能确定是谁的手，交给上层标 owner_unknown
+    ambiguous = bool(len(ranked) >= 2 and second >= 0.35 * total)
     return {
         "player": player,
         "side": side,
-        "confidence": round(float(votes[player] / total), 3),
+        "confidence": round(float(top_votes / total), 3),
         "samples": len(sides),
         "votes": {k: round(v, 1) for k, v in votes.items()},
+        "ambiguous": ambiguous,
     }

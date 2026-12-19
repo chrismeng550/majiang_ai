@@ -665,6 +665,68 @@ def _build_saved_auto(
     }
 
 
+def _sync_track_events(
+    record: "LiveSessionRecord",
+    memory: Any,
+    tracked: Sequence[dict[str, Any]],
+    t: float,
+    frame_w: int,
+    frame_h: int,
+    saved_keys: set[tuple],
+) -> int:
+    """牌局事件层：把牌桌记忆里的已确认牌同步成“牌局事件”。
+
+    - 一条物理轨迹最多绑定一条牌局事件（``recognition_events.id``）；绑定后位置变化、遮挡、
+      碰撞都不再改写事件的牌名/归属/发生时间；
+    - 碰撞 / 身份关联待确认的牌不自动生成事件；
+    - 牌名未锁定不写事件（避免之后多帧改判时同一条轨迹写出两条事件）；
+    - 已绑定事件只允许把“归属未知”补成已知玩家。
+    返回本次新绑定的事件数。
+    """
+    bound = 0
+    for row in tracked:
+        if row.get("tentative") or row.get("predeal") or row.get("meld") or row.get("claimed"):
+            continue
+        tile = str(row.get("tile") or "")
+        if not tile or tile == "?" or not row.get("confirmed"):
+            continue
+        zone = str(row.get("zone") or "")
+        player = zone if (zone in ("我", "下家", "对家", "上家") and not row.get("zone_uncertain")) else "?"
+        ev_id = row.get("event_id")
+        if ev_id:
+            # 已绑定牌局事件：只允许把“归属未知”补成已知玩家；牌名/发生时间/已确认归属不变
+            if str(row.get("event_zone") or "?") in ("", "?") and player != "?":
+                with contextlib.suppress(Exception):
+                    if update_recognition_event_player(
+                        int(ev_id), player,
+                        source=str(row.get("zone_source") or "auto"),
+                        learning_dir=record.learning_dir,
+                    ):
+                        memory.set_event_zone(int(row.get("track_id") or 0), player)
+                        row["event_zone"] = player
+            continue
+        if row.get("collision") or row.get("pending_association"):
+            continue   # 碰撞 / 身份关联待确认：不自动生成牌局事件
+        if not (row.get("locked") or row.get("user")):
+            continue   # 牌名还没锁定：先不写事件
+        key = (round(float(row.get("first_t") or 0.0), 1), tile, player)
+        if key in saved_keys:
+            continue
+        saved_ids = save_recognition_rows(
+            record.video_path, [row], frame_size=(frame_w, frame_h),
+            learning_dir=record.learning_dir,
+        )
+        if saved_ids:
+            saved_keys.add(key)
+            memory.bind_event(int(row.get("track_id") or 0), int(saved_ids[0]), tile, player, t)
+            row["event_id"] = int(saved_ids[0])
+            row["event_frozen"] = True
+            row["event_tile"] = tile
+            row["event_zone"] = player
+            bound += 1
+    return bound
+
+
 def _auto_worker(record: "LiveSessionRecord") -> None:
     """持续识别 ``record.target_t`` 指向的画面，把结果写入 record.auto_result。
 
@@ -881,6 +943,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                         row["origin_zone"] = origin["player"]
                         row["origin_conf"] = float(origin["confidence"])
                         row["origin_side"] = origin.get("side", "")
+                    if origin.get("ambiguous"):
+                        # 多只手同时在动：记录“手来向有歧义”，归属层据此标 owner_unknown，不靠轮转硬判
+                        row["origin_ambiguous"] = True
+                        row["origin_conf"] = max(float(row.get("origin_conf") or 0.0),
+                                                 float(origin.get("confidence") or 0.0))
 
         # 5) 手牌：未锁定时由稳定器去抖并尝试锁定；锁定后不再逐帧重认，只按事件更新
         hs = hand_stab.update(t, res.get("hand_tiles") or [])
@@ -909,27 +976,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 if memory.sync_marks(record.marks):
                     tracked = memory.rows()
 
-        # 7) 识别成功就保存（同一张牌只写一次；归属从 ? 升级成已知会更新同一条）
+        # 7) 牌局事件层：一张已确认的牌只绑定一次事件；位置变化/遮挡/碰撞不改写已绑定事件。
         with contextlib.suppress(Exception):
-            to_save: list[dict[str, Any]] = []
-            for row in tracked:
-                if row.get("tentative") or row.get("predeal") or row.get("meld") or row.get("claimed"):
-                    continue
-                tile = str(row.get("tile") or "")
-                if not tile or tile == "?" or not row.get("confirmed"):
-                    continue
-                zone = str(row.get("zone") or "")
-                player = zone if (zone in ("我", "下家", "对家", "上家") and not row.get("zone_uncertain")) else "?"
-                key = (round(float(row.get("first_t") or 0.0), 1), tile, player)
-                if key in saved_keys:
-                    continue
-                saved_keys.add(key)
-                to_save.append(row)
-            if to_save:
-                save_recognition_rows(
-                    record.video_path, to_save, frame_size=(frame_w, frame_h),
-                    learning_dir=record.learning_dir,
-                )
+            _sync_track_events(record, memory, tracked, t, frame_w, frame_h, saved_keys)
         # 手牌快照：只要实时识别到手牌就按秒保存（不再要求先锁定）；同签名 60 秒内去重，
         # 手牌变化立即保存。这样“回放”才有手牌可用，没有快照的时段回退实时识别手牌。
         with contextlib.suppress(Exception):
