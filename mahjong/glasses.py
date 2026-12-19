@@ -427,6 +427,12 @@ def _turn_notes(turn: Any, pending: Sequence[Mapping[str, Any]]) -> list[str]:
             )
         if turn.get("chain_broken"):
             out.append("刚撤回了一张确认后马上消失的牌（多半是误检），它后面那张的归属需要你确认。")
+        n_collision = int(turn.get("collision") or 0)
+        if n_collision:
+            out.append(
+                f"有 {n_collision} 张牌在碰撞区（被推走/被挤动）：归属先标问号、不进牌河、不推进轮转；"
+                "点“待确认”里的人物按钮即可确定，后面的牌会跟着重排。"
+            )
     n_pending = len(pending)
     if n_pending:
         out.append(
@@ -649,14 +655,20 @@ def build_glasses_view(
             corr_n = int(auto.get("user_corrections") or 0)
             learned_n = int(auto.get("learned_applied") or 0)
             ltotal = int(auto.get("learning_total") or 0)
-            if corr_n or learned_n or ltotal:
+            annot_learned = int(auto.get("learned_annotation") or 0)
+            annot_total = int(auto.get("annotations_total") or 0)
+            if corr_n or learned_n or ltotal or annot_total:
                 parts: list[str] = []
                 if corr_n:
                     parts.append(f"用户纠正记忆 {corr_n} 处")
                 if learned_n:
                     parts.append(f"纠正样本自动纠正 {learned_n} 处")
+                if annot_learned:
+                    parts.append(f"按你教过的样本复核 {annot_learned} 张")
                 if ltotal:
                     parts.append(f"本视频学习库已记住 {ltotal} 条纠正")
+                if annot_total:
+                    parts.append(f"你已手动教 {annot_total} 张")
                 notes.append("自我纠正学习：" + "、".join(parts) + "。")
             if events:
                 notes.append(

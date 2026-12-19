@@ -260,6 +260,12 @@ button,select,input{font-family:inherit}
 .learn-card .lc-btns{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 .learn-card .lc-btns button{flex:1;justify-content:center}
 .learn-card .lc-msg{font-size:11px;color:#fcd34d;margin-top:6px;min-height:14px}
+/* 学习模式拖拽画框（框住模型漏掉/框错的牌） */
+#draw-layer{position:absolute;inset:0;pointer-events:none;z-index:13}
+body.learn-mode #draw-layer{pointer-events:auto;cursor:crosshair}
+.draw-rect{position:absolute;border:2px dashed #fbbf24;background:rgba(251,191,36,.12);pointer-events:none;border-radius:3px}
+.recog-box.learned{border-color:#a78bfa;background:rgba(167,139,250,.14)}
+.recog-box.learned .lbl{background:#a78bfa;color:#1e1b4b}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;
   backdrop-filter:blur(7px);box-shadow:0 6px 26px rgba(0,0,0,.35)}
 .panel-title{font-size:12px;font-weight:800;color:#d7f9f1;display:flex;justify-content:space-between;
@@ -462,9 +468,10 @@ body.clean .hud-bottom{left:16px;right:16px}
 
 <div class="stage" id="stage">
   <img id="screen" alt="第一视角画面">
+  <div id="draw-layer"></div>
   <div id="recog-layer"></div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="learn-tip hidden" id="learn-tip">学习模式：点画面上的识别框即可纠正，系统会自动记住</div>
+  <div class="learn-tip hidden" id="learn-tip">学习模式：拖拽画框标注漏掉/框错的牌，点识别框可纠正</div>
   <div class="hud-layer" id="hud-layer">
     <aside class="panel" id="counter-panel">
       <div class="panel-title">记牌器 <span id="counter-sub">剩余张数 = 总张数 − 已见牌</span></div>
@@ -640,6 +647,15 @@ body.clean .hud-bottom{left:16px;right:16px}
         </div>
         <div class="hint">纠正只作用于当前帧真实检测到的牌，不会凭空补出“幽灵牌”（牌桌上没牌时不再显示旧纠正）。如果你之前反复纠正同一张牌积累了多条记录，可在上面逐条撤销，或按类型清空。清空后立即生效，不影响本视频的“顺序标记”。</div>
       </div>
+      <div class="box corr-manage">
+        <div class="box-t">我教过的牌（学习模式拖拽框选的标注；可逐条撤销，不影响其他数据）</div>
+        <div class="cm-list" id="ann-list"><span class="cm-empty">加载中…</span></div>
+        <div class="row" style="margin-top:6px">
+          <button id="btn-ann-refresh">刷新列表</button>
+          <span id="ann-msg" style="font-size:11px;color:#fcd34d"></span>
+        </div>
+        <div class="hint">学习模式里在画面上拖拽画框（框住模型漏掉或框错的牌）即可标注牌名/归属/不是牌；标注按“分类模型概率特征”相似度在后续帧复核，只改牌名和“是不是牌”，不改“谁打的”。</div>
+      </div>
     </section>
   </div>
 </div>
@@ -648,6 +664,10 @@ body.clean .hud-bottom{left:16px;right:16px}
   <h4 id="lc-title">纠正识别结果</h4>
   <div class="lc-row"><label>牌名</label><select id="lc-tile"></select></div>
   <div class="lc-row"><label>归属</label><select id="lc-zone"></select></div>
+  <div class="lc-row" id="lc-context-row"><label>情形</label><select id="lc-context">
+    <option value="normal">正常</option><option value="collision">碰撞后</option>
+    <option value="tilted">斜牌</option><option value="occluded">被遮挡</option>
+  </select></div>
   <div class="lc-btns">
     <button type="button" id="lc-save" class="primary">更正并记住</button>
     <button type="button" id="lc-delete" class="danger">忽略误检</button>
@@ -989,11 +1009,14 @@ body.clean .hud-bottom{left:16px;right:16px}
       var r = boxToScreen(row.box, fw, fh);
       if (!r || r.width < 2 || r.height < 2) return;
       var corrected = row.corrected ? ' corrected' : '';
+      var learned = (row.learned || row.learned_source === 'annotation') ? ' learned' : '';
       var zoneTxt = (kind === 'table' && (row.zone_uncertain || !row.zone)) ? '待确认' : (row.zone || '');
-      var label = esc(row.tile || '?') + (zoneTxt && kind === 'table' ? ' <small>·' + esc(zoneTxt) + '</small>' : '');
-      html += '<div class="recog-box ' + kind + corrected + '" data-kind="' + kind + '" data-idx="' + idx + '"' +
+      var label = esc(row.tile || '?') + (zoneTxt && kind === 'table' ? ' <small>·' + esc(zoneTxt) + '</small>' : '') +
+        (row.learned_source === 'annotation' ? ' <small>·你教的</small>' : '');
+      var tip = row.learned_note ? (' title="' + esc(row.learned_note) + '（点击可纠正）"') : ' title="点击纠正这张牌"';
+      html += '<div class="recog-box ' + kind + corrected + learned + '" data-kind="' + kind + '" data-idx="' + idx + '"' +
         ' style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) + 'px;width:' + r.width.toFixed(1) +
-        'px;height:' + r.height.toFixed(1) + 'px" title="点击纠正这张牌">' +
+        'px;height:' + r.height.toFixed(1) + 'px"' + tip + '>' +
         '<span class="lbl">' + label + '</span></div>';
     }
     handRows.forEach(function(row, i){ addBox(row, 'hand', i); });
@@ -1040,6 +1063,9 @@ body.clean .hud-bottom{left:16px;right:16px}
     fillLearnSelect($('lc-tile'), TILES, row.tile);
     var zoneSel = $('lc-zone');
     zoneSel.parentElement.style.display = kind === 'table' ? '' : 'none';
+    if ($('lc-context-row')) $('lc-context-row').style.display = 'none';
+    $('lc-save').textContent = '更正并记住';
+    $('lc-delete').textContent = '忽略误检';
     if (kind === 'table') {
       // 归属没确定（待确认）的牌：默认“不改归属”，只改牌名不会把猜测的归属坐实
       var zoneNow = (row.zone && !row.zone_uncertain) ? row.zone : '';
@@ -1051,6 +1077,28 @@ body.clean .hud-bottom{left:16px;right:16px}
     $('lc-msg').textContent = '';
     var x = Math.min(Math.max(8, ev.clientX || 80), window.innerWidth - 266);
     var y = Math.min(Math.max(56, ev.clientY || 120), window.innerHeight - 240);
+    card.style.left = x + 'px';
+    card.style.top = y + 'px';
+    card.classList.remove('hidden');
+  }
+
+  // 学习模式拖拽画框：框住模型漏掉/框错的牌 → 弹出标注卡片（牌名/归属/不是牌/情形）
+  function openAnnotateCard(box, cx, cy){
+    learnCardSel = {kind: 'draw', box: box, row: null};
+    var card = $('learn-card');
+    $('lc-title').textContent = '标注新牌（框选 ' + Math.round(box[2] - box[0]) + '×' + Math.round(box[3] - box[1]) + '）';
+    fillLearnSelect($('lc-tile'), TILES, TILES[0] || '');
+    var zoneSel = $('lc-zone');
+    zoneSel.parentElement.style.display = '';
+    zoneSel.innerHTML = '<option value="" selected>待确认（不指定谁打的）</option>' +
+      PLAYERS.map(function(p){ return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+    if ($('lc-context-row')) $('lc-context-row').style.display = '';
+    if ($('lc-context')) $('lc-context').value = 'normal';
+    $('lc-save').textContent = '标注并记住';
+    $('lc-delete').textContent = '不是牌';
+    $('lc-msg').textContent = '';
+    var x = Math.min(Math.max(8, cx || 80), window.innerWidth - 266);
+    var y = Math.min(Math.max(56, cy || 120), window.innerHeight - 260);
     card.style.left = x + 'px';
     card.style.top = y + 'px';
     card.classList.remove('hidden');
@@ -1077,7 +1125,14 @@ body.clean .hud-bottom{left:16px;right:16px}
     learnLock = true;
     $('lc-msg').textContent = '保存中…';
     var req;
-    if (sel.kind === 'hand'){
+    if (sel.kind === 'draw'){
+      // 拖拽框选标注：走 /annotate（annotations 表，语义是“我教的牌/情形”，不按 6 秒时间窗）
+      var ctx = $('lc-context') ? $('lc-context').value : 'normal';
+      req = postLearnCorrection({action: 'annotate', body: {
+        t: tStamp(), box: sel.box, tile: deleteMode ? '' : tile,
+        zone: deleteMode ? '' : zone, kind: deleteMode ? 'non_tile' : 'tile', context: ctx
+      }});
+    } else if (sel.kind === 'hand'){
       // 手牌接口按整手提交：复制当前手牌，替换被点的那张
       var tiles = (lastView && lastView.own_hand ? lastView.own_hand.slice() : []);
       while (tiles.length <= sel.idx) tiles.push('');
@@ -1103,12 +1158,110 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   function setLearnMode(on){
     learnMode = !!on;
+    document.body.classList.toggle('learn-mode', learnMode);
     $('btn-learn').textContent = '🎓 学习模式：' + (learnMode ? '开' : '关');
     $('btn-learn').style.background = learnMode ? 'linear-gradient(135deg,#0d9488,#0284c7)' : '';
     $('learn-tip').classList.toggle('hidden', !learnMode);
     if (!learnMode){ $('recog-layer').innerHTML = ''; closeLearnCard(); learnPauseT = null; }
     else poll();
   }
+
+  // ---------------- 学习模式：拖拽画框标注（框住模型漏掉/框错的牌） ----------------
+  var drawState = null;
+  function clientToFrame(ev){
+    var data = lastView, rec = (data && data.recognition) || {};
+    var fw = rec.frame_w, fh = rec.frame_h;
+    if (!fw || !fh) return null;
+    var stage = $('stage');
+    var rect = stage.getBoundingClientRect();
+    var cw = stage.clientWidth, ch = stage.clientHeight;
+    var nw = img.naturalWidth || fw, nh = img.naturalHeight || fh;
+    var sc = Math.min(cw / nw, ch / nh);
+    var ox = (cw - nw * sc) / 2, oy = (ch - nh * sc) / 2;
+    var x = (ev.clientX - rect.left - ox) / sc;
+    var y = (ev.clientY - rect.top - oy) / sc;
+    if (x < 0 || y < 0 || x > fw || y > fh) return null;
+    return {x: x, y: y};
+  }
+  function stagePos(ev){
+    var rect = $('stage').getBoundingClientRect();
+    return {x: ev.clientX - rect.left, y: ev.clientY - rect.top};
+  }
+  $('draw-layer').addEventListener('pointerdown', function(e){
+    if (!learnMode || !lastView || e.button !== 0) return;
+    var p = clientToFrame(e);
+    if (!p) return;
+    if (playing) setPlaying(false);
+    var sp = stagePos(e);
+    var el = document.createElement('div');
+    el.className = 'draw-rect';
+    el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px';
+    el.style.width = '0px'; el.style.height = '0px';
+    $('draw-layer').appendChild(el);
+    drawState = {x0: p.x, y0: p.y, sx: sp.x, sy: sp.y, el: el};
+    try { e.target.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  $('draw-layer').addEventListener('pointermove', function(e){
+    if (!drawState || !drawState.el) return;
+    var sp = stagePos(e);
+    drawState.el.style.left = Math.min(drawState.sx, sp.x) + 'px';
+    drawState.el.style.top = Math.min(drawState.sy, sp.y) + 'px';
+    drawState.el.style.width = Math.abs(sp.x - drawState.sx) + 'px';
+    drawState.el.style.height = Math.abs(sp.y - drawState.sy) + 'px';
+  });
+  function finishDraw(e, cancelled){
+    if (!drawState) return;
+    var st = drawState;
+    drawState = null;
+    if (st.el && st.el.parentNode) st.el.parentNode.removeChild(st.el);
+    if (cancelled) return;
+    var p = clientToFrame(e);
+    if (!p) return;
+    var x1 = Math.min(st.x0, p.x), y1 = Math.min(st.y0, p.y);
+    var x2 = Math.max(st.x0, p.x), y2 = Math.max(st.y0, p.y);
+    if (x2 - x1 < 8 || y2 - y1 < 8) return;
+    openAnnotateCard([Math.round(x1), Math.round(y1), Math.round(x2), Math.round(y2)], e.clientX, e.clientY);
+  }
+  $('draw-layer').addEventListener('pointerup', function(e){ finishDraw(e, false); });
+  $('draw-layer').addEventListener('pointercancel', function(e){ finishDraw(e, true); });
+
+  // 我教过的牌（annotations）列表：查看 / 逐条撤销
+  function loadAnnotationList(){
+    var list = $('ann-list');
+    if (!list) return;
+    list.innerHTML = '<span class="cm-empty">加载中…</span>';
+    fetch('/api/glasses/' + SID + '/annotations', {cache: 'no-store'})
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(d){
+        if (!d || !d.annotations){ list.innerHTML = '<span class="cm-empty">加载失败</span>'; return; }
+        var rows = d.annotations;
+        if (!rows.length){ list.innerHTML = '<span class="cm-empty">还没有手动标注；学习模式里在画面上拖拽画框即可标注</span>'; return; }
+        list.innerHTML = rows.map(function(r){
+          var what = r.kind === 'non_tile' ? '不是牌' : (esc(r.tile || '?') + (r.zone ? ' · ' + esc(r.zone) : ' · 归属待确认'));
+          return '<div class="cm-row">' +
+            '<span class="cm-t">' + fmt(Number(r.t || 0)) + '</span>' +
+            '<span class="cm-kind">' + esc(r.context_label || r.context || '正常') + '</span>' +
+            '<span class="cm-val">' + what + '</span>' +
+            '<button type="button" class="mini danger ann-del" data-id="' + esc(r.id) + '">撤销</button>' +
+            '</div>';
+        }).join('');
+      })
+      .catch(function(){ list.innerHTML = '<span class="cm-empty">加载失败，请重试</span>'; });
+  }
+  $('btn-ann-refresh').addEventListener('click', loadAnnotationList);
+  $('ann-list').addEventListener('click', function(e){
+    var btn = e.target && e.target.classList && e.target.classList.contains('ann-del') ? e.target : null;
+    if (!btn) return;
+    btn.disabled = true;
+    var msg = $('ann-msg');
+    postJson('/api/glasses/' + SID + '/annotate_delete', {t: tStamp(), id: Number(btn.getAttribute('data-id'))})
+      .then(function(res){
+        if (msg) msg.textContent = (res.data && (res.data.error || res.data.message)) || (res.ok ? '已撤销' : '失败');
+        loadAnnotationList();
+        if (res.ok && res.data && res.data.view) render(res.data.view);
+      }).catch(function(){ btn.disabled = false; if (msg) msg.textContent = '网络错误'; });
+  });
 
   function render(data){
     lastView = data;
@@ -1229,6 +1382,11 @@ body.clean .hud-bottom{left:16px;right:16px}
       lastToast = latest;
       toast.textContent = '最新：' + latest;
     }
+    if (learnMode) {
+      var tipEl = $('learn-tip');
+      var nAnn = Number(data.annotations_total || 0);
+      if (tipEl) tipEl.textContent = '学习模式：拖拽画框标注漏掉/框错的牌，点框可纠正' + (nAnn ? '（已教 ' + nAnn + ' 张）' : '');
+    }
     renderLearnBoxes(data);
     maybeLearnPause(data);
   }
@@ -1270,6 +1428,7 @@ body.clean .hud-bottom{left:16px;right:16px}
       if (drawer && !drawer.classList.contains('hidden')) {
         renderTableCorrections();
         renderQuickEventList(result.data.view.records || []);
+        if (currentTab === 'correct'){ loadCorrectionList(); loadAnnotationList(); }
       }
       poll();   // 暂停时不会自动轮询：立刻按当前画面时间再取一次，保证视图与画面一致
     } else if (el) {
@@ -1605,7 +1764,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     if (btnCorr) btnCorr.classList.toggle('active', currentTab === 'correct');
     if (paneMark) paneMark.classList.toggle('hidden', currentTab !== 'mark');
     if (paneCorr) paneCorr.classList.toggle('hidden', currentTab !== 'correct');
-    if (currentTab === 'correct') loadCorrectionList();
+    if (currentTab === 'correct'){ loadCorrectionList(); loadAnnotationList(); }
   }
 
   function openEntry(){

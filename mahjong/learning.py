@@ -28,6 +28,7 @@
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 import hashlib
 import json
@@ -39,7 +40,7 @@ import uuid
 from contextlib import closing
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Mapping, Optional, Sequence
+from typing import Any, Callable, Mapping, Optional, Sequence
 
 import numpy as np
 
@@ -71,6 +72,17 @@ NON_TILE_SIZE = 64                  # 描述子输入边长
 NON_TILE_MIN_SCORE = 0.75           # 同一视频：与用户忽略过的东西有多像就自动忽略
 NON_TILE_MIN_SCORE_OTHER = 0.85     # 其他视频的忽略记录：更严
 NON_TILE_LABEL = "非牌"             # 忽略误检时保存的裁剪图文件名后缀
+MOVED_NOTE = "移动后纠正"           # 轨迹被推走/碰撞后记下的纠正：回放时不能按旧 bbox 套用
+
+# 手动框选标注（annotations）：用分类模型的概率特征做相似度匹配（替代已停用的 40×40 模板）
+ANNOTATION_CONTEXTS = ("normal", "collision", "tilted", "occluded")
+ANNOTATION_CONTEXT_LABELS = {
+    "normal": "正常", "collision": "碰撞后", "tilted": "斜牌", "occluded": "被遮挡",
+}
+ANNOTATION_MIN_SCORE = 0.90         # 同一视频：与“我教过的牌”有多像就按教的牌名显示
+ANNOTATION_MIN_SCORE_OTHER = 0.95   # 其他视频的标注：更严
+ANNOTATION_MIN_SCORE_NONTILE = NON_TILE_MIN_SCORE
+ANNOTATION_MIN_SCORE_NONTILE_OTHER = NON_TILE_MIN_SCORE_OTHER
 
 _SCHEMA = (
     """
@@ -140,6 +152,23 @@ _SCHEMA = (
     )
     """,
     """
+    CREATE TABLE IF NOT EXISTS annotations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at TEXT NOT NULL,
+        video_key TEXT NOT NULL,
+        video_name TEXT NOT NULL DEFAULT '',
+        t REAL NOT NULL,
+        bbox TEXT NOT NULL DEFAULT '',
+        tile TEXT NOT NULL DEFAULT '',
+        zone TEXT NOT NULL DEFAULT '',
+        kind TEXT NOT NULL DEFAULT 'tile',
+        crop_path TEXT NOT NULL DEFAULT '',
+        context TEXT NOT NULL DEFAULT 'normal',
+        note TEXT NOT NULL DEFAULT '',
+        version INTEGER NOT NULL DEFAULT 2
+    )
+    """,
+    """
     CREATE TABLE IF NOT EXISTS meta (
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL DEFAULT ''
@@ -149,6 +178,7 @@ _SCHEMA = (
     "CREATE INDEX IF NOT EXISTS idx_marks_video_t ON marks(video_key, t)",
     "CREATE INDEX IF NOT EXISTS idx_events_video_t ON recognition_events(video_key, t)",
     "CREATE INDEX IF NOT EXISTS idx_hand_video_t ON hand_snapshots(video_key, t)",
+    "CREATE INDEX IF NOT EXISTS idx_annot_video_t ON annotations(video_key, t)",
 )
 
 
@@ -411,12 +441,13 @@ def record_table_correction(
             zone = str(item.get("zone") or prev_zone)
             delete = bool(item.get("delete"))
             tile = "" if delete else str(item.get("tile") or "")
+            moved = bool(item.get("moved"))
             if delete:
                 kind, corrected, note = "table_hide", "", "忽略误检"
             else:
                 if not tile or (tile == pred and zone == prev_zone):
                     continue
-                kind, corrected, note = "table", tile, "桌面牌纠正"
+                kind, corrected, note = "table", tile, (MOVED_NOTE if moved else "桌面牌纠正")
             crop_path = ""
             # 改牌名 → 正样本；忽略误检 → 负样本（以后长得像的东西自动忽略）
             if (delete or tile != pred) and frame is not None and box is not None:
@@ -637,14 +668,21 @@ def lookup_track_fix(
     first_box: Any,
     learning_dir: Optional[str | Path] = None,
     time_tol: float = 10.0,
+    *,
+    tile: Optional[str] = None,
+    size: Optional[Sequence[float]] = None,
+    by: str = "box",
 ) -> Optional[dict[str, Any]]:
-    """按“首次出现时间 + 位置”查本视频已保存的桌面牌纠正，用于回放/跳转后恢复轨迹级纠正。
+    """查本视频已保存的桌面牌纠正，用于回放/跳转后恢复轨迹级纠正。
 
-    改名/改归属只匹配首次出现前后 ``time_tol`` 秒内、位置几乎重合的记录：纠正记录的 ``t`` 是用户
-    点击的时间，通常紧跟在牌出现之后；放宽会把另一张牌的纠正误套到新牌上。
+    ``by="box"``（默认）：按“首次出现时间 + 位置”匹配。改名/改归属只匹配首次出现前后
+    ``time_tol`` 秒内、位置几乎重合的记录；**发生过移动/碰撞后记下的纠正（note=移动后纠正）
+    不参与 bbox 匹配**，避免旧 bbox 记录套到移动后的别的牌上。
 
-    “不是牌”（``table_hide``）的结论例外，按位置长期有效、不看时间：筹码堆、骰子盘整局都在原地，
-    用户点过一次忽略，之后每次被重新检测到（回放、跳转、重开视频）都要继续忽略，不用反复点。
+    ``by="tile"``：按“牌名 + 尺寸 + 首次时间”匹配（用于被推走/碰撞过的轨迹，位置已经变了）。
+    ``tile`` 是当前轨迹的牌名，``size`` 是框的 [宽, 高]；尺寸相差太大不算同一张牌。
+
+    “不是牌”（``table_hide``）的结论例外，按位置长期有效、不看时间（``by="box"`` 时）。
     """
     ldir = resolve_dir(learning_dir)
     db = ldir / DB_NAME
@@ -654,12 +692,53 @@ def lookup_track_fix(
     if box is None:
         return None
     vkey = video_key(video_path)
+    if str(by) == "tile":
+        want = str(tile or "")
+        if not want:
+            return None
+        bw0, bh0 = max(1.0, box[2] - box[0]), max(1.0, box[3] - box[1])
+        if size is not None and len(size) >= 2:
+            try:
+                bw0, bh0 = max(1.0, float(size[0])), max(1.0, float(size[1]))
+            except (TypeError, ValueError):
+                bw0, bh0 = max(1.0, box[2] - box[0]), max(1.0, box[3] - box[1])
+        try:
+            with closing(connect(db)) as conn:
+                rows = conn.execute(
+                    "SELECT id, t, kind, zone, bbox, predicted, corrected FROM corrections"
+                    " WHERE video_key = ? AND kind = 'table' AND version >= ?"
+                    " AND (corrected = ? OR predicted = ?)"
+                    " AND t BETWEEN ? AND ? ORDER BY id DESC",
+                    (vkey, LEARNING_VERSION, want, want,
+                     float(first_t) - float(time_tol), float(first_t) + float(time_tol)),
+                ).fetchall()
+        except Exception:
+            return None
+        best: Optional[sqlite3.Row] = None
+        best_d = 1e9
+        for r in rows:
+            rb = _parse_box(r["bbox"])
+            if rb is not None:
+                rw, rh = max(1.0, rb[2] - rb[0]), max(1.0, rb[3] - rb[1])
+                if abs(rw - bw0) / max(rw, bw0) > 0.6 or abs(rh - bh0) / max(rh, bh0) > 0.6:
+                    continue   # 尺寸差太多：不是同一张牌的标注
+            d = abs(float(r["t"]) - float(first_t))
+            if d < best_d:
+                best, best_d = r, d
+        if best is None:
+            return None
+        return {
+            "id": int(best["id"]),
+            "tile": str(best["corrected"] or ""),
+            "zone": str(best["zone"] or ""),
+            "hide": False,
+        }
     bcx, bcy = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
     bw, bh = max(1.0, box[2] - box[0]), max(1.0, box[3] - box[1])
     try:
         with closing(connect(db)) as conn:
             rows = conn.execute(
-                "SELECT id, t, kind, zone, bbox, corrected FROM corrections"
+                "SELECT id, t, kind, zone, bbox, corrected, note FROM corrections"
                 " WHERE video_key = ? AND kind IN ('table','table_hide') AND version >= ?"
                 " AND (t BETWEEN ? AND ? OR kind = 'table_hide')"
                 " ORDER BY id DESC",
@@ -674,6 +753,8 @@ def lookup_track_fix(
         if rb is None:
             continue
         rcx, rcy = (rb[0] + rb[2]) / 2.0, (rb[1] + rb[3]) / 2.0
+        if r["kind"] == "table" and MOVED_NOTE in str(r["note"] or ""):
+            continue   # 移动/碰撞后记下的纠正：位置已经变了，不能再按旧 bbox 匹配
         if abs(rcx - bcx) <= 0.6 * bw and abs(rcy - bcy) <= 0.6 * bh and abs(float(r["t"]) - float(first_t)) <= float(time_tol):
             dist = abs(rcx - bcx) / bw + abs(rcy - bcy) / bh + abs(float(r["t"]) - float(first_t)) * 0.01
         elif r["kind"] == "table_hide" and _iou(box, rb) >= 0.5:
@@ -1102,7 +1183,8 @@ def learning_summary(
     ldir = resolve_dir(learning_dir)
     db = ldir / DB_NAME
     if not db.exists():
-        return {"corrections": 0, "samples": 0, "marks": 0, "legacy_corrections": 0, "legacy_marks": 0}
+        return {"corrections": 0, "samples": 0, "marks": 0, "legacy_corrections": 0,
+                "legacy_marks": 0, "annotations": 0}
     vkey = video_key(video_path)
     with closing(connect(db)) as conn:
         c = conn.execute(
@@ -1118,12 +1200,21 @@ def learning_summary(
             " FROM marks WHERE video_key = ?",
             (LEARNING_VERSION, LEARNING_VERSION, vkey),
         ).fetchone()
+        try:
+            a = conn.execute(
+                "SELECT COUNT(*) AS n FROM annotations WHERE video_key = ? AND version >= ?",
+                (vkey, LEARNING_VERSION),
+            ).fetchone()
+            n_annot = int(a["n"] or 0)
+        except Exception:
+            n_annot = 0
     return {
         "corrections": int(c["n"] or 0),
         "samples": int(c["s"] or 0),
         "marks": int(m["n"] or 0),
         "legacy_corrections": int(c["legacy"] or 0),
         "legacy_marks": int(m["legacy"] or 0),
+        "annotations": n_annot,
     }
 
 
@@ -1720,3 +1811,433 @@ def recognition_summary(
         "last_event_t": float(ev["t1"]) if ev["t1"] is not None else None,
         "last_hand_t": float(hs["t1"]) if hs["t1"] is not None else None,
     }
+
+
+# ---------------------------------------------------------------------------
+# 手动框选标注（annotations）：用户亲手教“这是什么牌 / 这不是牌”
+# ---------------------------------------------------------------------------
+# 与 corrections 分开：annotations 的语义是“我教的牌/情形”，不做 6 秒时间窗，
+# 按“分类模型概率特征”相似度在后续帧复核，只改牌名和“是不是牌”，不改“谁打的”。
+
+
+def record_annotation(
+    video_path: str | Path,
+    t: float,
+    bbox: Any,
+    tile: str = "",
+    zone: str = "",
+    kind: str = "tile",
+    context: str = "normal",
+    frame: Any = None,
+    learning_dir: Optional[str | Path] = None,
+    note: str = "",
+) -> dict[str, Any]:
+    """保存一条手动框选标注（正样本：牌名；负样本：不是牌），并保存裁剪图。"""
+    p = Path(video_path)
+    ldir = resolve_dir(learning_dir)
+    db = str(ldir / DB_NAME)
+    crops = ldir / "crops"
+    vkey = video_key(p)
+    box = _parse_box(bbox)
+    kind = "non_tile" if str(kind) == "non_tile" else "tile"
+    tile = "" if kind == "non_tile" else str(tile or "")
+    zone = str(zone or "")
+    if zone not in ("我", "下家", "对家", "上家"):
+        zone = ""
+    context = str(context or "normal")
+    if context not in ANNOTATION_CONTEXTS:
+        context = "normal"
+    crop_path = ""
+    if frame is not None and box is not None:
+        crop = crop_box(frame, box)
+        crop_path = _save_crop(crops, vkey, t, tile or NON_TILE_LABEL, crop)
+    with closing(connect(db)) as conn:
+        cur = conn.execute(
+            "INSERT INTO annotations (created_at, video_key, video_name, t, bbox, tile, zone, kind,"
+            " crop_path, context, note, version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            (_now(), vkey, p.name, float(t),
+             json.dumps(box, ensure_ascii=False) if box else "",
+             tile, zone, kind, crop_path, context, str(note or ""), LEARNING_VERSION),
+        )
+        conn.commit()
+        ann_id = int(cur.lastrowid) if cur.lastrowid is not None else 0
+    return {"id": ann_id, "crop_path": crop_path, "video_key": vkey, "tile": tile,
+            "zone": zone, "kind": kind, "context": context}
+
+
+def list_annotations(
+    video_path: str | Path,
+    learning_dir: Optional[str | Path] = None,
+    *,
+    kind: Optional[str] = None,
+    context: Optional[str] = None,
+) -> list[dict[str, Any]]:
+    """列出本视频的手动框选标注（新的在前），供 HUD 展示/逐条撤销。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return []
+    vkey = video_key(video_path)
+    sql = ("SELECT id, created_at, t, bbox, tile, zone, kind, crop_path, context, note"
+           " FROM annotations WHERE video_key = ? AND version >= ?")
+    args: list[Any] = [vkey, LEARNING_VERSION]
+    if kind:
+        sql += " AND kind = ?"
+        args.append(str(kind))
+    if context:
+        sql += " AND context = ?"
+        args.append(str(context))
+    sql += " ORDER BY t DESC, id DESC"
+    try:
+        with closing(connect(db)) as conn:
+            rows = conn.execute(sql, tuple(args)).fetchall()
+    except Exception:
+        return []
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        out.append({
+            "id": int(r["id"]), "t": float(r["t"] or 0.0), "bbox": _parse_box(r["bbox"]),
+            "tile": str(r["tile"] or ""), "zone": str(r["zone"] or ""), "kind": str(r["kind"] or "tile"),
+            "crop_path": str(r["crop_path"] or ""), "context": str(r["context"] or "normal"),
+            "context_label": ANNOTATION_CONTEXT_LABELS.get(str(r["context"] or "normal"), "正常"),
+            "note": str(r["note"] or ""), "created_at": str(r["created_at"] or ""),
+        })
+    return out
+
+
+def delete_annotation(annotation_id: int, learning_dir: Optional[str | Path] = None) -> bool:
+    """撤销一条手动标注（同时删掉它的裁剪图）；不影响其他数据。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return False
+    try:
+        with closing(connect(db)) as conn:
+            row = conn.execute(
+                "SELECT id, crop_path FROM annotations WHERE id = ?", (int(annotation_id),)
+            ).fetchone()
+            if row is None:
+                return False
+            conn.execute("DELETE FROM annotations WHERE id = ?", (int(annotation_id),))
+            conn.commit()
+        crop = str(row["crop_path"] or "")
+        if crop:
+            with contextlib.suppress(Exception):
+                Path(crop).unlink(missing_ok=True)
+        return True
+    except Exception:
+        return False
+
+
+def annotations_count(
+    video_path: Optional[str | Path] = None, learning_dir: Optional[str | Path] = None
+) -> int:
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return 0
+    try:
+        with closing(connect(db)) as conn:
+            if video_path is None:
+                row = conn.execute("SELECT COUNT(*) AS n FROM annotations WHERE version >= ?",
+                                   (LEARNING_VERSION,)).fetchone()
+            else:
+                row = conn.execute(
+                    "SELECT COUNT(*) AS n FROM annotations WHERE video_key = ? AND version >= ?",
+                    (video_key(video_path), LEARNING_VERSION),
+                ).fetchone()
+        return int(row["n"] or 0)
+    except Exception:
+        return 0
+
+
+def _default_annotation_embedding(crop: Any) -> Optional[np.ndarray]:
+    """没有分类模型时的兜底特征：24×24 颜色布局（去均值归一化）+ 8×8 梯度方向直方图，L2 归一化。"""
+    if crop is None or cv2 is None or getattr(crop, "size", 0) == 0:
+        return None
+    try:
+        img = cv2.resize(crop, (24, 24), interpolation=cv2.INTER_AREA)
+        arr = img[:, :, ::-1].astype(np.float32) / 255.0
+        arr = arr - arr.mean(axis=(0, 1), keepdims=True)
+        arr = arr / (arr.std(axis=(0, 1), keepdims=True) + 1e-3)
+        color = arr.reshape(-1)
+        color = color / (float(np.linalg.norm(color)) + 1e-6)
+        shape = appearance_descriptor(crop)
+        if shape is None:
+            return color.astype(np.float32)
+        vec = np.concatenate([color, shape.astype(np.float32)])
+        n = float(np.linalg.norm(vec))
+        return (vec / n).astype(np.float32) if n > 0 else None
+    except Exception:
+        return None
+
+
+class AnnotationLearner:
+    """“我手动框、系统学”：用分类模型概率特征（或兜底特征）比对用户教过的牌/非牌。"""
+
+    def __init__(
+        self,
+        learning_dir: Optional[str | Path] = None,
+        embed_fn: Optional[Callable[[Any], Optional[np.ndarray]]] = None,
+        min_score: Optional[float] = None,
+        other_min_score: Optional[float] = None,
+    ) -> None:
+        self.learning_dir = resolve_dir(learning_dir)
+        self.db_path = self.learning_dir / DB_NAME
+        self.embed_fn = embed_fn
+        self.min_score = float(ANNOTATION_MIN_SCORE if min_score is None else min_score)
+        self.other_min_score = float(ANNOTATION_MIN_SCORE_OTHER if other_min_score is None else other_min_score)
+        self._lock = threading.Lock()
+        self._sig: Optional[tuple[int, int, int]] = None
+        self._items: list[dict[str, Any]] = []
+
+    def _signature(self) -> tuple[int, int, int]:
+        if not self.db_path.exists():
+            return (0, 0, 0)
+        try:
+            with closing(connect(self.db_path)) as conn:
+                row = conn.execute(
+                    "SELECT COUNT(*) AS n, COALESCE(MAX(id), 0) AS mx FROM annotations WHERE version >= ?",
+                    (LEARNING_VERSION,),
+                ).fetchone()
+            return (int(row["n"]), int(row["mx"]), int(self.db_path.stat().st_mtime))
+        except Exception:
+            return (0, 0, 0)
+
+    def _vector(self, crop: Any) -> Optional[np.ndarray]:
+        if crop is None:
+            return None
+        if self.embed_fn is not None:
+            try:
+                vec = self.embed_fn(crop)
+            except Exception:
+                vec = None
+            if vec is not None:
+                v = np.asarray(vec, dtype=np.float32).reshape(-1)
+                n = float(np.linalg.norm(v))
+                if n > 1e-6:
+                    return v / n
+        return _default_annotation_embedding(crop)
+
+    def _ensure_loaded(self) -> None:
+        sig = self._signature()
+        with self._lock:
+            if sig == self._sig:
+                return
+        items: list[dict[str, Any]] = []
+        if sig[0] and cv2 is not None:
+            try:
+                with closing(connect(self.db_path)) as conn:
+                    rows = conn.execute(
+                        "SELECT id, video_key, t, bbox, tile, zone, kind, crop_path, context"
+                        " FROM annotations WHERE version >= ? ORDER BY id",
+                        (LEARNING_VERSION,),
+                    ).fetchall()
+            except Exception:
+                rows = []
+            for r in rows:
+                path = Path(str(r["crop_path"] or ""))
+                if not path.exists():
+                    continue
+                try:
+                    buf = np.fromfile(str(path), dtype=np.uint8)
+                    crop = cv2.imdecode(buf, cv2.IMREAD_COLOR)
+                except Exception:
+                    crop = None
+                if crop is None:
+                    continue
+                kind = str(r["kind"] or "tile")
+                vec = appearance_descriptor(crop) if kind == "non_tile" else self._vector(crop)
+                if vec is None:
+                    continue
+                items.append({
+                    "id": int(r["id"]), "video_key": str(r["video_key"] or ""), "t": float(r["t"] or 0.0),
+                    "bbox": _parse_box(r["bbox"]), "label": str(r["tile"] or ""), "zone": str(r["zone"] or ""),
+                    "kind": kind, "context": str(r["context"] or "normal"), "vec": vec,
+                })
+        with self._lock:
+            self._items = items
+            self._sig = sig
+
+    def count(self, kind: Optional[str] = None) -> int:
+        self._ensure_loaded()
+        with self._lock:
+            if kind is None:
+                return len(self._items)
+            return sum(1 for e in self._items if e["kind"] == kind)
+
+    def near_annotation(self, box: Any, video_key: Optional[str] = None, dist: float = 1.5) -> bool:
+        """框附近（≤dist 张牌）有没有本视频教过的标注位置（决定要不要做样本复核）。"""
+        self._ensure_loaded()
+        b = _parse_box(box)
+        if b is None:
+            return False
+        with self._lock:
+            items = list(self._items)
+        for e in items:
+            if video_key and e["video_key"] and e["video_key"] != video_key:
+                continue
+            eb = e.get("bbox")
+            if eb is None:
+                continue
+            if _tile_distance(b, eb) <= dist:
+                return True
+        return False
+
+    def match(
+        self,
+        crop: Any,
+        video_key: Optional[str] = None,
+        *,
+        kind: str = "tile",
+        allowed: Optional[set[str]] = None,
+        context: Optional[str] = None,
+        min_score: Optional[float] = None,
+        other_min_score: Optional[float] = None,
+    ) -> Optional[dict[str, Any]]:
+        """返回最相似的一条标注 ``{id, label, score, context, same_video, kind}``；不够像返回 None。"""
+        self._ensure_loaded()
+        with self._lock:
+            items = [e for e in self._items if e["kind"] == kind]
+        if not items or crop is None or cv2 is None:
+            return None
+        if kind == "non_tile":
+            vec = appearance_descriptor(crop)
+            base_same = ANNOTATION_MIN_SCORE_NONTILE if min_score is None else float(min_score)
+            base_other = ANNOTATION_MIN_SCORE_NONTILE_OTHER if other_min_score is None else float(other_min_score)
+        else:
+            vec = self._vector(crop)
+            base_same = self.min_score if min_score is None else float(min_score)
+            base_other = self.other_min_score if other_min_score is None else float(other_min_score)
+        if vec is None:
+            return None
+        best: Optional[dict[str, Any]] = None
+        best_score = -2.0
+        for e in items:
+            if kind == "tile":
+                label = str(e["label"] or "")
+                if not label or (allowed is not None and label not in allowed):
+                    continue
+            score = float(np.dot(vec, e["vec"]))
+            if context and e["context"] == context:
+                score += 0.02   # 同情形（碰撞后/斜牌/被遮挡）的样本优先一点
+            if score > best_score:
+                best, best_score = e, score
+        if best is None:
+            return None
+        same_video = bool(video_key) and best["video_key"] == str(video_key)
+        threshold = base_same if same_video else base_other
+        if best_score < threshold:
+            return None
+        return {
+            "id": best["id"], "label": best["label"], "score": round(best_score, 4),
+            "context": best["context"], "same_video": same_video, "kind": kind,
+        }
+
+
+def _tile_distance(a: Sequence[float], b: Sequence[float]) -> float:
+    acx, acy = (a[0] + a[2]) / 2.0, (a[1] + a[3]) / 2.0
+    bcx, bcy = (b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0
+    aw, ah = max(1.0, a[2] - a[0]), max(1.0, a[3] - a[1])
+    bw, bh = max(1.0, b[2] - b[0]), max(1.0, b[3] - b[1])
+    return max(abs(acx - bcx) / max(aw, bw), abs(acy - bcy) / max(ah, bh))
+
+
+def apply_annotation_overrides(
+    result: dict[str, Any],
+    frame: Any,
+    video_path: str | Path,
+    rules: Optional[Mapping[str, Any]] = None,
+    learning_dir: Optional[str | Path] = None,
+    learner: Optional[AnnotationLearner] = None,
+    embed_fn: Optional[Callable[[Any], Optional[np.ndarray]]] = None,
+    min_conf: float = 0.55,
+    boxes: Optional[Sequence[Sequence[float]]] = None,
+    collision_boxes: Optional[Sequence[Sequence[float]]] = None,
+) -> int:
+    """用“我教过的牌”复核一帧的桌面牌行（原地修改 ``result["table"]``），返回改写的行数。
+
+    只复核需要看的行：置信度低、碰撞区/待确认、或者位置就在教过的样本附近；命中就改牌名并注明
+    ``learned_source="annotation"``（HUD 显示“按你教过的样本”）。样本只改牌名和“是不是牌”，
+    不改“谁打的”。``boxes`` 给定时只复核这些框；``collision_boxes`` 给出碰撞区里轨迹的框，
+    这些行优先用“碰撞后”样本复核。
+    """
+    if not isinstance(result, dict) or frame is None:
+        return 0
+    rows = result.get("table") or []
+    if not rows:
+        return 0
+    learner = learner or AnnotationLearner(learning_dir, embed_fn=embed_fn)
+    if learner.count() == 0:
+        return 0
+    allowed: Optional[set[str]] = None
+    if rules is not None:
+        with contextlib.suppress(Exception):
+            from .rules import get_tile_spec
+
+            allowed = set(get_tile_spec(rules).tiles)
+    vkey = video_key(video_path)
+    changed = 0
+    box_filter: Optional[list[list[float]]] = None
+    if boxes:
+        box_filter = [b for b in (_parse_box(x) for x in boxes) if b is not None]
+    coll_boxes: list[list[float]] = []
+    if collision_boxes:
+        coll_boxes = [b for b in (_parse_box(x) for x in collision_boxes) if b is not None]
+
+    def _in_filter(box: Any) -> bool:
+        if box_filter is None:
+            return True
+        b = _parse_box(box)
+        if b is None:
+            return False
+        return any(_tile_distance(b, f) <= 0.6 for f in box_filter)
+
+    def _in_collision(box: Any) -> bool:
+        b = _parse_box(box)
+        if b is None:
+            return False
+        return any(_tile_distance(b, f) <= 0.6 for f in coll_boxes)
+
+    for row in rows:
+        if not isinstance(row, Mapping) or row.get("learned"):
+            continue
+        box = row.get("box")
+        if not _in_filter(box):
+            continue
+        collision = bool(row.get("collision") or row.get("zone_uncertain") or _in_collision(box))
+        low_conf = float(row.get("conf") or 0.0) < min_conf
+        near = learner.near_annotation(box, vkey)
+        if not (collision or low_conf or near):
+            continue
+        crop = crop_box(frame, box)
+        if crop is None:
+            continue
+        context = "collision" if collision else None
+        # 先看是不是教过的“不是牌”
+        nt = learner.match(crop, vkey, kind="non_tile")
+        if nt is not None:
+            row["non_tile"] = True
+            row["non_tile_score"] = nt["score"]
+            row["non_tile_from"] = nt["id"]
+            row["learned"] = True
+            row["learned_source"] = "annotation"
+            row["learned_note"] = "按你教过的样本（不是牌）"
+            changed += 1
+            continue
+        m = learner.match(crop, vkey, kind="tile", allowed=allowed, context=context)
+        if m is None:
+            continue
+        new_tile = str(m["label"] or "")
+        if not new_tile or new_tile == str(row.get("tile") or ""):
+            continue
+        row["model_tile"] = str(row.get("tile") or "")
+        row["tile"] = new_tile
+        row["learned"] = True
+        row["learned_source"] = "annotation"
+        row["learned_note"] = "按你教过的样本"
+        changed += 1
+    if changed:
+        result["learned_applied"] = int(result.get("learned_applied") or 0) + changed
+        result["learned_annotation"] = int(result.get("learned_annotation") or 0) + changed
+    return changed

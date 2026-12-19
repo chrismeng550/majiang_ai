@@ -45,10 +45,14 @@ from .glasses import (
 )
 from .glasses_page import render_glasses_page, render_landing_page
 from .learning import (
+    AnnotationLearner,
     add_mark,
+    annotations_count,
+    apply_annotation_overrides,
     apply_corrections_to_auto,
     clear_corrections,
     clear_recognition_data,
+    delete_annotation,
     delete_correction,
     delete_mark,
     delete_recognition_event,
@@ -56,12 +60,14 @@ from .learning import (
     latest_hand_snapshot,
     learning_summary,
     legacy_summary,
+    list_annotations,
     list_corrections,
     list_recognition_events,
     load_mark_events,
     lookup_track_fix,
     mark_non_tile_rows,
     purge_legacy,
+    record_annotation,
     record_hand_correction,
     record_table_correction,
     recognition_summary,
@@ -79,7 +85,7 @@ from .live import (
 )
 from .live_page import render_live_page
 from .rules import get_tile_spec
-from .table_memory import HandLock, HandStabilizer, TableMemory, _small_gray, estimate_motion
+from .table_memory import HandLock, HandStabilizer, TableMemory, _small_gray, estimate_motion, warp_box
 from .table_regions import (
     RegionLock,
     build_region_lock,
@@ -193,6 +199,7 @@ class LiveSessionRecord:
     legacy_learning: dict = field(default_factory=dict)
     auto_ignore: bool = True   # 自动忽略与用户之前忽略过的误检长得像的检测
     marks: tuple = ()          # 用户标记的出牌 (event_id, 玩家, 牌名, 时间)，牌桌记忆按它对齐轮转
+    annotation_learner: Any = None   # “我手动框、系统学”的样本匹配器（annotations 表）
 
     @property
     def is_simulated(self) -> bool:
@@ -374,6 +381,26 @@ def table_marks(record: "LiveSessionRecord") -> tuple:
         ):
             out.append((str(e.event_id), str(e.player), str(e.tile), float(e.timestamp)))
     return tuple(out)
+
+
+def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
+    """取会话的牌桌记忆；没有就按当前玩法建一份（自动识别关闭时手动标注/纠正也要能落到记忆里）。"""
+    memory = getattr(record, "table_memory", None)
+    if memory is not None:
+        return memory
+    rules0 = record.doc.effective_rules()
+    spec0 = get_tile_spec(rules0)
+    copies = {str(tile): int(spec0.copies.get(tile, 4)) for tile in spec0.tiles}
+    turn_order = tuple(rules0.get("turn_order") or ("我", "下家", "对家", "上家"))
+    setup = getattr(record.doc, "setup", None) or {}
+    dealer = str(setup.get("dealer") or turn_order[0])
+
+    def _lookup(first_t: float, box: Any, **kw: Any) -> Optional[dict[str, Any]]:
+        return lookup_track_fix(record.video_path, first_t, box, record.learning_dir, **kw)
+
+    memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup)
+    record.table_memory = memory
+    return memory
 
 
 def _sync_marks(record: "LiveSessionRecord") -> None:
@@ -577,18 +604,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     reader = None
 
     rules0 = record.doc.effective_rules()
-    spec0 = get_tile_spec(rules0)
-    copies = {str(tile): int(spec0.copies.get(tile, 4)) for tile in spec0.tiles}
     turn_order = tuple(rules0.get("turn_order") or ("我", "下家", "对家", "上家"))
     setup = getattr(record.doc, "setup", None) or {}
     dealer = str(setup.get("dealer") or turn_order[0])
 
-    def _lookup(first_t: float, box: Any) -> Optional[dict[str, Any]]:
-        return lookup_track_fix(record.video_path, first_t, box, record.learning_dir)
-
-    memory = TableMemory(
-        copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
-    )
+    memory = _ensure_table_memory(record)
     record.table_memory = memory
     _sync_marks(record)   # 开会话时回放进来的历史标记：能对上桌上已有的牌就绑上
     hand_stab = HandStabilizer()
@@ -600,6 +620,18 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     region_lock: Optional[RegionLock] = load_region_lock(record.video_path, record.learning_dir)
     record.region_lock = region_lock
     learner = TileLearner(record.learning_dir)   # 用户忽略过的误检外观（负样本）
+
+    def _embed(crop: Any) -> Any:
+        fn = getattr(engine, "embed_crop", None)
+        if fn is None:
+            return None
+        try:
+            return fn(crop)
+        except Exception:
+            return None
+
+    ann_learner = AnnotationLearner(record.learning_dir, embed_fn=_embed)   # “我教过的牌”样本
+    record.annotation_learner = ann_learner
     prev_gray: Any = None
     recent_frames: deque = deque(maxlen=10)      # 最近 2~3 秒的小图，用于判断手从哪一侧伸进来
     saved_keys: set[tuple] = set()
@@ -698,6 +730,19 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             # 与用户之前忽略过的误检（筹码堆、牌背…）长得像的检测直接标成 non_tile，不进牌桌记忆
             with contextlib.suppress(Exception):
                 mark_non_tile_rows(res, frame, record.video_path, learner=learner)
+        # “我手动框、系统学”：对低置信度 / 碰撞区 / 教过的位置附近的桌面行用样本复核（只改牌名，不改归属）
+        with contextlib.suppress(Exception):
+            coll_boxes: list[list[float]] = []
+            if memory is not None:
+                for row in memory.rows():
+                    if not row.get("collision") or not row.get("box"):
+                        continue
+                    box = warp_box(row["box"], motion) if motion is not None else None
+                    coll_boxes.append(box or list(row["box"]))
+            apply_annotation_overrides(
+                res, frame, record.video_path, rules, learner=ann_learner,
+                collision_boxes=coll_boxes,
+            )
 
         # 3) 区域提示：把固定画面比例的区域猜测换成锁定的牌桌区域
         if region_lock is not None:
@@ -893,7 +938,28 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             last_fast = fast
             last_t_seen = t
             _store(res, bucket, fast, t=t)
-            probes_left = 0 if fast else 2
+            did_dense = False
+            if memory.last_change and not fast and not record.auto_stop.is_set():
+                # 有轨迹消失 / 新框出现 / 被推走 / 碰撞：这一秒内再补 1~2 帧（约 0.3 秒间隔）拍下滑动过程，
+                # 用来验证“身份转移”（同一张牌被推走）而不是把一次出牌拆成“消失 + 新牌”。
+                extra = 0
+                for k in (0.3, 0.6):
+                    tt = round(t + k, 3)
+                    if extra >= 2 or int(tt) != bucket or tt >= record.end_time:
+                        continue
+                    try:
+                        f2 = reader.read_at(tt)
+                    except Exception:
+                        f2 = None
+                    if f2 is None:
+                        break
+                    r2 = _run(f2, tt, rules, False)
+                    last_t_seen = tt
+                    extra += 1
+                    did_dense = True
+                    _store(r2, bucket, False, t=t)
+            # 已经补过加密帧的秒不再回看 t±0.35s（那会回到过去的时间，触发整桌重置）
+            probes_left = 0 if (fast or did_dense) else 2
     except Exception as exc:  # pragma: no cover - 取决于视频/模型
         record.auto_status = "error"
         record.auto_error = str(exc)
@@ -1282,6 +1348,18 @@ def _make_handler(server: LiveServer):
                             ),
                         })
                     return
+                if len(parts) >= 4 and parts[3] == "annotations":
+                    record = server.get_session(parts[2])
+                    if record is None:
+                        self._send_json({"error": "会话不存在"}, status=404)
+                    else:
+                        self._send_json({
+                            "ok": True,
+                            "annotations": list_annotations(
+                                record.video_path, learning_dir=record.learning_dir
+                            ),
+                        })
+                    return
                 self._serve_glasses_api(parts[2], qs)
                 return
             if parts[0] == "live" and len(parts) >= 2:
@@ -1393,7 +1471,7 @@ def _make_handler(server: LiveServer):
                     auto["hand"] = []
                     auto["hand_conf"] = 0.0
                 status = "saved"
-            elif record.auto_enabled:
+            elif record.auto_enabled or isinstance(res, dict):
                 stale_s = abs(float(t) - float(res.get("t", -99.0))) if res is not None else 99.0
                 if res is not None and stale_s <= AUTO_STALE_TOL:
                     auto = res
@@ -1428,6 +1506,7 @@ def _make_handler(server: LiveServer):
                         auto["learning_total"] = summary.get("corrections", 0)
                         auto["learning_samples"] = summary.get("samples", 0)
                         auto["learning_marks"] = summary.get("marks", 0)
+                        auto["annotations_total"] = summary.get("annotations", 0)
                     auto["legacy_learning"] = dict(legacy)
                     auto["saved_summary"] = dict(saved_summary)
                     auto["saved_mode_enabled"] = bool(record.saved_mode)
@@ -1458,6 +1537,8 @@ def _make_handler(server: LiveServer):
             )
             view["auto_status"] = status
             view["auto_ignore"] = bool(record.auto_ignore)   # 自动忽略开关的状态不依赖识别结果是否新鲜
+            with contextlib.suppress(Exception):
+                view["annotations_total"] = annotations_count(record.video_path, record.learning_dir)
             view["saved_mode"] = bool(use_saved)
             view["saved_mode_enabled"] = bool(record.saved_mode)
             view["saved_summary"] = dict(saved_summary)
@@ -1593,6 +1674,8 @@ def _make_handler(server: LiveServer):
                         return None
 
                     prepared: list[dict[str, Any]] = []
+                    track_rows: list[Optional[dict[str, Any]]] = []
+                    memory = record.table_memory
                     need_frame = False
                     for item in items:
                         if not isinstance(item, dict):
@@ -1617,10 +1700,14 @@ def _make_handler(server: LiveServer):
                                 raise ValueError(f"牌 {tile} 不在当前玩法牌池中")
                             if tile == pred and (not set_zone or zone == raw_zone):
                                 continue
+                        tr_now = _find_track_for_item(memory, box, tile=pred, zone=raw_zone) if memory is not None else None
                         prepared.append({
                             "box": box, "predicted": pred, "prev_zone": raw_zone,
                             "tile": tile, "zone": zone, "set_zone": set_zone, "delete": delete,
+                            # 被推走/碰撞过的轨迹：纠正记录标“移动后纠正”，回放时不再按旧 bbox 套用
+                            "moved": bool(tr_now and (tr_now.get("moved") or tr_now.get("collision"))),
                         })
+                        track_rows.append(tr_now)
                         if delete or tile != pred:
                             need_frame = True   # 改牌名存正样本；忽略误检存负样本
                     if not prepared:
@@ -1636,15 +1723,10 @@ def _make_handler(server: LiveServer):
                         )
                         # 把手动纠正落到整条牌桌轨迹上：之后同一张牌一直有效，不再“过几秒又犯”；
                         # 没有对应轨迹（已保存结果模式 / 当前帧没这张牌）时直接改/删保存的识别记录
-                        memory = record.table_memory
                         ids = list(saved.get("ids") or [])
                         for idx, item in enumerate(prepared):
                             hide = bool(item.get("delete"))
-                            tr = _find_track_for_item(
-                                memory, item.get("box"),
-                                tile=str(item.get("predicted") or ""),
-                                zone=str(item.get("prev_zone") or ""),
-                            ) if memory is not None else None
+                            tr = track_rows[idx] if idx < len(track_rows) else None
                             if tr is not None:
                                 info = memory.confirm(
                                     int(tr["track_id"]),
@@ -1717,6 +1799,73 @@ def _make_handler(server: LiveServer):
                         with contextlib.suppress(Exception):
                             record.hand_stabilizer.reset(hl.tiles)
                     message = f"本家摸牌已记入手牌锁定：{tile}（共 {len(hl.tiles)} 张）"
+                elif action == "annotate":
+                    # 学习模式手动框选：把用户框住的牌/误检落到牌桌记忆 + 写 annotations 学习库
+                    allowed_tiles = set(get_tile_spec(rules).tiles)
+                    allowed_zones = {"我", "下家", "对家", "上家"}
+                    box = _parse_box_safe(payload.get("box"))
+                    if box is None:
+                        raise ValueError("缺少有效的标注框（box 应为 [x1,y1,x2,y2]）")
+                    kind = "non_tile" if str(payload.get("kind") or "") == "non_tile" else "tile"
+                    tile = "" if kind == "non_tile" else str(payload.get("tile") or "").strip()
+                    zone = str(payload.get("zone") or "").strip()
+                    if zone and zone not in allowed_zones:
+                        raise ValueError(f"归属玩家无效：{zone}（可选：我/下家/对家/上家）")
+                    if kind == "tile" and tile not in allowed_tiles:
+                        raise ValueError(f"牌 {tile} 不在当前玩法牌池中")
+                    context = str(payload.get("context") or "normal")
+                    frame = None
+                    with contextlib.suppress(Exception):
+                        frame = read_frame_at_time(record.video_path, t)
+                    saved = record_annotation(
+                        record.video_path, t, box, tile=tile, zone=zone, kind=kind,
+                        context=context, frame=frame, learning_dir=record.learning_dir,
+                    )
+                    was_none = record.table_memory is None
+                    memory = _ensure_table_memory(record)
+                    if was_none and isinstance(record.auto_result, dict):
+                        # 自动识别还没建记忆（或会话没开自动识别）：先把当前识别行灌进记忆，
+                        # 免得同步时把 HUD 上已有的牌清空
+                        with contextlib.suppress(Exception):
+                            memory.update(
+                                float(t), record.auto_result.get("table") or [], fast=False,
+                                hand_tiles=record.auto_result.get("hand_tiles") or [],
+                            )
+                    info = None
+                    if memory is not None:
+                        info = memory.annotate_tile(
+                            float(t), box, tile=(tile or None), zone=(zone or None),
+                            hidden=(kind == "non_tile"), fix_id=saved.get("id"),
+                        )
+                        with record.auto_lock:
+                            if not isinstance(record.auto_result, dict):
+                                # 自动识别还没出结果时也要让标注当场出现在 HUD（牌桌记忆为准）
+                                record.auto_result = {
+                                    "ok": True, "t": float(t),
+                                    "status": record.auto_status or "running",
+                                    "hand_tiles": [], "hand": [], "hand_conf": 0.0,
+                                    "table": [], "table_by_zone": {}, "n_dets": 0,
+                                    "frame_w": 0, "frame_h": 0,
+                                }
+                        _sync_auto_from_memory(record)
+                    n_annot = annotations_count(record.video_path, record.learning_dir)
+                    if kind == "non_tile":
+                        message = f"已标注：不是牌（以后类似的会自动忽略），已教 {n_annot} 张"
+                    else:
+                        message = f"已标注：{tile}" + (f"（{zone} 打的）" if zone else "（归属待确认）") + f"，已教 {n_annot} 张"
+                elif action == "annotate_delete":
+                    try:
+                        aid = int(payload.get("id"))
+                    except (TypeError, ValueError):
+                        raise ValueError("缺少有效的标注 id")
+                    if not delete_annotation(aid, learning_dir=record.learning_dir):
+                        raise ValueError("未找到该标注（可能已被撤销）")
+                    memory = _ensure_table_memory(record)
+                    if memory is not None:
+                        with contextlib.suppress(Exception):
+                            memory.revert(aid)
+                            _sync_auto_from_memory(record)
+                    message = f"已撤销标注 #{aid}（恢复为自动识别）"
                 elif action == "event":
                     event = build_event_from_payload(payload, rules)
                     source = str(payload.get("source") or "manual")
