@@ -39,6 +39,8 @@ VISIBLE_ACTIONS = (
     "discard", "chi", "peng", "ming_gang", "an_gang", "bu_gang", "gang",
     "flower", "hu", "zimo", "dianpao",
 )
+MELD_ACTIONS = ("chi", "peng", "ming_gang", "an_gang", "bu_gang", "gang")
+UNKNOWN_ZONE = "待确认"   # 桌面牌还没判定是谁打的时，HUD 里显示的归属
 
 
 # ---------------------------------------------------------------------------
@@ -298,6 +300,142 @@ def _hidden_inference_block(
     }
 
 
+def find_mark_issues(events: Sequence[Event]) -> list[dict[str, Any]]:
+    """已标记的出牌里不符合麻将规则的地方（给 HUD 提醒；“删除重复标记”也用它）。
+
+    - ``duplicate``：同一个人 1 秒内记了同一张牌两次（重复点击、采纳后又手记）——``event_id`` 是
+      该删的那条（保留先记的，``prev_event_id``）；
+    - ``turn``：同一个人连着出了两张，中间没有别人出牌、也没有吃/碰/杠——麻将里不存在，
+      多半是其中一条记错了（``event_id`` 是后一条，``prev_event_id`` 是前一条）。
+    """
+    ordered = sorted(
+        (e for e in events if e.confirmed and e.action in VISIBLE_ACTIONS),
+        key=lambda e: (float(e.timestamp), int(getattr(e, "seq", 0) or 0)),
+    )
+    issues: list[dict[str, Any]] = []
+    discards: list[Event] = []
+    last: Optional[Event] = None
+    for e in ordered:
+        if e.action in ("hu", "zimo", "dianpao"):
+            last = None   # 一局结束：后面的出牌属于新一局
+            continue
+        if e.action in MELD_ACTIONS:
+            last = None   # 上一张弃牌被吃/碰/杠拿走：吃碰的人接着出牌，可以是任何人
+            continue
+        if e.action != "discard":
+            continue
+        tile = str(e.tile or "")
+        dup = next(
+            (p for p in discards
+             if p.player == e.player and str(p.tile or "") == tile
+             and float(e.timestamp) - float(p.timestamp) < 1.0),
+            None,
+        )
+        if dup is not None:
+            issues.append({
+                "type": "duplicate", "event_id": e.event_id, "prev_event_id": dup.event_id,
+                "t": round(float(e.timestamp), 3), "player": e.player, "tile": tile,
+                "text": f"{e.player} 打 {tile} 在 {float(e.timestamp):.1f}s 重复记了两次",
+            })
+        elif last is not None and last.player == e.player:
+            issues.append({
+                "type": "turn", "event_id": e.event_id, "prev_event_id": last.event_id,
+                "t": round(float(e.timestamp), 3), "player": e.player, "tile": tile,
+                "prev_tile": str(last.tile or ""), "prev_t": round(float(last.timestamp), 3),
+                "text": f"{e.player} 连着出了 {last.tile or ''} → {tile}：同一个人不能连出两张",
+            })
+        discards.append(e)
+        last = e
+    return issues
+
+
+def marks_before_deal(
+    events: Sequence[Event], turn: Optional[Mapping[str, Any]], start: float = 0.0,
+) -> list[Event]:
+    """记在发牌之前的出牌标记：发牌前不可能有人出牌，多半是旧版本自动归属出错时记下的。
+
+    只在牌桌记忆认出发牌之后才下这个结论（``turn.deal_t`` 是它认出手牌的时刻）；片段开始之前
+    留下的标记（从中间开始看）不在此列。
+    """
+    deal_t = (turn or {}).get("deal_t")
+    if deal_t is None:
+        return []
+    sticky = float((turn or {}).get("predeal_sticky") or 6.0)
+    return sorted(
+        (
+            e for e in events
+            if e.action == "discard" and float(start) <= float(e.timestamp) < float(deal_t) - sticky
+        ),
+        key=lambda e: float(e.timestamp),
+    )
+
+
+def build_rivers(
+    events: Sequence[Event],
+    auto_rows: Sequence[Mapping[str, Any]],
+    players: Sequence[str] = PLAYERS,
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    """把“用户标记的出牌”和“自动识别并判定了归属的桌面牌”合成一份牌河。
+
+    ``auto_rows`` 是牌桌记忆的行（已被标记覆盖的应事先去掉，同一张牌只算一次）。归属拿不准的
+    （``zone_uncertain`` 或还没判定）不进任何人的牌河，单独列成“待确认”，由用户点一下是谁打的。
+    返回 ``(各玩家 {"marked": [...], "auto": [...]}, 待确认列表)``。
+    """
+    empty = lambda: {"marked": [], "auto": []}   # noqa: E731
+    rivers: dict[str, dict[str, list[str]]] = {p: empty() for p in players}
+    for e in sorted(events, key=lambda e: (float(e.timestamp), int(getattr(e, "seq", 0) or 0))):
+        if e.action == "discard" and e.tile:
+            rivers.setdefault(str(e.player), empty())["marked"].append(str(e.tile))
+    pending: list[dict[str, Any]] = []
+    for r in auto_rows:
+        tile = str(r.get("tile") or "")
+        if not tile or tile == "?" or r.get("tentative"):
+            continue
+        zone = str(r.get("zone") or "")
+        if r.get("zone_uncertain") or zone not in rivers:
+            pending.append({
+                "track_id": r.get("track_id"), "tile": tile, "t": r.get("first_t"),
+                "guess": zone if r.get("zone_uncertain") else "", "box": r.get("box"),
+                "unknown": not (zone if r.get("zone_uncertain") else ""),
+                "saved_id": r.get("saved_id"),
+            })
+        else:
+            rivers[zone]["auto"].append(tile)
+    pending.sort(key=lambda p: float(p.get("t") or 0.0))
+    return rivers, pending
+
+
+def _turn_notes(turn: Any, pending: Sequence[Mapping[str, Any]]) -> list[str]:
+    """按牌桌记忆的轮转状态给用户一两句话：现在轮到谁、哪里需要他点一下。"""
+    out: list[str] = []
+    if isinstance(turn, Mapping) and turn:
+        last = turn.get("last_placed") or None
+        nxt = turn.get("next_player")
+        how = {
+            "turn": "按逆时针轮转", "hand": "本家手牌刚好少了一张", "mark": "按你的标记",
+            "user": "你确认过", "claim": "上一张被吃碰拿走，按规则猜的", "det": "按画面位置猜的",
+        }.get(str((last or {}).get("source") or ""), "")
+        if last and last.get("player"):
+            text = f"轮转：上一张 {last['player']} 打 {last.get('tile') or '?'}"
+            text += f"（{how}）" if how else ""
+            text += f"→ 之后该 {nxt} 出牌" if nxt else ""
+            out.append(text)
+        if turn.get("conflict"):
+            out.append(
+                f"有 {int(turn.get('conflict') or 0)} 张牌的归属和轮转规则冲突（同一个人连出了两张）："
+                "多半是中间有吃/碰/杠没标记，或其中一张记错了。"
+            )
+        if turn.get("chain_broken"):
+            out.append("刚撤回了一张确认后马上消失的牌（多半是误检），它后面那张的归属需要你确认。")
+    n_pending = len(pending)
+    if n_pending:
+        out.append(
+            f"有 {n_pending} 张牌还不确定是谁打的：点画面上方“待确认”里的人物按钮，"
+            "后面的牌会跟着按逆时针轮转自动归属，不用逐张点。"
+        )
+    return out
+
+
 def build_glasses_view(
     doc: Any,
     rules: Mapping[str, Any],
@@ -312,15 +450,23 @@ def build_glasses_view(
     - ``auto_result`` 为自动识别结果（vision_auto）时，本家手牌、桌面可见牌、
       记牌器、手牌分析与暗牌推断全部来自自动识别；
     - 没有自动识别结果时退回手动录入的 ``own_hand`` 与事件（真实事件同步）。
+
+    牌河与记牌 = 用户标记的出牌 + 自动识别并判定了归属的桌面牌；一张牌如果已经被标记覆盖
+    （牌桌记忆里的 ``marked``），只按标记算一次。归属拿不准的桌面牌列在 ``pending`` 里等用户点。
     """
     from .hand_analysis import analyze_hand
 
-    auto = dict(auto_result or {})
+    auto = dict(auto_result or {}) if isinstance(auto_result, Mapping) else {}
     auto_available = bool(auto.get("ok"))
     auto_hand = [str(x) for x in (auto.get("hand_tiles") or [])] if auto_available else []
     auto_hand_rows = list(auto.get("hand") or []) if auto_available else []
-    auto_table = list(auto.get("table") or []) if auto_available else []
-    auto_table_by_zone = dict(auto.get("table_by_zone") or {}) if auto_available else {}
+    auto_table_all = [r for r in (auto.get("table") or []) if isinstance(r, Mapping)] if auto_available else []
+    auto_melds = [dict(m) for m in (auto.get("melds") or []) if isinstance(m, Mapping)] if auto_available else []
+    # 副露牌（吃/碰/杠）不是打出的牌；被吃碰拿走的弃牌也不再算牌河
+    auto_table = [r for r in auto_table_all if not r.get("meld") and not r.get("claimed")]
+    turn = auto.get("turn") if isinstance(auto.get("turn"), Mapping) else {}
+    region = auto.get("region") if isinstance(auto.get("region"), Mapping) else None
+    hand_locked = bool(auto.get("hand_locked")) if auto_available else False
 
     events = visible_events_up_to(doc, t)
     manual_hand = list(own_hand or [])
@@ -331,21 +477,33 @@ def build_glasses_view(
         effective_own = manual_hand
         hand_source = "manual" if manual_hand else "none"
 
-    # 用户已按顺序标记时，牌河与记牌以标记为准（自动识别的桌面牌只作参考，不参与记牌）
-    if events:
-        counter = compute_tile_counter(rules, events, effective_own)
-        river_source = "marked"
-        extra_visible = []
-    elif auto_available:
-        extra_visible = [str(row.get("tile")) for row in auto_table if row.get("tile")]
-        counter = compute_tile_counter(rules, [], effective_own, extra_visible)
-        river_source = "auto"
+    # 牌河与记牌 = 用户标记的出牌 + 自动识别并判定了归属的桌面牌。
+    # 已被标记覆盖的桌面牌（``marked``）不重复计：标记和识别指的是同一张物理牌。
+    # 开局阶段（``predeal``：还没识别到手牌时刚冒出来的检测）先不当牌。
+    spec = get_tile_spec(rules)
+    auto_unmarked = [r for r in auto_table if not r.get("marked") and not r.get("predeal")]
+    extra_visible = [str(r.get("tile")) for r in auto_unmarked if str(r.get("tile") or "") in spec.copies]
+    # 副露牌也是桌面上可见的牌，计入“未见牌”扣除（不是打出的牌，不进牌河）
+    for meld in auto_melds:
+        for tile in (meld.get("tiles") or []):
+            if str(tile) in spec.copies:
+                extra_visible.append(str(tile))
+    rivers, pending = build_rivers(events, auto_unmarked)
+    auto_table_by_zone = {
+        zone: rivers[zone]["marked"] + rivers[zone]["auto"]
+        for zone in rivers if rivers[zone]["marked"] or rivers[zone]["auto"]
+    }
+    if pending:
+        auto_table_by_zone[UNKNOWN_ZONE] = [p["tile"] for p in pending]
+    if events or extra_visible:
+        counter = compute_tile_counter(rules, events, effective_own, extra_visible)
+        river_source = "marked" if events else "auto"
     else:
-        extra_visible = []
         counter = compute_tile_counter(rules, [], effective_own)
         river_source = "none"
     remaining = {row["tile"]: int(row["remaining"]) for row in counter}
     unseen_total = sum(remaining.values())
+    mark_issues = find_mark_issues(doc.events)
 
     marked_rivers: dict[str, dict[str, Any]] = {}
     for _p in PLAYERS:
@@ -369,7 +527,16 @@ def build_glasses_view(
     }
 
     state = analysis.get("state") or {}
-    records = list(analysis.get("records") or [])
+    records = [dict(r) for r in (analysis.get("records") or []) if isinstance(r, Mapping)]
+    # 标记里不符合规则的那几条，在记录行上标出来（HUD 画红框）
+    for iss in mark_issues:
+        for r in records:
+            if (
+                r.get("player") == iss["player"] and str(r.get("tile") or "") == iss["tile"]
+                and abs(float(r.get("timestamp") or 0.0) - float(iss["t"])) < 0.01
+            ):
+                r["issue"] = iss["type"]
+                r["issue_text"] = iss["text"]
     observer = str(state.get("observer") or PLAYERS[0])
     players = list(state.get("players") or [])
     if not records and not effective_own and not auto_table and not events:
@@ -427,14 +594,52 @@ def build_glasses_view(
             conf = float(auto.get("hand_conf") or 0.0)
             hand_from = auto.get("hand_from_t")
             extra = f"（沿用 t={float(hand_from):.1f}s 的较完整识别）" if hand_from is not None else ""
+            n_discards = sum(len(v["marked"]) + len(v["auto"]) for v in rivers.values())
             zone_counts = "、".join(
-                f"{z} {len(auto_table_by_zone.get(z) or [])} 张" for z in ("上家", "对家", "下家", "我")
-                if auto_table_by_zone.get(z)
+                f"{z} {len(rivers[z]['marked']) + len(rivers[z]['auto'])} 张"
+                for z in PLAYERS if rivers.get(z) and (rivers[z]["marked"] or rivers[z]["auto"])
             ) or "无"
+            if pending:
+                zone_counts += f"、{UNKNOWN_ZONE} {len(pending)} 张"
+            source_label = "已保存识别结果" if auto.get("saved") else "自动识别（ONNX）"
             notes.append(
-                f"自动识别（ONNX）：本家手牌 {len(effective_own)} 张（平均置信度 {conf:.2f}）{extra}；"
-                f"桌面可见牌 {len(auto_table)} 张（{zone_counts}）；未见牌 {unseen_total} 张。"
+                f"{source_label}：本家手牌 {len(effective_own)} 张（平均置信度 {conf:.2f}）{extra}；"
+                f"牌河 {n_discards} 张（{zone_counts}）；未见牌 {unseen_total} 张。"
             )
+            if auto.get("saved"):
+                notes.append(
+                    f"直接使用本视频已保存的识别记录（{int(auto.get('saved_count') or 0)} 条，归属未知 "
+                    f"{int(auto.get('saved_unknown') or 0)} 条），不再重复跑模型；"
+                    "没有保存到的时段可在【录入 / 纠错】里关闭“使用已保存的识别结果”重新识别。"
+                )
+            if hand_locked:
+                lock_t = auto.get("hand_lock_t") or hand_from
+                notes.append(
+                    f"本家手牌已锁定（t={float(lock_t or 0.0):.1f}s，{len(effective_own)} 张）："
+                    "清晰时认准一次后不再逐帧重认，之后按出牌/摸牌/吃碰杠事件更新。"
+                )
+            if region and region.get("locked"):
+                how = {"auto": "按牌墙自动", "manual": "人工标定", "fallback": "整帧兜底"}.get(
+                    str(region.get("method") or ""), str(region.get("method") or "")
+                )
+                notes.append(
+                    f"区域已锁定（{how}，按视频保存）：上=对家、左=上家、右=下家、下=我；"
+                    "镜头移动时跟随，大范围转动自动重锁。牌落在中间区域分不出是谁打的，归属看“谁的手伸进来”。"
+                )
+            if auto_melds:
+                meld_txt = "；".join(
+                    f"{m.get('player') or '?'} {m.get('action')} {' '.join(str(x) for x in (m.get('tiles') or []))}"
+                    + ("（待确认）" if m.get("uncertain") else "")
+                    for m in auto_melds[-4:]
+                )
+                notes.append(f"识别到副露（不算打出的牌）：{meld_txt}。")
+            legacy = auto.get("legacy_learning") if isinstance(auto.get("legacy_learning"), Mapping) else {}
+            legacy_n = int(legacy.get("corrections") or 0) + int(legacy.get("marks") or 0)
+            if legacy_n:
+                notes.append(
+                    f"检测到旧版学习数据 {legacy_n} 条（旧版纠正/忽略/标记）：已停用、不再自动套用，"
+                    "避免旧错误指挥当前识别；可在【录入 / 纠错】里清理旧版数据。"
+                )
             stale_s = float(auto.get("stale_s") or 0.0)
             if stale_s >= 1.5:
                 notes.append(
@@ -453,10 +658,10 @@ def build_glasses_view(
                 if ltotal:
                     parts.append(f"本视频学习库已记住 {ltotal} 条纠正")
                 notes.append("自我纠正学习：" + "、".join(parts) + "。")
-            if river_source == "marked":
+            if events:
                 notes.append(
-                    "已按你的顺序标记作为牌河与记牌依据：自动识别的桌面牌已隐藏、不参与记牌，"
-                    "避免重复/误检干扰；手牌仍由自动识别提供（可纠错并记住）。"
+                    "牌河与记牌 = 你标记的牌 + 自动识别并按轮转判定归属的牌（同一张牌只算一次）。"
+                    "改了某张牌是谁打的（或删了标记），后面的牌会按顺序自动重排，不用逐张改。"
                 )
                 for p in players:
                     if p.get("is_observer") or int(p.get("discard_count") or 0) <= 0:
@@ -468,19 +673,48 @@ def build_glasses_view(
                         f"听牌风险 {p.get('tenpai_hint', '—')}；危险牌 {danger}。"
                     )
             notes.append(
-                "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检，"
-                "区域归属为画面位置推断；可用【录入】修正或作为兜底。"
+                "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检。"
+                "桌面牌是谁打的不看画面位置，按轮转规则判定（庄家先出、逆时针，吃碰后从吃碰的人继续）；"
+                "拿不准的标“待确认”。"
             )
-            tracks = list(auto.get("table_tracks") or [])
-            if tracks:
-                locked_n = sum(1 for r in tracks if r.get("locked") and not r.get("tentative"))
-                uncertain_n = sum(
-                    1 for r in tracks if not r.get("locked") and not r.get("tentative") and not r.get("occluded")
+            notes.extend(_turn_notes(turn, pending))
+            rejected = auto.get("table_rejected") if isinstance(auto.get("table_rejected"), Mapping) else {}
+            rej_total = sum(int(v or 0) for v in rejected.values())
+            if rej_total:
+                rej_parts = "、".join(
+                    f"{label} {int(rejected.get(key) or 0)}"
+                    for key, label in (("oversize", "过大"), ("back", "牌背"), ("face", "非牌面"), ("hand", "手牌区"))
+                    if int(rejected.get(key) or 0)
                 )
+                notes.append(f"非牌面过滤：这一帧拦掉 {rej_total} 个不是牌的检测（{rej_parts}），不进牌桌。")
+            n_ignored = int(turn.get("auto_ignored") or 0)
+            if auto.get("auto_ignore", True) and n_ignored:
                 notes.append(
-                    f"牌桌记忆：已记住 {locked_n} 张桌面牌（锁定后不再重新识别、不会改牌名/改归属）"
-                    + (f"，另有 {uncertain_n} 张待确认" if uncertain_n else "")
-                    + "；新上桌的牌按轮转顺序推断是谁打的（庄家先出、逆时针），牌被吃碰杠拿走会自动换下一位。"
+                    f"自动忽略：最近有 {n_ignored} 处检测长得像你以前忽略过的东西（筹码、牌背之类），已直接忽略；"
+                    "如果误伤了真牌，可在【录入 / 纠错】里关闭“自动忽略”。"
+                )
+            n_predeal = int(turn.get("predeal") or 0)
+            if n_predeal and not turn.get("hand_seen"):
+                notes.append(
+                    f"开局阶段（还没识别到本家手牌，= 还没发牌）：桌面上的 {n_predeal} 处检测先不记牌"
+                    "（筹码、骰子盘常被误认成牌），识别到手牌后才开始按轮转自动记牌。"
+                )
+            elif n_predeal:
+                notes.append(
+                    f"开局时就在桌上的 {n_predeal} 处东西（筹码、骰子盘之类）不算牌，也不会记到任何人头上。"
+                )
+            early_marks = marks_before_deal(events, turn, float(meta.get("start_time") or 0.0))
+            if early_marks:
+                notes.append(
+                    f"有 {len(early_marks)} 条出牌标记记在发牌之前（最早 t={float(early_marks[0].timestamp):.1f}s）："
+                    "发牌前不可能有人出牌，多半是旧版本自动归属出错时记下的。"
+                    "到【录入 / 纠错】里点“清空全部标记”（改名/忽略的纠正不受影响）。"
+                )
+            n_hidden = int(turn.get("hidden_restored") or 0)
+            if n_hidden:
+                notes.append(
+                    f"已按你以前点过的“忽略”自动忽略 {n_hidden} 处误检（筹码、骰子盘之类），不用再点；"
+                    "如果误伤了真牌，到【录入 / 纠错】的“已保存的纠正记录”里撤销对应的“忽略误检”。"
                 )
             for fx in list(auto.get("auto_fixes") or [])[-2:]:
                 if isinstance(fx, dict) and fx.get("to"):
@@ -518,43 +752,41 @@ def build_glasses_view(
             notes.append(f"手牌分析：{hand_analysis.get('note')}")
         notes.append("暗牌推断为均匀先验基线（未结合出牌行为），仅作概率参考；胡牌/番种/听牌判定引擎尚未接入。")
 
-    # 对手信息：已按顺序标记时，用标记出的牌河做推演（危险牌/听牌风险/标签）；
-    # 纯自动模式才展示各区域可见牌 + 暗牌推断
-    if river_source == "marked":
+    if mark_issues:
+        dup_n = sum(1 for i in mark_issues if i["type"] == "duplicate")
+        turn_n = len(mark_issues) - dup_n
+        issue_parts = []
+        if dup_n:
+            issue_parts.append(f"{dup_n} 条重复标记")
+        if turn_n:
+            issue_parts.append(f"{turn_n} 处同一个人连出两张")
+        notes.append(
+            "⚠ 已标记的牌不符合规则：" + "、".join(issue_parts)
+            + "。到【录入 / 纠错】里删掉记错的那条（重复的可一键删除），牌河和记牌会跟着改正。"
+        )
+
+    # 对手信息：牌河（标记 + 自动识别）各出了什么；听牌风险/危险牌来自按标记的推演（有标记才有）
+    if river_source in ("marked", "auto"):
+        info_by_name = {str(p.get("name") or ""): p for p in players}
         opponents = []
-        for p in players:
-            name = p.get("name")
-            if p.get("is_observer") or name not in marked_rivers:
-                continue
-            slot = marked_rivers.get(name) or {}
-            discards = list(slot.get("discards") or [])
-            opp_inf = hidden_inference["by_player"].get(name) or {}
-            opponents.append({
-                "name": name,
-                "discard_count": len(discards),
-                "hand_count": int(p.get("hand_count") or 0),
-                "visible_tiles": discards,
-                "last_discard": discards[-1] if discards else None,
-                "danger_tiles": list(p.get("danger_tiles") or []),
-                "tenpai_hint": p.get("tenpai_hint") or "—",
-                "tags": list(p.get("tags") or []),
-                "hidden_top": list(opp_inf.get("top") or [])[:4],
-            })
-    elif auto_available:
-        opponents = []
-        for zone in ("下家", "对家", "上家"):
-            tiles = list(auto_table_by_zone.get(zone) or [])
+        for zone in (p for p in PLAYERS if p != observer):
+            riv = rivers.get(zone) or {"marked": [], "auto": []}
+            tiles = riv["marked"] + riv["auto"]
+            info = info_by_name.get(zone) or {}
             opp_inf = hidden_inference["by_player"].get(zone) or {}
             opponents.append({
                 "name": zone,
                 "discard_count": len(tiles),
-                "hand_count": 13,
+                "marked_count": len(riv["marked"]),
+                "auto_count": len(riv["auto"]),
+                "hand_count": int(info.get("hand_count") or 13),
                 "visible_tiles": tiles,
                 "last_discard": tiles[-1] if tiles else None,
-                "danger_tiles": [],
-                "tenpai_hint": "自动识别中",
-                "tags": [],
+                "danger_tiles": list(info.get("danger_tiles") or []),
+                "tenpai_hint": info.get("tenpai_hint") or "—",
+                "tags": list(info.get("tags") or []),
                 "hidden_top": list(opp_inf.get("top") or [])[:4],
+                "inferred": bool(info),
             })
     else:
         opponents = [
@@ -602,8 +834,14 @@ def build_glasses_view(
             "learning_total": int(auto.get("learning_total") or 0),
             "learning_samples": int(auto.get("learning_samples") or 0),
             "hand_source": hand_source,
+            "saved": bool(auto.get("saved")),
+            "saved_count": int(auto.get("saved_count") or 0),
+            "hand_locked": hand_locked,
+            "region_locked": bool(region and region.get("locked")),
             "label": (
-                "自动识别 · 本地 ONNX 视觉模型（本家手牌 + 桌面可见牌）"
+                "已保存识别结果 · 直接回放（不再实时识别）"
+                if auto.get("saved")
+                else "自动识别 · 本地 ONNX 视觉模型（本家手牌 + 桌面可见牌）"
                 if auto_available
                 else "自动识别准备中 / 未识别到牌面"
                 if auto.get("warming") or auto.get("status") == "running"
@@ -617,9 +855,9 @@ def build_glasses_view(
             "wall_remaining": None if phase == WAITING else (None if auto_available else state.get("wall_remaining")),
             "unseen_total": unseen_total,
             "discard_count": (
-                sum(1 for e in events if e.action == "discard")
-                if river_source == "marked"
-                else (len(auto_table) if auto_available else state.get("discard_count", 0))
+                sum(len(v["marked"]) + len(v["auto"]) for v in rivers.values())
+                if river_source in ("marked", "auto")
+                else state.get("discard_count", 0)
             ),
             "conservation_ok": state.get("conservation_ok", True),
         },
@@ -635,7 +873,24 @@ def build_glasses_view(
         "hand_analysis": hand_analysis,
         "hidden_inference": hidden_inference,
         "table_tiles": auto_table if auto_available else [],
-        "table_by_zone": auto_table_by_zone if auto_available else {},
+        "table_by_zone": auto_table_by_zone,
+        # 自动识别到的副露（吃/碰/杠）：不算打出的牌
+        "melds": auto_melds,
+        # 区域锁定摘要（上=对家、左=上家、右=下家、下=我）与手牌锁定状态
+        "region": dict(region) if region else None,
+        "own_hand_locked": hand_locked,
+        "saved_mode": bool(auto.get("saved")),
+        "saved_summary": dict(auto.get("saved_summary") or {}),
+        "legacy_learning": dict(auto.get("legacy_learning") or {}),
+        # 牌河（各玩家已出的牌）= marked（用户标记）+ auto（自动识别并按轮转判定归属）
+        "rivers": rivers,
+        # 归属拿不准、等用户点一下是谁打的牌
+        "pending": pending,
+        # 牌桌记忆的轮转状态：next_player / last_player / last_placed / chain_broken …
+        "turn": dict(turn),
+        "auto_ignore": bool(auto.get("auto_ignore", True)),
+        "table_rejected": dict(auto.get("table_rejected") or {}) if isinstance(auto.get("table_rejected"), Mapping) else {},
+        "mark_issues": mark_issues,
         "opponents": opponents,
         "notes": notes,
     }
@@ -672,9 +927,9 @@ def build_event_from_payload(payload: Mapping[str, Any], rules: Mapping[str, Any
         from_player = str(from_player).strip() or None
     t = float(payload.get("t", 0.0) or 0.0)
 
-    if action not in ("discard", "chi", "peng", "ming_gang", "an_gang", "bu_gang", "zimo", "dianpao", "hu"):
+    if action not in ("draw", "discard", "chi", "peng", "ming_gang", "an_gang", "bu_gang", "zimo", "dianpao", "hu"):
         raise ValueError(
-            f"不支持的录入动作：{action}（支持出牌/吃/碰/明杠/暗杠/补杠/自摸/点炮/胡）"
+            f"不支持的录入动作：{action}（支持摸牌/出牌/吃/碰/明杠/暗杠/补杠/自摸/点炮/胡）"
         )
     tiles: list[str] = []
     if action == "chi":

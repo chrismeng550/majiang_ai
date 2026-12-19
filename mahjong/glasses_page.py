@@ -110,8 +110,9 @@ footer{margin-top:26px;color:#6f82a6;font-size:11.5px;line-height:1.8}
   </section>
 
   <footer>
-    说明：自动识别由本地 ONNX 视觉模型完成（本家手牌检测 + 单张分类复核，桌面牌整帧检测并按画面区域粗略归属）。
-    被手遮挡、倾斜或过小的牌会漏检，区域归属与分类也可能出错；暗牌推断为均匀先验概率基线，未结合出牌行为，仅作参考。
+    说明：自动识别由本地 ONNX 视觉模型完成（本家手牌检测 + 单张分类复核），桌面牌由“牌桌记忆”持续跟踪：
+    谁打的不看画面位置，按轮转规则判定（庄家先出、逆时针，吃碰后从吃碰的人继续），拿不准的标“待确认”让你点一下；
+    你改过一张，后面的自动重排。被手遮挡、倾斜或过小的牌会漏检；暗牌推断为均匀先验概率基线，仅作参考。
     规则来自本地规则知识库（SQLite）。
   </footer>
 </main>
@@ -407,14 +408,28 @@ button.danger:hover{border-color:#fb7185;color:#fff}
 .qb-btn:hover{border-color:var(--accent);background:#ecfeff}
 .qb-btn.wan{color:#b91c1c}.qb-btn.tong{color:#1d4ed8}.qb-btn.tiao{color:#15803d}.qb-btn.zi{color:#7e22ce}
 .qb-sep{width:1px;background:rgba(148,163,184,.35);margin:2px 2px}
-/* 识别建议条：只显示最近新上桌的 1~3 张牌，点“采纳”才写入牌河 */
+/* 待确认条：归属拿不准的牌直接点是谁打的（✗ = 这不是牌）；确认后后面的牌按轮转自动归属 */
 .suggest-bar{position:absolute;left:50%;top:142px;transform:translateX(-50%);z-index:18;
   display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:72%}
 .suggest-bar.hidden{display:none}
 .sg-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(5,10,20,.86);
   border:1px solid rgba(251,191,36,.45);border-radius:999px;padding:2px 5px 2px 10px;font-size:11.5px;color:#fde68a}
 .sg-chip button{border:0;border-radius:999px;padding:2px 7px;font-size:10.5px;cursor:pointer;font-weight:700}
-.sg-yes{background:#0d9488;color:#fff}.sg-no{background:#334155;color:#e2e8f0}
+.sg-no{background:#334155;color:#e2e8f0}
+.sg-chip.pend{border-color:rgba(251,191,36,.65)}
+.sg-chip small{color:var(--muted);font-weight:400}
+.sg-chip .sg-p{background:#1e293b;color:#e2e8f0}
+.sg-chip .sg-p:hover{background:#0d9488;color:#fff}
+.sg-chip .sg-p.guess{background:#0e7490;color:#ecfeff}
+.sg-chip.turn{border-color:rgba(94,234,212,.45);color:#99f6e4}
+.sg-chip.warn{border-color:rgba(251,113,133,.6);color:#fecdd3}
+.tile.auto{background:#e2e8f0;border-style:dashed;border-color:#94a3b8;opacity:.92}
+.tile.issue{outline:2px solid var(--danger);outline-offset:1px}
+.river-h .cnt{color:var(--muted);font-weight:400}
+.issue-box{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.4);border-radius:8px;padding:5px 8px;
+  margin-bottom:6px;font-size:11px;line-height:1.55;color:#fecdd3}
+.issue-box button{margin-left:6px}
+.q-row.issue{border-color:rgba(251,113,133,.6)}
 body.clean #quick-bar,body.clean #suggest-bar{display:none}
 body.clean #counter-panel, body.clean #hud-panel{display:none}
 body.clean .hud-bottom{left:16px;right:16px}
@@ -482,12 +497,12 @@ body.clean .hud-bottom{left:16px;right:16px}
         <div id="hidden-inference"><span class="muted">根据未见牌池推断暗牌可能是什么</span></div>
       </div>
       <div class="sec">
-        <div class="sec-t" id="opponents-title">桌面可见牌 / 对手（自动识别，仅供参考）</div>
+        <div class="sec-t" id="opponents-title">对手出牌与推演（你标记的 + 自动识别按轮转判定的）</div>
         <div id="opponents"><span class="muted">暂无识别结果</span></div>
       </div>
       <div class="sec">
-        <div class="sec-t">已标记动作 / 牌河（按顺序标记；谁打的和数量以这里为准）</div>
-        <div id="marked-events"><span class="muted">暂无标记；点【录入】→“顺序标记”按顺序点牌，会自动记住到本视频学习库</span></div>
+        <div class="sec-t">牌河 · 谁打了什么（同一张牌只算一次）</div>
+        <div id="marked-events"><span class="muted">还没有人出牌。第一张牌上桌后会请你点一下是谁打的，之后按逆时针轮转自动归属</span></div>
       </div>
       <div class="sec">
         <div class="sec-t">分析提示</div>
@@ -566,7 +581,11 @@ body.clean .hud-bottom{left:16px;right:16px}
       </div>
       <div class="box">
         <div class="box-t">已标记记录（按顺序；单条可删除，删除会同步学习库）</div>
-        <div class="row" style="margin-bottom:6px"><button id="btn-undo">撤销最近一条</button></div>
+        <div class="row" style="margin-bottom:6px">
+          <button id="btn-undo">撤销最近一条</button>
+          <button id="btn-marks-dedupe" title="同一个人 1 秒内重复记了同一张牌的（重复点击造成），一键删掉后一条">删除重复标记</button>
+          <button id="btn-marks-clear" class="danger" title="删除本视频的全部标记（旧版本自动归属出错时记下的那些）。桌面牌的改名/忽略纠正不受影响">清空全部标记</button>
+        </div>
         <div id="q-event-list" class="q-list"><span class="muted">暂无标记</span></div>
       </div>
     </section>
@@ -593,7 +612,20 @@ body.clean .hud-bottom{left:16px;right:16px}
             <button id="btn-delete-all-table" class="danger" title="把本帧自动识别到的桌面牌全部忽略（写入忽略记录，本帧及随后数秒不再显示）">本帧全部忽略</button>
             <span id="corr-msg"></span>
           </div>
-          <div class="hint">提示：如果只是想准确记录“谁打了什么、打了几张”，推荐用左侧 **⚡ 顺序标记** 页签——标记后自动识别的桌面牌会自动隐藏、记牌器也按你的标记计算。<b>“撤销纠正”会真正删除这条纠正记录、恢复自动识别</b>（你要删掉的旧纠正用这个）；<b>“忽略此牌”</b>是让当前帧这张误检牌不再显示（写入忽略记录）。改牌名/归属后点“保存桌面牌纠错并学习”即写入学习库。如果你之前反复纠正、积累了很多脏记录，用下方“已保存的纠正记录”逐条撤销或按类型清空。</div>
+          <div class="row" style="margin-top:8px">
+            <label class="ck" title="你点过“忽略”的误检（筹码、牌背…）会记住样子；以后长得像的检测直接忽略，不用反复点">
+              <input type="checkbox" id="auto-ignore-toggle" checked> 自动忽略误检（和以前忽略过的筹码/牌背长得像的就不算牌）
+            </label>
+            <span id="auto-ignore-info" class="muted"></span>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <label class="ck" title="识别成功的结果会按视频保存；再次打开同一视频直接回放已保存记录，不再重复跑模型">
+              <input type="checkbox" id="saved-mode-toggle" checked> 使用已保存的识别结果（不再重复实时识别）
+            </label>
+            <button id="btn-saved-clear" class="danger" title="删除本视频已保存的识别事件与手牌快照，之后重新实时识别">清空保存的识别结果</button>
+            <span id="saved-mode-info" class="muted"></span>
+          </div>
+          <div class="hint">桌面牌是谁打的不用逐张改：改了某一张（或标记里删掉一条），后面的牌会按逆时针轮转自动重排。<b>“忽略此牌”</b>让这张误检不再显示，并把它的样子记进学习库，以后类似的误检会自动忽略；<b>“撤销纠正”</b>真正删除那条纠正记录、恢复自动识别。改牌名/归属后点“保存桌面牌纠错并学习”即写入学习库。如果以前反复纠正、积累了很多脏记录，用下方“已保存的纠正记录”逐条撤销或按类型清空。</div>
         </div>
       </div>
       <div class="box corr-manage">
@@ -603,6 +635,7 @@ body.clean .hud-bottom{left:16px;right:16px}
           <button id="btn-cm-refresh">刷新列表</button>
           <button id="btn-cm-clear-table" class="danger">清空桌面牌纠正</button>
           <button id="btn-cm-clear-all" class="danger">清空全部纠正</button>
+          <button id="btn-cm-purge-legacy" class="danger" title="旧版（v1）纠正/忽略/标记已停用，不再自动套用；这里可先备份数据库再清理掉">清理旧版数据</button>
           <span id="cm-msg" style="font-size:11px;color:#fcd34d"></span>
         </div>
         <div class="hint">纠正只作用于当前帧真实检测到的牌，不会凭空补出“幽灵牌”（牌桌上没牌时不再显示旧纠正）。如果你之前反复纠正同一张牌积累了多条记录，可在上面逐条撤销，或按类型清空。清空后立即生效，不影响本视频的“顺序标记”。</div>
@@ -815,73 +848,109 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   function renderOpponents(opponents, data){
     var title = $('opponents-title');
-    var markedMode = !!(data && (data.river_source === 'marked' || (data.records && data.records.length)));
+    var auto = !!(data && data.recognition && data.recognition.auto);
     if (title) {
-      title.textContent = markedMode
-        ? '对手推演（按你的记牌：听牌风险 / 危险牌 / 标签）'
-        : '桌面可见牌 / 对手（自动识别，仅供参考）';
+      title.textContent = auto
+        ? '对手出牌与推演（你标记的 + 自动识别按轮转判定的）'
+        : '对手推演（按你的记牌：听牌风险 / 危险牌 / 标签）';
     }
-    if (markedMode) {
-      if (!opponents || !opponents.length) {
-        opponentsEl.innerHTML = '<span class="muted">已按你的顺序标记记牌；还没有对手出牌，出牌后这里会给出听牌风险与危险牌推演。</span>';
-        return;
-      }
-      opponentsEl.innerHTML = opponents.map(function(p){
-        var tags = (p.tags || []).map(function(t){ return '<span class="meld-chip">' + esc(t) + '</span>'; }).join('');
-        var danger = (p.danger_tiles || []).map(function(t){ return '<span class="danger-chip">' + esc(t) + '</span>'; }).join('');
-        return '<div class="opp"><b>' + esc(p.name) + '</b>：已出 ' + (p.discard_count || 0) + ' 张' +
-          (p.last_discard ? '，最近 ' + esc(p.last_discard) : '') +
-          '｜听牌风险 ' + esc(p.tenpai_hint || '—') +
-          (tags ? '<div style="margin-top:2px">' + tags + '</div>' : '') +
-          '<div style="margin-top:2px">' + (danger ? '危险牌：' + danger : '<span class="muted">暂无危险牌提示</span>') + '</div></div>';
-      }).join('');
+    var list = opponents || [];
+    if (!list.length) {
+      opponentsEl.innerHTML = '<span class="muted">' + (auto
+        ? '还没有对手出牌。牌上桌、确认是谁打的之后，这里会按人列出。'
+        : '还没有对手出牌。') + '</span>';
       return;
     }
-    var tableByZone = (data && data.table_by_zone) || {};
-    var zones = ['上家', '对家', '下家', '我'];
-    var counts = zones.map(function(zone){
-      return esc(zone) + ' ' + ((tableByZone[zone] || []).length) + ' 张';
-    }).join('、');
-    var html = '<div class="muted">自动识别只作参考，不直接计入牌河/记牌器：新上桌的牌会以黄色“识别建议”出现在画面上方，点【采纳】才记录；' +
-      '也可用上方【快速记牌】点牌直接记录（更准）。</div>' +
-      '<div class="muted" style="margin-top:3px">当前画面自动检测：' + counts + '</div>';
-    if (opponents && opponents.length && opponents[0] && opponents[0].visible_tiles === undefined) {
-      html = opponents.map(function(p){
-        var danger = (p.danger_tiles || []).map(function(t){ return '<span class="danger-chip">' + esc(t) + '</span>'; }).join('');
-        return '<div class="opp"><b>' + esc(p.name) + '</b>：已出 ' + p.discard_count + ' 张' +
-          (p.last_discard ? '，最近 ' + esc(p.last_discard) : '') +
-          '｜风险 ' + esc(p.tenpai_hint || '—') +
-          '<div>' + (danger || '<span class="muted">暂无危险牌提示</span>') + '</div></div>';
+    var anyInferred = list.some(function(p){ return p.inferred; });
+    var html = list.map(function(p){
+      var tags = (p.tags || []).map(function(t){ return '<span class="meld-chip">' + esc(t) + '</span>'; }).join('');
+      var danger = (p.danger_tiles || []).map(function(t){ return '<span class="danger-chip">' + esc(t) + '</span>'; }).join('');
+      var nMarked = p.marked_count || 0, nAuto = p.auto_count || 0;
+      var src = (nMarked || nAuto) ? '<span class="muted">（标记 ' + nMarked + '· 自动识别 ' + nAuto + '）</span>' : '';
+      var tiles = (p.visible_tiles || []).map(function(t, i){
+        // 前 marked_count 张是用户标记的，其余是自动识别按轮转判定的（虚线框）
+        var isAuto = i >= nMarked;
+        return '<span class="tile ' + suitClass(t) + (isAuto ? ' auto' : '') + '"' +
+          (isAuto ? ' title="自动识别，按轮转规则判定是这家打的"' : '') + '>' + esc(t) + '</span>';
       }).join('');
+      return '<div class="opp"><b>' + esc(p.name) + '</b>：已出 ' + (p.discard_count || 0) + ' 张' + src +
+        (p.last_discard ? '，最近 ' + esc(p.last_discard) : '') +
+        (p.inferred ? '｜听牌风险 ' + esc(p.tenpai_hint || '—') : '') +
+        (tags ? '<div style="margin-top:2px">' + tags + '</div>' : '') +
+        '<div class="hand-row" style="margin-top:2px">' + (tiles || '<span class="muted">暂无出牌</span>') + '</div>' +
+        (p.inferred ? '<div style="margin-top:2px">' + (danger ? '危险牌：' + danger : '<span class="muted">暂无危险牌提示</span>') + '</div>' : '') +
+        '</div>';
+    }).join('');
+    if (auto) {
+      html += '<div class="muted">听牌风险 / 危险牌的推演只基于你标记过的牌，不含自动识别判定的出牌。</div>';
     }
     opponentsEl.innerHTML = html;
   }
 
-  function renderMarkedEvents(records){
+  // 牌河：你标记的 + 自动识别按轮转判定的（虚线框），同一张牌只算一次；标记里不符合规则的高亮
+  function renderMarkedEvents(data){
     if (!markedEl) return;
-    if (!records || !records.length) {
-      markedEl.innerHTML = '<span class="muted">暂无标记；点下方【录入 / 纠错】→“顺序标记”按顺序点牌，会自动记住到本视频学习库</span>';
-      return;
-    }
+    data = data || {};
+    var records = data.records || [];
+    var rivers = data.rivers || {};
+    var pending = data.pending || [];
+    var issues = data.mark_issues || [];
+    var auto = !!(data.recognition && data.recognition.auto);
     var order = PLAYERS.slice();
     records.forEach(function(r){
       if (r && r.player && order.indexOf(r.player) < 0) order.push(r.player);
     });
-    var head = '<div class="muted" style="margin-bottom:4px">共 ' + records.length + ' 条标记（谁打的和数量以此为准）</div>';
-    markedEl.innerHTML = head + order.map(function(p){
-      var items = records.filter(function(r){ return r && r.player === p; });
-      if (!items.length) return '';
-      var discards = items.filter(function(r){ return r.action === 'discard'; });
-      var melds = items.filter(function(r){ return r.action !== 'discard'; });
-      var chips = discards.map(function(r){ return tileChip(r.tile, false); }).join('');
-      var meldHtml = melds.map(function(r){
-        return '<span class="meld-chip">' + esc(r.action_label || r.action) +
-          (r.tile ? ' ' + esc(r.tile) : '') + (r.from_player ? ' ←' + esc(r.from_player) : '') + '</span>';
+    var nMarked = 0, nAuto = 0;
+    order.forEach(function(p){
+      var r = rivers[p] || {};
+      nMarked += (r.marked || []).length;
+      nAuto += (r.auto || []).length;
+    });
+    var html = '';
+    if (issues.length){
+      var dupN = issues.filter(function(i){ return i.type === 'duplicate'; }).length;
+      var turnN = issues.length - dupN;
+      var parts = [];
+      if (dupN) parts.push(dupN + ' 条重复标记');
+      if (turnN) parts.push(turnN + ' 处同一个人连出两张（不符合规则）');
+      html += '<div class="issue-box">⚠ ' + parts.join('、') + (auto ? '：' : '：') +
+        issues.slice(0, 3).map(function(i){ return esc(i.text); }).join('；') + (issues.length > 3 ? '…' : '') +
+        '. 到【录入 / 纠错】里删掉记错的那条，牌河和记牌会跟着改正' +
+        '<button type="button" class="mini danger marks-dedupe-btn"' + (dupN ? '' : ' style="display:none"') + '>删除重复标记</button></div>';
+    }
+    if (!nMarked && !nAuto && !records.length){
+      markedEl.innerHTML = html + '<span class="muted">还没有人出牌' +
+        (auto ? '；第一张牌上桌后会请你点一下是谁打的，之后按逆时针轮转自动归属' : '') + '</span>';
+      return;
+    }
+    html += '<div class="muted" style="margin-bottom:4px">共 ' + (nMarked + nAuto) + ' 张：你标记 ' + nMarked + ' 张' +
+      (nAuto ? '、自动识别 ' + nAuto + ' 张' : '') +
+      (pending.length ? '、<span style="color:#fde68a">待确认 ' + pending.length + ' 张</span>' : '') + '</div>';
+    html += order.map(function(p){
+      var r = rivers[p] || {};
+      var marked = r.marked || [], autoTiles = r.auto || [];
+      var items = records.filter(function(x){ return x && x.player === p; });
+      var melds = items.filter(function(x){ return x.action !== 'discard'; });
+      if (!marked.length && !autoTiles.length && !melds.length) return '';
+      var discRecs = items.filter(function(x){ return x.action === 'discard'; });
+      var chips = marked.map(function(t, i){
+        var rec = discRecs[i];
+        var issue = rec && rec.issue;
+        return '<span class="tile ' + suitClass(t) + (issue ? ' issue' : '') + '"' +
+          (rec ? ' title="' + esc('t=' + fmtT(rec.timestamp) + (issue ? ' · ' + rec.issue_text : '')) + '"' : '') + '>' + esc(t) + '</span>';
+      }).join('');
+      var autoHtml = autoTiles.map(function(t){
+        return '<span class="tile auto ' + suitClass(t) + '" title="自动识别，按轮转规则判定是这家打的">' + esc(t) + '</span>';
+      }).join('');
+      var meldHtml = melds.map(function(x){
+        return '<span class="meld-chip">' + esc(x.action_label || x.action) +
+          (x.tile ? ' ' + esc(x.tile) : '') + (x.from_player ? ' ←' + esc(x.from_player) : '') + '</span>';
       }).join('');
       return '<div class="river"><div class="river-h"><b>' + esc(p) + '</b> ' +
-        '<span class="muted">已出 ' + discards.length + ' 张</span></div>' +
-        '<div class="hand-row">' + (chips || '<span class="muted">暂无出牌</span>') + meldHtml + '</div></div>';
+        '<span class="cnt">已出 ' + (marked.length + autoTiles.length) + ' 张</span></div>' +
+        '<div class="hand-row">' + (chips || '') + autoHtml + meldHtml + '</div></div>';
     }).join('');
+    markedEl.innerHTML = html;
   }
 
   // ---------------- 学习模式：画面识别框 + 点击纠正 ----------------
@@ -913,13 +982,15 @@ body.clean .hud-bottom{left:16px;right:16px}
     }
     var fw = data.recognition.frame_w, fh = data.recognition.frame_h;
     var handRows = data.own_hand_rows || [];
-    var tableRows = data.table_tiles || [];
+    // “开局就有”的检测（predeal：还没发牌时桌上的筹码、骰子盘之类）不算牌：不画框、不用用户处理
+    var tableRows = (data.table_tiles || []).filter(function(r){ return !r.predeal; });
     var html = '';
     function addBox(row, kind, idx){
       var r = boxToScreen(row.box, fw, fh);
       if (!r || r.width < 2 || r.height < 2) return;
       var corrected = row.corrected ? ' corrected' : '';
-      var label = esc(row.tile || '?') + (row.zone && kind === 'table' ? ' <small>·' + esc(row.zone) + '</small>' : '');
+      var zoneTxt = (kind === 'table' && (row.zone_uncertain || !row.zone)) ? '待确认' : (row.zone || '');
+      var label = esc(row.tile || '?') + (zoneTxt && kind === 'table' ? ' <small>·' + esc(zoneTxt) + '</small>' : '');
       html += '<div class="recog-box ' + kind + corrected + '" data-kind="' + kind + '" data-idx="' + idx + '"' +
         ' style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) + 'px;width:' + r.width.toFixed(1) +
         'px;height:' + r.height.toFixed(1) + 'px" title="点击纠正这张牌">' +
@@ -935,7 +1006,9 @@ body.clean .hud-bottom{left:16px;right:16px}
     if (!learnMode || !playing || learnLock) return;
     var rec = data.recognition || {};
     if (!rec.auto || rec.auto_t == null || rec.fresh !== true) return;
-    var hasFace = (data.own_hand || []).length > 0 || (data.table_tiles || []).length > 0;
+    // 开局检测（predeal）不算牌：视频刚打开时桌上的筹码、骰子盘不该把播放停下来
+    var hasFace = (data.own_hand || []).length > 0 ||
+      (data.table_tiles || []).some(function(r){ return !r.predeal; });
     if (!hasFace) return;
     // 同一帧只暂停一次；每次暂停后需要用户手动继续（learnLock 由 setPlaying(true) 解除）
     if (learnPauseT != null && Math.abs(Number(rec.auto_t) - learnPauseT) < 0.6) return;
@@ -967,7 +1040,14 @@ body.clean .hud-bottom{left:16px;right:16px}
     fillLearnSelect($('lc-tile'), TILES, row.tile);
     var zoneSel = $('lc-zone');
     zoneSel.parentElement.style.display = kind === 'table' ? '' : 'none';
-    if (kind === 'table') fillLearnSelect(zoneSel, PLAYERS, row.zone || '我');
+    if (kind === 'table') {
+      // 归属没确定（待确认）的牌：默认“不改归属”，只改牌名不会把猜测的归属坐实
+      var zoneNow = (row.zone && !row.zone_uncertain) ? row.zone : '';
+      zoneSel.innerHTML = '<option value=""' + (zoneNow ? '' : ' selected') + '>待确认（不改归属）</option>' +
+        PLAYERS.map(function(p){
+          return '<option value="' + esc(p) + '"' + (p === zoneNow ? ' selected' : '') + '>' + esc(p) + '</option>';
+        }).join('');
+    }
     $('lc-msg').textContent = '';
     var x = Math.min(Math.max(8, ev.clientX || 80), window.innerWidth - 266);
     var y = Math.min(Math.max(56, ev.clientY || 120), window.innerHeight - 240);
@@ -1007,8 +1087,9 @@ body.clean .hud-bottom{left:16px;right:16px}
     } else {
       req = postLearnCorrection({action: 'correct', body: {
         t: tStamp(),
+        // zone 留空 = 不改归属（这张牌是谁打的仍按规则判/待确认）
         table: [{box: row.box, predicted: row.tile, prev_zone: row.zone, tile: deleteMode ? '' : tile,
-                 zone: zone || row.zone || '我', delete: !!deleteMode}]
+                 zone: deleteMode ? '' : zone, delete: !!deleteMode}]
       }});
     }
     req.then(function(out){
@@ -1076,8 +1157,19 @@ body.clean .hud-bottom{left:16px;right:16px}
       var st = data.state || {};
       if (rec.auto) {
         var staleTxt = (rec.stale_s && rec.stale_s >= 1.5) ? '｜识别滞后约 ' + Number(rec.stale_s).toFixed(1) + ' 秒' : '';
-        phaseBanner.innerHTML = '<b>自动识别中</b>本家手牌 ' + (data.own_hand || []).length + ' 张｜未见牌 ' + (st.unseen_total == null ? '—' : st.unseen_total) + ' 张' +
-          (st.unseen_total != null ? '（牌墙约 ' + Math.max(0, st.unseen_total - 39) + ' 张，估算）' : '') + staleTxt;
+        var turn = data.turn || {};
+        var pendN = (data.pending || []).length;
+        var turnTxt = '';
+        if (pendN) turnTxt = '｜<span style="color:#fde68a;font-weight:700">' + pendN + ' 张待确认是谁打的（?）</span>';
+        else if (turn.turn_certain && turn.next_player) turnTxt = '｜该 ' + esc(turn.next_player) + ' 出牌';
+        var badges = [];
+        if (rec.saved) badges.push('已保存结果');
+        if (rec.hand_locked) badges.push('手牌已锁定');
+        if (rec.region_locked) badges.push('区域已锁定');
+        var badgeTxt = badges.length ? '（' + badges.join(' · ') + '）' : '';
+        phaseBanner.innerHTML = '<b>' + (rec.saved ? '已保存识别结果 · 直接回放' : '自动识别中') + badgeTxt + '</b>本家手牌 ' + (data.own_hand || []).length + ' 张｜牌河 ' + (st.discard_count || 0) + ' 张' +
+          '｜未见牌 ' + (st.unseen_total == null ? '—' : st.unseen_total) + ' 张' +
+          (st.unseen_total != null ? '（牌墙约 ' + Math.max(0, st.unseen_total - 39) + ' 张，估算）' : '') + turnTxt + staleTxt;
       } else {
         phaseBanner.innerHTML = '<b>行牌中</b>轮到 ' + esc(st.current_player || '—') + '｜牌墙剩余（按已录入事件估算）' + (st.wall_remaining == null ? '—' : st.wall_remaining) + ' 张';
       }
@@ -1096,26 +1188,43 @@ body.clean .hud-bottom{left:16px;right:16px}
     renderHandAnalysis(data.hand_analysis || null);
     renderHidden(data.hidden_inference || null);
     renderOpponents(data.opponents || [], data);
-    renderMarkedEvents(data.records || []);
+    renderMarkedEvents(data);
     syncQuickPlayer(data);
     renderQuickBar();
     renderSuggestions(data);
+    syncAutoIgnore(data);
+    syncSavedMode(data);
     if (drawer && !drawer.classList.contains('hidden')) {
       renderQuickEventList(data.records || []);
     }
     notesEl.innerHTML = (data.notes || []).map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('');
 
-    var latest = data.latest_event ? data.latest_event.text : (
-      phase === 'waiting'
-        ? (rec.status === 'unavailable'
-            ? '自动识别模型不可用（缺 ONNX 模型或依赖），见 models/README.md'
-            : rec.status === 'error'
-              ? '自动识别出错：' + (data.auto_error || '未知错误')
-              : rec.auto_t != null
-                ? '已识别 t=' + Number(rec.auto_t).toFixed(1) + 's，未检测到可用牌面'
-                : '等待识别…（自动识别处理中）')
-        : (own.length ? '自动识别：本家手牌 ' + own.length + ' 张' : '等待动作…')
-    );
+    // 最新一条：标记和自动识别里时间更晚的那个
+    var markEv = data.latest_event || null;
+    var autoLast = (data.turn && data.turn.last_placed) || null;
+    var pendLast = (data.pending || []).slice(-1)[0] || null;
+    var latest;
+    if (autoLast && autoLast.player && (!markEv || Number(autoLast.t) > Number(markEv.timestamp))) {
+      var howTxt = {turn: '按逆时针轮转', hand: '本家手牌少了一张', mark: '按你的标记', user: '你确认过',
+        origin: '看手从哪一侧伸进来', claim: '上一张被吃碰拿走，按规则猜的', det: '按画面位置猜的'}[autoLast.source] || '自动识别';
+      latest = autoLast.certain
+        ? '自动识别：' + autoLast.player + ' 打 ' + autoLast.tile + '（' + howTxt + '）'
+        : '新牌 ' + autoLast.tile + ' 上桌：还不确定是谁打的，点画面上方“待确认”里的人物';
+    } else if (!markEv && pendLast) {
+      latest = '新牌 ' + pendLast.tile + ' 上桌：还不确定是谁打的，点画面上方“待确认”里的人物';
+    } else if (markEv) {
+      latest = markEv.text;
+    } else if (phase === 'waiting') {
+      latest = (rec.status === 'unavailable'
+        ? '自动识别模型不可用（缺 ONNX 模型或依赖），见 models/README.md'
+        : rec.status === 'error'
+          ? '自动识别出错：' + (data.auto_error || '未知错误')
+          : rec.auto_t != null
+            ? '已识别 t=' + Number(rec.auto_t).toFixed(1) + 's，未检测到可用牌面'
+            : '等待识别…（自动识别处理中）');
+    } else {
+      latest = (data.own_hand || []).length ? '自动识别：本家手牌 ' + data.own_hand.length + ' 张' : '等待动作…';
+    }
     if (latest !== lastToast) {
       lastToast = latest;
       toast.textContent = '最新：' + latest;
@@ -1162,6 +1271,7 @@ body.clean .hud-bottom{left:16px;right:16px}
         renderTableCorrections();
         renderQuickEventList(result.data.view.records || []);
       }
+      poll();   // 暂停时不会自动轮询：立刻按当前画面时间再取一次，保证视图与画面一致
     } else if (el) {
       el.textContent = (result.data && result.data.error) || '操作失败';
       el.style.color = '#fda4af';
@@ -1189,7 +1299,6 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   // ---------------- 快速记牌条：点牌面即记录当前玩家出牌（自动轮到下家） ----------------
   var qPlayerTouched = false;
-  var dismissedSugg = {};
   function setQbMsg(text){
     var el = $('qb-msg');
     if (el) el.textContent = text || '';
@@ -1217,51 +1326,112 @@ body.clean .hud-bottom{left:16px;right:16px}
       return '<button type="button" class="chip' + (p === qPlayer ? ' active' : '') + '" data-player="' + esc(p) + '">' + esc(p) + '</button>';
     }).join('');
   }
+  // 快速记牌条的“当前玩家”跟着牌桌记忆的轮转走（标记、自动识别对齐之后该谁出牌就是谁）
   function syncQuickPlayer(data){
     if (qPlayerTouched) return;
+    var turn = (data && data.turn) || {};
+    if (turn.turn_certain && turn.next_player) { qPlayer = turn.next_player; return; }
     var recs = (data && data.records) || [];
     if (!recs.length) return;
     var last = recs[recs.length - 1];
     if (!last || !last.player) return;
     qPlayer = (last.action === 'discard') ? nextPlayer(last.player) : last.player;
   }
+  // 记一条事件。服务端会按规则校验：同一个人不能连出两张（turn_violation → 二次确认后带 force 重发）、
+  // 同一张牌重复标记（duplicate → 只提示）。
+  function postEvent(payload, opts){
+    opts = opts || {};
+    var base = Object.assign({source: opts.source || 'manual'}, payload);
+    function send(force){
+      var body = force ? Object.assign({}, base, {force: true}) : base;
+      // ?t= 带上当前画面时间：事件时间可能是牌落地的时刻（早于当前画面），视图仍按当前画面生成
+      return postJson('/api/glasses/' + SID + '/event?t=' + tStamp(), body).then(function(res){
+        var d = res.data || {};
+        if (res.ok && d.view) { if (opts.onDone) opts.onDone(d); return res; }
+        if (d.code === 'turn_violation' && !force && window.confirm((d.error || '') + '\n\n确定仍然这样记录吗？')) return send(true);
+        if (opts.onError) opts.onError(d);
+        return res;
+      });
+    }
+    return send(false);
+  }
   function quickSubmit(tile){
     var player = qPlayer;
-    postJson('/api/glasses/' + SID + '/event', {t: tStamp(), player: player, action: 'discard', tile: tile})
-      .then(function(res){
-        if (res.ok && res.data && res.data.view) {
-          qPlayer = nextPlayer(player);
-          qPlayerTouched = true;
-          render(res.data.view);
-          renderQuickBar();
-          setQbMsg('已记：' + player + ' 打 ' + tile + ' → 轮到 ' + qPlayer);
-        } else {
-          setQbMsg((res.data && res.data.error) || '记录失败');
-        }
-      }).catch(function(){ setQbMsg('网络错误'); });
+    postEvent({t: tStamp(), player: player, action: 'discard', tile: tile}, {
+      onDone: function(d){
+        qPlayer = nextPlayer(player);
+        qPlayerTouched = false;   // 这一条记完后，继续跟着牌桌记忆的轮转走
+        render(d.view);
+        renderQuickBar();
+        setQbMsg('已记：' + player + ' 打 ' + tile + ' → 该 ' + qPlayer + ' 出牌');
+        poll();
+      },
+      onError: function(d){ setQbMsg(d.error || '记录失败'); }
+    }).catch(function(){ setQbMsg('网络错误'); });
   }
+  // 待确认条：归属拿不准的牌，直接点是谁打的（点完这张之后的牌按轮转自动归属）；✗ = 这不是牌
   function renderSuggestions(data){
     var bar = $('suggest-bar');
     if (!bar) return;
     var rec = (data && data.recognition) || {};
-    var tracks = ((data && data.table_tiles) || []).filter(function(r){
-      return r && r.locked && !r.tentative && r.tile && r.tile !== '?' &&
-        r.track_id != null && !dismissedSugg[r.track_id];
-    });
-    tracks.sort(function(a, b){ return Number(b.first_t || 0) - Number(a.first_t || 0); });
-    tracks = tracks.slice(0, 3);
-    if (!tracks.length || rec.status === 'unavailable' || rec.status === 'off') {
+    var pending = (data && data.pending) || [];
+    if (!pending.length || rec.status === 'unavailable' || rec.status === 'off') {
       bar.classList.add('hidden');
       bar.innerHTML = '';
       return;
     }
     bar.classList.remove('hidden');
-    bar.innerHTML = tracks.map(function(r){
-      return '<span class="sg-chip">识别建议：<b>' + esc(r.zone || '?') + ' ' + esc(r.tile) + '</b>' +
-        '<button type="button" class="sg-yes" data-track="' + esc(r.track_id) + '" data-zone="' + esc(r.zone || '') +
-        '" data-tile="' + esc(r.tile) + '" data-t="' + esc(r.first_t) + '">采纳</button>' +
-        '<button type="button" class="sg-no" data-track="' + esc(r.track_id) + '">✗</button></span>';
+    var turn = data.turn || {};
+    var last = turn.last_placed;
+    var head = (last && last.player)
+      ? '<span class="sg-chip turn">上一张 ' + esc(last.player) + ' 打 ' + esc(last.tile || '?') +
+        (turn.turn_certain && turn.next_player ? ' → 该 ' + esc(turn.next_player) : '') + '</span>'
+      : '';
+    bar.innerHTML = head + pending.slice(-3).map(function(p){
+      var btns = PLAYERS.map(function(pl){
+        return '<button type="button" class="sg-p' + (p.guess === pl ? ' guess' : '') + '" data-track="' + esc(p.track_id) +
+          '" data-zone="' + esc(pl) + '" data-tile="' + esc(p.tile) + '" data-t="' + esc(p.t) + '" title="是 ' + esc(pl) + ' 打的">' +
+          esc(pl) + '</button>';
+      }).join('');
+      var guessTxt = p.guess
+        ? '（猜 ' + esc(p.guess) + '）'
+        : '（<b style="color:#fca5a5">?</b> 谁打的未知）';
+      return '<span class="sg-chip pend">' +
+        '<b>' + esc(p.tile) + '</b><small>t=' + fmtT(p.t || 0) + '</small>' + guessTxt + '是谁打的？' + btns +
+        '<button type="button" class="sg-no" data-track="' + esc(p.track_id) + '" data-box="' + esc(JSON.stringify(p.box || null)) +
+          '" data-tile="' + esc(p.tile) + '" data-guess="' + esc(p.guess || '') +
+          '" title="这不是牌（筹码、牌背之类的误检）：忽略它，并记住它的样子">✗ 不是牌</button></span>';
     }).join('');
+  }
+  // 已保存识别结果开关：跟服务端状态同步；显示已保存条数
+  var savedModeBusy = false;
+  function syncSavedMode(data){
+    var box = $('saved-mode-toggle'), info = $('saved-mode-info');
+    if (!box) return;
+    if (!savedModeBusy) box.checked = !!(data && data.saved_mode_enabled);
+    if (info) {
+      var ss = (data && data.saved_summary) || {};
+      var n = Number(ss.events || 0), hs = Number(ss.hand_snapshots || 0);
+      if (n || hs) {
+        info.textContent = '已保存 ' + n + ' 条出牌记录（归属未知 ' + Number(ss.unknown || 0) + ' 条）' +
+          (hs ? '、' + hs + ' 条手牌快照' : '') + (data && data.saved_mode ? '，当前直接回放' : '');
+      } else {
+        info.textContent = '本视频还没有保存的识别结果';
+      }
+    }
+  }
+  // 自动忽略（负样本）开关：跟服务端状态同步；请求进行中不改 checkbox
+  var autoIgnoreBusy = false;
+  function syncAutoIgnore(data){
+    var box = $('auto-ignore-toggle'), info = $('auto-ignore-info');
+    if (!box) return;
+    if (!autoIgnoreBusy) box.checked = !!(data && data.auto_ignore !== false);
+    if (info) {
+      var n = (data && data.turn && data.turn.auto_ignored) || 0;
+      info.textContent = (data && data.auto_ignore === false)
+        ? '已关闭：所有检测都会进牌桌，需要你手动忽略误检'
+        : (n ? '最近已自动忽略 ' + n + ' 处' : '');
+    }
   }
 
   function renderQuickChips(){
@@ -1314,15 +1484,15 @@ body.clean .hud-bottom{left:16px;right:16px}
       }
       payload.from_player = from;
     }
-    postJson('/api/glasses/' + SID + '/event', payload).then(function(res){
-      if (res.ok) {
-        if (action === 'discard') qPlayer = nextPlayer(player);
+    postEvent(payload, {
+      onDone: function(d){
+        if (action === 'discard') { qPlayer = nextPlayer(player); qPlayerTouched = false; }
         else if (action === 'chi' || action === 'peng' || action === 'ming_gang' || action === 'an_gang' || action === 'bu_gang') qPlayer = player;
         qAction = 'discard';
         qSel = [];
-        renderQuickChips();
-      }
-      afterPost(res, 'entry-msg');
+        afterPost({ok: true, data: d}, 'entry-msg');
+      },
+      onError: function(d){ afterPost({ok: false, data: d}, 'entry-msg'); }
     }).catch(function(){
       $('entry-msg').textContent = '网络错误';
       $('entry-msg').style.color = '#fda4af';
@@ -1339,8 +1509,11 @@ body.clean .hud-bottom{left:16px;right:16px}
     list.innerHTML = records.slice().reverse().map(function(r){
       var tilesTxt = r.tiles ? '（' + esc(r.tiles) + '）' : '';
       var from = r.from_player ? ' ← ' + esc(r.from_player) : '';
-      return '<div class="q-row"><span class="muted">' + fmt(r.timestamp) + '</span><b>' + esc(r.player) + '</b> ' +
+      var issue = r.issue ? ' issue' : '';
+      return '<div class="q-row' + issue + '"' + (r.issue ? ' title="' + esc(r.issue_text || '') + '"' : '') + '>' +
+        '<span class="muted">' + fmt(r.timestamp) + '</span><b>' + esc(r.player) + '</b> ' +
         esc(r.action_label || r.action) + ' ' + esc(r.tile || '') + tilesTxt + from +
+        (r.issue ? '<span style="color:#fda4af;font-size:10.5px">' + esc(r.issue === 'duplicate' ? '重复' : '同人连出') + '</span>' : '') +
         '<span class="muted">' + (r.is_simulated ? '模拟' : '已标记') + '</span>' +
         '<button type="button" class="mini danger q-del-btn" data-ts="' + r.timestamp + '" data-player="' + esc(r.player) +
         '" data-action="' + esc(r.action) + '" data-tile="' + esc(r.tile || '') + '">删除</button></div>';
@@ -1358,8 +1531,10 @@ body.clean .hud-bottom{left:16px;right:16px}
       var optsT = TILES.map(function(t){
         return '<option value="' + esc(t) + '"' + (t === r.tile ? ' selected' : '') + '>' + esc(t) + '</option>';
       }).join('');
-      var optsZ = PLAYERS.map(function(p){
-        return '<option value="' + esc(p) + '"' + (p === r.zone ? ' selected' : '') + '>' + esc(p) + '</option>';
+      // 归属还没确定（待确认）的牌：默认选“待确认”，只改牌名不会把猜测的归属坐实
+      var zoneNow = (r.zone && !r.zone_uncertain) ? r.zone : '';
+      var optsZ = '<option value=""' + (zoneNow ? '' : ' selected') + '>待确认</option>' + PLAYERS.map(function(p){
+        return '<option value="' + esc(p) + '"' + (p === zoneNow ? ' selected' : '') + '>' + esc(p) + '</option>';
       }).join('');
       // 已纠正的牌：显示“撤销纠正”并带 correction_id，点击真正删除记录；未纠正的牌：显示“忽略此牌”
       var isCorr = r.corrected && r.correction_id;
@@ -1373,7 +1548,9 @@ body.clean .hud-bottom{left:16px;right:16px}
         '<select class="corr-tile" title="牌名">' + optsT + '</select>' +
         '<select class="corr-zone" title="归属玩家（谁打的）">' + optsZ + '</select>' +
         delBtn +
-        '<span class="muted">' + (r.corrected ? '已纠正' : '置信 ' + Number(r.conf || 0).toFixed(2)) + '</span>' +
+        '<span class="muted">' + (r.predeal
+          ? '开局就有（筹码、骰子盘之类）· 不算牌'
+          : (r.corrected ? '已纠正' : '置信 ' + Number(r.conf || 0).toFixed(2))) + '</span>' +
         '</div>';
     }).join('');
   }
@@ -1505,33 +1682,98 @@ body.clean .hud-bottom{left:16px;right:16px}
     }).catch(function(){ setQbMsg('网络错误'); });
   });
 
-  // 识别建议条：采纳才写入牌河；✗ 只隐藏这条建议
+  // 待确认条：点人物 = 记“这家打的”，牌桌记忆以它为锚点、后面的牌按轮转自动归属；✗ = 这不是牌
   $('suggest-bar').addEventListener('click', function(e){
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
     var trackId = btn.getAttribute('data-track');
+    var tile = btn.getAttribute('data-tile') || '';
+    var pendRow = ((lastView && lastView.pending) || []).filter(function(p){
+      return String(p.track_id) === String(trackId);
+    })[0] || null;
     if (btn.classList.contains('sg-no')) {
-      dismissedSugg[trackId] = true;
-      if (lastView) renderSuggestions(lastView);
+      // 不是牌：忽略这张（写入忽略记录 + 记住它的样子，以后类似的自动忽略）
+      btn.disabled = true;
+      var pr = pendRow || {box: null, guess: btn.getAttribute('data-guess') || ''};
+      postJson('/api/glasses/' + SID + '/correct', {
+        t: tStamp(), table: [{box: pr.box || null, prev_tile: tile, prev_zone: pr.guess || '', tile: tile, zone: '', delete: true}]
+      }).then(function(res){
+        afterPost(res, 'qb-msg');
+        if (res.ok && res.data && res.data.view) setQbMsg('已忽略 ' + tile + '（记住了它的样子，以后类似的会自动忽略）');
+      }).catch(function(){ btn.disabled = false; setQbMsg('网络错误'); });
       return;
     }
-    if (!btn.classList.contains('sg-yes')) return;
-    var zone = btn.getAttribute('data-zone') || '';
-    var tile = btn.getAttribute('data-tile') || '';
+    if (!btn.classList.contains('sg-p')) return;
+    var zone = btn.getAttribute('data-zone');
     var t0 = Number(btn.getAttribute('data-t') || tStamp());
+    var all = $('suggest-bar').querySelectorAll('button[data-track="' + trackId + '"]');
+    Array.prototype.forEach.call(all, function(b){ b.disabled = true; });
+    var trackRef = /^\d+$/.test(String(trackId)) ? Number(trackId) : String(trackId);
+    postEvent({t: t0, player: zone, action: 'discard', tile: tile, track_id: trackRef}, {
+      source: 'suggest',
+      onDone: function(d){
+        qPlayerTouched = false;
+        render(d.view);
+        setQbMsg('已记：' + zone + ' 打 ' + tile + '，后面的牌按逆时针轮转自动归属');
+        poll();
+      },
+      onError: function(d){ setQbMsg(d.error || '记录失败'); if (lastView) renderSuggestions(lastView); }
+    }).catch(function(){ setQbMsg('网络错误'); if (lastView) renderSuggestions(lastView); });
+  });
+  // 删除重复标记（同一个人 1 秒内重复记的同一张牌）
+  function marksDedupe(){
+    var btns = document.querySelectorAll('.marks-dedupe-btn');
+    Array.prototype.forEach.call(btns, function(b){ b.disabled = true; });
+    postJson('/api/glasses/' + SID + '/marks_dedupe', {t: tStamp()}).then(function(res){
+      Array.prototype.forEach.call(btns, function(b){ b.disabled = false; });
+      afterPost(res, 'entry-msg');
+    }).catch(function(){ Array.prototype.forEach.call(btns, function(b){ b.disabled = false; }); });
+  }
+  $('btn-marks-dedupe').addEventListener('click', marksDedupe);
+  $('marked-events').addEventListener('click', function(e){
+    var btn = e.target && e.target.classList && e.target.classList.contains('marks-dedupe-btn') ? e.target : null;
+    if (btn) marksDedupe();
+  });
+  // 清空本视频全部标记（需要确认）；桌面牌的改名/忽略纠正保留
+  $('btn-marks-clear').addEventListener('click', function(){
+    if (!window.confirm('删除本视频的全部标记（谁打了什么）？\n\n适用于旧版本自动归属出错时记下的那些。桌面牌的改名/忽略纠正不受影响；第一张牌上桌后点一下是谁打的，后面的会按轮转自动归属。')) return;
+    var btn = this;
     btn.disabled = true;
-    postJson('/api/glasses/' + SID + '/event', {t: t0, player: zone, action: 'discard', tile: tile})
-      .then(function(res){
-        if (res.ok && res.data && res.data.view) {
-          dismissedSugg[trackId] = true;
-          qPlayerTouched = false;
-          render(res.data.view);
-          setQbMsg('已采纳：' + zone + ' 打 ' + tile);
-        } else {
-          btn.disabled = false;
-          setQbMsg((res.data && res.data.error) || '采纳失败');
-        }
-      }).catch(function(){ btn.disabled = false; setQbMsg('网络错误'); });
+    postJson('/api/glasses/' + SID + '/marks_clear', {t: tStamp()}).then(function(res){
+      btn.disabled = false;
+      qPlayerTouched = false;
+      afterPost(res, 'entry-msg');
+    }).catch(function(){ btn.disabled = false; $('entry-msg').textContent = '网络错误'; });
+  });
+  // 已保存识别结果：开关 / 清空（重新识别）
+  $('saved-mode-toggle').addEventListener('change', function(){
+    var box = this, on = !!box.checked;
+    savedModeBusy = true;
+    postJson('/api/glasses/' + SID + '/saved_mode', {t: tStamp(), on: on}).then(function(res){
+      savedModeBusy = false;
+      afterPost(res, 'corr-msg');
+    }).catch(function(){ savedModeBusy = false; corrMsg.textContent = '网络错误'; if (lastView) render(lastView); });
+  });
+  $('btn-saved-clear').addEventListener('click', function(){
+    if (!window.confirm('清空本视频已保存的识别结果（出牌记录与手牌快照）？清空后会重新实时识别。')) return;
+    savedModeBusy = true;
+    postJson('/api/glasses/' + SID + '/saved_clear', {t: tStamp()}).then(function(res){
+      savedModeBusy = false;
+      afterPost(res, 'corr-msg');
+    }).catch(function(){ savedModeBusy = false; corrMsg.textContent = '网络错误'; if (lastView) render(lastView); });
+  });
+  $('btn-cm-purge-legacy').addEventListener('click', function(){
+    if (!window.confirm('清理本视频旧版（v1）学习数据（旧版纠正/忽略/标记）？\n\n会先把数据库备份到 data/learning/backups/，新版记录保留。')) return;
+    cmAction('legacy_purge', {});
+  });
+  // 自动忽略开关（记住用户忽略过的误检样子，以后长得像的自动忽略）
+  $('auto-ignore-toggle').addEventListener('change', function(){
+    var box = this, on = !!box.checked;
+    autoIgnoreBusy = true;
+    postJson('/api/glasses/' + SID + '/auto_ignore', {t: tStamp(), on: on}).then(function(res){
+      autoIgnoreBusy = false;
+      afterPost(res, 'corr-msg');
+    }).catch(function(){ autoIgnoreBusy = false; corrMsg.textContent = '网络错误'; if (lastView) render(lastView); });
   });
   $('q-event-list').addEventListener('click', function(e){
     var btn = e.target && e.target.classList && e.target.classList.contains('q-del-btn') ? e.target : null;
@@ -1599,7 +1841,8 @@ body.clean .hud-bottom{left:16px;right:16px}
       var r = rows[i] || {};
       var tile = node.querySelector('.corr-tile').value;
       var zone = node.querySelector('.corr-zone').value;
-      if (tile === r.tile && zone === r.zone) return;
+      var zoneNow = (r.zone && !r.zone_uncertain) ? r.zone : '';
+      if (tile === r.tile && zone === zoneNow) return;
       items.push({box: r.box || null, prev_tile: r.tile, prev_zone: r.zone, tile: tile, zone: zone});
     });
     if (!items.length) {

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""牌桌记忆（增量识别 / 跟踪 / 轮转归属 / 规则纠错）测试。"""
+"""牌桌记忆（跟踪 / 确认后才归属 / 轮转规则 / 标记锚点 / 撤回误检 / 规则纠错）测试。"""
 import numpy as np
 import pytest
 
@@ -14,8 +14,10 @@ from mahjong.tiles import BASIC_TILE_NAMES
 COPIES = {tile: 4 for tile in BASIC_TILE_NAMES}
 
 
-def _det(tile, x, y=300, w=80, h=110, zone="对家", conf=0.9):
-    return {"tile": tile, "conf": conf, "box": [x, y, x + w, y + h], "zone": zone}
+def _det(tile, x, y=300, w=80, h=110, zone="对家", conf=0.9, **extra):
+    row = {"tile": tile, "conf": conf, "box": [x, y, x + w, y + h], "zone": zone}
+    row.update(extra)
+    return row
 
 
 def _mem(**kwargs):
@@ -24,30 +26,453 @@ def _mem(**kwargs):
     return TableMemory(COPIES, **kwargs)
 
 
-def test_turn_attribution_rotates_from_dealer():
+HAND = [f"{i}万" for i in range(1, 10)] + ["1筒", "2筒", "3筒", "红中"]   # 已发牌的本家手牌
+
+
+def _upd(mem, t, rows, **kw):
+    """喂一帧；默认本家手牌已经识别到（= 已经发牌），只有开局测试显式传空手牌。"""
+    kw.setdefault("hand_tiles", HAND)
+    return mem.update(t, rows, **kw)
+
+
+def _place(mem, rows, t0, **kw):
+    """把 ``rows`` 喂两帧（第 1 帧 tentative，第 2 帧确认上桌），返回第 2 帧的结果。"""
+    _upd(mem, t0, rows, **kw)
+    return _upd(mem, t0 + 1.0, rows, **kw)
+
+
+def _zones(mem):
+    return [(r["zone"], r["zone_uncertain"]) for r in mem.rows()]
+
+
+# ---------------------------------------------------------------------------
+# 归属：按轮转规则，不按画面区域
+# ---------------------------------------------------------------------------
+
+def test_first_discard_is_only_a_guess_until_user_confirms():
+    """系统不知道谁是庄家：第一张牌只给画面区域的猜测并标“待确认”，不会当成确定结论。"""
     mem = _mem()
-    boxes = [100, 300, 500, 700, 900]
+    rows = [_det("5万", 100, zone="上家")]   # 画面区域给的猜测
+    out = _place(mem, rows, 1.0)
+    first = out[0]
+    assert first["confirmed"] is True
+    assert first["zone"] == "上家" and first["zone_uncertain"] is True and first["zone_source"] == "det"
+    summary = mem.summary()
+    assert summary["turn_certain"] is False and summary["last_placed"]["certain"] is False
+
+    # 没人确认时，后面的牌也只是顺着这条“猜出来的链条”排，全部标待确认
+    rows.append(_det("6条", 400, zone="上家"))
+    out = _place(mem, rows, 3.0)
+    assert [(r["zone"], r["zone_uncertain"]) for r in out] == [("上家", True), ("我", True)]
+
+    # 用户点一下“第一张是我打的”：后面的牌按逆时针重排，变成确定
+    mem.confirm(first["track_id"], zone="我")
+    assert [(r["zone"], r["zone_uncertain"], r["zone_source"]) for r in mem.rows()] == [
+        ("我", False, "user"), ("下家", False, "turn"),
+    ]
+    assert mem.summary()["next_player"] == "对家"
+
+
+def test_turn_order_never_lets_the_same_player_discard_twice():
+    """庄家先出、逆时针轮转：我 → 下家 → 对家 → 上家 → 我，同一个人不可能连出两张。"""
+    mem = _mem()
     tiles = ["5万", "6条", "3筒", "9万", "东风"]
-    expected = ["我", "下家", "对家", "上家", "我"]
-    rows = []
-    for i in range(5):
-        rows.append(_det(tiles[i], boxes[i], zone="对家"))  # 故意给错区域，验证按轮转推断
-        out = mem.update(float(i + 1), rows)
-        newest = [r for r in out if r["seq"] == i + 1][0]
-        assert newest["zone"] == expected[i]
-        assert newest["zone_source"] == "turn"
+    rows, out = [], []
+    for i, tile in enumerate(tiles):
+        rows.append(_det(tile, 100 + 300 * i, zone="对家"))   # 画面区域全给同一个错误猜测
+        out = _place(mem, rows, 1.0 + 2 * i)
+        if i == 0:
+            mem.confirm(out[0]["track_id"], zone="我")          # 第一张：用户点一下“我”（庄家先出）
+    assert [r["zone"] for r in out] == ["我", "下家", "对家", "上家", "我"]
+    assert all(r["zone_uncertain"] is False for r in out)
+    assert all(r["zone_source"] in ("user", "turn") for r in out)
     assert mem.summary()["next_player"] == "下家"
 
 
+def test_correcting_one_tile_rederives_all_following_ones():
+    """改了一张牌是谁打的：后面的牌自动按新顺序重排，不用逐张纠正。"""
+    mem = _mem()
+    tiles = ["5万", "6条", "3筒", "9万"]
+    rows = [_det(t, 100 + 300 * i, zone="对家") for i, t in enumerate(tiles)]
+    out = []
+    for i in range(4):
+        out = _place(mem, rows[: i + 1], 1.0 + 2 * i)
+    mem.confirm(out[0]["track_id"], zone="我")
+    assert [r["zone"] for r in mem.rows()] == ["我", "下家", "对家", "上家"]
+
+    # 第二张其实是对家打的（下家那张没被识别到）：只改这一张，后面的自动跟着变
+    mem.confirm(out[1]["track_id"], zone="对家")
+    assert [r["zone"] for r in mem.rows()] == ["我", "对家", "上家", "我"]
+    assert mem.summary()["next_player"] == "下家"
+
+
+def test_hand_discard_evidence_beats_a_guessed_chain():
+    """本家手牌刚好少了一张、同时桌上出现新牌 → 是我打的；比“猜出来的轮转链条”可靠。"""
+    mem = _mem()
+    rows = [_det("5万", 100, zone="上家")]
+    _place(mem, rows, 1.0)
+    rows.append(_det("6条", 400))
+    _upd(mem, 3.0, rows, hand_discard="6条")
+    out = _upd(mem, 4.0, rows, hand_discard="6条")
+    mine = [r for r in out if r["tile"] == "6条"][0]
+    assert mine["zone"] == "我" and mine["zone_uncertain"] is False and mine["zone_source"] == "hand"
+    assert mem.summary()["next_player"] == "下家"
+
+
+def test_hand_signal_is_ignored_when_it_breaks_a_certain_turn():
+    """轮转本身可靠时，手牌识别抖动给出的“我又出牌了”不采信（没人能连出两张）。"""
+    mem = _mem()
+    out = _place(mem, [_det("5万", 100)], 1.0)
+    mem.confirm(out[0]["track_id"], zone="我")
+    rows = [_det("5万", 100), _det("6条", 400)]
+    _upd(mem, 3.0, rows, hand_discard="6条")
+    out = _upd(mem, 4.0, rows, hand_discard="6条")
+    nxt = [r for r in out if r["tile"] == "6条"][0]
+    assert nxt["zone"] == "下家" and nxt["zone_source"] == "turn" and nxt["zone_uncertain"] is False
+
+
+def test_claimed_discard_makes_the_next_tile_uncertain():
+    """上一张弃牌被吃/碰拿走：出牌的是吃碰的人，系统不知道是谁 → 按规则猜并标待确认。"""
+    mem = _mem()
+    out = _place(mem, [_det("5万", 100)], 1.0)
+    mem.confirm(out[0]["track_id"], zone="上家")
+    # 上家那张从画面里消失（连续两帧看不到 = 被吃碰杠拿走）
+    _upd(mem, 3.0, [])
+    _upd(mem, 4.0, [])
+    rows = [_det("6条", 400)]
+    out = _place(mem, rows, 5.0)
+    assert out[0]["zone"] == ""          # 先等两帧，看上一张是不是只是被手挡住
+    _upd(mem, 7.0, rows)
+    out = _upd(mem, 8.0, rows)
+    # 谁吃碰的不知道：先按“上一位（上家）的下家”= 我 猜，但标待确认，不当成定论
+    assert out[0]["zone"] == "我" and out[0]["zone_uncertain"] is True and out[0]["zone_source"] == "claim"
+    assert mem.summary()["turn_certain"] is False
+    # 用户点一下是谁碰的：这张成为新的锚点
+    mem.confirm(out[0]["track_id"], zone="对家")
+    assert mem.summary()["next_player"] == "上家" and mem.summary()["turn_certain"] is True
+
+
+# ---------------------------------------------------------------------------
+# 误检：确认后马上消失的撤回；用户忽略过的不再冒出来
+# ---------------------------------------------------------------------------
+
+def test_short_lived_false_positive_is_retracted():
+    """筹码堆/骰子盘被当成牌：出现两帧就被“确认”，但几帧后消失 → 判为误检撤回，不挂在轮转链条里。"""
+    mem = _mem()
+    out = _place(mem, [_det("1万", 100)], 1.0)
+    assert out[0]["confirmed"] is True and out[0]["zone_uncertain"] is True
+    for i in range(4):                      # 马上就没了
+        out = _upd(mem, 3.0 + i, [])
+    assert out == []
+    assert any("误检" in f["reason"] for f in mem.fixes)
+    assert [r for r in mem.summary()["fixes"] if "误检" in r["reason"]]
+    # 撤回之后：下一张真牌的归属拿不准，标待确认（而不是顺着错的链条往下排）
+    out = _place(mem, [_det("2万", 400)], 8.0)
+    assert out[0]["zone_uncertain"] is True and out[0]["zone_source"] == "det"
+
+
+def test_real_tile_taken_by_a_claim_is_not_retracted():
+    """在桌上待够了时间才不见的牌是被吃碰拿走，不是误检。"""
+    mem = _mem()
+    _place(mem, [_det("1万", 100)], 1.0)
+    for i in range(12):                     # 在桌上待了 12 秒
+        _upd(mem, 2.0 + i, [_det("1万", 100)])
+    for i in range(4):
+        _upd(mem, 14.0 + i, [])
+    assert not any("误检" in f["reason"] for f in mem.fixes)
+
+
+def test_opening_false_positives_before_hand_is_seen_are_not_counted():
+    """开局前几秒筹码被当成牌：还没发牌（没识别到本家手牌），不可能有人出牌 → 不计数、不问用户、不推进轮转。"""
+    mem = _mem()
+    chip = _det("9筒", 100, zone="上家")                           # 画面区域给的猜测是“上家”
+    out = _place(mem, [chip], 2.0, hand_tiles=[])                 # 画面里还没有手牌
+    assert out[0]["confirmed"] is True and out[0]["predeal"] is True
+    assert out[0]["zone"] == "" and out[0]["zone_uncertain"] is False
+    assert mem.counted_tiles() == [] and mem.summary()["predeal"] == 1
+    assert mem.summary()["hand_seen"] is False
+    assert mem.summary()["next_player"] is None and mem.summary()["last_player"] is None   # 轮转没被筹码推动
+
+    # 筹码在桌上待多久都不会“变成牌”：待了 30 秒之后仍然不计数（不是只挡开头几秒）
+    for i in range(6):
+        out = _upd(mem, 7.0 + 5 * i, [chip], hand_tiles=[])
+    assert out[0]["predeal"] is True and mem.counted_tiles() == []
+
+    # 识别到手牌（发牌）：筹码已经在桌上待了很久 → 固定为“开局就有”，仍然不算牌、不进牌河顺序
+    out = _upd(mem, 38.0, [chip])
+    assert out[0]["predeal"] is True and out[0]["zone"] == ""
+    assert mem.counted_tiles() == [] and mem.summary()["hand_seen"] is True
+    assert mem.summary()["next_player"] is None
+
+    # 发牌后的第一张真牌才是第一张出牌（待确认），轮转从它开始，没有筹码占位
+    tile = _det("5万", 600, zone="上家")
+    out = _place(mem, [chip, tile], 40.0)
+    assert [(r["tile"], r["predeal"], r["zone_uncertain"]) for r in out] == [
+        ("9筒", True, False), ("5万", False, True),
+    ]
+    assert mem.counted_tiles() == ["5万"]
+    mem.confirm(out[1]["track_id"], zone="我")                    # 用户点一下“我”
+    assert [(r["zone"], r["zone_uncertain"]) for r in mem.rows()] == [("", False), ("我", False)]
+    assert mem.summary()["next_player"] == "下家" and mem.summary()["turn_certain"] is True
+    nxt = _place(mem, [chip, tile, _det("6条", 900)], 42.0)
+    assert nxt[-1]["zone"] == "下家" and nxt[-1]["zone_uncertain"] is False
+
+
+def test_tiles_seen_right_before_the_hand_is_recognized_are_not_marked_predeal():
+    """跳转后头一两帧手牌还没认出来：这几秒里上桌的牌照常算牌，不会因为手牌晚认出一帧就被当成筹码。"""
+    mem = _mem()
+    rows = [_det("5万", 100), _det("6条", 400)]
+    out = _place(mem, rows, 10.0, hand_tiles=[])
+    assert [r["predeal"] for r in out] == [True, True]             # 没发牌时先都不算
+    out = _place(mem, rows, 12.0)                                  # 两秒后手牌认出来了
+    assert [r["predeal"] for r in out] == [False, False] and mem.counted_tiles() == ["5万", "6条"]
+
+
+def test_user_discard_mark_implies_the_deal_when_the_hand_is_never_recognized():
+    """手牌一直识别不到：用户记了一条出牌就说明已经发牌，之后的牌照常记。
+
+    之前就在桌上的东西不悄悄丢掉（手牌识别不到时，桌上的可能是跳转过来的一整条牌河），
+    而是进“待确认”让用户点一下是谁打的（筹码就点“不是牌”）。
+    """
+    mem = _mem()
+    chip = _det("9筒", 100, zone="对家")
+    _place(mem, [chip], 2.0, hand_tiles=[])
+    for i in range(4):
+        _upd(mem, 4.0 + i, [chip], hand_tiles=[])
+    assert mem.user_marked_discard(9.0) is True
+    assert mem.user_marked_discard(12.0) is False                  # 已经认出发牌了
+    out = _place(mem, [chip, _det("5万", 600)], 10.0, hand_tiles=[])
+    assert [(r["tile"], r["predeal"], r["zone_uncertain"]) for r in out] == [
+        ("9筒", False, True), ("5万", False, True),
+    ]
+    assert mem.summary()["hand_seen"] is True and mem.summary()["turn_certain"] is False
+    mem.confirm(out[0]["track_id"], hide=True)                     # 用户：这摞筹码不是牌
+    assert mem.counted_tiles() == ["5万"] and len(mem.rows()) == 1
+
+
+def test_small_hand_after_melds_also_counts_as_the_deal():
+    """副露多的手牌只剩四五张：连续几帧都认到手牌同样算已经发牌，不能因为不到 6 张就一直不记牌。"""
+    mem = _mem()
+    chip = _det("9筒", 100)
+    _place(mem, [chip], 2.0, hand_tiles=[])
+    small = ["1万", "5条", "白板", "红中"]
+    for i in range(2):
+        out = _upd(mem, 10.0 + i, [chip], hand_tiles=small)
+        assert out[0]["predeal"] is True and mem.summary()["hand_seen"] is False   # 才认到两帧，再等一帧
+    out = _upd(mem, 12.0, [chip], hand_tiles=small)
+    assert mem.summary()["hand_seen"] is True
+    assert out[0]["predeal"] is True                               # 筹码在发牌前就在桌上：固定为“开局就有”
+    out = _place(mem, [chip, _det("5万", 600)], 14.0, hand_tiles=small)
+    assert [r["predeal"] for r in out] == [True, False] and mem.counted_tiles() == ["5万"]
+
+    # 单帧冒出一两张“手牌”是噪声，中间断过就要重新数
+    mem = _mem()
+    _place(mem, [chip], 2.0, hand_tiles=[])
+    _upd(mem, 5.0, [chip], hand_tiles=["1万"])
+    _upd(mem, 6.0, [chip], hand_tiles=[])
+    _upd(mem, 7.0, [chip], hand_tiles=["1万"])
+    _upd(mem, 8.0, [chip], hand_tiles=["1万"])
+    assert mem.summary()["hand_seen"] is False
+    _upd(mem, 9.0, [chip], hand_tiles=["1万"])
+    assert mem.summary()["hand_seen"] is True
+
+
+def test_persistent_predeal_track_survives_until_the_deal():
+    """筹码在发牌前被手挡住很久也不删：发牌时它还在（首次出现时间早），才会被固定为“开局就有”。"""
+    mem = _mem()
+    chip = _det("9筒", 100)
+    _place(mem, [chip], 2.0, hand_tiles=[])
+    for i in range(4):                                             # 多看几帧：确实是桌上的东西
+        _upd(mem, 3.0 + i, [chip], hand_tiles=[])
+    for i in range(50):                                            # 被挡住 50 帧（普通轨迹 45 帧就删了）
+        _upd(mem, 10.0 + i, [], hand_tiles=[])
+    out = _upd(mem, 61.0, [chip])                                  # 发牌时它又被看到
+    assert out[0]["predeal"] is True and mem.counted_tiles() == []
+    out = _place(mem, [chip, _det("5万", 600)], 63.0)
+    assert [r["predeal"] for r in out] == [True, False] and mem.counted_tiles() == ["5万"]
+
+
+def test_predeal_track_survives_being_missed_and_absorbs_its_detection_again():
+    """筹码被手挡住很久也不会被删：再被看到时还是那条“开局就有”的轨迹，不会变成一张新牌算到某人头上。"""
+    mem = _mem()
+    chip = _det("9筒", 100)
+    _place(mem, [chip], 2.0, hand_tiles=[])
+    for i in range(4):
+        _upd(mem, 10.0 + 5 * i, [chip], hand_tiles=[])
+    _upd(mem, 32.0, [chip])                                        # 发牌：筹码固定为“开局就有”
+    for i in range(50):                                            # 被挡住 50 帧（普通轨迹 20/45 帧就删了）
+        _upd(mem, 33.0 + i, [])
+    assert mem.summary()["predeal"] == 1
+    out = _place(mem, [chip, _det("5万", 600)], 88.0)
+    assert [(r["tile"], r["predeal"]) for r in out] == [("9筒", True), ("5万", False)]
+    assert len(mem.rows()) == 2 and mem.counted_tiles() == ["5万"]
+    assert out[1]["zone_uncertain"] is True                        # 这张真牌是第一张出牌，不是“某人的下一张”
+
+
+def test_predeal_things_stay_out_of_the_discard_chain():
+    """筹码不参与“谁打的”推断：不触发 4 张规则、不会被出牌标记认领；用户亲自确认过的除外。"""
+    mem = _mem()
+    chips = [_det("9筒", 100), _det("9筒", 300), _det("9筒", 500)]
+    _place(mem, chips, 2.0, hand_tiles=[])
+    for i in range(3):
+        _upd(mem, 10.0 + 5 * i, chips, hand_tiles=[])
+    hand = ["9筒", "1万", "2万", "3万", "4万", "5万", "6万", "7万", "8万", "9万", "1筒", "2筒", "3筒"]
+    real = _det("9筒", 900)
+    out = _place(mem, chips + [real], 30.0, hand_tiles=hand)
+    assert mem.counted_tiles() == ["9筒"]
+    assert not any("最多" in f["reason"] for f in mem.fixes)
+    assert out[-1]["conflict"] is False
+
+    mem = _mem()
+    out = _place(mem, [_det("西风", 100)], 2.0, hand_tiles=[])
+    assert mem.sync_marks([("m1", "我", "西风", 3.0)]) is False    # 这条出牌标记不会绑到筹码上
+    assert mem.rows()[0]["marked"] is False and mem.counted_tiles() == []
+
+    # 用户亲自把“开局就有”的东西认成一张牌：照用户说的算，并成为轮转锚点
+    mem.confirm(out[0]["track_id"], zone="我")
+    assert mem.rows()[0]["predeal"] is False and mem.counted_tiles() == ["西风"]
+    assert mem.summary()["next_player"] == "下家"
+    mem.revert()                                                   # 撤销纠正：又回到“不算牌”
+    assert mem.rows()[0]["predeal"] is True and mem.counted_tiles() == []
+
+
+def test_wrong_motion_estimate_does_not_break_tracking():
+    """运动估计被挥动的手带偏（整桌轨迹被“搬走”）：真牌仍按运动前的位置对上原轨迹，不会变成新牌。"""
+    mem = _mem()
+    out = _place(mem, [_det("5万", 100), _det("6条", 400)], 1.0)
+    ids = [r["track_id"] for r in out]
+    motion = np.array([[1.0, 0.0, 120.0], [0.0, 1.0, 30.0], [0.0, 0.0, 1.0]])   # 平移 120px（1.5 张牌）
+    out = _upd(mem, 3.0, [_det("5万", 100), _det("6条", 400)], motion=motion)
+    assert sorted(r["track_id"] for r in out) == ids and len(out) == 2
+    # 这一帧没看到 6条：它的位置退回运动前（漏一帧仍保留），下一帧按原位就能接上、不新建
+    out = _upd(mem, 4.0, [_det("5万", 100)], motion=motion)
+    assert sorted(r["track_id"] for r in out) == ids
+    out = _upd(mem, 5.0, [_det("5万", 100), _det("6条", 400)])
+    assert sorted(r["track_id"] for r in out) == ids and len(out) == 2
+
+
+def test_user_marked_or_long_seen_tiles_are_never_retracted():
+    mem = _mem()
+    first, second = _place(mem, [_det("5万", 100), _det("6条", 400)], 1.0)
+    mem.sync_marks([("m1", "我", "5万", 1.5)])
+    for i in range(6):                      # 6条 不再被看到
+        out = _upd(mem, 3.0 + i, [_det("5万", 100)])
+    assert [r["tile"] for r in out] == ["5万"]
+    tid_a, tid_b = first["track_id"], second["track_id"]
+    assert mem.get(tid_b).retracted is True        # 只看过两帧就不见：按误检撤回
+    for i in range(5):                      # 5万 也连续几帧看不到：它是用户标记过的，不能当误检撤回
+        _upd(mem, 9.0 + i, [])
+    assert mem.get(tid_a).retracted is False
+
+    mem = _mem()
+    _place(mem, [_det("5万", 100), _det("6条", 400)], 1.0)
+    for i in range(4):                      # 两张牌都连续看了 6 帧
+        out = _upd(mem, 3.0 + i, [_det("5万", 100), _det("6条", 400)])
+    tid_b = [r["track_id"] for r in out if r["tile"] == "6条"][0]
+    for i in range(5):                      # 6条 被手挡住 / 被吃碰拿走
+        _upd(mem, 7.0 + i, [_det("5万", 100)])
+    assert mem.get(tid_b).retracted is False
+
+
+def test_hidden_track_keeps_absorbing_detections_at_the_same_spot():
+    """用户点过“忽略”的误检：同一位置之后再被检测到也被吸收，不用反复点。"""
+    mem = _mem()
+    out = _place(mem, [_det("1万", 100)], 1.0)
+    info = mem.confirm(out[0]["track_id"], hide=True)
+    assert info is not None and info["kind"] == "track_hide"
+    for i in range(3):
+        out = _upd(mem, 3.0 + i, [_det("1万", 104)])
+        assert out == []
+    assert mem.counted_tiles() == []
+    assert mem.summary()["auto_ignored"] == 0
+
+
+def test_non_tile_rows_are_dropped_unless_a_confirmed_tile_is_there():
+    """像用户忽略过的误检（负样本）直接不进牌桌；但已确认是真牌的位置不受影响。"""
+    mem = _mem()
+    assert _upd(mem, 1.0, [_det("1万", 100, non_tile=True)]) == []
+    assert mem.summary()["auto_ignored"] == 1
+    assert mem.auto_ignores[0]["tile"] == "1万"
+    out = _place(mem, [_det("2万", 400)], 2.0)
+    assert len(out) == 1
+    # 同一个位置被负样本规则误伤：这张牌已经确认是真的，照常跟踪
+    out = _upd(mem, 4.0, [_det("2万", 404, non_tile=True)])
+    assert len(out) == 1 and out[0]["tile"] == "2万"
+
+
+# ---------------------------------------------------------------------------
+# 用户标记 = 轮转锚点
+# ---------------------------------------------------------------------------
+
+def test_marks_anchor_the_turn_and_unbind_when_deleted():
+    mem = _mem()
+    tiles = ["5万", "6条", "3筒"]
+    rows = [_det(t, 100 + 300 * i) for i, t in enumerate(tiles)]
+    out = []
+    for i in range(3):
+        out = _place(mem, rows[: i + 1], 1.0 + 2 * i)
+    assert all(r["zone_uncertain"] for r in out)
+    # 用户以前记过“我 打 5万”（比如学习库里回放的标记）：绑到桌上那张 5万，后面的牌按轮转重排
+    assert mem.sync_marks([("m1", "我", "5万", 2.5)]) is True
+    assert [(r["zone"], r["zone_uncertain"], r["zone_source"], r["marked"]) for r in mem.rows()] == [
+        ("我", False, "mark", True), ("下家", False, "turn", False), ("对家", False, "turn", False),
+    ]
+    assert mem.summary()["next_player"] == "上家"
+    # 没有变化的同步不重排
+    assert mem.sync_marks([("m1", "我", "5万", 2.5)]) is False
+    # 标记被删除：那张牌恢复自动判定（待确认），后面的跟着重排
+    assert mem.sync_marks([]) is True
+    out = mem.rows()
+    assert all(r["zone_uncertain"] for r in out) and not any(r["marked"] for r in out)
+    assert out[0]["zone_source"] == "det"
+
+
+def test_mark_binds_to_the_nearest_tile_with_that_name():
+    mem = _mem()
+    rows = [_det("北风", 100), _det("北风", 400)]
+    _place(mem, rows[:1], 1.0)
+    _place(mem, rows, 10.0)
+    assert mem.sync_marks([("m1", "上家", "北风", 11.0)]) is True
+    assert [(r["zone"], r["marked"]) for r in mem.rows()] == [("对家", False), ("上家", True)]
+
+
+def test_mark_arriving_before_the_tile_is_confirmed_still_binds():
+    """先有标记、后看到牌（回放 / 跳转后重新识别）：牌一确认上桌就绑上。"""
+    mem = _mem()
+    assert mem.sync_marks([("m1", "我", "5万", 1.5)]) is False   # 桌上还没有牌
+    out = _place(mem, [_det("5万", 100)], 1.0)
+    assert mem.sync_marks([("m1", "我", "5万", 1.5)]) is True
+    assert out and mem.rows()[0]["zone"] == "我" and mem.rows()[0]["marked"] is True
+    assert mem.summary()["next_player"] == "下家"
+
+
+def test_renaming_a_tile_does_not_confirm_its_attribution():
+    """只改牌名、没选是谁打的：归属仍是“待确认”，不能因为改了牌名就把猜测坐实。"""
+    mem = _mem()
+    out = _place(mem, [_det("5万", 100)], 1.0)
+    assert out[0]["zone_uncertain"] is True
+    mem.confirm(out[0]["track_id"], tile="东风")
+    row = mem.rows()[0]
+    assert row["tile"] == "东风" and row["zone_uncertain"] is True and row["corrected"] is True
+    assert mem.summary()["turn_certain"] is False
+    mem.confirm(out[0]["track_id"], zone="我")
+    row = mem.rows()[0]
+    assert row["zone"] == "我" and row["zone_uncertain"] is False and mem.summary()["turn_certain"] is True
+
+
+# ---------------------------------------------------------------------------
+# 跟踪：同一张牌不能变成两张
+# ---------------------------------------------------------------------------
+
 def test_locked_track_is_not_relabelled_or_reassigned():
     mem = _mem()
-    mem.update(1.0, [_det("5万", 100, conf=0.9)])
-    out = mem.update(2.0, [_det("5万", 100, conf=0.9)])
+    _upd(mem, 1.0, [_det("5万", 100, conf=0.9)])
+    out = _upd(mem, 2.0, [_det("5万", 100, conf=0.9)])
     assert out[0]["locked"] is True and out[0]["tile"] == "5万"
     zone_before = out[0]["zone"]
-    # 后续帧模型改口成 6万、区域也变成下家：已锁定的牌名和归属都不能再变
+    # 后续帧模型改口成 6万、区域也变了：已锁定的牌名和归属都不能再变
     for i in range(3):
-        out = mem.update(3.0 + i, [_det("6万", 100, zone="下家", conf=0.95)])
+        out = _upd(mem, 3.0 + i, [_det("6万", 100, zone="下家", conf=0.95)])
         assert out[0]["tile"] == "5万"
         assert out[0]["zone"] == zone_before
         assert out[0]["track_id"] == 1
@@ -56,82 +481,71 @@ def test_locked_track_is_not_relabelled_or_reassigned():
 
 def test_occlusion_keeps_track_and_no_duplicate_on_return():
     mem = _mem()
-    mem.update(1.0, [_det("3条", 100)])
-    out = mem.update(2.0, [_det("3条", 100)])
+    _upd(mem, 1.0, [_det("3条", 100)])
+    out = _upd(mem, 2.0, [_det("3条", 100)])
     assert out[0]["tile"] == "3条" and out[0]["locked"] is True
     tid = out[0]["track_id"]
     # 被手挡住：漏检 1 帧仍显示；连续 2 帧算遮挡不显示，但记忆还在（记牌仍计入）
-    assert len(mem.update(3.0, [])) == 1
-    assert mem.update(4.0, []) == []
+    assert len(_upd(mem, 3.0, [])) == 1
+    assert _upd(mem, 4.0, []) == []
     assert "3条" in mem.counted_tiles()
     # 重新出现：恢复原轨迹，不新建
-    out = mem.update(5.0, [_det("3条", 100)])
+    out = _upd(mem, 5.0, [_det("3条", 100)])
     assert len(out) == 1 and out[0]["track_id"] == tid and out[0]["tile"] == "3条"
-    assert len([r for r in mem.rows()]) == 1
+    assert len(mem.rows()) == 1
 
 
-def test_baseline_multiple_new_tiles_does_not_advance_turn():
+def test_same_tile_with_a_new_box_is_not_a_second_discard():
+    """同一张牌的检测框跳到旁边（0.9 张牌以内）：是换框，不是新打出的一张。"""
     mem = _mem()
-    out = mem.update(1.0, [
-        _det("1万", 100, zone="下家"),
-        _det("2万", 300, zone="对家"),
-        _det("3万", 500, zone="上家"),
-    ])
-    assert {r["tile"]: r["zone"] for r in out} == {"1万": "下家", "2万": "对家", "3万": "上家"}
-    assert all(r["zone_source"] == "det" for r in out)
-    # 之后单独出现的新牌从庄家（我）开始轮转
-    out2 = mem.update(2.0, [
-        _det("1万", 100, zone="下家"),
-        _det("2万", 300, zone="对家"),
-        _det("3万", 500, zone="上家"),
-        _det("4万", 700, zone="对家"),
-    ])
-    new_row = [r for r in out2 if r["tile"] == "4万"][0]
-    assert new_row["zone"] == "我" and new_row["zone_source"] == "turn"
+    out = _place(mem, [_det("5万", 100)], 1.0)
+    tid = out[0]["track_id"]
+    mem.confirm(tid, zone="我")
+    for i in range(2):
+        out = _upd(mem, 3.0 + i, [_det("5万", 170)])
+    assert len(out) == 1 and out[0]["track_id"] == tid and out[0]["zone"] == "我"
 
 
-def test_hand_discard_labels_newest_track_as_me():
+def test_two_tiles_seen_together_are_split_into_two_tracks():
+    """旁边的框如果连续几帧和原框同时出现，那确实是两张牌：拆开。"""
     mem = _mem()
-    mem.update(1.0, [_det("7条", 100, zone="对家")])
-    out = mem.update(2.0, [
-        _det("7条", 100, zone="对家"),
-        _det("3筒", 300, zone="对家"),
-    ], hand_discard="9万")
-    newest = [r for r in out if r["seq"] == 2][0]
-    assert newest["tile"] == "9万"
-    assert newest["zone"] == "我"
-    assert newest["source"] == "hand"
-    assert mem.summary()["next_player"] == "下家"
+    out = _place(mem, [_det("5万", 100)], 1.0)
+    tid = out[0]["track_id"]
+    _upd(mem, 3.0, [_det("6条", 150)])                     # 只看到旁边那个框：先当作换框嫌疑
+    for i in range(3):
+        out = _upd(mem, 4.0 + i, [_det("5万", 100), _det("6条", 150)])
+    assert len(out) == 2
+    assert [r["track_id"] for r in out] == [tid, tid + 1]
+    assert sorted(r["tile"] for r in out) == ["5万", "6条"]
+
+
+def test_overlapping_duplicate_boxes_merge_into_one_track():
+    mem = _mem()
+    _upd(mem, 1.0, [_det("5万", 100)])
+    out = _upd(mem, 2.0, [_det("5万", 100), _det("5万", 108)])
+    assert len(out) == 1
+    out = _upd(mem, 3.0, [_det("5万", 100), _det("5万", 108)])
+    assert len(out) == 1 and out[0]["locked"] is True
 
 
 def test_fallback_lock_stops_label_flicker():
     mem = _mem()
-    # 模型对同一张牌反复改口（5万/6万 交替）：前 3 帧未锁，第 4 帧按最高票锁定后不再变化
+    # 模型对同一张牌反复改口（5万/6万 交替）：票数够了按最高票锁定，之后不再变化
     for i in range(4):
-        out = mem.update(1.0 + i, [_det("5万" if i % 2 == 0 else "6万", 100, conf=0.5)])
+        out = _upd(mem, 1.0 + i, [_det("5万" if i % 2 == 0 else "6万", 100, conf=0.5)])
     assert out[0]["locked"] is True
     locked_tile = out[0]["tile"]
     for i in range(3):
-        out = mem.update(5.0 + i, [_det("6万" if locked_tile == "5万" else "5万", 100, conf=0.9)])
+        out = _upd(mem, 5.0 + i, [_det("6万" if locked_tile == "5万" else "5万", 100, conf=0.9)])
         assert out[0]["tile"] == locked_tile
-
-
-def test_false_positive_rolls_back_turn_order():
-    mem = _mem()
-    out = mem.update(1.0, [_det("1万", 100)])  # 只出现一帧的误检，按轮转先占“我”
-    assert out[0]["zone"] == "我"
-    mem.update(2.0, [])  # 下一帧消失：TENTATIVE 被丢弃，轮转回退
-    assert mem.summary()["next_player"] == "我"
-    out = mem.update(3.0, [_det("2万", 300)])
-    assert out[0]["zone"] == "我" and out[0]["zone_source"] == "turn"
 
 
 def test_copies_rule_relabels_weakest_track():
     mem = _mem()
-    rows_t1 = [_det("5万", 100, conf=0.5)] + [_det("5万", 300 + 200 * i, conf=1.0) for i in range(4)]
-    mem.update(1.0, rows_t1)
-    rows_t2 = [_det("6万", 100, conf=0.5)] + [_det("5万", 300 + 200 * i, conf=1.0) for i in range(4)]
-    out = mem.update(2.0, rows_t2)
+    rows_t1 = [_det("5万", 100, conf=0.5)] + [_det("5万", 400 + 300 * i, conf=1.0) for i in range(4)]
+    _upd(mem, 1.0, rows_t1)
+    rows_t2 = [_det("6万", 100, conf=0.5)] + [_det("5万", 400 + 300 * i, conf=1.0) for i in range(4)]
+    out = _upd(mem, 2.0, rows_t2)
     fixed = [r for r in out if r["tile"] == "6万"]
     assert len(fixed) == 1
     assert fixed[0]["source"] == "rule"
@@ -166,14 +580,18 @@ def test_estimate_motion_returns_original_coordinates():
     assert abs((cy1 - cy0) - dy) < 12
 
 
-def test_hand_stabilizer_holds_occlusion_and_reports_discard():
+# ---------------------------------------------------------------------------
+# 本家手牌稳定器
+# ---------------------------------------------------------------------------
+
+def test_hand_stabilizer_holds_occlusion_and_reports_change():
     stab = HandStabilizer()
     out = stab.update(1.0, ["1万", "2万", "3万", "4万"])
     assert out["tiles"] == ["1万", "2万", "3万", "4万"] and not out["held"]
     # 变短只出现一帧：先保留（可能是手指遮挡）
     held = stab.update(2.0, ["1万", "2万", "3万"])
     assert held["held"] is True and held["tiles"] == ["1万", "2万", "3万", "4万"]
-    # 连续两帧一致：确认打出 4万
+    # 连续两帧一致：确认少了 4万
     changed = stab.update(3.0, ["1万", "2万", "3万"])
     assert changed["removed"] == ["4万"] and changed["held"] is False
     # 变长立即接受（摸牌）
@@ -181,18 +599,55 @@ def test_hand_stabilizer_holds_occlusion_and_reports_discard():
     assert grown["added"] == ["5万"] and not grown["held"]
 
 
+def test_hand_stabilizer_discard_signal_needs_a_stable_full_hand():
+    stab = HandStabilizer()
+    hand = [f"{i}万" for i in range(1, 10)] + ["1筒", "2筒", "3筒"]
+    stab.update(1.0, hand)
+    stab.update(2.0, hand)
+    stab.update(3.0, hand)
+    # 打出一张：先看到 12 张（第一帧先保留），下一帧一致 → 确认，discard = 打出的那张
+    held = stab.update(4.0, hand[:-1])
+    assert held["held"] is True and held["discard"] is None
+    out = stab.update(5.0, hand[:-1])
+    assert out["discard"] == "3筒" and out["removed"] == ["3筒"] and not out["held"]
+    # 多看到一张（遮挡解除/识别抖动）不是出牌
+    out = stab.update(6.0, hand)
+    assert out["discard"] is None and out["added"] == ["3筒"]
+
+
+def test_hand_stabilizer_waits_for_a_stable_hand_and_detects_a_swap():
+    """手牌还没稳定过（拿牌、理牌、每帧都在变）时的增减不是出牌信号；稳定后“打出一张 + 摸进一张”算一次出牌。"""
+    stab = HandStabilizer()
+    hand = [f"{i}万" for i in range(1, 10)] + ["1筒", "2筒", "3筒"]
+    stab.update(1.0, hand)
+    stab.update(2.0, hand[:-1])
+    out = stab.update(3.0, hand[:-1])
+    assert out["discard"] is None
+
+    stab.reset(hand)
+    stab.update(10.0, hand)
+    stab.update(11.0, hand)
+    swapped = hand[:-1] + ["9筒"]
+    assert stab.update(12.0, swapped)["discard"] is None     # 第一帧先保留
+    out = stab.update(13.0, swapped)
+    assert out["discard"] == "3筒"                            # 13→13：打出 3筒、摸进 9筒
+
+
+# ---------------------------------------------------------------------------
+# 用户纠正按轨迹长期有效 + 学习库回放
+# ---------------------------------------------------------------------------
+
 def test_confirm_persists_on_track_and_revert_restores():
     mem = _mem()
-    mem.update(1.0, [_det("5万", 100, conf=0.9)])
-    out = mem.update(2.0, [_det("5万", 100, conf=0.9)])
+    _upd(mem, 1.0, [_det("5万", 100, conf=0.9)])
+    out = _upd(mem, 2.0, [_det("5万", 100, conf=0.9)])
     tid = out[0]["track_id"]
     info = mem.confirm(tid, tile="东风", zone="上家")
     assert info is not None and info["tile"] == "东风" and info["zone"] == "上家"
-    track = mem.get(tid)
-    track.fix_id = 77
+    mem.get(tid).fix_id = 77
     # 后续帧模型继续给错牌名/错归属：用户纠正后的轨迹不再被改
     for i in range(4):
-        out = mem.update(3.0 + i, [_det("6万", 100, zone="下家", conf=0.95)])
+        out = _upd(mem, 3.0 + i, [_det("6万", 100, zone="下家", conf=0.95)])
         assert out[0]["tile"] == "东风" and out[0]["zone"] == "上家"
         assert out[0]["corrected"] is True and out[0]["correction_id"] == 77
     # 撤销纠正：恢复为自动识别
@@ -209,7 +664,7 @@ def test_memory_lookup_fix_applies_to_one_track_only():
         return {"id": 42, "tile": "东风", "zone": "上家"}
 
     mem = _mem(memory_lookup=lookup)
-    out = mem.update(1.0, [_det("1万", 100), _det("2万", 300)])
+    out = _upd(mem, 1.0, [_det("1万", 100), _det("2万", 400)])
     assert len(out) == 2
     restored = [r for r in out if r["user"]]
     assert len(restored) == 1 and restored[0]["tile"] == "东风" and restored[0]["zone"] == "上家"
@@ -217,7 +672,7 @@ def test_memory_lookup_fix_applies_to_one_track_only():
 
 
 def test_lookup_track_fix_rejects_far_time(tmp_path):
-    np = pytest.importorskip("numpy")
+    pytest.importorskip("numpy")
     frame = np.zeros((360, 640, 3), dtype=np.uint8)
     video = tmp_path / "v.mp4"
     ldir = tmp_path / "learning"
@@ -233,6 +688,25 @@ def test_lookup_track_fix_rejects_far_time(tmp_path):
     assert saved["ids"]
 
 
+def test_hide_record_matches_regardless_of_time_and_saves_negative_sample(tmp_path):
+    """"不是牌"的结论按位置长期有效：不管过多久、同一位置再被检测到都要继续忽略；忽略时也存一张样本图。"""
+    pytest.importorskip("numpy")
+    frame = np.full((360, 640, 3), 30, dtype=np.uint8)
+    video = tmp_path / "v.mp4"
+    ldir = tmp_path / "learning"
+    box = [100, 100, 180, 220]
+    saved = record_table_correction(
+        video, 58.0,
+        [{"box": box, "predicted": "1万", "prev_zone": "对家", "tile": "", "zone": "我", "delete": True}],
+        frame=frame, learning_dir=ldir,
+    )
+    assert saved["samples"] == 1
+    found = lookup_track_fix(video, 93.0, box, learning_dir=ldir)
+    assert found is not None and found["hide"] is True and found["id"] == saved["ids"][0]
+    # 不重叠的位置不套用
+    assert lookup_track_fix(video, 58.0, [300, 100, 380, 220], learning_dir=ldir) is None
+
+
 def test_box_in_known_matches_locked_tiles_only():
     from mahjong.vision_auto import _box_in_known
 
@@ -243,7 +717,7 @@ def test_box_in_known_matches_locked_tiles_only():
 
 
 def test_record_and_lookup_track_fix_and_include_table_flag(tmp_path):
-    np = pytest.importorskip("numpy")
+    pytest.importorskip("numpy")
     frame = np.zeros((360, 640, 3), dtype=np.uint8)
     video = tmp_path / "v.mp4"
     ldir = tmp_path / "learning"
@@ -268,19 +742,23 @@ def test_record_and_lookup_track_fix_and_include_table_flag(tmp_path):
     assert out_with["table"][0]["tile"] == "6万"
 
 
+# ---------------------------------------------------------------------------
+# 落定即锁定
+# ---------------------------------------------------------------------------
+
 def test_settle_freezes_box_and_ignores_jitter():
     """落定即锁定：连续稳定 6 帧后冻结位置，检测抖动不再改写框和牌名。"""
     mem = _mem()
-    mem.update(1.0, [_det("5万", 100, conf=0.9)])
-    out = mem.update(2.0, [_det("5万", 100, conf=0.9)])
+    _upd(mem, 1.0, [_det("5万", 100, conf=0.9)])
+    out = _upd(mem, 2.0, [_det("5万", 100, conf=0.9)])
     assert out[0]["locked"] is True and out[0]["settled"] is False
     for i in range(6):
-        out = mem.update(3.0 + i, [_det("5万", 100, conf=0.9)])
+        out = _upd(mem, 3.0 + i, [_det("5万", 100, conf=0.9)])
     assert out[0]["settled"] is True
     frozen = list(out[0]["box"])
     # 之后检测抖动 ±6px（< 0.25 张牌宽）不改写框，牌名保持
     for i, dx in enumerate((6, -5, 4, -6, 3)):
-        out = mem.update(10.0 + i, [_det("5万", 100 + dx, conf=0.9)])
+        out = _upd(mem, 10.0 + i, [_det("5万", 100 + dx, conf=0.9)])
         assert out[0]["tile"] == "5万" and out[0]["locked"] is True
         assert out[0]["box"] == frozen
 
@@ -288,65 +766,20 @@ def test_settle_freezes_box_and_ignores_jitter():
 def test_settled_track_unlocks_when_pushed_and_reidentifies():
     """落定后被顶走（连续 3 帧位移 > 0.7 张牌）才解锁重识别；单帧抖动不解锁。"""
     mem = _mem()
-    mem.update(1.0, [_det("5万", 100, conf=0.9)])
-    mem.update(2.0, [_det("5万", 100, conf=0.9)])
+    _upd(mem, 1.0, [_det("5万", 100, conf=0.9)])
+    _upd(mem, 2.0, [_det("5万", 100, conf=0.9)])
     for i in range(6):
-        out = mem.update(3.0 + i, [_det("5万", 100, conf=0.9)])
+        out = _upd(mem, 3.0 + i, [_det("5万", 100, conf=0.9)])
     assert out[0]["settled"] is True
     # 单帧大位移：不解锁
-    out = mem.update(9.5, [_det("6万", 160, conf=0.9)])
+    out = _upd(mem, 9.5, [_det("6万", 160, conf=0.9)])
     assert out[0]["tile"] == "5万" and out[0]["settled"] is True
     # 回到原位：位移计数清零
-    out = mem.update(9.8, [_det("5万", 100, conf=0.9)])
+    out = _upd(mem, 9.8, [_det("5万", 100, conf=0.9)])
     assert out[0]["tile"] == "5万" and out[0]["settled"] is True
-    # 被顶走 60px（0.75 张牌宽，仍在匹配门限 0.8 内）连续 3 帧：解锁，牌名清空等待重新识别
+    # 被顶走 60px（0.75 张牌宽）连续出现：这是同一张牌被推走了，解锁并重新识别成新看到的牌名
     for i in range(3):
-        out = mem.update(10.0 + i, [_det("6万", 160, conf=0.9)])
-    assert out[0]["tile"] == "?" and out[0]["locked"] is False
-    assert any("位置大幅移动" in f["reason"] for f in mem.fixes)
-    # 新位置连续两帧 6万：重新锁定为新牌名
-    mem.update(13.0, [_det("6万", 160, conf=0.9)])
-    out = mem.update(14.0, [_det("6万", 160, conf=0.9)])
+        out = _upd(mem, 10.0 + i, [_det("6万", 160, conf=0.9)])
+    assert len(out) == 1
     assert out[0]["tile"] == "6万" and out[0]["locked"] is True
-
-
-def test_settle_freezes_box_and_ignores_jitter():
-    """落定即锁定：连续稳定 6 帧后冻结位置，检测抖动不再改写框和牌名。"""
-    mem = _mem()
-    mem.update(1.0, [_det("5万", 100, conf=0.9)])
-    out = mem.update(2.0, [_det("5万", 100, conf=0.9)])
-    assert out[0]["locked"] is True and out[0]["settled"] is False
-    for i in range(6):
-        out = mem.update(3.0 + i, [_det("5万", 100, conf=0.9)])
-    assert out[0]["settled"] is True
-    frozen = list(out[0]["box"])
-    # 之后检测抖动 ±6px（< 0.25 张牌宽）不改写框，牌名保持
-    for i, dx in enumerate((6, -5, 4, -6, 3)):
-        out = mem.update(10.0 + i, [_det("5万", 100 + dx, conf=0.9)])
-        assert out[0]["tile"] == "5万" and out[0]["locked"] is True
-        assert out[0]["box"] == frozen
-
-
-def test_settled_track_unlocks_when_pushed_and_reidentifies():
-    """落定后被顶走（连续 3 帧位移 > 0.7 张牌）才解锁重识别；单帧抖动不解锁。"""
-    mem = _mem()
-    mem.update(1.0, [_det("5万", 100, conf=0.9)])
-    mem.update(2.0, [_det("5万", 100, conf=0.9)])
-    for i in range(6):
-        out = mem.update(3.0 + i, [_det("5万", 100, conf=0.9)])
-    assert out[0]["settled"] is True
-    # 单帧大位移：不解锁
-    out = mem.update(9.5, [_det("6万", 160, conf=0.9)])
-    assert out[0]["tile"] == "5万" and out[0]["settled"] is True
-    # 回到原位：位移计数清零
-    out = mem.update(9.8, [_det("5万", 100, conf=0.9)])
-    assert out[0]["tile"] == "5万" and out[0]["settled"] is True
-    # 被顶走 60px（0.75 张牌宽，仍在匹配门限 0.8 内）连续 3 帧：解锁，牌名清空等待重新识别
-    for i in range(3):
-        out = mem.update(10.0 + i, [_det("6万", 160, conf=0.9)])
-    assert out[0]["tile"] == "?" and out[0]["locked"] is False
-    assert any("位置大幅移动" in f["reason"] for f in mem.fixes)
-    # 新位置连续两帧 6万：重新锁定为新牌名
-    mem.update(13.0, [_det("6万", 160, conf=0.9)])
-    out = mem.update(14.0, [_det("6万", 160, conf=0.9)])
-    assert out[0]["tile"] == "6万" and out[0]["locked"] is True
+    assert any("大幅移动" in f["reason"] for f in mem.fixes)

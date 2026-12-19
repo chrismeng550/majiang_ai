@@ -176,4 +176,9 @@ def test_app_realtime_simulation_with_tiny_video(tmp_path):
         assert not at.error
     finally:
         if video_path.exists():
-            video_path.unlink()
+            try:
+                video_path.unlink()
+            except OSError:
+                # 某些沙箱环境会拦截/拒绝删除回收站操作；测试临时视频在 data/uploads 下（已 gitignore），
+                # 不影响其他测试（它们按文件名精确选择视频）
+                pass

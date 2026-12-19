@@ -276,6 +276,12 @@ def test_vision_auto_analyze_frame_with_mocked_models(monkeypatch, hainan_rules)
     monkeypatch.setattr(engine, "_detect_hand_yolo", lambda frame: [])
     monkeypatch.setattr(engine, "_classify_tensors", fake_classify)
     frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    # 桌面牌要先过“非牌面过滤”：框里得有一大片米白牌面（米白底 + 中间一块深色刻字）
+    for d, glyph in ((dets[1], (40, 60, 150)), (dets[2], (30, 30, 120))):
+        x1, y1, x2, y2 = (int(v) for v in d["box"])
+        w, h = int(x2 - x1), int(y2 - y1)
+        frame[y1:y2, x1:x2] = (205, 238, 248)
+        frame[y1 + int(h * 0.30):y2 - int(h * 0.30), x1 + int(w * 0.27):x2 - int(w * 0.27)] = glyph
     res = engine.analyze_frame(frame, hainan_rules)
     # 原图宽高随结果透出，供 HUD 把检测框映射到 contain 显示的画面
     assert res["frame_w"] == 1920 and res["frame_h"] == 1080

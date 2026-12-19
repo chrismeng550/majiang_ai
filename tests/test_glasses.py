@@ -242,7 +242,9 @@ def test_build_event_from_payload():
     gang = build_event_from_payload({"t": 14, "player": "我", "action": "an_gang", "tile": "9筒"}, cfg)
     assert gang.tiles == ["9筒"] * 4 and gang.from_player is None
     with pytest.raises(ValueError, match="不支持"):
-        build_event_from_payload({"t": 1, "player": "我", "action": "draw", "tile": "1万"}, cfg)
+        build_event_from_payload({"t": 1, "player": "我", "action": "fly", "tile": "1万"}, cfg)
+    draw = build_event_from_payload({"t": 1, "player": "我", "action": "draw", "tile": "1万"}, cfg)
+    assert draw.action == "draw" and draw.tiles == ["1万"]
     with pytest.raises(ValueError, match="三张牌"):
         build_event_from_payload({"t": 1, "player": "我", "action": "chi", "tiles": "1万 2万"}, cfg)
     with pytest.raises(ValueError, match="点炮"):
@@ -520,7 +522,7 @@ def test_learn_mode_correction_loop_applies_to_auto(tmp_path):
 
 
 def test_glasses_view_marked_mode_uses_river_inference():
-    """有顺序标记时：对手信息用标记出的牌河推演（危险牌/听牌风险/标签），不被自动桌面牌覆盖。"""
+    """有标记时：对手的听牌风险/危险牌按标记出的牌河推演；自动识别判定归属的桌面牌也列进各家的出牌里。"""
     doc, sess = _session_with_rules("hainan_mahjong")
     meta = _meta("hainan_mahjong", "海南麻将", 136)
     doc.add_event(Event(1.0, "下家", "discard", "9筒", confirmed=True))
@@ -536,50 +538,543 @@ def test_glasses_view_marked_mode_uses_river_inference():
     )
     assert view["river_source"] == "marked"
     by_name = {o["name"]: o for o in view["opponents"]}
-    assert set(by_name) == {"下家", "对家"}
-    assert by_name["下家"]["visible_tiles"] == ["9筒"]
-    assert by_name["下家"]["discard_count"] == 1
+    assert set(by_name) == {"下家", "对家", "上家"}
+    assert by_name["下家"]["visible_tiles"] == ["9筒"] and by_name["下家"]["marked_count"] == 1
     assert by_name["下家"]["tenpai_hint"]
     assert by_name["下家"]["danger_tiles"]
     assert by_name["下家"]["tags"]
-    assert view["state"]["discard_count"] == 2
+    # 自动识别、按轮转判定为上家打的那张：列在上家名下，但没有推演（推演只基于标记）
+    assert by_name["上家"]["visible_tiles"] == ["白板"]
+    assert by_name["上家"]["auto_count"] == 1 and by_name["上家"]["marked_count"] == 0
+    assert view["state"]["discard_count"] == 3
+    assert view["rivers"]["上家"] == {"marked": [], "auto": ["白板"]}
+    assert view["pending"] == []
     assert any("按记牌推演" in n for n in view["notes"])
+    assert any("牌河与记牌 = 你标记的牌" in n for n in view["notes"])
 
 
-def test_glasses_page_has_quick_record_bar_and_suggestions():
-    html = render_glasses_page("sid1", _meta())
-    for token in ('id="quick-bar"', 'id="qb-pad"', 'id="suggest-bar"', 'id="qb-undo"', "renderSuggestions"):
-        assert token in html
-
-
-def test_glasses_view_marked_mode_uses_river_inference():
-    """有顺序标记时：对手信息用标记出的牌河推演（危险牌/听牌风险/标签），不被自动桌面牌覆盖。"""
+def test_glasses_view_lists_uncertain_auto_tiles_as_pending():
+    """归属拿不准的桌面牌：牌在桌上所以要计入记牌，但不进任何人的牌河，列在“待确认”里等用户点。"""
     doc, sess = _session_with_rules("hainan_mahjong")
     meta = _meta("hainan_mahjong", "海南麻将", 136)
-    doc.add_event(Event(1.0, "下家", "discard", "9筒", confirmed=True))
-    doc.add_event(Event(2.0, "对家", "discard", "红中", confirmed=True))
     auto = {
-        "ok": True, "t": 3.0, "status": "running",
-        "hand_tiles": ["1万"], "hand": [{"tile": "1万", "conf": 0.9, "box": [0, 0, 10, 10]}], "hand_conf": 0.9,
-        "table": [{"tile": "白板", "zone": "上家", "conf": 0.6, "box": [0, 0, 10, 10]}],
-        "table_by_zone": {"上家": ["白板"]}, "n_dets": 1, "frame_w": 1920, "frame_h": 1080,
+        "ok": True, "t": 14.0, "status": "running", "hand": [], "hand_tiles": [], "hand_conf": 0.0,
+        "table": [
+            {"tile": "西风", "zone": "下家", "zone_uncertain": True, "conf": 0.7, "box": [0, 0, 10, 10],
+             "track_id": 7, "first_t": 12.5},
+            {"tile": "发财", "zone": "", "conf": 0.7, "box": [20, 0, 30, 10], "track_id": 8, "first_t": 13.0},
+        ],
+        "table_by_zone": {"待确认": ["西风", "发财"]}, "n_dets": 2,
+        "turn": {"turn_certain": False, "tracks": 2, "pending_decision": 1},
+    }
+    view = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(14.0), [], 14.0, meta, auto_result=auto,
+    )
+    assert [(p["tile"], p["guess"], p["track_id"]) for p in view["pending"]] == [
+        ("西风", "下家", 7), ("发财", "", 8),
+    ]
+    assert all(v == {"marked": [], "auto": []} for v in view["rivers"].values())
+    assert view["table_by_zone"]["待确认"] == ["西风", "发财"]
+    remaining = {c["tile"]: c["remaining"] for c in view["tile_counter"]}
+    assert remaining["西风"] == 3 and remaining["发财"] == 3
+    assert view["state"]["discard_count"] == 0
+    assert any("待确认" in n for n in view["notes"])
+
+
+def test_glasses_view_does_not_count_opening_detections_before_hand():
+    """开局前几秒（还没识别到本家手牌）被当成牌的筹码：不计数、不进牌河、不弹“待确认”。"""
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+    auto = {
+        "ok": True, "t": 3.0, "status": "running", "hand": [], "hand_tiles": [], "hand_conf": 0.0,
+        "table": [{"tile": "9筒", "zone": "上家", "zone_uncertain": True, "conf": 0.85, "box": [0, 0, 10, 10],
+                   "track_id": 1, "first_t": 2.0, "predeal": True}],
+        "table_by_zone": {"上家": ["9筒"]}, "n_dets": 1,
+        "turn": {"predeal": 1, "hand_seen": False, "tracks": 1, "turn_certain": False},
     }
     view = build_glasses_view(
         doc, doc.effective_rules(), sess.analysis_at(3.0), [], 3.0, meta, auto_result=auto,
     )
-    assert view["river_source"] == "marked"
-    by_name = {o["name"]: o for o in view["opponents"]}
-    assert set(by_name) == {"下家", "对家"}
-    assert by_name["下家"]["visible_tiles"] == ["9筒"]
-    assert by_name["下家"]["discard_count"] == 1
-    assert by_name["下家"]["tenpai_hint"]
-    assert by_name["下家"]["danger_tiles"]
-    assert by_name["下家"]["tags"]
-    assert view["state"]["discard_count"] == 2
-    assert any("按记牌推演" in n for n in view["notes"])
+    assert view["pending"] == [] and view["rivers"]["上家"] == {"marked": [], "auto": []}
+    assert {c["tile"]: c["remaining"] for c in view["tile_counter"]}["9筒"] == 4
+    assert any("开局阶段" in n and "1 处检测先不记牌" in n for n in view["notes"])
+    # 这一行仍然带着 predeal 标记：学习模式据此不画框、不自动暂停（见页面测试），记牌/待确认都不包含它
+    assert view["table_tiles"][0]["predeal"] is True
 
 
-def test_glasses_page_has_quick_record_bar_and_suggestions():
+def test_glasses_view_notes_things_already_on_the_table_when_the_deal_happened():
+    """发牌之后仍然“开局就有”的筹码：单独给一句说明，不说还没发牌。"""
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+    auto = {
+        "ok": True, "t": 50.0, "status": "running", "hand": [], "hand_tiles": ["1万"], "hand_conf": 0.9,
+        "table": [{"tile": "9筒", "zone": "", "zone_uncertain": False, "conf": 0.85, "box": [0, 0, 10, 10],
+                   "track_id": 1, "first_t": 2.0, "predeal": True}],
+        "table_by_zone": {}, "n_dets": 1,
+        "turn": {"predeal": 1, "hand_seen": True, "tracks": 1, "turn_certain": False},
+    }
+    view = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(50.0), [], 50.0, meta, auto_result=auto,
+    )
+    assert view["pending"] == [] and {c["tile"]: c["remaining"] for c in view["tile_counter"]}["9筒"] == 4
+    assert any("开局时就在桌上的 1 处东西" in n and "不算牌" in n for n in view["notes"])
+    assert not any("开局阶段" in n for n in view["notes"])
+
+
+def test_glasses_view_turn_notes_follow_table_memory():
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+    auto = {
+        "ok": True, "t": 14.0, "status": "running", "hand": [], "hand_tiles": [], "hand_conf": 0.0,
+        "table": [{"tile": "北风", "zone": "下家", "conf": 0.7, "box": [0, 0, 10, 10], "track_id": 3, "first_t": 13.0}],
+        "table_by_zone": {"下家": ["北风"]}, "n_dets": 1,
+        "turn": {
+            "turn_certain": True, "next_player": "对家", "last_player": "下家", "tracks": 1,
+            "last_placed": {"player": "下家", "tile": "北风", "t": 13.0, "source": "turn", "certain": True},
+            "auto_ignored": 2,
+        },
+        "auto_ignore": True,
+        "table_rejected": {"oversize": 1, "back": 2, "face": 0, "hand": 3},
+    }
+    view = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(14.0), [], 14.0, meta, auto_result=auto,
+    )
+    assert view["turn"]["next_player"] == "对家"
+    assert any("上一张 下家 打 北风（按逆时针轮转）→ 之后该 对家 出牌" in n for n in view["notes"])
+    assert any("自动忽略" in n and "2 处" in n for n in view["notes"])
+    assert any("非牌面过滤" in n and "过大 1、牌背 2、手牌区 3" in n for n in view["notes"])
+
+
+def test_find_mark_issues_flags_duplicates_and_same_player_twice():
+    from mahjong.glasses import find_mark_issues
+
+    def ev(t, player, action, tile=None, **kw):
+        e = Event(t, player, action, tile, confirmed=True, **kw)
+        e.tiles = [tile] if tile else []
+        return e
+
+    dup = ev(10.02, "我", "discard", "西风")
+    twice = ev(13.0, "下家", "discard", "北风")
+    events = [
+        ev(10.0, "我", "discard", "西风"), dup,
+        ev(12.0, "下家", "discard", "北风"), twice,
+        ev(14.0, "对家", "peng", "1万", tiles=["1万"] * 3, from_player="下家"),
+        ev(15.0, "对家", "discard", "5筒"),       # 碰完接着出牌：和上一张弃牌的人可以相邻，不算连出
+        ev(30.0, "我", "discard", "9万"),         # 新一局（中间 胡）之后重新从庄家开始
+    ]
+    events.insert(5, ev(20.0, "上家", "hu", "白板", tiles=["白板"]))
+    issues = find_mark_issues(events)
+    assert [(i["type"], i["event_id"], i["player"]) for i in issues] == [
+        ("duplicate", dup.event_id, "我"), ("turn", twice.event_id, "下家"),
+    ]
+    assert issues[0]["prev_event_id"] == events[0].event_id and issues[1]["prev_event_id"] == events[2].event_id
+    assert find_mark_issues([]) == []
+    # 未确认的事件不参与检查
+    pending = ev(40.0, "我", "discard", "9万")
+    pending.confirmed = False
+    assert find_mark_issues([events[0], pending]) == []
+
+
+def test_glasses_view_flags_rule_breaking_marks():
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+    first = Event(10.0, "我", "discard", "西风", tiles=["西风"], confirmed=True)
+    dup = Event(10.02, "我", "discard", "西风", tiles=["西风"], confirmed=True)
+    doc.add_event(first)
+    doc.add_event(dup)
+    view = build_glasses_view(doc, doc.effective_rules(), sess.analysis_at(11.0), [], 11.0, meta)
+    assert [i["event_id"] for i in view["mark_issues"]] == [dup.event_id]
+    flagged = [r for r in view["records"] if r.get("issue")]
+    assert len(flagged) == 1 and flagged[0]["issue"] == "duplicate" and "重复记了两次" in flagged[0]["issue_text"]
+    assert any("不符合规则" in n and "1 条重复标记" in n for n in view["notes"])
+
+
+def test_glasses_view_flags_discard_marks_recorded_before_the_deal():
+    """旧版本在发牌前就把筹码记成了“我打的”：牌桌记忆认出发牌之后，提示这些标记记在发牌之前。"""
+    from mahjong.glasses import marks_before_deal
+
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136, start=0.0, end=90.0)
+    doc.add_event(Event(22.451, "我", "discard", "西风", tiles=["西风"], confirmed=True))
+    doc.add_event(Event(53.0, "我", "discard", "西风", tiles=["西风"], confirmed=True))
+    auto = {
+        "ok": True, "t": 60.0, "status": "running", "hand": [], "hand_tiles": ["1万"], "hand_conf": 0.9,
+        "table": [], "table_by_zone": {}, "n_dets": 0,
+        "turn": {"hand_seen": True, "deal_t": 45.0, "predeal_sticky": 6.0, "tracks": 0, "turn_certain": False},
+    }
+
+    def build():
+        return build_glasses_view(
+            doc, doc.effective_rules(), sess.analysis_at(60.0), [], 60.0, meta, auto_result=auto,
+        )
+
+    note = [n for n in build()["notes"] if "记在发牌之前" in n]
+    assert note and "1 条" in note[0] and "t=22.5s" in note[0] and "清空全部标记" in note[0]
+    # 还没认出发牌时不下这个结论（没看到手牌不等于没发牌）
+    auto["turn"] = dict(auto["turn"], deal_t=None, hand_seen=False)
+    assert not any("记在发牌之前" in n for n in build()["notes"])
+
+    turn = {"deal_t": 45.0, "predeal_sticky": 6.0}
+    assert [e.timestamp for e in marks_before_deal(doc.events, turn, 0.0)] == [22.451]
+    assert marks_before_deal(doc.events, turn, 30.0) == []      # 从 30 秒开始看的片段：这条标记在片段之前
+    assert marks_before_deal(doc.events, {"deal_t": None}, 0.0) == []
+
+
+def test_discard_conflict_detects_duplicates_and_same_player_twice():
+    from mahjong.live_server import discard_conflict
+
+    events = [Event(10.0, "我", "discard", "西风", tiles=["西风"])]
+    assert discard_conflict(events, "我", "西风", 10.5)[0] == "duplicate"
+    assert discard_conflict(events, "我", "东风", 11.0)[0] == "turn_violation"
+    assert discard_conflict(events, "下家", "东风", 11.0) is None
+    # 记在更早的时间点：按时间顺序看，10 秒前的“下家出牌”不违反轮转
+    assert discard_conflict(events, "上家", "1万", 5.0) is None
+    # 中间有吃/碰：吃碰的人接着出牌，可以和上一张弃牌的人相邻
+    events.append(Event(11.0, "下家", "discard", "东风", tiles=["东风"]))
+    events.append(Event(12.0, "下家", "peng", "1万", tiles=["1万"] * 3, from_player="对家"))
+    assert discard_conflict(events, "下家", "5筒", 13.0) is None
+    assert discard_conflict([], "我", "西风", 1.0) is None
+
+
+def test_glasses_page_has_quick_record_bar_and_pending_bar():
     html = render_glasses_page("sid1", _meta())
-    for token in ('id="quick-bar"', 'id="qb-pad"', 'id="suggest-bar"', 'id="qb-undo"', "renderSuggestions"):
+    for token in (
+        'id="quick-bar"', 'id="qb-pad"', 'id="suggest-bar"', 'id="qb-undo"', "renderSuggestions",
+        "postEvent", "marks_dedupe", "marks_clear", "auto_ignore", "auto-ignore-toggle",
+        "btn-marks-dedupe", "btn-marks-clear",
+        "是谁打的", "不是牌",
+    ):
         assert token in html
+    # 旧的“采纳才记录”流程已经去掉：自动识别按轮转判定的牌直接计入牌河
+    assert "采纳" not in html and "dismissedSugg" not in html
+
+
+def test_glasses_page_learning_mode_ignores_predeal_detections():
+    """视频刚打开时桌上的筹码（predeal）：学习模式不为它们暂停、不画框；纠错列表里标明“开局就有 · 不算牌”。"""
+    html = render_glasses_page("sid1", _meta())
+    learn_boxes = html[html.index("function renderLearnBoxes"):html.index("function maybeLearnPause")]
+    assert "filter(function(r){ return !r.predeal; })" in learn_boxes
+    assert "开局疑似误检" not in html
+    pause = html[html.index("function maybeLearnPause"):html.index("function fillLearnSelect")]
+    assert ".some(function(r){ return !r.predeal; })" in pause
+    assert "开局就有（筹码、骰子盘之类）· 不算牌" in html
+
+
+def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
+    """端到端：“待确认”里点一下是谁打的 → 这张牌绑上标记、成为轮转锚点；之后的牌自动归属；记牌不重复计。"""
+    from mahjong.live_server import _sync_auto_from_memory, _sync_marks
+    from mahjong.rules import get_tile_spec
+    from mahjong.table_memory import TableMemory
+
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    _make_tiny_video(uploads / "tiny.mp4", frames=200, fps=10.0)
+    server = LiveServer("127.0.0.1", 0, uploads_dir=uploads, games_dir=tmp_path / "games")
+    base = server.base_url
+
+    def post(path, data):
+        req = urllib.request.Request(
+            base + path, data=json.dumps(data).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as response:
+                return response.status, json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read().decode("utf-8"))
+
+    def get(path):
+        with urllib.request.urlopen(base + path, timeout=10) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    def det(tile, x):
+        return {"tile": tile, "conf": 0.9, "box": [x, 300.0, x + 80, 410.0], "zone": "对家"}
+
+    try:
+        sid = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=30.0, auto_enabled=False,
+        )
+        rec = server.get_session(sid)
+        rec.auto_enabled = True
+        rec.auto_status = "running"
+        rules = rec.doc.effective_rules()
+        spec = get_tile_spec(rules)
+        mem = TableMemory({t: int(spec.copies.get(t, 4)) for t in spec.tiles})
+        rec.table_memory = mem
+        rec.auto_result = {"ok": True, "t": 0.0, "bucket": 0, "fast": False, "hand": [], "hand_tiles": [], "hand_conf": 0.0}
+
+        hand = [f"{i}万" for i in range(1, 10)] + ["1筒", "2筒", "3筒", "红中"]
+
+        def feed(t, rows):
+            """模拟识别线程：喂一帧给牌桌记忆（本家手牌已识别到），再把结果写回会话。"""
+            mem.update(t, rows, hand_tiles=hand)
+            _sync_marks(rec)
+            with rec.auto_lock:
+                rec.auto_result = dict(rec.auto_result, t=t, bucket=int(t))
+
+        rows = [det("西风", 100)]
+        feed(10.0, rows)
+        feed(11.0, rows)
+        _sync_auto_from_memory(rec)
+        view = get(f"/api/glasses/{sid}?t=11.5")
+        assert [(p["tile"], p["guess"], p["track_id"]) for p in view["pending"]] == [("西风", "对家", 1)]
+        assert view["turn"]["turn_certain"] is False
+        remaining = {c["tile"]: c["remaining"] for c in view["tile_counter"]}
+        assert remaining["西风"] == 3            # 牌在桌上：即使归属待确认也计入记牌
+
+        # 用户点“我”：记一条标记，同时把桌上这张牌锚定为“我打的”。
+        # 事件时间是牌落地的时刻（10.0），早于当前画面（11.5）：URL 上带 ?t= 让视图仍按当前画面生成
+        status, res = post(f"/api/glasses/{sid}/event?t=11.5", {
+            "t": 10.0, "player": "我", "action": "discard", "tile": "西风",
+            "source": "suggest", "track_id": 1,
+        })
+        assert status == 200, res
+        view = res["view"]
+        assert view["time"] == pytest.approx(11.5)
+        assert view["pending"] == []
+        assert view["rivers"]["我"] == {"marked": ["西风"], "auto": []}
+        assert view["table_tiles"][0]["marked"] is True and view["table_tiles"][0]["zone"] == "我"
+        assert view["turn"]["next_player"] == "下家" and view["turn"]["turn_certain"] is True
+        # 标记和识别指的是同一张牌：只算一次
+        assert {c["tile"]: c["remaining"] for c in view["tile_counter"]}["西风"] == 3
+
+        # 同一张牌再点一次 → 重复标记，拒绝（不会出现“我 已出 2 张 西风”）
+        status, res = post(f"/api/glasses/{sid}/event", {
+            "t": 10.0, "player": "我", "action": "discard", "tile": "西风",
+            "source": "suggest", "track_id": 1,
+        })
+        assert status == 400 and res["code"] == "duplicate"
+
+        # 之后上桌的牌：不用再点，按逆时针轮转自动归到下家
+        rows = [det("西风", 100), det("北风", 700)]
+        feed(13.0, rows)
+        feed(14.0, rows)
+        _sync_auto_from_memory(rec)
+        view = get(f"/api/glasses/{sid}?t=14.5")
+        assert view["rivers"]["下家"] == {"marked": [], "auto": ["北风"]}
+        assert view["rivers"]["我"] == {"marked": ["西风"], "auto": []}
+        assert view["pending"] == [] and view["turn"]["next_player"] == "对家"
+        remaining = {c["tile"]: c["remaining"] for c in view["tile_counter"]}
+        assert remaining["西风"] == 3 and remaining["北风"] == 3
+        assert view["state"]["discard_count"] == 2
+        assert view["mark_issues"] == []
+
+        # 删除这条标记：那张牌恢复“待确认”，后面的牌跟着重排（不会留下错的归属）
+        status, res = post(f"/api/glasses/{sid}/event_delete", {
+            "t": 14.5, "timestamp": 10.0, "player": "我", "action": "discard", "tile": "西风",
+        })
+        assert status == 200, res
+        assert res["view"]["records"] == []
+        assert res["view"]["pending"] and res["view"]["pending"][0]["tile"] == "西风"
+        # 没有锚点时后面的牌也只是猜测，不进任何人的牌河
+        assert res["view"]["rivers"]["下家"]["auto"] == []
+        assert {c["tile"]: c["remaining"] for c in res["view"]["tile_counter"]}["西风"] == 3
+    finally:
+        server.stop()
+
+
+def test_opening_chips_are_ignored_and_a_discard_mark_starts_the_count(tmp_path):
+    """端到端：视频刚打开时桌上的筹码（待多久都）不算牌、不进待确认、不推动轮转；手牌一直识别不到时，
+    用户记一条出牌 = 已经发牌：之后上桌的牌照常自动归属，之前就在桌上的东西交给用户确认。"""
+    from mahjong.live_server import _sync_auto_from_memory, _sync_marks
+    from mahjong.rules import get_tile_spec
+    from mahjong.table_memory import TableMemory
+
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    _make_tiny_video(uploads / "tiny.mp4", frames=400, fps=10.0)
+    server = LiveServer("127.0.0.1", 0, uploads_dir=uploads, games_dir=tmp_path / "games")
+    base = server.base_url
+
+    def post(path, data):
+        req = urllib.request.Request(
+            base + path, data=json.dumps(data).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as response:
+                return response.status, json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read().decode("utf-8"))
+
+    def get(path):
+        with urllib.request.urlopen(base + path, timeout=10) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    def det(tile, x):
+        return {"tile": tile, "conf": 0.9, "box": [x, 300.0, x + 80, 410.0], "zone": "对家"}
+
+    try:
+        sid = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=40.0, auto_enabled=False,
+        )
+        rec = server.get_session(sid)
+        rec.auto_enabled = True
+        rec.auto_status = "running"
+        spec = get_tile_spec(rec.doc.effective_rules())
+        mem = TableMemory({t: int(spec.copies.get(t, 4)) for t in spec.tiles})
+        rec.table_memory = mem
+        rec.auto_result = {"ok": True, "t": 0.0, "bucket": 0, "fast": False, "hand": [], "hand_tiles": [], "hand_conf": 0.0}
+
+        def feed(t, rows):
+            """模拟识别线程：本家手牌一直没识别到（牌还扣着 / 手牌没拍全）。"""
+            mem.update(t, rows, hand_tiles=[])
+            _sync_marks(rec)
+            with rec.auto_lock:
+                rec.auto_result = dict(rec.auto_result, t=t, bucket=int(t))
+            _sync_auto_from_memory(rec)
+
+        chips = [det("9筒", 100), det("1筒", 500)]                  # 开局就在桌上的筹码，被认成了筒子
+        for t in (2.0, 3.0, 20.0, 21.0):
+            feed(t, chips)
+        view = get(f"/api/glasses/{sid}?t=21.5")
+        assert [r["predeal"] for r in view["table_tiles"]] == [True, True]
+        assert view["pending"] == [] and view["turn"]["hand_seen"] is False
+        assert view["turn"]["next_player"] is None                 # 轮转没被筹码推动
+        remaining = {c["tile"]: c["remaining"] for c in view["tile_counter"]}
+        assert remaining["9筒"] == 4 and remaining["1筒"] == 4      # 筹码待了 20 秒也没被记成牌
+        assert any("开局阶段" in n and "2 处检测先不记牌" in n for n in view["notes"])
+
+        # 第一张真牌上桌了，但手牌识别不到：用户用快速记牌条记“我 打 西风” = 已经发牌
+        feed(23.0, chips + [det("西风", 900)])
+        feed(24.0, chips + [det("西风", 900)])
+        status, res = post(f"/api/glasses/{sid}/event?t=24.5", {
+            "t": 23.0, "player": "我", "action": "discard", "tile": "西风",
+        })
+        assert status == 200, res
+        view = res["view"]
+        assert view["turn"]["hand_seen"] is True
+        assert view["rivers"]["我"] == {"marked": ["西风"], "auto": []}
+        assert view["turn"]["next_player"] == "下家" and view["turn"]["turn_certain"] is True
+        # 手牌识别不到时系统不替用户断定“桌上那两处是筹码”：它们进“待确认”，由用户点一下
+        assert sorted(p["tile"] for p in view["pending"]) == ["1筒", "9筒"]
+
+        # 用户点“✗ 不是牌”：筹码不再显示、不计数
+        chip_rows = [r for r in view["table_tiles"] if r["tile"] in ("9筒", "1筒")]
+        assert len(chip_rows) == 2
+        status, res = post(f"/api/glasses/{sid}/correct?t=24.5", {
+            "t": 24.5,
+            "table": [
+                {"box": r["box"], "prev_tile": r["tile"], "prev_zone": r["zone"],
+                 "tile": r["tile"], "zone": "", "delete": True}
+                for r in chip_rows
+            ],
+        })
+        assert status == 200, res
+        view = res["view"]
+        assert view["pending"] == [] and [r["tile"] for r in view["table_tiles"]] == ["西风"]
+        remaining = {c["tile"]: c["remaining"] for c in view["tile_counter"]}
+        assert remaining["西风"] == 3 and remaining["9筒"] == 4 and remaining["1筒"] == 4
+
+        # 之后的牌照常自动归属，不用再点
+        feed(26.0, chips + [det("西风", 900), det("北风", 1200)])
+        feed(27.0, chips + [det("西风", 900), det("北风", 1200)])
+        view = get(f"/api/glasses/{sid}?t=27.5")
+        assert view["rivers"]["下家"] == {"marked": [], "auto": ["北风"]} and view["pending"] == []
+        assert view["state"]["discard_count"] == 2
+    finally:
+        server.stop()
+
+
+def test_event_endpoint_rejects_rule_breaking_marks_and_dedupes(tmp_path):
+    """HTTP：同一个人连出两张/重复标记会被拦下并给出错误码；旧版本留下的重复标记可以一键删除。"""
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    _make_tiny_video(uploads / "tiny.mp4", frames=600, fps=10.0)   # 60 秒：片段要覆盖到 t=30 的标记
+    server = LiveServer("127.0.0.1", 0, uploads_dir=uploads, games_dir=tmp_path / "games")
+    base = server.base_url
+
+    def post(path, data):
+        req = urllib.request.Request(
+            base + path, data=json.dumps(data).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as response:
+                return response.status, json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            return exc.code, json.loads(exc.read().decode("utf-8"))
+
+    try:
+        sid = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=60.0, auto_enabled=False,
+        )
+        status, _ = post(f"/api/glasses/{sid}/event", {"t": 10.0, "player": "我", "action": "discard", "tile": "西风"})
+        assert status == 200
+        # 重复点击：同一个人 1 秒内又记了同一张牌
+        status, res = post(f"/api/glasses/{sid}/event", {"t": 10.02, "player": "我", "action": "discard", "tile": "西风"})
+        assert status == 400 and res["code"] == "duplicate"
+        # 同一个人连着出了两张：不符合规则
+        status, res = post(f"/api/glasses/{sid}/event", {"t": 11.0, "player": "我", "action": "discard", "tile": "东风"})
+        assert status == 400 and res["code"] == "turn_violation" and "连出两张" in res["error"]
+        # 用户确认后可以强制记录（比如中间的吃碰没标）
+        status, res = post(f"/api/glasses/{sid}/event", {
+            "t": 11.0, "player": "我", "action": "discard", "tile": "东风", "force": True,
+        })
+        assert status == 200 and len(res["view"]["records"]) == 2
+        assert [i["type"] for i in res["view"]["mark_issues"]] == ["turn"]
+        # 按顺序记下家、对家、上家：正常通过
+        for t, player, tile in ((12.0, "下家", "北风"), (13.0, "对家", "白板"), (14.0, "上家", "1条")):
+            status, res = post(f"/api/glasses/{sid}/event", {"t": t, "player": player, "action": "discard", "tile": tile})
+            assert status == 200, res
+        assert [i["type"] for i in res["view"]["mark_issues"]] == ["turn"]
+
+        # 旧版本留下的脏数据：学习库里同一张牌记了两次 → 新会话回放后 HUD 报出重复，可一键删除
+        from mahjong import learning
+
+        learning.add_mark(uploads / "tiny.mp4", 20.0, "上家", "discard", tile="1万", learning_dir=tmp_path / "learning")
+        learning.add_mark(uploads / "tiny.mp4", 20.03, "上家", "discard", tile="1万", learning_dir=tmp_path / "learning")
+        sid2 = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=60.0, auto_enabled=False,
+        )
+        with urllib.request.urlopen(f"{base}/api/glasses/{sid2}?t=30", timeout=10) as response:
+            view = json.loads(response.read().decode("utf-8"))
+        # 重复的那条（上家 1万 记了两次）+ 两处同人连出（我 西风→东风；上家 1条→1万）
+        kinds = sorted(i["type"] for i in view["mark_issues"])
+        assert kinds == ["duplicate", "turn", "turn"]
+        assert any("不符合规则" in n and "1 条重复标记、2 处同一个人连出两张" in n for n in view["notes"])
+        status, res = post(f"/api/glasses/{sid2}/marks_dedupe", {"t": 30.0})
+        assert status == 200 and "已删除 1 条重复标记" in res["message"]
+        assert [i["type"] for i in res["view"]["mark_issues"]] == ["turn", "turn"]
+        marks = [
+            m for m in learning.list_marks(uploads / "tiny.mp4", learning_dir=tmp_path / "learning")
+            if m["tile"] == "1万"
+        ]
+        assert len(marks) == 1
+        status, res = post(f"/api/glasses/{sid2}/marks_dedupe", {"t": 30.0})
+        assert status == 200 and "没有重复标记" in res["message"]
+
+        # 旧版本留下的标记全是自动归属出错时记的：一键清空，重新来（纠正记录不动）
+        status, res = post(f"/api/glasses/{sid2}/marks_clear", {"t": 30.0})
+        assert status == 200 and "已清空本视频的 6 条标记" in res["message"]
+        assert res["view"]["records"] == [] and res["view"]["mark_issues"] == []
+        assert res["view"]["marked_rivers"] == {}
+        assert learning.list_marks(uploads / "tiny.mp4", learning_dir=tmp_path / "learning") == []
+        status, res = post(f"/api/glasses/{sid2}/marks_clear", {"t": 30.0})
+        assert status == 200 and "本视频没有标记" in res["message"]
+    finally:
+        server.stop()
+
+
+def test_auto_ignore_toggle_reports_in_view(tmp_path):
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    _make_tiny_video(uploads / "tiny.mp4", frames=60, fps=10.0)
+    server = LiveServer("127.0.0.1", 0, uploads_dir=uploads, games_dir=tmp_path / "games")
+    base = server.base_url
+    try:
+        sid = server.create_glasses_session(
+            "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=60.0, auto_enabled=False,
+        )
+        rec = server.get_session(sid)
+        assert rec.auto_ignore is True
+        req = urllib.request.Request(
+            f"{base}/api/glasses/{sid}/auto_ignore", data=json.dumps({"t": 1.0, "on": False}).encode("utf-8"),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=10) as response:
+            res = json.loads(response.read().decode("utf-8"))
+        assert "已关闭自动忽略" in res["message"]
+        assert rec.auto_ignore is False and res["view"]["auto_ignore"] is False
+    finally:
+        server.stop()

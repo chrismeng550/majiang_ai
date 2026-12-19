@@ -68,6 +68,7 @@ def test_no_obvious_placeholder_pass_in_core_modules():
         "mahjong/state.py", "mahjong/inference.py", "mahjong/probability.py",
         "mahjong/game_io.py", "mahjong/vision.py", "mahjong/video.py",
         "mahjong/annotation.py", "mahjong/replay.py", "mahjong/cli.py",
+        "mahjong/table_regions.py", "mahjong/table_memory.py", "mahjong/learning.py",
     ]
     for rel in core:
         source = (ROOT / rel).read_text(encoding="utf-8")

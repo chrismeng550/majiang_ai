@@ -10,17 +10,22 @@
 做法
 ----
 1. **跟踪**：每张上桌的牌是一条 ``TileTrack``。镜头会动，所以先用特征点估计上一帧到
-   当前帧的全局运动（``estimate_motion``），把旧牌的位置推到当前帧，再按位置匹配。
+   当前帧的全局运动（``estimate_motion``），把旧牌的位置推到当前帧，再按位置一对一匹配。
+   同一张牌在相邻两帧里框可能跳半个牌位，而紧挨着落下的两张新牌中心也只差半个牌位，
+   光看位置分不清——所以“老牌刚才还在、这一帧没看到，旁边却冒出一个孤立的新框”先当作
+   “同牌换框”嫌疑，连续几帧只在嫌疑位置看到才认定是同一张牌；主框和嫌疑框连续几帧同时
+   出现才拆成两张牌。
 2. **证据累加与锁定**：未确认的牌把每帧的牌名按置信度加权投票，份额达到阈值就“锁定”；
    锁定的牌不再重新分类，后续帧只更新位置（识别线程也据此跳过这些牌的分类复核）。
-3. **容错**：只出现一帧的检测不显示（挡掉闪烁的误检）；被手挡住几帧的牌保留为“遮挡”，
-   不会因为暂时看不到就消失；长时间消失才移除（被吃/碰/杠拿走）。
-4. **归属**：新牌紧挨着已有牌河时，归属跟最近的那张牌走，比按屏幕比例硬分稳。
+3. **容错**：只出现一帧的检测不建记忆；被手挡住几帧的牌保留为“遮挡”，不会因为暂时看不到
+   就消失；长时间消失才移除（被吃/碰/杠拿走）。
+4. **归属按麻将轮转规则判定**：一张牌连续看到几帧、确认是桌上真实的牌之后，才判定是谁打的
+   （手牌证据 → 轮转顺序 → 吃碰），见 ``TableMemory``。误检、重复框不会再把“轮到谁”推乱。
 5. **规则纠错**：同一种牌（含本家手牌）不可能超过 4 张；超出的那张把置信度最低的改判为
-   它的次选牌名，并记一条可解释的“自动纠正”。本家刚打出的牌（手牌增减得到）直接用来
-   确认自己牌河里最新的那张。
+   它的次选牌名，并记一条可解释的“自动纠正”。
 6. **用户纠正按牌保存**：用户确认/忽略的是这条 track（而不是某一秒的某个框），这张牌后续
-   一直有效；回放后同一时刻再次出现时通过 ``memory_lookup`` 自动恢复。
+   一直有效；被忽略的东西继续吸收同位置的检测，不用反复忽略。回放后同一时刻再次出现时通过
+   ``memory_lookup`` 自动恢复；改了某张牌的归属，后面的牌按新顺序自动重推。
 
 本模块只做逻辑（运动估计用到 OpenCV），不依赖识别模型与数据库；持久化由调用方通过
 ``memory_lookup`` / ``on_user_fix`` 回调接入。
@@ -225,6 +230,18 @@ def estimate_motion(
 # 跟踪
 # ---------------------------------------------------------------------------
 
+def _area(box: Sequence[float]) -> float:
+    return max(1.0, float(box[2]) - float(box[0])) * max(1.0, float(box[3]) - float(box[1]))
+
+
+def _adjacent(a: Sequence[float], b: Sequence[float], dist_thr: float, ratio_thr: float) -> bool:
+    """两个框是否挨着：中心距离不超过 ``dist_thr`` 张牌，且大小相差不超过 ``ratio_thr`` 倍。"""
+    ratio = _area(a) / _area(b)
+    if ratio > ratio_thr or ratio < 1.0 / ratio_thr:
+        return False
+    return tile_distance(a, b) <= dist_thr
+
+
 @dataclass
 class TileTrack:
     """桌上一张物理牌的记忆。"""
@@ -232,11 +249,12 @@ class TileTrack:
     track_id: int
     seq: int                       # 首次出现的顺序（牌河顺序）
     box: list[float]               # 最近一次在当前帧坐标里的框
-    zone: str                      # 归属：我 / 下家 / 对家 / 上家
+    zone: str                      # 归属：我 / 下家 / 对家 / 上家；"" = 还没判定
     first_t: float                 # 第一次被看到的时间（秒）
     first_box: list[float]         # 第一次被看到时的框（用于回放后恢复用户纠正）
     last_t: float
-    zone_source: str = "det"       # 归属来源：turn（按轮转推断）/ det（画面区域）/ hand（手牌增减）/ user
+    zone_source: str = "det"       # 归属来源：turn（按轮转）/ hand（手牌证据）/ claim / det（画面区域猜测）/ user
+    det_zone: str = ""             # 画面区域给出的归属猜测，只是猜测
     votes: dict[str, float] = field(default_factory=dict)   # 牌名 → 累计证据（置信度加权票数）
     hits: int = 0                  # 被检测到的帧数
     misses: int = 0                # 连续漏检帧数
@@ -245,13 +263,36 @@ class TileTrack:
     label_source: str = ""         # auto / user / rule / hand / memory
     user_fixed: bool = False       # 用户确认过：牌名与归属不再被自动改
     fix_id: Optional[int] = None   # 对应学习库里纠正记录的 id（撤销用）
-    hidden: bool = False           # 用户标记“不是牌”
+    hidden: bool = False           # 用户标记“不是牌”：不显示、不计数，但继续吸收同位置的检测
+    hidden_by: str = ""            # user
     removed: bool = False          # 已离开桌面（被吃/碰/杠拿走、换局）
     conflict: bool = False         # 规则矛盾且无法自动解决，等用户处理
     settled: bool = False          # 落定：连续稳定若干帧后冻结位置，抖动不再改写
     settled_box: Optional[list[float]] = None   # 落定时冻结的框
     stable_streak: int = 0         # 连续稳定帧数
     move_streak: int = 0           # 落定后连续大位移帧数（超过阈值则解锁重识别）
+    confirmed: bool = False        # 已确认是桌上真实的一张牌（进入牌河顺序）
+    confirm_t: Optional[float] = None
+    confirm_frame: int = 0
+    retracted: bool = False        # 确认后几秒就消失，已判为误检撤回
+    decided: bool = False          # 归属已判定
+    zone_uncertain: bool = False   # 归属只是猜测，等用户确认
+    ev_hand: bool = False          # 判定时的证据：本家手牌刚好少了一张
+    ev_claim: bool = False         # 判定时的证据：上一张弃牌已不在桌上（被吃/碰/杠）
+    origin_zone: str = ""          # 手来向证据：看谁的手从哪一侧伸进来放的（"" = 没拍到/不确定）
+    origin_conf: float = 0.0       # 手来向置信度 0~1
+    origin_side: str = ""          # top / left / right / bottom
+    ev_origin: bool = False        # 判定时是否采用了手来向证据
+    claimed: bool = False          # 这张弃牌已被吃/碰/杠拿走（不再算牌河里的牌）
+    claimed_by: str = ""           # 谁拿走的（手来向/轮转推断）
+    meld_id: Optional[int] = None  # 属于哪一组副露（吃/碰/杠）；None = 普通弃牌
+    pending_box: Optional[list[float]] = None   # “同一张牌只是换了检测框”的待定位置
+    pending_t: Optional[float] = None           # 待定位置第一次被看到的时间
+    pending_votes: dict[str, float] = field(default_factory=dict)
+    pending_streak: int = 0        # 连续几帧只在待定位置看到
+    co_streak: int = 0             # 连续几帧主框和待定框同时被看到
+    mark_key: Optional[str] = None  # 对应的用户出牌标记（event_id）：这张牌的归属以标记为准、记牌时不重复计
+    predeal: bool = False        # 发牌时就已经在桌上的东西（筹码堆、骰子盘）：不是出牌，一直不算牌
 
     @property
     def live(self) -> bool:
@@ -259,7 +300,30 @@ class TileTrack:
 
 
 class TableMemory:
-    """线程安全的牌桌状态：跟踪、锁定、规则纠错、按牌保存用户纠正。"""
+    """线程安全的牌桌状态：跟踪、锁定、轮转归属、规则纠错、按牌保存用户纠正。
+
+    归属怎么定
+    ----------
+    “轮到谁”不跟着原始检测走。一张牌要连续被看到 ``min_hits`` 帧、确认是桌上真实的一张牌之后，
+    才按麻将轮转规则判定是谁打的：
+
+    - 本家手牌刚好少了一张 → 是我打的（手牌证据最可靠）；
+    - 不知道上一张是谁打的（刚开始 / 跳转后）→ 只给一个画面区域的猜测，标“待确认”；
+    - 上一张弃牌已经不在桌上（被吃/碰/杠拿走）→ 出牌的是吃碰的人，系统不知道是谁，
+      先按“上一位的下家”猜测并标“待确认”；
+    - 其余情况严格按逆时针轮转：上一家的下家。
+
+    同一个人不可能连出两张，所以自动判定的结果永远不会和上一张相同。用户确认了某张牌的归属
+    （或记了一条“谁打了什么”的标记，见 ``sync_marks``）之后，后面所有自动判定的牌都按新的顺序
+    重新推一遍（``_reattribute``），不用逐张纠正；拿不准的牌标“待确认”等用户点一下。
+
+    开局
+    ----
+    没发牌就不可能有人出牌。识别到本家手牌（= 发牌，或用户记了一条出牌）之前上桌的检测一律
+    不算牌；发牌那一刻已经在桌上待了一会儿的东西（筹码堆、骰子盘）固定为“开局就有”
+    （``predeal``），整局都不计数、不进牌河顺序——开局几秒的筹码不会再被记成谁的出牌，
+    也不会因为“在桌上待久了”就变成牌。
+    """
 
     def __init__(
         self,
@@ -270,19 +334,38 @@ class TableMemory:
         lock_share: float = 0.70,     # 锁定所需的票数份额
         lock_votes: float = 1.50,     # 锁定所需的累计证据（约两帧 0.75 的置信度）
         lock_fallback_hits: int = 4,  # 连续看到这么多帧仍锁不上时按最高票锁定，避免标签来回跳
-        min_hits: int = 2,            # 连续看到几帧才算真的牌
+        min_hits: int = 2,            # 连续看到几帧才算真的牌（也是确认进牌河、判定归属的帧数）
         occlude_after: int = 2,       # 连续漏检几帧算“被遮挡”
         remove_after: int = 20,       # 未锁定的牌连续漏检几帧后移除
         remove_locked_after: int = 45,  # 已锁定的牌更耐漏检（远处牌检测时有时无）
-        gate: float = 0.80,           # 匹配门限（单位：一张牌）
-        zone_radius: float = 1.60,    # 新牌离已有牌河多近就跟随其归属（单位：一张牌）
+        gate: float = 0.45,           # 同一张牌的匹配门限（单位：一张牌）。相邻两张牌中心只差 0.4~0.5 张牌，
+                                       # 门限再宽就会把新落的牌算到旁边那张头上
         fast_weight: float = 0.50,    # 快速模式（只有检测牌名）的证据权重
-        hand_window: float = 8.0,     # 本家出牌后几秒内出现的新牌算作这次出牌
+        hand_window: float = 5.0,     # 本家出牌后几秒内确认的新牌算作这次出牌
         reset_gap: float = 30.0,      # 向前跳超过多少秒视为换了一段画面，整桌重来
         settle_frames: int = 6,       # 连续稳定多少帧后“落定”（冻结位置）
         settle_tol: float = 0.25,     # 帧间位移小于多少张牌算稳定
         unlock_move: float = 0.70,    # 落定后位移超过多少张牌算被推动
         unlock_frames: int = 3,       # 连续几帧都大位移才解锁重识别（防单帧抖动）
+        size_ratio: float = 3.0,      # 两个框面积相差超过这么多倍就不可能是同一张牌
+        handover_dist: float = 0.90,  # 刚才还在、这一帧没看到的老牌，多大范围内的孤立新框算“同牌换框”嫌疑
+        handover_frames: int = 2,     # 连续几帧只在嫌疑位置看到才认定是同一张牌换了框
+        split_frames: int = 3,        # 主框与嫌疑框连续几帧同时出现才认定是两张牌
+        claim_miss: int = 2,          # 上一张弃牌连续漏检几帧算“被吃/碰/杠拿走”
+        claim_grace: int = 2,         # 新牌确认后再等几帧，看上一张弃牌是不是只是被手挡住
+        retract_miss: int = 4,        # 刚确认的牌连续漏检几帧算“其实不是牌”
+        retract_age: float = 6.0,     # 确认后多少秒内消失才撤回（真牌被吃碰也会很快消失，所以之后下一张标待确认）
+        retract_hits: int = 4,        # 已经被看到这么多帧的牌不按误检撤回（几帧都在，多半是真牌被挡了一下）
+        mark_window: float = 6.0,     # 用户标记与桌上那张牌首次出现时间相差多少秒以内算同一张
+        predeal_sticky: float = 6.0,  # 发牌时已经在桌上至少这么久的东西（筹码堆、骰子盘）从此一直不算牌
+        hand_seen_min: int = 6,       # 一帧里识别到这么多张本家手牌 = 已经发牌，之后桌上的新牌才可能是出牌
+        hand_seen_frames: int = 3,    # 副露多的手牌只剩几张：连续这么多帧都认到手牌，同样算已经发牌
+        hidden_ttl: float = 8.0,      # 被用户忽略的轨迹多久没再看到就过期（过期后不能再吸收新牌）
+        hidden_absorb_gap: float = 2.5,  # 被忽略的轨迹连续这么久没看到后，不再吸收新检测
+        origin_min_conf: float = 0.60,   # 手来向置信度低于此不采用
+        origin_strong_conf: float = 0.72,  # 手来向置信度达到此值才视为确定（否则标待确认）
+        use_origin: bool = True,      # 是否使用手来向证据判定归属
+        meld_window: float = 3.0,     # 同一组副露牌出现的时间窗口（秒）
         memory_lookup: Optional[Callable[[float, Sequence[float]], Optional[Mapping[str, Any]]]] = None,
         on_user_fix: Optional[Callable[[TileTrack, str, Any], Optional[int]]] = None,
     ) -> None:
@@ -298,7 +381,6 @@ class TableMemory:
         self.remove_after = int(remove_after)
         self.remove_locked_after = int(remove_locked_after)
         self.gate = float(gate)
-        self.zone_radius = float(zone_radius)
         self.fast_weight = float(fast_weight)
         self.hand_window = float(hand_window)
         self.reset_gap = float(reset_gap)
@@ -306,24 +388,59 @@ class TableMemory:
         self.settle_tol = float(settle_tol)
         self.unlock_move = float(unlock_move)
         self.unlock_frames = int(unlock_frames)
+        self.size_ratio = float(size_ratio)
+        self.handover_dist = float(handover_dist)
+        self.handover_frames = int(handover_frames)
+        self.split_frames = int(split_frames)
+        self.claim_miss = int(claim_miss)
+        self.claim_grace = int(claim_grace)
+        self.retract_miss = int(retract_miss)
+        self.retract_age = float(retract_age)
+        self.retract_hits = int(retract_hits)
+        self.mark_window = float(mark_window)
+        self.predeal_sticky = float(predeal_sticky)
+        self.hand_seen_min = int(hand_seen_min)
+        self.hand_seen_frames = int(hand_seen_frames)
+        self.hidden_ttl = float(hidden_ttl)
+        self.hidden_absorb_gap = float(hidden_absorb_gap)
+        self.origin_min_conf = float(origin_min_conf)
+        self.origin_strong_conf = float(origin_strong_conf)
+        self.use_origin = bool(use_origin)
+        self.meld_window = float(meld_window)
+        self._hand_seen = False       # 这个片段里是否已经识别到本家手牌（= 已经发牌）
+        self._hand_frames = 0         # 连续几帧认到少量手牌（1 张以上、不到 hand_seen_min 张）
+        self._deal_t: Optional[float] = None   # 发牌被认出来的时刻（识别到手牌，或用户记了一条出牌）
         self.memory_lookup = memory_lookup
         self.on_user_fix = on_user_fix
         self._lock = threading.RLock()
         self._tracks: dict[int, TileTrack] = {}
+        self._gone: list[TileTrack] = []   # 已确认后离开桌面的牌（被吃/碰/杠），留着重推归属用
         self._next_id = 1
         self._next_seq = 1
         self._last_t: Optional[float] = None
-        self._next_player = self.start_player
-        self._pending_claim = False
+        self._frames = 0
+        self._weight = 1.0
+        self._need_reattribute = False
+        # 轮转状态：上一张已判定弃牌的人、这条轮转链是否建立在可靠锚点上
+        self._last_player: Optional[str] = None
+        self._last_discard_id: Optional[int] = None
+        self._turn_certain = False
+        self._claim = False
+        self._next_override: Optional[str] = None   # 吃/碰/杠后：下一张由吃碰的人打（不一定是上家的下家）
+        self._hand_hint: Optional[tuple[str, float]] = None   # (本家刚打出的牌, 时间)
+        self._chain_broken_t: Optional[float] = None          # 刚撤回过一张误检：下一张的归属标待确认
         self._used_fix_ids: set[int] = set()
         self.fixes: list[dict[str, Any]] = []
+        self.auto_ignores: list[dict[str, Any]] = []   # 被负样本自动忽略的检测（给 HUD 看）
+        self.melds: list[dict[str, Any]] = []          # 自动识别的吃/碰/杠副露
+        self._next_meld_id = 1
 
     @property
     def last_t(self) -> Optional[float]:
         with self._lock:
             return self._last_t
 
-    # ------------------------------------------------------------------ 内部
+    # ------------------------------------------------------------------ 内部工具
     def copies_of(self, tile: str) -> int:
         return int(self._copies.get(tile, 4))
 
@@ -336,13 +453,40 @@ class TableMemory:
         label = max(track.votes, key=lambda k: track.votes[k])
         return label, track.votes[label] / total, total
 
+    def _next_of(self, player: Optional[str]) -> Optional[str]:
+        if not player or player not in self.turn_order:
+            return None
+        return self.turn_order[(self.turn_order.index(player) + 1) % len(self.turn_order)]
+
+    def _match_score(self, box: Sequence[float], ref: Sequence[float]) -> Optional[float]:
+        """``box`` 能不能算是位于 ``ref`` 的那张牌；能则给出匹配分（越高越好）。"""
+        ratio = _area(box) / _area(ref)
+        if ratio > self.size_ratio or ratio < 1.0 / self.size_ratio:
+            return None
+        # 只看中心距离，不用重叠度放宽：摞在一起的两张牌（上一张压住下一张）重叠度能到 0.4，
+        # 按重叠度匹配会把新落的牌算到被压住的那张头上
+        dist = tile_distance(box, ref)
+        if dist > self.gate:
+            return None
+        return box_iou(box, ref) - dist
+
     def _reset(self) -> None:
         self._tracks.clear()
+        self._gone.clear()
         self._next_seq = 1
-        self._next_player = self.start_player
-        self._pending_claim = False
+        self._last_player = None
+        self._last_discard_id = None
+        self._turn_certain = False
+        self._claim = False
+        self._next_override = None
+        self._hand_hint = None
+        self._hand_seen = False
+        self._hand_frames = 0
+        self._deal_t = None
         self._used_fix_ids.clear()
         self.fixes.clear()
+        self.melds.clear()
+        self._next_meld_id = 1
 
     def _add_fix(self, t: float, track: TileTrack, old: Optional[str], reason: str) -> None:
         self.fixes.append({
@@ -365,16 +509,7 @@ class TableMemory:
             if tile_distance(box, ref) > self.unlock_move:
                 track.move_streak += 1
                 if track.move_streak >= self.unlock_frames:
-                    old = track.label
-                    track.settled = False
-                    track.settled_box = None
-                    track.move_streak = 0
-                    track.stable_streak = 0
-                    track.label = None
-                    track.label_source = ""
-                    track.votes = {}
-                    track.hits = 1
-                    self._add_fix(t, track, old, "位置大幅移动，解锁重新识别")
+                    self._unlock(track, t, "位置大幅移动，解锁重新识别")
             else:
                 track.move_streak = 0
             return
@@ -387,8 +522,82 @@ class TableMemory:
         else:
             track.stable_streak = 0
 
+    def _unlock(self, track: TileTrack, t: float, reason: str) -> None:
+        old = track.label
+        track.settled = False
+        track.settled_box = None
+        track.move_streak = 0
+        track.stable_streak = 0
+        track.label = None
+        track.label_source = ""
+        track.votes = {}
+        track.hits = 1
+        self._add_fix(t, track, old, reason)
+
     def _live(self) -> list[TileTrack]:
         return [tr for tr in self._tracks.values() if tr.live]
+
+    def _history(self) -> list[TileTrack]:
+        """已确认的牌（含已离开桌面的），按上桌顺序。"""
+        tracks = [tr for tr in self._tracks.values() if tr.confirmed and tr.live and not tr.retracted]
+        tracks += [tr for tr in self._gone if tr.confirmed and not tr.hidden and not tr.retracted]
+        return sorted(tracks, key=lambda tr: tr.seq)
+
+    def _missing(self, track: TileTrack) -> bool:
+        """这张牌是否已经不在画面里（连续漏检或已移除）。"""
+        return track.removed or track.misses >= self.claim_miss
+
+    def _is_confirmed_tile(self, box: Sequence[float]) -> bool:
+        """这个位置上是不是已经有确认过的真牌（负样本判定推翻不了它）。"""
+        return any(
+            tr.confirmed and tr.live and not tr.retracted and self._match_score(box, tr.box) is not None
+            for tr in self._tracks.values()
+        )
+
+    def _is_predeal(self, track: TileTrack) -> bool:
+        """这条轨迹是不是“开局就在桌上的东西”（筹码堆、骰子盘）：不是出牌，不计数、不问用户。
+
+        没发牌就不可能有人出牌，所以识别到本家手牌（= 发牌）之前上桌的检测一律先不当牌。
+        发牌那一刻已经在桌上待了 ``predeal_sticky`` 秒以上的东西就此固定为“开局就有”：筹码整局都
+        在桌上，不会因为多待了几秒就变成牌；发牌前最后几秒才出现的检测不固定（跳转过来的牌河、
+        手牌被挡住的那几帧），之后照常按牌处理。用户亲自确认过、或绑定了出牌标记的除外。
+        """
+        if track.user_fixed or track.mark_key is not None or track.hidden:
+            return False
+        if self._deal_t is None:
+            return True
+        return bool(track.predeal)
+
+    def _mark_deal(self, t: float, sticky: bool = True) -> None:
+        """发牌了：之后上桌的牌照常算出牌。``sticky`` 时，之前就在桌上的东西固定为“开局就有”。
+
+        用户记出牌触发的（手牌一直识别不到）不固定：这时桌上的东西可能是一整条已有的牌河，
+        悄悄把它们全丢掉比多问几句更糟——留给“待确认”让用户点一下是谁打的。
+        """
+        if self._deal_t is not None:
+            return
+        self._deal_t = float(t)
+        self._hand_seen = True
+        if sticky:
+            for tr in self._live():
+                if tr.user_fixed or tr.mark_key is not None:
+                    continue
+                if float(t) - float(tr.first_t) < self.predeal_sticky:
+                    continue
+                tr.predeal = True
+                # 它不是出牌：之前顺着它推出来的归属作废
+                tr.decided = False
+                tr.zone, tr.zone_source = "", "det"
+                tr.zone_uncertain = False
+                tr.conflict = False
+        self._need_reattribute = True
+
+    def _chain(self) -> list[TileTrack]:
+        """进入牌河顺序的牌：已确认、不是“开局就有”的东西、不是副露，按上桌顺序。"""
+        return [
+            tr for tr in self._history()
+            if not self._is_predeal(tr) and tr.meld_id is None
+        ]
 
     def _restore(self, track: TileTrack) -> None:
         """新出现的牌如果以前被用户确认/忽略过（回放、重开视频），直接恢复。"""
@@ -401,15 +610,19 @@ class TableMemory:
         if not saved:
             return
         fix_id = saved.get("id")
+        if saved.get("hide"):
+            # “不是牌”的结论按位置长期有效：同一个东西每次被重新检测到都要继续忽略
+            track.user_fixed = True
+            track.fix_id = fix_id
+            track.hidden = True
+            track.hidden_by = "memory"   # 按学习库里以前的“忽略”记录恢复的（不是本次点的）
+            return
         if fix_id is not None:
             if int(fix_id) in self._used_fix_ids:
-                return  # 同一条纠正记录只恢复给一条轨迹，避免套到旁边的新牌上
+                return  # 同一条改名/改归属记录只恢复给一张牌，避免套到旁边的新牌上
             self._used_fix_ids.add(int(fix_id))
         track.user_fixed = True
         track.fix_id = fix_id
-        if saved.get("hide"):
-            track.hidden = True
-            return
         tile = str(saved.get("tile") or "")
         if tile:
             track.label = tile
@@ -417,16 +630,32 @@ class TableMemory:
         zone = str(saved.get("zone") or "")
         if zone in ZONES:
             track.zone = zone
+            track.zone_source = "user"
+            track.confirmed = True
+            track.decided = True
+            if track.confirm_t is None:
+                track.confirm_t = track.first_t
+            self._need_reattribute = True
 
-    def _nearest_zone(self, box: Sequence[float], among: Sequence[TileTrack]) -> Optional[TileTrack]:
-        best, best_d = None, self.zone_radius
-        for tr in among:
-            if tr.state == TENTATIVE or tr.hits < self.min_hits:
-                continue
-            d = tile_distance(box, tr.box)
-            if d <= best_d:
-                best, best_d = tr, d
-        return best
+    def _new_track(self, t: float, d: Mapping[str, Any]) -> TileTrack:
+        track = TileTrack(
+            track_id=self._next_id, seq=self._next_seq, box=list(d["box"]), zone="",
+            first_t=t, first_box=list(d["box"]), last_t=t, det_zone=str(d.get("zone") or ""),
+            origin_zone=str(d.get("origin_zone") or ""),
+            origin_conf=float(d.get("origin_conf") or 0.0),
+            origin_side=str(d.get("origin_side") or ""),
+        )
+        if track.origin_zone not in ZONES:
+            track.origin_zone = ""
+            track.origin_conf = 0.0
+        self._next_id += 1
+        self._next_seq += 1
+        track.hits = 1
+        if d.get("tile"):
+            track.votes[d["tile"]] = d.get("conf", 0.0) * self._weight
+        self._restore(track)
+        self._tracks[track.track_id] = track
+        return track
 
     def _lock_ready(self, track: TileTrack) -> None:
         if track.label is not None or track.state == TENTATIVE or track.hidden:
@@ -440,30 +669,9 @@ class TableMemory:
             track.label = label
             track.label_source = "auto"
 
-    def _label_from_hand(self, t: float, discard: str) -> None:
-        """本家刚打出 ``discard``：自己牌河里最新的那张就是它（手牌识别比桌面牌可靠）。"""
-        cands = [
-            tr for tr in self._live()
-            if not tr.user_fixed
-            and (tr.label is None or tr.label_source == "auto")
-            and float(t) - tr.first_t <= self.hand_window
-        ]
-        if not cands:
-            return
-        track = max(cands, key=lambda tr: tr.seq)
-        old = track.label or self._top(track)[0] or ""
-        track.zone = "我"
-        track.zone_source = "hand"
-        if old == discard:
-            track.label, track.label_source = discard, "hand"
-            return
-        track.label, track.label_source = discard, "hand"
-        track.conflict = False
-        self._add_fix(t, track, old, f"与本家手牌刚打出的 {discard} 一致")
-
     def _apply_copies_rule(self, t: float, hand_tiles: Sequence[str]) -> None:
         """同一种牌不可能超过 4 张：超出时把证据最弱的那张改判为还有余量的次选牌名。"""
-        tracks = [tr for tr in self._live() if tr.state != TENTATIVE]
+        tracks = [tr for tr in self._live() if tr.state != TENTATIVE and not self._is_predeal(tr)]
         seen: Counter[str] = Counter(str(x) for x in (hand_tiles or ()))
 
         def current_label(tr: TileTrack) -> Optional[str]:
@@ -503,15 +711,31 @@ class TableMemory:
                 break
 
     def _prune_duplicates(self) -> None:
-        """两个 track 高度重叠说明是同一张牌的重复检测：保留先出现的，合并证据。"""
+        """两条轨迹高度重叠说明是同一张牌的重复检测：保留先出现的，合并证据与结论。"""
         tracks = sorted(self._live(), key=lambda tr: tr.seq)
         for i, a in enumerate(tracks):
             for b in tracks[i + 1:]:
-                if not b.live or box_iou(a.box, b.box) < 0.60:
+                if b.removed or a.removed or box_iou(a.box, b.box) < 0.60:
                     continue
+                if self._is_predeal(a) != self._is_predeal(b):
+                    continue   # 一个是“开局就有”的东西、一个是牌：不是同一张的重复检测，不合并
                 if a.label is None and not a.user_fixed:
                     for tile, v in b.votes.items():
                         a.votes[tile] = a.votes.get(tile, 0.0) + v
+                if b.user_fixed and not a.user_fixed:
+                    # 用户确认过的是哪一条都一样，把结论搬到保留下来的这条上
+                    a.label, a.label_source = b.label, b.label_source
+                    a.zone, a.zone_source = b.zone, b.zone_source
+                    a.fix_id, a.user_fixed = b.fix_id, True
+                if b.confirmed and not a.confirmed:
+                    a.confirmed, a.confirm_t, a.confirm_frame = True, b.confirm_t, b.confirm_frame
+                if b.decided and not a.decided:
+                    (a.zone, a.zone_source, a.zone_uncertain, a.decided,
+                     a.ev_hand, a.ev_claim) = (b.zone, b.zone_source, b.zone_uncertain, True, b.ev_hand, b.ev_claim)
+                elif b.decided and a.decided:
+                    self._need_reattribute = True
+                if b.settled and not a.settled:
+                    a.settled, a.settled_box = True, b.settled_box
                 b.removed = True
 
     def _row(self, track: TileTrack) -> dict[str, Any]:
@@ -523,12 +747,23 @@ class TableMemory:
             cands = [{"tile": tile, "share": round(v / total, 3)} for tile, v in ranked]
         return {
             "tile": track.label or label or "?",
-            "conf": round(share if not locked else max(share, 0.999 if track.user_fixed else share), 3),
+            "conf": round(max(share, 0.999) if track.user_fixed else share, 3),
             "share": round(share, 3),
             "uncertain": bool(not track.user_fixed and share < self.lock_share),
             "box": [round(v, 1) for v in (track.settled_box if (track.settled and track.settled_box) else track.box)],
             "zone": track.zone,
             "zone_source": track.zone_source,
+            "zone_uncertain": bool(track.zone_uncertain),
+            "confirmed": bool(track.confirmed),
+            "marked": track.mark_key is not None,
+            "predeal": not track.hidden and self._is_predeal(track),
+            "origin_zone": track.origin_zone,
+            "origin_conf": round(float(track.origin_conf), 3),
+            "origin_side": track.origin_side,
+            "claimed": bool(track.claimed),
+            "claimed_by": track.claimed_by,
+            "meld": track.meld_id is not None,
+            "meld_id": track.meld_id,
             "track_id": track.track_id,
             "seq": track.seq,
             "first_t": round(float(track.first_t), 3),
@@ -545,6 +780,330 @@ class TableMemory:
             "candidates": cands,
         }
 
+    # ------------------------------------------------------------------ 归属判定
+    def _hint_active(self, t: float) -> bool:
+        return bool(self._hand_hint) and (float(t) - self._hand_hint[1]) <= self.hand_window
+
+    def _decide(self, tr: TileTrack, prev: Optional[TileTrack], t: float, *, replay: bool) -> None:
+        """判定一张已确认的牌是谁打的。
+
+        证据优先级（从强到弱）：
+        1. 本家手牌刚好少了一张 → 我打的（最可靠）；
+        2. 手来向（看谁的手从哪一侧伸进来放的）→ 对应玩家；与轮转一致或开局第一张时可信，
+           与“已确定的轮转”不一致时说明可能有人吃碰漏了、或手来向误判 → 标待确认，不硬判；
+        3. 严格按逆时针轮转（同一个人不连出两张）；
+        4. 什么证据都没有（开局第一张且没拍到谁的手）→ 只给画面区域猜测并标待确认。
+        拿不准的牌 ``zone_uncertain=True``，在 HUD 里列进“待确认（?）”。
+        """
+        was_decided = tr.decided
+        hand = tr.ev_hand if (replay and was_decided) else self._hint_active(t)
+        claim = tr.ev_claim if (replay and was_decided) else (
+            prev is not None and self._missing(prev) and not prev.claimed
+        )
+        origin_zone = tr.origin_zone if tr.origin_zone in ZONES else ""
+        origin_ok = bool(self.use_origin and origin_zone and float(tr.origin_conf) >= self.origin_min_conf)
+        origin_strong = origin_ok and float(tr.origin_conf) >= self.origin_strong_conf
+        used_origin = False
+        if self._last_player is None:
+            # 还不知道上一位是谁：手牌证据最可靠；其次是手来向；都没有才按画面区域猜
+            if hand:
+                zone, source, uncertain = "我", "hand", False
+            elif origin_ok:
+                zone, source, uncertain = origin_zone, "origin", not origin_strong
+                used_origin = True
+            else:
+                zone, source, uncertain = tr.det_zone, "det", True
+        elif claim:
+            # 上一张弃牌被吃/碰/杠拿走了：出牌的是吃碰的人（手来向能直接看到是谁）
+            if hand:
+                zone, source, uncertain = "我", "hand", False
+            elif origin_ok:
+                zone, source, uncertain = origin_zone, "origin", not origin_strong
+                used_origin = True
+            else:
+                zone, source, uncertain = self._next_of(self._last_player) or "", "claim", True
+        else:
+            expected = self._next_override or self._next_of(self._last_player) or ""
+            if hand:
+                if expected != "我" and self._turn_certain:
+                    # 轮转本身可靠，手牌却说此刻我在出牌：没人能连出两张，多半是手牌识别抖动的假信号
+                    hand = False
+                    zone, source, uncertain = expected, "turn", False
+                else:
+                    zone, source, uncertain = "我", "hand", False
+            elif origin_ok:
+                if origin_zone == expected:
+                    # 手来向与轮转一致：轮转链本来可靠、或手来向本身够强，都算确定
+                    zone, source, uncertain = origin_zone, "origin", not (self._turn_certain or origin_strong)
+                else:
+                    # 手来向与确定的轮转不一致：可能有人吃碰（上一张只是被挡住/漏检），
+                    # 也可能是手来向误判；不硬判，交给用户点一下
+                    zone, source, uncertain = origin_zone, "origin", True
+                used_origin = True
+            else:
+                zone, source, uncertain = expected, "turn", not self._turn_certain
+        if not replay and self._chain_broken_t is not None and source != "origin":
+            uncertain = True   # 刚撤回过一张“其实不是牌”的东西，这一张该是谁打的拿不准
+        conflict = bool(zone) and zone == self._last_player and not claim
+        if conflict:
+            # 同一个人连出两张，不符合规则：标出来等用户处理，这条不推进轮转
+            tr.conflict = True
+            uncertain = True
+        else:
+            tr.conflict = False
+        tr.zone, tr.zone_source, tr.zone_uncertain = zone, source, uncertain
+        tr.decided = True
+        tr.ev_hand, tr.ev_claim, tr.ev_origin = hand, claim, used_origin
+        if hand and not replay and self._hand_hint is not None:
+            # 手牌认出的牌名比远处的小牌可靠，但只用来补还没认出来的牌，不覆盖已锁定的牌名
+            if tr.label is None and not tr.user_fixed and self._hand_hint[0]:
+                tr.label, tr.label_source = self._hand_hint[0], "hand"
+            self._hand_hint = None
+        if conflict:
+            return
+        self._last_player = zone or None
+        self._last_discard_id = tr.track_id
+        self._turn_certain = not uncertain
+        self._claim = False
+        self._next_override = None
+        self._chain_broken_t = None
+
+    def _retract_vanished(self, t: float) -> None:
+        """牌河最靠后、确认后没几秒就不见了的那张 → 多半根本不是牌（筹码堆、牌背），从牌河里撤回。
+
+        真牌被吃/碰/杠拿走也会很快消失，所以撤回之后的下一张归属标“待确认”，由用户点一下；
+        有手牌证据或用户确认过的牌不会撤回。一串连着的误检（开局的几摞筹码）会在这里被整串清掉，
+        不会在“轮到谁”的链条里挂几十秒。
+        """
+        changed = False
+        while True:
+            history = [tr for tr in self._chain() if tr.decided]   # “开局就有”的东西不是出牌，不在牌河顺序里
+            if not history:
+                break
+            last = history[-1]
+            if (
+                last.user_fixed or last.mark_key is not None or last.zone_source == "user" or last.ev_hand
+                or last.misses < self.retract_miss or last.hits >= self.retract_hits
+            ):
+                break   # 用户点过/标记过的牌、有手牌证据的牌、已经看了好几帧的牌，都不是误检
+            confirm_t = float(last.confirm_t if last.confirm_t is not None else last.first_t)
+            if t - confirm_t > self.retract_age:
+                break   # 在桌上待够了时间才不见：是被吃碰拿走或被手挡住，不是误检
+            if self._vanished_amid_new_tiles(last) and self._has_confirmed_neighbor(last):
+                break   # 它不见的那几秒正好有新牌上桌、而且它就在牌堆里：多半是被新牌压住/被手挡住
+            last.retracted = True
+            self._add_fix(t, last, last.label, "确认后几秒就消失，判为误检并撤回")
+            changed = True
+        if changed:
+            self._chain_broken_t = t
+            self._need_reattribute = True
+
+    def _vanished_amid_new_tiles(self, track: TileTrack, window: float = 2.5) -> bool:
+        """``track`` 最后一次被看到的前后 ``window`` 秒内，有没有更晚上桌、现在还在的牌。
+
+        牌堆被搅动、新牌摞在旧牌上的时候，旧牌会暂时检测不到，这不是误检。
+        """
+        for tr in self._tracks.values():
+            if tr.seq <= track.seq or not tr.live or tr.misses >= self.retract_miss or self._is_predeal(tr):
+                continue
+            if abs(float(tr.first_t) - float(track.last_t)) <= window:
+                return True
+        return False
+
+    def _has_confirmed_neighbor(self, track: TileTrack, dist: float = 1.2) -> bool:
+        """``track`` 旁边有没有别的已确认的牌（弃牌都堆在一起；孤零零在牌墙边的不算）。"""
+        for tr in self._chain():
+            if tr.track_id == track.track_id:
+                continue
+            box = tr.settled_box or tr.box
+            if box and tile_distance(box, track.box) <= dist:
+                return True
+        return False
+
+    @staticmethod
+    def _meld_from_labels(labels: Sequence[str]) -> Optional[tuple[str, str, list[str]]]:
+        """一组牌名能否组成碰/杠/吃：返回 ``(action, tile, tiles)``；不能返回 None。"""
+        from .tiles import tile_rank, tile_suit
+
+        counts = Counter(str(x) for x in labels if x)
+        for tile, n in counts.items():
+            if n >= 4:
+                return "gang", tile, [tile] * 4
+            if n >= 3:
+                return "peng", tile, [tile] * 3
+        # 吃：同花色连续三张
+        by_suit: dict[str, list[str]] = {}
+        for tile in counts:
+            suit = tile_suit(tile)
+            if suit in ("万", "筒", "条"):
+                by_suit.setdefault(suit, []).append(tile)
+        for _suit, tiles in by_suit.items():
+            ranked = sorted(set(tiles), key=tile_rank)
+            if len(ranked) < 3:
+                continue
+            ranks = {tile_rank(t): t for t in ranked}
+            for start in range(1, 8):
+                if all(r in ranks for r in (start, start + 1, start + 2)):
+                    seq = [ranks[start], ranks[start + 1], ranks[start + 2]]
+                    return "chi", seq[0], seq
+        return None
+
+    def _detect_melds(self, t: float) -> None:
+        """从画面证据识别吃/碰/杠：上一张弃牌消失 + 同一家旁边同时出现一组 3/4 张牌。
+
+        这是“两条画面证据 + 规则”的轻量实现：
+        - 上一张确认过的弃牌已经不在桌上（``_missing``，被拿走）；
+        - 同一时间窗口内、互相挨着的 3~4 张牌，牌名能组成碰（3 同）/杠（4 同）/吃（同花色连续）；
+        - 归属优先看这组牌的手来向；没有手来向时按“上家的下家”猜并标待确认。
+        识别到的副露不再算牌河弃牌（``meld_id``），被拿走的弃牌标 ``claimed`` 不再计入牌河。
+        没有拍到副露那一组时不会硬造，仍走“上一张不见了 → 下一张标待确认”的保守路径。
+        """
+        recent = [
+            tr for tr in self._tracks.values()
+            if tr.live and tr.confirmed and not tr.hidden and tr.meld_id is None
+            and not self._is_predeal(tr) and tr.zone_source not in ("user", "mark")
+            and (t - float(tr.first_t)) <= max(self.meld_window, 4.0)
+            and (tr.label or self._top(tr)[0])
+        ]
+        if len(recent) < 3:
+            return
+        recent.sort(key=lambda tr: tr.seq)
+        used: set[int] = set()
+        history = self._history()
+        for i, seed in enumerate(recent):
+            if seed.track_id in used:
+                continue
+            cluster = [seed]
+            for other in recent[i + 1:]:
+                if other.track_id in used:
+                    continue
+                if abs(float(other.first_t) - float(seed.first_t)) > self.meld_window:
+                    continue
+                if any(tile_distance(other.box, m.box) <= 1.35 for m in cluster):
+                    cluster.append(other)
+            if len(cluster) < 3:
+                continue
+            labels = [str(tr.label or self._top(tr)[0] or "") for tr in cluster]
+            kind = self._meld_from_labels(labels)
+            if kind is None:
+                continue
+            action, tile, tiles = kind
+            need = Counter(tiles)
+            chosen: list[TileTrack] = []
+            for tr, lab in zip(cluster, labels):
+                if need.get(lab, 0) > 0:
+                    chosen.append(tr)
+                    need[lab] -= 1
+                if not any(need.values()):
+                    break
+            if len(chosen) < len(tiles):
+                continue
+            first_seq = min(tr.seq for tr in chosen)
+            prevs = [
+                tr for tr in history
+                if tr.meld_id is None and not tr.claimed and tr.seq < first_seq
+                and self._missing(tr) and abs(float(tr.last_t) - float(t)) <= 6.0
+            ]
+            if not prevs:
+                continue
+            prev = max(prevs, key=lambda tr: tr.seq)
+            prev_label = str(prev.label or self._top(prev)[0] or "")
+            # 被拿走的弃牌和这组牌是同一张 → 明杠；否则 4 张同牌按暗杠/补杠处理
+            if action == "gang":
+                action = "ming_gang" if prev_label == tile else "gang"
+            votes: Counter[str] = Counter()
+            for tr in chosen:
+                if tr.origin_zone in ZONES and tr.origin_conf >= self.origin_min_conf:
+                    votes[tr.origin_zone] += float(tr.origin_conf)
+            if votes:
+                player = votes.most_common(1)[0][0]
+                total_votes = float(sum(votes.values())) or 1.0
+                uncertain = (float(votes[player]) / total_votes) < self.origin_strong_conf
+                source = "origin"
+            else:
+                player = self._next_of(prev.zone) if prev.zone in ZONES else ""
+                uncertain = True
+                source = "claim"
+            meld_id = self._next_meld_id
+            self._next_meld_id += 1
+            for tr in chosen:
+                tr.meld_id = meld_id
+                tr.zone = player
+                tr.zone_source = "meld"
+                tr.zone_uncertain = uncertain
+                tr.decided = True
+                tr.confirmed = True
+                tr.conflict = False
+                tr.claimed = False
+                used.add(tr.track_id)
+            prev.claimed = True
+            prev.claimed_by = player
+            self.melds.append({
+                "id": meld_id,
+                "t": round(float(chosen[0].first_t), 3),
+                "player": player,
+                "action": action,
+                "tile": tile,
+                "tiles": list(tiles),
+                "from_player": prev.zone or "",
+                "from_tile": prev_label,
+                "source": source,
+                "uncertain": bool(uncertain),
+                "track_ids": [tr.track_id for tr in chosen],
+                "from_track_id": prev.track_id,
+            })
+            self._add_fix(t, prev, prev_label, f"上一张弃牌被拿走，识别为 {player or '?'} 的副露（{action} {tile}）")
+            # 吃碰的人接着出牌：下一张弃牌应归他
+            if player in ZONES:
+                self._next_override = player
+                self._turn_certain = not uncertain
+            else:
+                self._next_override = None
+                self._turn_certain = False
+            # 同一轮里这张弃牌后面的牌不再重复判成副露
+            break
+
+    def _advance_turn(self) -> None:
+        """给已确认但还没判定的牌按顺序判定归属。"""
+        history = self._chain()
+        for i, tr in enumerate(history):
+            if tr.decided:
+                continue
+            prev = history[i - 1] if i > 0 else None
+            if (
+                prev is not None and self._missing(prev) and not prev.claimed
+                and self._frames - tr.confirm_frame < self.claim_grace
+            ):
+                break  # 上一张弃牌可能只是被手挡住：再等几帧才决定算不算被吃碰
+            self._decide(tr, prev, tr.confirm_t if tr.confirm_t is not None else 0.0, replay=False)
+
+    def _reattribute(self) -> None:
+        """用户确认/忽略/撤销之后：从第一条已确认的牌开始，把所有自动判定的归属重推一遍。"""
+        self._last_player = None
+        self._last_discard_id = None
+        self._turn_certain = False
+        self._claim = False
+        self._next_override = None
+        history = self._chain()
+        for i, tr in enumerate(history):
+            if tr.zone in ZONES and tr.zone_source in ("user", "mark"):
+                # 用户指定过归属的牌、用户标记过的牌是锚点，其余的按顺序往下推
+                # （只改了牌名的牌不算锚点：它“是谁打的”仍按规则判）
+                tr.decided = True
+                tr.zone_uncertain = False
+                tr.conflict = False
+                self._last_player = tr.zone
+                self._last_discard_id = tr.track_id
+                self._turn_certain = True
+                continue
+            self._decide(tr, history[i - 1] if i > 0 else None,
+                         tr.confirm_t if tr.confirm_t is not None else 0.0, replay=True)
+        # 最后一张弃牌被吃/碰/杠拿走：下一张由吃碰的人打
+        claimed = [tr for tr in history if tr.claimed and tr.claimed_by in ZONES]
+        if claimed and history and claimed[-1].track_id == history[-1].track_id:
+            self._next_override = claimed[-1].claimed_by
+            self._turn_certain = True
+
     # ------------------------------------------------------------------ 对外
     def update(
         self,
@@ -558,146 +1117,280 @@ class TableMemory:
     ) -> list[dict[str, Any]]:
         """并入一帧的桌面牌检测结果，返回当前画面里可见的牌（按上桌顺序）。
 
-        ``rows`` 是 ``GlassesVision.analyze_frame`` 的 ``table`` 行；``motion`` 是上一帧到
-        本帧的运动矩阵（``estimate_motion`` 的结果，None 表示按镜头没动处理）。
+        ``rows`` 是 ``GlassesVision.analyze_frame`` 的 ``table`` 行（带 ``non_tile`` 标记的行——像用户
+        忽略过的误检——不建轨迹，除非那个位置上已经有确认过的真牌）；``motion`` 是上一帧到本帧的
+        运动矩阵（``estimate_motion`` 的结果，None 表示按镜头没动处理）；``hand_discard`` 是本家手牌
+        在这一帧确认“少了一张”时的牌名。
         """
         t = float(t)
-        dets: list[dict[str, Any]] = []
+        cands: list[dict[str, Any]] = []
         for r in rows or ():
             box = as_box(r.get("box"))
             if box is None:
                 continue
-            zone = str(r.get("zone") or "我")
-            dets.append({
+            zone = str(r.get("zone") or "")
+            origin = r.get("origin") if isinstance(r.get("origin"), Mapping) else {}
+            origin_zone = str(r.get("origin_zone") or origin.get("player") or "")
+            origin_conf = r.get("origin_conf", origin.get("confidence", 0.0))
+            try:
+                origin_conf = max(0.0, min(1.0, float(origin_conf or 0.0)))
+            except (TypeError, ValueError):
+                origin_conf = 0.0
+            cands.append({
                 "box": box,
                 "tile": str(r.get("tile") or ""),
-                "zone": zone if zone in ZONES else "我",
+                "zone": zone if zone in ZONES else "",
                 "conf": max(0.0, min(1.0, float(r.get("conf") or 0.0))),
-                "new": False,
+                "origin_zone": origin_zone if origin_zone in ZONES else "",
+                "origin_conf": origin_conf,
+                "origin_side": str(r.get("origin_side") or origin.get("side") or ""),
+                "non_tile": bool(r.get("non_tile")),
+                "non_tile_score": r.get("non_tile_score"),
+                "non_tile_from": r.get("non_tile_from"),
             })
-        dets.sort(key=lambda d: -d["conf"])
 
         with self._lock:
+            dets: list[dict[str, Any]] = []
+            ignored: list[dict[str, Any]] = []
+            for det in cands:
+                if det["non_tile"] and not self._is_confirmed_tile(det["box"]):
+                    # 负样本只拦新出现的东西；已经确认是牌的轨迹不受影响（宁可多留一张，也不悄悄丢掉真牌）
+                    ignored.append({
+                        "t": round(t, 3), "box": [round(v, 1) for v in det["box"]],
+                        "tile": det["tile"], "score": det["non_tile_score"],
+                        "from_t": det["non_tile_from"],
+                    })
+                    continue
+                dets.append(det)
+            dets.sort(key=lambda d: -d["conf"])
             # 回拖或大跳：画面换了一段，之前的跟踪位置已无意义，整桌重来
             if self._last_t is not None and (
                 t < self._last_t - 0.5 or t - self._last_t > self.reset_gap
             ):
                 self._reset()
             self._last_t = t
+            self._frames += 1
+            self._weight = self.fast_weight if fast else 1.0
+            if hand_discard:
+                self._hand_hint = (str(hand_discard), t)
+            if self._deal_t is None:
+                n_hand = len(hand_tiles or ())
+                if n_hand >= self.hand_seen_min:
+                    self._mark_deal(t)   # 识别到本家手牌 = 已经发牌，之后桌上的新牌才可能是出牌
+                elif n_hand > 0:
+                    # 副露多的手牌只剩四五张：连续几帧都认到手牌，同样说明已经发牌
+                    self._hand_frames += 1
+                    if self._hand_frames >= self.hand_seen_frames:
+                        self._mark_deal(t)
+                else:
+                    self._hand_frames = 0
+            if ignored:
+                self.auto_ignores = (self.auto_ignores + ignored)[-12:]
 
-            tracks = self._live()
-            visible_before = [tr for tr in tracks if tr.state != OCCLUDED]
+            tracks = list(self._tracks.values())
+            orig_boxes: dict[int, list[float]] = {}
             if motion is not None:
                 for tr in tracks:
+                    orig_boxes[tr.track_id] = list(tr.box)
                     moved = warp_box(tr.box, motion)
                     if moved is not None:
                         tr.box = moved
+                    if tr.pending_box is not None:
+                        pending = warp_box(tr.pending_box, motion)
+                        if pending is not None:
+                            tr.pending_box = pending
 
-            used: set[int] = set()
-            matched: dict[int, dict[str, Any]] = {}
-            for d in dets:
-                best, best_d = None, self.gate
+            # 1) 主框关联：一对一，匹配分最高的先配。
+            #    运动估计在画面某一块可能估错（挥动的手把整桌“带偏”）：按运动前的位置能对上的，就当没动
+            prim: dict[int, int] = {}   # 检测序号 → 轨迹 id
+            pairs: list[tuple[float, int, int, bool]] = []
+            for i, d in enumerate(dets):
                 for tr in tracks:
-                    if tr.track_id in used:
+                    score = self._match_score(d["box"], tr.box)
+                    if score is not None:
+                        pairs.append((-score, i, tr.track_id, False))
                         continue
-                    dist = tile_distance(d["box"], tr.box)
-                    if dist <= best_d:
-                        best, best_d = tr, dist
-                if best is None:
-                    d["new"] = True
-                else:
-                    used.add(best.track_id)
-                    matched[best.track_id] = d
-
-            # 原本可见的牌大部分对不上、画面里又有不少牌：换局或镜头突变，整桌重来更安全
-            if (
-                len(visible_before) >= 6 and len(dets) >= 3
-                and len(matched) <= max(1, int(0.3 * len(visible_before)))
-            ):
-                self._reset()
-                tracks = []
-                matched = {}
-                for d in dets:
-                    d["new"] = True
-
-            weight = self.fast_weight if fast else 1.0
+                    orig = orig_boxes.get(tr.track_id)
+                    if orig is not None:
+                        score = self._match_score(d["box"], orig)
+                        if score is not None:
+                            pairs.append((-score, i, tr.track_id, True))
+            pairs.sort()
+            used: set[int] = set()
+            for _neg, i, tid, via_orig in pairs:
+                if i in prim or tid in used:
+                    continue
+                prim[i] = tid
+                used.add(tid)
+                if via_orig:
+                    self._tracks[tid].box = list(orig_boxes[tid])
+            # 2) 上一步留下的“同牌换框嫌疑位置”也参与关联（只认这一步没配上的检测）
+            pend: dict[int, int] = {}
             for tr in tracks:
-                d = matched.get(tr.track_id)
-                if d is None:
+                if tr.pending_box is None:
+                    continue
+                best: Optional[tuple[float, int]] = None
+                for i, d in enumerate(dets):
+                    if i in prim:
+                        continue
+                    score = self._match_score(d["box"], tr.pending_box)
+                    if score is not None and (best is None or score > best[0]):
+                        best = (score, i)
+                if best is not None:
+                    pend[best[1]] = tr.track_id
+
+            # 3) 剩下的检测：新牌 / 老牌的换框嫌疑 / 被忽略的东西
+            free = [i for i in range(len(dets)) if i not in prim and i not in pend]
+            if free and not fast:
+                taken: set[int] = set()
+                # 刚才还在、这一帧没看到的老牌旁边冒出的孤立新框，多半是同一张牌换了个框。
+                # 但被用户忽略的轨迹只在“刚还在、就在原地”时才继续吸收（避免很久以前忽略的筹码
+                # 跟着镜头漂移，把旁边新打出的真牌当成同一个东西吃掉）。
+                lost = [
+                    tr for tr in tracks
+                    if tr.track_id not in prim.values() and tr.track_id not in pend.values()
+                    and not tr.predeal
+                    and (
+                        (tr.hidden and tr.misses <= 1 and (t - tr.last_t) <= self.hidden_absorb_gap)
+                        or (not tr.hidden and tr.state != TENTATIVE and tr.misses <= 1 and tr.pending_box is None)
+                    )
+                ]
+                cand: list[tuple[float, int, int, bool]] = []
+                for i in free:
+                    new_box = dets[i]["box"]
+                    for tr in lost:
+                        ref_box = tr.settled_box if (tr.settled and tr.settled_box) else tr.box
+                        if tr.hidden:
+                            # 忽略过的东西：必须是同一个位置（紧贴门限内），不能把旁边的新牌吸走
+                            if self._match_score(new_box, ref_box) is None:
+                                continue
+                        else:
+                            if not _adjacent(new_box, tr.box, self.handover_dist, self.size_ratio):
+                                continue
+                            if tr.settled and tr.settled_box is not None:
+                                # 已落定的牌：只有框基本重合（抖动）或被整体推走（位移 > unlock_move）
+                                # 才认作同一张；紧挨着出现的新牌不能顶替它的身份
+                                iou = box_iou(new_box, tr.settled_box)
+                                dist = tile_distance(new_box, tr.settled_box)
+                                if iou < 0.5 and dist <= self.unlock_move:
+                                    continue
+                        cand.append((tile_distance(new_box, ref_box), i, tr.track_id, tr.hidden))
+                cand.sort()
+                for _dist, i, tid, is_hidden in cand:
+                    if i not in free or tid in taken:
+                        continue
+                    free.remove(i)
+                    taken.add(tid)
+                    if is_hidden:
+                        prim[i] = tid   # 用户忽略过的东西：继续吸收同位置的检测
+                    else:
+                        pend[i] = tid
+                        tr = self._tracks[tid]
+                        tr.pending_box = list(dets[i]["box"])
+                        tr.pending_t = t
+                        tr.pending_votes = {}
+                        tr.pending_streak = 0
+                rest = [dets[i] for i in free]
+                if len(rest) == 2 and _adjacent(rest[0]["box"], rest[1]["box"], self.handover_dist, self.size_ratio):
+                    # 同一帧冒出两个挨着的框：先按一张牌记（置信度高的那个），另一个当作换框嫌疑位置
+                    tr = self._new_track(t, rest[0])
+                    tr.pending_box, tr.pending_t = list(rest[1]["box"]), t
+                    tr.pending_votes, tr.pending_streak, tr.co_streak = {}, 0, 0
+                else:
+                    for d in rest:
+                        self._new_track(t, d)
+
+            # 4) 逐轨迹更新（只更新本帧之前就在的轨迹；新建的已经记好第一眼）
+            for tr in tracks:
+                d = p = None
+                for i, tid in prim.items():
+                    if tid == tr.track_id:
+                        d = dets[i]
+                for i, tid in pend.items():
+                    if tid == tr.track_id:
+                        p = dets[i]
+                if tr.hidden:
+                    src = d if d is not None else p
+                    if src is not None:
+                        tr.box = list(src["box"])
+                        tr.last_t = t
+                        tr.misses = 0
+                    else:
+                        tr.misses += 1
+                        # 忽略过的东西长时间不再出现就过期，不再跟着镜头漂移、也不能再吸收新牌
+                        if tr.misses >= self.remove_after or (t - tr.last_t) > self.hidden_ttl:
+                            tr.removed = True
+                    continue
+                if d is None and p is None:
+                    if tr.track_id in orig_boxes:
+                        tr.box = list(orig_boxes[tr.track_id])   # 没对上任何检测：运动估计在这一块多半是错的，退回原位
                     tr.misses += 1
+                    tr.pending_box, tr.pending_streak, tr.co_streak = None, 0, 0
+                    if (
+                        self._is_predeal(tr) and tr.state != TENTATIVE
+                        and (tr.predeal or tr.hits >= self.lock_fallback_hits)
+                    ):
+                        # “开局就有”的东西（筹码堆）被手挡住、被挪走也不删：留着它继续吸收同一位置的
+                        # 检测，免得它再被看到时成了一张“新牌”、被算到某人头上。还没发牌时只保留确实
+                        # 在桌上待过的（看过好几帧的），一闪而过的误检照常删掉
+                        if tr.misses >= self.occlude_after:
+                            tr.state = OCCLUDED
+                        continue
                     limit = self.remove_locked_after if tr.label is not None else self.remove_after
                     if tr.state == TENTATIVE or tr.misses >= limit:
-                        # 只出现一帧的“新牌”其实是误检：它占用的轮转顺序要还回去
-                        if tr.state == TENTATIVE and tr.zone_source in ("turn", "hand") and tr.zone in self.turn_order:
-                            self._next_player = tr.zone
-                        # 已锁定的牌消失：可能被吃/碰/杠拿走，下一次新牌改用画面区域判断归属
-                        if tr.label is not None:
-                            self._pending_claim = True
+                        # 已确认的牌离开桌面（被吃/碰/杠拿走）：留着它重推归属用
+                        if tr.confirmed:
+                            self._gone.append(tr)
                         tr.removed = True
                     elif tr.misses >= self.occlude_after:
                         tr.state = OCCLUDED
                     continue
-                prev_box = list(tr.box)
-                tr.box = list(d["box"])
                 tr.last_t = t
                 tr.hits += 1
                 tr.misses = 0
                 tr.state = ACTIVE
-                if tr.label is None and d["tile"]:
-                    tr.votes[d["tile"]] = tr.votes.get(d["tile"], 0.0) + d["conf"] * weight
-                self._update_settle(tr, prev_box, d["box"], t)
-
-            new_dets = [d for d in dets if d["new"]]
-            if fast:
-                # 快速帧只有检测牌名（没有分类复核），不创建新记忆，避免把错牌名/误检写进牌桌
-                new_dets = []
-            single_new = len(new_dets) == 1
-            for d in new_dets:
-                if single_new:
-                    if hand_discard:
-                        # 本家手牌刚少了一张：这张新上桌的牌就是我打的，下一位是下家
-                        zone, zone_source = "我", "hand"
-                        self._pending_claim = False
-                        if "我" in self.turn_order:
-                            idx = self.turn_order.index("我")
-                            self._next_player = self.turn_order[(idx + 1) % len(self.turn_order)]
-                    elif self._pending_claim:
-                        # 上一张牌被拿走（吃/碰/杠）：轮转顺序被打断，先用画面区域，再按该玩家续轮转
-                        zone = d["zone"]
-                        zone_source = "det"
-                        self._pending_claim = False
-                        if zone in self.turn_order:
-                            idx = self.turn_order.index(zone)
-                            self._next_player = self.turn_order[(idx + 1) % len(self.turn_order)]
-                    else:
-                        zone = self._next_player
-                        zone_source = "turn"
-                        idx = self.turn_order.index(zone)
-                        self._next_player = self.turn_order[(idx + 1) % len(self.turn_order)]
+                if d is not None and p is not None:
+                    # 主框和嫌疑框同时被看到：可能是两张牌，连续几帧都这样才拆开
+                    tr.co_streak += 1
+                    tr.pending_streak = 0
+                    tr.pending_box = list(p["box"])
+                    if p["tile"]:
+                        tr.pending_votes[p["tile"]] = tr.pending_votes.get(p["tile"], 0.0) + p["conf"] * self._weight
+                    if tr.co_streak >= self.split_frames:
+                        self._split(tr, p, t)
+                        p = None
+                if d is not None:
+                    if p is None:
+                        tr.co_streak = 0
+                        tr.pending_box, tr.pending_streak, tr.pending_votes = None, 0, {}
+                    self._observe(tr, d, t)
                 else:
-                    # 同一帧冒出多张牌（开局/跳转后的已有牌河）：顺序与归属无法推断，先按画面区域
-                    zone = d["zone"]
-                    zone_source = "det"
-                track = TileTrack(
-                    track_id=self._next_id, seq=self._next_seq, box=list(d["box"]),
-                    zone=zone, zone_source=zone_source,
-                    first_t=t, first_box=list(d["box"]), last_t=t,
-                )
-                self._next_id += 1
-                self._next_seq += 1
-                track.hits = 1
-                if d["tile"]:
-                    track.votes[d["tile"]] = d["conf"] * weight
-                self._restore(track)
-                self._tracks[track.track_id] = track
+                    # 这一帧只在嫌疑位置看到它：连续几帧都这样，就认定是同一张牌换了框
+                    tr.co_streak = 0
+                    tr.pending_streak += 1
+                    tr.pending_box = list(p["box"])
+                    if p["tile"]:
+                        tr.pending_votes[p["tile"]] = tr.pending_votes.get(p["tile"], 0.0) + p["conf"] * self._weight
+                    if tr.pending_streak >= self.handover_frames:
+                        self._handover(tr, t)
+                        self._observe(tr, p, t)
 
-            live = self._live()
-            for tr in live:
+            for tr in self._live():
                 self._lock_ready(tr)
-            if hand_discard:
-                self._label_from_hand(t, str(hand_discard))
             self._apply_copies_rule(t, hand_tiles)
             self._prune_duplicates()
+            for tr in sorted(self._live(), key=lambda x: x.seq):
+                # 连续看到几帧、确认是桌上真实的牌，才进入牌河顺序去判定是谁打的
+                if not tr.confirmed and tr.state != TENTATIVE and tr.hits >= self.min_hits:
+                    tr.confirmed = True
+                    tr.confirm_t = t
+                    tr.confirm_frame = self._frames
+            self._retract_vanished(t)
+            self._detect_melds(t)
+            self._advance_turn()
+            if self._need_reattribute:
+                self._need_reattribute = False
+                self._reattribute()
 
             for tr in list(self._tracks.values()):
                 if tr.removed:
@@ -707,6 +1400,38 @@ class TableMemory:
                     keep = sorted(tr.votes.items(), key=lambda kv: -kv[1])[:4]
                     tr.votes = dict(keep)
             return self._rows_locked()
+
+    def _observe(self, tr: TileTrack, d: Mapping[str, Any], t: float) -> None:
+        prev_box = list(tr.box)
+        tr.box = list(d["box"])
+        # 手来向证据只在轨迹早期（还没判定归属前）补记；判定后不再改
+        if not tr.decided and not tr.origin_zone and d.get("origin_zone"):
+            tr.origin_zone = str(d["origin_zone"])
+            tr.origin_conf = float(d.get("origin_conf") or 0.0)
+            tr.origin_side = str(d.get("origin_side") or "")
+        if tr.label is None and d["tile"]:
+            tr.votes[d["tile"]] = tr.votes.get(d["tile"], 0.0) + d["conf"] * self._weight
+        self._update_settle(tr, prev_box, d["box"], t)
+
+    def _split(self, tr: TileTrack, p: Mapping[str, Any], t: float) -> None:
+        """嫌疑位置确实是另一张牌：拆成新轨迹（首次看到的时间按嫌疑位置第一次出现算）。"""
+        new = self._new_track(tr.pending_t if tr.pending_t is not None else t, p)
+        new.hits = max(2, tr.co_streak)
+        new.state = ACTIVE
+        new.votes = dict(tr.pending_votes)
+        self._add_fix(t, new, None, f"与 #{tr.track_id} 连续 {tr.co_streak} 帧同时出现，判定为另一张牌")
+        tr.co_streak = 0
+        tr.pending_box, tr.pending_streak, tr.pending_votes = None, 0, {}
+
+    def _handover(self, tr: TileTrack, t: float) -> None:
+        """认定是同一张牌换了检测框：轨迹不动，位置跟到新的框上；跳得远就重新认牌名。"""
+        old_box, new_box = list(tr.box), list(tr.pending_box or [])
+        tr.pending_box, tr.pending_streak, tr.pending_votes = None, 0, {}
+        if not new_box:
+            return
+        if tile_distance(new_box, old_box) > self.unlock_move:
+            self._unlock(tr, t, "同一张牌的检测框大幅移动，解锁重新识别")
+        tr.box = new_box
 
     def _rows_locked(self) -> list[dict[str, Any]]:
         return [
@@ -720,19 +1445,20 @@ class TableMemory:
             return self._rows_locked()
 
     def counted_tiles(self) -> list[str]:
-        """参与记牌的牌：已确认且仍在桌上的（含被手暂时挡住的）。"""
+        """参与记牌的牌：已认出、仍在桌上的（含被手暂时挡住的），不含开局旧东西、已被吃碰拿走和副露牌。"""
         with self._lock:
             return [
                 tr.label for tr in sorted(self._live(), key=lambda tr: tr.seq)
-                if tr.label and tr.state != TENTATIVE
+                if tr.label and tr.state != TENTATIVE and not self._is_predeal(tr)
+                and not tr.claimed and tr.meld_id is None
             ]
 
     def locked_boxes(self, motion: Any = None) -> list[list[float]]:
         """已确认的牌在（按 ``motion`` 推算后的）当前帧里的框，供识别线程跳过这些牌的分类复核。"""
         with self._lock:
             boxes: list[list[float]] = []
-            for tr in self._live():
-                if tr.label is None:
+            for tr in self._tracks.values():
+                if tr.label is None or tr.removed:
                     continue
                 box = warp_box(tr.box, motion) if motion is not None else list(tr.box)
                 if box is not None:
@@ -743,23 +1469,38 @@ class TableMemory:
         self, track_id: int, tile: Optional[str] = None, zone: Optional[str] = None,
         hide: bool = False, frame: Any = None,
     ) -> Optional[dict[str, Any]]:
-        """用户确认一张牌（改牌名/归属）或标记“不是牌”。返回保存信息；track 不存在返回 None。"""
+        """用户确认一张牌（改牌名/归属）或标记“不是牌”。返回保存信息；track 不存在返回 None。
+
+        被忽略的牌不再显示、不计数，但会继续吸收同一个位置的检测，所以同一个误检不需要反复忽略。
+        改了归属之后，后面所有自动判定的牌都会按新的轮转顺序重推。
+        """
         with self._lock:
             track = self._tracks.get(int(track_id))
-            if track is None or not track.live:
+            if track is None or track.removed:
                 return None
             old = track.label or self._top(track)[0] or ""
             kind = "track_hide"
-            if not hide:
+            if hide:
+                track.hidden = True
+                track.hidden_by = "user"
+                track.pending_box = None
+            else:
                 if tile:
                     track.label = str(tile)
+                    track.label_source = "user"
                 if zone in ZONES:
+                    if track.mark_key is not None and str(zone) != track.zone:
+                        track.mark_key = None   # 改了归属：和原来绑定的那条标记说法不一样了，解开（标记本身还在，可在列表里删）
                     track.zone = str(zone)
                     track.zone_source = "user"
-                track.label_source = "user"
+                    track.decided = True
+                    track.zone_uncertain = False
+                # 只改牌名、没选归属：是谁打的仍按规则判（可能还是“待确认”），不能因为改了牌名就变成确认
+                track.confirmed = True
+                if track.confirm_t is None:
+                    track.confirm_t = track.first_t
                 kind = "track"
             track.user_fixed = True
-            track.hidden = bool(hide)
             track.conflict = False
             info: dict[str, Any] = {
                 "track_id": track.track_id, "kind": kind, "tile": track.label or "", "zone": track.zone,
@@ -772,7 +1513,101 @@ class TableMemory:
                 except Exception:
                     info["id"] = None
             track.fix_id = info.get("id")
+            self._reattribute()
             return info
+
+    def anchor_latest(self, player: str, tile: Optional[str] = None, t: Optional[float] = None,
+                      window: float = 6.0, track_id: Optional[int] = None) -> bool:
+        """用户记了“``player`` 打 ``tile``”：把对应的那张牌（``track_id``，或最近一张还没人认领的）
+        归到他名下，后面的轮转跟着对齐。"""
+        with self._lock:
+            if player not in self.turn_order:
+                return False
+            now = self._last_t if t is None else float(t)
+            if track_id is not None:
+                target = self._tracks.get(int(track_id))
+                cands = [target] if target is not None and target.live else []
+            else:
+                cands = [
+                    tr for tr in self._live()
+                    if tr.confirmed and not tr.user_fixed and abs(float(tr.first_t) - now) <= window
+                    and (tile is None or tr.label is None or tr.label == tile)
+                ]
+            if not cands:
+                return False
+            track = max(cands, key=lambda tr: tr.seq)
+            track.zone, track.zone_source = player, "user"
+            track.user_fixed = True
+            track.decided = True
+            track.zone_uncertain = False
+            track.conflict = False
+            self._reattribute()
+            return True
+
+    def user_marked_discard(self, t: float) -> bool:
+        """用户记了一条出牌：说明已经发牌了（手牌可能一直识别不到，不能因此永远不记牌）。
+
+        之前就在桌上的东西**不**固定为“开局就有”：手牌识别不到时，桌上的可能是跳转过来的一整条
+        牌河，悄悄丢掉比多问几句更糟。它们照常进“待确认”，用户点一下是谁打的（筹码点 ✗）。
+        返回是否有变化。
+        """
+        with self._lock:
+            if self._deal_t is not None:
+                return False
+            self._mark_deal(t, sticky=False)
+            self._need_reattribute = False
+            self._reattribute()
+            return True
+
+    def sync_marks(self, marks: Sequence[Sequence[Any]]) -> bool:
+        """把用户标记的出牌绑到桌上对应的牌：``marks`` 每项是 ``(标记 id, 玩家, 牌名, 时间)``。
+
+        标记是轮转的锚点：一张牌一旦绑定了标记，它“是谁打的”以标记为准，后面的牌按轮转重推；
+        同一张牌记牌时只算一次（标记和自动识别不重复计）。标记被删除后自动解绑、恢复自动判定，
+        不需要用户再纠正一遍。每条标记认领“牌名相同、上桌时间离标记时间最近”的那张还没被认领的牌。
+        返回是否有变化。
+        """
+        with self._lock:
+            rows = [
+                (str(m[0]), str(m[1]), str(m[2] or ""), float(m[3]))
+                for m in (marks or ())
+                if m and str(m[1]) in self.turn_order and str(m[2] or "")
+            ]
+            keys = {r[0] for r in rows}
+            history = self._chain()   # “开局就有”的东西（筹码堆）不会被标记认领成一张出牌
+            changed = False
+            for tr in history:
+                if tr.zone_source == "mark" and tr.mark_key not in keys:
+                    tr.mark_key, tr.zone_source, tr.decided = None, "det", False
+                    tr.conflict = False
+                    if tr.label_source == "mark":
+                        tr.label, tr.label_source = None, ""
+                    changed = True
+            taken = {tr.mark_key for tr in history if tr.zone_source == "mark"}
+            for key, player, tile, t in sorted(rows, key=lambda r: r[3]):
+                if key in taken:
+                    continue
+                cands = [
+                    tr for tr in history
+                    if tr.confirmed and tr.zone_source != "mark"
+                    and (not tr.user_fixed or tr.zone == player)
+                    and (
+                        (tr.label == tile and abs(float(tr.first_t) - t) <= self.mark_window)
+                        or (tr.label is None and not tr.user_fixed and abs(float(tr.first_t) - t) <= 3.0)
+                    )
+                ]
+                if not cands:
+                    continue
+                tr = min(cands, key=lambda x: (abs(float(x.first_t) - t), x.seq))
+                tr.zone, tr.zone_source, tr.mark_key = player, "mark", key
+                if tr.label is None:
+                    tr.label, tr.label_source = tile, "mark"
+                tr.decided, tr.zone_uncertain, tr.conflict = True, False, False
+                taken.add(key)
+                changed = True
+            if changed:
+                self._reattribute()
+            return changed
 
     def revert(self, fix_id: Optional[int] = None) -> int:
         """撤销用户确认（按学习库记录 id；None 表示全部），这些牌恢复为自动识别。返回条数。"""
@@ -782,12 +1617,22 @@ class TableMemory:
                 if not tr.user_fixed or (fix_id is not None and tr.fix_id != int(fix_id)):
                     continue
                 tr.user_fixed = False
-                tr.hidden = False
                 tr.fix_id = None
+                if tr.hidden:
+                    tr.hidden = False
+                    tr.hidden_by = ""
                 if tr.label_source in ("user", "memory"):
                     tr.label = None
                     tr.label_source = ""
+                if tr.zone_source == "user":
+                    tr.zone = ""
+                    tr.zone_source = "det"
+                    tr.decided = False
                 n += 1
+            if fix_id is not None:
+                self._used_fix_ids.discard(int(fix_id))
+            if n:
+                self._reattribute()
             return n
 
     def reset(self) -> None:
@@ -800,11 +1645,18 @@ class TableMemory:
             return self._tracks.get(int(track_id))
 
     def summary(self) -> dict[str, Any]:
-        """给 HUD 的概览：各状态的张数、最近的自动纠正、最近一张上桌的牌。"""
+        """给 HUD 的概览：各状态的张数、轮转进度、最近的自动纠正。"""
         with self._lock:
-            live = self._live()
-            rows = [self._row(tr) for tr in sorted(live, key=lambda tr: tr.seq)]
-            placed = [r for r in rows if r["locked"] and not r["tentative"] and not r["occluded"]]
+            rows = [self._row(tr) for tr in sorted(self._live(), key=lambda tr: tr.seq)]
+            placed = [r for r in rows if r["confirmed"] and not r["tentative"] and not r["occluded"]]
+            last = None
+            if self._last_discard_id is not None:
+                tr = self._tracks.get(self._last_discard_id)
+                if tr is not None:
+                    last = {
+                        "player": tr.zone, "tile": tr.label or self._top(tr)[0] or "?",
+                        "t": tr.first_t, "source": tr.zone_source, "certain": not tr.zone_uncertain,
+                    }
             return {
                 "tracks": sum(1 for r in rows if not r["tentative"]),
                 "locked": sum(1 for r in rows if r["locked"] and not r["tentative"]),
@@ -814,12 +1666,23 @@ class TableMemory:
                 "conflict": sum(1 for r in rows if r["conflict"]),
                 "fix_seq": len(self.fixes),
                 "fixes": [dict(f) for f in self.fixes[-4:]],
-                "next_player": self._next_player,
-                "pending_claim": bool(self._pending_claim),
-                "last_placed": ({
-                    "player": placed[-1]["zone"], "tile": placed[-1]["tile"],
-                    "t": placed[-1]["first_t"], "source": placed[-1]["source"],
-                } if placed else None),
+                "next_player": self._next_of(self._last_player),
+                "last_player": self._last_player,
+                "turn_certain": bool(self._turn_certain),
+                "pending_claim": bool(self._claim),
+                "pending_decision": sum(1 for tr in self._chain() if not tr.decided),
+                "chain_broken": self._chain_broken_t is not None,
+                "last_placed": last,
+                "hand_seen": bool(self._hand_seen),
+                "deal_seen": self._deal_t is not None,
+                "deal_t": self._deal_t,
+                "predeal_sticky": self.predeal_sticky,
+                "predeal": sum(1 for r in rows if r["predeal"] and not r["tentative"]),
+                "hidden_restored": sum(1 for tr in self._tracks.values() if tr.hidden and tr.hidden_by == "memory"),
+                "auto_ignored": len(self.auto_ignores),
+                "auto_ignores": [dict(x) for x in self.auto_ignores[-4:]],
+                "melds": [dict(m) for m in self.melds[-6:]],
+                "meld_count": len(self.melds),
             }
 
 
@@ -832,15 +1695,20 @@ class HandStabilizer:
 
     - 变长（摸牌）立即采用：多看到一张牌只可能是遮挡解除；
     - 变短或换牌需要连续两帧一致才采用：单帧的少牌/换牌多半是手指遮挡或一帧误识别；
-    - “打出一张 + 摸进一张”夹在一帧里时（14→13→14），按链式变化一次确认。
+    - “打出一张 + 摸进一张”夹在一帧里时（14→13→14），按链式变化一次确认，算作打出了一张；
+    - 只有在手牌已经稳定过之后出现的 **净少 1 张** 或 **1 换 1** 才算一次出牌（``discard``）：
+      拿牌、理牌、手牌识别抖动时手牌每帧都在变，那些变化不是出牌。
     """
 
-    def __init__(self, empty_after: int = 8) -> None:
+    def __init__(self, empty_after: int = 8, stable_min: int = 2, min_hand: int = 10) -> None:
         self.empty_after = int(empty_after)
+        self.stable_min = int(stable_min)     # 变化之前手牌至少要连续稳定几帧
+        self.min_hand = int(min_hand)         # 手牌至少要有这么多张才相信“少了一张”是出牌
         self._lock = threading.RLock()
         self.current: list[str] = []
         self._pending: Optional[list[str]] = None
         self._empty = 0
+        self._stable = 0
 
     def reset(self, tiles: Optional[Sequence[str]] = None) -> None:
         """清空或以一组牌为起点（用户手动纠正手牌后从这里继续跟）。"""
@@ -848,28 +1716,45 @@ class HandStabilizer:
             self.current = [str(x) for x in (tiles or [])]
             self._pending = None
             self._empty = 0
+            self._stable = 0
 
-    def _result(self, held: bool, removed: Sequence[str] = (), added: Sequence[str] = ()) -> dict[str, Any]:
+    def _result(
+        self, held: bool, removed: Sequence[str] = (), added: Sequence[str] = (), discard: Optional[str] = None,
+    ) -> dict[str, Any]:
         return {
             "tiles": list(self.current), "held": bool(held),
             "removed": list(removed), "added": list(added),
+            "discard": discard,
             "changed": bool(removed or added),
         }
 
-    def _accept(self, tiles: Sequence[str], base: Optional[Sequence[str]] = None) -> dict[str, Any]:
+    def _accept(self, tiles: Sequence[str], stable_before: int) -> dict[str, Any]:
         old = Counter(self.current)
-        ref = Counter(base if base is not None else self.current)
         new = Counter(tiles)
+        removed = sorted((old - new).elements())
+        added = sorted((new - old).elements())
+        size_before = len(self.current)
         self.current = [str(x) for x in tiles]
         self._pending = None
-        return self._result(False, sorted((ref - new).elements()), sorted((new - ref).elements()))
+        self._stable = 0
+        discard = None
+        net = len(tiles) - size_before
+        one_swap = net == 0 and len(removed) == 1 and len(added) == 1      # 打出一张 + 摸进一张
+        one_less = net == -1 and len(removed) == 1 and not added           # 打出一张，还没摸
+        if (one_swap or one_less) and stable_before >= self.stable_min and size_before >= self.min_hand:
+            discard = removed[0]
+        return self._result(False, removed, added, discard)
 
     def update(self, t: float, tiles: Sequence[str]) -> dict[str, Any]:
-        """喂入一帧识别出的手牌，返回稳定后的手牌与相对上一稳定状态的变化。"""
+        """喂入一帧识别出的手牌，返回稳定后的手牌与相对上一稳定状态的变化。
+
+        ``discard``：这一帧确认“我打出了一张牌”时是那张牌的牌名；其它变化为 None。
+        """
         tiles = [str(x) for x in (tiles or [])]
         with self._lock:
             if not tiles:
                 self._empty += 1
+                self._stable = 0
                 if self.current and self._empty >= self.empty_after:
                     removed = list(self.current)
                     self.current = []
@@ -877,17 +1762,182 @@ class HandStabilizer:
                     return self._result(False, removed, [])
                 return self._result(bool(self.current))
             self._empty = 0
+            stable_before = self._stable
             if not self.current:
-                return self._accept(tiles, base=[])
+                return self._accept(tiles, stable_before=0)
             if tiles == self.current:
                 self._pending = None
+                self._stable += 1
                 return self._result(False)
             if len(tiles) > len(self.current):
-                return self._accept(tiles)
+                return self._accept(tiles, stable_before)
             if self._pending == tiles:
-                return self._accept(tiles)
+                return self._accept(tiles, stable_before)
             pending = self._pending
             if pending is not None and len(tiles) == len(pending) + 1 and not (Counter(pending) - Counter(tiles)):
-                return self._accept(tiles, base=pending)
+                return self._accept(tiles, stable_before)
             self._pending = tiles
             return self._result(True)
+
+
+# ---------------------------------------------------------------------------
+# 本家手牌锁定（认准一次就锁定，之后按事件更新）
+# ---------------------------------------------------------------------------
+
+class HandLock:
+    """本家手牌“认一次就锁定”，不再逐帧重新识别。
+
+    用户要求：自己的牌不用实时识别，无大范围遮挡、清晰的时候识别一次即可；之后按事件更新：
+    出一张减一张、摸一张加一张（不知道摸到什么先记 ``?``）、吃/碰/杠把相应牌移到副露。
+
+    锁定条件（避免把遮挡/抖动时的残缺手牌锁死）：
+    - 一帧里至少认到 ``min_tiles`` 张（默认 10 张；副露后手牌变少时可调用 ``reset`` 直接锁定）；
+    - 平均置信度 ≥ ``min_conf``（默认 0.55），且单张置信度不能太低（≥0.20）；
+    - 连续 ``lock_frames`` 帧（默认 2 帧）识别结果完全一致（忽略顺序）。
+    """
+
+    def __init__(self, lock_frames: int = 2, min_tiles: int = 10, min_conf: float = 0.55) -> None:
+        self.lock_frames = int(lock_frames)
+        self.min_tiles = int(min_tiles)
+        self.min_conf = float(min_conf)
+        self._lock = threading.RLock()
+        self.locked = False
+        self.tiles: list[str] = []
+        self.locked_t: Optional[float] = None
+        self.lock_conf = 0.0
+        self.melds: list[dict[str, Any]] = []
+        self.warnings: list[str] = []
+        self._pending: Optional[list[str]] = None
+        self._streak = 0
+        self._ignored_frames = 0
+
+    def reset(self, tiles: Optional[Sequence[str]] = None, *, locked: Optional[bool] = None) -> None:
+        """清空；或直接以一组牌为起点（用户手动纠正 / 回放保存的手牌）。"""
+        with self._lock:
+            clean = [str(x) for x in (tiles or []) if str(x or "").strip()]
+            if clean:
+                self.tiles = clean
+                self.locked = True if locked is None else bool(locked)
+                self.lock_conf = 1.0
+                self.locked_t = None
+            else:
+                self.tiles = []
+                self.locked = False
+                self.lock_conf = 0.0
+                self.locked_t = None
+                self.melds = []
+            self.warnings = []
+            self._pending = None
+            self._streak = 0
+            self._ignored_frames = 0
+
+    def update(self, t: float, rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+        """喂入一帧手牌识别行；未锁定时尝试锁定，锁定后忽略逐帧变化。"""
+        with self._lock:
+            if self.locked:
+                self._ignored_frames += 1
+                return {
+                    "locked": True, "just_locked": False, "tiles": list(self.tiles),
+                    "conf": self.lock_conf, "locked_t": self.locked_t, "warnings": list(self.warnings),
+                }
+            clean_rows = [
+                r for r in (rows or ())
+                if isinstance(r, Mapping) and str(r.get("tile") or "").strip()
+                and str(r.get("tile")) != "?"
+            ]
+            if not clean_rows:
+                self._pending, self._streak = None, 0
+                return {"locked": False, "just_locked": False, "tiles": [], "conf": 0.0,
+                        "locked_t": None, "warnings": list(self.warnings)}
+            tiles = [str(r["tile"]) for r in clean_rows]
+            confs = [float(r.get("conf") or 0.0) for r in clean_rows]
+            avg = sum(confs) / len(confs)
+            clear = (
+                len(tiles) >= self.min_tiles and avg >= self.min_conf and min(confs) >= 0.20
+            )
+            if not clear:
+                self._pending, self._streak = None, 0
+                return {"locked": False, "just_locked": False, "tiles": [], "conf": round(avg, 3),
+                        "locked_t": None, "warnings": list(self.warnings)}
+            key = sorted(tiles)
+            if self._pending == key:
+                self._streak += 1
+            else:
+                self._pending, self._streak = key, 1
+            if self._streak >= self.lock_frames:
+                self.locked = True
+                self.tiles = tiles
+                self.locked_t = float(t)
+                self.lock_conf = round(avg, 3)
+                self._pending, self._streak = None, 0
+                self._ignored_frames = 0
+                return {
+                    "locked": True, "just_locked": True, "tiles": list(self.tiles),
+                    "conf": self.lock_conf, "locked_t": self.locked_t, "warnings": list(self.warnings),
+                }
+            return {"locked": False, "just_locked": False, "tiles": [], "conf": round(avg, 3),
+                    "locked_t": None, "warnings": list(self.warnings)}
+
+    def apply_discard(self, t: float, tile: Optional[str]) -> bool:
+        """本家打出一张：从锁定手牌里减掉一张（找不到时记一条提醒，不乱删）。"""
+        with self._lock:
+            if not self.locked or not tile:
+                return False
+            if tile in self.tiles:
+                self.tiles.remove(tile)
+                return True
+            self.warnings.append(f"t={float(t):.1f}s 记我打出 {tile}，但锁定手牌里没有这张（可能手牌识别有误）")
+            self.warnings = self.warnings[-10:]
+            return False
+
+    def apply_draw(self, t: float, tile: str = "?") -> bool:
+        """本家摸牌：手牌加一张；不知道摸到什么时先记 ``?``。"""
+        with self._lock:
+            if not self.locked:
+                return False
+            self.tiles.append(str(tile or "?"))
+            return True
+
+    def apply_meld(
+        self, t: float, action: str, tiles: Sequence[str], from_player: str = "",
+    ) -> dict[str, Any]:
+        """本家吃/碰/杠：把相应数量的牌从锁定手牌移到副露。返回 ``{"removed": [...], "missing": [...]}``。"""
+        with self._lock:
+            result: dict[str, Any] = {"removed": [], "missing": []}
+            if not self.locked:
+                return result
+            need = {
+                "chi": 2, "peng": 2, "ming_gang": 3, "an_gang": 4, "bu_gang": 1, "gang": 4,
+            }.get(str(action), 2)
+            counts = Counter(str(x) for x in (tiles or []) if str(x or "").strip())
+            removed: list[str] = []
+            missing: list[str] = []
+            for tile, count in counts.items():
+                take = min(count, need - len(removed))
+                for _ in range(take):
+                    if tile in self.tiles:
+                        self.tiles.remove(tile)
+                        removed.append(tile)
+                    else:
+                        missing.append(tile)
+                if len(removed) >= need:
+                    break
+            self.melds.append({
+                "t": round(float(t), 3), "action": str(action), "tiles": [str(x) for x in (tiles or [])],
+                "from_player": str(from_player or ""),
+            })
+            result["removed"], result["missing"] = removed, missing
+            if missing:
+                self.warnings.append(
+                    f"t={float(t):.1f}s 记本家{action}，但锁定手牌里缺少：{' '.join(missing)}"
+                )
+                self.warnings = self.warnings[-10:]
+            return result
+
+    def summary(self) -> dict[str, Any]:
+        with self._lock:
+            return {
+                "locked": self.locked, "tiles": list(self.tiles), "locked_t": self.locked_t,
+                "conf": self.lock_conf, "melds": [dict(m) for m in self.melds],
+                "warnings": list(self.warnings[-4:]),
+            }

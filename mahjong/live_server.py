@@ -24,6 +24,7 @@ import json
 import threading
 import time
 import uuid
+from collections import deque
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -32,8 +33,11 @@ from urllib.parse import parse_qs, urlparse
 
 from .game_io import GameDocument
 from .glasses import (
+    MELD_ACTIONS,
+    UNKNOWN_ZONE,
     build_event_from_payload,
     build_glasses_view,
+    find_mark_issues,
     list_ruleset_options,
     load_ruleset_config,
     normalize_hand_input,
@@ -44,15 +48,29 @@ from .learning import (
     add_mark,
     apply_corrections_to_auto,
     clear_corrections,
+    clear_recognition_data,
     delete_correction,
     delete_mark,
+    delete_recognition_event,
+    delete_recognition_events_near,
+    latest_hand_snapshot,
     learning_summary,
+    legacy_summary,
     list_corrections,
+    list_recognition_events,
     load_mark_events,
     lookup_track_fix,
+    mark_non_tile_rows,
+    purge_legacy,
     record_hand_correction,
     record_table_correction,
+    recognition_summary,
+    save_hand_snapshot,
+    save_recognition_rows,
+    update_recognition_event,
+    update_recognition_event_player,
 )
+from .learning import TileLearner
 from .live import (
     SIM_MODE,
     SYNC_MODE,
@@ -61,7 +79,16 @@ from .live import (
 )
 from .live_page import render_live_page
 from .rules import get_tile_spec
-from .table_memory import HandStabilizer, TableMemory, _small_gray, estimate_motion
+from .table_memory import HandLock, HandStabilizer, TableMemory, _small_gray, estimate_motion
+from .table_regions import (
+    RegionLock,
+    build_region_lock,
+    detect_hand_origin,
+    load_region_lock,
+    save_region_lock,
+    should_relock,
+    warp_region_lock,
+)
 from .video import read_frame_at_time, video_info
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -82,6 +109,14 @@ try:  # 与 video.py 一致：OpenCV 延迟/可选导入
     import cv2  # type: ignore
 except Exception:  # pragma: no cover - 取决于本机环境
     cv2 = None  # type: ignore
+
+
+class ApiError(ValueError):
+    """接口拒绝请求时附带机器可读的 ``code``（前端据此决定是提示还是二次确认）。"""
+
+    def __init__(self, message: str, code: str = "invalid") -> None:
+        super().__init__(message)
+        self.code = code
 
 
 def _require_cv2() -> Any:
@@ -151,6 +186,13 @@ class LiveSessionRecord:
     auto_thread: Optional[threading.Thread] = None
     table_memory: Any = None
     hand_stabilizer: Any = None
+    hand_lock: Any = None
+    region_lock: Any = None
+    region_locked_t: float = 0.0
+    saved_mode: bool = False   # True：直接使用已保存的识别结果，不再重复实时识别
+    legacy_learning: dict = field(default_factory=dict)
+    auto_ignore: bool = True   # 自动忽略与用户之前忽略过的误检长得像的检测
+    marks: tuple = ()          # 用户标记的出牌 (event_id, 玩家, 牌名, 时间)，牌桌记忆按它对齐轮转
 
     @property
     def is_simulated(self) -> bool:
@@ -186,6 +228,7 @@ class LiveSessionRecord:
             },
             "own_hand": list(self.own_hand),
             "auto_enabled": bool(self.auto_enabled),
+            "saved_mode": bool(self.saved_mode),
         }
 
 
@@ -321,6 +364,30 @@ def _find_track_for_item(memory: Any, box: Any, tile: str = "", zone: str = "") 
     return best
 
 
+def table_marks(record: "LiveSessionRecord") -> tuple:
+    """牌局文档里的出牌标记 → ``(event_id, 玩家, 牌名, 时间)``，供牌桌记忆绑定（``sync_marks``）。"""
+    out: list[tuple] = []
+    for e in list(getattr(record.doc, "events", None) or []):
+        if (
+            getattr(e, "action", "") == "discard" and getattr(e, "confirmed", True)
+            and getattr(e, "player", "") and getattr(e, "tile", "")
+        ):
+            out.append((str(e.event_id), str(e.player), str(e.tile), float(e.timestamp)))
+    return tuple(out)
+
+
+def _sync_marks(record: "LiveSessionRecord") -> None:
+    """标记变了（新增/删除/回放）之后：让牌桌记忆把标记绑到桌上对应的牌上，后面的轮转跟着对齐。"""
+    memory = getattr(record, "table_memory", None)
+    marks = table_marks(record)
+    record.marks = marks
+    if memory is None:
+        return
+    with contextlib.suppress(Exception):
+        if memory.sync_marks(marks):
+            _sync_auto_from_memory(record)
+
+
 def _sync_auto_from_memory(record: "LiveSessionRecord") -> None:
     """把手动纠正后的牌桌记忆同步回 record.auto_result，下一次轮询立即生效。"""
     memory = getattr(record, "table_memory", None)
@@ -331,25 +398,167 @@ def _sync_auto_from_memory(record: "LiveSessionRecord") -> None:
         visible = [r for r in rows if not r.get("tentative") and r.get("tile") != "?"]
         by_zone: dict[str, list[str]] = {}
         for r in visible:
-            by_zone.setdefault(str(r.get("zone") or "我"), []).append(str(r.get("tile") or ""))
+            by_zone.setdefault(str(r.get("zone") or UNKNOWN_ZONE), []).append(str(r.get("tile") or ""))
         with record.auto_lock:
             if isinstance(record.auto_result, dict):
                 record.auto_result["table"] = visible
                 record.auto_result["table_by_zone"] = by_zone
                 record.auto_result["table_tracks"] = rows
                 record.auto_result["auto_fixes"] = list(memory.fixes[-4:])
+                record.auto_result["turn"] = memory.summary()
+                record.auto_result["melds"] = [dict(m) for m in memory.melds[-6:]]
+                record.auto_result["auto_ignore"] = bool(record.auto_ignore)
+
+
+def _build_saved_auto(record: "LiveSessionRecord", t: float, rules: Any) -> dict[str, Any]:
+    """用已保存的识别结果（事件 + 手牌快照）构造一份与实时识别同构的 auto 结果。
+
+    这样 HUD / 牌河 / 记牌器 / 手牌分析都不用重新跑模型，直接按保存的数据分析；
+    归属未知的牌 ``player="?"`` 会进入 ``pending``，用户点一下即可补上（写回同一条记录）。
+    """
+    events = list_recognition_events(record.video_path, t_max=t, learning_dir=record.learning_dir)
+    snap = latest_hand_snapshot(record.video_path, t_max=t, learning_dir=record.learning_dir)
+    order = [str(x) for x in (rules.get("turn_order") or ("我", "下家", "对家", "上家"))]
+    rows: list[dict[str, Any]] = []
+    last_known: Optional[str] = None
+    last_source = ""
+    last_row: Optional[dict[str, Any]] = None
+    unknown = 0
+    for idx, ev in enumerate(events):
+        player = str(ev.get("player") or "?")
+        known = player in order
+        if known:
+            last_known, last_source, last_row = player, str(ev.get("source") or ""), ev
+        else:
+            unknown += 1
+        zone = player if known else ""
+        source = str(ev.get("source") or "auto")
+        row = {
+            "tile": str(ev.get("tile") or "?"),
+            "conf": round(float(ev.get("confidence") or 0.0), 3),
+            "share": 1.0,
+            "uncertain": False,
+            "box": ev.get("box"),
+            "zone": zone,
+            "zone_source": source,
+            "zone_uncertain": not known,
+            "confirmed": True,
+            # 保存的识别事件不是牌局文档里的“标记”（标记另算），始终作为自动识别的牌河显示
+            "marked": False,
+            "predeal": False,
+            "origin_zone": player if (known and source == "origin") else "",
+            "origin_conf": round(float(ev.get("confidence") or 0.0), 3) if source == "origin" else 0.0,
+            "origin_side": "",
+            "claimed": False,
+            "claimed_by": "",
+            "meld": False,
+            "meld_id": None,
+            "track_id": f"saved-{int(ev.get('id') or 0)}",
+            "saved_id": int(ev.get("id") or 0),
+            "seq": idx + 1,
+            "first_t": round(float(ev.get("t") or 0.0), 3),
+            "locked": True,
+            "settled": True,
+            "tentative": False,
+            "occluded": False,
+            "user": source in ("user", "mark"),
+            "corrected": source == "user",
+            "correction_id": None,
+            "source": source,
+            "conflict": False,
+            "hits": 1,
+            "candidates": [],
+            "saved": True,
+        }
+        rows.append(row)
+    next_player = None
+    if last_known in order:
+        next_player = order[(order.index(last_known) + 1) % len(order)]
+    turn_certain = bool(last_known) and last_source in ("user", "mark", "hand", "origin", "turn")
+    last_placed = None
+    if last_row is not None:
+        last_placed = {
+            "player": last_known, "tile": str(last_row.get("tile") or "?"),
+            "t": round(float(last_row.get("t") or 0.0), 3),
+            "source": last_source, "certain": turn_certain,
+        }
+    turn = {
+        "saved": True,
+        "tracks": len(rows),
+        "locked": len(rows),
+        "uncertain": unknown,
+        "tentative": 0,
+        "occluded": 0,
+        "conflict": 0,
+        "fix_seq": 0,
+        "fixes": [],
+        "next_player": next_player,
+        "last_player": last_known,
+        "turn_certain": turn_certain,
+        "pending_claim": False,
+        "pending_decision": unknown,
+        "chain_broken": False,
+        "last_placed": last_placed,
+        "hand_seen": bool(snap),
+        "deal_seen": bool(snap or rows),
+        "deal_t": None,
+        "predeal_sticky": 6.0,
+        "predeal": 0,
+        "hidden_restored": 0,
+        "auto_ignored": 0,
+        "auto_ignores": [],
+        "melds": [],
+        "meld_count": 0,
+    }
+    hand_tiles = list(snap["tiles"]) if snap else []
+    hand_lock = {
+        "locked": bool(snap), "tiles": hand_tiles,
+        "locked_t": float(snap["t"]) if snap else None,
+        "conf": float(snap["conf"]) if snap else 0.0,
+        "melds": list(snap.get("melds") or []) if snap else [],
+        "warnings": [],
+    }
+    return {
+        "ok": True,
+        "t": round(float(t), 3),
+        "stale_s": 0.0,
+        "fresh": True,
+        "saved": True,
+        "status": "saved",
+        "fast": False,
+        "n_dets": len(rows),
+        "hand": [],
+        "hand_tiles": hand_tiles,
+        "hand_conf": float(snap["conf"]) if snap else 0.0,
+        "hand_locked": bool(snap),
+        "hand_lock": hand_lock,
+        "hand_lock_t": hand_lock["locked_t"],
+        "hand_from_t": float(snap["t"]) if snap else None,
+        "table": rows,
+        "table_tracks": rows,
+        "table_by_zone": {},
+        "turn": turn,
+        "melds": [],
+        "auto_fixes": [],
+        "saved_count": len(rows),
+        "saved_unknown": unknown,
+    }
 
 
 def _auto_worker(record: "LiveSessionRecord") -> None:
     """持续识别 ``record.target_t`` 指向的画面，把结果写入 record.auto_result。
 
-    识别链路：模型逐帧检测/分类 → 牌桌记忆（跟踪 + 证据锁定 + 轮转归属 + 4 张规则）
-    → 只把结果给 HUD。已锁定的牌后续帧只匹配位置、不再重新分类，也不会被改牌名/改归属；
-    只有新出现的牌才做分类并累加证据。
+    识别链路：模型逐帧检测/分类 → 非牌面过滤 → 负样本自动忽略（像用户忽略过的东西就不算牌）
+    → 牌桌记忆（跟踪 + 证据锁定 + 按轮转规则判定归属 + 4 张规则）→ 只把结果给 HUD。
+    已锁定的牌后续帧只匹配位置、不再重新分类，也不会被改牌名/改归属；只有新出现的牌才做分类
+    并累加证据；一张牌要连续看到几帧、确认是真的，才会去判定“是谁打的”。
     """
     try:
-        from .vision_auto import get_vision_engine
+        from .vision_auto import get_vision_engine, install_thread_muted_stdout
         from .video import VideoFrameReader
+
+        # 推理库的进度输出只静音识别线程自己，不连坐 HTTP 线程 / 日志的输出
+        install_thread_muted_stdout()
     except Exception as exc:  # pragma: no cover
         record.auto_status = "unavailable"
         record.auto_error = str(exc)
@@ -381,9 +590,23 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
     )
     record.table_memory = memory
+    _sync_marks(record)   # 开会话时回放进来的历史标记：能对上桌上已有的牌就绑上
     hand_stab = HandStabilizer()
     record.hand_stabilizer = hand_stab
+    hand_lock = HandLock()
+    if record.own_hand:
+        hand_lock.reset(record.own_hand, locked=True)
+    record.hand_lock = hand_lock
+    region_lock: Optional[RegionLock] = load_region_lock(record.video_path, record.learning_dir)
+    record.region_lock = region_lock
+    learner = TileLearner(record.learning_dir)   # 用户忽略过的误检外观（负样本）
     prev_gray: Any = None
+    recent_frames: deque = deque(maxlen=10)      # 最近 2~3 秒的小图，用于判断手从哪一侧伸进来
+    saved_keys: set[tuple] = set()
+    with contextlib.suppress(Exception):
+        for ev in list_recognition_events(record.video_path, learning_dir=record.learning_dir):
+            saved_keys.add((round(float(ev["t"]), 1), str(ev["tile"]), str(ev["player"] or "?")))
+    last_hand_sig: Optional[str] = None
 
     def _store(res: dict[str, Any], bucket: int, fast: bool, t: Optional[float] = None) -> None:
         res["ok"] = True
@@ -419,12 +642,15 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         return engine.analyze_frame(frame, rules, fast=fast)
 
     def _run(frame: Any, t: float, rules: Any, fast: bool) -> dict[str, Any]:
-        """单帧识别 + 手牌稳定器 + 牌桌记忆（跟踪/锁定/轮转归属/规则纠错）。"""
-        nonlocal prev_gray
+        """单帧识别 + 手牌锁定 + 牌桌记忆（区域锁定 / 手来向 / 轮转归属 / 吃碰杠 / 规则纠错）。"""
+        nonlocal prev_gray, region_lock, last_hand_sig
         last_t = memory.last_t
-        if last_t is not None and (t < last_t - 0.5 or t - last_t > memory.reset_gap):
+        jumped = last_t is not None and (t < last_t - 0.5 or t - last_t > memory.reset_gap)
+        if jumped:
             prev_gray = None
-            hand_stab.reset()
+            hand_stab.reset(record.own_hand if record.manual_override else [])
+            hand_lock.reset(record.own_hand if record.manual_override else [])
+            recent_frames.clear()
         gray = _small_gray(frame, 640)
         motion = None
         if prev_gray is not None and gray is not None:
@@ -433,30 +659,153 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     prev_gray, gray, orig_size=(frame.shape[1], frame.shape[0]),
                 )
         prev_gray = gray
+        frame_h, frame_w = frame.shape[:2]
+
+        # 1) 区域锁定：开局自动找牌墙围出的范围；之后跟镜头运动；大范围转动时重新锁定
+        with contextlib.suppress(Exception):
+            if region_lock is None or region_lock.method == "fallback":
+                candidate = build_region_lock(frame, t, video_path=record.video_path)
+                if region_lock is None or candidate.method != "fallback":
+                    region_lock = candidate
+                    save_region_lock(record.video_path, region_lock, record.learning_dir)
+                    record.region_lock = region_lock
+                    record.region_locked_t = float(t)
+            elif motion is not None and should_relock(region_lock, motion, frame_w, frame_h):
+                region_lock = build_region_lock(frame, t, video_path=record.video_path)
+                save_region_lock(record.video_path, region_lock, record.learning_dir)
+                record.region_lock = region_lock
+                record.region_locked_t = float(t)
+            elif motion is not None:
+                region_lock = warp_region_lock(region_lock, motion, frame_w, frame_h)
+                record.region_lock = region_lock
+
+        # 2) 记下最近几帧小图（手来向判定要看“新牌出现前 2~3 秒谁的手伸进来”）
+        if cv2 is not None and frame is not None:
+            with contextlib.suppress(Exception):
+                sh, sw = frame.shape[:2]
+                if sw > 0:
+                    small = cv2.resize(frame, (640, max(1, int(round(sh * 640.0 / sw)))), interpolation=cv2.INTER_AREA)
+                    recent_frames.append((float(t), small))
+                    while recent_frames and float(t) - recent_frames[0][0] > 3.2:
+                        recent_frames.popleft()
+
         known: list[list[float]] = []
         if not fast:
             with contextlib.suppress(Exception):
                 known = memory.locked_boxes(motion)
         res = _analyze(frame, rules, fast=fast, known_boxes=known)
+        if record.auto_ignore:
+            # 与用户之前忽略过的误检（筹码堆、牌背…）长得像的检测直接标成 non_tile，不进牌桌记忆
+            with contextlib.suppress(Exception):
+                mark_non_tile_rows(res, frame, record.video_path, learner=learner)
+
+        # 3) 区域提示：把固定画面比例的区域猜测换成锁定的牌桌区域
+        if region_lock is not None:
+            for row in res.get("table") or []:
+                rz = region_lock.zone_of_box(row.get("box"), frame_w, frame_h)
+                if rz:
+                    row["region_zone"] = rz
+                    row["zone"] = rz
+
+        # 4) 手来向：对还没锁定的新牌，回看最近几帧判断谁的手伸进来放的
+        table_rows = res.get("table") or []
+        if table_rows and recent_frames:
+            scale = 640.0 / float(frame_w) if frame_w else 1.0
+            frames_list = list(recent_frames)
+
+            def _in_known(box: Sequence[float]) -> bool:
+                cx = (float(box[0]) + float(box[2])) / 2.0
+                cy = (float(box[1]) + float(box[3])) / 2.0
+                for kb in known:
+                    if float(kb[0]) <= cx <= float(kb[2]) and float(kb[1]) <= cy <= float(kb[3]):
+                        return True
+                return False
+
+            for row in table_rows:
+                box = row.get("box")
+                if not box or _in_known(box):
+                    continue
+                with contextlib.suppress(Exception):
+                    sbox = [float(v) * scale for v in box[:4]]
+                    origin = detect_hand_origin(frames_list, sbox)
+                    if origin.get("player") and float(origin.get("confidence") or 0.0) >= 0.5:
+                        row["origin_zone"] = origin["player"]
+                        row["origin_conf"] = float(origin["confidence"])
+                        row["origin_side"] = origin.get("side", "")
+
+        # 5) 手牌：未锁定时由稳定器去抖并尝试锁定；锁定后不再逐帧重认，只按事件更新
         hs = hand_stab.update(t, res.get("hand_tiles") or [])
-        stable_tiles = [str(x) for x in (hs.get("tiles") or [])]
+        hl = hand_lock.update(t, res.get("hand") or [])
+        if hand_lock.locked:
+            if hs.get("discard") and hand_lock.apply_discard(t, hs.get("discard")):
+                hand_stab.reset(hand_lock.tiles)
+            stable_tiles = list(hand_lock.tiles)
+        else:
+            stable_tiles = [str(x) for x in (hs.get("tiles") or [])]
         res["hand_tiles"] = stable_tiles
+        res["hand_locked"] = bool(hand_lock.locked)
+        res["hand_lock"] = hand_lock.summary()
+        res["hand_lock_t"] = hand_lock.locked_t
         if len(res.get("hand") or []) != len(stable_tiles):
             res["hand"] = []
-        removed = [str(x) for x in (hs.get("removed") or [])]
-        hand_discard = removed[0] if len(removed) == 1 else None
+
+        # 6) 牌桌记忆：跟踪 + 轮转/手来向归属 + 吃碰杠 + 规则纠错
         tracked = memory.update(
             t, res.get("table") or [], motion=motion, fast=fast,
-            hand_tiles=stable_tiles, hand_discard=hand_discard,
+            hand_tiles=stable_tiles, hand_discard=hs.get("discard"),
         )
+        if record.marks:
+            # 刚确认上桌的牌可能正对应一条已保存的标记（上次看过的/刚点“待确认”的）：绑上，归属以标记为准
+            with contextlib.suppress(Exception):
+                if memory.sync_marks(record.marks):
+                    tracked = memory.rows()
+
+        # 7) 识别成功就保存（同一张牌只写一次；归属从 ? 升级成已知会更新同一条）
+        with contextlib.suppress(Exception):
+            to_save: list[dict[str, Any]] = []
+            for row in tracked:
+                if row.get("tentative") or row.get("predeal") or row.get("meld") or row.get("claimed"):
+                    continue
+                tile = str(row.get("tile") or "")
+                if not tile or tile == "?" or not row.get("confirmed"):
+                    continue
+                zone = str(row.get("zone") or "")
+                player = zone if (zone in ("我", "下家", "对家", "上家") and not row.get("zone_uncertain")) else "?"
+                key = (round(float(row.get("first_t") or 0.0), 1), tile, player)
+                if key in saved_keys:
+                    continue
+                saved_keys.add(key)
+                to_save.append(row)
+            if to_save:
+                save_recognition_rows(
+                    record.video_path, to_save, frame_size=(frame_w, frame_h),
+                    learning_dir=record.learning_dir,
+                )
+        with contextlib.suppress(Exception):
+            if hand_lock.locked:
+                sig = " ".join(hand_lock.tiles)
+                if sig != last_hand_sig:
+                    save_hand_snapshot(
+                        record.video_path, t, hand_lock.tiles, conf=hand_lock.lock_conf,
+                        melds=hand_lock.melds, learning_dir=record.learning_dir,
+                    )
+                    last_hand_sig = sig
+
         visible = [r for r in tracked if not r.get("tentative") and r.get("tile") != "?"]
         by_zone: dict[str, list[str]] = {}
         for r in visible:
-            by_zone.setdefault(str(r.get("zone") or "我"), []).append(str(r.get("tile") or ""))
+            if r.get("meld") or r.get("claimed"):
+                continue
+            by_zone.setdefault(str(r.get("zone") or UNKNOWN_ZONE), []).append(str(r.get("tile") or ""))
         res["table"] = visible
         res["table_by_zone"] = by_zone
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
+        res["turn"] = memory.summary()
+        res["melds"] = [dict(m) for m in memory.melds[-6:]]
+        res["auto_ignore"] = bool(record.auto_ignore)
+        res["region"] = region_lock.summary() if region_lock is not None else None
+        res["saved"] = False
         return res
 
     try:
@@ -464,7 +813,12 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         last_bucket: Optional[int] = None
         last_fast = False
         last_t_seen: Optional[float] = None
+        probes_left = 0   # 画面停在当前秒时，再看这一秒里相邻的两个时刻（见下面的注释）
         while not record.auto_stop.is_set():
+            if record.saved_mode:
+                # 已保存的识别结果模式：不重复跑模型，等用户切回实时识别
+                time.sleep(0.15)
+                continue
             t = float(record.target_t)
             t = min(max(t, record.start_time), max(record.start_time, record.end_time - 0.05))
             bucket = int(t)
@@ -484,6 +838,28 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     res = _run(frame, t, record.doc.effective_rules(), False)
                     last_fast = False
                     _store(res, bucket, False, t=t)
+                    probes_left = 2
+                elif probes_left > 0:
+                    # 一张牌要连续看到两帧才算数。画面停住时同一帧不会重复出结果，刚落地不到 1 秒的牌
+                    # 就一直是“待定”、不提示。所以停住时再看这一秒里前后各差 0.35 秒的画面：
+                    # 用户一暂停，刚上桌的牌就能凑够两帧、马上出现“待确认”，不用先播放一下再回来。
+                    time.sleep(0.4)
+                    if int(float(record.target_t)) != bucket:
+                        continue
+                    alt = round(t - 0.35, 3) if probes_left == 2 else round(t + 0.35, 3)
+                    if alt < record.start_time or int(alt) != bucket:
+                        probes_left -= 1
+                        continue
+                    try:
+                        frame = reader.read_at(alt)
+                    except Exception:
+                        frame = None
+                    if frame is None:
+                        probes_left = 0
+                        continue
+                    res = _run(frame, alt, record.doc.effective_rules(), False)
+                    probes_left -= 1
+                    _store(res, bucket, False, t=t)   # 结果仍对应画面当前显示的时刻
                 else:
                     time.sleep(0.05)
                 continue
@@ -517,6 +893,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             last_fast = fast
             last_t_seen = t
             _store(res, bucket, fast, t=t)
+            probes_left = 0 if fast else 2
     except Exception as exc:  # pragma: no cover - 取决于视频/模型
         record.auto_status = "error"
         record.auto_error = str(exc)
@@ -524,6 +901,45 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         if reader is not None:
             with contextlib.suppress(Exception):
                 reader.close()
+
+
+def discard_conflict(
+    events: Sequence[Any], player: str, tile: str, t: float,
+) -> Optional[tuple[str, str]]:
+    """再记一条“``player`` 在 ``t`` 打出 ``tile``”是否违反规则。返回 ``(code, 说明)``，没问题返回 None。
+
+    - ``duplicate``：同一个人 1 秒内打了同一张牌——只可能是重复点击/重复采纳；
+    - ``turn_violation``：同一个人连着出了两张，中间没人吃/碰/杠——麻将里不存在。
+      （如果中间确实有人吃碰了，先标记那个动作，再记出牌。）
+    """
+    at = float(t)
+    prior = sorted(
+        (e for e in events if getattr(e, "confirmed", True) and float(e.timestamp) <= at + 1e-6),
+        key=lambda e: (float(e.timestamp), int(getattr(e, "seq", 0) or 0)),
+    )
+    for e in prior:
+        if (
+            e.action == "discard" and e.player == player and str(e.tile or "") == tile
+            and at - float(e.timestamp) < 1.0
+        ):
+            return "duplicate", f"{player} 刚刚已经记过打出 {tile}，这是重复记录，已忽略。"
+    for e in reversed(prior):
+        if e.action != "discard":
+            continue
+        if e.player != player:
+            return None
+        between = [
+            x for x in prior
+            if x.action in MELD_ACTIONS and float(e.timestamp) < float(x.timestamp) <= at + 1e-6
+        ]
+        if between:
+            return None
+        return (
+            "turn_violation",
+            f"{player} 上一张牌（{e.tile or ''}）刚打出，还没有别人出牌，同一个人不可能连出两张。"
+            "如果中间有人吃/碰/杠，请先在【录入】里标记那个动作；如果上一条记错了，请先撤销或改正它。",
+        )
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -656,6 +1072,17 @@ class LiveServer:
             auto_status="warming" if auto_enabled else "off",
             target_t=float(start_time),
         )
+        # 本视频已有保存的识别结果（在所选片段内）→ 默认直接回放，不再重复实时识别
+        with contextlib.suppress(Exception):
+            saved_in_range = list_recognition_events(
+                video_path, t_min=float(start_time), t_max=float(end_time), learning_dir=self.learning_dir,
+            )
+            if saved_in_range:
+                record.saved_mode = True
+            record.legacy_learning = legacy_summary(video_path, learning_dir=self.learning_dir)
+            record.region_lock = load_region_lock(video_path, self.learning_dir)
+            if record.region_lock is not None:
+                record.region_locked_t = float(record.region_lock.reference_t)
         with self._lock:
             self.sessions[session_id] = record
         if auto_enabled:
@@ -947,7 +1374,26 @@ def _make_handler(server: LiveServer):
                 history = [dict(h) for h in record.auto_history]
                 status = record.auto_status
                 manual_override = record.manual_override
-            if record.auto_enabled:
+            saved_summary: dict[str, Any] = {}
+            legacy: dict[str, int] = {}
+            with contextlib.suppress(Exception):
+                saved_summary = recognition_summary(record.video_path, learning_dir=record.learning_dir)
+                legacy = legacy_summary(record.video_path, learning_dir=record.learning_dir)
+            use_saved = bool(
+                record.saved_mode and (saved_summary.get("events") or saved_summary.get("hand_snapshots"))
+            )
+            if use_saved:
+                # 已保存识别结果模式：直接按保存的事件/手牌分析，不再重复识别
+                auto = _build_saved_auto(record, t, rules)
+                auto["legacy_learning"] = dict(legacy)
+                auto["saved_summary"] = dict(saved_summary)
+                auto["status"] = "saved"
+                if manual_override:
+                    auto["hand_tiles"] = []
+                    auto["hand"] = []
+                    auto["hand_conf"] = 0.0
+                status = "saved"
+            elif record.auto_enabled:
                 stale_s = abs(float(t) - float(res.get("t", -99.0))) if res is not None else 99.0
                 if res is not None and stale_s <= AUTO_STALE_TOL:
                     auto = res
@@ -961,24 +1407,30 @@ def _make_handler(server: LiveServer):
                                 len(best.get("hand_tiles") or []), best.get("hand_conf", 0.0)
                             ):
                                 best = h
-                    if best and len(best.get("hand_tiles") or []) > len(auto.get("hand_tiles") or []):
+                    hl = getattr(record, "hand_lock", None)
+                    hand_locked = bool(hl is not None and getattr(hl, "locked", False))
+                    if (not hand_locked) and best and len(best.get("hand_tiles") or []) > len(auto.get("hand_tiles") or []):
                         auto["hand_tiles"] = list(best.get("hand_tiles") or [])
                         auto["hand"] = list(best.get("hand") or [])
                         auto["hand_conf"] = float(best.get("hand_conf") or 0.0)
                         auto["hand_from_t"] = best.get("t")
-                    # 用户纠正记忆：桌面牌由牌桌记忆（轨迹级）接管，这里只叠加手牌纠正
-                    with contextlib.suppress(Exception):
-                        auto, _corr = apply_corrections_to_auto(
-                            record.video_path, t, auto, rules, learning_dir=record.learning_dir,
-                            include_table=(record.table_memory is None),
-                        )
-                        auto["stale_s"] = round(stale_s, 2)
-                        auto["fresh"] = stale_s <= AUTO_FRESH_TOL
+                    # 用户纠正记忆：手牌已锁定后不再用旧的时间窗纠正覆盖；桌面牌由牌桌记忆接管
+                    if not hand_locked:
+                        with contextlib.suppress(Exception):
+                            auto, _corr = apply_corrections_to_auto(
+                                record.video_path, t, auto, rules, learning_dir=record.learning_dir,
+                                include_table=(record.table_memory is None),
+                            )
+                            auto["stale_s"] = round(stale_s, 2)
+                            auto["fresh"] = stale_s <= AUTO_FRESH_TOL
                     with contextlib.suppress(Exception):
                         summary = learning_summary(record.video_path, learning_dir=record.learning_dir)
                         auto["learning_total"] = summary.get("corrections", 0)
                         auto["learning_samples"] = summary.get("samples", 0)
                         auto["learning_marks"] = summary.get("marks", 0)
+                    auto["legacy_learning"] = dict(legacy)
+                    auto["saved_summary"] = dict(saved_summary)
+                    auto["saved_mode_enabled"] = bool(record.saved_mode)
                     if manual_override:
                         auto["hand_tiles"] = []
                         auto["hand"] = []
@@ -993,13 +1445,32 @@ def _make_handler(server: LiveServer):
                         "last_t": res.get("t") if res is not None else None,
                         "n_dets": res.get("n_dets") if res is not None else None,
                         "error": record.auto_error,
+                        "legacy_learning": dict(legacy),
+                        "saved_summary": dict(saved_summary),
+                        "saved_mode_enabled": bool(record.saved_mode),
                     }
+            if auto is not None and not auto.get("region") and record.region_lock is not None:
+                with contextlib.suppress(Exception):
+                    auto["region"] = record.region_lock.summary()
             view = build_glasses_view(
                 record.doc, rules, analysis, record.own_hand, t, record.meta(),
                 auto_result=auto,
             )
             view["auto_status"] = status
-            if record.auto_error:
+            view["auto_ignore"] = bool(record.auto_ignore)   # 自动忽略开关的状态不依赖识别结果是否新鲜
+            view["saved_mode"] = bool(use_saved)
+            view["saved_mode_enabled"] = bool(record.saved_mode)
+            view["saved_summary"] = dict(saved_summary)
+            view["legacy_learning"] = dict(legacy)
+            if auto and isinstance(auto.get("region"), dict):
+                view["region"] = dict(auto["region"])
+            elif record.region_lock is not None:
+                view["region"] = record.region_lock.summary()
+            if isinstance(view.get("recognition"), dict):
+                view["recognition"]["region_locked"] = bool(
+                    view.get("region") and view["region"].get("locked")
+                )
+            if record.auto_error and not use_saved:
                 view["auto_error"] = record.auto_error
             return view
 
@@ -1048,7 +1519,11 @@ def _make_handler(server: LiveServer):
             if record is None:
                 self._send_json({"error": "会话不存在"}, status=404)
                 return
-            t = _q_float({"t": [str(payload.get("t", record.start_time))]}, "t", record.start_time)
+            # 画面时间优先取 URL 上的 ?t=：“待确认”条提交的事件时间是牌落地的时刻，可能早于当前画面
+            t = _q_float(
+                parse_qs(parsed.query), "t",
+                _q_float({"t": [str(payload.get("t", record.start_time))]}, "t", record.start_time),
+            )
             try:
                 rules = record.doc.effective_rules()
                 message = ""
@@ -1084,6 +1559,9 @@ def _make_handler(server: LiveServer):
                     if record.hand_stabilizer is not None:
                         with contextlib.suppress(Exception):
                             record.hand_stabilizer.reset(tiles)
+                    if record.hand_lock is not None:
+                        with contextlib.suppress(Exception):
+                            record.hand_lock.reset(tiles, locked=bool(tiles))
                     message = (
                         f"本家手牌已保存（{len(tiles)} 张，手动覆盖自动识别）" if tiles
                         else "本家手牌已清空（恢复自动识别）"
@@ -1125,20 +1603,26 @@ def _make_handler(server: LiveServer):
                         raw_zone = str(raw_row.get("zone")) if raw_row else str(item.get("prev_zone") or "")
                         delete = bool(item.get("delete"))
                         tile = "" if delete else str(item.get("tile") or "").strip()
-                        zone = str(item.get("zone") or raw_zone).strip() or raw_zone
-                        if zone not in allowed_zones:
+                        chosen = str(item.get("zone") or "").strip()
+                        if delete:
+                            zone, set_zone = "我", False      # 忽略误检不需要归属
+                        elif chosen:
+                            zone, set_zone = chosen, True     # 用户明确选了是谁打的
+                        else:
+                            zone, set_zone = raw_zone, False  # 没选归属（只改牌名）：保持原来的判定，可能是“待确认”
+                        if set_zone and zone not in allowed_zones:
                             raise ValueError(f"归属玩家无效：{zone}（可选：我/下家/对家/上家）")
                         if not delete:
                             if tile not in allowed_tiles:
                                 raise ValueError(f"牌 {tile} 不在当前玩法牌池中")
-                            if tile == pred and zone == raw_zone:
+                            if tile == pred and (not set_zone or zone == raw_zone):
                                 continue
                         prepared.append({
                             "box": box, "predicted": pred, "prev_zone": raw_zone,
-                            "tile": tile, "zone": zone, "delete": delete,
+                            "tile": tile, "zone": zone, "set_zone": set_zone, "delete": delete,
                         })
-                        if tile != pred and not delete:
-                            need_frame = True
+                        if delete or tile != pred:
+                            need_frame = True   # 改牌名存正样本；忽略误检存负样本
                     if not prepared:
                         message = "桌面牌没有改动"
                     else:
@@ -1150,23 +1634,22 @@ def _make_handler(server: LiveServer):
                             record.video_path, t, prepared,
                             frame=frame, learning_dir=record.learning_dir,
                         )
-                        # 把手动纠正落到整条牌桌轨迹上：之后同一张牌一直有效，不再“过几秒又犯”
+                        # 把手动纠正落到整条牌桌轨迹上：之后同一张牌一直有效，不再“过几秒又犯”；
+                        # 没有对应轨迹（已保存结果模式 / 当前帧没这张牌）时直接改/删保存的识别记录
                         memory = record.table_memory
-                        if memory is not None:
-                            ids = list(saved.get("ids") or [])
-                            for idx, item in enumerate(prepared):
-                                tr = _find_track_for_item(
-                                    memory, item.get("box"),
-                                    tile=str(item.get("predicted") or ""),
-                                    zone=str(item.get("prev_zone") or ""),
-                                )
-                                if tr is None:
-                                    continue
-                                hide = bool(item.get("delete"))
+                        ids = list(saved.get("ids") or [])
+                        for idx, item in enumerate(prepared):
+                            hide = bool(item.get("delete"))
+                            tr = _find_track_for_item(
+                                memory, item.get("box"),
+                                tile=str(item.get("predicted") or ""),
+                                zone=str(item.get("prev_zone") or ""),
+                            ) if memory is not None else None
+                            if tr is not None:
                                 info = memory.confirm(
                                     int(tr["track_id"]),
                                     tile=None if hide else str(item.get("tile") or ""),
-                                    zone=str(item.get("zone") or ""),
+                                    zone=(str(item.get("zone") or "") if item.get("set_zone") else None),
                                     hide=hide,
                                     frame=frame,
                                 )
@@ -1174,22 +1657,128 @@ def _make_handler(server: LiveServer):
                                     track_obj = memory.get(int(tr["track_id"]))
                                     if track_obj is not None:
                                         track_obj.fix_id = int(ids[idx])
+                                # 同时更新已保存的识别记录，下次直接回放时也是纠正后的牌名/归属
+                                with contextlib.suppress(Exception):
+                                    first_t = float(tr.get("first_t") or t)
+                                    cands = list_recognition_events(
+                                        record.video_path, t_min=first_t - 2.0, t_max=first_t + 2.0,
+                                        learning_dir=record.learning_dir,
+                                    )
+                                    if cands:
+                                        target_ev = min(cands, key=lambda ev: abs(float(ev["t"]) - first_t))
+                                        if hide:
+                                            delete_recognition_event(int(target_ev["id"]), learning_dir=record.learning_dir)
+                                        else:
+                                            update_recognition_event(
+                                                int(target_ev["id"]),
+                                                tile=str(item.get("tile") or "") if item.get("tile") else None,
+                                                player=str(item.get("zone") or "") if item.get("set_zone") else None,
+                                                source="user", learning_dir=record.learning_dir,
+                                            )
+                                continue
+                            with contextlib.suppress(Exception):
+                                saved_evs = list_recognition_events(
+                                    record.video_path, t_min=float(t) - 8.0, t_max=float(t) + 8.0,
+                                    learning_dir=record.learning_dir,
+                                )
+                                target_ev = None
+                                for ev in saved_evs:
+                                    if str(ev.get("tile") or "") != str(item.get("predicted") or ""):
+                                        continue
+                                    target_ev = ev
+                                    break
+                                if target_ev is not None:
+                                    if hide:
+                                        delete_recognition_event(int(target_ev["id"]), learning_dir=record.learning_dir)
+                                    else:
+                                        update_recognition_event(
+                                            int(target_ev["id"]),
+                                            tile=str(item.get("tile") or "") if item.get("tile") else None,
+                                            player=str(item.get("zone") or "") if item.get("set_zone") else None,
+                                            source="user", learning_dir=record.learning_dir,
+                                        )
+                        if memory is not None:
                             _sync_auto_from_memory(record)
                         message = f"已保存桌面牌纠正 {saved['saved']} 条"
                         if saved["samples"]:
                             message += f"、学习样本 {saved['samples']} 张"
                         message += "（立即生效并写入学习库）"
+                elif action == "hand_draw":
+                    # 本家摸牌（可以不知道摸到什么：先记 “?”，手牌张数 +1）
+                    hl = record.hand_lock
+                    if hl is None or not hl.locked:
+                        raise ValueError("本家手牌尚未锁定，无法按事件更新")
+                    tile_raw = payload.get("tile")
+                    tile = str(tile_raw).strip() if tile_raw not in (None, "") else "?"
+                    if tile != "?" and tile not in set(get_tile_spec(rules).tiles):
+                        raise ValueError(f"牌 {tile} 不在当前玩法牌池中")
+                    hl.apply_draw(float(t), tile)
+                    if record.hand_stabilizer is not None:
+                        with contextlib.suppress(Exception):
+                            record.hand_stabilizer.reset(hl.tiles)
+                    message = f"本家摸牌已记入手牌锁定：{tile}（共 {len(hl.tiles)} 张）"
                 elif action == "event":
                     event = build_event_from_payload(payload, rules)
-                    record.doc.add_event(event)
-                    with contextlib.suppress(Exception):
-                        mark_tiles = list(event.tiles) if event.tiles else ([event.tile] if event.tile else [])
-                        add_mark(
-                            record.video_path, event.timestamp, event.player, event.action,
-                            tile=event.tile, tiles=mark_tiles, from_player=event.from_player,
-                            note="HUD 录入", learning_dir=record.learning_dir,
-                        )
-                    message = f"已记录并记住：{event.player} {event.action_label} {event.tile or ''}".strip()
+                    source = str(payload.get("source") or "manual")
+                    memory = record.table_memory
+                    track_id = payload.get("track_id")
+                    # 已保存识别结果里“待确认（?）”的牌：点一下是谁打的 → 写回保存的识别记录
+                    if source == "suggest" and isinstance(track_id, str) and track_id.startswith("saved-"):
+                        try:
+                            sid = int(track_id.split("-", 1)[1])
+                        except (TypeError, ValueError):
+                            raise ApiError("待确认的牌记录无效", "stale")
+                        if not update_recognition_event_player(
+                            sid, str(event.player), source="user", learning_dir=record.learning_dir,
+                        ):
+                            raise ApiError("这条保存的识别记录不存在（可能已被清空）", "stale")
+                        message = f"已确认：{event.player} 打 {event.tile or ''}（已写入保存的识别记录）"
+                    else:
+                        if source == "suggest" and memory is not None and track_id is not None:
+                            # “待确认”里点的牌指定了是哪一张：那张牌还在桌上才记得上
+                            target = memory.get(int(track_id))
+                            if target is None or not target.live:
+                                raise ApiError("这张牌已经不在画面里了（画面变了），请刷新后重试", "stale")
+                        if event.action == "discard" and not payload.get("force"):
+                            conflict = discard_conflict(record.doc.events, event.player, event.tile or "", event.timestamp)
+                            if conflict:
+                                # duplicate 一律拒绝（重复点击）；turn_violation 由 HUD 二次确认后带 force 重发
+                                raise ApiError(conflict[1], conflict[0])
+                        record.doc.add_event(event)
+                        if event.action == "discard" and memory is not None:
+                            # 用户记了一条出牌 = 已经发牌了：手牌可能一直识别不到，不能因此一直不记牌
+                            memory.user_marked_discard(float(event.timestamp))
+                        # 用户标记为准：删掉同一张牌附近已保存的自动识别记录，避免牌河/记牌重复
+                        with contextlib.suppress(Exception):
+                            delete_recognition_events_near(
+                                record.video_path, float(event.timestamp),
+                                tile=event.tile if event.action == "discard" else None,
+                                tol=3.0, learning_dir=record.learning_dir,
+                            )
+                        # 本家事件同步到“手牌锁定”：出牌减一张、摸牌加一张、吃碰杠移到副露
+                        hl = record.hand_lock
+                        if hl is not None and event.player == "我":
+                            with contextlib.suppress(Exception):
+                                if event.action == "discard" and event.tile:
+                                    hl.apply_discard(float(event.timestamp), str(event.tile))
+                                elif event.action == "draw":
+                                    hl.apply_draw(float(event.timestamp), str(event.tile or "?"))
+                                elif event.action in MELD_ACTIONS:
+                                    meld_tiles = list(event.tiles) if event.tiles else ([event.tile] if event.tile else [])
+                                    hl.apply_meld(float(event.timestamp), event.action, meld_tiles,
+                                                  from_player=str(event.from_player or ""))
+                                if record.hand_stabilizer is not None and hl.locked:
+                                    record.hand_stabilizer.reset(hl.tiles)
+                        with contextlib.suppress(Exception):
+                            mark_tiles = list(event.tiles) if event.tiles else ([event.tile] if event.tile else [])
+                            add_mark(
+                                record.video_path, event.timestamp, event.player, event.action,
+                                tile=event.tile, tiles=mark_tiles, from_player=event.from_player,
+                                note="HUD 录入", learning_dir=record.learning_dir,
+                            )
+                        if event.action == "discard":
+                            _sync_marks(record)   # 这条标记是轮转的锚点：后面的牌按它重排
+                        message = f"已记录并记住：{event.player} {event.action_label} {event.tile or ''}".strip()
                 elif action == "undo":
                     ordered = sorted(record.doc.events, key=lambda e: (e.timestamp, e.seq or 0))
                     if not ordered:
@@ -1201,6 +1790,7 @@ def _make_handler(server: LiveServer):
                             record.video_path, last.timestamp, last.player, last.action,
                             last.tile, learning_dir=record.learning_dir,
                         )
+                    _sync_marks(record)   # 标记没了：它锚定的那张牌恢复自动判定，后面的牌重排
                     message = f"已撤销并同步学习库：{last.player} {last.action_label} {last.tile or ''}".strip()
                 elif action == "event_delete":
                     ts = float(payload.get("timestamp", -1.0))
@@ -1225,6 +1815,7 @@ def _make_handler(server: LiveServer):
                             record.video_path, target.timestamp, target.player, target.action,
                             target.tile, learning_dir=record.learning_dir,
                         )
+                    _sync_marks(record)
                     message = f"已删除标记并同步学习库：{target.player} {target.action_label} {target.tile or ''}".strip()
                 elif action == "correction_delete":
                     # 撤销单条纠正（含样本图）：清掉脏数据，立即从后续识别结果中消失
@@ -1263,6 +1854,67 @@ def _make_handler(server: LiveServer):
                     message = f"已清空 {removed} 条纠正记录（含样本），后续识别不再应用"
                     if not kinds:
                         record.manual_override = False
+                elif action == "saved_mode":
+                    record.saved_mode = bool(payload.get("on", True))
+                    if record.saved_mode:
+                        message = "已开启：使用保存的识别结果（不再重复实时识别）"
+                    else:
+                        message = "已关闭：恢复实时自动识别（新识别结果会继续保存）"
+                        if record.auto_enabled:
+                            server._start_auto_worker(record)
+                elif action == "saved_clear":
+                    removed = clear_recognition_data(record.video_path, learning_dir=record.learning_dir)
+                    record.saved_mode = False
+                    if record.table_memory is not None:
+                        with contextlib.suppress(Exception):
+                            record.table_memory.reset()
+                    if record.hand_lock is not None:
+                        with contextlib.suppress(Exception):
+                            record.hand_lock.reset(record.own_hand if record.manual_override else None)
+                    message = (
+                        f"已清空本视频保存的识别记录（{removed['events']} 条事件、"
+                        f"{removed['hand_snapshots']} 条手牌快照），将重新识别"
+                    )
+                elif action == "legacy_purge":
+                    res = purge_legacy(record.video_path, learning_dir=record.learning_dir, backup=True)
+                    record.legacy_learning = legacy_summary(record.video_path, learning_dir=record.learning_dir)
+                    message = (
+                        f"已清理旧版学习数据：纠正 {res['corrections']} 条、标记 {res['marks']} 条"
+                        + ("（已先备份数据库）" if res.get("backup") else "")
+                    )
+                elif action == "auto_ignore":
+                    record.auto_ignore = bool(payload.get("on", True))
+                    message = "已开启：与忽略过的误检相似的检测会自动忽略" if record.auto_ignore else "已关闭自动忽略"
+                elif action == "marks_dedupe":
+                    # 删掉“同一人 1 秒内重复记了同一张牌”的标记（重复点击/重复采纳造成的）
+                    dup_ids = [i["event_id"] for i in find_mark_issues(record.doc.events) if i["type"] == "duplicate"]
+                    removed = 0
+                    for ev in list(record.doc.events):
+                        if ev.event_id not in dup_ids:
+                            continue
+                        record.doc.remove_event(ev.event_id)
+                        with contextlib.suppress(Exception):
+                            delete_mark(
+                                record.video_path, ev.timestamp, ev.player, ev.action,
+                                ev.tile, learning_dir=record.learning_dir,
+                            )
+                        removed += 1
+                    _sync_marks(record)
+                    message = f"已删除 {removed} 条重复标记" if removed else "没有重复标记"
+                elif action == "marks_clear":
+                    # 删除本视频的全部标记（旧版本归属出错时留下的脏数据，一键清掉重新来）；
+                    # 桌面牌的改名/忽略纠正不动，那些是用户逐张确认过的
+                    removed = 0
+                    for ev in list(record.doc.events):
+                        record.doc.remove_event(ev.event_id)
+                        with contextlib.suppress(Exception):
+                            delete_mark(
+                                record.video_path, ev.timestamp, ev.player, ev.action,
+                                ev.tile, learning_dir=record.learning_dir,
+                            )
+                        removed += 1
+                    _sync_marks(record)
+                    message = f"已清空本视频的 {removed} 条标记（纠正记录保留）" if removed else "本视频没有标记"
                 elif action == "auto":
                     if not server.enable_auto(session_id):
                         self._send_json({"error": "会话不存在"}, status=404)
@@ -1273,6 +1925,9 @@ def _make_handler(server: LiveServer):
                     return
                 self._save_record(record)
                 view = self._glasses_payload(record, t)
+            except ApiError as exc:
+                self._send_json({"error": str(exc), "code": exc.code}, status=400)
+                return
             except ValueError as exc:
                 self._send_json({"error": str(exc)}, status=400)
                 return

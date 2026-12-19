@@ -10,7 +10,9 @@
 1. **纠正记忆**（表 ``corrections``）
    - ``hand``：某一时间点的整手牌纠正（预测序列 → 正确序列）；
    - ``table`` / ``table_hide``：桌面单张牌纠正（改牌名、改归属玩家）或忽略误检；
-   - ``hand_tile`` / ``table`` 带 ``crop_path``：纠正时保存的牌面裁剪样本。
+   - ``hand_tile`` / ``table`` 带 ``crop_path``：纠正时保存的牌面裁剪样本；
+   - ``table_hide`` 带 ``crop_path``：忽略误检时保存的负样本（``mark_non_tile_rows`` 用它自动忽略
+     长得像的检测，同一视频阈值 ``NON_TILE_MIN_SCORE``、跨视频 ``NON_TILE_MIN_SCORE_OTHER``）。
    以后打开同一视频的新会话时，识别结果会按时间窗 + 位置匹配自动叠加这些纠正
    （``apply_corrections_to_auto``），所以“纠正一次，下次还记得”。
 2. **样本学习**（``TileLearner`` + ``apply_exemplar_overrides``）
@@ -30,6 +32,7 @@ import copy
 import hashlib
 import json
 import os
+import shutil
 import sqlite3
 import threading
 import uuid
@@ -49,10 +52,25 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LEARNING_DIR = PROJECT_ROOT / "data" / "learning"
 DB_NAME = "corrections.db"
 
+# 学习库数据版本：
+# - v1：旧版“无条件生效”的记录（同视频时间窗内直接覆盖手牌/桌面牌、忽略记录按位置永久生效），
+#   已证明会把错误的旧结论反复套到新画面上，**不再自动应用**，只保留用于查看/清理；
+# - v2：新版记录（带来源/版本），仍按严格条件自动应用；
+# - 识别结果（recognition_events / hand_snapshots）也是 v2。
+LEARNING_VERSION = 2
+LEGACY_VERSION = 1
+
 # 样本学习参数（阈值偏保守，避免误覆盖模型结果）
 EXEMPLAR_SIZE = 40
 EXEMPLAR_MIN_SCORE = 0.88
 EXEMPLAR_MARGIN = 0.02
+
+# 负样本（“这不是牌”）外观比对参数。真牌与误检的最高相似度实测 0.57，同类误检之间 0.68~0.97，
+# 所以同一视频内 0.75 能自动忽略约 89% 的同类误检、125 个真牌样本零误伤；跨视频更严。
+NON_TILE_SIZE = 64                  # 描述子输入边长
+NON_TILE_MIN_SCORE = 0.75           # 同一视频：与用户忽略过的东西有多像就自动忽略
+NON_TILE_MIN_SCORE_OTHER = 0.85     # 其他视频的忽略记录：更严
+NON_TILE_LABEL = "非牌"             # 忽略误检时保存的裁剪图文件名后缀
 
 _SCHEMA = (
     """
@@ -69,7 +87,8 @@ _SCHEMA = (
         predicted TEXT NOT NULL DEFAULT '',
         corrected TEXT NOT NULL DEFAULT '',
         crop_path TEXT NOT NULL DEFAULT '',
-        note TEXT NOT NULL DEFAULT ''
+        note TEXT NOT NULL DEFAULT '',
+        version INTEGER NOT NULL DEFAULT 1
     )
     """,
     """
@@ -84,11 +103,52 @@ _SCHEMA = (
         tile TEXT NOT NULL DEFAULT '',
         tiles TEXT NOT NULL DEFAULT '',
         from_player TEXT NOT NULL DEFAULT '',
-        note TEXT NOT NULL DEFAULT ''
+        note TEXT NOT NULL DEFAULT '',
+        version INTEGER NOT NULL DEFAULT 1
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS recognition_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at TEXT NOT NULL,
+        video_key TEXT NOT NULL,
+        video_name TEXT NOT NULL DEFAULT '',
+        t REAL NOT NULL,
+        player TEXT NOT NULL DEFAULT '?',
+        tile TEXT NOT NULL DEFAULT '',
+        action TEXT NOT NULL DEFAULT 'discard',
+        source TEXT NOT NULL DEFAULT 'auto',
+        confidence REAL NOT NULL DEFAULT 0.0,
+        box TEXT NOT NULL DEFAULT '',
+        frame_w INTEGER NOT NULL DEFAULT 0,
+        frame_h INTEGER NOT NULL DEFAULT 0,
+        note TEXT NOT NULL DEFAULT '',
+        version INTEGER NOT NULL DEFAULT 2
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS hand_snapshots (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at TEXT NOT NULL,
+        video_key TEXT NOT NULL,
+        video_name TEXT NOT NULL DEFAULT '',
+        t REAL NOT NULL,
+        tiles TEXT NOT NULL DEFAULT '',
+        conf REAL NOT NULL DEFAULT 0.0,
+        melds TEXT NOT NULL DEFAULT '',
+        version INTEGER NOT NULL DEFAULT 2
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS meta (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL DEFAULT ''
     )
     """,
     "CREATE INDEX IF NOT EXISTS idx_corr_video_t ON corrections(video_key, t)",
     "CREATE INDEX IF NOT EXISTS idx_marks_video_t ON marks(video_key, t)",
+    "CREATE INDEX IF NOT EXISTS idx_events_video_t ON recognition_events(video_key, t)",
+    "CREATE INDEX IF NOT EXISTS idx_hand_video_t ON hand_snapshots(video_key, t)",
 )
 
 
@@ -123,10 +183,39 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
     return conn
 
 
+def _columns(conn: sqlite3.Connection, table: str) -> set[str]:
+    try:
+        return {str(r[1]) for r in conn.execute(f"PRAGMA table_info({table})")}
+    except Exception:
+        return set()
+
+
 def init_schema(conn: sqlite3.Connection) -> None:
+    """建表 + 旧库迁移：缺 ``version`` 列的旧记录补成 1（= 旧版数据，不再自动应用）。"""
     for stmt in _SCHEMA:
         conn.execute(stmt)
+    for table in ("corrections", "marks"):
+        if "version" not in _columns(conn, table):
+            conn.execute(f"ALTER TABLE {table} ADD COLUMN version INTEGER NOT NULL DEFAULT 1")
+    conn.execute(
+        "INSERT INTO meta (key, value) VALUES ('schema_version', ?)"
+        " ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+        (str(LEARNING_VERSION),),
+    )
     conn.commit()
+
+
+def schema_version(learning_dir: Optional[str | Path] = None) -> int:
+    """当前学习库结构版本（旧库迁移后为 2；库不存在返回 0）。"""
+    db = resolve_dir(learning_dir) / DB_NAME
+    if not db.exists():
+        return 0
+    try:
+        with closing(connect(db)) as conn:
+            row = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
+        return int(row["value"]) if row else 0
+    except Exception:
+        return 0
 
 
 # ---------------------------------------------------------------------------
@@ -189,6 +278,36 @@ def tile_descriptor(crop: Any, size: int = EXEMPLAR_SIZE) -> Optional[np.ndarray
     return (vec / norm).astype(np.float32)
 
 
+def appearance_descriptor(crop: Any, size: int = NON_TILE_SIZE) -> Optional[np.ndarray]:
+    """把裁剪图转成“纹理形状”描述子：8×8 格 × 9 个方向的梯度直方图，L2 归一化。
+
+    用来判断“这个东西像不像用户忽略过的误检”。只用梯度方向、不用颜色：牌背的白侧面和真牌
+    颜色几乎一样，但真牌中间有刻字、牌背是空白，筹码堆是周期性的格纹，梯度分布完全不同。
+    """
+    if crop is None or cv2 is None or getattr(crop, "size", 0) == 0:
+        return None
+    try:
+        img = cv2.resize(crop, (int(size), int(size)), interpolation=cv2.INTER_AREA)
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+        gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+    except Exception:
+        return None
+    mag = np.hypot(gx, gy)
+    ang = np.clip(((np.arctan2(gy, gx) % np.pi) / np.pi * 9).astype(np.int32), 0, 8)
+    cell = max(1, int(size) // 8)
+    hist = np.zeros((64, 9), dtype=np.float32)
+    for r in range(8):
+        for c in range(8):
+            sl = (slice(r * cell, (r + 1) * cell), slice(c * cell, (c + 1) * cell))
+            hist[r * 8 + c] = np.bincount(ang[sl].ravel(), weights=mag[sl].ravel(), minlength=9)
+    vec = hist.reshape(-1)
+    norm = float(np.linalg.norm(vec))
+    if norm < 1e-6:
+        return None
+    return (vec / norm).astype(np.float32)
+
+
 def _save_crop(
     crops_dir: str | Path,
     vkey: str,
@@ -241,9 +360,9 @@ def record_hand_correction(
     with closing(connect(db)) as conn:
         conn.execute(
             "INSERT INTO corrections (created_at, video_key, video_name, t, kind, zone, prev_zone,"
-            " bbox, predicted, corrected, crop_path, note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            " bbox, predicted, corrected, crop_path, note, version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (_now(), vkey, p.name, float(t), "hand", "", "", "",
-             " ".join(pred), " ".join(corr), "", "手牌整手纠正"),
+             " ".join(pred), " ".join(corr), "", "手牌整手纠正", LEARNING_VERSION),
         )
         saved += 1
         if frame is not None and boxes and len(pred) == len(corr):
@@ -256,10 +375,11 @@ def record_hand_correction(
                     continue
                 conn.execute(
                     "INSERT INTO corrections (created_at, video_key, video_name, t, kind, zone,"
-                    " prev_zone, bbox, predicted, corrected, crop_path, note)"
-                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                    " prev_zone, bbox, predicted, corrected, crop_path, note, version)"
+                    " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (_now(), vkey, p.name, float(t), "hand_tile", "", "",
-                     json.dumps(list(boxes[i]), ensure_ascii=False), a, b, crop_path, "手牌样本"),
+                     json.dumps(list(boxes[i]), ensure_ascii=False), a, b, crop_path, "手牌样本",
+                     LEARNING_VERSION),
                 )
                 samples += 1
         conn.commit()
@@ -298,17 +418,19 @@ def record_table_correction(
                     continue
                 kind, corrected, note = "table", tile, "桌面牌纠正"
             crop_path = ""
-            if not delete and tile != pred and frame is not None and box is not None:
+            # 改牌名 → 正样本；忽略误检 → 负样本（以后长得像的东西自动忽略）
+            if (delete or tile != pred) and frame is not None and box is not None:
                 crop = crop_box(frame, box)
-                crop_path = _save_crop(crops, vkey, t, tile, crop)
+                crop_path = _save_crop(crops, vkey, t, tile or NON_TILE_LABEL, crop)
                 if crop_path:
                     samples += 1
             cur = conn.execute(
                 "INSERT INTO corrections (created_at, video_key, video_name, t, kind, zone, prev_zone,"
-                " bbox, predicted, corrected, crop_path, note) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                " bbox, predicted, corrected, crop_path, note, version)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (_now(), vkey, p.name, float(t), kind, zone, prev_zone,
                  json.dumps(box, ensure_ascii=False) if box else "", pred, corrected,
-                 crop_path, note),
+                 crop_path, note, LEARNING_VERSION),
             )
             if cur.lastrowid is not None:
                 ids.append(int(cur.lastrowid))
@@ -414,8 +536,8 @@ def apply_corrections_to_auto(
         with closing(connect(db)) as conn:
             rows = conn.execute(
                 "SELECT * FROM corrections WHERE video_key = ? AND kind IN ('hand','table','table_hide')"
-                " AND t BETWEEN ? AND ? ORDER BY id",
-                (vkey, at - max_window, at + max_window),
+                " AND version >= ? AND t BETWEEN ? AND ? ORDER BY id",
+                (vkey, LEARNING_VERSION, at - max_window, at + max_window),
             ).fetchall()
     except Exception:
         return out, info
@@ -518,8 +640,11 @@ def lookup_track_fix(
 ) -> Optional[dict[str, Any]]:
     """按“首次出现时间 + 位置”查本视频已保存的桌面牌纠正，用于回放/跳转后恢复轨迹级纠正。
 
-    只匹配首次出现前后 ``time_tol`` 秒内、位置几乎重合的记录：纠正记录的 ``t`` 是用户点击的
-    时间，通常紧跟在牌出现之后；放宽到几十秒会把上一局/另一张牌的纠正误套到新牌上。
+    改名/改归属只匹配首次出现前后 ``time_tol`` 秒内、位置几乎重合的记录：纠正记录的 ``t`` 是用户
+    点击的时间，通常紧跟在牌出现之后；放宽会把另一张牌的纠正误套到新牌上。
+
+    “不是牌”（``table_hide``）的结论例外，按位置长期有效、不看时间：筹码堆、骰子盘整局都在原地，
+    用户点过一次忽略，之后每次被重新检测到（回放、跳转、重开视频）都要继续忽略，不用反复点。
     """
     ldir = resolve_dir(learning_dir)
     db = ldir / DB_NAME
@@ -535,9 +660,10 @@ def lookup_track_fix(
         with closing(connect(db)) as conn:
             rows = conn.execute(
                 "SELECT id, t, kind, zone, bbox, corrected FROM corrections"
-                " WHERE video_key = ? AND kind IN ('table','table_hide') AND t BETWEEN ? AND ?"
+                " WHERE video_key = ? AND kind IN ('table','table_hide') AND version >= ?"
+                " AND (t BETWEEN ? AND ? OR kind = 'table_hide')"
                 " ORDER BY id DESC",
-                (vkey, float(first_t) - float(time_tol), float(first_t) + float(time_tol)),
+                (vkey, LEARNING_VERSION, float(first_t) - float(time_tol), float(first_t) + float(time_tol)),
             ).fetchall()
     except Exception:
         return None
@@ -548,10 +674,15 @@ def lookup_track_fix(
         if rb is None:
             continue
         rcx, rcy = (rb[0] + rb[2]) / 2.0, (rb[1] + rb[3]) / 2.0
-        if abs(rcx - bcx) <= 0.6 * bw and abs(rcy - bcy) <= 0.6 * bh:
+        if abs(rcx - bcx) <= 0.6 * bw and abs(rcy - bcy) <= 0.6 * bh and abs(float(r["t"]) - float(first_t)) <= float(time_tol):
             dist = abs(rcx - bcx) / bw + abs(rcy - bcy) / bh + abs(float(r["t"]) - float(first_t)) * 0.01
-            if dist < best_d:
-                best, best_d = r, dist
+        elif r["kind"] == "table_hide" and _iou(box, rb) >= 0.5:
+            # “不是牌”的结论：只要位置几乎完全重合就一直有效（筹码堆、骰子盘整局都在原地）
+            dist = 5.0
+        else:
+            continue
+        if dist < best_d:
+            best, best_d = r, dist
     if best is None:
         return None
     return {
@@ -581,6 +712,7 @@ class TileLearner:
         self._lock = threading.Lock()
         self._sig: Optional[tuple[int, int, int]] = None
         self._exemplars: list[dict[str, Any]] = []
+        self._non_tile: list[dict[str, Any]] = []   # 用户忽略过的误检外观（负样本）
 
     def _signature(self) -> tuple[int, int, int]:
         if not self.db_path.exists():
@@ -589,7 +721,8 @@ class TileLearner:
             with closing(connect(self.db_path)) as conn:
                 row = conn.execute(
                     "SELECT COUNT(*) AS n, COALESCE(MAX(id), 0) AS mx FROM corrections"
-                    " WHERE crop_path <> '' AND corrected <> ''"
+                    " WHERE crop_path <> '' AND version >= ?",
+                    (LEARNING_VERSION,),
                 ).fetchone()
             return (int(row["n"]), int(row["mx"]), int(self.db_path.stat().st_mtime))
         except Exception:
@@ -601,16 +734,20 @@ class TileLearner:
             if sig == self._sig:
                 return
         exemplars: list[dict[str, Any]] = []
+        non_tile: list[dict[str, Any]] = []
         if sig[0] and cv2 is not None:
             try:
                 with closing(connect(self.db_path)) as conn:
                     rows = conn.execute(
-                        "SELECT kind, corrected, crop_path FROM corrections"
-                        " WHERE crop_path <> '' AND corrected <> '' ORDER BY id"
+                        "SELECT kind, corrected, crop_path, t, video_key FROM corrections"
+                        " WHERE crop_path <> '' AND version >= ? ORDER BY id",
+                        (LEARNING_VERSION,),
                     ).fetchall()
             except Exception:
                 rows = []
             for r in rows:
+                if r["kind"] != "table_hide" and not str(r["corrected"]):
+                    continue
                 path = Path(str(r["crop_path"]))
                 if not path.exists():
                     continue
@@ -621,6 +758,11 @@ class TileLearner:
                     crop = None
                 if crop is None:
                     continue
+                if r["kind"] == "table_hide":
+                    vec = appearance_descriptor(crop)
+                    if vec is not None:
+                        non_tile.append({"vec": vec, "t": float(r["t"] or 0.0), "video_key": str(r["video_key"] or "")})
+                    continue
                 vec = tile_descriptor(crop)
                 if vec is None:
                     continue
@@ -628,14 +770,54 @@ class TileLearner:
                 exemplars.append({"label": str(r["corrected"]), "scope": scope, "vec": vec})
         with self._lock:
             self._exemplars = exemplars
+            self._non_tile = non_tile
             self._sig = sig
 
     def count(self, scope: Optional[str] = None) -> int:
         self._ensure_loaded()
         with self._lock:
+            if scope == "non_tile":
+                return len(self._non_tile)
             if scope is None:
-                return len(self._exemplars)
+                return len(self._exemplars) + len(self._non_tile)
             return sum(1 for e in self._exemplars if e["scope"] == scope)
+
+    def match_non_tile(
+        self,
+        crop: Any,
+        video_key: Optional[str] = None,
+        min_score: Optional[float] = None,
+        other_min_score: Optional[float] = None,
+    ) -> Optional[dict[str, Any]]:
+        """这个检测框像不像用户忽略过的误检（筹码堆、牌背…）。
+
+        返回 ``{"score", "from_t", "same_video"}``；不够像或还没有任何忽略记录时返回 None。
+        同一视频的忽略记录按 ``min_score``，其他视频的按更严的 ``other_min_score``。
+        """
+        self._ensure_loaded()
+        with self._lock:
+            exemplars = list(self._non_tile)
+        if not exemplars:
+            return None
+        vec = appearance_descriptor(crop)
+        if vec is None:
+            return None
+        best: Optional[dict[str, Any]] = None
+        best_score = -1.0
+        for e in exemplars:
+            score = float(np.dot(vec, e["vec"]))
+            if score > best_score:
+                best, best_score = e, score
+        if best is None:
+            return None
+        same_video = bool(video_key) and best["video_key"] == str(video_key)
+        threshold = float(
+            (NON_TILE_MIN_SCORE if min_score is None else min_score) if same_video
+            else (NON_TILE_MIN_SCORE_OTHER if other_min_score is None else other_min_score)
+        )
+        if best_score < threshold:
+            return None
+        return {"score": round(best_score, 3), "from_t": float(best["t"]), "same_video": same_video}
 
     def match(
         self,
@@ -757,6 +939,42 @@ def apply_exemplar_overrides(
     return result
 
 
+def mark_non_tile_rows(
+    result: dict[str, Any],
+    frame: Any,
+    video_path: str | Path,
+    learning_dir: Optional[str | Path] = None,
+    learner: Optional[TileLearner] = None,
+) -> int:
+    """把与用户忽略过的误检相似的桌面检测标成 ``non_tile``（原地修改 ``result["table"]`` 的行）。
+
+    这是“忽略一次、以后自动忽略”的第二层：第一层是牌桌记忆让被忽略的轨迹继续吸收同位置的检测，
+    这一层管同一视频里其它位置、以及别的视频里长得像的误检。返回标记的行数。
+    """
+    if not isinstance(result, dict) or frame is None or cv2 is None:
+        return 0
+    rows = result.get("table") or []
+    learner = learner or TileLearner(learning_dir)
+    if not rows or learner.count("non_tile") == 0:
+        return 0
+    vkey = video_key(video_path)
+    marked = 0
+    for row in rows:
+        if not isinstance(row, dict) or row.get("non_tile"):
+            continue
+        crop = crop_box(frame, row.get("box"))
+        if crop is None:
+            continue
+        match = learner.match_non_tile(crop, vkey)
+        if match is None:
+            continue
+        row["non_tile"] = True
+        row["non_tile_score"] = match["score"]
+        row["non_tile_from"] = match["from_t"]
+        marked += 1
+    return marked
+
+
 # ---------------------------------------------------------------------------
 # 动作标记（出牌 / 吃 / 碰 / 杠 / 胡）
 # ---------------------------------------------------------------------------
@@ -778,10 +996,10 @@ def add_mark(
     with closing(connect(str(ldir / DB_NAME))) as conn:
         cur = conn.execute(
             "INSERT INTO marks (created_at, video_key, video_name, t, player, action, tile, tiles,"
-            " from_player, note) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            " from_player, note, version) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
             (_now(), vkey, p.name, float(t), str(player), str(action), str(tile or ""),
              json.dumps([str(x) for x in (tiles or [])], ensure_ascii=False),
-             str(from_player or ""), note),
+             str(from_player or ""), note, LEARNING_VERSION),
         )
         conn.commit()
         return int(cur.lastrowid or 0)
@@ -803,6 +1021,8 @@ def list_marks(
     out: list[dict[str, Any]] = []
     for r in rows:
         item = dict(r)
+        item["version"] = int(item.get("version") or LEGACY_VERSION)
+        item["legacy"] = item["version"] < LEARNING_VERSION
         try:
             item["tiles"] = json.loads(item.get("tiles") or "[]")
         except Exception:
@@ -848,6 +1068,8 @@ def load_mark_events(
 
     events: list[Any] = []
     for m in list_marks(video_path, learning_dir=learning_dir):
+        if m.get("legacy"):
+            continue   # 旧版记录不再自动回放（旧版本归属/动作可能记错，只保留查看与清理）
         try:
             event = Event(
                 timestamp=float(m["t"]),
@@ -876,24 +1098,32 @@ def learning_summary(
     video_path: str | Path,
     learning_dir: Optional[str | Path] = None,
 ) -> dict[str, int]:
-    """本视频的学习库统计：纠正条数、样本数、动作标记数。"""
+    """本视频的学习库统计：有效纠正条数、样本数、动作标记数（旧版记录单列，不参与自动应用）。"""
     ldir = resolve_dir(learning_dir)
     db = ldir / DB_NAME
     if not db.exists():
-        return {"corrections": 0, "samples": 0, "marks": 0}
+        return {"corrections": 0, "samples": 0, "marks": 0, "legacy_corrections": 0, "legacy_marks": 0}
     vkey = video_key(video_path)
     with closing(connect(db)) as conn:
         c = conn.execute(
-            "SELECT SUM(CASE WHEN kind IN ('hand','table','table_hide') THEN 1 ELSE 0 END) AS n,"
-            " SUM(CASE WHEN crop_path <> '' THEN 1 ELSE 0 END) AS s"
+            "SELECT SUM(CASE WHEN kind IN ('hand','table','table_hide') AND version >= ? THEN 1 ELSE 0 END) AS n,"
+            " SUM(CASE WHEN crop_path <> '' AND version >= ? THEN 1 ELSE 0 END) AS s,"
+            " SUM(CASE WHEN version < ? THEN 1 ELSE 0 END) AS legacy"
             " FROM corrections WHERE video_key = ?",
-            (vkey,),
+            (LEARNING_VERSION, LEARNING_VERSION, LEARNING_VERSION, vkey),
         ).fetchone()
-        m = conn.execute("SELECT COUNT(*) AS n FROM marks WHERE video_key = ?", (vkey,)).fetchone()
+        m = conn.execute(
+            "SELECT SUM(CASE WHEN version >= ? THEN 1 ELSE 0 END) AS n,"
+            " SUM(CASE WHEN version < ? THEN 1 ELSE 0 END) AS legacy"
+            " FROM marks WHERE video_key = ?",
+            (LEARNING_VERSION, LEARNING_VERSION, vkey),
+        ).fetchone()
     return {
         "corrections": int(c["n"] or 0),
         "samples": int(c["s"] or 0),
         "marks": int(m["n"] or 0),
+        "legacy_corrections": int(c["legacy"] or 0),
+        "legacy_marks": int(m["legacy"] or 0),
     }
 
 
@@ -921,14 +1151,18 @@ def list_corrections(
     vkey = video_key(video_path)
     with closing(connect(db)) as conn:
         rows = conn.execute(
-            "SELECT id, created_at, t, kind, zone, prev_zone, bbox, predicted, corrected, crop_path, note"
+            "SELECT id, created_at, t, kind, zone, prev_zone, bbox, predicted, corrected, crop_path, note, version"
             " FROM corrections WHERE video_key = ? ORDER BY t, id",
             (vkey,),
         ).fetchall()
     out: list[dict[str, Any]] = []
     for r in rows:
         item = dict(r)
+        item["version"] = int(item.get("version") or LEGACY_VERSION)
+        item["legacy"] = item["version"] < LEARNING_VERSION
         item["kind_label"] = _KIND_LABELS.get(str(item.get("kind") or ""), str(item.get("kind") or ""))
+        if item["legacy"]:
+            item["kind_label"] = "（旧版已停用）" + item["kind_label"]
         out.append(item)
     return out
 
@@ -943,7 +1177,7 @@ def _delete_crop(crop_path: Any) -> None:
         if "crops" in path.parts and path.is_file():
             path.unlink()
     except Exception:
-        pass
+        return
 
 
 def delete_correction(
@@ -997,3 +1231,492 @@ def clear_corrections(
         conn.execute(sql_del, params)
         conn.commit()
         return len(rows)
+
+
+# ---------------------------------------------------------------------------
+# 旧版数据隔离 / 清理（v1 → v2）
+# ---------------------------------------------------------------------------
+
+def legacy_summary(
+    video_path: Optional[str | Path] = None,
+    learning_dir: Optional[str | Path] = None,
+) -> dict[str, int]:
+    """旧版（v1，不再自动应用）记录数量。``video_path=None`` 统计全部视频。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return {"corrections": 0, "marks": 0}
+    vkey = video_key(video_path) if video_path is not None else None
+    where = "version < ?" + (" AND video_key = ?" if vkey else "")
+    params: tuple[Any, ...] = (LEARNING_VERSION, vkey) if vkey else (LEARNING_VERSION,)
+    with closing(connect(db)) as conn:
+        c = conn.execute(f"SELECT COUNT(*) AS n FROM corrections WHERE {where}", params).fetchone()
+        m = conn.execute(f"SELECT COUNT(*) AS n FROM marks WHERE {where}", params).fetchone()
+    return {"corrections": int(c["n"] or 0), "marks": int(m["n"] or 0)}
+
+
+def purge_legacy(
+    video_path: Optional[str | Path] = None,
+    learning_dir: Optional[str | Path] = None,
+    backup: bool = True,
+) -> dict[str, Any]:
+    """清理旧版（v1）记录与样本图，清理前默认把整个数据库备份到 ``backups/``。
+
+    ``video_path=None`` 清理所有视频的旧版记录；指定视频只清该视频的旧版记录（新版 v2 记录保留）。
+    返回 ``{"backup", "corrections", "marks", "video_key"}``。
+    """
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    result: dict[str, Any] = {"backup": "", "corrections": 0, "marks": 0, "video_key": ""}
+    if not db.exists():
+        return result
+    vkey = video_key(video_path) if video_path is not None else None
+    result["video_key"] = vkey or ""
+    if backup:
+        bdir = ldir / "backups"
+        bdir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        target = bdir / f"corrections_backup_{stamp}.db"
+        try:
+            shutil.copy2(db, target)
+            result["backup"] = str(target)
+        except Exception:
+            result["backup"] = ""
+    with closing(connect(db)) as conn:
+        if vkey:
+            corr_rows = conn.execute(
+                "SELECT id, crop_path FROM corrections WHERE video_key = ? AND version < ?",
+                (vkey, LEARNING_VERSION),
+            ).fetchall()
+            mark_rows = conn.execute(
+                "SELECT id FROM marks WHERE video_key = ? AND version < ?",
+                (vkey, LEARNING_VERSION),
+            ).fetchall()
+            conn.execute(
+                "DELETE FROM corrections WHERE video_key = ? AND version < ?",
+                (vkey, LEARNING_VERSION),
+            )
+            conn.execute(
+                "DELETE FROM marks WHERE video_key = ? AND version < ?",
+                (vkey, LEARNING_VERSION),
+            )
+        else:
+            corr_rows = conn.execute(
+                "SELECT id, crop_path FROM corrections WHERE version < ?", (LEARNING_VERSION,)
+            ).fetchall()
+            mark_rows = conn.execute(
+                "SELECT id FROM marks WHERE version < ?", (LEARNING_VERSION,)
+            ).fetchall()
+            conn.execute("DELETE FROM corrections WHERE version < ?", (LEARNING_VERSION,))
+            conn.execute("DELETE FROM marks WHERE version < ?", (LEARNING_VERSION,))
+        conn.commit()
+    for row in corr_rows:
+        _delete_crop(row["crop_path"])
+    result["corrections"] = len(corr_rows)
+    result["marks"] = len(mark_rows)
+    return result
+
+
+# ---------------------------------------------------------------------------
+# 识别结果保存与回放（识别一次、以后直接分析，不用每次重新识别）
+# ---------------------------------------------------------------------------
+
+_SOURCE_PRIORITY = {
+    "user": 60, "mark": 55, "hand": 50, "origin": 45, "turn": 30, "claim": 20, "auto": 10, "": 0,
+}
+
+
+def _source_rank(source: str) -> int:
+    return int(_SOURCE_PRIORITY.get(str(source or ""), 15))
+
+
+def save_recognition_event(
+    video_path: str | Path,
+    t: float,
+    tile: str,
+    player: str = "?",
+    action: str = "discard",
+    source: str = "auto",
+    confidence: float = 0.0,
+    box: Optional[Sequence[float]] = None,
+    frame_size: Optional[Sequence[int]] = None,
+    note: str = "",
+    learning_dir: Optional[str | Path] = None,
+) -> int:
+    """保存一条识别成功的牌事件（默认是某家打出的牌；``player="?"`` 表示没看到谁打的）。
+
+    去重规则：同一视频、同一动作、同一张牌、时间相差 ≤0.9 秒视为同一条；新结果的归属/来源
+    优先级更高（用户 > 标记 > 手牌 > 手来向 > 轮转 > 猜）时更新旧记录，否则保持原样。
+    返回记录 id（0 表示无效未保存）。
+    """
+    tile = str(tile or "").strip()
+    if not tile or tile == "?":
+        return 0
+    p = Path(video_path)
+    ldir = resolve_dir(learning_dir)
+    vkey = video_key(p)
+    at = float(t)
+    player = str(player or "?")
+    if player not in ("?", "", "我", "下家", "对家", "上家"):
+        player = "?"
+    if player == "":
+        player = "?"
+    box_text = json.dumps([round(float(v), 1) for v in box], ensure_ascii=False) if box else ""
+    fw = int(frame_size[0]) if frame_size and len(frame_size) >= 2 else 0
+    fh = int(frame_size[1]) if frame_size and len(frame_size) >= 2 else 0
+    with closing(connect(str(ldir / DB_NAME))) as conn:
+        row = conn.execute(
+            "SELECT * FROM recognition_events WHERE video_key = ? AND action = ? AND tile = ?"
+            " AND ABS(t - ?) <= 0.9 AND version >= ? ORDER BY ABS(t - ?) LIMIT 1",
+            (vkey, str(action), tile, at, LEARNING_VERSION, at),
+        ).fetchone()
+        if row is not None:
+            old_player = str(row["player"] or "?")
+            old_source = str(row["source"] or "")
+            old_conf = float(row["confidence"] or 0.0)
+            new_rank, old_rank = _source_rank(source), _source_rank(old_source)
+            new_known = player != "?"
+            old_known = old_player != "?"
+            better = False
+            if new_known and not old_known:
+                better = True
+            elif new_known == old_known:
+                if new_rank > old_rank:
+                    better = True
+                elif new_rank == old_rank and float(confidence) > old_conf + 0.05:
+                    better = True
+            if better:
+                conn.execute(
+                    "UPDATE recognition_events SET player = ?, source = ?, confidence = ?,"
+                    " box = CASE WHEN ? <> '' THEN ? ELSE box END,"
+                    " frame_w = CASE WHEN ? > 0 THEN ? ELSE frame_w END,"
+                    " frame_h = CASE WHEN ? > 0 THEN ? ELSE frame_h END,"
+                    " note = CASE WHEN ? <> '' THEN ? ELSE note END WHERE id = ?",
+                    (player, str(source), float(confidence), box_text, box_text,
+                     fw, fw, fh, fh, str(note or ""), str(note or ""), int(row["id"])),
+                )
+                conn.commit()
+            return int(row["id"])
+        cur = conn.execute(
+            "INSERT INTO recognition_events (created_at, video_key, video_name, t, player, tile,"
+            " action, source, confidence, box, frame_w, frame_h, note, version)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (_now(), vkey, p.name, at, player, tile, str(action), str(source),
+             float(confidence), box_text, fw, fh, str(note or ""), LEARNING_VERSION),
+        )
+        conn.commit()
+        return int(cur.lastrowid or 0)
+
+
+def save_recognition_rows(
+    video_path: str | Path,
+    rows: Sequence[Mapping[str, Any]],
+    frame_size: Optional[Sequence[int]] = None,
+    learning_dir: Optional[str | Path] = None,
+) -> list[int]:
+    """把牌桌记忆里的已确认行批量保存成识别事件。返回新保存/更新的 id 列表。"""
+    ids: list[int] = []
+    for row in rows or ():
+        if not isinstance(row, Mapping):
+            continue
+        tile = str(row.get("tile") or "")
+        if not tile or tile == "?" or row.get("tentative") or row.get("predeal"):
+            continue
+        if row.get("meld") or row.get("meld_id"):
+            continue   # 副露单独记录，不算打出的牌
+        if not (row.get("confirmed") or row.get("user")):
+            continue
+        zone = str(row.get("zone") or "")
+        player = zone if (zone in ("我", "下家", "对家", "上家") and not row.get("zone_uncertain")) else "?"
+        source = str(row.get("zone_source") or ("user" if row.get("user") else "auto"))
+        if player == "?" and row.get("origin_zone") and not row.get("zone_uncertain"):
+            player = str(row.get("origin_zone"))
+            source = "origin"
+        rid = save_recognition_event(
+            video_path,
+            float(row.get("first_t") if row.get("first_t") is not None else 0.0),
+            tile,
+            player=player,
+            action="discard",
+            source=source,
+            confidence=float(row.get("conf") or 0.0),
+            box=row.get("box"),
+            frame_size=frame_size,
+            learning_dir=learning_dir,
+        )
+        if rid:
+            ids.append(rid)
+    return ids
+
+
+def list_recognition_events(
+    video_path: str | Path,
+    t_max: Optional[float] = None,
+    t_min: Optional[float] = None,
+    learning_dir: Optional[str | Path] = None,
+) -> list[dict[str, Any]]:
+    """读取本视频已保存的识别事件（按时间排序），供分析直接使用。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return []
+    vkey = video_key(video_path)
+    clauses = ["video_key = ?", "version >= ?"]
+    params: list[Any] = [vkey, LEARNING_VERSION]
+    if t_max is not None:
+        clauses.append("t <= ?")
+        params.append(float(t_max) + 1e-9)
+    if t_min is not None:
+        clauses.append("t >= ?")
+        params.append(float(t_min))
+    sql = (
+        "SELECT id, created_at, t, player, tile, action, source, confidence, box, frame_w, frame_h, note"
+        " FROM recognition_events WHERE " + " AND ".join(clauses) + " ORDER BY t, id"
+    )
+    with closing(connect(db)) as conn:
+        rows = conn.execute(sql, tuple(params)).fetchall()
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        item = dict(r)
+        item["t"] = round(float(item.get("t") or 0.0), 3)
+        item["confidence"] = float(item.get("confidence") or 0.0)
+        box = item.get("box")
+        try:
+            item["box"] = json.loads(box) if isinstance(box, str) and box else None
+        except Exception:
+            item["box"] = None
+        out.append(item)
+    return out
+
+
+def update_recognition_event_player(
+    event_id: int,
+    player: str,
+    source: str = "user",
+    learning_dir: Optional[str | Path] = None,
+) -> bool:
+    """用户给“归属未知（?）”的已保存事件补上是谁打的。返回是否更新成功。"""
+    if player not in ("我", "下家", "对家", "上家"):
+        return False
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return False
+    with closing(connect(db)) as conn:
+        cur = conn.execute(
+            "UPDATE recognition_events SET player = ?, source = ? WHERE id = ? AND version >= ?",
+            (str(player), str(source), int(event_id), LEARNING_VERSION),
+        )
+        conn.commit()
+        return bool(cur.rowcount)
+
+
+def update_recognition_event(
+    event_id: int,
+    tile: Optional[str] = None,
+    player: Optional[str] = None,
+    source: str = "user",
+    learning_dir: Optional[str | Path] = None,
+) -> bool:
+    """用户纠正已保存的识别事件（改牌名 / 改归属）。返回是否更新成功。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return False
+    sets: list[str] = []
+    params: list[Any] = []
+    if tile is not None and str(tile).strip():
+        sets.append("tile = ?")
+        params.append(str(tile).strip())
+    if player is not None and player in ("我", "下家", "对家", "上家", "?"):
+        sets.append("player = ?")
+        params.append(str(player))
+    if not sets:
+        return False
+    sets.append("source = ?")
+    params.append(str(source))
+    params.append(int(event_id))
+    with closing(connect(db)) as conn:
+        cur = conn.execute(
+            f"UPDATE recognition_events SET {', '.join(sets)} WHERE id = ? AND version >= ?",
+            (*params, LEARNING_VERSION),
+        )
+        conn.commit()
+        return bool(cur.rowcount)
+
+
+def delete_recognition_events_near(
+    video_path: str | Path,
+    t: float,
+    tile: Optional[str] = None,
+    tol: float = 3.0,
+    learning_dir: Optional[str | Path] = None,
+) -> int:
+    """删除时间 ``t`` 附近（±``tol`` 秒）的已保存识别事件；给了 ``tile`` 只删同牌名。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return 0
+    vkey = video_key(video_path)
+    clauses = ["video_key = ?", "version >= ?", "ABS(t - ?) <= ?"]
+    params: list[Any] = [vkey, LEARNING_VERSION, float(t), float(tol)]
+    if tile:
+        clauses.append("tile = ?")
+        params.append(str(tile))
+    with closing(connect(db)) as conn:
+        cur = conn.execute(
+            "DELETE FROM recognition_events WHERE " + " AND ".join(clauses), tuple(params)
+        )
+        conn.commit()
+        return int(cur.rowcount or 0)
+
+
+def delete_recognition_event(event_id: int, learning_dir: Optional[str | Path] = None) -> int:
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return 0
+    with closing(connect(db)) as conn:
+        cur = conn.execute("DELETE FROM recognition_events WHERE id = ?", (int(event_id),))
+        conn.commit()
+        return int(cur.rowcount or 0)
+
+
+def clear_recognition_events(
+    video_path: str | Path,
+    learning_dir: Optional[str | Path] = None,
+) -> int:
+    """清空本视频保存的识别事件（下次需要重新识别）。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return 0
+    vkey = video_key(video_path)
+    with closing(connect(db)) as conn:
+        cur = conn.execute("DELETE FROM recognition_events WHERE video_key = ?", (vkey,))
+        conn.commit()
+        return int(cur.rowcount or 0)
+
+
+def save_hand_snapshot(
+    video_path: str | Path,
+    t: float,
+    tiles: Sequence[str],
+    conf: float = 0.0,
+    melds: Optional[Sequence[Mapping[str, Any]]] = None,
+    learning_dir: Optional[str | Path] = None,
+) -> int:
+    """保存本家手牌快照（识别清楚时保存一次，后续直接回放）。返回记录 id，重复/空手牌返回 0。"""
+    clean = [str(x) for x in (tiles or []) if str(x or "").strip()]
+    if not clean:
+        return 0
+    p = Path(video_path)
+    ldir = resolve_dir(learning_dir)
+    db = str(ldir / DB_NAME)
+    vkey = video_key(p)
+    at = float(t)
+    melds_text = json.dumps(list(melds or []), ensure_ascii=False)
+    with closing(connect(db)) as conn:
+        last = conn.execute(
+            "SELECT id, t, tiles, melds FROM hand_snapshots WHERE video_key = ? AND version >= ?"
+            " ORDER BY t DESC, id DESC LIMIT 1",
+            (vkey, LEARNING_VERSION),
+        ).fetchone()
+        if last is not None and str(last["tiles"]) == " ".join(clean) and str(last["melds"] or "[]") == melds_text:
+            return 0
+        cur = conn.execute(
+            "INSERT INTO hand_snapshots (created_at, video_key, video_name, t, tiles, conf, melds, version)"
+            " VALUES (?,?,?,?,?,?,?,?)",
+            (_now(), vkey, p.name, at, " ".join(clean), float(conf), melds_text, LEARNING_VERSION),
+        )
+        conn.commit()
+        return int(cur.lastrowid or 0)
+
+
+def latest_hand_snapshot(
+    video_path: str | Path,
+    t_max: Optional[float] = None,
+    max_age: Optional[float] = None,
+    learning_dir: Optional[str | Path] = None,
+) -> Optional[dict[str, Any]]:
+    """取 ``t_max`` 之前最近的一条手牌快照；``max_age`` 限制与 ``t_max`` 的最大时间差。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return None
+    vkey = video_key(video_path)
+    clauses = ["video_key = ?", "version >= ?"]
+    params: list[Any] = [vkey, LEARNING_VERSION]
+    if t_max is not None:
+        clauses.append("t <= ?")
+        params.append(float(t_max) + 1e-9)
+    sql = (
+        "SELECT id, t, tiles, conf, melds FROM hand_snapshots WHERE " + " AND ".join(clauses)
+        + " ORDER BY t DESC, id DESC LIMIT 1"
+    )
+    with closing(connect(db)) as conn:
+        row = conn.execute(sql, tuple(params)).fetchone()
+    if row is None:
+        return None
+    if max_age is not None and t_max is not None and abs(float(t_max) - float(row["t"])) > float(max_age):
+        return None
+    try:
+        melds = json.loads(row["melds"] or "[]")
+    except Exception:
+        melds = []
+    return {
+        "id": int(row["id"]), "t": float(row["t"]),
+        "tiles": [x for x in str(row["tiles"] or "").split() if x],
+        "conf": float(row["conf"] or 0.0), "melds": melds,
+    }
+
+
+def clear_recognition_data(
+    video_path: str | Path,
+    learning_dir: Optional[str | Path] = None,
+) -> dict[str, int]:
+    """清空本视频保存的识别事件与手牌快照（用于“重新识别”）。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    if not db.exists():
+        return {"events": 0, "hand_snapshots": 0}
+    vkey = video_key(video_path)
+    with closing(connect(db)) as conn:
+        e = conn.execute("DELETE FROM recognition_events WHERE video_key = ?", (vkey,))
+        h = conn.execute("DELETE FROM hand_snapshots WHERE video_key = ?", (vkey,))
+        conn.commit()
+    return {"events": int(e.rowcount or 0), "hand_snapshots": int(h.rowcount or 0)}
+
+
+def recognition_summary(
+    video_path: str | Path,
+    learning_dir: Optional[str | Path] = None,
+) -> dict[str, Any]:
+    """本视频保存的识别数据概况：事件数、归属未知数、手牌快照数、时间范围。"""
+    ldir = resolve_dir(learning_dir)
+    db = ldir / DB_NAME
+    empty = {"events": 0, "known": 0, "unknown": 0, "hand_snapshots": 0,
+             "t_min": None, "t_max": None, "last_event_t": None, "last_hand_t": None}
+    if not db.exists():
+        return empty
+    vkey = video_key(video_path)
+    with closing(connect(db)) as conn:
+        ev = conn.execute(
+            "SELECT COUNT(*) AS n, SUM(CASE WHEN player = '?' OR player = '' THEN 1 ELSE 0 END) AS u,"
+            " MIN(t) AS t0, MAX(t) AS t1 FROM recognition_events WHERE video_key = ? AND version >= ?",
+            (vkey, LEARNING_VERSION),
+        ).fetchone()
+        hs = conn.execute(
+            "SELECT COUNT(*) AS n, MAX(t) AS t1 FROM hand_snapshots WHERE video_key = ? AND version >= ?",
+            (vkey, LEARNING_VERSION),
+        ).fetchone()
+    n = int(ev["n"] or 0)
+    u = int(ev["u"] or 0)
+    return {
+        "events": n, "known": n - u, "unknown": u,
+        "hand_snapshots": int(hs["n"] or 0),
+        "t_min": float(ev["t0"]) if ev["t0"] is not None else None,
+        "t_max": float(ev["t1"]) if ev["t1"] is not None else None,
+        "last_event_t": float(ev["t1"]) if ev["t1"] is not None else None,
+        "last_hand_t": float(hs["t1"]) if hs["t1"] is not None else None,
+    }

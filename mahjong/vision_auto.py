@@ -16,9 +16,11 @@
    首轮每簇用各候选框各裁 1 张（等比补边、上下扩 4%）送分类器、概率取平均；
    首轮置信度低于 ``HAND_TTA_CONF`` 的牌再用最高置信度框做 3 种裁剪 × 水平翻转共 6 张融合，
    平均概率最大的类即牌名（低于 ``HAND_CLS_MIN`` 时回退到检测模型牌名）。
-3. 桌面可见牌：低阈值候选 → NMS 去重 → 牌名复核（检测置信度 >= ``TABLE_TRUST_CONF`` 直接采用；
-   否则 0° 单张分类，>= ``TABLE_CLS_ACCEPT`` 采用；仍不确定的取检测置信度最低的至多
-   ``TABLE_TTA_MAX_ROWS`` 张补 90°/180°/270° 复核）→ 按画面区域粗分“我/下家/对家/上家”。
+3. 桌面可见牌：低阈值候选 → 非牌面过滤（面积上限 ``TABLE_MAX_AREA_FRAC``、绿色牌背、
+   必须有大片连通的米白牌面 ``TABLE_FACE_MIN``、不在本家手牌横带内）→ NMS 去重 → 牌名复核
+   （检测置信度 >= ``TABLE_TRUST_CONF`` 直接采用；否则 0° 单张分类，>= ``TABLE_CLS_ACCEPT`` 采用；
+   仍不确定的取检测置信度最低的至多 ``TABLE_TTA_MAX_ROWS`` 张补 90°/180°/270° 复核）
+   → 按画面区域粗分“我/下家/对家/上家”（只是猜测；“谁打的”由 ``table_memory`` 按轮转规则判定）。
 
 能力与边界
 ----------
@@ -31,9 +33,10 @@ from __future__ import annotations
 
 import contextlib
 import io
+import sys
 import threading
 from pathlib import Path
-from typing import Any, Mapping, Optional, Sequence
+from typing import Any, Iterator, Mapping, Optional, Sequence
 
 import numpy as np
 
@@ -61,11 +64,20 @@ TABLE_CLS_ACCEPT = 0.50       # 桌面牌 0° 分类置信度达到该值时直�
 TABLE_CLS_MIN = 0.35          # 桌面牌四方向复核后采用分类器牌名的最低置信度
 TABLE_TTA_MAX_ROWS = 10       # 每帧最多对多少张“不确定”桌面牌做三方向旋转复核（控制耗时）
 TABLE_NMS_IOU = 0.45          # 桌面牌去重 IoU 阈值
+TABLE_MAX_AREA_FRAC = 0.012   # 桌面牌检测框面积上限（占整幅画面）：一张牌不可能这么大，超出的是骰子盘/整段牌墙
+TABLE_FACE_MIN = 0.20         # 框内“连通的米白牌面”至少占多少比例：牌面必有大片浅色底，骰子盘/空桌垫/手没有
 CLS_INPUT_SIZE = 224
 CLS_BATCH_SIZE = 4            # 分类模型批量大小（实测 4 张/批吞吐最好）
 
 # 手牌裁剪变体：(左右各裁掉的比例, 上下各外扩的比例)
 HAND_CROP_VARIANTS = ((0.0, 0.0), (0.0, 0.04), (0.05, 0.04))
+# 手牌漏检/合并框修复：按相邻牌等宽间距拆开合并框、补相邻牌之间的缺口
+HAND_REPAIR_MIN_ROWS = 5       # 至少认出这么多张手牌才启用修复（避免开局/副露后误补）
+HAND_SPLIT_RATIO = 1.55        # 框宽超过中位牌宽的这么多倍 → 可能是两张牌挤成一个框
+HAND_SPLIT_MIN = 0.35          # 拆开后每个子框分类置信度至少达到此值才采用
+HAND_GAP_MIN_RATIO = 1.60      # 相邻中心距超过正常间距的 1.6 倍 → 中间可能漏了一张
+HAND_GAP_MAX_RATIO = 2.60      # 超过 2.6 倍说明不是单纯少一张，不补
+HAND_GAP_MIN = 0.45            # 缺口补漏的分类置信度门槛（宁缺毋滥）
 TABLE_TTA_ROTATIONS = (90, 180, 270)      # 桌面牌不确定时的补充复核方向（0° 首轮已算）
 
 _YOLO_NAMES: list[str] = []
@@ -179,6 +191,67 @@ def _to_cls_tensor(crop: np.ndarray, mode: str = "letter", size: int = CLS_INPUT
     return np.transpose(rgb, (2, 0, 1))
 
 
+class _ThreadMutedStdout:
+    """只静音“当前线程”的 stdout 代理。
+
+    ``contextlib.redirect_stdout`` 换的是整个进程的 ``sys.stdout``：识别线程每次推理的那零点几秒里，
+    别的线程（HTTP 接口、日志、测试）的输出会被一起吞掉。这里按线程记一个静音标记，别的线程照常输出。
+    """
+
+    def __init__(self, stream: Any) -> None:
+        self._stream = stream
+        self._local = threading.local()
+
+    def set_muted(self, muted: bool) -> None:
+        self._local.muted = bool(muted)
+
+    def _muted(self) -> bool:
+        return bool(getattr(self._local, "muted", False))
+
+    def write(self, s: str) -> int:
+        if self._muted():
+            return len(s)
+        return self._stream.write(s)
+
+    def flush(self) -> None:
+        if not self._muted():
+            self._stream.flush()
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._stream, name)
+
+
+_MUTED_STDOUT_INSTALLED = False
+
+
+def install_thread_muted_stdout() -> None:
+    """给 ``sys.stdout`` 套上按线程静音的代理（服务进程启动识别线程前调用一次）。"""
+    global _MUTED_STDOUT_INSTALLED
+    stream = sys.stdout
+    if stream is None or isinstance(stream, _ThreadMutedStdout):
+        return
+    _MUTED_STDOUT_INSTALLED = True
+    sys.stdout = _ThreadMutedStdout(stream)
+
+
+@contextlib.contextmanager
+def _muted_stdout() -> Iterator[None]:
+    """跑推理时不出进度行。只静音当前线程；stdout 被别的框架接管时宁可不静音，也不整进程吞输出。"""
+    stream = sys.stdout
+    if isinstance(stream, _ThreadMutedStdout):
+        stream.set_muted(True)
+        try:
+            yield
+        finally:
+            stream.set_muted(False)
+    elif _MUTED_STDOUT_INSTALLED:
+        yield
+    else:
+        # 单线程入口（Streamlit 页面、命令行工具）：整进程静音没有副作用
+        with contextlib.redirect_stdout(io.StringIO()):
+            yield
+
+
 class GlassesVision:
     """自动识别引擎：封装 ONNX 检测器与分类器（线程安全，懒加载）。"""
 
@@ -234,7 +307,7 @@ class GlassesVision:
             with self._lock:
                 self._ensure_loaded()
                 blank = np.zeros((640, 640, 3), dtype=np.uint8)
-                with contextlib.redirect_stdout(io.StringIO()):
+                with _muted_stdout():
                     self._detector(blank, conf=DETECT_CONF)
                 self._classifier.run(None, {"image": np.zeros((1, 3, 224, 224), dtype=np.float32)})
                 if self._hand_detector is not None:
@@ -250,7 +323,7 @@ class GlassesVision:
     # ------------------------------------------------------------------ 基础推理
     def _detect(self, frame: np.ndarray) -> list[dict[str, Any]]:
         self._ensure_loaded()
-        with contextlib.redirect_stdout(io.StringIO()):
+        with _muted_stdout():
             result = self._detector(frame, conf=DETECT_CONF)[0]
         dets: list[dict[str, Any]] = []
         for item in result.summary():
@@ -508,10 +581,16 @@ class GlassesVision:
                 "box": [round(xs1, 1), round(ys1, 1), round(xs2, 1), round(ys2, 1)],
             })
         hand_rows.sort(key=lambda r: r["box"][0])
+        # 按相邻牌等宽间距拆开合并框、检查缺口补漏检（只在高置信度时补，补不到就保持原样）
+        hand_rows, repaired = self._repair_hand_rows(frame, hand_rows, allowed)
+        hand_rows.sort(key=lambda r: r["box"][0])
         hand_tiles = [r["tile"] for r in hand_rows]
 
-        # 2) 桌面可见牌（手牌区域之外）：低阈值候选 → NMS → 分类复核
+        # 2) 桌面可见牌（手牌区域之外）：低阈值候选 → 非牌面过滤 → NMS → 分类复核
         table_rows: list[dict[str, Any]] = []
+        rejected = {"oversize": 0, "back": 0, "face": 0, "hand": 0}
+        # 本家手牌在画面里实际占的横带：手拿高/拿低时界线上移，手牌会被当成桌面牌
+        hand_band = _hand_band(hand_rows)
         for d in dets:
             x1, y1, x2, y2 = d["box"]
             bw, bh = x2 - x1, y2 - y1
@@ -519,11 +598,23 @@ class GlassesVision:
             zone = zone_of_box(cx, cy, w, h)
             if zone == "hand":
                 continue
+            if _in_hand_band(d["box"], hand_band):
+                rejected["hand"] += 1
+                continue
             if float(d["conf"]) < TABLE_MIN_CONF:
                 continue
             if bw < 0.02 * w or bh < 0.015 * h or bw > 0.30 * w:
                 continue
+            # 一张牌的框不可能占到画面 1.2% 以上：桌面中央骰子盘常被整体框成“一张牌”（实测 388×188，
+            # 是真牌的 3 倍），这种大框还会在跟踪时把旁边的真牌检测吸走
+            if bw * bh > TABLE_MAX_AREA_FRAC * w * h:
+                rejected["oversize"] += 1
+                continue
             if _looks_like_tile_back(frame, d["box"]):
+                rejected["back"] += 1
+                continue
+            if not _looks_like_tile_face(frame, d["box"]):
+                rejected["face"] += 1
                 continue
             table_rows.append({
                 "tile": d["tile"],
@@ -551,13 +642,126 @@ class GlassesVision:
             "hand": hand_rows,
             "hand_tiles": hand_tiles,
             "hand_conf": round(float(hand_conf), 3),
+            "hand_repaired": repaired,
             "table": table_rows,
             "table_by_zone": by_zone,
             "n_dets": len(dets),
+            "table_rejected": rejected,
             # 原图宽高：HUD 把检测框（原图坐标）映射到 contain 显示的画面时使用
             "frame_w": int(w),
             "frame_h": int(h),
         }
+
+    def _classify_boxes_single(
+        self, frame: np.ndarray, boxes: Sequence[Sequence[float]], allowed: set[str]
+    ) -> list[Optional[tuple[str, float]]]:
+        """对一组手牌子框逐个分类，返回 ``[(牌名, 置信度) 或 None]``。"""
+        crops: list[np.ndarray] = []
+        for box in boxes:
+            crop = _crop_region(frame, box, trim_x=0.0, pad_y=0.04)
+            if crop is None:
+                crop = np.zeros((224, 224, 3), dtype=np.uint8)
+            crops.append(crop)
+        out: list[Optional[tuple[str, float]]] = []
+        for probs in self._classify_probs(crops):
+            idx = int(np.argmax(probs))
+            conf = float(probs[idx])
+            tile = class_to_tile(CLS_ORDER[idx])
+            if tile in allowed:
+                out.append((tile, conf))
+            else:
+                out.append(None)
+        return out
+
+    def _repair_hand_rows(
+        self, frame: np.ndarray, rows: Sequence[Mapping[str, Any]], allowed: set[str]
+    ) -> tuple[list[dict[str, Any]], int]:
+        """按相邻牌等宽间距修手牌检测：拆开“两张挤成一个宽框”、补上相邻牌之间的缺口漏检。
+
+        - 合并框：宽度 > 1.55 × 中位牌宽 → 按等宽切成 2~3 个子框分别分类，全部子框置信度
+          ≥ ``HAND_SPLIT_MIN`` 才替换（否则保持原框，避免把倾斜的大牌拆坏）；
+        - 缺口：相邻两框中心距在 1.6~2.6 倍中位间距之间（正好少一张牌的位置）→ 裁中间那块
+          分类，置信度 ≥ ``HAND_GAP_MIN`` 才补上（带 ``repaired="gap"`` 标记）。
+        返回 ``(新的行列表, 修复数量)``。
+        """
+        items = [dict(r) for r in rows if isinstance(r, Mapping) and r.get("box")]
+        if len(items) < HAND_REPAIR_MIN_ROWS:
+            return items, 0
+        widths = sorted(float(r["box"][2]) - float(r["box"][0]) for r in items)
+        heights = sorted(float(r["box"][3]) - float(r["box"][1]) for r in items)
+        med_w = widths[len(widths) // 2]
+        med_h = heights[len(heights) // 2]
+        if med_w <= 1.0 or med_h <= 1.0:
+            return items, 0
+        repaired = 0
+
+        # 1) 拆合并框
+        split_items: list[dict[str, Any]] = []
+        for r in items:
+            x1, y1, x2, y2 = (float(v) for v in r["box"])
+            bw = x2 - x1
+            if bw > HAND_SPLIT_RATIO * med_w:
+                k = int(round(bw / med_w))
+                k = max(2, min(3, k))
+                sub_boxes = []
+                step = bw / k
+                for j in range(k):
+                    sub_boxes.append([x1 + step * j, y1, x1 + step * (j + 1), y2])
+                preds = self._classify_boxes_single(frame, sub_boxes, allowed)
+                if all(p is not None and p[1] >= HAND_SPLIT_MIN for p in preds):
+                    for box, (tile, conf) in zip(sub_boxes, preds):
+                        split_items.append({
+                            "tile": tile, "conf": round(float(conf), 3),
+                            "box": [round(float(v), 1) for v in box],
+                            "repaired": "split", "model_tile": str(r.get("tile") or ""),
+                        })
+                    repaired += 1
+                    continue
+            split_items.append(r)
+        items = sorted(split_items, key=lambda r: float(r["box"][0]))
+
+        # 2) 检查缺口：相邻中心距明显大于正常间距 → 中间缺了一张
+        if len(items) < 2:
+            return items, repaired
+        centers = [(float(r["box"][0]) + float(r["box"][2])) / 2.0 for r in items]
+        gaps = [centers[i + 1] - centers[i] for i in range(len(centers) - 1)]
+        pos_gaps = sorted(g for g in gaps if g > 0.5 * med_w)
+        if not pos_gaps:
+            return items, repaired
+        med_gap = pos_gaps[len(pos_gaps) // 2]
+        if med_gap <= 1.0:
+            return items, repaired
+        gap_boxes: list[tuple[int, list[float]]] = []
+        for i, gap in enumerate(gaps):
+            if len(gap_boxes) >= 2:
+                break
+            if HAND_GAP_MIN_RATIO * med_gap <= gap <= HAND_GAP_MAX_RATIO * med_gap:
+                mid = (centers[i] + centers[i + 1]) / 2.0
+                x1 = mid - med_w / 2.0
+                x2 = mid + med_w / 2.0
+                y1 = min(float(items[i]["box"][1]), float(items[i + 1]["box"][1]))
+                y2 = y1 + med_h
+                gap_boxes.append((i, [round(x1, 1), round(y1, 1), round(x2, 1), round(y2, 1)]))
+        if not gap_boxes:
+            return items, repaired
+        preds = self._classify_boxes_single(frame, [b for _, b in gap_boxes], allowed)
+        additions: dict[int, list[dict[str, Any]]] = {}
+        for (idx, box), pred in zip(gap_boxes, preds):
+            if pred is None or pred[1] < HAND_GAP_MIN:
+                continue
+            tile, conf = pred
+            additions.setdefault(idx, []).append({
+                "tile": tile, "conf": round(float(conf), 3), "box": box,
+                "repaired": "gap",
+            })
+            repaired += 1
+        if additions:
+            merged: list[dict[str, Any]] = []
+            for i, r in enumerate(items):
+                merged.append(r)
+                merged.extend(additions.get(i, []))
+            items = merged
+        return items, repaired
 
     def _refine_table_rows(
         self, frame: np.ndarray, rows: list[dict[str, Any]], allowed: set[str]
@@ -619,6 +823,35 @@ class GlassesVision:
                 pending[i]["conf"] = round(best_conf, 3)
 
 
+def _hand_band(hand_rows: Sequence[Mapping[str, Any]]) -> Optional[tuple[float, float, float, float]]:
+    """本家手牌在画面里占的横带 ``(上沿, 下沿, 左沿, 右沿)``；手牌不足 3 张时返回 None。
+
+    ``HAND_ZONE_Y`` 是按画面比例定的死线，手拿高一点、线以上的手牌就会被当成桌面牌。
+    这里改用识别到的手牌框本身围出这条横带（上下各外扩 0.6 张手牌的高度）。
+    """
+    rows = [r for r in (hand_rows or ()) if r.get("box") and len(r["box"]) >= 4]
+    if len(rows) < 3:
+        return None
+    top = min(float(r["box"][1]) for r in rows)
+    bottom = max(float(r["box"][3]) for r in rows)
+    left = min(float(r["box"][0]) for r in rows)
+    right = max(float(r["box"][2]) for r in rows)
+    heights = sorted(float(r["box"][3]) - float(r["box"][1]) for r in rows)
+    pad = 0.6 * max(1.0, heights[len(heights) // 2])
+    return (top - pad, bottom + pad, left - pad, right + pad)
+
+
+def _in_hand_band(box: Sequence[float], band: Optional[tuple[float, float, float, float]]) -> bool:
+    """检测框是否落在手牌横带里（高度的一半以上在带内、横向不超出手的范围）。"""
+    if band is None:
+        return False
+    top, bottom, left, right = band
+    height = max(1.0, float(box[3]) - float(box[1]))
+    overlap = max(0.0, min(float(box[3]), bottom) - max(float(box[1]), top))
+    cx = (float(box[0]) + float(box[2])) / 2.0
+    return overlap >= 0.5 * height and left <= cx <= right
+
+
 def _box_in_known(box: Sequence[float], known: Sequence[Sequence[float]]) -> bool:
     """检测框中心是否落在任一已知（已锁定）牌框内（略外扩）——同一张牌的重复检测。"""
     if not known:
@@ -675,6 +908,45 @@ def _dedupe_rows(
         if not dup:
             kept.append(row)
     return kept
+
+
+def tile_face_fraction(frame: np.ndarray, box: Sequence[float], max_side: int = 112) -> float:
+    """检测框里“最大的一片连通米白牌面”占框内区域的比例。
+
+    正面朝上的牌必有一大片相连的浅色底（米白/乳白），刻字只占中间一小块；骰子盘（深色）、
+    空桌垫（灰褐）、手（肤色偏饱和）都没有这样一片。筹码堆虽然也有浅色，但被彩色格纹切碎，
+    连不成一大片。在真实视频上实测：123 个真牌样本最低 0.305，76 个误检样本里 62 个低于 0.20。
+    """
+    if cv2 is None or frame is None:
+        return 1.0  # 没法判断时不要误拦
+    h, w = frame.shape[:2]
+    x1, y1, x2, y2 = (float(v) for v in box[:4])
+    bw, bh = max(1.0, x2 - x1), max(1.0, y2 - y1)
+    ix1, iy1 = max(0, int(round(x1 + bw * 0.08))), max(0, int(round(y1 + bh * 0.08)))
+    ix2, iy2 = min(w, int(round(x2 - bw * 0.08))), min(h, int(round(y2 - bh * 0.08)))
+    crop = frame[iy1:iy2, ix1:ix2]
+    if crop.size == 0:
+        return 0.0
+    r = min(1.0, float(max_side) / float(max(1, max(crop.shape[:2]))))
+    if r < 1.0:
+        crop = cv2.resize(crop, (max(1, int(crop.shape[1] * r)), max(1, int(crop.shape[0] * r))),
+                          interpolation=cv2.INTER_AREA)
+    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+    cream = ((hsv[:, :, 2] >= 125) & (hsv[:, :, 1] <= 80)).astype(np.uint8)
+    cream = cv2.morphologyEx(cream, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    n, _lab, stats, _ = cv2.connectedComponentsWithStats(cream, connectivity=8)
+    if n <= 1:
+        return 0.0
+    areas = stats[1:, cv2.CC_STAT_AREA]
+    # 字把牌面切成的几块（比如“北”字横贯牌面）算同一片牌面
+    return float(sum(int(a) for a in areas if a >= 0.2 * areas.max())) / float(cream.size)
+
+
+def _looks_like_tile_face(frame: np.ndarray, box: Sequence[float]) -> bool:
+    """检测框里是否有一大片正面朝上的牌面（见 ``tile_face_fraction``）。"""
+    if cv2 is None or frame is None:
+        return True
+    return tile_face_fraction(frame, box) >= TABLE_FACE_MIN
 
 
 def _looks_like_tile_back(frame: np.ndarray, box: Sequence[float]) -> bool:
