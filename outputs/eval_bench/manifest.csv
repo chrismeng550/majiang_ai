@@ -1,0 +1,321 @@
+﻿filename,t_ms,frame_idx,场景类别,来源,备注
+f0001_0000000ms_normal.jpg,0,0,normal,normal 对照 #1,开局前空桌/普通局面对照
+f0002_0000500ms_normal.jpg,500,15,normal,normal 对照 #2,开局前空桌/普通局面对照
+f0003_0001000ms_normal.jpg,1000,30,normal,normal 对照 #3,开局前空桌/普通局面对照
+f0004_0001028ms_meld.jpg,1028,31,meld,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl t=1.028,副露带同 tile=9筒 ≥3（±1s）
+f0005_0001500ms_normal.jpg,1500,45,normal,normal 对照 #4,开局前空桌/普通局面对照
+f0006_0001568ms_meld.jpg,1568,47,meld,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl t=1.328,副露带同 tile=9筒 ≥3（±1s）；同事件邻近帧(源t=1.328)
+f0007_0001849ms_rot.jpg,1849,55,rot,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 1 t=1.849,非手牌区宽高比=0.740 区域=中间出牌区
+f0008_0001929ms_rot.jpg,1929,58,rot,data/learning/diagnostics/麻将素材1_167665ba3d48_20261219_214947.jsonl line 2 t=1.929,非手牌区宽高比=0.744 区域=中间出牌区
+f0009_0002000ms_normal.jpg,2000,60,normal,normal 对照 #5,开局前空桌/普通局面对照
+f0010_0002314ms_meld.jpg,2314,69,meld,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl t=2.314,副露带同 tile=9筒 ≥3（±1s）
+f0011_0002314ms_rot.jpg,2314,69,rot,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 1 t=2.314,非手牌区宽高比=0.731 区域=中间出牌区
+f0012_0002500ms_normal.jpg,2500,75,normal,normal 对照 #6,开局前空桌/普通局面对照
+f0013_0002562ms_meld.jpg,2562,77,meld,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl t=2.562,副露带同 tile=9筒 ≥3（±1s）
+f0014_0002854ms_meld.jpg,2854,86,meld,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl t=2.614,副露带同 tile=9筒 ≥3（±1s）；同事件邻近帧(源t=2.614)
+f0015_0003000ms_normal.jpg,3000,90,normal,normal 对照 #7,开局前空桌/普通局面对照
+f0016_0003328ms_meld.jpg,3328,100,meld,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl t=3.328,副露带同 tile=9筒 ≥3（±1s）
+f0017_0003328ms_rot.jpg,3328,100,rot,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl line 5 t=3.328,非手牌区宽高比=0.750 区域=中间出牌区
+f0018_0003500ms_normal.jpg,3500,105,normal,normal 对照 #8,开局前空桌/普通局面对照
+f0019_0003850ms_rot.jpg,3850,115,rot,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 1 t=3.85,非手牌区宽高比=0.745 区域=中间出牌区
+f0020_0004000ms_normal.jpg,4000,120,normal,normal 对照 #9,开局前空桌/普通局面对照
+f0021_0004095ms_meld.jpg,4095,123,meld,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl t=4.095,副露带同 tile=9筒 ≥3（±1s）
+f0022_0005000ms_normal.jpg,5000,150,normal,normal 对照 #10,开局前空桌/普通局面对照
+f0023_0005000ms_occ.jpg,5000,150,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 2 t=5.0,raw_dets rejected not_tile_face
+f0024_0005000ms_rot.jpg,5000,150,rot,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 2 t=5.0,非手牌区宽高比=0.740 区域=中间出牌区
+f0025_0006000ms_normal.jpg,6000,180,normal,normal 对照 #11,开局前空桌/普通局面对照
+f0026_0008000ms_normal.jpg,8000,240,normal,normal 对照 #12,开局前空桌/普通局面对照
+f0027_0010000ms_normal.jpg,10000,300,normal,normal 对照 #13,普通局面对照
+f0028_0010747ms_occ.jpg,10747,322,occ,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 10 t=10.747,raw_dets rejected not_tile_face
+f0029_0015000ms_normal.jpg,15000,450,normal,normal 对照 #14,普通局面对照
+f0030_0020000ms_normal.jpg,20000,599,normal,normal 对照 #15,普通局面对照
+f0031_0030000ms_normal.jpg,30000,899,normal,normal 对照 #16,普通局面对照
+f0032_0039404ms_occ.jpg,39404,1181,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 38 t=39.404,raw_dets rejected not_tile_face
+f0033_0040079ms_occ.jpg,40079,1201,occ,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 55 t=40.079,raw_dets rejected not_tile_face
+f0034_0040131ms_occ.jpg,40131,1203,occ,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl line 59 t=40.131,raw_dets rejected not_tile_face
+f0035_0043271ms_occ.jpg,43271,1297,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 42 t=43.271,raw_dets rejected not_tile_face
+f0036_0043340ms_rot.jpg,43340,1299,rot,corrections id=70 t=43.34,5筒 5筒 7万 南风 2筒 8万 5条 白板→5筒 5筒 7万 西风 2筒 8万 5条 白板 (hand)
+f0037_0043340ms_rot.jpg,43340,1299,rot,corrections id=71 t=43.34,南风→西风 (hand_tile)
+f0038_0044552ms_rot.jpg,44552,1335,rot,corrections id=85 t=44.552,5筒 5筒 7万 南风 2筒 8万 5条 白板→5筒 5筒 7万 西风 2筒 8万 5条 白板 (hand)
+f0039_0045000ms_normal.jpg,45000,1349,normal,normal 对照 #17,普通局面对照
+f0040_0047136ms_rot.jpg,47136,1413,rot,corrections id=117 t=47.136,7万 南风 2筒 8万 5条 白板 2万 8万 1筒 2万→7万 西风 2筒 8万 5条 白板 2万 8万 1筒 2万 (hand)
+f0041_0047136ms_rot.jpg,47136,1413,rot,corrections id=118 t=47.136,南风→西风 (hand_tile)
+f0042_0047148ms_rot.jpg,47148,1413,rot,corrections id=94 t=47.148,7万 南风 2筒 8万 5条 白板 2万 8万 1筒 2万→7万 西风 2筒 8万 5条 白板 2万 8万 1筒 2万 (hand)
+f0043_0047148ms_rot.jpg,47148,1413,rot,corrections id=95 t=47.148,南风→西风 (hand_tile)
+f0044_0047333ms_occ.jpg,47333,1419,occ,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 24 t=47.333,raw_dets rejected not_tile_face
+f0045_0047437ms_occ.jpg,47437,1422,occ,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 30 t=47.437,raw_dets rejected tile_back
+f0046_0047486ms_occ.jpg,47486,1423,occ,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 67 t=47.486,raw_dets rejected not_tile_face
+f0047_0047580ms_occ.jpg,47580,1426,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 49 t=47.58,raw_dets rejected tile_back
+f0048_0047965ms_rot.jpg,47965,1438,rot,corrections id=107 t=47.965,7万 南风 2筒 8万 5条 白板 2万 8万 1筒 2万→7万 西风 2筒 8万 5条 白板 2万 8万 1筒 2万 (hand)
+f0049_0047965ms_rot.jpg,47965,1438,rot,corrections id=108 t=47.965,南风→西风 (hand_tile)
+f0050_0048082ms_rot.jpg,48082,1441,rot,corrections id=101 t=48.082,7万 南风 2筒 8万 5条 白板 2万 8万 1筒 2万→7万 西风 2筒 8万 5条 白板 2万 8万 1筒 2万 (hand)
+f0051_0048082ms_rot.jpg,48082,1441,rot,corrections id=102 t=48.082,南风→西风 (hand_tile)
+f0052_0052181ms_occ.jpg,52181,1564,occ,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 74 t=52.181,raw_dets rejected tile_back
+f0053_0052265ms_occ.jpg,52265,1566,occ,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl line 83 t=52.265,raw_dets rejected tile_back
+f0054_0052300ms_occ.jpg,52300,1567,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 56 t=52.3,raw_dets rejected tile_back
+f0055_0052332ms_push.jpg,52332,1568,push,marks id=10 t=52.332,"我 discard 西风 [""西风""]"
+f0056_0052702ms_push.jpg,52702,1579,push,marks id=17 t=52.702,"我 discard 西风 [""西风""]"
+f0057_0054187ms_occ.jpg,54187,1624,occ,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 13 t=54.187,raw_dets rejected tile_back
+f0058_0054903ms_push.jpg,54903,1645,push,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 15 t=55.403,transition=moving t=55.403 offset=-0.5s
+f0059_0055403ms_push.jpg,55403,1660,push,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 15 t=55.403,transition=moving t=55.403 offset=+0.0s
+f0060_0056466ms_occ.jpg,56466,1692,occ,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl line 94 t=56.466,raw_dets rejected not_tile_face
+f0061_0056648ms_occ.jpg,56648,1698,occ,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 45 t=56.648,raw_dets rejected not_tile_face
+f0062_0056875ms_occ.jpg,56875,1705,occ,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 79 t=56.875,raw_dets rejected not_tile_face
+f0063_0056900ms_occ.jpg,56900,1705,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 60 t=56.9,raw_dets rejected not_tile_face
+f0064_0057250ms_occ.jpg,57250,1716,occ,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 84 t=57.25,raw_dets rejected not_tile_face
+f0065_0060000ms_normal.jpg,60000,1798,normal,normal 对照 #18,普通局面对照
+f0066_0060185ms_occ.jpg,60185,1804,occ,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 85 t=60.185,raw_dets rejected not_tile_face
+f0067_0060750ms_occ.jpg,60750,1821,occ,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 20 t=60.75,raw_dets rejected not_tile_face
+f0068_0060750ms_rot.jpg,60750,1821,rot,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 20 t=60.75,非手牌区宽高比=0.664 区域=区域外
+f0069_0060984ms_push.jpg,60984,1828,push,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 22 t=61.484,transition=moving t=61.484 offset=-0.5s
+f0070_0061184ms_meld.jpg,61184,1834,meld,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl t=61.184,副露带同 tile=2条 ≥3（±1s）
+f0071_0061196ms_push.jpg,61196,1834,push,marks id=11 t=61.196,"下家 discard 西风 [""西风""]"
+f0072_0061339ms_occ.jpg,61339,1838,occ,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 94 t=61.339,raw_dets rejected not_tile_face
+f0073_0061724ms_meld.jpg,61724,1850,meld,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl t=61.484,副露带同 tile=2条 ≥3（±1s）；同事件邻近帧(源t=61.484)
+f0074_0061884ms_occ.jpg,61884,1855,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 71 t=61.884,raw_dets rejected tile_back
+f0075_0062833ms_push.jpg,62833,1883,push,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 56 t=63.333,transition=moving t=63.333 offset=-0.5s
+f0076_0063107ms_rot.jpg,63107,1891,rot,data/learning/diagnostics/麻将素材1_167665ba3d48_20261219_214947.jsonl line 81 t=63.107,非手牌区宽高比=0.566 区域=区域外
+f0077_0063245ms_rot.jpg,63245,1895,rot,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl line 109 t=63.245,tile_changed 西风→北风
+f0078_0063499ms_push.jpg,63499,1903,push,marks id=18 t=63.499,"上家 discard 北风 [""北风""]"
+f0079_0064146ms_rot.jpg,64146,1922,rot,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 59 t=64.146,tile_changed 2条→北风
+f0080_0065258ms_rot.jpg,65258,1956,rot,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 99 t=65.258,tile_changed 2条→北风
+f0081_0066182ms_rot.jpg,66182,1983,rot,data/learning/diagnostics/麻将素材1_167665ba3d48_20261219_214947.jsonl line 87 t=66.182,tile_changed 3条→北风
+f0082_0066814ms_push.jpg,66814,2002,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 106 t=67.314,transition=moving t=67.314 offset=-0.5s
+f0083_0066906ms_push.jpg,66906,2005,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 83 t=67.406,transition=moving t=67.406 offset=-0.5s
+f0084_0067041ms_push.jpg,67041,2009,push,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 64 t=67.541,transition=moving t=67.541 offset=-0.5s
+f0085_0067314ms_push.jpg,67314,2017,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 106 t=67.314,transition=moving t=67.314 offset=+0.0s
+f0086_0067406ms_occ.jpg,67406,2020,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 83 t=67.406,raw_dets rejected not_tile_face
+f0087_0067406ms_push.jpg,67406,2020,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 83 t=67.406,transition=moving t=67.406 offset=+0.0s
+f0088_0067432ms_push.jpg,67432,2021,push,data/learning/diagnostics/麻将素材1_167665ba3d48_20261219_214947.jsonl line 90 t=67.932,transition=moving t=67.932 offset=-0.5s
+f0089_0067774ms_occ.jpg,67774,2031,occ,data/learning/diagnostics/麻将素材1_d96090781656_20261219_204444.jsonl line 121 t=67.774,raw_dets rejected not_tile_face
+f0090_0067814ms_push.jpg,67814,2032,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 106 t=67.314,transition=moving t=67.314 offset=+0.5s
+f0091_0067818ms_occ.jpg,67818,2033,occ,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 105 t=67.818,raw_dets rejected not_tile_face
+f0092_0067906ms_push.jpg,67906,2035,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 83 t=67.406,transition=moving t=67.406 offset=+0.5s
+f0093_0067914ms_occ.jpg,67914,2035,occ,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 108 t=67.914,raw_dets rejected not_tile_face
+f0094_0067932ms_push.jpg,67932,2036,push,data/learning/diagnostics/麻将素材1_167665ba3d48_20261219_214947.jsonl line 90 t=67.932,transition=moving t=67.932 offset=+0.0s
+f0095_0068000ms_occ.jpg,68000,2038,occ,data/diagnostics/diag_20261219_225457.jsonl line 1 t=68.0,raw_dets rejected not_tile_face
+f0096_0068000ms_occ.jpg,68000,2038,occ,data/diagnostics/diag_20261219_225610.jsonl line 1 t=68.0,raw_dets rejected not_tile_face
+f0097_0068000ms_occ.jpg,68000,2038,occ,data/diagnostics/diag_20261220_085809.jsonl line 1 t=68.0,raw_dets rejected not_tile_face
+f0098_0068054ms_occ.jpg,68054,2040,occ,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 66 t=68.054,raw_dets rejected not_tile_face
+f0099_0068107ms_occ.jpg,68107,2041,occ,data/learning/diagnostics/麻将素材1_167665ba3d48_20261219_214947.jsonl line 91 t=68.107,raw_dets rejected not_tile_face
+f0100_0068200ms_occ.jpg,68200,2044,occ,data/diagnostics/diag_20261219_215935.jsonl line 1 t=68.2,raw_dets rejected not_tile_face
+f0101_0068300ms_rot.jpg,68300,2047,rot,data/diagnostics/diag_20261219_225610.jsonl line 2 t=68.3,tile_changed 2筒→西风
+f0102_0068300ms_rot.jpg,68300,2047,rot,data/diagnostics/diag_20261220_085809.jsonl line 2 t=68.3,tile_changed 2筒→西风
+f0103_0068432ms_push.jpg,68432,2051,push,data/learning/diagnostics/麻将素材1_167665ba3d48_20261219_214947.jsonl line 90 t=67.932,transition=moving t=67.932 offset=+0.5s
+f0104_0068578ms_occ.jpg,68578,2055,occ,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 33 t=68.578,raw_dets rejected not_tile_face
+f0105_0068727ms_occ.jpg,68727,2060,occ,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 34 t=68.727,raw_dets rejected not_tile_face
+f0106_0068768ms_push.jpg,68768,2061,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 112 t=69.268,transition=moving t=69.268 offset=-0.5s
+f0107_0069000ms_push.jpg,69000,2068,push,data/diagnostics/diag_20261219_225610.jsonl line 4 t=69.5,transition=moved t=69.5 offset=-0.5s
+f0108_0069268ms_push.jpg,69268,2076,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 112 t=69.268,transition=moving t=69.268 offset=+0.0s
+f0109_0069268ms_rot.jpg,69268,2076,rot,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 112 t=69.268,tile_changed 北风→发财
+f0110_0069467ms_rot.jpg,69467,2082,rot,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 110 t=69.467,tile_changed 发财→3筒
+f0111_0069706ms_push.jpg,69706,2089,push,marks id=20 t=69.706,"下家 discard 1条 [""1条""]"
+f0112_0069768ms_push.jpg,69768,2091,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 112 t=69.268,transition=moving t=69.268 offset=+0.5s
+f0113_0070300ms_rot.jpg,70300,2107,rot,data/diagnostics/diag_20261219_194630.jsonl line 2 t=70.3,tile_changed 2万→西风
+f0114_0070300ms_rot.jpg,70300,2107,rot,data/diagnostics/diag_20261219_194742.jsonl line 2 t=70.3,tile_changed 2万→西风
+f0115_0070300ms_rot.jpg,70300,2107,rot,data/diagnostics/diag_20261219_194831.jsonl line 2 t=70.3,tile_changed 2万→西风
+f0116_0070300ms_rot.jpg,70300,2107,rot,data/diagnostics/diag_20261219_203042.jsonl line 2 t=70.3,tile_changed 2万→西风
+f0117_0070300ms_rot.jpg,70300,2107,rot,data/diagnostics/diag_20261219_203428.jsonl line 2 t=70.3,tile_changed 2万→西风
+f0118_0070300ms_rot.jpg,70300,2107,rot,data/diagnostics/diag_20261219_203650.jsonl line 2 t=70.3,tile_changed 2万→西风
+f0119_0070446ms_rot.jpg,70446,2111,rot,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 90 t=70.446,tile_changed 9筒→发财
+f0120_0070450ms_rot.jpg,70450,2111,rot,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 62 t=70.45,tile_changed 2万→北风
+f0121_0070507ms_push.jpg,70507,2113,push,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 63 t=71.007,transition=moving t=71.007 offset=-0.5s
+f0122_0070673ms_push.jpg,70673,2118,push,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 72 t=71.173,transition=moving t=71.173 offset=-0.5s
+f0123_0070843ms_push.jpg,70843,2123,push,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 38 t=71.343,transition=moving t=71.343 offset=-0.5s
+f0124_0070996ms_rot.jpg,70996,2128,rot,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 71 t=70.996,tile_changed 8筒→3筒
+f0125_0071473ms_occ.jpg,71473,2142,occ,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 73 t=71.473,raw_dets rejected not_tile_face
+f0126_0071500ms_push.jpg,71500,2143,push,data/diagnostics/diag_20261219_194742.jsonl line 5 t=72.0,transition=moving t=72.0 offset=-0.5s
+f0127_0071500ms_push.jpg,71500,2143,push,data/diagnostics/diag_20261219_194831.jsonl line 5 t=72.0,transition=moving t=72.0 offset=-0.5s
+f0128_0071500ms_push.jpg,71500,2143,push,data/diagnostics/diag_20261219_203042.jsonl line 5 t=72.0,transition=moving t=72.0 offset=-0.5s
+f0129_0071500ms_push.jpg,71500,2143,push,data/diagnostics/diag_20261219_203650.jsonl line 5 t=72.0,transition=moving t=72.0 offset=-0.5s
+f0130_0071613ms_push.jpg,71613,2146,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 93 t=72.113,transition=moving t=72.113 offset=-0.5s
+f0131_0071643ms_occ.jpg,71643,2147,occ,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 39 t=71.643,raw_dets rejected not_tile_face
+f0132_0071791ms_push.jpg,71791,2152,push,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 115 t=72.291,transition=moving t=72.291 offset=-0.5s
+f0133_0071887ms_push.jpg,71887,2154,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 119 t=72.387,transition=moving t=72.387 offset=-0.5s
+f0134_0072000ms_occ.jpg,72000,2158,occ,data/diagnostics/diag_20261219_194630.jsonl line 4 t=72.0,raw_dets rejected not_tile_face
+f0135_0072000ms_occ.jpg,72000,2158,occ,data/diagnostics/diag_20261219_194742.jsonl line 4 t=72.0,raw_dets rejected not_tile_face
+f0136_0072000ms_occ.jpg,72000,2158,occ,data/diagnostics/diag_20261219_194831.jsonl line 4 t=72.0,raw_dets rejected not_tile_face
+f0137_0072000ms_occ.jpg,72000,2158,occ,data/diagnostics/diag_20261219_203042.jsonl line 4 t=72.0,raw_dets rejected not_tile_face
+f0138_0072000ms_occ.jpg,72000,2158,occ,data/diagnostics/diag_20261219_203428.jsonl line 4 t=72.0,raw_dets rejected not_tile_face
+f0139_0072000ms_occ.jpg,72000,2158,occ,data/diagnostics/diag_20261219_203650.jsonl line 4 t=72.0,raw_dets rejected not_tile_face
+f0140_0072113ms_occ.jpg,72113,2161,occ,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 92 t=72.113,raw_dets rejected not_tile_face
+f0141_0072113ms_push.jpg,72113,2161,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 93 t=72.113,transition=moving t=72.113 offset=+0.0s
+f0142_0072163ms_occ.jpg,72163,2163,occ,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 66 t=72.163,raw_dets rejected not_tile_face
+f0143_0072183ms_push.jpg,72183,2163,push,marks id=19 t=72.183,"我 discard 发财 [""发财""]"
+f0144_0072291ms_occ.jpg,72291,2167,occ,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 115 t=72.291,raw_dets rejected not_tile_face
+f0145_0072387ms_occ.jpg,72387,2169,occ,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 119 t=72.387,raw_dets rejected not_tile_face
+f0146_0072387ms_push.jpg,72387,2169,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 119 t=72.387,transition=moving t=72.387 offset=+0.0s
+f0147_0072450ms_occ.jpg,72450,2171,occ,data/diagnostics/diag_20261219_225610.jsonl line 8 t=72.45,raw_dets rejected not_tile_face
+f0148_0072450ms_rot.jpg,72450,2171,rot,data/diagnostics/diag_20261219_225610.jsonl line 8 t=72.45,tile_changed 北风→南风
+f0149_0072613ms_push.jpg,72613,2176,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 93 t=72.113,transition=moving t=72.113 offset=+0.5s
+f0150_0072783ms_rot.jpg,72783,2181,rot,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 43 t=72.783,tile_changed 3筒→发财
+f0151_0072887ms_push.jpg,72887,2184,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 119 t=72.387,transition=moving t=72.387 offset=+0.5s
+f0152_0073069ms_rot.jpg,73069,2190,rot,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 118 t=73.069,tile_changed 北风→9万
+f0153_0073560ms_crowd.jpg,73560,2205,crowd,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 53 t=73.8,n_targets=8；同事件邻近帧(源t=73.8)
+f0154_0074159ms_crowd.jpg,74159,2223,crowd,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 46 t=74.159,n_targets=8
+f0155_0074210ms_push.jpg,74210,2224,push,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 55 t=74.71,transition=jump t=74.71 offset=-0.5s
+f0156_0074311ms_occ.jpg,74311,2227,occ,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152734.jsonl line 1 t=74.311,raw_dets rejected not_tile_face
+f0157_0074326ms_push.jpg,74326,2228,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 99 t=74.826,transition=moving t=74.826 offset=-0.5s
+f0158_0074409ms_rot.jpg,74409,2230,rot,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 72 t=74.409,tile_changed 3筒→白板
+f0159_0074460ms_push.jpg,74460,2232,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 126 t=74.96,transition=moving t=74.96 offset=-0.5s
+f0160_0074476ms_crowd.jpg,74476,2232,crowd,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 100 t=74.476,n_targets=8
+f0161_0074500ms_push.jpg,74500,2233,push,data/diagnostics/diag_20261219_194831.jsonl line 7 t=74.0,transition=moving t=74.0 offset=+0.5s
+f0162_0074500ms_push.jpg,74500,2233,push,data/diagnostics/diag_20261219_203042.jsonl line 7 t=74.0,transition=moving t=74.0 offset=+0.5s
+f0163_0074611ms_occ.jpg,74611,2236,occ,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152241.jsonl line 80 t=74.611,raw_dets rejected not_tile_face
+f0164_0074660ms_crowd.jpg,74660,2238,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 125 t=74.66,n_targets=8
+f0165_0074660ms_push.jpg,74660,2238,push,marks id=14 t=74.66,"对家 discard 9万 [""9万""]"
+f0166_0074709ms_push.jpg,74709,2239,push,marks id=13 t=74.709,"对家 discard 北风 [""北风""]"
+f0167_0074758ms_crowd.jpg,74758,2240,crowd,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 56 t=74.518,n_targets=8；同事件邻近帧(源t=74.518)
+f0168_0074759ms_occ.jpg,74759,2241,occ,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 48 t=74.759,raw_dets rejected not_tile_face
+f0169_0074800ms_occ.jpg,74800,2242,occ,data/diagnostics/diag_20261219_214736.jsonl line 1 t=74.8,raw_dets rejected not_tile_face
+f0170_0074800ms_occ.jpg,74800,2242,occ,data/diagnostics/diag_20261219_225650.jsonl line 1 t=74.8,raw_dets rejected not_tile_face
+f0171_0074826ms_push.jpg,74826,2243,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 99 t=74.826,transition=moving t=74.826 offset=+0.0s
+f0172_0074835ms_crowd.jpg,74835,2243,crowd,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 121 t=74.835,n_targets=8
+f0173_0074835ms_push.jpg,74835,2243,push,marks id=12 t=74.835,"我 discard 白板 [""白板""]"
+f0174_0074911ms_rot.jpg,74911,2245,rot,data/learning/diagnostics/麻将素材1_37606cfd318e_20261220_152734.jsonl line 3 t=74.911,tile_changed 1条→白板
+f0175_0074960ms_push.jpg,74960,2247,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 126 t=74.96,transition=moving t=74.96 offset=+0.0s
+f0176_0074960ms_rot.jpg,74960,2247,rot,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 126 t=74.96,tile_changed 红中→6万
+f0177_0075326ms_push.jpg,75326,2258,push,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 99 t=74.826,transition=moving t=74.826 offset=+0.5s
+f0178_0075460ms_push.jpg,75460,2262,push,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 126 t=74.96,transition=moving t=74.96 offset=+0.5s
+f0179_0075811ms_crowd.jpg,75811,2272,crowd,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 103 t=75.811,n_targets=8
+f0180_0076000ms_crowd.jpg,76000,2278,crowd,data/diagnostics/diag_20261219_203650.jsonl line 8 t=76.0,n_targets=8
+f0181_0076000ms_rot.jpg,76000,2278,rot,data/diagnostics/diag_20261219_203650.jsonl line 8 t=76.0,非手牌区宽高比=0.738 区域=区域外
+f0182_0076187ms_crowd.jpg,76187,2283,crowd,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 123 t=76.187,n_targets=8
+f0183_0076187ms_rot.jpg,76187,2283,rot,data/learning/diagnostics/麻将素材1_cda17f5394b0_20261219_201047.jsonl line 123 t=76.187,非手牌区宽高比=0.669 区域=区域外
+f0184_0076260ms_crowd.jpg,76260,2286,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 128 t=76.26,n_targets=8
+f0185_0077300ms_push.jpg,77300,2317,push,data/diagnostics/diag_20261219_225650.jsonl line 3 t=77.8,transition=moving t=77.8 offset=-0.5s
+f0186_0077800ms_rot.jpg,77800,2332,rot,data/diagnostics/diag_20261219_225650.jsonl line 3 t=77.8,tile_changed 4筒→白板
+f0187_0079000ms_crowd.jpg,79000,2368,crowd,data/diagnostics/diag_20261219_194742.jsonl line 9 t=79.0,n_targets=11
+f0188_0079000ms_meld.jpg,79000,2368,meld,data/diagnostics/diag_20261219_194742.jsonl t=79.0,副露带同 tile=白板 ≥3（±1s）
+f0189_0079100ms_push.jpg,79100,2371,push,data/diagnostics/diag_20261219_194742.jsonl line 11 t=79.6,transition=moving t=79.6 offset=-0.5s
+f0190_0079132ms_meld.jpg,79132,2372,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=79.372,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=79.372)
+f0191_0079134ms_meld.jpg,79134,2372,meld,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl t=79.134,副露带同 tile=白板 ≥3（±1s）
+f0192_0079300ms_rot.jpg,79300,2377,rot,data/diagnostics/diag_20261219_194742.jsonl line 10 t=79.3,tile_changed 2万→4筒
+f0193_0079353ms_crowd.jpg,79353,2378,crowd,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 52 t=79.593,n_targets=11；同事件邻近帧(源t=79.593)
+f0194_0079353ms_meld.jpg,79353,2378,meld,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl t=79.593,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=79.593)
+f0195_0079372ms_crowd.jpg,79372,2379,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 134 t=79.372,n_targets=10
+f0196_0079372ms_meld.jpg,79372,2379,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=79.372,副露带同 tile=白板 ≥3（±1s）
+f0197_0079434ms_rot.jpg,79434,2381,rot,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 84 t=79.434,非手牌区宽高比=0.413 区域=区域外
+f0198_0079526ms_occ.jpg,79526,2383,occ,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 50 t=79.526,raw_dets rejected not_tile_face
+f0199_0079540ms_meld.jpg,79540,2384,meld,data/diagnostics/diag_20261219_194742.jsonl t=79.3,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=79.3)
+f0200_0079593ms_rot.jpg,79593,2385,rot,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 52 t=79.593,非手牌区宽高比=0.523 区域=区域外
+f0201_0079612ms_meld.jpg,79612,2386,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=79.372,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=79.372)
+f0202_0079861ms_meld.jpg,79861,2393,meld,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl t=80.101,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=80.101)
+f0203_0079912ms_crowd.jpg,79912,2395,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 135 t=79.672,n_targets=10；同事件邻近帧(源t=79.672)
+f0204_0079912ms_meld.jpg,79912,2395,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=79.672,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=79.672)
+f0205_0079943ms_crowd.jpg,79943,2396,crowd,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 51 t=79.943,n_targets=8
+f0206_0079943ms_meld.jpg,79943,2396,meld,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl t=79.943,副露带同 tile=白板 ≥3（±1s）
+f0207_0080000ms_crowd.jpg,80000,2398,crowd,data/diagnostics/diag_20261219_194630.jsonl line 10 t=80.0,n_targets=9
+f0208_0080000ms_crowd.jpg,80000,2398,crowd,data/diagnostics/diag_20261219_203428.jsonl line 10 t=80.0,n_targets=9
+f0209_0080000ms_rot.jpg,80000,2398,rot,data/diagnostics/diag_20261219_203428.jsonl line 10 t=80.0,tile_changed 白板→4筒
+f0210_0080212ms_meld.jpg,80212,2404,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=79.972,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=79.972)
+f0211_0080301ms_push.jpg,80301,2407,push,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 60 t=80.801,transition=moving t=80.801 offset=-0.5s
+f0212_0080451ms_crowd.jpg,80451,2411,crowd,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl line 58 t=80.451,n_targets=8
+f0213_0080451ms_meld.jpg,80451,2411,meld,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl t=80.451,副露带同 tile=白板 ≥3（±1s）
+f0214_0080572ms_crowd.jpg,80572,2415,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 137 t=80.572,n_targets=10
+f0215_0080572ms_meld.jpg,80572,2415,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=80.572,副露带同 tile=白板 ≥3（±1s）
+f0216_0080750ms_crowd.jpg,80750,2420,crowd,data/diagnostics/diag_20261219_225650.jsonl line 5 t=80.75,n_targets=10
+f0217_0080812ms_meld.jpg,80812,2422,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=80.572,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=80.572)
+f0218_0080886ms_crowd.jpg,80886,2424,crowd,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl line 60 t=80.886,n_targets=10
+f0219_0080886ms_meld.jpg,80886,2424,meld,data/learning/diagnostics/麻将素材1_2996229bc08b_20261220_170157.jsonl t=80.886,副露带同 tile=白板 ≥3（±1s）
+f0220_0081000ms_meld.jpg,81000,2428,meld,data/diagnostics/diag_20261219_194742.jsonl t=81.0,副露带同 tile=白板 ≥3（±1s）
+f0221_0081041ms_meld.jpg,81041,2429,meld,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl t=80.801,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=80.801)
+f0222_0081112ms_crowd.jpg,81112,2431,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 138 t=80.872,n_targets=10；同事件邻近帧(源t=80.872)
+f0223_0081112ms_meld.jpg,81112,2431,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=80.872,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=80.872)
+f0224_0081172ms_crowd.jpg,81172,2433,crowd,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_200200.jsonl line 2 t=81.412,n_targets=8；同事件邻近帧(源t=81.412)
+f0225_0081172ms_meld.jpg,81172,2433,meld,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_200200.jsonl t=81.412,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=81.412)
+f0226_0081345ms_crowd.jpg,81345,2438,crowd,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 105 t=81.345,n_targets=8
+f0227_0081351ms_meld.jpg,81351,2438,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=81.351,副露带同 tile=白板 ≥3（±1s）
+f0228_0081553ms_meld.jpg,81553,2444,meld,data/learning/diagnostics/麻将素材1_dc80071b47cc_20261219_212335.jsonl t=81.433,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=81.433)
+f0229_0081591ms_meld.jpg,81591,2445,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=81.351,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=81.351)
+f0230_0081762ms_crowd.jpg,81762,2450,crowd,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_200200.jsonl line 1 t=81.762,n_targets=9
+f0231_0081762ms_meld.jpg,81762,2450,meld,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_200200.jsonl t=81.762,副露带同 tile=白板 ≥3（±1s）
+f0232_0081762ms_push.jpg,81762,2450,push,marks id=21 t=81.762,"我 discard 白板 [""白板""]"
+f0233_0081878ms_meld.jpg,81878,2454,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=82.118,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=82.118)
+f0234_0081882ms_crowd.jpg,81882,2454,crowd,data/learning/diagnostics/麻将素材1_1b8e490d6d87_20261220_185200.jsonl line 106 t=81.762,n_targets=9；同事件邻近帧(源t=81.762)
+f0235_0082000ms_crowd.jpg,82000,2458,crowd,data/diagnostics/diag_20261219_203042.jsonl line 12 t=82.0,n_targets=10
+f0236_0082000ms_crowd.jpg,82000,2458,crowd,data/diagnostics/diag_20261219_203650.jsonl line 12 t=82.0,n_targets=10
+f0237_0082000ms_meld.jpg,82000,2458,meld,data/diagnostics/diag_20261219_203428.jsonl t=82.0,副露带同 tile=白板 ≥3（±1s）
+f0238_0082000ms_rot.jpg,82000,2458,rot,data/diagnostics/diag_20261219_203042.jsonl line 12 t=82.0,tile_changed 北风→9万
+f0239_0082118ms_crowd.jpg,82118,2461,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 140 t=82.118,n_targets=10
+f0240_0082118ms_meld.jpg,82118,2461,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=82.118,副露带同 tile=白板 ≥3（±1s）
+f0241_0082358ms_meld.jpg,82358,2468,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=82.118,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=82.118)
+f0242_0082662ms_meld.jpg,82662,2477,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=82.902,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=82.902)
+f0243_0082902ms_crowd.jpg,82902,2485,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 142 t=82.902,n_targets=13
+f0244_0082902ms_meld.jpg,82902,2485,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=82.902,副露带同 tile=白板 ≥3（±1s）
+f0245_0082902ms_push.jpg,82902,2485,push,marks id=15 t=82.902,"上家 discard 红中 [""红中""]"
+f0246_0083000ms_crowd.jpg,83000,2488,crowd,data/diagnostics/diag_20261219_194742.jsonl line 13 t=83.0,n_targets=8
+f0247_0083142ms_meld.jpg,83142,2492,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=82.902,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=82.902)
+f0248_0083338ms_rot.jpg,83338,2498,rot,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 143 t=83.338,非手牌区宽高比=0.749 区域=上家_副露带
+f0249_0083458ms_crowd.jpg,83458,2501,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 143 t=83.338,n_targets=10；同事件邻近帧(源t=83.338)
+f0250_0083458ms_meld.jpg,83458,2501,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=83.338,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=83.338)
+f0251_0083758ms_meld.jpg,83758,2510,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=83.638,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=83.638)
+f0252_0084000ms_crowd.jpg,84000,2517,crowd,data/diagnostics/diag_20261219_194630.jsonl line 12 t=84.0,n_targets=9
+f0253_0084000ms_crowd.jpg,84000,2517,crowd,data/diagnostics/diag_20261219_203428.jsonl line 13 t=84.0,n_targets=10
+f0254_0084000ms_rot.jpg,84000,2517,rot,data/diagnostics/diag_20261219_203428.jsonl line 13 t=84.0,tile_changed 北风→9万
+f0255_0084058ms_crowd.jpg,84058,2519,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 145 t=83.938,n_targets=11；同事件邻近帧(源t=83.938)
+f0256_0084058ms_meld.jpg,84058,2519,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=83.938,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=83.938)
+f0257_0085049ms_meld.jpg,85049,2549,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=85.289,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=85.289)
+f0258_0085289ms_crowd.jpg,85289,2556,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 146 t=85.289,n_targets=11
+f0259_0085289ms_meld.jpg,85289,2556,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=85.289,副露带同 tile=白板 ≥3（±1s）
+f0260_0085529ms_meld.jpg,85529,2563,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=85.289,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=85.289)
+f0261_0086080ms_crowd.jpg,86080,2580,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 149 t=86.08,n_targets=11
+f0262_0086080ms_meld.jpg,86080,2580,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=86.08,副露带同 tile=白板 ≥3（±1s）
+f0263_0086620ms_crowd.jpg,86620,2596,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 150 t=86.38,n_targets=9；同事件邻近帧(源t=86.38)
+f0264_0086620ms_meld.jpg,86620,2596,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=86.38,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=86.38)
+f0265_0087247ms_crowd.jpg,87247,2615,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 152 t=87.247,n_targets=9
+f0266_0088037ms_meld.jpg,88037,2638,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=88.037,副露带同 tile=2筒 ≥3（±1s）
+f0267_0088337ms_crowd.jpg,88337,2647,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 156 t=88.337,n_targets=10
+f0268_0088577ms_meld.jpg,88577,2655,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=88.337,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=88.337)
+f0269_0089221ms_crowd.jpg,89221,2674,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 158 t=89.221,n_targets=10
+f0270_0089221ms_meld.jpg,89221,2674,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=89.221,副露带同 tile=白板 ≥3（±1s）
+f0271_0089221ms_push.jpg,89221,2674,push,marks id=16 t=89.221,"我 discard 白板 [""白板""]"
+f0272_0089221ms_rot.jpg,89221,2674,rot,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 158 t=89.221,tile_changed 4条→4筒
+f0273_0089761ms_crowd.jpg,89761,2690,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 159 t=89.521,n_targets=11；同事件邻近帧(源t=89.521)
+f0274_0089761ms_meld.jpg,89761,2690,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=89.521,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=89.521)
+f0275_0090000ms_crowd.jpg,90000,2697,crowd,data/diagnostics/diag_20261219_194757.jsonl line 1 t=90.0,n_targets=11
+f0276_0090000ms_crowd.jpg,90000,2697,crowd,data/diagnostics/diag_20261219_194844.jsonl line 1 t=90.0,n_targets=11
+f0277_0090000ms_meld.jpg,90000,2697,meld,data/diagnostics/diag_20261219_194757.jsonl t=90.0,副露带同 tile=白板 ≥3（±1s）
+f0278_0090000ms_meld.jpg,90000,2697,meld,data/diagnostics/diag_20261219_194844.jsonl t=90.0,副露带同 tile=白板 ≥3（±1s）
+f0279_0090264ms_crowd.jpg,90264,2705,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 161 t=90.024,n_targets=11；同事件邻近帧(源t=90.024)
+f0280_0090264ms_meld.jpg,90264,2705,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=90.024,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=90.024)
+f0281_0090300ms_rot.jpg,90300,2706,rot,data/diagnostics/diag_20261219_194757.jsonl line 2 t=90.3,tile_changed 9万→6万
+f0282_0090300ms_rot.jpg,90300,2706,rot,data/diagnostics/diag_20261219_194844.jsonl line 2 t=90.3,tile_changed 9万→6万
+f0283_0090540ms_meld.jpg,90540,2713,meld,data/diagnostics/diag_20261219_194757.jsonl t=90.3,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=90.3)
+f0284_0090540ms_meld.jpg,90540,2713,meld,data/diagnostics/diag_20261219_194844.jsonl t=90.3,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=90.3)
+f0285_0090864ms_crowd.jpg,90864,2723,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 163 t=90.624,n_targets=10；同事件邻近帧(源t=90.624)
+f0286_0090864ms_meld.jpg,90864,2723,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=90.624,副露带同 tile=白板 ≥3（±1s）；同事件邻近帧(源t=90.624)
+f0287_0091608ms_crowd.jpg,91608,2745,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 164 t=91.608,n_targets=13
+f0288_0091608ms_meld.jpg,91608,2745,meld,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl t=91.608,副露带同 tile=白板 ≥3（±1s）
+f0289_0092000ms_occ.jpg,92000,2757,occ,data/diagnostics/diag_20261219_194757.jsonl line 4 t=92.0,raw_dets rejected not_tile_face
+f0290_0092000ms_occ.jpg,92000,2757,occ,data/diagnostics/diag_20261219_194844.jsonl line 4 t=92.0,raw_dets rejected not_tile_face
+f0291_0092148ms_crowd.jpg,92148,2762,crowd,data/learning/diagnostics/麻将素材1_04cc5d59d739_20261220_140244.jsonl line 165 t=91.908,n_targets=9；同事件邻近帧(源t=91.908)
+f0292_0094000ms_crowd.jpg,94000,2817,crowd,data/diagnostics/diag_20261219_194757.jsonl line 6 t=94.0,n_targets=10
+f0293_0094000ms_crowd.jpg,94000,2817,crowd,data/diagnostics/diag_20261219_194844.jsonl line 6 t=94.0,n_targets=10
+f0294_0094800ms_push.jpg,94800,2841,push,data/diagnostics/diag_20261219_194844.jsonl line 8 t=95.3,transition=moving t=95.3 offset=-0.5s
+f0295_0095000ms_meld.jpg,95000,2847,meld,data/diagnostics/diag_20261219_194844.jsonl t=95.0,副露带同 tile=白板 ≥3（±1s）
+f0296_0095300ms_rot.jpg,95300,2856,rot,data/diagnostics/diag_20261219_194844.jsonl line 8 t=95.3,tile_changed 6条→8条
+f0297_0095540ms_meld.jpg,95540,2863,meld,data/diagnostics/diag_20261219_194844.jsonl t=95.3,副露带同 tile=2万 ≥3（±1s）；同事件邻近帧(源t=95.3)
+f0298_0096000ms_occ.jpg,96000,2877,occ,data/diagnostics/diag_20261219_194757.jsonl line 7 t=96.0,raw_dets rejected not_tile_face
+f0299_0097000ms_crowd.jpg,97000,2907,crowd,data/diagnostics/diag_20261219_194844.jsonl line 10 t=97.0,n_targets=11
+f0300_0098000ms_crowd.jpg,98000,2937,crowd,data/diagnostics/diag_20261219_194757.jsonl line 9 t=98.0,n_targets=8
+f0301_0098500ms_push.jpg,98500,2952,push,data/diagnostics/diag_20261219_194844.jsonl line 12 t=99.0,transition=jump t=99.0 offset=-0.5s
+f0302_0120000ms_normal.jpg,120000,3596,normal,normal 对照 #19,普通局面对照
+f0303_0180000ms_normal.jpg,180000,5395,normal,normal 对照 #20,普通局面对照
+f0304_0300000ms_crowd.jpg,300000,8991,crowd,data/diagnostics/diag_20261219_194809.jsonl line 1 t=300.0,n_targets=12
+f0305_0300000ms_crowd.jpg,300000,8991,crowd,data/diagnostics/diag_20261219_194859.jsonl line 1 t=300.0,n_targets=12
+f0306_0300100ms_push.jpg,300100,8994,push,data/diagnostics/diag_20261219_194809.jsonl line 3 t=300.6,transition=moved t=300.6 offset=-0.5s
+f0307_0300100ms_push.jpg,300100,8994,push,data/diagnostics/diag_20261219_194859.jsonl line 3 t=300.6,transition=moved t=300.6 offset=-0.5s
+f0308_0300300ms_rot.jpg,300300,9000,rot,data/diagnostics/diag_20261219_194809.jsonl line 2 t=300.3,tile_changed 9万→7筒
+f0309_0300300ms_rot.jpg,300300,9000,rot,data/diagnostics/diag_20261219_194859.jsonl line 2 t=300.3,tile_changed 9万→7筒
+f0310_0304000ms_crowd.jpg,304000,9111,crowd,data/diagnostics/diag_20261219_194809.jsonl line 5 t=304.0,n_targets=10
+f0311_0304000ms_crowd.jpg,304000,9111,crowd,data/diagnostics/diag_20261219_194859.jsonl line 5 t=304.0,n_targets=10
+f0312_0304000ms_occ.jpg,304000,9111,occ,data/diagnostics/diag_20261219_194809.jsonl line 5 t=304.0,raw_dets rejected not_tile_face
+f0313_0304000ms_occ.jpg,304000,9111,occ,data/diagnostics/diag_20261219_194859.jsonl line 5 t=304.0,raw_dets rejected not_tile_face
+f0314_0304000ms_rot.jpg,304000,9111,rot,data/diagnostics/diag_20261219_194859.jsonl line 6 t=304.0,tile_changed 9筒→5万
+f0315_0308000ms_crowd.jpg,308000,9231,crowd,data/diagnostics/diag_20261219_194809.jsonl line 7 t=308.0,n_targets=9
+f0316_0308000ms_crowd.jpg,308000,9231,crowd,data/diagnostics/diag_20261219_194859.jsonl line 10 t=308.0,n_targets=10
+f0317_0308000ms_occ.jpg,308000,9231,occ,data/diagnostics/diag_20261219_194859.jsonl line 9 t=308.0,raw_dets rejected not_tile_face
+f0318_0308000ms_rot.jpg,308000,9231,rot,data/diagnostics/diag_20261219_194859.jsonl line 10 t=308.0,tile_changed 5万→6万
+f0319_0311000ms_crowd.jpg,311000,9321,crowd,data/diagnostics/diag_20261219_194859.jsonl line 12 t=311.0,n_targets=16
+f0320_0311950ms_crowd.jpg,311950,9349,crowd,data/diagnostics/diag_20261219_194809.jsonl line 9 t=311.95,n_targets=9

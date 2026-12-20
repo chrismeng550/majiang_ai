@@ -38,3 +38,8 @@ docs/识别诊断报告_2026-12-19.md
 
 # 评测/标注归档（含暂存模型与证据图）只留本地，不进入 Git
 evaluation_archive/
+
+# 评测帧与中间产物不入库（体积大；可用 manifest + 视频重抽）
+outputs/eval_bench/frames/
+outputs/*/frames/
+outputs/*/probe/

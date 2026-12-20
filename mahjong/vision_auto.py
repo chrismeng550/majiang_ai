@@ -16,16 +16,19 @@
    首轮每簇用各候选框各裁 1 张（等比补边、上下扩 4%）送分类器、概率取平均；
    首轮置信度低于 ``HAND_TTA_CONF`` 的牌再用最高置信度框做 3 种裁剪 × 水平翻转共 6 张融合，
    平均概率最大的类即牌名（低于 ``HAND_CLS_MIN`` 时回退到检测模型牌名）。
-3. 桌面可见牌：低阈值候选 → 非牌面过滤（面积上限 ``TABLE_MAX_AREA_FRAC``、绿色牌背、
-   必须有大片连通的米白牌面 ``TABLE_FACE_MIN``、不在本家手牌横带内）→ NMS 去重 → 牌名复核
-   （检测置信度 >= ``TABLE_TRUST_CONF`` 直接采用；否则 0° 单张分类，>= ``TABLE_CLS_ACCEPT`` 采用；
-   仍不确定的取检测置信度最低的至多 ``TABLE_TTA_MAX_ROWS`` 张补 90°/180°/270° 复核）
+3. 桌面可见牌：整帧低阈值候选 + 中央牌堆区域局部放大候选 → 非牌面过滤（面积上限
+   ``TABLE_MAX_AREA_FRAC``、绿色牌背、必须有大片连通的米白牌面 ``TABLE_FACE_MIN``、
+   不在本家手牌横带内）→ 去重（IoU / 中心落入对方框 / 同牌名近中心）→ 牌名复核
+   （每个框按 stretch 拉伸裁剪做 0°/90°/180°/270° 四方向分类并投票；高置信度检测标签只在
+   四方向一致且置信度 >= ``TABLE_CLS_STRONG`` 时才被改判）
    → 按画面区域粗分“我/下家/对家/上家”（只是猜测；“谁打的”由 ``table_memory`` 按轮转规则判定）。
 
 能力与边界
 ----------
 - 本家手牌（画面下方、正面朝向镜头）：可见时给出逐张牌名，支持副露后的 7/10/11 张等形态；
 - 桌面可见牌：给出正面可见的牌（含倾斜牌），被手/牌墙完全遮挡的牌仍会漏检；
+  挤在一起/斜放的牌仍可能认错牌名或漏检（2026-12-20 加入局部放大检测 + stretch 四方向投票后，
+  真实帧上可检出的桌面牌与牌名正确率明显改善，但尚未做固定评测集的整体准确率评测）；
 - 不做动作/回合追踪，“谁打出的”仍只是按画面坐标粗分，不是逐张出牌记录；
   暗牌推断在 ``hand_analysis`` 中按未见牌池做概率估计。
 """
@@ -35,6 +38,7 @@ import contextlib
 import io
 import sys
 import threading
+from collections import Counter
 from pathlib import Path
 from typing import Any, Iterator, Mapping, Optional, Sequence
 
@@ -59,10 +63,12 @@ HAND_MIN_CONF = 0.20          # 手牌候选框最低检测置信度
 HAND_TTA_CONF = 0.30          # 手牌首轮分类置信度低于该值时，追加翻转/多裁剪融合
 HAND_CLS_MIN = 0.05           # 手牌分类置信度低于该值时回退到检测模型牌名（兜底）
 TABLE_MIN_CONF = 0.25         # 桌面牌最低检测置信度
-TABLE_TRUST_CONF = 0.65       # 桌面牌检测置信度达到该值时直接采用检测模型牌名（省一次分类）
-TABLE_CLS_ACCEPT = 0.50       # 桌面牌 0° 分类置信度达到该值时直接采用
-TABLE_CLS_MIN = 0.35          # 桌面牌四方向复核后采用分类器牌名的最低置信度
-TABLE_TTA_MAX_ROWS = 10       # 每帧最多对多少张“不确定”桌面牌做三方向旋转复核（控制耗时）
+TABLE_TRUST_CONF = 0.65       # 桌面牌检测置信度达到该值视为高置信度检测标签（只在四方向强一致时才改判）
+TABLE_CLS_ACCEPT = 0.55       # 2/4 方向一致时采用分类器牌名所需的最低最高置信度
+TABLE_CLS_MIN = 0.30          # 3/4 及以上方向一致时采用分类器牌名所需的最低最高置信度
+TABLE_CLS_STRONG = 0.80       # 覆盖高置信度检测标签所需的四方向一致置信度（实测 9万 0.97 可纠正 5万 0.69）
+TABLE_CLS_ROTATIONS = (0, 90, 180, 270)   # 桌面牌分类复核的四个方向
+TABLE_ROI = (0.27, 0.20, 0.80, 0.58)      # 桌面牌局部放大检测区域（画面比例 x1, y1, x2, y2）
 TABLE_NMS_IOU = 0.45          # 桌面牌去重 IoU 阈值
 TABLE_MAX_AREA_FRAC = 0.012   # 桌面牌检测框面积上限（占整幅画面）：一张牌不可能这么大，超出的是骰子盘/整段牌墙
 TABLE_FACE_MIN = 0.20         # 框内“连通的米白牌面”至少占多少比例：牌面必有大片浅色底，骰子盘/空桌垫/手没有
@@ -78,7 +84,6 @@ HAND_SPLIT_MIN = 0.35          # 拆开后每个子框分类置信度至少达�
 HAND_GAP_MIN_RATIO = 1.60      # 相邻中心距超过正常间距的 1.6 倍 → 中间可能漏了一张
 HAND_GAP_MAX_RATIO = 2.60      # 超过 2.6 倍说明不是单纯少一张，不补
 HAND_GAP_MIN = 0.45            # 缺口补漏的分类置信度门槛（宁缺毋滥）
-TABLE_TTA_ROTATIONS = (90, 180, 270)      # 桌面牌不确定时的补充复核方向（0° 首轮已算）
 
 _YOLO_NAMES: list[str] = []
 for _r in range(1, 8):
@@ -543,14 +548,18 @@ class GlassesVision:
 
     @staticmethod
     def _table_crop_tensors(
-        frame: np.ndarray, row: Mapping[str, Any], rotations: Sequence[int] = (0,)
+        frame: np.ndarray, row: Mapping[str, Any], rotations: Sequence[int] = TABLE_CLS_ROTATIONS
     ) -> list[np.ndarray]:
-        """桌面牌裁剪：等比补边、上下扩 8%，可按旋转角度裁多张。"""
+        """桌面牌裁剪：收紧左右 6%、上下不补边，直接拉伸成正方形（stretch），按旋转角度裁多张。
+
+        桌面牌框多为横长条（约 2:1）。实测 letterbox（等比缩到 224 后上下补灰边）会让牌面只占
+        中间一条，分类器在真实牌堆上几乎全错（1条→9万、红中→白板）；stretch 后同一批牌框能稳定认对。
+        """
         tensors: list[np.ndarray] = []
         for rot in rotations:
-            crop = _crop_region(frame, row["box"], trim_x=0.0, pad_y=0.08, rot_k=int(rot) // 90)
+            crop = _crop_region(frame, row["box"], trim_x=0.06, pad_y=0.0, rot_k=int(rot) // 90)
             if crop is not None:
-                tensors.append(_to_cls_tensor(crop, mode="letter"))
+                tensors.append(_to_cls_tensor(crop, mode="stretch"))
         return tensors
 
     # ------------------------------------------------------------------ 对外接口
@@ -646,13 +655,42 @@ class GlassesVision:
         hand_rows.sort(key=lambda r: r["box"][0])
         hand_tiles = [r["tile"] for r in hand_rows]
 
-        # 2) 桌面可见牌（手牌区域之外）：低阈值候选 → 非牌面过滤 → NMS → 分类复核
+        # 2) 桌面可见牌（手牌区域之外）：整帧候选 + 中央区域局部放大候选 → 非牌面过滤 → 去重 → 分类复核
         table_rows: list[dict[str, Any]] = []
         rejected = {"oversize": 0, "back": 0, "face": 0, "hand": 0}
         debug_dets: dict[int, dict[str, str]] = {}   # 仅诊断模式：det_id → 处理结果
         # 本家手牌在画面里实际占的横带：手拿高/拿低时界线上移，手牌会被当成桌面牌
         hand_band = _hand_band(hand_rows)
-        for det_i, d in enumerate(dets):
+        # 桌面牌候选：整帧检测 + 中央牌堆区域的局部放大检测。
+        # 整帧检测输入被缩到 640 宽，牌堆里每张牌只剩 ~35×20 像素，斜着挤在一起的牌经常被框成
+        # 两三张一张的大框或直接漏检；把中央区域裁出来放大再检测一次，同样的模型能多检出 1 倍以上
+        # 的单张框。局部检测只在真实模型加载后、且不是 fast 模式时做（fast 模式优先保证画面新鲜）。
+        table_dets: list[dict[str, Any]] = []
+        for i, d in enumerate(dets):
+            dd = dict(d)
+            dd["_det_id"] = i
+            dd["_roi"] = False
+            table_dets.append(dd)
+        if not fast and getattr(self, "_detector", None) is not None:
+            roi = _table_roi_box(w, h, hand_band)
+            if roi is not None:
+                rx1, ry1, rx2, ry2 = roi
+                with self._lock:
+                    roi_dets = self._detect(frame[ry1:ry2, rx1:rx2])
+                next_id = len(table_dets)
+                for d in roi_dets:
+                    bx = d["box"]
+                    table_dets.append({
+                        "tile": d["tile"],
+                        "raw_name": d.get("raw_name", ""),
+                        "conf": float(d["conf"]),
+                        "box": [bx[0] + rx1, bx[1] + ry1, bx[2] + rx1, bx[3] + ry1],
+                        "_det_id": next_id,
+                        "_roi": True,
+                    })
+                    next_id += 1
+        for d in table_dets:
+            det_i = int(d["_det_id"])
             x1, y1, x2, y2 = d["box"]
             bw, bh = x2 - x1, y2 - y1
             cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
@@ -702,6 +740,7 @@ class GlassesVision:
                 "det_id": det_i,
                 "det_conf": round(float(d["conf"]), 3),
                 "det_tile": str(d["tile"]),
+                "roi": bool(d.get("_roi")),
             })
         table_rows = _dedupe_rows(table_rows, TABLE_NMS_IOU)
         if not fast or debug:
@@ -726,7 +765,8 @@ class GlassesVision:
         det_diag: list[dict[str, Any]] = []
         if debug:
             by_det = {r.get("det_id"): r for r in table_rows}
-            for det_i, d in enumerate(dets):
+            for d in table_dets:
+                det_i = int(d["_det_id"])
                 info = debug_dets.get(det_i) or {"status": "rejected", "reject_reason": "filtered"}
                 row = by_det.get(det_i)
                 det_diag.append({
@@ -742,6 +782,7 @@ class GlassesVision:
                     "class_conf": row.get("cls_conf") if row else None,
                     "class_tile": row.get("cls_tile", "") if row else "",
                     "zone": row.get("zone", "") if row else "",
+                    "roi": bool(d.get("_roi")),
                 })
 
         hand_conf = (
@@ -881,87 +922,90 @@ class GlassesVision:
     ) -> None:
         """桌面牌牌名复核（原地修改 ``rows``）。
 
-        - 检测置信度 >= ``TABLE_TRUST_CONF``：直接采用检测模型牌名（实测倾斜牌上高置信度标签可靠）；
-        - 其余先做一次 0° 分类，置信度 >= ``TABLE_CLS_ACCEPT`` 直接采用；
-        - 仍不确定的按检测置信度从低到高取前 ``TABLE_TTA_MAX_ROWS`` 张，补 90°/180°/270° 三个方向复核
-          （复用 0° 概率），最高置信度 >= ``TABLE_CLS_MIN`` 才采用，否则保留检测模型牌名。
+        每个框按 stretch 拉伸裁剪（收紧左右 6%）做 0°/90°/180°/270° 四个方向的分类，按方向投票：
+        - 至少 3 个方向一致且最高置信度 >= ``TABLE_CLS_MIN`` → 采用该牌名；
+        - 2 个方向一致且最高置信度 >= ``TABLE_CLS_ACCEPT`` → 采用该牌名；
+        - 高置信度检测标签（det_conf >= ``TABLE_TRUST_CONF``）只在四方向一致且置信度
+          >= ``TABLE_CLS_STRONG`` 时才改判（避免分类器低置信度猜测覆盖可靠的检测标签）；
+        - 其余保留检测模型牌名/置信度。
 
-        ``debug=True``（识别诊断）：所有行都跑 0° 分类并记录 ``class_top3`` / ``cls_conf``（不改变
-        “信任检测标签”的结果）；``classify_only=True`` 时只记录分类结果、绝不改写牌名/置信度。
+        ``debug=True``（识别诊断）：记录 ``class_top3`` / ``cls_conf``；高置信度检测标签不改判。
+        ``classify_only=True``：只记录分类结果，绝不改写牌名/置信度。
         """
-        if debug:
-            pending = list(rows)
-        else:
-            pending = [r for r in rows if float(r.get("conf") or 0.0) < TABLE_TRUST_CONF]
-        if not pending:
+        if not rows:
             return
         tensors: list[np.ndarray] = []
         spans: list[tuple[int, int]] = []
-        for row in pending:
-            ts = self._table_crop_tensors(frame, row, rotations=(0,))
+        for row in rows:
+            ts = self._table_crop_tensors(frame, row, rotations=TABLE_CLS_ROTATIONS)
             spans.append((len(tensors), len(tensors) + len(ts)))
             tensors.extend(ts)
-        probs0 = self._classify_tensors(tensors)
+        probs = self._classify_tensors(tensors)
 
-        low: list[tuple[float, int, np.ndarray]] = []
-        for i, (row, (start, end)) in enumerate(zip(pending, spans)):
-            chunk = probs0[start:end]
+        for row, (start, end) in zip(rows, spans):
+            chunk = probs[start:end]
             if not chunk:
                 continue
-            p = chunk[0]
-            idx = int(np.argmax(p))
-            tile = class_to_tile(CLS_ORDER[idx])
-            conf = float(p[idx])
+            preds: list[tuple[str, float, np.ndarray]] = []
+            for p in chunk:
+                idx = int(np.argmax(p))
+                tile = class_to_tile(CLS_ORDER[idx])
+                if tile in allowed:
+                    preds.append((tile, float(p[idx]), p))
+            if not preds:
+                continue
+            counts = Counter(tile for tile, _, _ in preds)
+            top_tile, votes = counts.most_common(1)[0]
+            best_conf, best_probs = max(
+                ((c, p) for t, c, p in preds if t == top_tile), key=lambda x: x[0]
+            )
             if debug or row.get("class_top3") is None:
-                row["class_top3"] = _top3_probs(p, allowed)
-                row["cls_conf"] = round(conf, 3)
-                row["cls_tile"] = tile or ""
+                row["class_top3"] = _top3_probs(best_probs, allowed)
+                row["cls_conf"] = round(best_conf, 3)
+                row["cls_tile"] = top_tile
             if classify_only:
                 continue
-            trusted = float(row.get("det_conf") if row.get("det_conf") is not None else row.get("conf") or 0.0) >= TABLE_TRUST_CONF
-            if tile in allowed and conf >= TABLE_CLS_ACCEPT and not (debug and trusted):
-                row["tile"] = tile
-                row["conf"] = round(conf, 3)
-                row["cls_source"] = "cls0"
+            det_conf = float(
+                row.get("det_conf") if row.get("det_conf") is not None else (row.get("conf") or 0.0)
+            )
+            trusted = det_conf >= TABLE_TRUST_CONF
+            if trusted:
+                if debug:
+                    continue
+                accept = votes >= len(chunk) and best_conf >= TABLE_CLS_STRONG
             else:
-                low.append((float(row.get("conf") or 0.0), i, p))
-        if classify_only or not low:
-            return
-        low.sort(key=lambda item: item[0])
-        low = low[:TABLE_TTA_MAX_ROWS]
-
-        rot_tensors: list[np.ndarray] = []
-        rot_spans: list[tuple[int, int]] = []
-        for _, i, _ in low:
-            ts = self._table_crop_tensors(frame, pending[i], rotations=TABLE_TTA_ROTATIONS)
-            rot_spans.append((len(rot_tensors), len(rot_tensors) + len(ts)))
-            rot_tensors.extend(ts)
-        rot_probs = self._classify_tensors(rot_tensors)
-        for (_, i, p0), (start, end) in zip(low, rot_spans):
-            trusted = float(
-                pending[i].get("det_conf") if pending[i].get("det_conf") is not None
-                else (pending[i].get("conf") or 0.0)
-            ) >= TABLE_TRUST_CONF
-            if debug and trusted:
-                # 诊断模式：高置信度检测标签本来就会被采用，Top3 已在首轮记录；这里不改判
+                accept = (
+                    (votes >= 3 and best_conf >= TABLE_CLS_MIN)
+                    or (votes >= 2 and best_conf >= TABLE_CLS_ACCEPT)
+                )
+            if not accept:
                 continue
-            best_tile, best_conf = None, 0.0
-            best_probs = p0
-            for p in [p0, *rot_probs[start:end]]:
-                idx = int(np.argmax(p))
-                conf = float(p[idx])
-                tile = class_to_tile(CLS_ORDER[idx])
-                if tile in allowed and conf > best_conf:
-                    best_tile, best_conf = tile, conf
-                    best_probs = p
-            if debug:
-                pending[i]["class_top3"] = _top3_probs(best_probs, allowed)
-                pending[i]["cls_conf"] = round(float(np.max(best_probs)), 3)
-                pending[i]["cls_tile"] = best_tile or ""
-                pending[i]["cls_source"] = "tta"
-            if best_tile is not None and best_conf >= TABLE_CLS_MIN:
-                pending[i]["tile"] = best_tile
-                pending[i]["conf"] = round(best_conf, 3)
+            if top_tile != str(row.get("tile") or ""):
+                row["tile"] = top_tile
+                row["conf"] = round(best_conf, 3)
+                row["cls_source"] = "cls_vote"
+            else:
+                row["conf"] = round(max(float(row.get("conf") or 0.0), best_conf), 3)
+                row["cls_source"] = row.get("cls_source") or "cls_vote"
+
+
+def _table_roi_box(
+    width: int, height: int, hand_band: Optional[tuple[float, float, float, float]] = None,
+) -> Optional[tuple[int, int, int, int]]:
+    """桌面牌局部放大检测的裁切区域 ``(x1, y1, x2, y2)``（原图像素）。
+
+    取画面中央牌堆区域（比例见 ``TABLE_ROI``）；下沿不超过本家手牌横带上沿，避免把手牌裁进去。
+    区域太小（画面异常/手牌带过高）时返回 None，跳过局部检测。
+    """
+    x1 = int(round(width * TABLE_ROI[0]))
+    x2 = int(round(width * TABLE_ROI[2]))
+    y1 = int(round(height * TABLE_ROI[1]))
+    y2 = int(round(height * TABLE_ROI[3]))
+    if hand_band is not None:
+        y2 = min(y2, int(round(float(hand_band[0]))))
+    if x2 - x1 < 160 or y2 - y1 < 80:
+        return None
+    return (max(0, x1), max(0, y1), min(int(width), x2), min(int(height), y2))
 
 
 def _hand_band(hand_rows: Sequence[Mapping[str, Any]]) -> Optional[tuple[float, float, float, float]]:
@@ -1021,13 +1065,16 @@ def _nms_rows(rows: Sequence[dict[str, Any]], iou_thr: float) -> list[dict[str, 
 
 
 def _dedupe_rows(
-    rows: Sequence[dict[str, Any]], iou_thr: float = 0.35, center_ratio: float = 0.60
+    rows: Sequence[dict[str, Any]], iou_thr: float = 0.35, center_ratio: float = 0.60,
+    same_label_ratio: float = 0.40,
 ) -> list[dict[str, Any]]:
     """去掉指向同一张牌的重复检测框（保留置信度更高的）。
 
     桌面牌是斜着摆的，同一个牌面常被检出 2~3 个不同角度/大小的框：它们的 IoU 可能不高，
-    但中心几乎重合（实测同一张牌两个框中心只差 10~60px）。这里同时按 IoU 和
-    “中心落在对方框内（按较小边长比例）”去重，解决一张牌叠好几个框的问题。
+    但中心几乎重合（实测同一张牌两个框中心只差 10~60px）。这里同时按 IoU、
+    “中心落在对方框内（按较小边长比例）”、“一个框的中心落在另一个框里（外扩 8%）
+    且两框面积相差不超过 1.8 倍”，以及“同牌名且中心极近（≤0.4 倍最大边长）”去重，
+    解决一张牌叠好几个框、以及牌挤在一起时同一个牌面被两个错位框各认一次的问题。
     """
     kept: list[dict[str, Any]] = []
     for row in sorted(rows, key=lambda r: -float(r.get("conf") or 0.0)):
@@ -1046,6 +1093,21 @@ def _dedupe_rows(
                     and abs(ay - by) <= center_ratio * min(ah, bh)):
                 dup = True
                 break
+            tile_a, tile_b = str(row.get("tile") or ""), str(k.get("tile") or "")
+            if (tile_a and tile_a == tile_b
+                    and abs(ax - bx) <= same_label_ratio * max(aw, ah, bw, bh)
+                    and abs(ay - by) <= same_label_ratio * max(aw, ah, bw, bh)):
+                dup = True
+                break
+            a_area, b_area = aw * ah, bw * bh
+            if max(a_area, b_area) / max(1.0, min(a_area, b_area)) <= 1.8:
+                a_in_b = (kb[0] - 0.08 * bw <= ax <= kb[2] + 0.08 * bw
+                          and kb[1] - 0.08 * bh <= ay <= kb[3] + 0.08 * bh)
+                b_in_a = (box[0] - 0.08 * aw <= bx <= box[2] + 0.08 * aw
+                          and box[1] - 0.08 * ah <= by <= box[3] + 0.08 * ah)
+                if a_in_b or b_in_a:
+                    dup = True
+                    break
         if not dup:
             kept.append(row)
     return kept

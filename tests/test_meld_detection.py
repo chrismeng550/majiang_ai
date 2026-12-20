@@ -73,3 +73,30 @@ def test_missing_unrelated_discard_does_not_create_peng_from_a_pair():
 
     assert mem.melds == []
     assert mem.get(discard_id).claimed is False
+
+
+def test_meld_zone_overrides_conflicting_origin_votes():
+    """三张白板都落在上家副露带：手来向证据把三张判给 我/下家/对家 时，仍应判为「上家 碰 白板」。"""
+    from mahjong.table_regions import meld_zone_of_box
+
+    mem = TableMemory(
+        COPIES, turn_order=(ME, NEXT, OPP, UP), start_player=ME,
+        meld_zone_lookup=lambda box: meld_zone_of_box(box, 1920, 1080),
+    )
+    # 1920x1080 帧里 上家_副露带 实测坐标（79.7~82.9s 白板碰的三张）
+    rows = [
+        {"tile": WHITE, "conf": 0.95, "box": [365, 337, 459, 436], "zone": ME, "origin_zone": ME, "origin_conf": 0.95},
+        {"tile": WHITE, "conf": 0.95, "box": [408, 305, 534, 387], "zone": NEXT, "origin_zone": NEXT, "origin_conf": 0.95},
+        {"tile": WHITE, "conf": 0.95, "box": [371, 280, 476, 316], "zone": OPP, "origin_zone": OPP, "origin_conf": 0.95},
+    ]
+    for i in range(6):
+        out = mem.update(2.0 + i * 0.5, rows, hand_tiles=HAND)
+    assert len(mem.melds) == 1, "三张同牌成组应识别为副露"
+    meld = mem.melds[0]
+    assert meld["action"] == "peng" and meld["tile"] == WHITE
+    assert meld["player"] == UP and meld["source"] == "meld_zone" and meld["uncertain"] is False
+    for tid in meld["track_ids"]:
+        tr = mem.get(tid)
+        assert tr.meld_id == meld["id"] and tr.zone == UP and tr.zone_uncertain is False
+    # 副露牌不进任何人的牌河
+    assert all(WHITE not in mem.counted_tiles() for _ in [0])

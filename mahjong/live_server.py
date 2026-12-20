@@ -89,12 +89,21 @@ from .live import (
 )
 from .live_page import render_live_page
 from .rules import get_tile_spec
-from .table_memory import HandLock, HandStabilizer, TableMemory, _small_gray, estimate_motion, warp_box
+from .table_memory import (
+    HandLock,
+    HandStabilizer,
+    TableMemory,
+    _small_gray,
+    estimate_motion,
+    tile_distance,
+    warp_box,
+)
 from .table_regions import (
     RegionLock,
     build_region_lock,
     detect_hand_origin,
     load_region_lock,
+    meld_zone_of_box,
     save_region_lock,
     should_relock,
     warp_region_lock,
@@ -119,6 +128,8 @@ ORIGIN_CAPTURE_MIN_SAMPLES = 2
 # “回放已保存结果”是按时段混合的：只有当前时间点 ±该窗口内有保存的事件/手牌快照才回放，
 # 其余时段照常实时识别并继续保存；saved_mode 只是用户手动开关（默认关）。
 SAVED_NEAR_TOL = 5.0
+# 手动手牌纠正只作用于保存时前后这么多秒：不能一次保存就把整段视频的手牌都锁成同一组
+MANUAL_HAND_WINDOW = 3.0
 
 try:  # 与 video.py 一致：OpenCV 延迟/可选导入
     import cv2  # type: ignore
@@ -195,6 +206,7 @@ class LiveSessionRecord:
     auto_status: str = "off"
     auto_error: Optional[str] = None
     manual_override: bool = False
+    manual_override_t: Optional[float] = None   # 手动纠正手牌保存时的时间（只在该时刻 ±MANUAL_HAND_WINDOW 内生效）
     target_t: float = 0.0
     auto_lock: threading.Lock = field(default_factory=threading.Lock)
     auto_stop: threading.Event = field(default_factory=threading.Event)
@@ -215,6 +227,7 @@ class LiveSessionRecord:
     diag_recorder: Any = None
     diag_log_path: Optional[str] = None
     diag_lock: threading.Lock = field(default_factory=threading.Lock)
+    force_reanalyze: bool = False   # 要求识别线程对当前画面重新跑一次完整识别（开启诊断时用）
 
     @property
     def is_simulated(self) -> bool:
@@ -356,6 +369,132 @@ def _ensure_vision_warmup() -> None:
     threading.Thread(target=_run, daemon=True, name="glasses-vision-warmup").start()
 
 
+def _boxes_near(a: Any, b: Any) -> bool:
+    """两个框中心是否几乎重合（按较大框的 0.65 倍宽高判定）。"""
+    pa, pb = _parse_box_safe(a), _parse_box_safe(b)
+    if pa is None or pb is None:
+        return False
+    acx, acy = (pa[0] + pa[2]) / 2.0, (pa[1] + pa[3]) / 2.0
+    bcx, bcy = (pb[0] + pb[2]) / 2.0, (pb[1] + pb[3]) / 2.0
+    aw, ah = max(1.0, pa[2] - pa[0]), max(1.0, pa[3] - pa[1])
+    bw, bh = max(1.0, pb[2] - pb[0]), max(1.0, pb[3] - pb[1])
+    return abs(acx - bcx) <= 0.65 * max(aw, bw) and abs(acy - bcy) <= 0.65 * max(ah, bh)
+
+
+def _manual_hand_active(record: "LiveSessionRecord", t: float) -> bool:
+    """用户手动纠正的手牌在当前时刻是否生效（只作用于保存时刻附近，不锁死整段视频）。
+
+    ``manual_override_t`` 为空时按旧语义视为一直生效（兼容旧会话与直接设置 ``manual_override`` 的测试）。
+    """
+    if not getattr(record, "manual_override", False) or not getattr(record, "own_hand", None):
+        return False
+    mt = getattr(record, "manual_override_t", None)
+    if mt is None:
+        return True
+    try:
+        return abs(float(t) - float(mt)) <= MANUAL_HAND_WINDOW
+    except (TypeError, ValueError):
+        return True
+
+
+def _find_track_for_correction(
+    memory: Any, box: Any, tile: str = "", t: float = 0.0,
+    *, max_dist_tiles: float = 2.5, max_age: float = 15.0,
+) -> Optional[dict[str, Any]]:
+    """纠正时的兜底：按框位置找不到轨迹时，按“同牌名 + 时间接近 + 附近唯一”找最可能的那条。
+
+    只在候选唯一且明显优于第二名时返回，避免把纠正改到相邻的另一张牌上。
+    """
+    if memory is None:
+        return None
+    try:
+        b = [float(v) for v in (box or [])[:4]]
+    except (TypeError, ValueError):
+        return None
+    if len(b) < 4 or b[2] <= b[0] or b[3] <= b[1]:
+        return None
+    scored: list[tuple[float, dict[str, Any]]] = []
+    for row in memory.rows():
+        if row.get("hidden") or row.get("meld") or row.get("claimed"):
+            continue
+        if tile and str(row.get("tile") or "") != tile:
+            continue
+        try:
+            first_t = float(row.get("first_t") or 0.0)
+        except (TypeError, ValueError):
+            first_t = 0.0
+        if t and abs(first_t - float(t)) > max_age:
+            continue
+        try:
+            dist = tile_distance(b, [float(v) for v in (row.get("box") or [])[:4]])
+        except Exception:
+            continue
+        if dist <= max_dist_tiles:
+            scored.append((dist, row))
+    if not scored:
+        return None
+    scored.sort(key=lambda x: x[0])
+    if len(scored) >= 2 and scored[1][0] - scored[0][0] < 0.45:
+        return None   # 两张牌都像：宁可不改，也不改错
+    return scored[0][1]
+
+
+def _patch_auto_rows_for_correction(
+    record: "LiveSessionRecord", box: Any, pred: str, tile: str, zone: str,
+    set_zone: bool, hide: bool, correction_id: Any = None,
+) -> bool:
+    """兜底：轨迹没找到时也把纠正立刻反映到当前 auto_result（下一帧由牌桌记忆/学习库接管）。"""
+    with record.auto_lock:
+        auto = record.auto_result
+        if not isinstance(auto, dict):
+            return False
+        changed = False
+        for key in ("table", "table_tracks"):
+            rows = auto.get(key)
+            if not isinstance(rows, list):
+                continue
+            kept: list[Any] = []
+            for row in rows:
+                if not isinstance(row, dict):
+                    kept.append(row)
+                    continue
+                same_box = _boxes_near(box, row.get("box")) if box else False
+                same_tile = pred and str(row.get("tile") or "") == pred
+                if not (same_box or same_tile):
+                    kept.append(row)
+                    continue
+                if hide:
+                    changed = True
+                    continue
+                row = dict(row)
+                if tile:
+                    row["tile"] = tile
+                    row["corrected"] = True
+                if set_zone and zone:
+                    row["zone"] = zone
+                    row["zone_source"] = "user"
+                    row["zone_uncertain"] = False
+                    row["owner_unknown"] = False
+                    row["collision"] = False
+                    row["pending_association"] = False
+                    row["decided"] = True
+                row["user"] = True
+                row["user_fixed"] = True
+                if correction_id is not None:
+                    row["correction_id"] = correction_id
+                kept.append(row)
+                changed = True
+            auto[key] = kept
+        if changed and isinstance(auto.get("table"), list):
+            by_zone: dict[str, list[str]] = {}
+            for row in auto["table"]:
+                if not isinstance(row, dict) or row.get("tentative") or row.get("tile") == "?":
+                    continue
+                by_zone.setdefault(str(row.get("zone") or UNKNOWN_ZONE), []).append(str(row.get("tile") or ""))
+            auto["table_by_zone"] = by_zone
+        return changed
+
+
 def _find_track_for_item(memory: Any, box: Any, tile: str = "", zone: str = "") -> Optional[dict[str, Any]]:
     """按框位置在牌桌记忆里找对应的轨迹行（用于把手动纠错落到整条轨迹上）。"""
     if memory is None:
@@ -413,7 +552,12 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     def _lookup(first_t: float, box: Any, **kw: Any) -> Optional[dict[str, Any]]:
         return lookup_track_fix(record.video_path, first_t, box, record.learning_dir, **kw)
 
-    memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup)
+    def _meld_zone(box: Any) -> str:
+        fw, fh = _video_size_cached(record.video_path)
+        return meld_zone_of_box(box, fw, fh)
+
+    memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
+                          meld_zone_lookup=_meld_zone)
     record.table_memory = memory
     return memory
 
@@ -972,8 +1116,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             # 中间一段是回放、没跑实时识别：牌桌记忆停在回放前，直接续上会把旧轨迹套到新画面
             with contextlib.suppress(Exception):
                 memory.reset()
-            hand_stab.reset(record.own_hand if record.manual_override else [])
-            hand_lock.reset(record.own_hand if record.manual_override else [])
+            _mh = list(record.own_hand) if _manual_hand_active(record, t) else []
+            hand_stab.reset(_mh)
+            hand_lock.reset(_mh)
             prev_gray = None
             recent_frames.clear()
             resume_reset = False
@@ -981,8 +1126,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         jumped = last_t is not None and (t < last_t - 0.5 or t - last_t > memory.reset_gap)
         if jumped:
             prev_gray = None
-            hand_stab.reset(record.own_hand if record.manual_override else [])
-            hand_lock.reset(record.own_hand if record.manual_override else [])
+            _mh = list(record.own_hand) if _manual_hand_active(record, t) else []
+            hand_stab.reset(_mh)
+            hand_lock.reset(_mh)
             recent_frames.clear()
         gray = _small_gray(frame, 640)
         motion = None
@@ -1086,7 +1232,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
         # 5) 手牌：未锁定时由稳定器去抖并尝试锁定；锁定后不再逐帧重认，只按事件更新
         hs = hand_stab.update(t, res.get("hand_tiles") or [])
-        hl = hand_lock.update(t, res.get("hand") or [])
+        hl = hand_lock.update(
+            t, res.get("hand") or [], allow_relock=not _manual_hand_active(record, t),
+        )
         if hand_lock.locked:
             if hs.get("discard") and hand_lock.apply_discard(t, hs.get("discard")):
                 hand_stab.reset(hand_lock.tiles)
@@ -1183,6 +1331,14 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                         record.auto_result = None
                 resume_reset = True
             last_target_t = t
+            if getattr(record, "force_reanalyze", False):
+                # 开启诊断时：当前这一秒可能已经识别过并停在“休眠”状态，强制重跑一次完整识别，
+                # 否则暂停时打开诊断面板会一直停在“尚未产生诊断帧”
+                record.force_reanalyze = False
+                last_bucket = None
+                last_fast = False
+                skipped_bucket = None
+                probes_left = 0
             if _saved_effective_at(record, t):
                 # 混合模式：这个时间桶附近有已保存的识别结果 → 该桶走回放（不重复跑模型），
                 # 但识别线程保持运行；换到没有保存记录的时段、或用户关掉 saved_mode，立即恢复实时识别。
@@ -1805,7 +1961,8 @@ def _make_handler(server: LiveServer):
                 res = dict(record.auto_result) if record.auto_result else None
                 history = [dict(h) for h in record.auto_history]
                 status = record.auto_status
-                manual_override = record.manual_override
+                manual_override = _manual_hand_active(record, t)
+            manual_hand = list(record.own_hand) if manual_override else []
             saved_summary: dict[str, Any] = {}
             legacy: dict[str, int] = {}
             with contextlib.suppress(Exception):
@@ -1867,7 +2024,11 @@ def _make_handler(server: LiveServer):
                 if manual_override:
                     auto["hand_tiles"] = []
                     auto["hand"] = []
-                    auto["hand_conf"] = 0.0
+                    # 手动纠正的手牌：用户确认过，置信度记 1.0；锁定时刻用保存时刻，
+                    # 不再显示“平均置信度 0.00 / 已锁定 t=0.0s”
+                    auto["hand_conf"] = 1.0
+                    auto["hand_locked"] = True
+                    auto["hand_lock_t"] = record.manual_override_t
                 elif not auto.get("hand_tiles"):
                     # 回放取 t_max 最近一条手牌快照；没有快照就退回实时识别手牌
                     fb = _realtime_hand()
@@ -1917,7 +2078,9 @@ def _make_handler(server: LiveServer):
                     if manual_override:
                         auto["hand_tiles"] = []
                         auto["hand"] = []
-                        auto["hand_conf"] = 0.0
+                        auto["hand_conf"] = 1.0
+                        auto["hand_locked"] = True
+                        auto["hand_lock_t"] = record.manual_override_t
                     auto["status"] = status
                 else:
                     auto = {
@@ -1936,7 +2099,7 @@ def _make_handler(server: LiveServer):
                 with contextlib.suppress(Exception):
                     auto["region"] = record.region_lock.summary()
             view = build_glasses_view(
-                record.doc, rules, analysis, record.own_hand, t, record.meta(),
+                record.doc, rules, analysis, manual_hand, t, record.meta(),
                 auto_result=auto,
             )
             view["auto_status"] = status
@@ -2069,14 +2232,18 @@ def _make_handler(server: LiveServer):
                             learned_msg = f"；已写入学习库（纠正 {saved['saved']} 条）"
                     record.own_hand = tiles
                     record.manual_override = bool(tiles)
+                    # 手动纠正只在保存时刻附近生效：否则在 90 秒处保存一次，整段视频的手牌都被锁成这一组
+                    record.manual_override_t = float(t) if tiles else None
                     if record.hand_stabilizer is not None:
                         with contextlib.suppress(Exception):
                             record.hand_stabilizer.reset(tiles)
                     if record.hand_lock is not None:
                         with contextlib.suppress(Exception):
-                            record.hand_lock.reset(tiles, locked=bool(tiles))
+                            record.hand_lock.reset(
+                                tiles, locked=bool(tiles), locked_t=float(t) if tiles else None,
+                            )
                     message = (
-                        f"本家手牌已保存（{len(tiles)} 张，手动覆盖自动识别）" if tiles
+                        f"本家手牌已保存（{len(tiles)} 张，手动覆盖自动识别，仅作用于当前时间 ±{MANUAL_HAND_WINDOW:.0f} 秒）" if tiles
                         else "本家手牌已清空（恢复自动识别）"
                     ) + learned_msg
                 elif action == "correct":
@@ -2132,19 +2299,26 @@ def _make_handler(server: LiveServer):
                             if saved_id else None
                         )
                         raw_row = _find_raw_row(box) if saved_ev is None else None
+                        raw_uncertain = False
                         if saved_ev is not None:
                             # 回放出来的已保存行：按保存记录本身的牌名/归属判定是否改动
                             pred = str(saved_ev.get("tile") or "")
                             raw_zone = str(saved_ev.get("player") or "")
-                            if raw_zone == "?":
+                            if raw_zone in ("?", ""):
                                 raw_zone = ""
+                                raw_uncertain = True
                         elif raw_row is not None:
                             pred = str(raw_row.get("tile") or "")
                             raw_zone = str(raw_row.get("zone") or "")
+                            # 待确认的牌内部带着“画面区域猜测”（如 我/下家），不能当成已确认归属
+                            raw_uncertain = bool(raw_row.get("zone_uncertain")) or raw_zone in ("", "?")
+                            if raw_zone == "?":
+                                raw_zone = ""
                         else:
                             # 兼容 HUD 旧字段（prev_tile）与学习卡片字段（predicted）
                             pred = str(item.get("prev_tile") or item.get("predicted") or "")
                             raw_zone = str(item.get("prev_zone") or "")
+                            raw_uncertain = bool(item.get("prev_zone_uncertain")) or raw_zone in ("", "?")
                         delete = bool(item.get("delete"))
                         tile = "" if delete else str(item.get("tile") or "").strip()
                         chosen = str(item.get("zone") or "").strip()
@@ -2159,11 +2333,15 @@ def _make_handler(server: LiveServer):
                         if not delete:
                             if tile not in allowed_tiles:
                                 raise ValueError(f"牌 {tile} 不在当前玩法牌池中")
-                            if tile == pred and (not set_zone or zone == raw_zone):
+                            # 待确认的牌：哪怕选的归属正好等于隐藏的区域猜测，也必须算作改动（把归属坐实）
+                            if tile == pred and (not set_zone or (zone == raw_zone and not raw_uncertain)):
                                 continue
                         tr_now = _find_track_for_item(memory, box, tile=pred, zone=raw_zone) if memory is not None else None
+                        if tr_now is None and memory is not None and not delete:
+                            tr_now = _find_track_for_correction(memory, box, pred, t)
                         prepared.append({
-                            "box": box, "predicted": pred, "prev_zone": raw_zone,
+                            "box": box, "predicted": pred, "prev_zone": "" if raw_uncertain else raw_zone,
+                            "zone_uncertain": raw_uncertain,
                             "tile": tile, "zone": zone, "set_zone": set_zone, "delete": delete,
                             "saved_id": saved_id,
                             # 被推走/碰撞过的轨迹：纠正记录标“移动后纠正”，回放时不再按旧 bbox 套用
@@ -2267,6 +2445,18 @@ def _make_handler(server: LiveServer):
                                         )
                         if memory is not None:
                             _sync_auto_from_memory(record)
+                        # 牌桌记忆里没找到对应轨迹的纠正：直接补到当前 auto_result，保证界面立刻生效
+                        # （下一帧新轨迹会由学习库 lookup_track_fix 按位置/时间恢复这条纠正）
+                        for idx, item in enumerate(prepared):
+                            if idx < len(track_rows) and track_rows[idx] is not None:
+                                continue
+                            with contextlib.suppress(Exception):
+                                _patch_auto_rows_for_correction(
+                                    record, item.get("box"), str(item.get("predicted") or ""),
+                                    str(item.get("tile") or ""), str(item.get("zone") or ""),
+                                    bool(item.get("set_zone")), bool(item.get("delete")),
+                                    correction_id=(ids[idx] if idx < len(ids) else None),
+                                )
                         message = f"已保存桌面牌纠正 {saved['saved']} 条"
                         if saved["samples"]:
                             message += f"、学习样本 {saved['samples']} 张"
@@ -2490,6 +2680,7 @@ def _make_handler(server: LiveServer):
                     message = f"已清空 {removed} 条纠正记录（含样本），后续识别不再应用"
                     if not kinds:
                         record.manual_override = False
+                        record.manual_override_t = None
                 elif action == "diag":
                     # 识别诊断模式：只旁路记录逐帧中间结果（独立 JSONL 目录），不改识别/追踪/事件判定
                     on = bool(payload.get("on", True))
@@ -2504,6 +2695,7 @@ def _make_handler(server: LiveServer):
                                 )
                                 record.diag_log_path = str(path)
                             record.diag_enabled = True
+                            record.force_reanalyze = True
                             message = f"识别诊断已开启：逐帧日志写入 {record.diag_log_path}"
                         else:
                             record.diag_enabled = False
@@ -2533,7 +2725,8 @@ def _make_handler(server: LiveServer):
                             record.table_memory.reset()
                     if record.hand_lock is not None:
                         with contextlib.suppress(Exception):
-                            record.hand_lock.reset(record.own_hand if record.manual_override else None)
+                            _mh_saved = list(record.own_hand) if _manual_hand_active(record, t) else []
+                            record.hand_lock.reset(_mh_saved if _mh_saved else None)
                     message = (
                         f"已清空本视频保存的识别记录（{removed['events']} 条事件、"
                         f"{removed['hand_snapshots']} 条手牌快照），将重新识别"

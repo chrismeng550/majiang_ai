@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>识别失败片段时间轴</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --warn: #b91c1c;
+      --warn-soft: #fef2f2;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --unknown: #6b7280;
+      --unknown-soft: #f3f4f6;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      line-height: 1.55;
+    }
+    header {
+      padding: 24px 20px 12px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: .02em; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+    .filters {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      max-width: 1280px;
+      margin: 0 auto 20px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,.96);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+    .filter-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .filter-title { font-weight: 700; font-size: 15px; }
+    .hit-count { color: var(--muted); font-size: 14px; }
+    .hit-count strong { color: var(--accent); font-size: 18px; }
+    fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+    legend { font-size: 13px; color: var(--muted); margin-bottom: 8px; padding: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-chip, .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cat-chip:hover, .toggle-chip:hover { border-color: #93c5fd; background: var(--accent-soft); }
+    .cat-chip input, .toggle-chip input { accent-color: var(--accent); }
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    button:hover { border-color: #93c5fd; background: var(--accent-soft); }
+    main { max-width: 1280px; margin: 0 auto; padding: 0 20px 48px; }
+    .timeline { display: grid; gap: 16px; }
+    .item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 18px;
+      position: relative;
+    }
+    .item::before {
+      content: "";
+      position: absolute;
+      left: 149px;
+      top: 0;
+      bottom: -16px;
+      width: 1px;
+      background: var(--line);
+    }
+    .item:last-child::before { display: none; }
+    .time-col { position: relative; padding-top: 18px; text-align: right; padding-right: 18px; }
+    .time-col::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: 22px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .ms { font-weight: 700; font-size: 16px; }
+    .sec { color: var(--muted); font-size: 12px; }
+    .seq { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      min-width: 0;
+    }
+    .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+    .badge.secondary { background: #f8fafc; color: #475569; border-color: var(--line); }
+    .card-body { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 16px; }
+    .fields { min-width: 0; }
+    .field { margin-bottom: 10px; }
+    .label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .value { white-space: pre-wrap; word-break: break-word; font-size: 14px; }
+    .triple { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .flags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .flag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: var(--unknown-soft);
+      color: var(--unknown);
+    }
+    .flag.yes { background: var(--warn-soft); color: var(--warn); border-color: #fecaca; }
+    .flag.no { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
+    .shot { margin: 0; align-self: start; }
+    .shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      cursor: zoom-in;
+    }
+    .shot figcaption { color: var(--muted); font-size: 12px; margin-top: 6px; word-break: break-all; }
+    .empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #fff;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, .72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal[hidden] { display: none; }
+    .modal-inner {
+      position: relative;
+      max-width: min(96vw, 1400px);
+      max-height: 94vh;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, .35);
+    }
+    .modal-inner img { display: block; max-width: 100%; max-height: 82vh; border-radius: 8px; }
+    .modal-caption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+    .modal-close {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      padding: 0;
+      font-size: 22px;
+      line-height: 1;
+      background: rgba(255,255,255,.94);
+    }
+    @media (max-width: 1000px) {
+      .card-body { grid-template-columns: 1fr; }
+      .shot { max-width: 320px; }
+    }
+    @media (max-width: 720px) {
+      header { padding-top: 18px; }
+      .filters { padding: 14px; }
+      .item { grid-template-columns: 1fr; gap: 8px; }
+      .item::before { display: none; }
+      .time-col { text-align: left; padding: 0 0 0 14px; border-left: 3px solid var(--accent-soft); }
+      .time-col::after { display: none; }
+      .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>识别失败片段时间轴</h1>
+    <div class="subtitle">按毫秒时间戳升序排列；所有数据均内联，截图使用本地相对路径，不加载任何联网资源。</div>
+  </header>
+
+  <section class="filters" aria-label="筛选条件">
+    <div class="filter-head">
+      <div class="filter-title">筛选</div>
+      <div class="hit-count">当前命中 <strong id="hitCount">29</strong> / 29</div>
+    </div>
+    <fieldset>
+      <legend>失败类别（多选）</legend>
+      <div class="chips" id="categoryFilters">
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（手牌）" checked><span>牌名错判（手牌）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="归属错误（牌名正确）" checked><span>归属错误（牌名正确）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（斜放低置信度）" checked><span>牌名错判（斜放低置信度）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="误检（错牌名）" checked><span>误检（错牌名）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判+归属错误（横倒）" checked><span>牌名错判+归属错误（横倒）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（倒置）" checked><span>牌名错判（倒置）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="轨迹断裂重建" checked><span>轨迹断裂重建</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="误检（空桌面）" checked><span>误检（空桌面）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="轨迹串牌+牌名错判（移动后）" checked><span>轨迹串牌+牌名错判（移动后）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（相邻牌位）" checked><span>牌名错判（相邻牌位）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（碰撞）" checked><span>牌名错判（碰撞）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（碰撞相邻）" checked><span>牌名错判（碰撞相邻）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="漏检" checked><span>漏检</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="误检（遮挡牌）" checked><span>误检（遮挡牌）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="轨迹串牌+牌名错判（遮挡）" checked><span>轨迹串牌+牌名错判（遮挡）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（移动后）" checked><span>牌名错判（移动后）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（遮挡）" checked><span>牌名错判（遮挡）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="轨迹串牌" checked><span>轨迹串牌</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="误检（非牌物体）" checked><span>误检（非牌物体）</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判（遮挡）+轨迹身份漂移" checked><span>牌名错判（遮挡）+轨迹身份漂移</span></label>
+          <label class="cat-chip"><input type="checkbox" class="cat" value="牌名错判" checked><span>牌名错判</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>姿态标志（打开后仅显示该列为“是”的记录）</legend>
+      <div class="toggle-row">
+        <label class="toggle-chip"><input type="checkbox" id="toggleBump"><span>轻微碰撞</span></label>
+        <label class="toggle-chip"><input type="checkbox" id="toggleOcclusion"><span>遮挡</span></label>
+        <label class="toggle-chip"><input type="checkbox" id="toggleRotation"><span>旋转</span></label>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button type="button" id="selectAll">全选类别</button>
+      <button type="button" id="clearAll">清空类别</button>
+      <button type="button" id="resetAll">重置筛选</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="timeline" id="timeline"></div>
+    <div class="empty" id="empty" hidden>没有符合条件的记录。</div>
+  </main>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="截图放大">
+    <div class="modal-inner" id="modalInner">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+      <img id="modalImage" alt="">
+      <div class="modal-caption" id="modalCaption"></div>
+    </div>
+  </div>
+
+  <script type="application/json" id="auditData">[{"序号":"1","视频名":"麻将素材1.mp4","时间戳_毫秒":"43340","失败类别":"牌名错判（手牌）","错误现象":"手牌位竖立的西风被识别成南风；整手预测「5筒 5筒 7万 南风 2筒 8万 5条 白板」，人工整手纠正仅该位为西风。44.552s 同一错误再次出现。","识别输出":"南风（手牌位）","真实牌名":"西风","真实玩家":"未知","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"否","头部晃动":"否","证据来源":"corrections id=70,71,85（bbox 981.9,641.5,1116.7,823.9）；画面帧 43.34s","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case01_43340ms_hand_xifeng_as_nanfeng.jpg","备注":"牌面正面完整可见、竖立未倒；0.8s 内全局位移 (-0.4,1.6)px，排除晃动/遮挡。"},{"序号":"2","视频名":"麻将素材1.mp4","时间戳_毫秒":"47148","失败类别":"牌名错判（手牌）","错误现象":"同一张手牌西风再次被识别为南风；整手预测「7万 南风 2筒 8万 5条 白板 2万 8万 1筒 2万」，人工纠正为西风；47.148/47.965/48.082 三次复现。","识别输出":"南风（手牌位）","真实牌名":"西风","真实玩家":"未知","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"否","头部晃动":"否","证据来源":"corrections id=94,95,101,102,107,108（bbox 701.7,635.5,839.4,827.5）","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case02_47148ms_hand_xifeng_as_nanfeng.jpg","备注":"牌面正面可见、竖立；与案例1为同一类系统性混淆（西↔南），非遮挡/旋转所致。"},{"序号":"3","视频名":"麻将素材1.mp4","时间戳_毫秒":"53051","失败类别":"归属错误（牌名正确）","错误现象":"桌面平躺斜放的西风牌名判对，但归属判为「对家」，人工改为「我」。","识别输出":"西风 / 归属 对家","真实牌名":"西风","真实玩家":"我","真实动作":"出牌（用户标记 52.332s 我打西风）","轻微碰撞":"否","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=84（bbox 916.3,404.0,1040.5,469.1）；cda17f T5 西风[917,404,1039,468] owner=我；marks id=10 t=52.332","真值可靠度":"人工确认（纠错库+人工标记）","截图文件":"screenshots/case03_53051ms_xifeng_owner_wrong.jpg","备注":"牌斜放约135°；分类器 top1 为南风(0.247)、西风仅0.089，牌名正确靠检测标签。"},{"序号":"4","视频名":"麻将素材1.mp4","时间戳_毫秒":"57479","失败类别":"牌名错判（斜放低置信度）","错误现象":"桌面平躺斜放的西风先被读成「2万」(57.479)，再被读成「4筒」(58.832)；归属始终为下家。","识别输出":"2万 / 4筒","真实牌名":"西风","真实玩家":"下家","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=72,86（bbox 924.7,339.7,1017.5,402.2）；cda17f T8 西风 conf 0.155/0.152，det=4筒","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case04_57479ms_xifeng_as_2wan_4tong.jpg","备注":"分类器 top3 为南风0.155/4条0.119/西风0.089，西风不在首位；牌斜倒约135°。"},{"序号":"5","视频名":"麻将素材1.mp4","时间戳_毫秒":"61996","失败类别":"误检（错牌名）","错误现象":"紧贴绿墙、斜放的一张带绿红纹样的牌被识别为「白板」并挂归属「我」；人工标记忽略误检，62.531s 复现。","识别输出":"白板","真实牌名":"未知（人工标记误检，非白板）","真实玩家":"不适用","真实动作":"不适用","轻微碰撞":"否","遮挡":"是","旋转":"是","头部晃动":"否","证据来源":"corrections id=96,82（table_hide，bbox 960.9,204.5,1053.6,273.6）","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case05_61996ms_fp_baiban_near_wall.jpg","备注":"该牌靠绿墙、牌面斜放；白板是无字牌，说明“低对比/无字”先验在误判。"},{"序号":"6","视频名":"麻将素材1.mp4","时间戳_毫秒":"61996","失败类别":"牌名错判+归属错误（横倒）","错误现象":"桌面平躺横倒的北风被识别为「西风」，归属在下家/上家/对家间反复变更；人工在 61.996/62.063/62.531/63.224/63.363 多次纠正为北风、对家。","识别输出":"西风","真实牌名":"北风","真实玩家":"对家","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=97,109,81,74,88,75,103（bbox 874,354,974,417）；cda17f T9/T8 北风 conf 0.547–0.642","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case06_61996ms_beifeng_as_xifeng.jpg","备注":"牌横倒约90°；同一张牌在 西风/北风 间来回跳，角度鲁棒性不足。"},{"序号":"7","视频名":"麻将素材1.mp4","时间戳_毫秒":"63224","失败类别":"归属错误（牌名正确）","错误现象":"桌面平躺的西风牌名判对，归属由「我」改为「下家」。","识别输出":"西风 / 归属 我","真实牌名":"西风","真实玩家":"下家","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=87,73（bbox 986.7,354.0,1077.6,446.5）；cda17f T8 西风 conf 0.14 det=3条","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case07_63224ms_xifeng_owner_wrong.jpg","备注":"牌横放约90°；检测标签=3条、分类 top1=西风0.14，二者冲突。"},{"序号":"8","视频名":"麻将素材1.mp4","时间戳_毫秒":"63224","失败类别":"牌名错判（倒置）","错误现象":"桌面平躺倒置的北风被识别为「2条」「3条」；63.224–64.952 反复纠正为北风。","识别输出":"2条 / 3条","真实牌名":"北风","真实玩家":"上家","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=89,104,110,75,83（bbox 823,288,939,360）；cda17f T10 new 2条 conf 0.33 → 64.483 conf 0.141 det=2条 → 65.258 改北风","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case08_63224ms_beifeng_as_2tiao_3tiao.jpg","备注":"牌倒置约180°；det=2条 与 cls top1=3条 长期冲突，标签到 65.258 才变为北风。"},{"序号":"9","视频名":"麻将素材1.mp4","时间戳_毫秒":"64500","失败类别":"轨迹断裂重建","错误现象":"64.500 一帧内 5 条已确认轨迹同时 removed 并新建 5 条（北风/西风/北风/3条等），track_id 全部重置；牌位未变。","识别输出":"5条新轨迹","真实牌名":"未知","真实玩家":"未知","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"未知","头部晃动":"否","证据来源":"cda17f t=64.483→64.5 移除 T5/T8/T9/T10/T13/T14 并新建 T19–T22；dc8007 64.5 同样 5 条移除/4 条新建","真值可靠度":"日志+画面（无人工真值）","截图文件":"screenshots/case09_64500ms_track_reset.jpg","备注":"整批重建而非单张漏检；对“串牌”而言这是另一种失败：身份靠重建而非继承。"},{"序号":"10","视频名":"麻将素材1.mp4","时间戳_毫秒":"66002","失败类别":"归属错误（牌名正确）","错误现象":"北风牌名判对，归属由「上家」改为「对家」。","识别输出":"北风 / 归属 上家","真实牌名":"北风","真实玩家":"对家","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=111（bbox 823.2,289.0,938.4,358.5）；cda17f T10 北风 conf 0.16 det=2条","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case10_66002ms_beifeng_owner_wrong.jpg","备注":"同一张倒置北风（与案例8同牌）。"},{"序号":"11","视频名":"麻将素材1.mp4","时间戳_毫秒":"66398","失败类别":"误检（空桌面）","错误现象":"绿墙边的空桌面被识别为「白板」，bbox 内并无牌；人工标记忽略误检。","识别输出":"白板","真实牌名":"无牌","真实玩家":"不适用","真实动作":"不适用","轻微碰撞":"否","遮挡":"否","旋转":"不适用","头部晃动":"否","证据来源":"corrections id=90（table_hide，bbox 806.8,362.3,894.7,418.7）","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case11_66398ms_fp_baiban_empty_table.jpg","备注":"裁剪图内只有桌面与墙沿；属纯背景误检。"},{"序号":"12","视频名":"麻将素材1.mp4","时间戳_毫秒":"68481","失败类别":"轨迹串牌+牌名错判（移动后）","错误现象":"手推牌后，原在 [823,288,939,359] 的北风轨迹 T10 于 67.314 移到 [993,283,1075,364] 的牌位，68.481 仍在 [1007,334,1115,384] 上标「北风」并挂归属「对家」；69.268 tile_changed 北风→发财、归属改「我」。人工在 68.481 按「移动后纠正」改为发财/我。","识别输出":"北风","真实牌名":"发财","真实玩家":"我","真实动作":"未知（画面可见手推牌）","轻微碰撞":"是","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=121（移动后纠正，bbox 1007.4,334.1,1114.7,383.9）；04cc5d moving T10 67.314 prev[823.5,288.5,938.8,359.3]→[993.2,282.6,1075.3,363.5]，tile_changed 北风→发财 69.268","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case12_68481ms_facai_track_swap_after_push.jpg","备注":"轨迹从北风牌位滑到相邻发财牌位并沿用旧标签，属“牌位轻微变化后串牌”；69.268 才改判。"},{"序号":"13","视频名":"麻将素材1.mp4","时间戳_毫秒":"68481","失败类别":"牌名错判（相邻牌位）","错误现象":"同一推牌动作后，[830,363,950,466] 处的牌（真值北风）被新建轨迹 T11 标成「9万」(67.914)，69.268 才 tile_changed 9万→北风；人工 68.481 纠正为北风/对家。","识别输出":"9万","真实牌名":"北风","真实玩家":"对家","真实动作":"未知（画面可见手推牌）","轻微碰撞":"是","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=120（bbox 829.2,363.3,951.2,468.7）；04cc5d T11 new 67.914 9万[828,364,952,468] → tile_changed 9万→北风 69.268","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case13_68481ms_beifeng_as_9wan_swap.jpg","备注":"与案例27同一推牌窗口：一张牌被标成北风、另一张被标成9万，两个标签错位互换。"},{"序号":"14","视频名":"麻将素材1.mp4","时间戳_毫秒":"70333","失败类别":"牌名错判（碰撞）","错误现象":"桌面平躺的发财被识别为「西风」(70.333) 与「3筒」(70.409)；轨迹 69.167 进入 collision，69.467 标签 发财→3筒，71.124 才改回发财。","识别输出":"西风 / 3筒","真实牌名":"发财","真实玩家":"我","真实动作":"未知","轻微碰撞":"是","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=105,91,76（bbox 956.6,322.1,1068.1,398.6）；cda17f T13 collision 69.167，tile_changed 69.467 conf 0.103","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case14_70333ms_facai_as_3tong_collision.jpg","备注":"69.167 相邻位置新出现 T14(1条)，两牌靠拢触发碰撞；cls top3 白板0.103/3条0.091，置信度极低。"},{"序号":"15","视频名":"麻将素材1.mp4","时间戳_毫秒":"70409","失败类别":"牌名错判（碰撞相邻）","错误现象":"桌面平躺的1条被识别为「西风」；与发财相邻，69.167 起同处碰撞区域。","识别输出":"西风","真实牌名":"1条","真实玩家":"下家","真实动作":"未知","轻微碰撞":"是","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=92,77（bbox 1063.1,337.5,1172.6,424.2）；cda17f T14 new 69.167 1条 conf 0.225 det=3筒","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case15_70409ms_1tiao_as_xifeng.jpg","备注":"cls top3 白板0.225/3条0.067/9万0.065。"},{"序号":"16","视频名":"麻将素材1.mp4","时间戳_毫秒":"70800","失败类别":"轨迹断裂重建","错误现象":"70.800 一帧内移除 8 条轨迹（T7,T9,T12–T17）并新建 5 条（T18–T23）；此前 70.457 也发生过 T12/T13 重建。","识别输出":"新轨迹 T18–T23","真实牌名":"未知","真实玩家":"未知","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"未知","头部晃动":"否","证据来源":"cda17f 70.457 & 70.800 transitions","真值可靠度":"日志+画面（无人工真值）","截图文件":"screenshots/case16_70800ms_track_reset.jpg","备注":"与案例21同为整批重建；此时牌面标签仍含 北风/西风/发财/1条/2万。"},{"序号":"17","视频名":"麻将素材1.mp4","时间戳_毫秒":"71607","失败类别":"漏检","错误现象":"画面中心至少 6 张牌可见（9万、北、西、发财、1条、右下西风），日志仅 3 个目标（T19 西风、T20 发财、T22 1条）；北、9万、右下西风漏检。","识别输出":"3个目标（漏3张）","真实牌名":"未知","真实玩家":"未知","真实动作":"未知","轻微碰撞":"未知","遮挡":"是","旋转":"未知","头部晃动":"否","证据来源":"dc8007 t=71.607 n_targets=3 raw=18；帧 71.607","真值可靠度":"日志+画面（无人工真值）","截图文件":"screenshots/case17_71607ms_missed_3_tiles.jpg","备注":"对家手臂横过牌区，9万与右下西风被绿墙遮住下半部；raw_dets 18 但仅 3 个进入追踪。"},{"序号":"18","视频名":"麻将素材1.mp4","时间戳_毫秒":"72102","失败类别":"误检（遮挡牌）","错误现象":"右下角被绿墙遮住下半部的牌被识别为「南风」并挂归属「我」；人工忽略误检。同位置 72.957 被纠正为西风（见案例16）。","识别输出":"南风","真实牌名":"未知（同位置72.957人工确认为西风）","真实玩家":"不适用","真实动作":"不适用","轻微碰撞":"否","遮挡":"是","旋转":"是","头部晃动":"否","证据来源":"corrections id=78（table_hide，bbox 1193.0,403.2,1309.5,461.0）；cda17f T8 西风 conf 0.488 det=1条 top3 南风0.488","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case18_72102ms_nanfeng_fp_occluded.jpg","备注":"牌只露出上半部「西」字；分类器给南风0.488，半截字被补全成错字。"},{"序号":"19","视频名":"麻将素材1.mp4","时间戳_毫秒":"72291","失败类别":"轨迹串牌+牌名错判（遮挡）","错误现象":"手推牌后牌位轻微左移：原在 [833,335,952,391] 的北风轨迹 T10 在 72.291 跳到 [729,347,825,415] 的9万牌上并保持「北风」；72.163 同位置另有新轨迹 T24 标「3万」；72.746 仍判「3万」，73.069/73.137 才改判9万，73.445 又回退「3万」。","识别输出":"北风 / 西风 / 3万","真实牌名":"9万","真实玩家":"对家","真实动作":"未知（画面可见手部推牌）","轻微碰撞":"是","遮挡":"是","旋转":"是","头部晃动":"否","证据来源":"corrections id=106,93,112,83（移动后纠正，bbox 730.7,348.4,824.9,411.8）；cda17f moving T10 72.291 prev[833,335,952,391]→[729,347,825,415]；tile_changed 73.069 北风→9万 (top3 3万0.268/9万0.194)","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case19_72291ms_9wan_track_swap.jpg","备注":"9万下半部被绿墙遮挡；推牌使轨迹跳到相邻牌位，属典型“牌位轻微变化后串牌”。"},{"序号":"20","视频名":"麻将素材1.mp4","时间戳_毫秒":"72957","失败类别":"牌名错判（移动后）","错误现象":"推牌移动后，1条被识别为「北风」，人工纠正为1条。","识别输出":"北风","真实牌名":"1条","真实玩家":"下家","真实动作":"未知","轻微碰撞":"是","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=98（移动后纠正，bbox 1061.5,338.4,1171.9,424.2）；cda17f T14 1条 conf 0.344 det=3筒 top3 白板0.344/1筒0.183","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case20_72957ms_1tiao_as_beifeng.jpg","备注":"与案例14同一推牌动作期间；检测标签=3筒、分类 top1=白板，均非真值。"},{"序号":"21","视频名":"麻将素材1.mp4","时间戳_毫秒":"72957","失败类别":"牌名错判（遮挡）","错误现象":"右下角被绿墙遮住下半部的西风被识别为「南风」，人工纠正为西风。","识别输出":"南风","真实牌名":"西风","真实玩家":"下家","真实动作":"未知","轻微碰撞":"否","遮挡":"是","旋转":"是","头部晃动":"否","证据来源":"corrections id=99（bbox 1195.2,403.7,1309.2,460.4）；cda17f T8 西风 conf 0.209 det=1条 top3 南风0.209/3万0.16","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case21_72957ms_xifeng_as_nanfeng_occluded.jpg","备注":"半截字被补成南风；与案例13为同一张牌。"},{"序号":"22","视频名":"麻将素材1.mp4","时间戳_毫秒":"74063","失败类别":"轨迹串牌","错误现象":"下家西风轨迹 T8 在 74.235 从 [1195,403,1309,460] 跨 2.9 张牌跳到 [859,348,990,435] 的红中牌上（jump dist_tiles=2.9），标签仍「西风」、归属仍「下家」；人工在 74.063 纠正为红中/上家。","识别输出":"西风（轨迹落在红中牌上）","真实牌名":"红中","真实玩家":"上家","真实动作":"未知（画面可见手正在放置该牌）","轻微碰撞":"是","遮挡":"是","旋转":"是","头部晃动":"否","证据来源":"corrections id=79（bbox 859.6,349.2,989.0,433.3）；cda17f jump T8 74.235 dist_tiles=2.9；dc8007 T20 74.109 det=红中 cls top1 9万0.378","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case22_74063ms_hongzhong_track_jump.jpg","备注":"本批最典型的跨牌位串牌：轨迹整体搬到另一张牌上并沿用旧标签与旧归属。"},{"序号":"23","视频名":"麻将素材1.mp4","时间戳_毫秒":"74710","失败类别":"轨迹串牌","错误现象":"T9（北风，bbox [1004,369,1102,452]）在 74.710 跳到 [1196,403,1308,491] 的西风牌上（jump dist_tiles=2.05），同时 T8 被移除。","识别输出":"T9 北风→西风牌位","真实牌名":"未知（该位置画面可见西风牌，未经人工确认）","真实玩家":"未知","真实动作":"未知","轻微碰撞":"未知","遮挡":"是","旋转":"未知","头部晃动":"否","证据来源":"dc8007 jump T9 74.710 dist_tiles=2.05；cda17f 74.710 jump T9 dist 2.05 且 removed T8","真值可靠度":"日志+画面（无人工真值）","截图文件":"screenshots/case23_74710ms_track_jump_2tiles.jpg","备注":"与案例17同一秒级窗口内的第二起跳跃；牌区正被手部整理，属“牌位轻微变化后串牌”。"},{"序号":"24","视频名":"麻将素材1.mp4","时间戳_毫秒":"74960","失败类别":"轨迹串牌","错误现象":"T12（北风，bbox [742,353,855,417]）在 74.960 跨 2.6 张牌跳到 [1036,378,1150,426] 的牌位（jump dist_tiles=2.6），标签仍「北风」；同帧 T18 红中→6万，T11/T16/T17 被移除。","识别输出":"T12 北风→右侧牌位","真实牌名":"未知","真实玩家":"未知","真实动作":"未知","轻微碰撞":"是","遮挡":"未知","旋转":"未知","头部晃动":"否","证据来源":"04cc5d jump T12 74.960 dist_tiles=2.6 prev[742.1,352.7,855.4,417.2]→[1036.4,378.4,1149.9,425.8]；coll=1","真值可靠度":"日志+画面（无人工真值）","截图文件":"screenshots/case24_74960ms_track_jump_2p6.jpg","备注":"D 盘新日志里的第二处大跨度跳跃（前两处为 cda17f T8 2.9 张、dc8007 T9 2.05 张）；该牌位画面可见另一张北风，真值未经人工确认。"},{"序号":"25","视频名":"麻将素材1.mp4","时间戳_毫秒":"75662","失败类别":"牌名错判（倒置）","错误现象":"倒置的9万被识别为「北风」；T18 在 75.079 新建时标签「北风」，76.045 才 tile_changed 为9万（conf 0.667，det=6万）。","识别输出":"北风","真实牌名":"9万","真实玩家":"对家","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=113（bbox 831.2,345.7,941.6,419.8）；dc8007 T18 9万 reappeared conf 0.667 det=6万","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case25_75662ms_9wan_as_beifeng.jpg","备注":"牌倒置约180°；检测标签=6万、分类=9万、曾用标签=北风，三方不一致。"},{"序号":"26","视频名":"麻将素材1.mp4","时间戳_毫秒":"76187","失败类别":"误检（非牌物体）","错误现象":"画面右缘人手拿着的青色牌盒被识别为「2条」（bbox [1815,275,1919,430]），76.487 被移除。","识别输出":"2条","真实牌名":"无牌（牌盒）","真实玩家":"不适用","真实动作":"不适用","轻微碰撞":"否","遮挡":"是","旋转":"不适用","头部晃动":"否","证据来源":"cda17f T17 2条 76.187 new → 76.487 removed；dc8007 同位置 T17 北风/2条","真值可靠度":"日志+画面（无人工真值）","截图文件":"screenshots/case26_76187ms_cardbox_as_2tiao.jpg","备注":"牌盒被手举着且有运动模糊；位置在桌面外右缘。"},{"序号":"27","视频名":"麻将素材1.mp4","时间戳_毫秒":"76429","失败类别":"牌名错判（遮挡）+轨迹身份漂移","错误现象":"被绿墙遮住下部的白板：T16 74.835 新建时标「4筒」，76.487 改「白板」(conf 0.738，det=1条)；另一份日志同位置 T25 由「西风」→「白板」(77.007)。人工在 76.429 纠正为白板/我。","识别输出":"北风 / 4筒 / 西风","真实牌名":"白板","真实玩家":"我","真实动作":"未知","轻微碰撞":"否","遮挡":"是","旋转":"是","头部晃动":"否","证据来源":"corrections id=114（bbox 1185.3,413.2,1313.6,508.8）；cda17f T16 4筒→白板 76.487；dc8007 T25 西风→白板 77.007","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case27_76429ms_baiban_identity_drift.jpg","备注":"同一张牌先后挂过 4筒/西风/北风/白板 四个标签，身份不稳定。"},{"序号":"28","视频名":"麻将素材1.mp4","时间戳_毫秒":"80451","失败类别":"漏检","错误现象":"画面中心可见约 9–10 张牌，日志该帧仅 4 个目标（T14/T15 白板、T16 红中、T17 北风）；同一时间戳另一行日志才有 8 个目标。","识别输出":"4个目标（漏≥5张）","真实牌名":"未知","真实玩家":"未知","真实动作":"未知","轻微碰撞":"未知","遮挡":"否","旋转":"未知","头部晃动":"否","证据来源":"dc8007 t=80.451 两行 n=4 / n=8；帧 80.451","真值可靠度":"日志+画面（无人工真值）","截图文件":"screenshots/case28_80451ms_missed_many.jpg","备注":"漏检集中在 1条/九万/五万等斜放牌；同秒两行差异说明采样或两趟日志不一致，需人工复核。"},{"序号":"29","视频名":"麻将素材1.mp4","时间戳_毫秒":"81230","失败类别":"牌名错判","错误现象":"桌面平躺的9万被识别为「1条」（conf 0.123，det=6条）。","识别输出":"1条","真实牌名":"9万","真实玩家":"对家","真实动作":"未知","轻微碰撞":"否","遮挡":"否","旋转":"是","头部晃动":"否","证据来源":"corrections id=80（bbox 1098.4,333.2,1182.7,386.8）；dc8007 T22 1条 conf 0.123 det=6条 top3 1筒0.123/8条0.097","真值可靠度":"人工确认（纠错库）","截图文件":"screenshots/case29_81230ms_9wan_as_1tiao.jpg","备注":"牌横放；分类 top1 1筒0.123，与检测标签6条、最终标签1条均不同。"}]</script>
+  <script>
+    (function () {
+      const raw = document.getElementById('auditData').textContent;
+      const records = JSON.parse(raw);
+      const total = records.length;
+      const timeline = document.getElementById('timeline');
+      const empty = document.getElementById('empty');
+      const hitCount = document.getElementById('hitCount');
+      const catBoxes = Array.from(document.querySelectorAll('.cat'));
+      const toggleBump = document.getElementById('toggleBump');
+      const toggleOcclusion = document.getElementById('toggleOcclusion');
+      const toggleRotation = document.getElementById('toggleRotation');
+      const modal = document.getElementById('modal');
+      const modalInner = document.getElementById('modalInner');
+      const modalImage = document.getElementById('modalImage');
+      const modalCaption = document.getElementById('modalCaption');
+      const modalClose = document.getElementById('modalClose');
+
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function screenshotSrc(row) {
+        const file = String(row['截图文件'] || '').replace(/^screenshots\//, '');
+        return 'screenshots/' + file;
+      }
+
+      function seconds(ms) {
+        const n = Number(ms);
+        return Number.isFinite(n) ? (n / 1000).toFixed(3) : '';
+      }
+
+      function flagHtml(row, key) {
+        const v = row[key] || '';
+        const cls = v === '是' ? 'yes' : (v === '否' ? 'no' : '');
+        return '<span class="flag ' + cls + '">' + esc(key) + '：' + esc(v || '空') + '</span>';
+      }
+
+      function field(label, value) {
+        return '<div class="field"><div class="label">' + esc(label) + '</div><div class="value">' + esc(value) + '</div></div>';
+      }
+
+      function cardHtml(row, index) {
+        const src = screenshotSrc(row);
+        const ts = row['时间戳_毫秒'];
+        const sec = seconds(ts);
+        return [
+          '<article class="item" data-index="' + index + '">',
+          '  <div class="time-col">',
+          '    <div class="ms">' + esc(ts) + ' ms</div>',
+          '    <div class="sec">' + esc(sec) + ' s</div>',
+          '    <div class="seq">序号 ' + esc(row['序号']) + '</div>',
+          '  </div>',
+          '  <div class="card">',
+          '    <div class="card-head">',
+          '      <span class="badge">' + esc(row['失败类别']) + '</span>',
+          '      <span class="badge secondary">' + esc(row['视频名']) + '</span>',
+          '    </div>',
+          '    <div class="card-body">',
+          '      <div class="fields">',
+          field('识别输出', row['识别输出']),
+          '        <div class="field"><div class="label">真实牌名 / 真实玩家 / 真实动作</div><div class="value triple">',
+          '          <span><b>牌名：</b>' + esc(row['真实牌名']) + '</span>',
+          '          <span><b>玩家：</b>' + esc(row['真实玩家']) + '</span>',
+          '          <span><b>动作：</b>' + esc(row['真实动作']) + '</span>',
+          '        </div></div>',
+          '        <div class="field"><div class="label">四项姿态标志</div><div class="flags">',
+          flagHtml(row, '轻微碰撞') + flagHtml(row, '遮挡') + flagHtml(row, '旋转') + flagHtml(row, '头部晃动'),
+          '        </div></div>',
+          field('错误现象', row['错误现象']),
+          field('备注', row['备注']),
+          field('证据来源', row['证据来源']),
+          field('真值可靠度', row['真值可靠度']),
+          '      </div>',
+          '      <figure class="shot">',
+          '        <img class="thumb" src="' + esc(src) + '" alt="截图：' + esc(row['截图文件']) + '" data-src="' + esc(src) + '" data-caption="' + esc(ts + ' ms / ' + sec + ' s · ' + row['失败类别']) + '">',
+          '        <figcaption>点击放大</figcaption>',
+          '      </figure>',
+          '    </div>',
+          '  </div>',
+          '</article>'
+        ].join('\n');
+      }
+
+      function render() {
+        const selected = new Set(catBoxes.filter(b => b.checked).map(b => b.value));
+        const flags = [
+          ['遮挡', toggleOcclusion.checked],
+          ['轻微碰撞', toggleBump.checked],
+          ['旋转', toggleRotation.checked]
+        ];
+        const shown = records.filter(function (row) {
+          if (!selected.has(row['失败类别'])) return false;
+          return flags.every(function (pair) {
+            return !pair[1] || row[pair[0]] === '是';
+          });
+        });
+        timeline.innerHTML = shown.map(cardHtml).join('');
+        hitCount.textContent = String(shown.length);
+        empty.hidden = shown.length !== 0;
+      }
+
+      function openModal(img) {
+        modalImage.src = img.dataset.src || img.src;
+        modalImage.alt = img.alt || '截图放大';
+        modalCaption.textContent = img.dataset.caption || '';
+        modal.hidden = false;
+      }
+      function closeModal() {
+        modal.hidden = true;
+        modalImage.removeAttribute('src');
+      }
+
+      catBoxes.forEach(b => b.addEventListener('change', render));
+      [toggleBump, toggleOcclusion, toggleRotation].forEach(b => b.addEventListener('change', render));
+      document.getElementById('selectAll').addEventListener('click', function () {
+        catBoxes.forEach(b => b.checked = true); render();
+      });
+      document.getElementById('clearAll').addEventListener('click', function () {
+        catBoxes.forEach(b => b.checked = false); render();
+      });
+      document.getElementById('resetAll').addEventListener('click', function () {
+        catBoxes.forEach(b => b.checked = true);
+        toggleBump.checked = toggleOcclusion.checked = toggleRotation.checked = false;
+        render();
+      });
+      timeline.addEventListener('click', function (e) {
+        const img = e.target.closest('.thumb');
+        if (img) openModal(img);
+      });
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

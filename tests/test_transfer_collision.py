@@ -292,3 +292,42 @@ def test_annotate_tile_creates_track_with_uncertain_zone_or_confirms():
     row4 = mem.annotate_tile(15.0, [800, 300, 880, 410], hidden=True)
     assert row4 is not None
     assert all(t["tile"] != "9筒" or t["track_id"] != row4["track_id"] for t in mem.rows())
+
+
+# ---------------------------------------------------------------------------
+# 串牌守卫：长距离转移只在牌名高置信一致且落点没被占时允许
+# ---------------------------------------------------------------------------
+
+def test_long_jump_onto_different_tile_does_not_inherit_identity():
+    """西风轨迹消失后 2.9 张牌外出现红中：不得继承西风的牌名与归属（本视频 74.235s 同类）。"""
+    mem = _mem()
+    out = _settle(mem, [_det("西风", 100, origin_zone="下家", origin_conf=0.9)], 1.0)
+    assert out[0]["tile"] == "西风" and out[0]["zone"] == "下家"
+    old_tid = out[0]["track_id"]
+    rows = [_det("红中", 380, origin_zone="对家", origin_conf=0.9)]
+    for k in range(5):
+        out = _upd(mem, 10.0 + k * 0.5, rows)
+    red = [r for r in out if r["tile"] == "红中"]
+    assert red, "红中应作为新轨迹出现"
+    assert red[0]["track_id"] != old_tid
+    assert red[0]["tile"] == "红中" and red[0]["moved"] is False
+    assert red[0]["zone"] != "下家", "不得继承西风的归属"
+    assert red[0]["zone_uncertain"] is True
+    assert mem.jump_guard_skips >= 1
+    # 旧西风轨迹没有被搬到红中位置
+    old = [r for r in out if r["track_id"] == old_tid]
+    for r in old:
+        assert r["box"][0] < 200, "西风轨迹不应跳到红中位置"
+
+
+def test_long_jump_with_low_conf_label_is_blocked():
+    """长距离转移时新检测牌名置信度不足 0.5，即使牌名一致也不认领（低置信检测不算同牌证据）。"""
+    mem = _mem()
+    out = _settle(mem, [_det("9万", 100, origin_zone="对家", origin_conf=0.9)], 1.0)
+    old_tid = out[0]["track_id"]
+    rows = [_det("9万", 308, origin_zone="对家", origin_conf=0.9, conf=0.3)]
+    for k in range(5):
+        out = _upd(mem, 10.0 + k * 0.5, rows)
+    nine = [r for r in out if r["tile"] == "9万"]
+    assert nine and nine[0]["track_id"] != old_tid
+    assert mem.jump_guard_skips >= 1

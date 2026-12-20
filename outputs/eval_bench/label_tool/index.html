@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麻将评测帧标注工具（预标注版）</title>
+<style>
+  :root{--bg:#f6f8fb;--panel:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--blue:#2563eb;--blue2:#eff6ff;--red:#dc2626;--green:#15803d;--gray:#9ca3af;--shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
+  details{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px}
+  summary{cursor:pointer;font-weight:700;color:var(--blue)}
+  details .help-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  details ol{margin:0;padding-left:22px}
+  details li{margin:2px 0;break-inside:avoid}
+  header{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  button,select,input{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:6px 10px}
+  button{cursor:pointer}
+  button:hover{border-color:#93c5fd;background:var(--blue2)}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.danger{color:var(--red)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .spacer{flex:1}
+  .pill{padding:4px 9px;border-radius:999px;background:var(--blue2);color:var(--blue);border:1px solid #bfdbfe;font-size:12px}
+  #app{display:grid;grid-template-columns:190px minmax(0,1fr) 280px;gap:14px;padding:14px 16px 40px;max-width:1800px;margin:0 auto}
+  #thumbs,#predPanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;max-height:calc(100vh - 120px);overflow:auto;box-shadow:var(--shadow)}
+  #thumbs h3,#predPanel h3{margin:4px 4px 8px;font-size:13px;color:var(--muted)}
+  .thumb{display:flex;align-items:center;gap:8px;width:100%;padding:5px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;cursor:pointer}
+  .thumb:hover,.thumb.active{background:var(--blue2);border-color:#bfdbfe}
+  .thumb img{width:54px;height:32px;object-fit:cover;border-radius:4px;background:#e5e7eb;border:1px solid var(--line)}
+  .thumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  #editorCol{min-width:0;display:grid;gap:12px}
+  #stageCard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:var(--shadow)}
+  #stageHead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;color:var(--muted)}
+  #stage{position:relative;width:100%;aspect-ratio:16/9;background:#111;overflow:hidden;border-radius:8px;cursor:crosshair}
+  #mainImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
+  #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #predMarkers,#markers{position:absolute;inset:0;pointer-events:none}
+  #predMarkers{z-index:2}
+  #markers{z-index:3}
+  .marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:grab;display:flex;align-items:center;gap:4px;padding:2px 6px 2px 2px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:12px;white-space:nowrap}
+  .marker.selected{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.25)}
+  .marker .dot{width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:10px}
+  .pred-marker{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:3px;padding:2px 5px 2px 2px;border-radius:999px;background:rgba(243,244,246,.88);border:1px dashed var(--gray);color:#4b5563;font-size:11px;white-space:nowrap}
+  .pred-marker:hover{background:rgba(229,231,235,.96);border-color:#6b7280}
+  .pred-marker .dot{width:14px;height:14px;border-radius:50%;background:var(--gray);color:#fff;display:grid;place-items:center;font-size:9px}
+  .pred-marker .x{width:14px;height:14px;border-radius:50%;border:1px solid var(--gray);background:#fff;color:#6b7280;display:grid;place-items:center;font-size:10px;line-height:1}
+  #editor{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+  #editor .field{display:grid;gap:4px;min-width:120px}
+  #editor label{font-size:12px;color:var(--muted)}
+  .pred-progress{font-size:12px;color:var(--blue);background:var(--blue2);border:1px solid #bfdbfe;border-radius:999px;padding:3px 8px;margin-bottom:8px;display:inline-block}
+  .pred-row{border:1px solid var(--line);border-radius:8px;padding:7px;margin-bottom:6px;background:#fafafa}
+  .pred-row .meta{font-size:12px;color:var(--muted);margin-bottom:5px;word-break:break-all}
+  .pred-row .ops{display:flex;gap:4px;flex-wrap:wrap}
+  .pred-row button{padding:3px 7px;font-size:12px}
+  .pred-empty{font-size:12px;color:var(--muted);padding:8px}
+  #tilePicker{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:20px}
+  #tilePicker[hidden]{display:none}
+  .picker{width:min(680px,96vw);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;padding:16px;box-shadow:0 20px 60px rgba(15,23,42,.35)}
+  .picker h2{margin:0 0 10px;font-size:18px}
+  .picker input{width:100%;margin-bottom:10px}
+  .tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+  .tile-btn{padding:9px 0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+  .tile-btn:hover,.tile-btn.active{background:var(--blue2);border-color:var(--blue);color:var(--blue)}
+  .picker .hint{color:var(--muted);font-size:12px;margin-top:10px}
+  .kbd{display:inline-block;padding:1px 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;background:#f9fafb;font-size:11px}
+  #dropHint{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(37,99,235,.12);border:3px dashed var(--blue);color:var(--blue);font-size:22px;font-weight:700}
+  #dropHint.show{display:grid}
+  @media(max-width:1200px){#app{grid-template-columns:1fr}#thumbs,#predPanel{max-height:190px}.thumb{display:inline-flex;width:auto;margin:2px}details .help-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<details open>
+  <summary>使用说明（预标注 + 整帧全标 + 快捷键）</summary>
+  <div class="help-grid">
+    <ol>
+      <li>点“选择 frames 文件夹”打开 <code>outputs/eval_bench/frames/</code>，或直接把图片拖进窗口。</li>
+      <li>左侧缩略图切帧；主画布按 1920×1080 原坐标换算，点击位置即牌中心。</li>
+      <li>点“导入预标注”选择 <code>preds_baseline.jsonl</code>，按 frame 分组加载。</li>
+      <li>未处理预标注显示为浅灰圆点+灰牌名；左键点击即采纳为一条标注。</li>
+      <li>右键点预标注，或点灰点上的 ×，即否决并写入 rejected，不写 labels。</li>
+      <li>右侧“整帧全标”列出当前帧未处理项，可逐个采纳/否决/改牌名。</li>
+      <li>改牌名会打开 34 类选择器，确认后按新牌名采纳。</li>
+      <li>手动点空白处新增一张牌的逻辑保留，用于漏检补标。</li>
+      <li>zone 按最新 <code>regions.json</code> 自动算（我手牌区下沿 0.90），可手改。</li>
+      <li>occluded 默认“无”、orient 默认“正”；特殊情况再改。</li>
+      <li>上一张/下一张、撤销、清空当前帧都在顶部；自动写 localStorage。</li>
+      <li>“导出 labels.jsonl”严格按原 schema；“导出 rejected.jsonl”只含 frame,cx,cy,tile_pred。</li>
+    </ol>
+    <div>
+      <p style="margin:0 0 6px"><b>快捷键表</b></p>
+      <table style="border-collapse:collapse;width:100%;font-size:12px">
+        <tr><td style="border:1px solid var(--line);padding:4px"><span class="kbd">Tab</span></td><td style="border:1px solid var(--line);padding:4px">中心+牌名 / 四角模式</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:4px"><span class="kbd">1-9</span></td><td style="border:1px solid var(--line);padding:4px">选万/筒/条前缀并过滤</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:4px"><span class="kbd">←→↑↓</span></td><td style="border:1px solid var(--line);padding:4px">弹层中选牌；非弹层切帧</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:4px"><span class="kbd">Enter</span></td><td style="border:1px solid var(--line);padding:4px">确认高亮牌名</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:4px"><span class="kbd">Esc</span></td><td style="border:1px solid var(--line);padding:4px">关闭牌名弹层</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:4px"><span class="kbd">Delete</span></td><td style="border:1px solid var(--line);padding:4px">删除选中标注</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:4px"><span class="kbd">Ctrl+Z</span></td><td style="border:1px solid var(--line);padding:4px">撤销</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:4px"><span class="kbd">右键</span></td><td style="border:1px solid var(--line);padding:4px">否决最近预标注</td></tr>
+      </table>
+    </div>
+  </div>
+</details>
+
+<header>
+  <button id="btnFolder" class="primary">选择 frames 文件夹</button>
+  <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+  <button id="btnImport">导入 labels.jsonl</button>
+  <input id="importInput" type="file" accept=".jsonl,.json,text/plain" hidden>
+  <button id="btnPredImport">导入预标注</button>
+  <input id="predInput" type="file" accept=".jsonl,.json,text/plain" hidden>
+  <button id="btnExport" class="primary">导出 labels.jsonl</button>
+  <button id="btnExportRejected">导出 rejected.jsonl</button>
+  <span class="spacer"></span>
+  <button id="btnPrev">上一张</button>
+  <button id="btnNext">下一张</button>
+  <button id="btnUndo">撤销</button>
+  <button id="btnClear" class="danger">清空当前帧</button>
+  <span id="modePill" class="pill">模式：中心+牌名</span>
+  <span id="counter" class="pill">0 / 0</span>
+</header>
+
+<div id="app">
+  <aside id="thumbs">
+    <h3>帧列表</h3>
+    <div id="thumbList"></div>
+  </aside>
+  <div id="editorCol">
+    <section id="stageCard">
+      <div id="stageHead">
+        <span id="fileName">未选择图片</span>
+        <span id="frameInfo"></span>
+        <span id="cornerHint"></span>
+      </div>
+      <div id="stage">
+        <img id="mainImg" alt="当前帧">
+        <svg id="overlay" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
+        <div id="predMarkers"></div>
+        <div id="markers"></div>
+      </div>
+    </section>
+    <section id="editor">
+      <div class="field"><label>牌名</label><input id="editTile" list="tileList" placeholder="点击牌后修改"></div>
+      <datalist id="tileList"></datalist>
+      <div class="field"><label>zone</label><select id="editZone"></select></div>
+      <div class="field"><label>occluded</label><select id="editOccluded"><option>无</option><option>部分</option></select></div>
+      <div class="field"><label>orient</label><select id="editOrient"><option>正</option><option>横</option><option>倒</option><option>斜</option></select></div>
+      <button id="btnDelete" class="danger">删除选中牌</button>
+      <span style="color:var(--muted);font-size:12px">灰点=未处理预标注；左键采纳，右键/× 否决。</span>
+    </section>
+  </div>
+  <aside id="predPanel">
+    <h3>整帧全标</h3>
+    <div id="predProgress" class="pred-progress">已处理 0 / 共 0</div>
+    <div id="predList"><div class="pred-empty">尚未导入预标注。</div></div>
+  </aside>
+</div>
+
+<div id="tilePicker" hidden>
+  <div class="picker">
+    <h2 id="pickerTitle">选择牌名</h2>
+    <input id="tileSearch" placeholder="输入牌名过滤，如 5万 / 北风 / 发财；或按 1-9 选万筒条前缀">
+    <div id="tileGrid" class="tiles"></div>
+    <div class="hint">键盘：1–9 选万/筒/条前缀，方向键移动高亮，回车确认，Esc 取消。风牌/箭牌可直接输入搜索。</div>
+  </div>
+</div>
+<div id="dropHint">松开鼠标导入图片</div>
+
+<script>
+(function(){
+  "use strict";
+  const W=1920,H=1080;
+  const REGIONS={"我_手牌区":[[0.03,0.585],[0.93,0.585],[0.93,0.9],[0.03,0.9]],"我_副露带":[[0.02,0.47],[0.34,0.47],[0.34,0.585],[0.02,0.585]],"上家_副露带":[[0.15,0.24],[0.35,0.24],[0.35,0.43],[0.15,0.43]],"下家_副露带":[[0.66,0.24],[0.86,0.24],[0.86,0.45],[0.66,0.45]],"对家_副露带":[[0.36,0.205],[0.65,0.205],[0.65,0.265],[0.36,0.265]],"中间出牌区":[[0.355,0.265],[0.655,0.265],[0.7,0.475],[0.3,0.475]],"牌墙_我前":[[0,0.455],[0.345,0.455],[0.345,0.59],[0,0.59]],"牌墙_对家":[[0.33,0.1],[0.66,0.1],[0.66,0.21],[0.33,0.21]],"牌墙_上家":[[0.13,0.05],[0.33,0.1],[0.33,0.26],[0.13,0.26]],"牌墙_下家":[[0.66,0.2],[0.78,0.2],[0.8,0.46],[0.66,0.46]]};
+  const ZONE_MAP={"我_手牌区":"我手牌","我_副露带":"我副露带","上家_副露带":"上家副露带","下家_副露带":"下家副露带","对家_副露带":"对家副露带","中间出牌区":"中间出牌区","牌墙_我前":"牌墙","牌墙_对家":"牌墙","牌墙_上家":"牌墙","牌墙_下家":"牌墙"};
+  const ZONES=["我手牌","我副露带","上家副露带","对家副露带","下家副露带","中间出牌区","牌墙","区域外"];
+  const SUITS={万:[1,2,3,4,5,6,7,8,9].map(n=>n+"万"),筒:[1,2,3,4,5,6,7,8,9].map(n=>n+"筒"),条:[1,2,3,4,5,6,7,8,9].map(n=>n+"条")};
+  const HONORS=["东风","南风","西风","北风","红中","发财","白板"];
+  const TILES=[...SUITS.万,...SUITS.筒,...SUITS.条,...HONORS];
+  const STORE_KEY="mahjong_eval_bench_labels_v1";
+  const $=id=>document.getElementById(id);
+  const stage=$("stage"),mainImg=$("mainImg"),overlay=$("overlay"),markersEl=$("markers"),predMarkersEl=$("predMarkers");
+  let images=[],current=-1,labelsByFrame={},undoStack=[],selectedId=null,mode="center",pending=null,cornerPts=[],dragging=null,pickerTarget=null,filteredTiles=[],pickerIndex=0,seq=1,suppressClick=false;
+  let predsByFrame={},processedPreds={},rejected=[],predSeq=1;
+
+  function pointInPoly(x,y,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))hit=!hit}return hit}
+  function zoneFor(cx,cy){const nx=cx/W,ny=cy/H;for(const [name,poly] of Object.entries(REGIONS)){if(pointInPoly(nx,ny,poly))return ZONE_MAP[name]||"区域外"}return "区域外"}
+  function tmsFromName(name){const m=/_(\d+)ms_/.exec(name||"");return m?parseInt(m[1],10):0}
+  function frameName(){return current>=0&&images[current]?images[current].name:""}
+  function frameLabels(){const f=frameName();if(!f)return [];if(!labelsByFrame[f])labelsByFrame[f]=[];return labelsByFrame[f]}
+  function framePreds(){const f=frameName();return predsByFrame[f]||[]}
+  function processedSet(f){return new Set(processedPreds[f]||[])}
+  function unprocessedPreds(f){const s=processedSet(f);return framePreds().filter(p=>!s.has(p._pid))}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify({labelsByFrame,current,predsByFrame,processedPreds,rejected,predSeq}))}catch(e){}}
+  function load(){
+    try{
+      const d=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(!d)return;
+      if(d.labelsByFrame)labelsByFrame=d.labelsByFrame;
+      if(d.predsByFrame)predsByFrame=d.predsByFrame;
+      if(d.processedPreds)processedPreds=d.processedPreds;
+      if(Array.isArray(d.rejected))rejected=d.rejected;
+      if(d.predSeq)predSeq=d.predSeq;
+    }catch(e){}
+  }
+  function snapshot(){return {frame:frameName(),labels:JSON.parse(JSON.stringify(labelsByFrame[frameName()]||[])),processed:JSON.parse(JSON.stringify(processedPreds[frameName()]||[])),rejected:JSON.parse(JSON.stringify(rejected))}}
+  function pushUndo(){undoStack.push(snapshot());if(undoStack.length>80)undoStack.shift()}
+  function undo(){
+    const s=undoStack.pop();if(!s)return;
+    labelsByFrame[s.frame]=s.labels;processedPreds[s.frame]=s.processed;rejected=s.rejected;selectedId=null;save();render();
+  }
+
+  function renderThumbs(){
+    const box=$("thumbList");box.innerHTML="";
+    images.forEach((im,i)=>{
+      const b=document.createElement("button");b.className="thumb"+(i===current?" active":"");
+      b.innerHTML='<img src="'+im.url+'" alt=""><span>'+esc(im.name)+'</span>';
+      b.onclick=()=>selectImage(i);box.appendChild(b);
+    });
+    $("counter").textContent=(current+1)+" / "+images.length;
+  }
+  function selectImage(i){current=clamp(i,0,Math.max(0,images.length-1));selectedId=null;cornerPts=[];pending=null;render();save()}
+  function render(){
+    const im=images[current];
+    if(im){mainImg.src=im.url;$("fileName").textContent=im.name;$("frameInfo").textContent="t_ms="+im.tMs+" · 标注 "+frameLabels().length+" 张 · 预标注 "+framePreds().length+" 条";}
+    else{mainImg.removeAttribute("src");$("fileName").textContent="未选择图片";$("frameInfo").textContent="";}
+    renderPredMarkers();renderMarkers();renderPredPanel();
+    $("modePill").textContent="模式："+(mode==="center"?"中心+牌名":"四角");
+    $("cornerHint").textContent=mode==="corners"?"四角模式：点 4 个顺时针角或 2 个对角":"中心模式：点击牌中心";
+    renderThumbs();renderEditor();
+  }
+  function renderMarkers(){
+    markersEl.innerHTML="";overlay.innerHTML="";
+    frameLabels().forEach(r=>{
+      const el=document.createElement("div");el.className="marker"+(r._id===selectedId?" selected":"");
+      el.style.left=(r.cx/W*100)+"%";el.style.top=(r.cy/H*100)+"%";
+      el.innerHTML='<span class="dot">'+esc(r.tile==="未知"?"?":r.tile.slice(0,1))+'</span><span>'+esc(r.tile)+'</span>';
+      el.onclick=e=>e.stopPropagation();
+      el.onmousedown=e=>{e.stopPropagation();selectedId=r._id;const p=evtToImg(e);dragging={id:r._id,dx:r.cx-p.x,dy:r.cy-p.y,start:{cx:r.cx,cy:r.cy,pts:r.pts}};pushUndo();renderMarkers();renderEditor()};
+      markersEl.appendChild(el);
+      if(r.pts&&r.pts.length>=2){
+        const poly=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+        poly.setAttribute("points",r.pts.map(p=>p.join(",")).join(" "));
+        poly.setAttribute("fill","rgba(37,99,235,.12)");poly.setAttribute("stroke","#2563eb");poly.setAttribute("stroke-width","3");
+        overlay.appendChild(poly);
+      }
+    });
+  }
+  function renderPredMarkers(){
+    predMarkersEl.innerHTML="";
+    unprocessedPreds(frameName()).forEach(p=>{
+      const el=document.createElement("div");el.className="pred-marker";
+      el.style.left=(p.cx/W*100)+"%";el.style.top=(p.cy/H*100)+"%";
+      el.innerHTML='<span class="dot">'+esc((p.tile_pred||"?").slice(0,1))+'</span><span>'+esc(p.tile_pred)+'</span><span class="x" title="否决">×</span>';
+      el.onclick=e=>{e.stopPropagation();adoptPred(p._pid)};
+      el.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();rejectPred(p._pid)};
+      const x=el.querySelector(".x");x.onclick=e=>{e.stopPropagation();rejectPred(p._pid)};
+      predMarkersEl.appendChild(el);
+    });
+  }
+  function renderPredPanel(){
+    const box=$("predList");box.innerHTML="";
+    const all=framePreds(),done=all.length-unprocessedPreds(frameName()).length;
+    $("predProgress").textContent="已处理 "+done+" / 共 "+all.length;
+    if(!all.length){box.innerHTML='<div class="pred-empty">尚未导入预标注。</div>';return}
+    const todo=unprocessedPreds(frameName());
+    if(!todo.length){box.innerHTML='<div class="pred-empty">本帧预标注已全部处理。</div>';return}
+    todo.forEach(p=>{
+      const row=document.createElement("div");row.className="pred-row";
+      row.innerHTML='<div class="meta">'+esc(p.tile_pred)+' · score='+esc(Number(p.score||0).toFixed(3))+' · ('+Math.round(p.cx)+','+Math.round(p.cy)+')</div>';
+      const ops=document.createElement("div");ops.className="ops";
+      const a=document.createElement("button");a.textContent="采纳";a.onclick=()=>adoptPred(p._pid);
+      const r=document.createElement("button");r.textContent="否决";r.className="danger";r.onclick=()=>rejectPred(p._pid);
+      const c=document.createElement("button");c.textContent="改牌名";c.onclick=()=>openPredPicker(p._pid);
+      ops.appendChild(a);ops.appendChild(r);ops.appendChild(c);row.appendChild(ops);box.appendChild(row);
+    });
+  }
+  function renderEditor(){
+    const r=frameLabels().find(x=>x._id===selectedId);
+    $("editTile").value=r?r.tile:"";
+    $("editZone").value=r?r.zone:"中间出牌区";
+    $("editOccluded").value=r?r.occluded:"无";
+    $("editOrient").value=r?r.orient:"正";
+    $("btnDelete").disabled=!r;
+  }
+  function evtToImg(e){const r=stage.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width*W,0,W),y:clamp((e.clientY-r.top)/r.height*H,0,H)}}
+
+  function addRecord(tile,cx,cy,pts,predId){
+    const r={_id:seq++,_predId:predId||null,frame:frameName(),t_ms:images[current]?images[current].tMs:0,tile,cx:Math.round(cx),cy:Math.round(cy),pts:pts?pts.map(p=>[Math.round(p[0]),Math.round(p[1])]):null,zone:zoneFor(cx,cy),occluded:"无",orient:"正"};
+    frameLabels().push(r);selectedId=r._id;save();render();return r;
+  }
+  function findPred(pid){return framePreds().find(p=>p._pid===pid)}
+  function markProcessed(pid){const f=frameName();if(!processedPreds[f])processedPreds[f]=[];if(!processedPreds[f].includes(pid))processedPreds[f].push(pid)}
+  function adoptPred(pid,tileOverride){
+    const p=findPred(pid);if(!p)return;
+    pushUndo();markProcessed(pid);
+    addRecord(tileOverride||p.tile_pred||"未知",p.cx,p.cy,null,pid);
+  }
+  function rejectPred(pid){
+    const p=findPred(pid);if(!p)return;
+    pushUndo();markProcessed(pid);
+    rejected.push({frame:p.frame,cx:Math.round(p.cx),cy:Math.round(p.cy),tile_pred:p.tile_pred||""});
+    save();render();
+  }
+  function rejectNearest(e){
+    const p=evtToImg(e);let best=null,bd=1e9;
+    unprocessedPreds(frameName()).forEach(q=>{const d=Math.hypot(q.cx-p.cx,q.cy-p.cy);if(d<bd){bd=d;best=q}});
+    if(best&&bd<=30)rejectPred(best._pid);
+  }
+
+  function openPicker(target,title){
+    pickerTarget=target;filteredTiles=TILES.slice();pickerIndex=0;$("tileSearch").value="";$("pickerTitle").textContent=title||"选择牌名";$("tilePicker").hidden=false;renderTiles();setTimeout(()=>$("tileSearch").focus(),0)
+  }
+  function openPredPicker(pid){
+    const p=findPred(pid);if(!p)return;
+    openPicker({kind:"pred",pid,cx:p.cx,cy:p.cy,pts:null},"改牌名后采纳："+(p.tile_pred||"未知"));
+  }
+  function closePicker(){$("tilePicker").hidden=true;pickerTarget=null}
+  function renderTiles(){
+    const grid=$("tileGrid");grid.innerHTML="";
+    filteredTiles.forEach((tile,i)=>{
+      const b=document.createElement("button");b.className="tile-btn"+(i===pickerIndex?" active":"");b.textContent=tile;
+      b.onclick=()=>chooseTile(tile);grid.appendChild(b);
+    });
+  }
+  function chooseTile(tile){
+    if(!pickerTarget)return;
+    if(pickerTarget.kind==="pred"){
+      const pid=pickerTarget.pid;closePicker();adoptPred(pid,tile);return;
+    }
+    const {cx,cy,pts}=pickerTarget;pushUndo();closePicker();addRecord(tile,cx,cy,pts);
+  }
+  function applyFilter(){
+    const q=$("tileSearch").value.trim();
+    filteredTiles=TILES.filter(t=>!q||t.includes(q));pickerIndex=0;renderTiles();
+  }
+  function openPickerWithPrefix(prefix){
+    openPicker(pickerTarget||{kind:"manual",cx:W/2,cy:H/2,pts:null});
+    $("tileSearch").value=prefix;applyFilter();
+  }
+  function movePicker(delta){if(!filteredTiles.length)return;pickerIndex=(pickerIndex+delta+filteredTiles.length)%filteredTiles.length;renderTiles();const el=document.querySelector(".tile-btn.active");if(el)el.scrollIntoView({block:"nearest"})}
+
+  stage.addEventListener("contextmenu",e=>{e.preventDefault();rejectNearest(e)});
+  stage.addEventListener("click",e=>{
+    if(dragging||suppressClick)return;
+    const p=evtToImg(e);
+    if(mode==="center"){
+      openPicker({kind:"manual",cx:p.x,cy:p.y,pts:null});
+    }else{
+      cornerPts.push(p);
+      if(cornerPts.length===2){
+        const [a,b]=cornerPts;
+        const pts=[[a.x,a.y],[b.x,a.y],[b.x,b.y],[a.x,b.y]];
+        const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
+        openPicker({kind:"manual",cx,cy,pts});cornerPts=[];
+      }else if(cornerPts.length>=4){
+        const pts=cornerPts.slice(0,4);cornerPts=[];
+        const cx=pts.reduce((s,p)=>s+p[0],0)/4,cy=pts.reduce((s,p)=>s+p[1],0)/4;
+        openPicker({kind:"manual",cx,cy,pts});
+      }
+      $("cornerHint").textContent="四角模式：已点 "+cornerPts.length+" 角（目标 4 或 2）";
+    }
+  });
+  document.addEventListener("mousemove",e=>{
+    if(!dragging)return;
+    const p=evtToImg(e),r=frameLabels().find(x=>x._id===dragging.id);
+    if(!r)return;
+    const dx=p.x+dragging.dx-dragging.start.cx,dy=p.y+dragging.dy-dragging.start.cy;
+    r.cx=Math.round(clamp(dragging.start.cx+dx,0,W));r.cy=Math.round(clamp(dragging.start.cy+dy,0,H));
+    if(r.pts)r.pts=r.pts.map(q=>[Math.round(clamp(q[0]+dx,0,W)),Math.round(clamp(q[1]+dy,0,H))]);
+    renderMarkers();
+  });
+  document.addEventListener("mouseup",()=>{if(dragging){dragging=null;suppressClick=true;setTimeout(()=>{suppressClick=false},0);save();renderEditor()}});
+
+  $("btnFolder").onclick=()=>$("folderInput").click();
+  $("folderInput").onchange=e=>loadFiles(Array.from(e.target.files));
+  function loadFiles(files){
+    const ok=files.filter(f=>/\.(jpe?g|png|webp)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,"zh-CN"));
+    images.forEach(im=>URL.revokeObjectURL(im.url));
+    images=ok.map(f=>({name:f.name,url:URL.createObjectURL(f),tMs:tmsFromName(f.name)}));
+    current=images.length?0:-1;render();
+  }
+  function isDragImage(e){return Array.from(e.dataTransfer&&e.dataTransfer.items||[]).some(it=>it.kind==="file"&&it.type.startsWith("image/"))}
+  window.addEventListener("dragover",e=>{e.preventDefault();if(isDragImage(e))$("dropHint").classList.add("show")});
+  window.addEventListener("dragleave",e=>{if(e.relatedTarget===null)$("dropHint").classList.remove("show")});
+  window.addEventListener("drop",e=>{e.preventDefault();$("dropHint").classList.remove("show");if(isDragImage(e))loadFiles(Array.from(e.dataTransfer.files))});
+
+  $("btnPrev").onclick=()=>selectImage(current-1);
+  $("btnNext").onclick=()=>selectImage(current+1);
+  $("btnUndo").onclick=()=>undo();
+  $("btnClear").onclick=()=>{if(!frameName())return;if(!confirm("清空当前帧全部标注？"))return;pushUndo();labelsByFrame[frameName()]=[];selectedId=null;save();render()};
+  $("btnDelete").onclick=()=>deleteSelected();
+  function deleteSelected(){
+    if(selectedId==null)return;pushUndo();labelsByFrame[frameName()]=(labelsByFrame[frameName()]||[]).filter(r=>r._id!==selectedId);selectedId=null;save();render();
+  }
+  $("editTile").onchange=e=>{const r=frameLabels().find(x=>x._id===selectedId);if(r){pushUndo();r.tile=e.target.value.trim()||"未知";save();renderMarkers()}};
+  ["editZone","editOccluded","editOrient"].forEach(id=>{
+    $(id).onchange=e=>{const r=frameLabels().find(x=>x._id===selectedId);if(!r)return;pushUndo();const k={editZone:"zone",editOccluded:"occluded",editOrient:"orient"}[id];r[k]=e.target.value;save();renderEditor()};
+  });
+  $("tileSearch").oninput=applyFilter;
+
+  $("btnImport").onclick=()=>$("importInput").click();
+  $("importInput").onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const rd=new FileReader();rd.onload=()=>{
+      try{
+        const lines=String(rd.result).split(/\r?\n/).filter(Boolean);let n=0;
+        lines.forEach(line=>{const d=JSON.parse(line);if(!d||!d.frame)return;if(!labelsByFrame[d.frame])labelsByFrame[d.frame]=[];labelsByFrame[d.frame].push(normalize(d));n++});
+        save();render();alert("已导入 "+n+" 行标注");
+      }catch(err){alert("导入失败："+err.message)}
+    };rd.readAsText(f,"utf-8");e.target.value="";
+  };
+  function normalize(d){
+    return {_id:seq++,frame:String(d.frame||""),t_ms:Number(d.t_ms)||0,tile:String(d.tile||"未知"),cx:Math.round(Number(d.cx)||0),cy:Math.round(Number(d.cy)||0),pts:Array.isArray(d.pts)?d.pts.map(p=>[Math.round(Number(p[0])||0),Math.round(Number(p[1])||0)]):null,zone:ZONES.includes(d.zone)?d.zone:"区域外",occluded:d.occluded==="部分"?"部分":"无",orient:["正","横","倒","斜"].includes(d.orient)?d.orient:"正"};
+  }
+
+  $("btnPredImport").onclick=()=>$("predInput").click();
+  $("predInput").onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const rd=new FileReader();rd.onload=()=>{
+      try{
+        const n=loadPredsText(String(rd.result));alert("已导入预标注 "+n+" 行");
+      }catch(err){alert("预标注导入失败："+err.message)}
+    };rd.readAsText(f,"utf-8");e.target.value="";
+  };
+  function loadPredsText(text){
+    const lines=String(text||"").split(/\r?\n/).filter(Boolean);let n=0;
+    lines.forEach(line=>{
+      const d=JSON.parse(line);if(!d||!d.frame)return;
+      const frame=String(d.frame),cx=Number(d.cx),cy=Number(d.cy);
+      if(!Number.isFinite(cx)||!Number.isFinite(cy))return;
+      if(!predsByFrame[frame])predsByFrame[frame]=[];
+      predsByFrame[frame].push({_pid:"p"+predSeq++,frame,t_ms:Number(d.t_ms)||tmsFromName(frame),cx,cy,tile_pred:String(d.tile_pred||d.tile||"未知"),score:Number(d.score)||0,zone:String(d.zone||"")});
+      n++;
+    });
+    save();render();return n;
+  }
+  window.__loadPredsFromText=loadPredsText;
+  window.__getPredStats=function(){const out={total:0,byFrame:{}};Object.keys(predsByFrame).forEach(f=>{out.byFrame[f]=predsByFrame[f].length;out.total+=predsByFrame[f].length});return out};
+
+  function exportRows(names,makeRow,filename){
+    const lines=[];
+    names.forEach(f=>{(makeRow.rowsFor(f)||[]).forEach(r=>lines.push(JSON.stringify(makeRow.out(r,f))))});
+    const blob=new Blob([lines.join("\n")+(lines.length?"\n":"")],{type:"application/json;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  $("btnExport").onclick=()=>{
+    const names=Array.from(new Set([...images.map(i=>i.name),...Object.keys(labelsByFrame)]));
+    exportRows(names,{rowsFor:f=>labelsByFrame[f]||[],out:r=>({frame:r.frame||"",t_ms:Number(r.t_ms)||0,tile:r.tile||"未知",cx:Math.round(r.cx),cy:Math.round(r.cy),pts:r.pts?r.pts.map(p=>[Math.round(p[0]),Math.round(p[1])]):null,zone:r.zone||"区域外",occluded:r.occluded||"无",orient:r.orient||"正"})},"labels.jsonl");
+  };
+  $("btnExportRejected").onclick=()=>{
+    const names=Array.from(new Set(rejected.map(r=>r.frame)));
+    exportRows(names,{rowsFor:f=>rejected.filter(r=>r.frame===f),out:r=>({frame:r.frame,cx:Math.round(r.cx),cy:Math.round(r.cy),tile_pred:r.tile_pred||""})},"rejected.jsonl");
+  };
+
+  document.addEventListener("keydown",e=>{
+    const inInput=/INPUT|SELECT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName);
+    if(!$("tilePicker").hidden){
+      if(e.key==="Escape"){closePicker();return}
+      if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();movePicker(1);return}
+      if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();movePicker(-1);return}
+      if(e.key==="Enter"){e.preventDefault();if(filteredTiles[pickerIndex])chooseTile(filteredTiles[pickerIndex]);return}
+      if(/^[1-9]$/.test(e.key)){e.preventDefault();openPickerWithPrefix(e.key);return}
+      return;
+    }
+    if(e.key==="Tab"){e.preventDefault();mode=mode==="center"?"corners":"center";cornerPts=[];render();return}
+    if(inInput)return;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();undo();return}
+    if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();deleteSelected();return}
+    if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();selectImage(current-1);return}
+    if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();selectImage(current+1);return}
+    if(/^[1-9]$/.test(e.key)){e.preventDefault();pickerTarget={kind:"manual",cx:W/2,cy:H/2,pts:null};openPickerWithPrefix(e.key);return}
+  });
+
+  $("tileList").innerHTML=TILES.map(t=>'<option value="'+esc(t)+'"></option>').join("");
+  $("editZone").innerHTML=ZONES.map(z=>'<option>'+z+'</option>').join("");
+  load();render();
+})();
+</script>
+</body>
+</html>

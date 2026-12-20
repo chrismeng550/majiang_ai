@@ -903,6 +903,8 @@ def build_glasses_view(
             "learning_total": int(auto.get("learning_total") or 0),
             "learning_samples": int(auto.get("learning_samples") or 0),
             "hand_source": hand_source,
+            "hand_conf": float(auto.get("hand_conf") or 0.0) if auto_available else 0.0,
+            "hand_lock_t": auto.get("hand_lock_t"),
             "saved": bool(auto.get("saved")),
             "saved_count": int(auto.get("saved_count") or 0),
             "hand_locked": hand_locked,

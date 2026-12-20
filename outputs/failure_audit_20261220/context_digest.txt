@@ -1,0 +1,460 @@
+#1 t=43.340 hand pred=5筒 5筒 7万 南风 2筒 8万 5条 白板 -> 5筒 5筒 7万 西风 2筒 8万 5条 白板 zone -> bbox=None
+#2 t=43.340 hand_tile pred=南风 -> 西风 zone -> bbox=[981.9, 641.5, 1116.7, 823.9]
+#3 t=44.552 hand pred=5筒 5筒 7万 南风 2筒 8万 5条 白板 -> 5筒 5筒 7万 西风 2筒 8万 5条 白板 zone -> bbox=None
+#4 t=47.148 hand pred=7万 南风 2筒 8万 5条 白板 2万 8万 1筒 2万 -> 7万 西风 2筒 8万 5条 白板 2万 8万 1筒 2万 zone -> bbox=None
+   tr t=47.033 new_track T1 {'tile': '白板', 'bbox': [115.6, 97.2, 244.8, 224.5]}
+   tr t=47.333 removed_track T1 {'tile': '白板'}
+#5 t=47.148 hand_tile pred=南风 -> 西风 zone -> bbox=[701.7, 635.5, 839.4, 827.5]
+   tr t=47.033 new_track T1 {'tile': '白板', 'bbox': [115.6, 97.2, 244.8, 224.5]}
+   tr t=47.333 removed_track T1 {'tile': '白板'}
+#6 t=53.051 table pred=西风 -> 西风 zone 对家->我 bbox=[916.3, 404.0, 1040.5, 469.1]
+   [麻将素材1_cd] t=53.13 T5 西风 confirmed own=我 conf=0.247 det=西风 iou=0.98 top3=[('南风', 0.247), ('3万', 0.129), ('2万', 0.106)]
+   tr t=52.354 new_track T5 {'tile': '西风', 'bbox': [917.4, 404.4, 1038.6, 467.7]}
+   tr t=52.654 event_bound T5 {'tile': '西风'}
+   tr t=53.130 new_track T6 {'tile': '2万', 'bbox': [1250.3, 647.5, 1382.2, 753.6]}
+   tr t=53.430 removed_track T6 {'tile': '2万'}
+   tr t=54.300 new_track T7 {'tile': '西风', 'bbox': [916.8, 403.7, 1039.2, 468.5]}
+   tr t=54.300 removed_track T2 {'tile': '西风'}
+   tr t=54.300 removed_track T4 {'tile': '3条'}
+   tr t=54.300 removed_track T5 {'tile': '西风'}
+#7 t=57.479 table pred=2万 -> 西风 zone 下家->下家 bbox=[924.7, 339.7, 1017.5, 402.2]
+   [麻将素材1_cd] t=57.425 T8 西风 confirmed own=下家 conf=0.155 det=4筒 iou=0.90 top3=[('南风', 0.155), ('4条', 0.119), ('西风', 0.089)]
+   tr t=56.275 new_track T7 {'tile': '白板', 'bbox': [1194.2, 643.1, 1324.8, 769.5]}
+   tr t=56.575 new_track T8 {'tile': '西风', 'bbox': [936.0, 332.7, 1066.9, 421.3]}
+   tr t=56.575 removed_track T7 {'tile': '白板'}
+   tr t=56.875 event_bound T8 {'tile': '西风'}
+#8 t=58.832 table pred=4筒 -> 西风 zone 下家->下家 bbox=[923.8, 338.7, 1016.9, 402.9]
+   [麻将素材1_cd] t=59.02 T8 西风 confirmed own=下家 conf=0.152 det=4筒 iou=0.99 top3=[('西风', 0.152), ('2万', 0.092), ('南风', 0.088)]
+#9 t=61.996 table_hide pred=白板 -> NONE zone 上家->我 bbox=[960.9, 204.5, 1053.6, 273.6]
+   tr t=61.356 new_track T9 {'tile': '北风', 'bbox': [829.0, 305.8, 951.9, 421.9]}
+   tr t=61.656 event_bound T9 {'tile': '北风'}
+   tr t=62.668 new_track T8 {'tile': '北风', 'bbox': [874.0, 353.5, 974.6, 418.0]}
+   tr t=62.968 event_bound T8 {'tile': '北风'}
+   tr t=63.101 new_track T10 {'tile': '北风', 'bbox': [765.2, 277.2, 889.3, 367.2]}
+#10 t=61.996 table pred=西风 -> 北风 zone 下家->上家 bbox=[874.2, 354.3, 972.2, 418.2]
+   [麻将素材1_cd] t=61.956 T9 北风 confirmed own=上家 conf=0.642 det=北风 iou=0.95 top3=[('北风', 0.642), ('南风', 0.052), ('9万', 0.048)]
+   tr t=61.356 new_track T9 {'tile': '北风', 'bbox': [829.0, 305.8, 951.9, 421.9]}
+   tr t=61.656 event_bound T9 {'tile': '北风'}
+   tr t=62.668 new_track T8 {'tile': '北风', 'bbox': [874.0, 353.5, 974.6, 418.0]}
+   tr t=62.968 event_bound T8 {'tile': '北风'}
+   tr t=63.101 new_track T10 {'tile': '北风', 'bbox': [765.2, 277.2, 889.3, 367.2]}
+#11 t=62.063 table pred=西风 -> 北风 zone 下家->对家 bbox=[873.4, 353.8, 974.7, 418.3]
+   [麻将素材1_cd] t=61.956 T9 北风 confirmed own=上家 conf=0.642 det=北风 iou=0.98 top3=[('北风', 0.642), ('南风', 0.052), ('9万', 0.048)]
+   tr t=61.356 new_track T9 {'tile': '北风', 'bbox': [829.0, 305.8, 951.9, 421.9]}
+   tr t=61.656 event_bound T9 {'tile': '北风'}
+   tr t=62.668 new_track T8 {'tile': '北风', 'bbox': [874.0, 353.5, 974.6, 418.0]}
+   tr t=62.968 event_bound T8 {'tile': '北风'}
+   tr t=63.101 new_track T10 {'tile': '北风', 'bbox': [765.2, 277.2, 889.3, 367.2]}
+   tr t=63.316 owner_changed T9 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+#12 t=62.540 table pred=北风 -> 北风 zone 上家->对家 bbox=[874.5, 354.2, 973.6, 417.2]
+   [麻将素材1_cd] t=62.54 T9 北风 confirmed own=上家 conf=0.547 det=北风 iou=0.95 top3=[('北风', 0.547), ('9万', 0.059), ('3条', 0.05)]
+   [麻将素材1_dc] t=62.668 T8 北风 unknown own=对家 conf=0.57 det=北风 iou=0.97 top3=[('北风', 0.57), ('9万', 0.066), ('南风', 0.056)]
+   tr t=61.356 new_track T9 {'tile': '北风', 'bbox': [829.0, 305.8, 951.9, 421.9]}
+   tr t=61.656 event_bound T9 {'tile': '北风'}
+   tr t=62.668 new_track T8 {'tile': '北风', 'bbox': [874.0, 353.5, 974.6, 418.0]}
+   tr t=62.968 event_bound T8 {'tile': '北风'}
+   tr t=63.101 new_track T10 {'tile': '北风', 'bbox': [765.2, 277.2, 889.3, 367.2]}
+   tr t=63.316 owner_changed T9 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=63.616 owner_changed T10 {'from': 'unknown', 'to': '上家', 'owner_source': '轮转推断'}
+#13 t=63.224 table pred=西风 -> 西风 zone 我->下家 bbox=[986.7, 354.0, 1077.6, 446.5]
+   [麻将素材1_cd] t=63.316 T8 西风 confirmed own=下家 conf=0.14 det=3条 iou=0.98 top3=[('西风', 0.14), ('3万', 0.113), ('南风', 0.089)]
+   [麻将素材1_dc] t=63.101 T9 西风 confirmed own=下家 conf=0.185 det=3条 iou=0.98 top3=[('3万', 0.185), ('西风', 0.171), ('南风', 0.085)]
+   tr t=62.668 new_track T8 {'tile': '北风', 'bbox': [874.0, 353.5, 974.6, 418.0]}
+   tr t=62.668 new_track T9 {'tile': '西风', 'bbox': [986.5, 354.2, 1076.4, 447.6]}
+   tr t=62.968 event_bound T8 {'tile': '北风'}
+   tr t=62.968 event_bound T9 {'tile': '西风'}
+   tr t=63.101 new_track T10 {'tile': '北风', 'bbox': [765.2, 277.2, 889.3, 367.2]}
+   tr t=63.316 owner_changed T9 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=63.616 owner_changed T10 {'from': 'unknown', 'to': '上家', 'owner_source': '轮转推断'}
+   tr t=63.916 event_bound T10 {'tile': '2条'}
+#14 t=63.224 table pred=2条 -> 北风 zone 我->上家 bbox=[823.1, 287.9, 938.8, 360.2]
+   [麻将素材1_cd] t=63.316 T10 2条 unknown own=unknown conf=0.33 det=2条 iou=0.99 top3=[('3条', 0.33), ('2条', 0.087), ('白板', 0.077)]
+   [麻将素材1_dc] t=63.101 T10 北风 unknown own=上家 conf=0.23 det=北风 iou=0.32 top3=[('9万', 0.23), ('6万', 0.104), ('白板', 0.095)]
+   tr t=62.668 new_track T8 {'tile': '北风', 'bbox': [874.0, 353.5, 974.6, 418.0]}
+   tr t=62.668 new_track T9 {'tile': '西风', 'bbox': [986.5, 354.2, 1076.4, 447.6]}
+   tr t=62.968 event_bound T8 {'tile': '北风'}
+   tr t=62.968 event_bound T9 {'tile': '西风'}
+   tr t=63.101 new_track T10 {'tile': '北风', 'bbox': [765.2, 277.2, 889.3, 367.2]}
+   tr t=63.316 owner_changed T9 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=63.616 owner_changed T10 {'from': 'unknown', 'to': '上家', 'owner_source': '轮转推断'}
+   tr t=63.916 event_bound T10 {'tile': '2条'}
+#15 t=63.363 table pred=西风 -> 北风 zone 下家->对家 bbox=[872.1, 353.7, 976.2, 417.2]
+   [麻将素材1_cd] t=63.316 T9 北风 confirmed own=对家 conf=0.425 det=北风 iou=0.98 top3=[('北风', 0.425), ('南风', 0.077), ('6条', 0.058)]
+   [麻将素材1_dc] t=63.401 T8 北风 confirmed own=对家 conf=0.425 det=北风 iou=0.98 top3=[('北风', 0.425), ('南风', 0.076), ('6条', 0.058)]
+   tr t=62.668 new_track T8 {'tile': '北风', 'bbox': [874.0, 353.5, 974.6, 418.0]}
+   tr t=62.668 new_track T9 {'tile': '西风', 'bbox': [986.5, 354.2, 1076.4, 447.6]}
+   tr t=62.968 event_bound T8 {'tile': '北风'}
+   tr t=62.968 event_bound T9 {'tile': '西风'}
+   tr t=63.101 new_track T10 {'tile': '北风', 'bbox': [765.2, 277.2, 889.3, 367.2]}
+   tr t=63.316 owner_changed T9 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=63.616 owner_changed T10 {'from': 'unknown', 'to': '上家', 'owner_source': '轮转推断'}
+   tr t=63.916 event_bound T10 {'tile': '2条'}
+#16 t=64.439 table pred=3条 -> 北风 zone ->上家 bbox=[823.5, 287.6, 938.6, 360.5]
+   [麻将素材1_cd] t=64.483 T10 2条 confirmed own=上家 conf=0.141 det=2条 iou=0.97 top3=[('3条', 0.141), ('白板', 0.139), ('北风', 0.096)]
+   [麻将素材1_dc] t=64.289 T10 北风 confirmed own=上家 conf=0.134 det=2条 iou=0.97 top3=[('3条', 0.134), ('北风', 0.115), ('6万', 0.106)]
+   tr t=63.316 owner_changed T9 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=63.316 new_track T10 {'tile': '2条', 'bbox': [822.8, 287.7, 938.9, 360.7]}
+   tr t=63.616 owner_changed T10 {'from': 'unknown', 'to': '上家', 'owner_source': '轮转推断'}
+   tr t=63.916 event_bound T10 {'tile': '2条'}
+   tr t=65.258 tile_changed T10 {'from': '2条', 'to': '北风'}
+#17 t=64.483 table pred=2条 -> 北风 zone 上家->上家 bbox=[822.1, 287.8, 938.7, 360.6]
+   [麻将素材1_cd] t=64.483 T10 2条 confirmed own=上家 conf=0.141 det=2条 iou=0.99 top3=[('3条', 0.141), ('白板', 0.139), ('北风', 0.096)]
+   [麻将素材1_dc] t=64.289 T10 北风 confirmed own=上家 conf=0.134 det=2条 iou=0.99 top3=[('3条', 0.134), ('北风', 0.115), ('6万', 0.106)]
+   tr t=63.316 owner_changed T9 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=63.316 new_track T10 {'tile': '2条', 'bbox': [822.8, 287.7, 938.9, 360.7]}
+   tr t=63.616 owner_changed T10 {'from': 'unknown', 'to': '上家', 'owner_source': '轮转推断'}
+   tr t=63.916 event_bound T10 {'tile': '2条'}
+   tr t=65.258 tile_changed T10 {'from': '2条', 'to': '北风'}
+#18 t=66.002 table pred=北风 -> 北风 zone 上家->对家 bbox=[823.2, 289.0, 938.4, 358.5]
+   [麻将素材1_cd] t=66.025 T10 北风 confirmed own=上家 conf=0.16 det=2条 iou=0.99 top3=[('北风', 0.16), ('3条', 0.146), ('9万', 0.069)]
+   tr t=65.258 tile_changed T10 {'from': '2条', 'to': '北风'}
+   tr t=66.791 new_track T11 {'tile': '西风', 'bbox': [1201.3, 306.4, 1332.0, 436.8]}
+   tr t=67.218 new_track T12 {'tile': '发财', 'bbox': [999.4, 285.9, 1083.3, 364.3]}
+   tr t=67.218 removed_track T11 {'tile': '西风'}
+#19 t=66.398 table_hide pred=白板 -> NONE zone 对家->我 bbox=[806.8, 362.3, 894.7, 418.7]
+   tr t=65.258 tile_changed T10 {'from': '2条', 'to': '北风'}
+   tr t=66.791 new_track T11 {'tile': '西风', 'bbox': [1201.3, 306.4, 1332.0, 436.8]}
+   tr t=67.218 new_track T12 {'tile': '发财', 'bbox': [999.4, 285.9, 1083.3, 364.3]}
+   tr t=67.218 removed_track T11 {'tile': '西风'}
+   tr t=67.518 removed_track T12 {'tile': '发财'}
+#20 t=70.333 table pred=西风 -> 发财 zone 下家->我 bbox=[956.6, 322.1, 1068.1, 398.6]
+   [麻将素材1_cd] t=70.333 T13 3筒 collision own=unknown conf=0.103 det=3筒 iou=0.99 top3=[('白板', 0.103), ('3条', 0.091), ('南风', 0.075)]
+   [麻将素材1_dc] t=70.45 T20 发财 confirmed own=我 conf=0.097 det=3筒 iou=0.99 top3=[('白板', 0.097), ('3条', 0.09), ('南风', 0.079)]
+   tr t=69.167 collision T13 {'bbox': [964.0, 322.5, 1070.2, 391.8]}
+   tr t=69.167 new_track T14 {'tile': '1条', 'bbox': [1068.2, 333.5, 1184.1, 419.6]}
+   tr t=69.467 tile_changed T13 {'from': '发财', 'to': '3筒'}
+   tr t=70.107 event_bound T12 {'tile': '发财'}
+   tr t=70.107 event_bound T13 {'tile': '1条'}
+   tr t=70.450 event_bound T18 {'tile': '北风'}
+   tr t=70.450 event_bound T19 {'tile': '西风'}
+   tr t=70.450 event_bound T20 {'tile': '发财'}
+   tr t=70.450 event_bound T22 {'tile': '1条'}
+   tr t=70.450 tile_changed T23 {'from': '2万', 'to': '北风'}
+   tr t=70.457 new_track T12 {'tile': '发财', 'bbox': [956.7, 322.3, 1068.3, 398.9]}
+   tr t=70.457 new_track T13 {'tile': '1条', 'bbox': [1063.5, 337.8, 1172.8, 424.4]}
+   tr t=70.457 removed_track T10 {'tile': '北风'}
+   tr t=70.800 new_track T18 {'tile': '北风', 'bbox': [832.2, 335.4, 951.9, 392.0]}
+   tr t=70.800 new_track T19 {'tile': '西风', 'bbox': [915.1, 404.7, 1034.1, 468.1]}
+   tr t=70.800 new_track T20 {'tile': '发财', 'bbox': [956.6, 321.9, 1068.1, 398.8]}
+   tr t=70.800 new_track T22 {'tile': '1条', 'bbox': [1063.0, 337.5, 1172.7, 424.5]}
+   tr t=70.800 new_track T23 {'tile': '2万', 'bbox': [1004.4, 368.8, 1102.5, 451.6]}
+   tr t=70.800 removed_track T7 {'tile': '西风'}
+   tr t=70.800 removed_track T9 {'tile': '西风'}
+   tr t=70.800 removed_track T12 {'tile': '发财'}
+   tr t=70.800 removed_track T13 {'tile': '1条'}
+   tr t=70.800 removed_track T14 {'tile': '白板'}
+   tr t=70.800 removed_track T15 {'tile': '白板'}
+   tr t=70.800 removed_track T16 {'tile': '红中'}
+   tr t=70.800 removed_track T17 {'tile': '北风'}
+   tr t=71.007 moving T23 {'from': 'unknown', 'bbox': [1137.7, 394.7, 1223.7, 444.4], 'prev_bbox': [1009.2, 369.2, 1102.6, 427.8]}
+   tr t=71.007 moved T23 {'prev_bbox': [1009.2, 369.2, 1102.6, 427.8], 'bbox': [1137.7, 394.7, 1223.7, 444.4]}
+   tr t=71.124 owner_changed T13 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认'}
+   tr t=71.124 tile_changed T13 {'from': '3筒', 'to': '发财'}
+   tr t=71.307 moving T20 {'from': 'confirmed', 'bbox': [958.6, 322.8, 1067.8, 398.0], 'prev_bbox': [902.9, 353.5, 1030.6, 419.2]}
+   tr t=71.307 removed_track T18 {'tile': '北风'}
+   tr t=71.607 removed_track T23 {'tile': '北风'}
+#21 t=70.409 table pred=3筒 -> 发财 zone 下家->我 bbox=[956.8, 322.2, 1068.1, 398.4]
+   [麻将素材1_cd] t=70.333 T13 3筒 collision own=unknown conf=0.103 det=3筒 iou=0.99 top3=[('白板', 0.103), ('3条', 0.091), ('南风', 0.075)]
+   [麻将素材1_dc] t=70.45 T20 发财 confirmed own=我 conf=0.097 det=3筒 iou=0.99 top3=[('白板', 0.097), ('3条', 0.09), ('南风', 0.079)]
+   tr t=69.167 collision T13 {'bbox': [964.0, 322.5, 1070.2, 391.8]}
+   tr t=69.167 new_track T14 {'tile': '1条', 'bbox': [1068.2, 333.5, 1184.1, 419.6]}
+   tr t=69.467 tile_changed T13 {'from': '发财', 'to': '3筒'}
+   tr t=70.107 event_bound T12 {'tile': '发财'}
+   tr t=70.107 event_bound T13 {'tile': '1条'}
+   tr t=70.450 event_bound T18 {'tile': '北风'}
+   tr t=70.450 event_bound T19 {'tile': '西风'}
+   tr t=70.450 event_bound T20 {'tile': '发财'}
+   tr t=70.450 event_bound T22 {'tile': '1条'}
+   tr t=70.450 tile_changed T23 {'from': '2万', 'to': '北风'}
+   tr t=70.457 new_track T12 {'tile': '发财', 'bbox': [956.7, 322.3, 1068.3, 398.9]}
+   tr t=70.457 new_track T13 {'tile': '1条', 'bbox': [1063.5, 337.8, 1172.8, 424.4]}
+   tr t=70.457 removed_track T10 {'tile': '北风'}
+   tr t=70.800 new_track T18 {'tile': '北风', 'bbox': [832.2, 335.4, 951.9, 392.0]}
+   tr t=70.800 new_track T19 {'tile': '西风', 'bbox': [915.1, 404.7, 1034.1, 468.1]}
+   tr t=70.800 new_track T20 {'tile': '发财', 'bbox': [956.6, 321.9, 1068.1, 398.8]}
+   tr t=70.800 new_track T22 {'tile': '1条', 'bbox': [1063.0, 337.5, 1172.7, 424.5]}
+   tr t=70.800 new_track T23 {'tile': '2万', 'bbox': [1004.4, 368.8, 1102.5, 451.6]}
+   tr t=70.800 removed_track T7 {'tile': '西风'}
+   tr t=70.800 removed_track T9 {'tile': '西风'}
+   tr t=70.800 removed_track T12 {'tile': '发财'}
+   tr t=70.800 removed_track T13 {'tile': '1条'}
+   tr t=70.800 removed_track T14 {'tile': '白板'}
+   tr t=70.800 removed_track T15 {'tile': '白板'}
+   tr t=70.800 removed_track T16 {'tile': '红中'}
+   tr t=70.800 removed_track T17 {'tile': '北风'}
+   tr t=71.007 moving T23 {'from': 'unknown', 'bbox': [1137.7, 394.7, 1223.7, 444.4], 'prev_bbox': [1009.2, 369.2, 1102.6, 427.8]}
+   tr t=71.007 moved T23 {'prev_bbox': [1009.2, 369.2, 1102.6, 427.8], 'bbox': [1137.7, 394.7, 1223.7, 444.4]}
+   tr t=71.124 owner_changed T13 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认'}
+   tr t=71.124 tile_changed T13 {'from': '3筒', 'to': '发财'}
+   tr t=71.307 moving T20 {'from': 'confirmed', 'bbox': [958.6, 322.8, 1067.8, 398.0], 'prev_bbox': [902.9, 353.5, 1030.6, 419.2]}
+   tr t=71.307 removed_track T18 {'tile': '北风'}
+   tr t=71.607 removed_track T23 {'tile': '北风'}
+#22 t=70.409 table pred=西风 -> 1条 zone 下家->下家 bbox=[1063.1, 337.5, 1172.6, 424.2]
+   [麻将素材1_cd] t=70.333 T14 1条 confirmed own=下家 conf=0.225 det=3筒 iou=0.98 top3=[('白板', 0.225), ('3条', 0.067), ('9万', 0.065)]
+   [麻将素材1_dc] t=70.45 T22 1条 confirmed own=下家 conf=0.249 det=7条 iou=0.98 top3=[('白板', 0.249), ('1筒', 0.077), ('3条', 0.065)]
+   tr t=69.167 collision T13 {'bbox': [964.0, 322.5, 1070.2, 391.8]}
+   tr t=69.167 new_track T14 {'tile': '1条', 'bbox': [1068.2, 333.5, 1184.1, 419.6]}
+   tr t=69.467 tile_changed T13 {'from': '发财', 'to': '3筒'}
+   tr t=70.107 event_bound T12 {'tile': '发财'}
+   tr t=70.107 event_bound T13 {'tile': '1条'}
+   tr t=70.450 event_bound T18 {'tile': '北风'}
+   tr t=70.450 event_bound T19 {'tile': '西风'}
+   tr t=70.450 event_bound T20 {'tile': '发财'}
+   tr t=70.450 event_bound T22 {'tile': '1条'}
+   tr t=70.450 tile_changed T23 {'from': '2万', 'to': '北风'}
+   tr t=70.457 new_track T12 {'tile': '发财', 'bbox': [956.7, 322.3, 1068.3, 398.9]}
+   tr t=70.457 new_track T13 {'tile': '1条', 'bbox': [1063.5, 337.8, 1172.8, 424.4]}
+   tr t=70.457 removed_track T10 {'tile': '北风'}
+   tr t=70.800 new_track T18 {'tile': '北风', 'bbox': [832.2, 335.4, 951.9, 392.0]}
+   tr t=70.800 new_track T19 {'tile': '西风', 'bbox': [915.1, 404.7, 1034.1, 468.1]}
+   tr t=70.800 new_track T20 {'tile': '发财', 'bbox': [956.6, 321.9, 1068.1, 398.8]}
+   tr t=70.800 new_track T22 {'tile': '1条', 'bbox': [1063.0, 337.5, 1172.7, 424.5]}
+   tr t=70.800 new_track T23 {'tile': '2万', 'bbox': [1004.4, 368.8, 1102.5, 451.6]}
+   tr t=70.800 removed_track T7 {'tile': '西风'}
+   tr t=70.800 removed_track T9 {'tile': '西风'}
+   tr t=70.800 removed_track T12 {'tile': '发财'}
+   tr t=70.800 removed_track T13 {'tile': '1条'}
+   tr t=70.800 removed_track T14 {'tile': '白板'}
+   tr t=70.800 removed_track T15 {'tile': '白板'}
+   tr t=70.800 removed_track T16 {'tile': '红中'}
+   tr t=70.800 removed_track T17 {'tile': '北风'}
+   tr t=71.007 moving T23 {'from': 'unknown', 'bbox': [1137.7, 394.7, 1223.7, 444.4], 'prev_bbox': [1009.2, 369.2, 1102.6, 427.8]}
+   tr t=71.007 moved T23 {'prev_bbox': [1009.2, 369.2, 1102.6, 427.8], 'bbox': [1137.7, 394.7, 1223.7, 444.4]}
+   tr t=71.124 owner_changed T13 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认'}
+   tr t=71.124 tile_changed T13 {'from': '3筒', 'to': '发财'}
+   tr t=71.307 moving T20 {'from': 'confirmed', 'bbox': [958.6, 322.8, 1067.8, 398.0], 'prev_bbox': [902.9, 353.5, 1030.6, 419.2]}
+   tr t=71.307 removed_track T18 {'tile': '北风'}
+   tr t=71.607 removed_track T23 {'tile': '北风'}
+#23 t=72.102 table_hide pred=南风 -> NONE zone ->我 bbox=[1193.0, 403.2, 1309.5, 461.0]
+   [麻将素材1_cd] t=72.291 T8 西风 moving own=下家 conf=0.488 det=1条 iou=0.97 top3=[('南风', 0.488), ('3万', 0.078), ('2万', 0.056)]
+   [麻将素材1_dc] t=72.163 T25 西风 unknown own=下家 conf=0.399 det=1条 iou=0.95 top3=[('南风', 0.399), ('9万', 0.072), ('2万', 0.067)]
+   tr t=71.007 moving T23 {'from': 'unknown', 'bbox': [1137.7, 394.7, 1223.7, 444.4], 'prev_bbox': [1009.2, 369.2, 1102.6, 427.8]}
+   tr t=71.007 moved T23 {'prev_bbox': [1009.2, 369.2, 1102.6, 427.8], 'bbox': [1137.7, 394.7, 1223.7, 444.4]}
+   tr t=71.124 owner_changed T13 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认'}
+   tr t=71.124 tile_changed T13 {'from': '3筒', 'to': '发财'}
+   tr t=71.124 event_bound T13 {'tile': '发财'}
+   tr t=71.307 moving T20 {'from': 'confirmed', 'bbox': [958.6, 322.8, 1067.8, 398.0], 'prev_bbox': [902.9, 353.5, 1030.6, 419.2]}
+   tr t=71.307 removed_track T18 {'tile': '北风'}
+   tr t=71.607 removed_track T23 {'tile': '北风'}
+   tr t=72.163 new_track T24 {'tile': '3万', 'bbox': [728.1, 346.2, 825.6, 416.0]}
+   tr t=72.163 new_track T25 {'tile': '西风', 'bbox': [1194.6, 403.5, 1309.1, 460.4]}
+   tr t=72.291 moving T8 {'from': 'confirmed', 'bbox': [1194.2, 403.5, 1309.2, 461.2], 'prev_bbox': [1004.8, 368.9, 1102.3, 450.8]}
+   tr t=72.291 moved T8 {'prev_bbox': [1004.8, 368.9, 1102.3, 450.8], 'bbox': [1194.2, 403.5, 1309.2, 461.2]}
+   tr t=72.291 moving T10 {'from': 'confirmed', 'bbox': [729.2, 346.9, 825.2, 415.3], 'prev_bbox': [833.0, 335.5, 952.1, 391.5]}
+   tr t=72.291 moved T10 {'prev_bbox': [833.0, 335.5, 952.1, 391.5], 'bbox': [729.2, 346.9, 825.2, 415.3]}
+   tr t=73.069 owner_changed T10 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.069 tile_changed T10 {'from': '北风', 'to': '9万'}
+   tr t=73.137 owner_changed T24 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.137 tile_changed T24 {'from': '3万', 'to': '9万'}
+   tr t=73.137 event_bound T24 {'tile': '9万'}
+   tr t=73.171 removed_track T25 {'tile': '西风'}
+#24 t=72.291 table pred=北风 -> 9万 zone 上家->对家 bbox=[730.7, 348.4, 824.9, 411.8]
+   [麻将素材1_cd] t=72.291 T10 北风 moving own=上家 conf=0.436 det=3筒 iou=0.91 top3=[('3万', 0.436), ('7万', 0.139), ('5万', 0.106)]
+   [麻将素材1_dc] t=72.163 T24 3万 unknown own=unknown conf=0.547 det=3筒 iou=0.87 top3=[('3万', 0.547), ('5万', 0.098), ('7万', 0.096)]
+   tr t=71.007 moving T23 {'from': 'unknown', 'bbox': [1137.7, 394.7, 1223.7, 444.4], 'prev_bbox': [1009.2, 369.2, 1102.6, 427.8]}
+   tr t=71.007 moved T23 {'prev_bbox': [1009.2, 369.2, 1102.6, 427.8], 'bbox': [1137.7, 394.7, 1223.7, 444.4]}
+   tr t=71.124 owner_changed T13 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认'}
+   tr t=71.124 tile_changed T13 {'from': '3筒', 'to': '发财'}
+   tr t=71.124 event_bound T13 {'tile': '发财'}
+   tr t=71.307 moving T20 {'from': 'confirmed', 'bbox': [958.6, 322.8, 1067.8, 398.0], 'prev_bbox': [902.9, 353.5, 1030.6, 419.2]}
+   tr t=71.307 removed_track T18 {'tile': '北风'}
+   tr t=71.607 removed_track T23 {'tile': '北风'}
+   tr t=72.163 new_track T24 {'tile': '3万', 'bbox': [728.1, 346.2, 825.6, 416.0]}
+   tr t=72.163 new_track T25 {'tile': '西风', 'bbox': [1194.6, 403.5, 1309.1, 460.4]}
+   tr t=72.291 moving T8 {'from': 'confirmed', 'bbox': [1194.2, 403.5, 1309.2, 461.2], 'prev_bbox': [1004.8, 368.9, 1102.3, 450.8]}
+   tr t=72.291 moved T8 {'prev_bbox': [1004.8, 368.9, 1102.3, 450.8], 'bbox': [1194.2, 403.5, 1309.2, 461.2]}
+   tr t=72.291 moving T10 {'from': 'confirmed', 'bbox': [729.2, 346.9, 825.2, 415.3], 'prev_bbox': [833.0, 335.5, 952.1, 391.5]}
+   tr t=72.291 moved T10 {'prev_bbox': [833.0, 335.5, 952.1, 391.5], 'bbox': [729.2, 346.9, 825.2, 415.3]}
+   tr t=73.069 owner_changed T10 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.069 tile_changed T10 {'from': '北风', 'to': '9万'}
+   tr t=73.137 owner_changed T24 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.137 tile_changed T24 {'from': '3万', 'to': '9万'}
+   tr t=73.137 event_bound T24 {'tile': '9万'}
+   tr t=73.171 removed_track T25 {'tile': '西风'}
+#25 t=72.407 table pred=西风 -> 9万 zone 下家->对家 bbox=[730.1, 347.4, 824.7, 411.9]
+   [麻将素材1_cd] t=72.291 T10 北风 moving own=上家 conf=0.436 det=3筒 iou=0.93 top3=[('3万', 0.436), ('7万', 0.139), ('5万', 0.106)]
+   [麻将素材1_dc] t=72.463 T24 3万 pending_association own=unknown conf=0.442 det=3筒 iou=0.96 top3=[('3万', 0.442), ('7万', 0.145), ('5万', 0.113)]
+   tr t=71.124 owner_changed T13 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认'}
+   tr t=71.124 tile_changed T13 {'from': '3筒', 'to': '发财'}
+   tr t=71.124 event_bound T13 {'tile': '发财'}
+   tr t=71.307 moving T20 {'from': 'confirmed', 'bbox': [958.6, 322.8, 1067.8, 398.0], 'prev_bbox': [902.9, 353.5, 1030.6, 419.2]}
+   tr t=71.307 removed_track T18 {'tile': '北风'}
+   tr t=71.607 removed_track T23 {'tile': '北风'}
+   tr t=72.163 new_track T24 {'tile': '3万', 'bbox': [728.1, 346.2, 825.6, 416.0]}
+   tr t=72.163 new_track T25 {'tile': '西风', 'bbox': [1194.6, 403.5, 1309.1, 460.4]}
+   tr t=72.291 moving T8 {'from': 'confirmed', 'bbox': [1194.2, 403.5, 1309.2, 461.2], 'prev_bbox': [1004.8, 368.9, 1102.3, 450.8]}
+   tr t=72.291 moved T8 {'prev_bbox': [1004.8, 368.9, 1102.3, 450.8], 'bbox': [1194.2, 403.5, 1309.2, 461.2]}
+   tr t=72.291 moving T10 {'from': 'confirmed', 'bbox': [729.2, 346.9, 825.2, 415.3], 'prev_bbox': [833.0, 335.5, 952.1, 391.5]}
+   tr t=72.291 moved T10 {'prev_bbox': [833.0, 335.5, 952.1, 391.5], 'bbox': [729.2, 346.9, 825.2, 415.3]}
+   tr t=73.069 owner_changed T10 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.069 tile_changed T10 {'from': '北风', 'to': '9万'}
+   tr t=73.137 owner_changed T24 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.137 tile_changed T24 {'from': '3万', 'to': '9万'}
+   tr t=73.137 event_bound T24 {'tile': '9万'}
+   tr t=73.171 removed_track T25 {'tile': '西风'}
+#26 t=72.746 table pred=3万 -> 9万 zone ->对家 bbox=[730.6, 348.2, 824.8, 411.8]
+   [麻将素材1_cd] t=72.891 T10 北风 confirmed own=上家 conf=0.28 det=3筒 iou=0.99 top3=[('3万', 0.28), ('9万', 0.25), ('5万', 0.168)]
+   [麻将素材1_dc] t=72.763 T24 3万 pending_association own=unknown conf=0.504 det=3筒 iou=0.99 top3=[('3万', 0.504), ('7万', 0.135), ('5万', 0.099)]
+   tr t=71.607 removed_track T23 {'tile': '北风'}
+   tr t=72.163 new_track T24 {'tile': '3万', 'bbox': [728.1, 346.2, 825.6, 416.0]}
+   tr t=72.163 new_track T25 {'tile': '西风', 'bbox': [1194.6, 403.5, 1309.1, 460.4]}
+   tr t=72.291 moving T8 {'from': 'confirmed', 'bbox': [1194.2, 403.5, 1309.2, 461.2], 'prev_bbox': [1004.8, 368.9, 1102.3, 450.8]}
+   tr t=72.291 moved T8 {'prev_bbox': [1004.8, 368.9, 1102.3, 450.8], 'bbox': [1194.2, 403.5, 1309.2, 461.2]}
+   tr t=72.291 moving T10 {'from': 'confirmed', 'bbox': [729.2, 346.9, 825.2, 415.3], 'prev_bbox': [833.0, 335.5, 952.1, 391.5]}
+   tr t=72.291 moved T10 {'prev_bbox': [833.0, 335.5, 952.1, 391.5], 'bbox': [729.2, 346.9, 825.2, 415.3]}
+   tr t=73.069 owner_changed T10 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.069 tile_changed T10 {'from': '北风', 'to': '9万'}
+   tr t=73.137 owner_changed T24 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.137 tile_changed T24 {'from': '3万', 'to': '9万'}
+   tr t=73.137 event_bound T24 {'tile': '9万'}
+   tr t=73.171 removed_track T25 {'tile': '西风'}
+#27 t=72.957 table pred=北风 -> 1条 zone 上家->下家 bbox=[1061.5, 338.4, 1171.9, 424.2]
+   [麻将素材1_cd] t=72.891 T14 1条 confirmed own=下家 conf=0.344 det=3筒 iou=0.99 top3=[('白板', 0.344), ('1筒', 0.183), ('6万', 0.055)]
+   [麻将素材1_dc] t=73.137 T22 1条 confirmed own=下家 conf=0.344 det=2筒 iou=0.96 top3=[('白板', 0.344), ('1筒', 0.149), ('6万', 0.099)]
+   tr t=72.163 new_track T24 {'tile': '3万', 'bbox': [728.1, 346.2, 825.6, 416.0]}
+   tr t=72.163 new_track T25 {'tile': '西风', 'bbox': [1194.6, 403.5, 1309.1, 460.4]}
+   tr t=72.291 moving T8 {'from': 'confirmed', 'bbox': [1194.2, 403.5, 1309.2, 461.2], 'prev_bbox': [1004.8, 368.9, 1102.3, 450.8]}
+   tr t=72.291 moved T8 {'prev_bbox': [1004.8, 368.9, 1102.3, 450.8], 'bbox': [1194.2, 403.5, 1309.2, 461.2]}
+   tr t=72.291 moving T10 {'from': 'confirmed', 'bbox': [729.2, 346.9, 825.2, 415.3], 'prev_bbox': [833.0, 335.5, 952.1, 391.5]}
+   tr t=72.291 moved T10 {'prev_bbox': [833.0, 335.5, 952.1, 391.5], 'bbox': [729.2, 346.9, 825.2, 415.3]}
+   tr t=73.069 owner_changed T10 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.069 tile_changed T10 {'from': '北风', 'to': '9万'}
+   tr t=73.137 owner_changed T24 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.137 tile_changed T24 {'from': '3万', 'to': '9万'}
+   tr t=73.137 event_bound T24 {'tile': '9万'}
+   tr t=73.171 removed_track T25 {'tile': '西风'}
+   tr t=74.109 new_track T26 {'tile': '3筒', 'bbox': [955.5, 321.5, 1073.3, 397.0]}
+   tr t=74.235 jump T8 {'prev_bbox': [1195.1, 403.7, 1309.0, 459.9], 'bbox': [859.0, 347.7, 990.0, 434.8], 'dist_tiles': 2.9}
+#28 t=72.957 table pred=南风 -> 西风 zone 上家->下家 bbox=[1195.2, 403.7, 1309.2, 460.4]
+   [麻将素材1_cd] t=72.891 T8 西风 confirmed own=下家 conf=0.209 det=1条 iou=0.98 top3=[('南风', 0.209), ('3万', 0.16), ('1筒', 0.149)]
+   [麻将素材1_dc] t=73.137 T25 西风 confirmed own=下家 conf=0.222 det=1条 iou=0.98 top3=[('3万', 0.222), ('1筒', 0.151), ('南风', 0.135)]
+   tr t=72.163 new_track T24 {'tile': '3万', 'bbox': [728.1, 346.2, 825.6, 416.0]}
+   tr t=72.163 new_track T25 {'tile': '西风', 'bbox': [1194.6, 403.5, 1309.1, 460.4]}
+   tr t=72.291 moving T8 {'from': 'confirmed', 'bbox': [1194.2, 403.5, 1309.2, 461.2], 'prev_bbox': [1004.8, 368.9, 1102.3, 450.8]}
+   tr t=72.291 moved T8 {'prev_bbox': [1004.8, 368.9, 1102.3, 450.8], 'bbox': [1194.2, 403.5, 1309.2, 461.2]}
+   tr t=72.291 moving T10 {'from': 'confirmed', 'bbox': [729.2, 346.9, 825.2, 415.3], 'prev_bbox': [833.0, 335.5, 952.1, 391.5]}
+   tr t=72.291 moved T10 {'prev_bbox': [833.0, 335.5, 952.1, 391.5], 'bbox': [729.2, 346.9, 825.2, 415.3]}
+   tr t=73.069 owner_changed T10 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.069 tile_changed T10 {'from': '北风', 'to': '9万'}
+   tr t=73.137 owner_changed T24 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.137 tile_changed T24 {'from': '3万', 'to': '9万'}
+   tr t=73.137 event_bound T24 {'tile': '9万'}
+   tr t=73.171 removed_track T25 {'tile': '西风'}
+   tr t=74.109 new_track T26 {'tile': '3筒', 'bbox': [955.5, 321.5, 1073.3, 397.0]}
+   tr t=74.235 jump T8 {'prev_bbox': [1195.1, 403.7, 1309.0, 459.9], 'bbox': [859.0, 347.7, 990.0, 434.8], 'dist_tiles': 2.9}
+#29 t=73.445 table pred=3万 -> 9万 zone 对家->上家 bbox=[730.0, 348.0, 825.1, 414.0]
+   [麻将素材1_cd] t=73.069 T10 9万 confirmed own=对家 conf=0.268 det=3筒 iou=0.94 top3=[('3万', 0.268), ('9万', 0.194), ('5万', 0.183)]
+   [麻将素材1_dc] t=73.171 T24 9万 confirmed own=对家 conf=0.296 det=3筒 iou=0.95 top3=[('9万', 0.296), ('5万', 0.192), ('3万', 0.174)]
+   tr t=72.163 new_track T24 {'tile': '3万', 'bbox': [728.1, 346.2, 825.6, 416.0]}
+   tr t=72.163 new_track T25 {'tile': '西风', 'bbox': [1194.6, 403.5, 1309.1, 460.4]}
+   tr t=72.291 moving T8 {'from': 'confirmed', 'bbox': [1194.2, 403.5, 1309.2, 461.2], 'prev_bbox': [1004.8, 368.9, 1102.3, 450.8]}
+   tr t=72.291 moved T8 {'prev_bbox': [1004.8, 368.9, 1102.3, 450.8], 'bbox': [1194.2, 403.5, 1309.2, 461.2]}
+   tr t=72.291 moving T10 {'from': 'confirmed', 'bbox': [729.2, 346.9, 825.2, 415.3], 'prev_bbox': [833.0, 335.5, 952.1, 391.5]}
+   tr t=72.291 moved T10 {'prev_bbox': [833.0, 335.5, 952.1, 391.5], 'bbox': [729.2, 346.9, 825.2, 415.3]}
+   tr t=73.069 owner_changed T10 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.069 tile_changed T10 {'from': '北风', 'to': '9万'}
+   tr t=73.137 owner_changed T24 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.137 tile_changed T24 {'from': '3万', 'to': '9万'}
+   tr t=73.137 event_bound T24 {'tile': '9万'}
+   tr t=73.171 removed_track T25 {'tile': '西风'}
+   tr t=74.109 new_track T26 {'tile': '3筒', 'bbox': [955.5, 321.5, 1073.3, 397.0]}
+   tr t=74.235 jump T8 {'prev_bbox': [1195.1, 403.7, 1309.0, 459.9], 'bbox': [859.0, 347.7, 990.0, 434.8], 'dist_tiles': 2.9}
+   tr t=74.409 moving T19 {'from': 'confirmed', 'bbox': [1014.7, 370.2, 1131.4, 448.7], 'prev_bbox': [915.1, 405.6, 1036.2, 470.2]}
+   tr t=74.409 moved T19 {'prev_bbox': [915.1, 405.6, 1036.2, 470.2], 'bbox': [1014.7, 370.2, 1131.4, 448.7]}
+   tr t=74.409 owner_changed T26 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认（快速记牌）'}
+   tr t=74.409 tile_changed T26 {'from': '3筒', 'to': '白板'}
+   tr t=74.409 event_bound T26 {'tile': '白板'}
+   tr t=74.535 removed_track T5 {'tile': '西风'}
+   tr t=74.709 new_track T27 {'tile': '北风', 'bbox': [865.3, 396.3, 994.3, 461.8]}
+   tr t=74.709 removed_track T24 {'tile': '9万'}
+   tr t=74.710 jump T9 {'prev_bbox': [1004.4, 368.8, 1102.5, 451.6], 'bbox': [1195.8, 402.6, 1307.6, 490.9], 'dist_tiles': 2.05}
+   tr t=74.710 removed_track T8 {'tile': '北风'}
+#30 t=74.063 table pred=西风 -> 红中 zone 我->上家 bbox=[859.6, 349.2, 989.0, 433.3]
+   [麻将素材1_cd] t=74.235 T8 西风 moving own=下家 conf=0.42 det=3筒 iou=0.95 top3=[('9万', 0.42), ('5万', 0.097), ('7条', 0.082)]
+   [麻将素材1_dc] t=74.109 T20 发财 confirmed own=我 conf=0.378 det=红中 iou=0.96 top3=[('9万', 0.378), ('5万', 0.087), ('白板', 0.074)]
+   tr t=73.069 owner_changed T10 {'from': '上家', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.069 tile_changed T10 {'from': '北风', 'to': '9万'}
+   tr t=73.137 owner_changed T24 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认'}
+   tr t=73.137 tile_changed T24 {'from': '3万', 'to': '9万'}
+   tr t=73.137 event_bound T24 {'tile': '9万'}
+   tr t=73.171 removed_track T25 {'tile': '西风'}
+   tr t=74.109 new_track T26 {'tile': '3筒', 'bbox': [955.5, 321.5, 1073.3, 397.0]}
+   tr t=74.235 moving T8 {'from': 'confirmed', 'bbox': [859.0, 347.7, 990.0, 434.8], 'prev_bbox': [1195.1, 403.7, 1309.0, 459.9]}
+   tr t=74.235 jump T8 {'prev_bbox': [1195.1, 403.7, 1309.0, 459.9], 'bbox': [859.0, 347.7, 990.0, 434.8], 'dist_tiles': 2.9}
+   tr t=74.409 moving T19 {'from': 'confirmed', 'bbox': [1014.7, 370.2, 1131.4, 448.7], 'prev_bbox': [915.1, 405.6, 1036.2, 470.2]}
+   tr t=74.409 moved T19 {'prev_bbox': [915.1, 405.6, 1036.2, 470.2], 'bbox': [1014.7, 370.2, 1131.4, 448.7]}
+   tr t=74.409 owner_changed T26 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认（快速记牌）'}
+   tr t=74.409 tile_changed T26 {'from': '3筒', 'to': '白板'}
+   tr t=74.409 event_bound T26 {'tile': '白板'}
+   tr t=74.535 removed_track T5 {'tile': '西风'}
+   tr t=74.709 new_track T25 {'tile': '西风', 'bbox': [1195.8, 402.6, 1307.6, 490.9]}
+   tr t=74.709 new_track T27 {'tile': '北风', 'bbox': [865.3, 396.3, 994.3, 461.8]}
+   tr t=74.709 removed_track T24 {'tile': '9万'}
+   tr t=74.710 jump T9 {'prev_bbox': [1004.4, 368.8, 1102.5, 451.6], 'bbox': [1195.8, 402.6, 1307.6, 490.9], 'dist_tiles': 2.05}
+   tr t=74.710 removed_track T8 {'tile': '北风'}
+   tr t=74.835 new_track T5 {'tile': '西风', 'bbox': [889.4, 407.6, 1038.3, 468.7]}
+   tr t=74.835 new_track T15 {'tile': '北风', 'bbox': [1033.1, 377.5, 1148.5, 426.7]}
+   tr t=74.835 new_track T16 {'tile': '4筒', 'bbox': [1194.2, 402.4, 1308.6, 492.7]}
+   tr t=75.020 removed_track T10 {'tile': '9万'}
+   tr t=75.079 new_track T18 {'tile': '北风', 'bbox': [831.4, 346.1, 941.5, 418.7]}
+   tr t=75.079 event_bound T27 {'tile': '北风'}
+   tr t=75.079 removed_track T26 {'tile': '白板'}
+#31 t=75.662 table pred=北风 -> 9万 zone 对家->对家 bbox=[831.2, 345.7, 941.6, 419.8]
+   [麻将素材1_dc] t=76.045 T18 9万 reappeared own=对家 conf=0.667 det=6万 iou=0.85 top3=[('9万', 0.667), ('7万', 0.048), ('5万', 0.043)]
+   tr t=74.409 moving T19 {'from': 'confirmed', 'bbox': [1014.7, 370.2, 1131.4, 448.7], 'prev_bbox': [915.1, 405.6, 1036.2, 470.2]}
+   tr t=74.409 moved T19 {'prev_bbox': [915.1, 405.6, 1036.2, 470.2], 'bbox': [1014.7, 370.2, 1131.4, 448.7]}
+   tr t=74.409 owner_changed T26 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认（快速记牌）'}
+   tr t=74.409 tile_changed T26 {'from': '3筒', 'to': '白板'}
+   tr t=74.409 event_bound T26 {'tile': '白板'}
+   tr t=74.535 removed_track T5 {'tile': '西风'}
+   tr t=74.709 new_track T25 {'tile': '西风', 'bbox': [1195.8, 402.6, 1307.6, 490.9]}
+   tr t=74.709 new_track T27 {'tile': '北风', 'bbox': [865.3, 396.3, 994.3, 461.8]}
+   tr t=74.709 removed_track T24 {'tile': '9万'}
+   tr t=74.710 jump T9 {'prev_bbox': [1004.4, 368.8, 1102.5, 451.6], 'bbox': [1195.8, 402.6, 1307.6, 490.9], 'dist_tiles': 2.05}
+   tr t=74.710 removed_track T8 {'tile': '北风'}
+   tr t=74.835 new_track T5 {'tile': '西风', 'bbox': [889.4, 407.6, 1038.3, 468.7]}
+   tr t=74.835 new_track T15 {'tile': '北风', 'bbox': [1033.1, 377.5, 1148.5, 426.7]}
+   tr t=74.835 new_track T16 {'tile': '4筒', 'bbox': [1194.2, 402.4, 1308.6, 492.7]}
+   tr t=75.020 removed_track T10 {'tile': '9万'}
+   tr t=75.079 new_track T18 {'tile': '北风', 'bbox': [831.4, 346.1, 941.5, 418.7]}
+   tr t=75.079 event_bound T27 {'tile': '北风'}
+   tr t=75.079 removed_track T26 {'tile': '白板'}
+   tr t=76.045 tile_changed T18 {'from': '北风', 'to': '9万'}
+   tr t=76.045 new_track T23 {'tile': '北风', 'bbox': [1139.3, 369.8, 1262.1, 434.4]}
+   tr t=76.045 owner_changed T27 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认（快速记牌）'}
+   tr t=76.187 new_track T3 {'tile': '1筒', 'bbox': [1139.1, 369.5, 1262.6, 434.6]}
+   tr t=76.187 new_track T17 {'tile': '2条', 'bbox': [1815.7, 274.8, 1919.5, 430.0]}
+   tr t=76.487 tile_changed T16 {'from': '4筒', 'to': '白板'}
+   tr t=76.487 removed_track T17 {'tile': '2条'}
+#32 t=76.429 table pred=北风 -> 白板 zone ->我 bbox=[1185.3, 413.2, 1313.6, 508.8]
+   [麻将素材1_cd] t=76.487 T16 白板 pending_association own=unknown conf=0.738 det=1条 iou=0.96 top3=[('白板', 0.738), ('1筒', 0.037), ('8条', 0.028)]
+   [麻将素材1_dc] t=76.779 T25 西风 reappeared own=下家 conf=0.595 det=1条 iou=0.99 top3=[('白板', 0.595), ('1筒', 0.056), ('8条', 0.051)]
+   tr t=76.045 tile_changed T18 {'from': '北风', 'to': '9万'}
+   tr t=76.045 new_track T23 {'tile': '北风', 'bbox': [1139.3, 369.8, 1262.1, 434.4]}
+   tr t=76.045 owner_changed T27 {'from': 'unknown', 'to': '对家', 'owner_source': '人工确认（快速记牌）'}
+   tr t=76.187 new_track T3 {'tile': '1筒', 'bbox': [1139.1, 369.5, 1262.6, 434.6]}
+   tr t=76.187 new_track T17 {'tile': '2条', 'bbox': [1815.7, 274.8, 1919.5, 430.0]}
+   tr t=76.487 tile_changed T16 {'from': '4筒', 'to': '白板'}
+   tr t=76.487 removed_track T17 {'tile': '2条'}
+   tr t=77.007 event_bound T23 {'tile': '北风'}
+   tr t=77.007 owner_changed T25 {'from': '下家', 'to': '我', 'owner_source': '人工确认'}
+   tr t=77.007 tile_changed T25 {'from': '西风', 'to': '白板'}
+   tr t=77.007 event_bound T25 {'tile': '白板'}
+#33 t=81.230 table pred=1条 -> 9万 zone 下家->对家 bbox=[1098.4, 333.2, 1182.7, 386.8]
+   [麻将素材1_dc] t=81.083 T22 1条 confirmed own=下家 conf=0.123 det=6条 iou=0.97 top3=[('1筒', 0.123), ('8条', 0.097), ('3万', 0.063)]
+   tr t=80.101 owner_changed T14 {'from': 'unknown', 'to': '对家', 'owner_source': '手部轨迹'}
+   tr t=80.101 owner_changed T16 {'from': 'unknown', 'to': '上家', 'owner_source': '手部轨迹'}
+   tr t=80.299 removed_track T31 {'tile': '8万'}
+   tr t=80.451 new_track T14 {'tile': '白板', 'bbox': [402.7, 306.5, 534.8, 388.7]}
+   tr t=80.451 new_track T15 {'tile': '白板', 'bbox': [360.8, 280.3, 476.6, 318.5]}
+   tr t=80.451 new_track T16 {'tile': '红中', 'bbox': [927.5, 353.0, 1040.1, 414.4]}
+   tr t=80.451 new_track T17 {'tile': '北风', 'bbox': [1035.4, 378.4, 1148.3, 424.0]}
+   tr t=80.801 new_track T10 {'tile': '北风', 'bbox': [874.7, 295.2, 992.7, 369.9]}
+   tr t=80.801 moving T14 {'from': 'unknown', 'bbox': [400.3, 305.7, 535.4, 389.4], 'prev_bbox': [367.8, 337.9, 464.0, 439.4]}
+   tr t=80.801 owner_changed T15 {'from': 'unknown', 'to': '我', 'owner_source': '人工确认（快速记牌）'}
+   tr t=80.801 event_bound T15 {'tile': '白板'}
+   tr t=80.801 owner_changed T16 {'from': '上家', 'to': 'unknown', 'owner_source': '手来向与轮转冲突（待确认）'}
+   tr t=80.801 event_bound T16 {'tile': '红中'}
+   tr t=80.801 event_bound T17 {'tile': '北风'}
+   tr t=81.083 new_track T31 {'tile': '8万', 'bbox': [875.0, 295.3, 992.6, 367.3]}
+   tr t=81.083 removed_track T28 {'tile': '白板'}

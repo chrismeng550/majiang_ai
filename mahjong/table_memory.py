@@ -405,12 +405,15 @@ class TableMemory:
         transfer_window: float = 2.0,  # 已确认的牌消失后多少秒内出现的新框可视为“同一张牌被推走”
         transfer_dist: float = 4.0,   # 身份转移允许的最大位移（单位：一张牌）
         transfer_size_ratio: float = 2.0,  # 身份转移时新旧框面积允许相差的倍数
+        jump_guard_dist: float = 1.6,  # 超过这么多张牌的“身份转移”必须牌名高置信一致，否则视为串牌（不继承）
+        jump_guard_label_conf: float = 0.50,  # 长距离转移时，新检测牌名与旧牌名一致所需的最低置信度
         collision_radius: float = 1.5,  # 碰撞影响半径（单位：一张牌）：落点附近这么多范围内的牌受牵连
         moving_tol: float = 0.30,     # 帧间位移超过多少张牌算“正在移动”
         move_settle_frames: int = 2,  # 移动后连续稳定几帧才恢复锁定/复核牌名
         assoc_margin: float = 0.40,   # 身份关联：第一名与第二名分差小于此值算“多个可能匹配”→ 待确认
         assoc_min_vel: float = 0.10,  # 速度超过此值才用运动方向连续性（张/帧）
         memory_lookup: Optional[Callable[..., Optional[Mapping[str, Any]]]] = None,
+        meld_zone_lookup: Optional[Callable[[Sequence[float]], str]] = None,
         on_user_fix: Optional[Callable[[TileTrack, str, Any], Optional[int]]] = None,
     ) -> None:
         self._copies = dict(copies or {})
@@ -454,6 +457,9 @@ class TableMemory:
         self.transfer_window = float(transfer_window)
         self.transfer_dist = float(transfer_dist)
         self.transfer_size_ratio = float(transfer_size_ratio)
+        self.jump_guard_dist = float(jump_guard_dist)
+        self.jump_guard_label_conf = float(jump_guard_label_conf)
+        self.jump_guard_skips = 0
         self.collision_radius = float(collision_radius)
         self.moving_tol = float(moving_tol)
         self.move_settle_frames = int(move_settle_frames)
@@ -463,6 +469,7 @@ class TableMemory:
         self._hand_frames = 0         # 连续几帧认到少量手牌（1 张以上、不到 hand_seen_min 张）
         self._deal_t: Optional[float] = None   # 发牌被认出来的时刻（识别到手牌，或用户记了一条出牌）
         self.memory_lookup = memory_lookup
+        self.meld_zone_lookup = meld_zone_lookup
         self.on_user_fix = on_user_fix
         self._lock = threading.RLock()
         self._tracks: dict[int, TileTrack] = {}
@@ -1332,8 +1339,11 @@ class TableMemory:
         recent = [
             tr for tr in self._tracks.values()
             if tr.live and tr.confirmed and not tr.hidden and tr.meld_id is None
-            and not tr.claimed and not tr.event_frozen and not tr.collision
-            and not tr.pending_association and not tr.moving and tr.misses == 0
+            and not tr.claimed and not tr.event_frozen
+            # 副露牌常常挤在一起、刚放下时还会被判成“碰撞/移动/身份待确认”：
+            # 这些只影响归属，不应阻止“三张一样的牌/三张连续的牌摆在一起”被认成副露；
+            # 没有手来向证据时归属仍标“待确认”，不会硬指定玩家。
+            and tr.misses == 0
             and not self._is_predeal(tr) and tr.zone_source not in ("user", "mark")
             and (t - float(tr.first_t)) <= max(self.meld_window, 4.0)
             and (tr.label or self._top(tr)[0])
@@ -1363,14 +1373,14 @@ class TableMemory:
                 if tr.meld_id is None and not tr.claimed and tr.seq < first_seq
                 and self._missing(tr) and abs(float(tr.last_t) - float(t)) <= 6.0
             ]
-            if not prevs:
-                continue
             prevs.sort(key=lambda tr: tr.seq, reverse=True)
 
-            # Prefer a complete visible meld when it is already present, then
-            # require the missing discard to match it. If only two tiles are
-            # visible, let the missing discard complete the meld.
-            candidates: list[tuple[TileTrack, str, str, list[str], list[TileTrack]]] = []
+            # 候选：优先“完整可见的 3~4 张副露”（不强制要求刚好有一张消失的弃牌——
+            # 吃碰的弃牌可能本来就没被跟踪到/已被拿走，只要三张牌同时出现且紧挨着就够了）；
+            # 其次“两张可见 + 一张刚消失的弃牌正好补全”。
+            # 完整可见但没有对应弃牌时，要求三张牌是同一时刻一起出现的（<=1.0s），
+            # 避免把三家先后打出的 3万/4万/5万 这种相邻弃牌误认成吃。
+            candidates: list[tuple[Optional[TileTrack], str, str, list[str], list[TileTrack]]] = []
             visible_kind = self._meld_from_labels(labels)
             if visible_kind is not None:
                 action, tile, tiles = visible_kind
@@ -1381,10 +1391,17 @@ class TableMemory:
                         chosen.append(tr)
                         need[label] -= 1
                 if not any(need.values()) and len(chosen) == len(tiles):
+                    prev_match = None
                     for prev in prevs:
                         prev_label = str(prev.label or self._top(prev)[0] or "")
                         if prev_label in tiles:
-                            candidates.append((prev, action, tile, tiles, chosen))
+                            prev_match = prev
+                            break
+                    together = (
+                        max(float(tr.first_t) for tr in chosen) - min(float(tr.first_t) for tr in chosen)
+                    ) <= 1.0
+                    if prev_match is not None or together:
+                        candidates.append((prev_match, action, tile, tiles, chosen))
             else:
                 # A two-tile pair/sequence plus the matching missing discard is
                 # enough evidence. Do not force a claim if multiple old discards
@@ -1417,19 +1434,44 @@ class TableMemory:
                 # The missing discard is one of the four tiles, so this is a
                 # claimed (exposed) kong, not an unrelated concealed/add-on kong.
                 action = "ming_gang"
+            # 副露带优先：三张（或吃/杠）明牌都落在某一家牌墙前的副露带里 → 就是该家的副露。
+            # 手来向证据在副露时经常把三张牌判给三家（本视频 79.7~82.9s 白板碰被判成 我/下家/对家），
+            # 因此副露带命中时直接采用区域归属，不再让手来向票覆盖。
+            zone_votes: Counter[str] = Counter()
+            if self.meld_zone_lookup is not None:
+                for tr in chosen:
+                    with contextlib.suppress(Exception):
+                        zp = str(self.meld_zone_lookup(tr.box) or "")
+                        if zp in ZONES:
+                            zone_votes[zp] += 1.0
+            zone_player = ""
+            if zone_votes:
+                zp_top, zp_n = zone_votes.most_common(1)[0]
+                if zp_n >= max(2, len(chosen) - 1):
+                    zone_player = zp_top
             votes: Counter[str] = Counter()
             for tr in chosen:
                 if tr.origin_zone in ZONES and tr.origin_conf >= self.origin_min_conf:
                     votes[tr.origin_zone] += float(tr.origin_conf)
-            if votes:
+            if zone_player:
+                player = zone_player
+                uncertain = False
+                source = "meld_zone"
+            elif votes:
                 player = votes.most_common(1)[0][0]
                 total_votes = float(sum(votes.values())) or 1.0
                 uncertain = (float(votes[player]) / total_votes) < self.origin_strong_conf
                 source = "origin"
-            else:
+            elif prev is not None and prev.zone in ZONES:
                 player = self._next_of(prev.zone) if prev.zone in ZONES else ""
                 uncertain = True
                 source = "claim"
+            else:
+                # 没有手来向/弃牌证据：看这组牌是否都落在同一画面区域（只是猜测，标待确认）
+                zones = [tr.det_zone for tr in chosen if tr.det_zone in ZONES]
+                player = zones[0] if zones and len(set(zones)) == 1 else ""
+                uncertain = True
+                source = "meld_visual"
             meld_id = self._next_meld_id
             self._next_meld_id += 1
             for tr in chosen:
@@ -1442,8 +1484,11 @@ class TableMemory:
                 tr.conflict = False
                 tr.claimed = False
                 used.add(tr.track_id)
-            prev.claimed = True
-            prev.claimed_by = player
+            from_tile = ""
+            if prev is not None:
+                prev.claimed = True
+                prev.claimed_by = player
+                from_tile = str(prev.label or self._top(prev)[0] or "")
             self.melds.append({
                 "id": meld_id,
                 "t": round(float(chosen[0].first_t), 3),
@@ -1451,15 +1496,16 @@ class TableMemory:
                 "action": action,
                 "tile": tile,
                 "tiles": list(tiles),
-                "from_player": prev.zone or "",
-                "from_tile": str(prev.label or self._top(prev)[0] or ""),
+                "from_player": (prev.zone or "") if prev is not None else "",
+                "from_tile": from_tile,
                 "source": source,
                 "uncertain": bool(uncertain),
                 "track_ids": [tr.track_id for tr in chosen],
-                "from_track_id": prev.track_id,
+                "from_track_id": prev.track_id if prev is not None else None,
             })
-            self._add_fix(t, prev, str(prev.label or self._top(prev)[0] or ""),
-                          f"Previous discard claimed as {player or '?'} {action} {tile}")
+            if prev is not None:
+                self._add_fix(t, prev, from_tile,
+                              f"Previous discard claimed as {player or '?'} {action} {tile}")
             # After a claim the claimant takes the next turn; uncertainty is kept.
             if player in ZONES:
                 self._next_override = player
@@ -2070,6 +2116,18 @@ class TableMemory:
                 dist = tile_distance(box, ref)
                 if dist <= max(self.gate, self.handover_dist):
                     continue   # 门限内由主关联匹配；0.45~0.9 张牌的小幅换框交给 handover 逻辑
+                # 串牌守卫：非保护轨迹（非用户确认/非标记绑定/未写事件）的长距离“身份转移”，
+                # 只在新检测牌名高置信一致时允许；牌名不一致（西风轨迹落到红中上）视为串牌，不继承旧身份。
+                # 推牌的真实位移通常 ≤1.5 张牌；本视频 5 起串牌里 3 起（74.235/74.710/74.960）位移 1.8~2.6 张牌。
+                protected = bool(tr.user_fixed or tr.mark_key is not None or tr.event_frozen)
+                if dist > self.jump_guard_dist and not protected:
+                    same_label = bool(
+                        d_tile and tr.label and d_tile == tr.label
+                        and d_conf >= self.jump_guard_label_conf
+                    )
+                    if not same_label:
+                        self.jump_guard_skips += 1
+                        continue
                 # 运动方向连续性：旧轨迹消失前有速度时，位移方向应大体一致；明显相反视为相反证据
                 vx, vy = getattr(tr, "vel", (0.0, 0.0))
                 speed = math.hypot(vx, vy)
@@ -2652,7 +2710,8 @@ class TableMemory:
                 "conflict": sum(1 for r in rows if r["conflict"]),
                 "fix_seq": len(self.fixes),
                 "fixes": [dict(f) for f in self.fixes[-4:]],
-                "next_player": self._next_of(self._last_player),
+                # 吃/碰/杠后下一张由吃碰的人出（_next_override）；否则按逆时针轮到上一位的下家
+                "next_player": self._next_override or self._next_of(self._last_player),
                 "last_player": self._last_player,
                 "turn_certain": bool(self._turn_certain),
                 "pending_claim": bool(self._claim),
@@ -2789,10 +2848,19 @@ class HandLock:
     - 连续 ``lock_frames`` 帧（默认 2 帧）识别结果完全一致（忽略顺序）。
     """
 
-    def __init__(self, lock_frames: int = 2, min_tiles: int = 10, min_conf: float = 0.55) -> None:
+    def __init__(
+        self, lock_frames: int = 2, min_tiles: int = 10, min_conf: float = 0.55,
+        recheck_frames: int = 3, recheck_conf: float = 0.60, recheck_min_conf: float = 0.18,
+    ) -> None:
         self.lock_frames = int(lock_frames)
         self.min_tiles = int(min_tiles)
         self.min_conf = float(min_conf)
+        # 锁定后不是永远不看手牌：如果连续几帧都清晰稳定地看到“另一组”手牌（张数不同，
+        # 或至少两张牌不同），允许重新锁定——否则一旦在残缺帧（如只认出 10 张）上锁死，
+        # 后面再清晰也不会恢复。
+        self.recheck_frames = max(1, int(recheck_frames))
+        self.recheck_conf = float(recheck_conf)
+        self.recheck_min_conf = float(recheck_min_conf)
         self._lock = threading.RLock()
         self.locked = False
         self.tiles: list[str] = []
@@ -2803,8 +2871,13 @@ class HandLock:
         self._pending: Optional[list[str]] = None
         self._streak = 0
         self._ignored_frames = 0
+        self._recheck_key: Optional[tuple[str, ...]] = None
+        self._recheck_streak = 0
 
-    def reset(self, tiles: Optional[Sequence[str]] = None, *, locked: Optional[bool] = None) -> None:
+    def reset(
+        self, tiles: Optional[Sequence[str]] = None, *, locked: Optional[bool] = None,
+        locked_t: Optional[float] = None,
+    ) -> None:
         """清空；或直接以一组牌为起点（用户手动纠正 / 回放保存的手牌）。"""
         with self._lock:
             clean = [str(x) for x in (tiles or []) if str(x or "").strip()]
@@ -2812,7 +2885,7 @@ class HandLock:
                 self.tiles = clean
                 self.locked = True if locked is None else bool(locked)
                 self.lock_conf = 1.0
-                self.locked_t = None
+                self.locked_t = None if locked_t is None else float(locked_t)
             else:
                 self.tiles = []
                 self.locked = False
@@ -2823,28 +2896,67 @@ class HandLock:
             self._pending = None
             self._streak = 0
             self._ignored_frames = 0
+            self._recheck_key = None
+            self._recheck_streak = 0
 
-    def update(self, t: float, rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-        """喂入一帧手牌识别行；未锁定时尝试锁定，锁定后忽略逐帧变化。"""
+    def _locked_result(self, just_locked: bool = False, relocked: bool = False) -> dict[str, Any]:
+        return {
+            "locked": True, "just_locked": bool(just_locked), "relocked": bool(relocked),
+            "tiles": list(self.tiles), "conf": self.lock_conf, "locked_t": self.locked_t,
+            "warnings": list(self.warnings),
+        }
+
+    @staticmethod
+    def _contradicts(locked: Sequence[str], observed: Sequence[str]) -> bool:
+        """新手牌是否足以推翻锁定手牌：张数不同，或至少两张牌不同（一张牌差可能是单帧认错）。"""
+        if len(locked) != len(observed):
+            return True
+        diff = Counter(locked) - Counter(observed)
+        return sum(diff.values()) >= 2
+
+    def update(
+        self, t: float, rows: Sequence[Mapping[str, Any]], *, allow_relock: bool = True,
+    ) -> dict[str, Any]:
+        """喂入一帧手牌识别行；未锁定时尝试锁定，锁定后忽略逐帧噪声（连续稳定矛盾时重锁）。"""
         with self._lock:
-            if self.locked:
-                self._ignored_frames += 1
-                return {
-                    "locked": True, "just_locked": False, "tiles": list(self.tiles),
-                    "conf": self.lock_conf, "locked_t": self.locked_t, "warnings": list(self.warnings),
-                }
             clean_rows = [
                 r for r in (rows or ())
                 if isinstance(r, Mapping) and str(r.get("tile") or "").strip()
                 and str(r.get("tile")) != "?"
             ]
+            tiles = [str(r["tile"]) for r in clean_rows]
+            confs = [float(r.get("conf") or 0.0) for r in clean_rows]
+            avg = sum(confs) / len(confs) if confs else 0.0
+            if self.locked:
+                self._ignored_frames += 1
+                if allow_relock and clean_rows:
+                    clear = (
+                        len(tiles) >= self.min_tiles
+                        and avg >= max(self.min_conf, self.recheck_conf)
+                        and min(confs) >= self.recheck_min_conf
+                    )
+                    if clear and self._contradicts(self.tiles, tiles):
+                        key = tuple(sorted(tiles))
+                        if self._recheck_key == key:
+                            self._recheck_streak += 1
+                        else:
+                            self._recheck_key, self._recheck_streak = key, 1
+                        if self._recheck_streak >= self.recheck_frames:
+                            self.tiles = tiles
+                            self.locked_t = float(t)
+                            self.lock_conf = round(avg, 3)
+                            self._recheck_key = None
+                            self._recheck_streak = 0
+                            self._pending, self._streak = None, 0
+                            return self._locked_result(just_locked=True, relocked=True)
+                    else:
+                        self._recheck_key = None
+                        self._recheck_streak = 0
+                return self._locked_result()
             if not clean_rows:
                 self._pending, self._streak = None, 0
                 return {"locked": False, "just_locked": False, "tiles": [], "conf": 0.0,
                         "locked_t": None, "warnings": list(self.warnings)}
-            tiles = [str(r["tile"]) for r in clean_rows]
-            confs = [float(r.get("conf") or 0.0) for r in clean_rows]
-            avg = sum(confs) / len(confs)
             clear = (
                 len(tiles) >= self.min_tiles and avg >= self.min_conf and min(confs) >= 0.20
             )
@@ -2864,10 +2976,8 @@ class HandLock:
                 self.lock_conf = round(avg, 3)
                 self._pending, self._streak = None, 0
                 self._ignored_frames = 0
-                return {
-                    "locked": True, "just_locked": True, "tiles": list(self.tiles),
-                    "conf": self.lock_conf, "locked_t": self.locked_t, "warnings": list(self.warnings),
-                }
+                self._recheck_key, self._recheck_streak = None, 0
+                return self._locked_result(just_locked=True)
             return {"locked": False, "just_locked": False, "tiles": [], "conf": round(avg, 3),
                     "locked_t": None, "warnings": list(self.warnings)}
 

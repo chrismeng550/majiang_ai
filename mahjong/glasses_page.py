@@ -263,6 +263,10 @@ button,select,input{font-family:inherit}
 /* 学习模式拖拽画框（框住模型漏掉/框错的牌） */
 #draw-layer{position:absolute;inset:0;pointer-events:none;z-index:13}
 body.learn-mode #draw-layer{pointer-events:auto;cursor:crosshair}
+/* 学习模式：记牌器/眼镜提示面板不拦截点击（记牌器实际渲染宽度会超出 210px，盖住左侧手牌框），
+   否则点被盖住的手牌/桌面牌识别框没有任何反应 */
+body.learn-mode #counter-panel, body.learn-mode #hud-panel{pointer-events:none}
+body.learn-mode #counter-panel{opacity:.42}
 .draw-rect{position:absolute;border:2px dashed #fbbf24;background:rgba(251,191,36,.12);pointer-events:none;border-radius:3px}
 .recog-box.learned{border-color:#a78bfa;background:rgba(167,139,250,.14)}
 .recog-box.learned .lbl{background:#a78bfa;color:#1e1b4b}
@@ -703,7 +707,7 @@ body.clean .hud-bottom{left:16px;right:16px}
           <div class="row" style="margin-top:6px">
             <label class="ck"><input type="checkbox" id="hand-remember" checked> 记住这次纠正（写入学习库）</label>
           </div>
-          <div class="hint">保存后当前会话立即覆盖自动结果；勾选“记住这次纠正”会写入本视频学习库，以后同一视频自动按正确手牌显示；改错的牌面裁剪图会作为样本帮助后续帧纠错。点“清空”恢复自动识别。</div>
+          <div class="hint">保存后仅在当前时间前后约 3 秒内用手动结果覆盖自动识别（不会把整段视频的手牌都锁成这一组；之后仍按出牌/摸牌/吃碰杠更新）；勾选“记住这次纠正”会写入本视频学习库，以后同一时段自动按正确手牌显示；改错的牌面裁剪图会作为样本帮助后续帧纠错。点“清空”恢复自动识别。</div>
         </div>
         <div class="box">
           <div class="box-t">桌面牌纠错（认错的牌改牌名/归属；已纠正的点“撤销纠正”真正删除记录，未纠正的误检点“忽略此牌”）</div>
@@ -1019,6 +1023,15 @@ body.clean .hud-bottom{left:16px;right:16px}
   }
 
   // 牌河：你标记的 + 自动识别按轮转判定的（虚线框），同一张牌只算一次；标记里不符合规则的高亮
+  var MELD_NAMES = {peng: '碰', chi: '吃', ming_gang: '明杠', gang: '杠', an_gang: '暗杠', bu_gang: '补杠'};
+  function autoMeldChip(m){
+    var label = MELD_NAMES[m.action] || m.action || '副露';
+    var tiles = (m.tiles && m.tiles.length ? m.tiles : [m.tile]).filter(Boolean).join(' ');
+    var tip = '自动识别到的副露（不计入牌河）' + (m.uncertain ? '；归属待确认' : '；依据 ' + (m.source || '画面'));
+    return '<span class="meld-chip" title="' + esc(tip) + '">' + esc(label) + ' ' + esc(tiles) +
+      (m.from_player ? ' ←' + esc(m.from_player) : '') +
+      (m.uncertain ? ' <small>待确认</small>' : '') + '</span>';
+  }
   function renderMarkedEvents(data){
     if (!markedEl) return;
     data = data || {};
@@ -1026,10 +1039,14 @@ body.clean .hud-bottom{left:16px;right:16px}
     var rivers = data.rivers || {};
     var pending = data.pending || [];
     var issues = data.mark_issues || [];
+    var autoMelds = (data.melds || []).filter(function(m){ return m && m.action; });
     var auto = !!(data.recognition && data.recognition.auto);
     var order = PLAYERS.slice();
     records.forEach(function(r){
       if (r && r.player && order.indexOf(r.player) < 0) order.push(r.player);
+    });
+    autoMelds.forEach(function(m){
+      if (m && m.player && order.indexOf(m.player) < 0) order.push(m.player);
     });
     var nMarked = 0, nAuto = 0;
     order.forEach(function(p){
@@ -1054,20 +1071,22 @@ body.clean .hud-bottom{left:16px;right:16px}
       html += '<div class="issue-box">⚠ 出牌顺序不符合逆时针轮转（庄家先出、逆时针，没人吃碰杠时各家张数最多差 1 张）：' +
         esc(oc.summary || '') + '. 点“待确认”核对归属，或到【录入 / 纠错】改正记错的牌。</div>';
     }
-    if (!nMarked && !nAuto && !records.length){
+    if (!nMarked && !nAuto && !records.length && !autoMelds.length){
       markedEl.innerHTML = html + '<span class="muted">还没有人出牌' +
         (auto ? '；第一张牌上桌后会请你点一下是谁打的，之后按逆时针轮转自动归属' : '') + '</span>';
       return;
     }
     html += '<div class="muted" style="margin-bottom:4px">共 ' + (nMarked + nAuto) + ' 张：你标记 ' + nMarked + ' 张' +
       (nAuto ? '、自动识别 ' + nAuto + ' 张' : '') +
-      (pending.length ? '、<span style="color:#fde68a">待确认 ' + pending.length + ' 张</span>' : '') + '</div>';
+      (pending.length ? '、<span style="color:#fde68a">待确认 ' + pending.length + ' 张</span>' : '') +
+      (autoMelds.length ? '、自动副露 ' + autoMelds.length + ' 组' : '') + '</div>';
     html += order.map(function(p){
       var r = rivers[p] || {};
       var marked = r.marked || [], autoTiles = r.auto || [];
       var items = records.filter(function(x){ return x && x.player === p; });
       var melds = items.filter(function(x){ return x.action !== 'discard'; });
-      if (!marked.length && !autoTiles.length && !melds.length) return '';
+      var autoMeldHtml = autoMelds.filter(function(m){ return m.player === p; }).map(autoMeldChip).join('');
+      if (!marked.length && !autoTiles.length && !melds.length && !autoMeldHtml) return '';
       var discRecs = items.filter(function(x){ return x.action === 'discard'; });
       var chips = marked.map(function(t, i){
         var rec = discRecs[i];
@@ -1084,8 +1103,13 @@ body.clean .hud-bottom{left:16px;right:16px}
       }).join('');
       return '<div class="river"><div class="river-h"><b>' + esc(p) + '</b> ' +
         '<span class="cnt">已出 ' + (marked.length + autoTiles.length) + ' 张</span></div>' +
-        '<div class="hand-row">' + (chips || '') + autoHtml + meldHtml + '</div></div>';
+        '<div class="hand-row">' + (chips || '') + autoHtml + meldHtml + autoMeldHtml + '</div></div>';
     }).join('');
+    var unknownMelds = autoMelds.filter(function(m){ return !m.player || PLAYERS.indexOf(m.player) < 0; });
+    if (unknownMelds.length){
+      html += '<div class="river"><div class="river-h"><b>副露</b> <span class="cnt">自动识别 · 归属待确认</span></div>' +
+        '<div class="hand-row">' + unknownMelds.map(autoMeldChip).join('') + '</div></div>';
+    }
     markedEl.innerHTML = html;
   }
 
@@ -1360,8 +1384,12 @@ body.clean .hud-bottom{left:16px;right:16px}
     });
   }
   function setDiagUi(on){
-    diagMode = !!on;
-    diagPanelOpen = false;
+    on = !!on;
+    var was = diagMode;
+    diagMode = on;
+    // 只在“关闭诊断”时收起面板；开启诊断时默认展开。render() 每次轮询都会调用本函数，
+    // 不能在这里无条件把 diagPanelOpen 置 false，否则面板点开后不到 1 秒就被下一次轮询关掉。
+    if (on && !was) diagPanelOpen = true;
     var panelToggle = $('diag-panel-toggle');
     if (panelToggle) panelToggle.style.display = diagMode ? 'block' : 'none';
     var btn = $('btn-diag');
@@ -1370,6 +1398,7 @@ body.clean .hud-bottom{left:16px;right:16px}
       btn.style.background = diagMode ? 'linear-gradient(135deg,#0d9488,#0284c7)' : '';
     }
     if (!diagMode){
+      diagPanelOpen = false;
       diagSel = null;
       var layer = $('diag-layer'), panel = $('diag-panel');
       if (layer) layer.innerHTML = '';
@@ -1514,7 +1543,11 @@ body.clean .hud-bottom{left:16px;right:16px}
         t: tStamp(),
         // zone 留空 = 不改归属（这张牌是谁打的仍按规则判/待确认）
         // prev_tile / saved_id：回放出来的已保存行按 id 写回原识别记录（update_recognition_event）
-        table: [{box: row.box, predicted: row.tile, prev_tile: row.tile, prev_zone: row.zone,
+        table: [{box: row.box, predicted: row.tile, prev_tile: row.tile,
+                 // “待确认”的牌内部可能带着画面区域猜测（如 我/下家），不能把它当成已确认归属发给后端，
+                 // 否则用户选同一个归属会被误判为“没有改动”
+                 prev_zone: row.zone_uncertain ? '' : (row.zone || ''),
+                 prev_zone_uncertain: !!row.zone_uncertain,
                  saved_id: row.saved_id || row.event_id || 0, tile: deleteMode ? '' : tile,
                  zone: deleteMode ? '' : zone, delete: !!deleteMode}]
       }});

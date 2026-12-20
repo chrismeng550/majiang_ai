@@ -602,6 +602,20 @@ def apply_corrections_to_auto(
             out["hand"] = new_rows
             out["hand_tiles"] = tiles
             out["hand_corrected"] = True
+            # 纠正后的手牌要带上真实的置信度/锁定时刻，避免 HUD 显示“平均置信度 0.00 / 已锁定 t=0.0s”
+            confs = [float(r.get("conf") or 0.0) for r in new_rows]
+            avg_conf = round(sum(confs) / len(confs), 3) if confs else 0.0
+            corr_t = float(row["t"])
+            out["hand_conf"] = avg_conf
+            out["hand_locked"] = True
+            out["hand_lock_t"] = corr_t
+            out["hand_from_t"] = corr_t
+            lock = dict(out.get("hand_lock") or {}) if isinstance(out.get("hand_lock"), Mapping) else {}
+            lock.update({
+                "locked": True, "tiles": list(tiles), "locked_t": corr_t,
+                "conf": avg_conf, "corrected": True,
+            })
+            out["hand_lock"] = lock
             info["hand"] = True
 
     # 2) 桌面牌纠正（轨迹级纠正由 TableMemory 负责时跳过这一层）

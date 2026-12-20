@@ -512,6 +512,8 @@ def test_diag_toggle_api_uses_separate_dir_and_keeps_learning_data_untouched(tmp
         status, res = _post(base, f"/api/glasses/{sid}/diag", {"t": 1.0, "on": True})
         assert status == 200 and res["ok"] is True, res
         assert rec.diag_enabled is True and rec.diag_recorder is not None
+        # 暂停在已识别过的一秒上开启诊断：要求识别线程强制重跑一次，否则面板会一直“尚未产生诊断帧”
+        assert rec.force_reanalyze is True
         log_path = tmp_path / "learning" / "diagnostics"
         assert rec.diag_log_path and str(log_path) in rec.diag_log_path
         assert rec.diag_log_path.endswith(".jsonl")

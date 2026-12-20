@@ -50,6 +50,34 @@ RELOCK_SHIFT = 0.16
 # 基础几何
 # ---------------------------------------------------------------------------
 
+# 第一视角牌桌的副露带（归一化坐标 0~1，基于 1920x1080 实测，见 outputs/region_design/regions.json）。
+# 碰/吃/杠 的明牌摆在各家牌墙前方这一条带里，不是打出去的牌；用于把副露从“牌河归属”里区分出来。
+MELD_ZONES: dict[str, list[list[float]]] = {
+    "我": [[0.02, 0.47], [0.34, 0.47], [0.34, 0.585], [0.02, 0.585]],
+    "上家": [[0.15, 0.24], [0.35, 0.24], [0.35, 0.43], [0.15, 0.43]],
+    "对家": [[0.36, 0.205], [0.65, 0.205], [0.65, 0.265], [0.36, 0.265]],
+    "下家": [[0.66, 0.24], [0.86, 0.24], [0.86, 0.45], [0.66, 0.45]],
+}
+
+
+def meld_zone_at(nx: float, ny: float) -> str:
+    """归一化点落在哪一家的副露带里；不在任何副露带返回 ""。"""
+    for player in ZONES:
+        poly = MELD_ZONES.get(player)
+        if poly and _point_in_poly(float(nx), float(ny), poly):
+            return player
+    return ""
+
+
+def meld_zone_of_box(box: Sequence[float], frame_w: int, frame_h: int) -> str:
+    """像素框中心落在哪一家的副露带里；框无效或不在副露带返回 ""。"""
+    if not box or len(box) < 4 or frame_w <= 0 or frame_h <= 0:
+        return ""
+    cx = (float(box[0]) + float(box[2])) / 2.0 / float(frame_w)
+    cy = (float(box[1]) + float(box[3])) / 2.0 / float(frame_h)
+    return meld_zone_at(cx, cy)
+
+
 def _norm_rect(x0: float, y0: float, x1: float, y1: float) -> list[list[float]]:
     x0, x1 = max(0.0, min(1.0, min(x0, x1))), max(0.0, min(1.0, max(x0, x1)))
     y0, y1 = max(0.0, min(1.0, min(y0, y1))), max(0.0, min(1.0, max(y0, y1)))
