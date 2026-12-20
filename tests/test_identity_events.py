@@ -19,7 +19,7 @@ import types
 import pytest
 
 from mahjong import learning
-from mahjong.live_server import _sync_track_events
+from mahjong.live_server import _origin_hint_usable, _sync_track_events
 from mahjong.table_memory import TableMemory
 from mahjong.tiles import BASIC_TILE_NAMES
 
@@ -126,6 +126,21 @@ def test_occluded_tile_reappears_and_inherits_identity():
     assert r["track_id"] == tid and r["seq"] == seq
     assert r["tile"] == "9万" and r["moved"] is True
     assert r["reappeared"] is True or r["track_state"] in ("moving", "reappeared", "confirmed")
+
+
+def test_static_reappearance_does_not_create_discard_event(tmp_path):
+    rec, video, ldir = _record(tmp_path)
+    mem = _mem()
+    saved: set[tuple] = set()
+    out = _settle(mem, [_det("7筒", 100, zone="我")], 1.0)
+    tid = out[0]["track_id"]
+    _sync_track_events(rec, mem, out, 8.0, 1920, 1080, saved)
+    _upd(mem, 9.0, [])
+    _upd(mem, 9.5, [])
+    out = _upd(mem, 10.0, [_det("7筒", 400, zone="我")])
+    assert out[0]["track_id"] == tid and out[0]["reappeared"] is True
+    _sync_track_events(rec, mem, out, 10.0, 1920, 1080, saved)
+    assert learning.list_recognition_events(video, learning_dir=ldir) == []
 
 
 # ---------------------------------------------------------------------------
@@ -300,28 +315,49 @@ def test_user_correction_is_not_overwritten_after_move(tmp_path):
 # 9) 事件归属从“未知”补成已知：只补未知，不改已确认
 # ---------------------------------------------------------------------------
 
-def test_event_owner_upgraded_from_unknown_only(tmp_path):
+def test_owner_unknown_waits_for_user_confirmation_before_event(tmp_path):
     rec, video, ldir = _record(tmp_path)
     mem = _mem()
-    # 没有手来向 / 没有上一张：归属未知（owner_unknown），但牌名锁定后事件仍可记录为 player="?"
+    # 只有静态桌面框，没有看见出牌动作或可靠归属：不得自动落成 player="?" 或猜下家
     out = _settle(mem, [_det("东风", 100, zone="上家")], 1.0)
     assert out[0]["owner_unknown"] is True
     saved: set[tuple] = set()
-    _sync_track_events(rec, mem, out, 8.0, 1920, 1080, saved)
-    evs = learning.list_recognition_events(video, learning_dir=ldir)
-    assert len(evs) == 1 and evs[0]["player"] == "?"
-    eid = evs[0]["id"]
-    # 用户点“下家”：memory.confirm + 事件层补写
+    diag = {"skipped": []}
+    _sync_track_events(rec, mem, out, 8.0, 1920, 1080, saved, diag=diag)
+    assert learning.list_recognition_events(video, learning_dir=ldir) == []
+    assert any(x["reason"] in ("action_unverified", "owner_unverified") for x in diag["skipped"])
+    # 用户明确确认是谁打的之后，才追加事件
     tid = out[0]["track_id"]
     mem.confirm(tid, zone="下家")
     out = mem.rows()
-    learning.update_recognition_event_player(eid, "下家", learning_dir=ldir)
     _sync_track_events(rec, mem, out, 9.0, 1920, 1080, saved)
     evs = learning.list_recognition_events(video, learning_dir=ldir)
-    assert len(evs) == 1 and evs[0]["id"] == eid and evs[0]["player"] == "下家"
+    assert len(evs) == 1 and evs[0]["player"] == "下家"
+    eid = evs[0]["id"]
     # 之后画面变化/移动，也不会把已确认归属改回去
     for i in range(4):
         out = _upd(mem, 10.0 + i, [_det("东风", 400, conf=0.95)])
         _sync_track_events(rec, mem, out, 10.0 + i, 1920, 1080, saved)
     evs = learning.list_recognition_events(video, learning_dir=ldir)
     assert len(evs) == 1 and evs[0]["player"] == "下家" and evs[0]["tile"] == "东风"
+
+
+def test_moderate_origin_hint_is_used_but_remains_uncertain():
+    origin = {"player": "下家", "samples": 3, "confidence": 0.65, "ambiguous": False}
+    assert _origin_hint_usable(origin)
+    assert not _origin_hint_usable({**origin, "confidence": 0.59})
+    assert not _origin_hint_usable({**origin, "samples": 1})
+    assert not _origin_hint_usable({**origin, "ambiguous": True})
+
+    # 0.60–0.72 的手来向可作为“待确认”候选，但不能凭它直接认定出牌人。
+    mem = _mem(start_player=None)
+    out = _settle(
+        mem,
+        [_det("9万", 100, origin_zone="下家", origin_conf=0.65)],
+        1.0,
+    )
+    row = next(r for r in out if r["tile"] == "9万")
+    assert row["zone"] == "下家"
+    assert row["zone_source"] == "origin"
+    assert row["zone_uncertain"] is True
+    assert row["owner_unknown"] is True

@@ -249,7 +249,8 @@ def test_new_session_with_saved_records_defaults_to_realtime(tmp_path):
         rec.auto_status = "running"
         rec.auto_result = _realtime_auto(
             61.0,
-            table=[{"tile": "9万", "zone": "我", "conf": 0.85, "box": [10.0, 20.0, 90.0, 120.0]}],
+            table=[{"tile": "9万", "zone": "我", "zone_source": "origin", "ev_origin": True,
+                    "conf": 0.85, "box": [10.0, 20.0, 90.0, 120.0]}],
             hand=["1筒", "2筒"],
             hand_rows=[{"tile": "1筒", "conf": 0.9, "box": [0.0, 150.0, 40.0, 180.0]},
                        {"tile": "2筒", "conf": 0.9, "box": [42.0, 150.0, 82.0, 180.0]}],
@@ -296,7 +297,8 @@ def test_saved_mode_hybrid_near_saved_replays_elsewhere_realtime(tmp_path):
 
         # 只有未来记录（t=57，60 秒的记录还在 3 秒后）→ 当前时点之前没有保存数据，仍走实时
         rec.auto_result = _realtime_auto(
-            57.0, table=[{"tile": "3条", "zone": "下家", "conf": 0.8, "box": [20.0, 20.0, 80.0, 100.0]}],
+            57.0, table=[{"tile": "3条", "zone": "下家", "zone_source": "origin", "ev_origin": True,
+                         "conf": 0.8, "box": [20.0, 20.0, 80.0, 100.0]}],
             hand=["5万"],
         )
         early = _get(base, f"/api/glasses/{sid}?t=57.0")
@@ -305,7 +307,8 @@ def test_saved_mode_hybrid_near_saved_replays_elsewhere_realtime(tmp_path):
 
         # 远离保存记录（t=85，离 70 有 15 秒）→ 实时识别出框和手牌，不显示回放的旧牌
         rec.auto_result = _realtime_auto(
-            85.0, table=[{"tile": "红中", "zone": "下家", "conf": 0.82, "box": [30.0, 40.0, 90.0, 110.0]}],
+            85.0, table=[{"tile": "红中", "zone": "下家", "zone_source": "origin", "ev_origin": True,
+                         "conf": 0.82, "box": [30.0, 40.0, 90.0, 110.0]}],
             hand=["2条", "6条"],
             hand_rows=[{"tile": "2条", "conf": 0.9, "box": [0.0, 150.0, 40.0, 180.0]},
                        {"tile": "6条", "conf": 0.9, "box": [42.0, 150.0, 82.0, 180.0]}],
@@ -328,7 +331,8 @@ def test_saved_mode_hybrid_near_saved_replays_elsewhere_realtime(tmp_path):
         status, res = _post(base, f"/api/glasses/{sid}/saved_mode", {"t": 61.0, "on": False})
         assert status == 200 and res["view"]["saved_mode_enabled"] is False
         rec.auto_result = _realtime_auto(
-            61.0, table=[{"tile": "发财", "zone": "上家", "conf": 0.88, "box": [100.0, 40.0, 160.0, 110.0]}],
+            61.0, table=[{"tile": "发财", "zone": "上家", "zone_source": "origin", "ev_origin": True,
+                         "conf": 0.88, "box": [100.0, 40.0, 160.0, 110.0]}],
             hand=["8万"],
         )
         live = _get(base, f"/api/glasses/{sid}?t=61.0")

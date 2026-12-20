@@ -22,6 +22,7 @@ from . import rule_db
 from .events import PLAYERS, Event
 from .rules import get_tile_spec
 from .tiles import parse_tiles, tile_rank, tile_suit
+from .turn_order import order_check_from_view
 
 WAITING = "waiting"
 PLAYING = "playing"
@@ -381,18 +382,29 @@ def build_rivers(
     （``zone_uncertain`` 或还没判定）不进任何人的牌河，单独列成“待确认”，由用户点一下是谁打的。
     返回 ``(各玩家 {"marked": [...], "auto": [...]}, 待确认列表)``。
     """
-    empty = lambda: {"marked": [], "auto": []}   # noqa: E731
-    rivers: dict[str, dict[str, list[str]]] = {p: empty() for p in players}
+    empty = lambda: {"marked": [], "auto": [], "ordered": []}   # noqa: E731
+    rivers: dict[str, dict[str, Any]] = {p: empty() for p in players}
     for e in sorted(events, key=lambda e: (float(e.timestamp), int(getattr(e, "seq", 0) or 0))):
         if e.action == "discard" and e.tile:
-            rivers.setdefault(str(e.player), empty())["marked"].append(str(e.tile))
+            slot = rivers.setdefault(str(e.player), empty())
+            slot["marked"].append(str(e.tile))
+            slot["ordered"].append({
+                "t": round(float(e.timestamp), 3), "tile": str(e.tile), "source": "marked",
+                "action": str(e.action), "seq": int(getattr(e, "seq", 0) or 0),
+            })
     pending: list[dict[str, Any]] = []
     for r in auto_rows:
         tile = str(r.get("tile") or "")
         if not tile or tile == "?" or r.get("tentative"):
             continue
         zone = str(r.get("zone") or "")
-        if r.get("zone_uncertain") or zone not in rivers:
+        persisted_event = bool(r.get("event_id") or r.get("event_frozen") or r.get("saved_id"))
+        witnessed = bool(r.get("ev_hand") or r.get("ev_origin") or r.get("user") or r.get("user_fixed") or persisted_event)
+        trusted_owner = (
+            str(r.get("zone_source") or "") in ("hand", "origin", "user", "mark")
+            or (persisted_event and zone in players)
+        )
+        if r.get("zone_uncertain") or zone not in rivers or not witnessed or not trusted_owner:
             pending.append({
                 "track_id": r.get("track_id"), "tile": tile, "t": r.get("first_t"),
                 "guess": zone if r.get("zone_uncertain") else "", "box": r.get("box"),
@@ -403,9 +415,18 @@ def build_rivers(
                 "saved_id": r.get("saved_id"),
                 "collision": bool(r.get("collision")),
                 "pending_association": bool(r.get("pending_association")),
+                "reason": ("action_unverified" if not witnessed else "owner_unverified" if not trusted_owner else "zone_uncertain"),
             })
         else:
-            rivers[zone]["auto"].append(tile)
+            slot = rivers[zone]
+            slot["auto"].append(tile)
+            slot["ordered"].append({
+                "t": round(float(r.get("event_t") or r.get("first_t") or r.get("t") or 0.0), 3),
+                "tile": tile, "source": "auto", "action": "discard",
+                "seq": int(r.get("seq") or r.get("track_id") or 0),
+            })
+    for slot in rivers.values():
+        slot["ordered"].sort(key=lambda x: (float(x.get("t") or 0.0), int(x.get("seq") or 0)))
     pending.sort(key=lambda p: float(p.get("t") or 0.0))
     return rivers, pending
 
@@ -513,6 +534,12 @@ def build_glasses_view(
             if str(tile) in spec.copies:
                 extra_visible.append(str(tile))
     rivers, pending = build_rivers(events, auto_unmarked)
+    # 逆时针轮转顺序校验：牌河（标记 + 自动识别归属）按时间排成序列，检查连出/跳人/张数失衡
+    _turn_order = tuple(str(x) for x in (rules.get("turn_order") or ("我", "下家", "对家", "上家")))
+    _setup = getattr(doc, "setup", None) or {}
+    order_check = order_check_from_view(
+        events, auto_unmarked, turn_order=_turn_order, dealer=str(_setup.get("dealer") or ""),
+    )
     auto_table_by_zone = {
         zone: rivers[zone]["marked"] + rivers[zone]["auto"]
         for zone in rivers if rivers[zone]["marked"] or rivers[zone]["auto"]
@@ -714,6 +741,12 @@ def build_glasses_view(
                 "拿不准的标“待确认”。"
             )
             notes.extend(_turn_notes(turn, pending))
+            if order_check.get("checked") and not order_check.get("ok"):
+                notes.append(
+                    "⚠ 出牌顺序校验未通过：" + str(order_check.get("summary") or "")
+                    + "。按规则庄家先出、逆时针轮转，没人吃碰杠时各家已出张数最多差 1 张；"
+                    "请点“待确认”核对归属，或到【录入 / 纠错】改正记错的那张。"
+                )
             rejected = auto.get("table_rejected") if isinstance(auto.get("table_rejected"), Mapping) else {}
             rej_total = sum(int(v or 0) for v in rejected.values())
             if rej_total:
@@ -924,6 +957,8 @@ def build_glasses_view(
         "pending": pending,
         # 牌桌记忆的轮转状态：next_player / last_player / last_placed / chain_broken …
         "turn": dict(turn),
+        # 逆时针轮转顺序校验（连出两张 / 跳过某家 / 各家张数相差超过 1 张）
+        "order_check": order_check,
         "auto_ignore": bool(auto.get("auto_ignore", True)),
         "table_rejected": dict(auto.get("table_rejected") or {}) if isinstance(auto.get("table_rejected"), Mapping) else {},
         "mark_issues": mark_issues,

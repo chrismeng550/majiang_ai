@@ -128,6 +128,33 @@ def class_to_tile(name: str) -> Optional[str]:
     return _CLASS_TO_TILE.get(str(name))
 
 
+def _top3_probs(
+    probs: Any, allowed: Optional[set[str]] = None, k: int = 3
+) -> list[dict[str, Any]]:
+    """34 维分类概率 → Top-k 牌名 ``[{"tile": ..., "p": ...}]``（诊断用，不参与判定）。"""
+    try:
+        arr = np.asarray(probs, dtype=np.float32).reshape(-1)
+    except Exception:
+        return []
+    if arr.size == 0:
+        return []
+    order = np.argsort(-arr)
+    out: list[dict[str, Any]] = []
+    for idx in order:
+        i = int(idx)
+        if i < 0 or i >= len(CLS_ORDER):
+            continue
+        tile = class_to_tile(CLS_ORDER[i])
+        if not tile:
+            continue
+        if allowed is not None and tile not in allowed:
+            continue
+        out.append({"tile": tile, "p": round(float(arr[i]), 3)})
+        if len(out) >= max(1, int(k)):
+            break
+    return out
+
+
 def zone_of_box(cx: float, cy: float, width: int, height: int) -> str:
     """按画面位置粗略判断牌属于哪个区域（不是精确的玩家归属）。"""
     nx = cx / max(1.0, float(width))
@@ -533,6 +560,7 @@ class GlassesVision:
         rules: Mapping[str, Any],
         fast: bool = False,
         known_boxes: Optional[Sequence[Sequence[float]]] = None,
+        debug: bool = False,
     ) -> dict[str, Any]:
         """识别一帧：本家手牌 + 桌面可见牌（按区域）。
 
@@ -541,6 +569,10 @@ class GlassesVision:
 
         ``known_boxes``：牌桌记忆里已锁定的牌框（当前帧坐标）。与这些框重合的桌面牌
         不再送分类复核（牌名/归属由记忆负责），只保留检测结果用于位置匹配，省分类耗时。
+
+        ``debug=True``：识别诊断模式。对**所有**桌面牌候选都跑一次分类、记录分类 Top3 概率，
+        并返回每个原始检测的 ``det_diag``（含被过滤掉的框及原因）。不改变任何识别结果，
+        只在诊断开启时使用（关闭时不产生额外推理）。
         """
         from .rules import get_tile_spec
 
@@ -617,56 +649,105 @@ class GlassesVision:
         # 2) 桌面可见牌（手牌区域之外）：低阈值候选 → 非牌面过滤 → NMS → 分类复核
         table_rows: list[dict[str, Any]] = []
         rejected = {"oversize": 0, "back": 0, "face": 0, "hand": 0}
+        debug_dets: dict[int, dict[str, str]] = {}   # 仅诊断模式：det_id → 处理结果
         # 本家手牌在画面里实际占的横带：手拿高/拿低时界线上移，手牌会被当成桌面牌
         hand_band = _hand_band(hand_rows)
-        for d in dets:
+        for det_i, d in enumerate(dets):
             x1, y1, x2, y2 = d["box"]
             bw, bh = x2 - x1, y2 - y1
             cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
             zone = zone_of_box(cx, cy, w, h)
             if zone == "hand":
+                if debug:
+                    debug_dets[det_i] = {"status": "hand", "reject_reason": "hand_zone"}
                 continue
             if _in_hand_band(d["box"], hand_band):
                 rejected["hand"] += 1
+                if debug:
+                    debug_dets[det_i] = {"status": "rejected", "reject_reason": "hand_band"}
                 continue
             if float(d["conf"]) < TABLE_MIN_CONF:
+                if debug:
+                    debug_dets[det_i] = {"status": "rejected", "reject_reason": "low_conf"}
                 continue
             if bw < 0.02 * w or bh < 0.015 * h or bw > 0.30 * w:
+                if debug:
+                    debug_dets[det_i] = {"status": "rejected", "reject_reason": "size"}
                 continue
             # 一张牌的框不可能占到画面 1.2% 以上：桌面中央骰子盘常被整体框成“一张牌”（实测 388×188，
             # 是真牌的 3 倍），这种大框还会在跟踪时把旁边的真牌检测吸走
             if bw * bh > TABLE_MAX_AREA_FRAC * w * h:
                 rejected["oversize"] += 1
+                if debug:
+                    debug_dets[det_i] = {"status": "rejected", "reject_reason": "oversize"}
                 continue
             if _looks_like_tile_back(frame, d["box"]):
                 rejected["back"] += 1
+                if debug:
+                    debug_dets[det_i] = {"status": "rejected", "reject_reason": "tile_back"}
                 continue
             if not _looks_like_tile_face(frame, d["box"]):
                 rejected["face"] += 1
+                if debug:
+                    debug_dets[det_i] = {"status": "rejected", "reject_reason": "not_tile_face"}
                 continue
+            if debug:
+                debug_dets[det_i] = {"status": "kept", "reject_reason": ""}
             table_rows.append({
                 "tile": d["tile"],
                 "zone": zone,
                 "conf": round(float(d["conf"]), 3),
                 "box": [round(v, 1) for v in d["box"]],
+                # 诊断/追踪用：检测编号、检测置信度与检测标签（分类复核前的原值）
+                "det_id": det_i,
+                "det_conf": round(float(d["conf"]), 3),
+                "det_tile": str(d["tile"]),
             })
         table_rows = _dedupe_rows(table_rows, TABLE_NMS_IOU)
-        if not fast:
-            if known_boxes:
+        if not fast or debug:
+            if known_boxes and not debug:
                 known = [list(b[:4]) for b in known_boxes if b is not None and len(b) >= 4]
                 todo = [r for r in table_rows if not _box_in_known(r["box"], known)]
+            elif known_boxes and debug:
+                # 诊断模式：已锁定的牌也要看到“分类模型会认成什么”（否则无法判断分类错还是记忆保护）
+                known = [list(b[:4]) for b in known_boxes if b is not None and len(b) >= 4]
+                locked_rows = [r for r in table_rows if _box_in_known(r["box"], known)]
+                todo = [r for r in table_rows if not _box_in_known(r["box"], known)]
+                if locked_rows:
+                    self._refine_table_rows(frame, locked_rows, allowed, debug=True, classify_only=True)
             else:
                 todo = table_rows
-            self._refine_table_rows(frame, todo, allowed)
+            self._refine_table_rows(frame, todo, allowed, debug=debug)
         table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         by_zone: dict[str, list[str]] = {}
         for row in table_rows:
             by_zone.setdefault(row["zone"], []).append(row["tile"])
 
+        det_diag: list[dict[str, Any]] = []
+        if debug:
+            by_det = {r.get("det_id"): r for r in table_rows}
+            for det_i, d in enumerate(dets):
+                info = debug_dets.get(det_i) or {"status": "rejected", "reject_reason": "filtered"}
+                row = by_det.get(det_i)
+                det_diag.append({
+                    "det_id": det_i,
+                    "box": [round(float(v), 1) for v in d["box"]],
+                    "tile": str(d["tile"]),
+                    "conf": round(float(d["conf"]), 3),
+                    "status": info["status"] if row is not None else (
+                        info["status"] if info["status"] != "kept" else "duplicate"
+                    ),
+                    "reject_reason": info["reject_reason"] if row is not None or info["status"] != "kept" else "dedupe",
+                    "class_top3": list(row.get("class_top3") or []) if row else [],
+                    "class_conf": row.get("cls_conf") if row else None,
+                    "class_tile": row.get("cls_tile", "") if row else "",
+                    "zone": row.get("zone", "") if row else "",
+                })
+
         hand_conf = (
             sum(r["conf"] for r in hand_rows) / len(hand_rows) if hand_rows else 0.0
         )
-        return {
+        out: dict[str, Any] = {
             "hand": hand_rows,
             "hand_tiles": hand_tiles,
             "hand_conf": round(float(hand_conf), 3),
@@ -679,6 +760,9 @@ class GlassesVision:
             "frame_w": int(w),
             "frame_h": int(h),
         }
+        if debug:
+            out["det_diag"] = det_diag
+        return out
 
     def _classify_boxes_single(
         self, frame: np.ndarray, boxes: Sequence[Sequence[float]], allowed: set[str]
@@ -792,7 +876,8 @@ class GlassesVision:
         return items, repaired
 
     def _refine_table_rows(
-        self, frame: np.ndarray, rows: list[dict[str, Any]], allowed: set[str]
+        self, frame: np.ndarray, rows: list[dict[str, Any]], allowed: set[str],
+        debug: bool = False, classify_only: bool = False,
     ) -> None:
         """桌面牌牌名复核（原地修改 ``rows``）。
 
@@ -800,8 +885,14 @@ class GlassesVision:
         - 其余先做一次 0° 分类，置信度 >= ``TABLE_CLS_ACCEPT`` 直接采用；
         - 仍不确定的按检测置信度从低到高取前 ``TABLE_TTA_MAX_ROWS`` 张，补 90°/180°/270° 三个方向复核
           （复用 0° 概率），最高置信度 >= ``TABLE_CLS_MIN`` 才采用，否则保留检测模型牌名。
+
+        ``debug=True``（识别诊断）：所有行都跑 0° 分类并记录 ``class_top3`` / ``cls_conf``（不改变
+        “信任检测标签”的结果）；``classify_only=True`` 时只记录分类结果、绝不改写牌名/置信度。
         """
-        pending = [r for r in rows if float(r.get("conf") or 0.0) < TABLE_TRUST_CONF]
+        if debug:
+            pending = list(rows)
+        else:
+            pending = [r for r in rows if float(r.get("conf") or 0.0) < TABLE_TRUST_CONF]
         if not pending:
             return
         tensors: list[np.ndarray] = []
@@ -821,12 +912,20 @@ class GlassesVision:
             idx = int(np.argmax(p))
             tile = class_to_tile(CLS_ORDER[idx])
             conf = float(p[idx])
-            if tile in allowed and conf >= TABLE_CLS_ACCEPT:
+            if debug or row.get("class_top3") is None:
+                row["class_top3"] = _top3_probs(p, allowed)
+                row["cls_conf"] = round(conf, 3)
+                row["cls_tile"] = tile or ""
+            if classify_only:
+                continue
+            trusted = float(row.get("det_conf") if row.get("det_conf") is not None else row.get("conf") or 0.0) >= TABLE_TRUST_CONF
+            if tile in allowed and conf >= TABLE_CLS_ACCEPT and not (debug and trusted):
                 row["tile"] = tile
                 row["conf"] = round(conf, 3)
+                row["cls_source"] = "cls0"
             else:
                 low.append((float(row.get("conf") or 0.0), i, p))
-        if not low:
+        if classify_only or not low:
             return
         low.sort(key=lambda item: item[0])
         low = low[:TABLE_TTA_MAX_ROWS]
@@ -839,13 +938,27 @@ class GlassesVision:
             rot_tensors.extend(ts)
         rot_probs = self._classify_tensors(rot_tensors)
         for (_, i, p0), (start, end) in zip(low, rot_spans):
+            trusted = float(
+                pending[i].get("det_conf") if pending[i].get("det_conf") is not None
+                else (pending[i].get("conf") or 0.0)
+            ) >= TABLE_TRUST_CONF
+            if debug and trusted:
+                # 诊断模式：高置信度检测标签本来就会被采用，Top3 已在首轮记录；这里不改判
+                continue
             best_tile, best_conf = None, 0.0
+            best_probs = p0
             for p in [p0, *rot_probs[start:end]]:
                 idx = int(np.argmax(p))
                 conf = float(p[idx])
                 tile = class_to_tile(CLS_ORDER[idx])
                 if tile in allowed and conf > best_conf:
                     best_tile, best_conf = tile, conf
+                    best_probs = p
+            if debug:
+                pending[i]["class_top3"] = _top3_probs(best_probs, allowed)
+                pending[i]["cls_conf"] = round(float(np.max(best_probs)), 3)
+                pending[i]["cls_tile"] = best_tile or ""
+                pending[i]["cls_source"] = "tta"
             if best_tile is not None and best_conf >= TABLE_CLS_MIN:
                 pending[i]["tile"] = best_tile
                 pending[i]["conf"] = round(best_conf, 3)

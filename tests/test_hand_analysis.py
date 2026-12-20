@@ -159,9 +159,9 @@ def test_glasses_view_with_auto_result(hainan_rules):
     }
     hand14 = _t("1万 2万 3万 4万 5万 6万 7万 8万 9万 1筒 2筒 3筒 5筒 5筒")
     table = [
-        {"tile": "9条", "zone": "下家", "conf": 0.9, "box": [0, 0, 1, 1]},
-        {"tile": "东风", "zone": "对家", "conf": 0.8, "box": [0, 0, 1, 1]},
-        {"tile": "红中", "zone": "上家", "conf": 0.7, "box": [0, 0, 1, 1]},
+        {"tile": "9条", "zone": "下家", "zone_source": "origin", "ev_origin": True, "conf": 0.9, "box": [0, 0, 1, 1]},
+        {"tile": "东风", "zone": "对家", "zone_source": "origin", "ev_origin": True, "conf": 0.8, "box": [0, 0, 1, 1]},
+        {"tile": "红中", "zone": "上家", "zone_source": "origin", "ev_origin": True, "conf": 0.7, "box": [0, 0, 1, 1]},
     ]
     auto = _auto_result(hand14, table, t=90.0)
     view = build_glasses_view(doc, hainan_rules, sess.analysis_at(90.0), [], 90.0, meta, auto_result=auto)

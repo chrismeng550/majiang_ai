@@ -153,6 +153,33 @@ def test_collision_tiles_do_not_advance_turn_for_following_tiles():
     assert new_tile["zone_source"] in ("turn", "det", "origin")
 
 
+def test_ambiguous_local_collision_does_not_inherit_neighbor_identity():
+    """一帧新框同时落入两条相邻旧轨迹的门控范围时，保留未知候选，不让贪心匹配改写旧 ID。"""
+    mem = _mem()
+    initial = [
+        _det("1万", 100, origin_zone="我", origin_conf=0.95),
+        _det("2万", 160, origin_zone="下家", origin_conf=0.95),
+    ]
+    _settle(mem, initial, 1.0)
+    ids = {tr.label: tr.track_id for tr in mem._chain()}
+    assert set(ids) == {"1万", "2万"}
+    # 一条旧轨迹已经绑定事件，后续的几何歧义不能改它的牌名/归属/事件。
+    mem.bind_event(ids["1万"], event_id=701, tile="1万", player="我", t=1.0)
+
+    out = _upd(mem, 10.0, [_det("9万", 130)])
+    by_id = {r["track_id"]: r for r in out}
+    assert by_id[ids["1万"]]["tile"] == "1万" and by_id[ids["1万"]]["zone"] == "我"
+    assert by_id[ids["2万"]]["tile"] == "2万" and by_id[ids["2万"]]["zone"] == "下家"
+    frozen = mem.get(ids["1万"])
+    assert frozen is not None and frozen.event_id == 701 and frozen.event_tile == "1万" and frozen.event_zone == "我"
+
+    pending = [r for r in out if r["track_id"] not in set(ids.values())]
+    assert len(pending) == 1
+    assert pending[0]["pending_association"] is True and pending[0]["collision"] is True
+    assert pending[0]["zone_uncertain"] is True and pending[0]["owner_unknown"] is True
+    assert pending[0]["assoc_candidates"] == sorted(ids.values())
+
+
 # ---------------------------------------------------------------------------
 # 3) 保身份优先：user_fixed / mark_key 的牌被推走也不改牌名/归属、不被合并
 # ---------------------------------------------------------------------------

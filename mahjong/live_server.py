@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Any, Optional, Sequence
 from urllib.parse import parse_qs, urlparse
 
+from .diagnostics import DiagnosticsRecorder, diag_log_path, target_from_row
 from .game_io import GameDocument
 from .glasses import (
     MELD_ACTIONS,
@@ -113,6 +114,8 @@ VIDEO_EXTS = (".mp4", ".mov", ".m4v", ".mkv", ".avi", ".webm")
 AUTO_FRESH_TOL = 3.0
 AUTO_STALE_TOL = 8.0
 AUTO_FAST_LAG = 1.8   # 上一帧处理期间目标时间前进超过该值 → 本帧走快速模式（跳过桌面牌复核）
+ORIGIN_CAPTURE_MIN_CONF = 0.60  # 与 TableMemory.origin_min_conf 对齐；0.72 以上才会成为强归属
+ORIGIN_CAPTURE_MIN_SAMPLES = 2
 # “回放已保存结果”是按时段混合的：只有当前时间点 ±该窗口内有保存的事件/手牌快照才回放，
 # 其余时段照常实时识别并继续保存；saved_mode 只是用户手动开关（默认关）。
 SAVED_NEAR_TOL = 5.0
@@ -207,6 +210,11 @@ class LiveSessionRecord:
     auto_ignore: bool = True   # 自动忽略与用户之前忽略过的误检长得像的检测
     marks: tuple = ()          # 用户标记的出牌 (event_id, 玩家, 牌名, 时间)，牌桌记忆按它对齐轮转
     annotation_learner: Any = None   # “我手动框、系统学”的样本匹配器（annotations 表）
+    # ---- 识别诊断模式（默认关；开启后逐帧把中间结果写 JSONL，关闭不影响正常识别/播放）----
+    diag_enabled: bool = False
+    diag_recorder: Any = None
+    diag_log_path: Optional[str] = None
+    diag_lock: threading.Lock = field(default_factory=threading.Lock)
 
     @property
     def is_simulated(self) -> bool:
@@ -673,6 +681,7 @@ def _sync_track_events(
     frame_w: int,
     frame_h: int,
     saved_keys: set[tuple],
+    diag: Optional[dict[str, Any]] = None,
 ) -> int:
     """牌局事件层：把牌桌记忆里的已确认牌同步成“牌局事件”。
 
@@ -680,51 +689,167 @@ def _sync_track_events(
       碰撞都不再改写事件的牌名/归属/发生时间；
     - 碰撞 / 身份关联待确认的牌不自动生成事件；
     - 牌名未锁定不写事件（避免之后多帧改判时同一条轨迹写出两条事件）；
-    - 已绑定事件只允许把“归属未知”补成已知玩家。
+    - 已绑定事件完全不可变；新事件必须有本家手牌变化 / 可靠手来向 / 用户确认等动作证据，且归属可信。
+    ``diag``（识别诊断，可选）：记录本次新建/补归属/跳过的事件及跳过原因。
     返回本次新绑定的事件数。
     """
     bound = 0
+    # 学习库按“同视频 + 同牌 + 0.9 秒内”去重：两张不同轨迹可能被返回同一个事件 id。
+    # 一条事件只能绑定一条物理轨迹，否则同一条牌局事件会被重复计入牌河/重复记牌。
+    bound_ids: set[int] = set()
+    with contextlib.suppress(Exception):
+        for r in list(tracked) + list(memory.rows()):
+            if r.get("event_id"):
+                bound_ids.add(int(r["event_id"]))
+
+    def _skip(row: Mapping[str, Any], reason: str) -> None:
+        if diag is not None:
+            diag.setdefault("skipped", []).append({
+                "track_id": row.get("track_id"), "tile": str(row.get("tile") or ""),
+                "zone": str(row.get("zone") or ""), "reason": reason, "t": round(float(t), 3),
+            })
+
     for row in tracked:
-        if row.get("tentative") or row.get("predeal") or row.get("meld") or row.get("claimed"):
+        if row.get("tentative"):
+            _skip(row, "tentative")
+            continue
+        if row.get("predeal"):
+            _skip(row, "predeal")
+            continue
+        if row.get("meld"):
+            _skip(row, "meld")
+            continue
+        if row.get("claimed"):
+            _skip(row, "claimed")
             continue
         tile = str(row.get("tile") or "")
-        if not tile or tile == "?" or not row.get("confirmed"):
+        if not tile or tile == "?":
+            _skip(row, "tile_unknown")
+            continue
+        if not row.get("confirmed"):
+            _skip(row, "not_confirmed")
             continue
         zone = str(row.get("zone") or "")
         player = zone if (zone in ("我", "下家", "对家", "上家") and not row.get("zone_uncertain")) else "?"
+        witnessed = bool(row.get("ev_hand") or row.get("ev_origin") or row.get("user") or row.get("user_fixed"))
+        trusted_owner = str(row.get("zone_source") or "") in ("hand", "origin", "user", "mark")
         ev_id = row.get("event_id")
         if ev_id:
-            # 已绑定牌局事件：只允许把“归属未知”补成已知玩家；牌名/发生时间/已确认归属不变
-            if str(row.get("event_zone") or "?") in ("", "?") and player != "?":
-                with contextlib.suppress(Exception):
-                    if update_recognition_event_player(
-                        int(ev_id), player,
-                        source=str(row.get("zone_source") or "auto"),
-                        learning_dir=record.learning_dir,
-                    ):
-                        memory.set_event_zone(int(row.get("track_id") or 0), player)
-                        row["event_zone"] = player
+            # 已绑定事件是不可变历史；自动帧无论静止、移动或重现都不能改牌名/归属/时间。
+            if diag is not None:
+                _skip(row, "already_bound")
             continue
-        if row.get("collision") or row.get("pending_association"):
+        if row.get("marked"):
+            _skip(row, "manual_marked")
+            continue
+        if not witnessed:
+            _skip(row, "action_unverified")
+            continue   # 静态确认/遮挡重现不是出牌事件
+        if player == "?" or not trusted_owner:
+            _skip(row, "owner_unverified")
+            continue   # 不因轮转推断强行指定玩家
+        if row.get("collision"):
+            _skip(row, "collision")
             continue   # 碰撞 / 身份关联待确认：不自动生成牌局事件
+        if row.get("pending_association"):
+            _skip(row, "pending_association")
+            continue
         if not (row.get("locked") or row.get("user")):
+            _skip(row, "label_not_locked")
             continue   # 牌名还没锁定：先不写事件
         key = (round(float(row.get("first_t") or 0.0), 1), tile, player)
         if key in saved_keys:
+            _skip(row, "already_saved")
             continue
         saved_ids = save_recognition_rows(
             record.video_path, [row], frame_size=(frame_w, frame_h),
             learning_dir=record.learning_dir,
         )
         if saved_ids:
+            eid = int(saved_ids[0])
             saved_keys.add(key)
-            memory.bind_event(int(row.get("track_id") or 0), int(saved_ids[0]), tile, player, t)
-            row["event_id"] = int(saved_ids[0])
+            if eid in bound_ids:
+                # 学习库去重把这张（同牌、时间相近的）并返回了已绑定的事件 id：
+                # 不把同一事件绑到第二条轨迹，否则就是“同一条牌局事件重复计数”。
+                _skip(row, "event_id_already_bound")
+                continue
+            bound_ids.add(eid)
+            memory.bind_event(int(row.get("track_id") or 0), eid, tile, player, t)
+            row["event_id"] = eid
             row["event_frozen"] = True
             row["event_tile"] = tile
             row["event_zone"] = player
             bound += 1
+            if diag is not None:
+                diag.setdefault("created", []).append({
+                    "event_id": eid, "track_id": row.get("track_id"),
+                    "tile": tile, "player": player, "t": round(float(t), 3),
+                    "owner_source": str(row.get("zone_source") or ""),
+                })
+        elif diag is not None:
+            _skip(row, "save_failed")
     return bound
+
+
+def _record_diag_frame(
+    record: "LiveSessionRecord",
+    memory: Any,
+    res: dict[str, Any],
+    tracked: Sequence[dict[str, Any]],
+    t: float,
+    frame_w: int,
+    frame_h: int,
+    events_diag: Optional[dict[str, Any]] = None,
+) -> Optional[dict[str, Any]]:
+    """识别诊断：把这一帧的检测/分类/追踪/归属/事件中间结果写进 JSONL，并返回帧记录给 HUD。
+
+    只在会话开启诊断且已创建记录器时调用；任何异常都由调用方吞掉，不影响识别结果。
+    """
+    recorder = getattr(record, "diag_recorder", None)
+    if recorder is None:
+        return None
+    turn_summary: dict[str, Any] = {}
+    with contextlib.suppress(Exception):
+        s = memory.summary()
+        turn_summary = {
+            "last_player": s.get("last_player"),
+            "next_player": s.get("next_player"),
+            "turn_certain": s.get("turn_certain"),
+            "conflict": s.get("conflict"),
+            "collision": s.get("collision"),
+            "moving": s.get("moving"),
+            "pending_association": s.get("pending_association"),
+            "owner_unknown": s.get("owner_unknown"),
+            "pending_decision": s.get("pending_decision"),
+            "deal_seen": s.get("deal_seen"),
+            "events_bound": s.get("events_bound"),
+        }
+    extra = {
+        "fast": bool(res.get("fast")),
+        "n_dets": res.get("n_dets"),
+        "hand_tiles": list(res.get("hand_tiles") or []),
+        "hand_locked": bool(res.get("hand_locked")),
+        "table_rejected": dict(res.get("table_rejected") or {}),
+        "table_by_zone": dict(res.get("table_by_zone") or {}),
+    }
+    return recorder.log_frame(
+        t, frame_w, frame_h, tracked,
+        raw_dets=res.get("det_diag") or [],
+        turn=turn_summary, events=events_diag or {}, extra=extra,
+    )
+
+
+def _origin_hint_usable(origin: Any) -> bool:
+    """手来向证据达到记忆层的最低采信门限；强弱归属仍由 TableMemory 再判定。"""
+    try:
+        return bool(
+            origin.get("player")
+            and int(origin.get("samples") or 0) >= ORIGIN_CAPTURE_MIN_SAMPLES
+            and float(origin.get("confidence") or 0.0) >= ORIGIN_CAPTURE_MIN_CONF
+            and not origin.get("ambiguous")
+        )
+    except Exception:
+        return False
 
 
 def _auto_worker(record: "LiveSessionRecord") -> None:
@@ -823,12 +948,22 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         # 已关闭 40×40 像素模板的“样本自动覆盖”：它分不清牌，会把本来正确的牌改错
         # （如 7万→8万）。用户纠错改由牌桌记忆按整条轨迹生效（/correct → memory.confirm）。
         # known_boxes：已锁定的桌面牌框，跳过这些牌的分类复核（只用于位置匹配）。
+        # debug：识别诊断开启时让引擎对所有桌面牌记录分类 Top3 与原始检测（关闭时不传，零额外开销）。
+        debug = bool(getattr(record, "diag_enabled", False))
         if known_boxes:
             try:
-                return engine.analyze_frame(frame, rules, fast=fast, known_boxes=known_boxes)
-            except TypeError:  # 兼容不接受 known_boxes 的旧引擎/测试替身
-                return engine.analyze_frame(frame, rules, fast=fast)
-        return engine.analyze_frame(frame, rules, fast=fast)
+                return engine.analyze_frame(
+                    frame, rules, fast=fast, known_boxes=known_boxes, debug=debug,
+                )
+            except TypeError:  # 兼容不接受 known_boxes/debug 的旧引擎/测试替身
+                try:
+                    return engine.analyze_frame(frame, rules, fast=fast, known_boxes=known_boxes)
+                except TypeError:
+                    return engine.analyze_frame(frame, rules, fast=fast)
+        try:
+            return engine.analyze_frame(frame, rules, fast=fast, debug=debug)
+        except TypeError:
+            return engine.analyze_frame(frame, rules, fast=fast)
 
     def _run(frame: Any, t: float, rules: Any, fast: bool) -> dict[str, Any]:
         """单帧识别 + 手牌锁定 + 牌桌记忆（区域锁定 / 手来向 / 轮转归属 / 吃碰杠 / 规则纠错）。"""
@@ -939,7 +1074,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 with contextlib.suppress(Exception):
                     sbox = [float(v) * scale for v in box[:4]]
                     origin = detect_hand_origin(frames_list, sbox)
-                    if origin.get("player") and float(origin.get("confidence") or 0.0) >= 0.5:
+                    if _origin_hint_usable(origin):
                         row["origin_zone"] = origin["player"]
                         row["origin_conf"] = float(origin["confidence"])
                         row["origin_side"] = origin.get("side", "")
@@ -977,8 +1112,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     tracked = memory.rows()
 
         # 7) 牌局事件层：一张已确认的牌只绑定一次事件；位置变化/遮挡/碰撞不改写已绑定事件。
+        diag_events: dict[str, Any] = {"created": [], "updated": [], "skipped": []}
         with contextlib.suppress(Exception):
-            _sync_track_events(record, memory, tracked, t, frame_w, frame_h, saved_keys)
+            _sync_track_events(
+                record, memory, tracked, t, frame_w, frame_h, saved_keys, diag=diag_events,
+            )
         # 手牌快照：只要实时识别到手牌就按秒保存（不再要求先锁定）；同签名 60 秒内去重，
         # 手牌变化立即保存。这样“回放”才有手牌可用，没有快照的时段回退实时识别手牌。
         with contextlib.suppress(Exception):
@@ -1015,6 +1153,14 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         res["auto_ignore"] = bool(record.auto_ignore)
         res["region"] = region_lock.summary() if region_lock is not None else None
         res["saved"] = False
+        # 8) 识别诊断（仅开启时）：逐帧记录检测/分类/追踪/归属/事件的中间结果（旁路，不影响判定）
+        if record.diag_enabled:
+            with contextlib.suppress(Exception):
+                frame_diag = _record_diag_frame(
+                    record, memory, res, tracked, t, frame_w, frame_h, diag_events,
+                )
+                if frame_diag is not None:
+                    res["diagnostics"] = frame_diag
         return res
 
     try:
@@ -1447,6 +1593,12 @@ class LiveServer:
             thread = record.auto_thread
             if thread is not None and thread.is_alive():
                 thread.join(timeout=1.5)
+            rec_obj = getattr(record, "diag_recorder", None)
+            record.diag_enabled = False
+            record.diag_recorder = None
+            if rec_obj is not None:
+                with contextlib.suppress(Exception):
+                    rec_obj.close()
 
 
 def _make_handler(server: LiveServer):
@@ -1537,6 +1689,29 @@ def _make_handler(server: LiveServer):
                             "annotations": list_annotations(
                                 record.video_path, learning_dir=record.learning_dir
                             ),
+                        })
+                    return
+                if len(parts) >= 4 and parts[3] == "diag":
+                    record = server.get_session(parts[2])
+                    if record is None:
+                        self._send_json({"error": "会话不存在"}, status=404)
+                    else:
+                        try:
+                            n = int(_q_float(qs, "n", 5))
+                        except (TypeError, ValueError):
+                            n = 5
+                        rec_obj = getattr(record, "diag_recorder", None)
+                        summary = rec_obj.summary() if rec_obj is not None else {
+                            "enabled": bool(record.diag_enabled),
+                            "path": record.diag_log_path or "", "frames": 0,
+                            "video": record.video_name, "session": record.session_id,
+                        }
+                        self._send_json({
+                            "ok": True,
+                            "enabled": bool(record.diag_enabled),
+                            "log_path": record.diag_log_path,
+                            "summary": summary,
+                            "frames": rec_obj.recent(max(1, min(50, n))) if rec_obj is not None else [],
                         })
                     return
                 self._serve_glasses_api(parts[2], qs)
@@ -1782,6 +1957,34 @@ def _make_handler(server: LiveServer):
                 )
             if record.auto_error and not use_saved:
                 view["auto_error"] = record.auto_error
+            # 识别诊断模式：只把识别线程已经记录好的诊断帧带给 HUD（关闭时不附带任何诊断数据）
+            view["diag_enabled"] = bool(getattr(record, "diag_enabled", False))
+            if view["diag_enabled"]:
+                diag_payload = None
+                if isinstance(auto, dict) and isinstance(auto.get("diagnostics"), dict):
+                    diag_payload = dict(auto["diagnostics"])
+                elif use_saved and auto is not None:
+                    diag_payload = {
+                        "t": round(float(t), 3), "targets": [
+                            target_from_row(r) for r in (auto.get("table") or [])
+                            if isinstance(r, dict)
+                        ],
+                        "raw_dets": [], "transitions": [], "events": {}, "turn": {},
+                        "note": "回放模式没有逐帧诊断（点“恢复实时识别”或关闭已保存结果开关后实时识别才记录）",
+                    }
+                else:
+                    diag_payload = {
+                        "t": round(float(t), 3), "targets": [], "raw_dets": [],
+                        "transitions": [], "events": {}, "turn": {},
+                        "note": "识别线程尚未产生诊断帧（模型预热/等待识别/识别结果滞后）",
+                    }
+                diag_payload["source_t"] = (auto or {}).get("t") if isinstance(auto, dict) else None
+                diag_payload["saved"] = bool(use_saved)
+                view["diagnostics"] = diag_payload
+                rec_obj = getattr(record, "diag_recorder", None)
+                view["diag_summary"] = rec_obj.summary() if rec_obj is not None else {
+                    "enabled": True, "frames": 0, "path": record.diag_log_path or "",
+                }
             return view
 
         def _serve_glasses_api(self, session_id: str, qs: dict[str, list[str]]) -> None:
@@ -2119,6 +2322,7 @@ def _make_handler(server: LiveServer):
                         info = memory.annotate_tile(
                             float(t), box, tile=(tile or None), zone=(zone or None),
                             hidden=(kind == "non_tile"), fix_id=saved.get("id"),
+                            force_new=bool(payload.get("force_new")),
                         )
                         with record.auto_lock:
                             if not isinstance(record.auto_result, dict):
@@ -2286,6 +2490,29 @@ def _make_handler(server: LiveServer):
                     message = f"已清空 {removed} 条纠正记录（含样本），后续识别不再应用"
                     if not kinds:
                         record.manual_override = False
+                elif action == "diag":
+                    # 识别诊断模式：只旁路记录逐帧中间结果（独立 JSONL 目录），不改识别/追踪/事件判定
+                    on = bool(payload.get("on", True))
+                    with record.diag_lock:
+                        if on:
+                            if record.diag_recorder is None:
+                                path = diag_log_path(
+                                    record.learning_dir, record.video_path, record.session_id,
+                                )
+                                record.diag_recorder = DiagnosticsRecorder(
+                                    path, video_name=record.video_name, session_id=record.session_id,
+                                )
+                                record.diag_log_path = str(path)
+                            record.diag_enabled = True
+                            message = f"识别诊断已开启：逐帧日志写入 {record.diag_log_path}"
+                        else:
+                            record.diag_enabled = False
+                            rec_obj = record.diag_recorder
+                            record.diag_recorder = None
+                            if rec_obj is not None:
+                                with contextlib.suppress(Exception):
+                                    rec_obj.close()
+                            message = "识别诊断已关闭（已写入的日志保留）"
                 elif action == "saved_mode":
                     record.saved_mode = bool(payload.get("on", True))
                     if record.saved_mode:

@@ -415,6 +415,7 @@ def detect_hand_origin(
         return empty
     votes: dict[str, float] = {}
     sides: list[str] = []
+    hand_distances: list[float] = []
     prev_gray = None
     tile_cx = tile_cy = None
     for _t, frame in frames:
@@ -440,8 +441,8 @@ def detect_hand_origin(
             moving = cv2.bitwise_and(mask, moved)
             moving = cv2.dilate(moving, np.ones((5, 5), np.uint8), iterations=1)
         prev_gray = gray
-        # 优先用“在动的肤色区域”；画面停住没有运动时退回静止肤色区域（手已经放在牌上）
-        source = moving if np.count_nonzero(moving) >= int(min_area_frac * w * h) else mask
+        # 只用运动中的肤色区域。静止手/袖子只是画面内容，不能证明有人正在出牌。
+        source = moving
         try:
             contours, _ = cv2.findContours(source, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         except Exception:
@@ -469,6 +470,8 @@ def detect_hand_origin(
         if best is None:
             continue
         cx, cy, area = best
+        if tile_cx is not None and tile_cy is not None:
+            hand_distances.append(math.hypot(cx - tile_cx, cy - tile_cy))
         side = ""
         if tile_cx is not None and tile_cy is not None:
             # 以“牌”为中心看手在哪一侧：手在牌的右边 → 下家伸进来的，左边 → 上家，上边 → 对家
@@ -483,6 +486,14 @@ def detect_hand_origin(
         player = SIDE_TO_PLAYER[side]
         votes[player] = votes.get(player, 0.0) + max(1.0, best_score)
         sides.append(side)
+    # 单次运动或静止遮挡都不足以确定出牌人；需要至少两个连续运动样本。
+    if len(sides) < 2:
+        return empty
+    # 还需看到手部运动总体接近目标牌，避免把路过/离开的手当成出牌动作。
+    if tile_cx is not None and tile_cy is not None:
+        diag = math.hypot(w, h)
+        if len(hand_distances) < 2 or hand_distances[0] - hand_distances[-1] < 0.035 * diag:
+            return empty
     if not votes:
         return empty
     total = sum(votes.values())

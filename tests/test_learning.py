@@ -366,7 +366,8 @@ def test_marks_and_auto_attribution_merge_without_double_counting():
             {"tile": "西风", "zone": "我", "conf": 0.8, "box": [1, 1, 9, 9], "marked": True},
             {"tile": "西风", "zone": "下家", "conf": 0.8, "box": [2, 2, 8, 8], "marked": True},
             # 自动识别、按轮转判定为上家打的
-            {"tile": "红中", "zone": "上家", "conf": 0.7, "box": [3, 3, 7, 7], "zone_uncertain": False},
+            {"tile": "红中", "zone": "上家", "zone_source": "origin", "ev_origin": True,
+             "conf": 0.7, "box": [3, 3, 7, 7], "zone_uncertain": False},
             # 归属拿不准：待确认
             {"tile": "发财", "zone": "对家", "conf": 0.6, "box": [4, 4, 6, 6], "zone_uncertain": True,
              "track_id": 9, "first_t": 15.5},
@@ -384,12 +385,10 @@ def test_marks_and_auto_attribution_merge_without_double_counting():
     assert view["marked_rivers"]["下家"]["discards"] == ["西风"]
     assert view["marked_rivers"]["对家"]["discards"] == ["南风"]
     assert [r["player"] for r in view["records"]] == ["我", "下家", "对家"]
-    assert view["rivers"] == {
-        "我": {"marked": ["西风"], "auto": []},
-        "下家": {"marked": ["西风"], "auto": []},
-        "对家": {"marked": ["南风"], "auto": []},
-        "上家": {"marked": [], "auto": ["红中"]},
-    }
+    assert view["rivers"]["我"]["marked"] == ["西风"] and view["rivers"]["我"]["auto"] == []
+    assert view["rivers"]["下家"]["marked"] == ["西风"] and view["rivers"]["下家"]["auto"] == []
+    assert view["rivers"]["对家"]["marked"] == ["南风"] and view["rivers"]["对家"]["auto"] == []
+    assert view["rivers"]["上家"]["marked"] == [] and view["rivers"]["上家"]["auto"] == ["红中"]
     assert [(p["tile"], p["guess"], p["track_id"]) for p in view["pending"]] == [("发财", "对家", 9)]
     rem = {row["tile"]: row["remaining"] for row in view["tile_counter"]}
     # 两张西风、一张南风按标记计为已见（不因为桌上又识别到同样两张而变成 0）；红中/发财按自动识别计为已见

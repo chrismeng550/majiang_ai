@@ -55,11 +55,12 @@ def test_hand_origin_agrees_with_turn_and_flags_mismatch():
     out = _place(mem, rows, 3.0)
     second = [r for r in out if r["tile"] == "2万"][0]
     assert second["zone"] == "下家" and second["zone_source"] == "origin" and second["zone_uncertain"] is False
-    # 轮到对家，手却从右边伸进来（下家）→ 与轮转冲突，不硬判，标待确认
+    # 轮到对家，手却从右边伸进来（下家）→ 与轮转冲突：不显示“下家打的”，标 owner_unknown 待确认
     rows.append(_det("3筒", 700, origin_zone="下家", origin_conf=0.9, origin_side="right"))
     out = _place(mem, rows, 5.0)
     third = [r for r in out if r["tile"] == "3筒"][0]
-    assert third["zone"] == "下家" and third["zone_source"] == "origin" and third["zone_uncertain"] is True
+    assert third["zone"] == "" and third["zone_source"] == "origin_conflict"
+    assert third["zone_uncertain"] is True and third["owner_unknown"] is True
 
 
 def test_low_confidence_origin_is_ignored_and_rotation_used():

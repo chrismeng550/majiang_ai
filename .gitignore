@@ -31,3 +31,10 @@ models/*.pt
 models/*.pth
 models/*.engine
 models/*.tflite
+
+# 本地视频诊断产物/报告不进入 Git
+data/diagnostics/
+docs/识别诊断报告_2026-12-19.md
+
+# 评测/标注归档（含暂存模型与证据图）只留本地，不进入 Git
+evaluation_archive/

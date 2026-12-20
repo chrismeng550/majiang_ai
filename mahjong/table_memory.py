@@ -32,6 +32,7 @@
 """
 from __future__ import annotations
 
+import contextlib
 import math
 import threading
 from collections import Counter
@@ -39,6 +40,8 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Optional, Sequence
 
 import numpy as np
+
+from .diagnostics import event_status_of, owner_confidence
 
 try:  # 与 video.py 一致：OpenCV 可选
     import cv2  # type: ignore
@@ -318,6 +321,14 @@ class TileTrack:
     # ---- 归属证据状态 ----
     owner_unknown: bool = False
     origin_ambiguous: bool = False   # 多只手同时在动：不能靠轮转硬判是谁打的
+    zone_conf: float = 0.0           # 归属置信度（诊断展示用，不参与判定）
+    # ---- 识别诊断：最近一帧观测到的检测/分类原始结果（旁路记录，不参与判定）----
+    det_id: Optional[int] = None     # 最近匹配到的当前帧检测编号
+    det_conf: float = 0.0            # 检测模型置信度
+    det_tile: str = ""               # 检测模型给的牌名（分类复核前）
+    cls_top3: list[dict] = field(default_factory=list)   # 分类模型 Top3 概率
+    cls_conf: float = 0.0            # 分类模型置信度
+    assoc_score: Optional[float] = None   # 最近一次身份关联/匹配分数
 
     @property
     def live(self) -> bool:
@@ -810,6 +821,11 @@ class TableMemory:
         if track.origin_zone not in ZONES:
             track.origin_zone = ""
             track.origin_conf = 0.0
+        track.det_id = d.get("det_id")
+        track.det_conf = float(d.get("det_conf") or d.get("conf") or 0.0)
+        track.det_tile = str(d.get("det_tile") or d.get("tile") or "")
+        track.cls_top3 = [dict(x) for x in (d.get("cls_top3") or []) if isinstance(x, Mapping)][:3]
+        track.cls_conf = float(d.get("cls_conf") or d.get("conf") or 0.0)
         if d.get("collision"):
             # 落点周围正在发生碰撞：新牌归属先标问号，等用户点或证据足够
             track.collision = True
@@ -963,7 +979,7 @@ class TableMemory:
         owner_unknown = bool(
             not track.user_fixed and (track.owner_unknown or track.zone_uncertain or track.zone not in ZONES)
         )
-        return {
+        row: dict[str, Any] = {
             "tile": track.label or label or "?",
             "conf": round(max(share, 0.999) if track.user_fixed else share, 3),
             "share": round(share, 3),
@@ -981,6 +997,8 @@ class TableMemory:
             "origin_zone": track.origin_zone,
             "origin_conf": round(float(track.origin_conf), 3),
             "origin_side": track.origin_side,
+            "ev_hand": bool(track.ev_hand),
+            "ev_origin": bool(track.ev_origin),
             "claimed": bool(track.claimed),
             "claimed_by": track.claimed_by,
             "moved": bool(track.moved),
@@ -1011,7 +1029,21 @@ class TableMemory:
             "event_frozen": bool(track.event_frozen),
             "event_tile": track.event_tile,
             "event_zone": track.event_zone,
+            # ---- 识别诊断字段（旁路记录，不影响判定）----
+            "det_id": track.det_id,
+            "det_conf": round(float(track.det_conf or 0.0), 3),
+            "det_tile": track.det_tile,
+            "class_top3": [dict(x) for x in (track.cls_top3 or [])[:3]],
+            "class_conf": round(float(track.cls_conf or 0.0), 3),
+            "association_score": (
+                round(float(track.assoc_score), 3) if track.assoc_score is not None else None
+            ),
+            "zone_conf": round(float(track.zone_conf or 0.0), 3),
         }
+        row["owner_conf"] = owner_confidence(row)
+        row["event_status"] = event_status_of(row)
+        row["motion_state"] = row["track_state"]
+        return row
 
     # ------------------------------------------------------------------ 归属判定
     def _hint_active(self, t: float) -> bool:
@@ -1030,6 +1062,7 @@ class TableMemory:
         """
         was_decided = tr.decided
         hand = tr.ev_hand if (replay and was_decided) else self._hint_active(t)
+        # “上一张弃牌被吃碰拿走”：漏检达到阈值时先当作这种可能，但归属仍受轮转约束（见下）。
         claim = tr.ev_claim if (replay and was_decided) else (
             prev is not None and self._missing(prev) and not prev.claimed
         )
@@ -1046,11 +1079,13 @@ class TableMemory:
             tr.conflict = False
             if tr.zone in ZONES and not tr.zone_uncertain:
                 tr.owner_unknown = False
+                tr.zone_conf = 1.0
                 self._last_player = tr.zone
                 self._last_discard_id = tr.track_id
                 self._turn_certain = True
             else:
                 tr.owner_unknown = True
+                tr.zone_conf = 0.0
                 self._last_player = tr.zone if tr.zone in ZONES else None
                 self._last_discard_id = tr.track_id
                 self._turn_certain = False
@@ -1061,16 +1096,22 @@ class TableMemory:
             # 身份关联有歧义：归属不猜、不推进轮转，等用户点待确认
             tr.zone, tr.zone_source, tr.zone_uncertain = "", "pending_association", True
             tr.owner_unknown, tr.decided, tr.conflict = True, True, False
+            tr.zone_conf = 0.1
             tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, False
-            self._last_player, self._last_discard_id = None, tr.track_id
+            # 身份待确认：不把上一张“是谁打的”抹掉，否则下一张会重新按第一张牌处理，
+            # 同一个玩家可以再次被判成出牌人（跳过中间那家）。只把轮转标记为不确定。
+            self._last_discard_id = tr.track_id
             self._turn_certain, self._claim, self._next_override = False, False, None
             return
         if tr.origin_ambiguous and not hand and not tr.collision:
             # 多只手同时在动：手来向不可靠，也不能仅凭轮转硬判 → owner_unknown
             tr.zone, tr.zone_source, tr.zone_uncertain = "", "origin_ambiguous", True
             tr.owner_unknown, tr.decided, tr.conflict = True, True, False
+            tr.zone_conf = 0.0
             tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, True
-            self._last_player, self._last_discard_id = None, tr.track_id
+            # 多手同时动作：保留上一家作为轮转锚点，只把“确定”改成“不确定”，
+            # 避免下一张从“第一张牌”重新开始，让同一个人连出两张。
+            self._last_discard_id = tr.track_id
             self._turn_certain, self._claim, self._next_override = False, False, None
             return
         if tr.collision:
@@ -1083,6 +1124,7 @@ class TableMemory:
                 tr.zone_source = "origin" if origin_ok else "collision"
                 tr.zone_uncertain = True
                 tr.owner_unknown = True
+                tr.zone_conf = round(min(0.5, float(tr.origin_conf or 0.0)), 3) if origin_ok else 0.2
                 tr.decided = True
                 tr.conflict = False
                 tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, origin_ok
@@ -1105,21 +1147,32 @@ class TableMemory:
             else:
                 zone, source, uncertain = tr.det_zone, "det", True
         elif claim:
-            # 上一张弃牌被吃/碰/杠拿走了：出牌的是吃碰的人（手来向能直接看到是谁）
+            # 上一张弃牌被吃/碰/杠拿走了：出牌的是吃碰的人。手来向只有和“上一家的下家”
+            # 一致（或明确就是拿走那张牌的人）时才可信；否则仍按轮转猜并标待确认，
+            # 不能让手来向把某个玩家连续判两次，跳过中间那家。
+            expected_claim = self._next_of(self._last_player) or ""
             if hand:
                 zone, source, uncertain = "我", "hand", False
             elif origin_ok:
-                zone, source, uncertain = origin_zone, "origin", not origin_strong
+                if origin_zone == expected_claim or (prev is not None and prev.claimed_by == origin_zone):
+                    zone, source, uncertain = origin_zone, "origin", not origin_strong
+                else:
+                    zone, source, uncertain = expected_claim, "claim", True
                 used_origin = True
             else:
-                zone, source, uncertain = self._next_of(self._last_player) or "", "claim", True
+                zone, source, uncertain = expected_claim, "claim", True
         else:
             expected = self._next_override or self._next_of(self._last_player) or ""
             if hand:
-                if expected != "我" and self._turn_certain:
-                    # 轮转本身可靠，手牌却说此刻我在出牌：没人能连出两张，多半是手牌识别抖动的假信号
-                    hand = False
-                    zone, source, uncertain = expected, "turn", False
+                if expected != "我":
+                    if self._turn_certain:
+                        # 轮转本身可靠，手牌却说此刻我在出牌：没人能连出两张，多半是手牌识别抖动的假信号
+                        hand = False
+                        zone, source, uncertain = expected, "turn", False
+                    else:
+                        # 轮转链本身不确定（上一张在碰撞区/归属未知）：手牌证据虽强，但与逆时针轮转
+                        # 冲突时不能直接判“我打的”——留空标待确认，不让不可能的出牌顺序进入牌河。
+                        zone, source, uncertain = "", "hand_conflict", True
                 else:
                     zone, source, uncertain = "我", "hand", False
             elif origin_ok:
@@ -1127,9 +1180,10 @@ class TableMemory:
                     # 手来向与轮转一致：轮转链本来可靠、或手来向本身够强，都算确定
                     zone, source, uncertain = origin_zone, "origin", not (self._turn_certain or origin_strong)
                 else:
-                    # 手来向与确定的轮转不一致：可能有人吃碰（上一张只是被挡住/漏检），
-                    # 也可能是手来向误判；不硬判，交给用户点一下
-                    zone, source, uncertain = origin_zone, "origin", True
+                    # 手来向与逆时针轮转冲突（典型：下家打完直接认成上家，跳过对家）：
+                    # 不再把这个玩家显示出来，否则 HUD 上就会出现“跳过对家”的假顺序。
+                    # 留空 = owner_unknown，不进牌河、不推进轮转，等用户点“待确认”。
+                    zone, source, uncertain = "", "origin_conflict", True
                 used_origin = True
             else:
                 zone, source, uncertain = expected, "turn", not self._turn_certain
@@ -1146,6 +1200,27 @@ class TableMemory:
             tr.conflict = False
         tr.zone, tr.zone_source, tr.zone_uncertain = zone, source, uncertain
         tr.owner_unknown = bool(uncertain) and not tr.user_fixed
+        # 归属置信度（诊断展示用）：确定 / 待确认两档，按证据来源给分
+        if tr.user_fixed:
+            tr.zone_conf = 1.0
+        elif not zone:
+            tr.zone_conf = 0.0
+        elif uncertain:
+            tr.zone_conf = {
+                "hand": 0.5,
+                "origin": round(min(0.5, float(tr.origin_conf or 0.0)), 3),
+                "turn": 0.55,
+                "claim": 0.35,
+                "det": 0.25,
+            }.get(source, 0.2)
+        else:
+            tr.zone_conf = {
+                "hand": 0.9,
+                "origin": round(float(tr.origin_conf or 0.0), 3),
+                "turn": 0.85,
+                "claim": 0.45,
+                "det": 0.3,
+            }.get(source, 0.5)
         tr.decided = True
         tr.ev_hand, tr.ev_claim, tr.ev_origin = hand, claim, used_origin
         if hand and not replay and self._hand_hint is not None:
@@ -1155,9 +1230,12 @@ class TableMemory:
             self._hand_hint = None
         if conflict:
             return
-        self._last_player = zone or None
+        # 归属与轮转冲突时留空（owner_unknown）：不把冲突玩家写进牌河，
+        # 但保留上一家作为轮转锚点，让“该谁出牌”仍指向正确的下一位（只是不确定）。
+        if zone or source not in ("origin_conflict", "hand_conflict"):
+            self._last_player = zone or None
         self._last_discard_id = tr.track_id
-        self._turn_certain = not uncertain
+        self._turn_certain = bool(zone) and not uncertain
         self._claim = False
         self._next_override = None
         self._chain_broken_t = None
@@ -1243,23 +1321,24 @@ class TableMemory:
         return None
 
     def _detect_melds(self, t: float) -> None:
-        """从画面证据识别吃/碰/杠：上一张弃牌消失 + 同一家旁边同时出现一组 3/4 张牌。
+        """Infer a claimed meld from the visible tiles plus the missing discard.
 
-        这是“两条画面证据 + 规则”的轻量实现：
-        - 上一张确认过的弃牌已经不在桌上（``_missing``，被拿走）；
-        - 同一时间窗口内、互相挨着的 3~4 张牌，牌名能组成碰（3 同）/杠（4 同）/吃（同花色连续）；
-        - 归属优先看这组牌的手来向；没有手来向时按“上家的下家”猜并标待确认。
-        识别到的副露不再算牌河弃牌（``meld_id``），被拿走的弃牌标 ``claimed`` 不再计入牌河。
-        没有拍到副露那一组时不会硬造，仍走“上一张不见了 → 下一张标待确认”的保守路径。
+        A pong is often only two *newly visible* matching tiles: the third tile is
+        the discard that just disappeared from the river. Include that discard as
+        the third rule witness instead of requiring three fresh tracks in the same
+        frame. A missing discard must match the inferred meld, and ambiguous
+        candidates remain pending rather than being forced into a claim.
         """
         recent = [
             tr for tr in self._tracks.values()
             if tr.live and tr.confirmed and not tr.hidden and tr.meld_id is None
+            and not tr.claimed and not tr.event_frozen and not tr.collision
+            and not tr.pending_association and not tr.moving and tr.misses == 0
             and not self._is_predeal(tr) and tr.zone_source not in ("user", "mark")
             and (t - float(tr.first_t)) <= max(self.meld_window, 4.0)
             and (tr.label or self._top(tr)[0])
         ]
-        if len(recent) < 3:
+        if len(recent) < 2:
             return
         recent.sort(key=lambda tr: tr.seq)
         used: set[int] = set()
@@ -1275,24 +1354,10 @@ class TableMemory:
                     continue
                 if any(tile_distance(other.box, m.box) <= 1.35 for m in cluster):
                     cluster.append(other)
-            if len(cluster) < 3:
+            if len(cluster) < 2:
                 continue
             labels = [str(tr.label or self._top(tr)[0] or "") for tr in cluster]
-            kind = self._meld_from_labels(labels)
-            if kind is None:
-                continue
-            action, tile, tiles = kind
-            need = Counter(tiles)
-            chosen: list[TileTrack] = []
-            for tr, lab in zip(cluster, labels):
-                if need.get(lab, 0) > 0:
-                    chosen.append(tr)
-                    need[lab] -= 1
-                if not any(need.values()):
-                    break
-            if len(chosen) < len(tiles):
-                continue
-            first_seq = min(tr.seq for tr in chosen)
+            first_seq = min(tr.seq for tr in cluster)
             prevs = [
                 tr for tr in history
                 if tr.meld_id is None and not tr.claimed and tr.seq < first_seq
@@ -1300,11 +1365,58 @@ class TableMemory:
             ]
             if not prevs:
                 continue
-            prev = max(prevs, key=lambda tr: tr.seq)
-            prev_label = str(prev.label or self._top(prev)[0] or "")
-            # 被拿走的弃牌和这组牌是同一张 → 明杠；否则 4 张同牌按暗杠/补杠处理
+            prevs.sort(key=lambda tr: tr.seq, reverse=True)
+
+            # Prefer a complete visible meld when it is already present, then
+            # require the missing discard to match it. If only two tiles are
+            # visible, let the missing discard complete the meld.
+            candidates: list[tuple[TileTrack, str, str, list[str], list[TileTrack]]] = []
+            visible_kind = self._meld_from_labels(labels)
+            if visible_kind is not None:
+                action, tile, tiles = visible_kind
+                need = Counter(tiles)
+                chosen: list[TileTrack] = []
+                for tr, label in zip(cluster, labels):
+                    if need.get(label, 0) > 0:
+                        chosen.append(tr)
+                        need[label] -= 1
+                if not any(need.values()) and len(chosen) == len(tiles):
+                    for prev in prevs:
+                        prev_label = str(prev.label or self._top(prev)[0] or "")
+                        if prev_label in tiles:
+                            candidates.append((prev, action, tile, tiles, chosen))
+            else:
+                # A two-tile pair/sequence plus the matching missing discard is
+                # enough evidence. Do not force a claim if multiple old discards
+                # could explain the same visible cluster.
+                for prev in prevs:
+                    prev_label = str(prev.label or self._top(prev)[0] or "")
+                    if not prev_label:
+                        continue
+                    kind = self._meld_from_labels(labels + [prev_label])
+                    if kind is None:
+                        continue
+                    action, tile, tiles = kind
+                    need = Counter(tiles)
+                    if need.get(prev_label, 0) <= 0:
+                        continue
+                    need[prev_label] -= 1
+                    chosen = []
+                    for tr, label in zip(cluster, labels):
+                        if need.get(label, 0) > 0:
+                            chosen.append(tr)
+                            need[label] -= 1
+                    if any(need.values()) or len(chosen) != len(tiles) - 1:
+                        continue
+                    candidates.append((prev, action, tile, tiles, chosen))
+            if len(candidates) != 1:
+                continue
+
+            prev, action, tile, tiles, chosen = candidates[0]
             if action == "gang":
-                action = "ming_gang" if prev_label == tile else "gang"
+                # The missing discard is one of the four tiles, so this is a
+                # claimed (exposed) kong, not an unrelated concealed/add-on kong.
+                action = "ming_gang"
             votes: Counter[str] = Counter()
             for tr in chosen:
                 if tr.origin_zone in ZONES and tr.origin_conf >= self.origin_min_conf:
@@ -1340,21 +1452,21 @@ class TableMemory:
                 "tile": tile,
                 "tiles": list(tiles),
                 "from_player": prev.zone or "",
-                "from_tile": prev_label,
+                "from_tile": str(prev.label or self._top(prev)[0] or ""),
                 "source": source,
                 "uncertain": bool(uncertain),
                 "track_ids": [tr.track_id for tr in chosen],
                 "from_track_id": prev.track_id,
             })
-            self._add_fix(t, prev, prev_label, f"上一张弃牌被拿走，识别为 {player or '?'} 的副露（{action} {tile}）")
-            # 吃碰的人接着出牌：下一张弃牌应归他
+            self._add_fix(t, prev, str(prev.label or self._top(prev)[0] or ""),
+                          f"Previous discard claimed as {player or '?'} {action} {tile}")
+            # After a claim the claimant takes the next turn; uncertainty is kept.
             if player in ZONES:
                 self._next_override = player
                 self._turn_certain = not uncertain
             else:
                 self._next_override = None
                 self._turn_certain = False
-            # 同一轮里这张弃牌后面的牌不再重复判成副露
             break
 
     def _advance_turn(self) -> None:
@@ -1386,11 +1498,13 @@ class TableMemory:
                 tr.conflict = False
                 if tr.zone in ZONES and not tr.zone_uncertain:
                     tr.owner_unknown = False
+                    tr.zone_conf = 1.0
                     self._last_player = tr.zone
                     self._last_discard_id = tr.track_id
                     self._turn_certain = True
                 else:
                     tr.owner_unknown = True
+                    tr.zone_conf = 0.0
                     self._last_player = tr.zone if tr.zone in ZONES else None
                     self._last_discard_id = tr.track_id
                     self._turn_certain = False
@@ -1402,6 +1516,7 @@ class TableMemory:
                 tr.zone_uncertain = False
                 tr.owner_unknown = False
                 tr.conflict = False
+                tr.zone_conf = 1.0
                 self._last_player = tr.zone
                 self._last_discard_id = tr.track_id
                 self._turn_certain = True
@@ -1458,6 +1573,19 @@ class TableMemory:
                 "non_tile": bool(r.get("non_tile")),
                 "non_tile_score": r.get("non_tile_score"),
                 "non_tile_from": r.get("non_tile_from"),
+                # 诊断用：当前帧检测编号 / 检测原始置信度 / 分类 Top3（缺省不影响判定）
+                "det_id": r.get("det_id"),
+                "det_conf": float(
+                    r.get("det_conf") if r.get("det_conf") is not None else (r.get("conf") or 0.0)
+                ),
+                "det_tile": str(r.get("det_tile") or ""),
+                "cls_top3": [dict(x) for x in (r.get("class_top3") or []) if isinstance(x, Mapping)][:3],
+                "cls_conf": float(
+                    r.get("cls_conf") if r.get("cls_conf") is not None
+                    else (r.get("class_conf") if r.get("class_conf") is not None else (r.get("conf") or 0.0))
+                ),
+                "quad": r.get("quad"),
+                "assoc_candidates": [int(x) for x in (r.get("assoc_candidates") or []) if str(x).isdigit()],
             })
 
         with self._lock:
@@ -1512,30 +1640,78 @@ class TableMemory:
                         if pending is not None:
                             tr.pending_box = pending
 
-            # 1) 主框关联：一对一，匹配分最高的先配。
-            #    运动估计在画面某一块可能估错（挥动的手把整桌“带偏”）：按运动前的位置能对上的，就当没动
+            # 1) 主框关联：先做几何门控，再检查双向歧义；不能让贪心排序把近似同分的牌
+            #    强行接到某条旧轨迹上。歧义检测保留为待确认的新轨迹，不参与转移/换框吸收。
             prim: dict[int, int] = {}   # 检测序号 → 轨迹 id
-            pairs: list[tuple[float, int, int, bool]] = []
+            pair_scores: dict[tuple[int, int], tuple[float, bool]] = {}
             for i, d in enumerate(dets):
                 for tr in tracks:
                     score = self._match_score(d["box"], tr.box)
+                    via_orig = False
+                    if score is None:
+                        orig = orig_boxes.get(tr.track_id)
+                        if orig is not None:
+                            score = self._match_score(d["box"], orig)
+                            via_orig = score is not None
                     if score is not None:
-                        pairs.append((-score, i, tr.track_id, False))
+                        key = (i, tr.track_id)
+                        old = pair_scores.get(key)
+                        if old is None or score > old[0]:
+                            pair_scores[key] = (float(score), via_orig)
+
+            ambiguous_dets: set[int] = set()
+            ambiguous_tracks: dict[int, set[int]] = {}
+            # 一个检测同样像多条旧轨迹，拒绝继承任一旧身份。
+            by_det: dict[int, list[tuple[float, int]]] = {}
+            by_track: dict[int, list[tuple[float, int]]] = {}
+            for (i, tid), (score, _via_orig) in pair_scores.items():
+                by_det.setdefault(i, []).append((score, tid))
+                by_track.setdefault(tid, []).append((score, i))
+            for i, choices in by_det.items():
+                choices.sort(reverse=True)
+                if len(choices) >= 2 and choices[0][0] - choices[1][0] <= self.assoc_margin:
+                    ambiguous_dets.add(i)
+                    for score, tid in choices:
+                        if choices[0][0] - score <= self.assoc_margin:
+                            ambiguous_tracks.setdefault(i, set()).add(tid)
+            # 一条旧轨迹也不能在两个近似同分的新检测之间被贪心抢占。
+            for tid, choices in by_track.items():
+                choices.sort(reverse=True)
+                if len(choices) >= 2 and choices[0][0] - choices[1][0] <= self.assoc_margin:
+                    near = [i for score, i in choices if choices[0][0] - score <= self.assoc_margin]
+                    # 同牌名且高度重叠的重复框是检测器重复输出，不是身份冲突；留给原来的
+                    # pending-box / duplicate-prune 逻辑合并，避免把一个实体拆成待确认新轨迹。
+                    duplicate_cluster = len(near) >= 2 and all(
+                        dets[a].get("tile") and dets[a].get("tile") == dets[b].get("tile")
+                        and box_iou(dets[a]["box"], dets[b]["box"]) >= 0.75
+                        for pos, a in enumerate(near) for b in near[pos + 1:]
+                    )
+                    if duplicate_cluster:
                         continue
-                    orig = orig_boxes.get(tr.track_id)
-                    if orig is not None:
-                        score = self._match_score(d["box"], orig)
-                        if score is not None:
-                            pairs.append((-score, i, tr.track_id, True))
-            pairs.sort()
+                    for score, i in choices:
+                        if choices[0][0] - score <= self.assoc_margin:
+                            ambiguous_dets.add(i)
+                            ambiguous_tracks.setdefault(i, set()).add(tid)
+            for i in ambiguous_dets:
+                dets[i]["pending_association"] = True
+                dets[i]["collision"] = True
+                dets[i]["assoc_candidates"] = sorted(ambiguous_tracks.get(i, set()))
+
+            pairs = sorted(
+                (-score, i, tid, via_orig)
+                for (i, tid), (score, via_orig) in pair_scores.items()
+                if i not in ambiguous_dets
+            )
             used: set[int] = set()
-            for _neg, i, tid, via_orig in pairs:
+            for neg, i, tid, via_orig in pairs:
                 if i in prim or tid in used:
                     continue
                 prim[i] = tid
                 used.add(tid)
                 if via_orig:
                     self._tracks[tid].box = list(orig_boxes[tid])
+                with contextlib.suppress(Exception):
+                    self._tracks[tid].assoc_score = round(-float(neg), 3)
             # 2) 上一步留下的“同牌换框嫌疑位置”也参与关联（只认这一步没配上的检测）
             pend: dict[int, int] = {}
             for tr in tracks:
@@ -1554,8 +1730,10 @@ class TableMemory:
             # 3) 剩下的检测：新牌 / 老牌的换框嫌疑 / 被忽略的东西 / 身份转移
             free = [i for i in range(len(dets)) if i not in prim and i not in pend]
             if free and not fast:
+                # 歧义关联不能在后续转移/换框逻辑里被“补成”某条旧牌身份。
+                transfer_free = [i for i in free if i not in ambiguous_dets]
                 # 2.5) 身份转移：已确认的牌刚消失，1~2 秒内附近出现尺寸相近的孤立新框 → 同一张牌被推走
-                consumed, moved_map = self._pair_transfers(t, dets, free, tracks, prim, pend)
+                consumed, moved_map = self._pair_transfers(t, dets, transfer_free, tracks, prim, pend)
                 free = [i for i in free if i not in consumed]
                 prim.update(moved_map)   # 转移后的轨迹在本帧“匹配上了”，第 4 步照常更新位置/漏检计数
                 moved_ids = set(moved_map.values())
@@ -1575,6 +1753,8 @@ class TableMemory:
                 ]
                 cand: list[tuple[float, int, int, bool]] = []
                 for i in free:
+                    if i in ambiguous_dets:
+                        continue   # 多候选的牌先待确认，不吸收成相邻旧轨迹
                     new_box = dets[i]["box"]
                     for tr in lost:
                         ref_box = tr.settled_box if (tr.settled and tr.settled_box) else tr.box
@@ -1608,7 +1788,11 @@ class TableMemory:
                         tr.pending_t = t
                         tr.pending_votes = {}
                         tr.pending_streak = 0
-                rest = [dets[i] for i in free]
+                # 歧义检测各自保留临时未知轨迹，不和相邻新框合并为“同牌换框”。
+                for i in free:
+                    if i in ambiguous_dets:
+                        self._new_track(t, dets[i])
+                rest = [dets[i] for i in free if i not in ambiguous_dets]
                 if len(rest) == 2 and _adjacent(rest[0]["box"], rest[1]["box"], self.handover_dist, self.size_ratio):
                     # 同一帧冒出两个挨着的框：先按一张牌记（置信度高的那个），另一个当作换框嫌疑位置
                     tr = self._new_track(t, rest[0])
@@ -1744,6 +1928,17 @@ class TableMemory:
     def _observe(self, tr: TileTrack, d: Mapping[str, Any], t: float) -> None:
         prev_box = list(tr.box)
         tr.box = list(d["box"])
+        # 诊断旁路：记录最近一帧匹配到的检测/分类原始结果（不参与任何判定）
+        if d.get("det_id") is not None:
+            tr.det_id = d.get("det_id")
+        if d.get("det_conf") is not None:
+            tr.det_conf = float(d.get("det_conf") or 0.0)
+        if d.get("det_tile"):
+            tr.det_tile = str(d.get("det_tile"))
+        if d.get("cls_top3"):
+            tr.cls_top3 = [dict(x) for x in (d.get("cls_top3") or []) if isinstance(x, Mapping)][:3]
+        if d.get("cls_conf") is not None:
+            tr.cls_conf = float(d.get("cls_conf") or 0.0)
         delta = tile_distance(prev_box, d["box"])
         # 记录最近稳定速度（张/帧），供“消失-出现”身份关联做方向连续性
         pcx, pcy = (prev_box[0] + prev_box[2]) / 2.0, (prev_box[1] + prev_box[3]) / 2.0
@@ -1943,6 +2138,8 @@ class TableMemory:
             if tr is None or not tr.live or tid in moved_map.values():
                 continue
             matched.add(tid)
+            with contextlib.suppress(Exception):
+                dets[i]["assoc_score"] = round(-float(items[0][0]), 3)   # 诊断：关联分（越大越可信）
             self._transfer(tr, dets[i], t, matched)
             consumed.add(i)
             moved_map[i] = tid
@@ -1958,6 +2155,9 @@ class TableMemory:
         tr.moved = True
         tr.moved_t = float(t)
         tr.shift_t = float(t)
+        if det.get("assoc_score") is not None:
+            with contextlib.suppress(Exception):
+                tr.assoc_score = round(float(det.get("assoc_score")), 3)
         tr.moving = True
         tr.moving_streak = 0
         tr.jump_streak = 0
@@ -2117,9 +2317,14 @@ class TableMemory:
                     tr.zone_source = tr.zone_source or "event"
                 tr.zone_uncertain = False
                 tr.owner_unknown = False
+                tr.zone_conf = 1.0
                 tr.decided = True
             else:
-                tr.event_zone = "?"
+                # 用户已确认归属的牌：事件里的玩家仍按传入值记录（诊断/回放要能看到），
+                # 但绝不覆盖用户确认过的 zone。
+                if not (tr.user_fixed and tr.zone in ZONES):
+                    tr.event_zone = "?"
+                tr.zone_conf = 0.0 if not tr.user_fixed else tr.zone_conf
 
     def set_event_zone(self, track_id: int, player: str) -> None:
         """牌局事件归属从“未知”补成已知玩家（只补未知，不改已确认的归属）。"""
@@ -2132,6 +2337,7 @@ class TableMemory:
                 tr.zone = player
                 tr.zone_uncertain = False
                 tr.owner_unknown = False
+                tr.zone_conf = 1.0
                 tr.decided = True
                 if tr.zone_source not in ("user", "mark"):
                     tr.zone_source = tr.zone_source or "event"
@@ -2168,6 +2374,7 @@ class TableMemory:
                         track.mark_key = None   # 改了归属：和原来绑定的那条标记说法不一样了，解开（标记本身还在，可在列表里删）
                     track.zone = str(zone)
                     track.zone_source = "user"
+                    track.zone_conf = 1.0
                     track.decided = True
                     track.zone_uncertain = False
                     track.collision = False
@@ -2199,11 +2406,12 @@ class TableMemory:
 
     def annotate_tile(
         self, t: float, box: Any, tile: Optional[str] = None, zone: Optional[str] = None,
-        hidden: bool = False, fix_id: Optional[int] = None,
+        hidden: bool = False, fix_id: Optional[int] = None, force_new: bool = False,
     ) -> Optional[dict[str, Any]]:
         """用户在画面上手动框选一张牌（模型漏掉/框错的牌）：落到对应轨迹，没有就新建。
 
         - 位置 + 尺寸匹配已有轨迹：直接采用用户的牌名/归属（或忽略）；
+        - ``force_new=True``：这是**新打的牌**，即使框和旧牌重叠也新建轨迹，绝不覆盖旧牌；
         - 没有对应轨迹：新建一条轨迹（模型漏掉的牌），当场出现在牌桌记忆里；
         - 没指定归属时标“待确认”（``zone_uncertain=True`` / ``collision=True``，不进牌河）；
         - ``hidden=True`` 表示“不是牌”：新建/复用轨迹并隐藏，继续吸收同位置的检测。
@@ -2215,18 +2423,19 @@ class TableMemory:
                 return None
             target: Optional[TileTrack] = None
             best = 1e9
-            for tr in self._live():
-                if tr.hidden and not hidden:
-                    continue   # 之前被忽略的东西：手动标成牌时新建一条，不去复活旧的隐藏轨迹
-                score = self._match_score(b, tr.box)
-                if score is not None:
-                    d = -score
-                elif _adjacent(b, tr.box, 1.2, self.size_ratio):
-                    d = tile_distance(b, tr.box)
-                else:
-                    continue
-                if d < best:
-                    best, target = d, tr
+            if not force_new:
+                for tr in self._live():
+                    if tr.hidden and not hidden:
+                        continue   # 之前被忽略的东西：手动标成牌时新建一条，不去复活旧的隐藏轨迹
+                    score = self._match_score(b, tr.box)
+                    if score is not None:
+                        d = -score
+                    elif _adjacent(b, tr.box, 1.2, self.size_ratio):
+                        d = tile_distance(b, tr.box)
+                    else:
+                        continue
+                    if d < best:
+                        best, target = d, tr
             if target is None:
                 target = TileTrack(
                     track_id=self._next_id, seq=self._next_seq, box=list(b), zone="",
@@ -2267,6 +2476,7 @@ class TableMemory:
                 if zone in ZONES:
                     target.zone = str(zone)
                     target.zone_source = "user"
+                    target.zone_conf = 1.0
                     target.decided = True
                     target.zone_uncertain = False
                     target.collision = False
@@ -2277,6 +2487,7 @@ class TableMemory:
                     # 归属问号：不指定是谁打的 → 待确认，不进牌河、不推进轮转
                     target.zone = ""
                     target.zone_source = "collision"
+                    target.zone_conf = 0.2
                     target.decided = True
                     target.zone_uncertain = True
                     target.collision = True
@@ -2310,6 +2521,7 @@ class TableMemory:
                 return False
             track = max(cands, key=lambda tr: tr.seq)
             track.zone, track.zone_source = player, "user"
+            track.zone_conf = 1.0
             track.user_fixed = True
             track.decided = True
             track.zone_uncertain = False
@@ -2373,6 +2585,7 @@ class TableMemory:
                     continue
                 tr = min(cands, key=lambda x: (abs(float(x.first_t) - t), x.seq))
                 tr.zone, tr.zone_source, tr.mark_key = player, "mark", key
+                tr.zone_conf = 1.0
                 if tr.label is None:
                     tr.label, tr.label_source = tile, "mark"
                 tr.decided, tr.zone_uncertain, tr.conflict, tr.collision = True, False, False, False

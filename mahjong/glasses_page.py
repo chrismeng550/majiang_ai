@@ -266,6 +266,70 @@ body.learn-mode #draw-layer{pointer-events:auto;cursor:crosshair}
 .draw-rect{position:absolute;border:2px dashed #fbbf24;background:rgba(251,191,36,.12);pointer-events:none;border-radius:3px}
 .recog-box.learned{border-color:#a78bfa;background:rgba(167,139,250,.14)}
 .recog-box.learned .lbl{background:#a78bfa;color:#1e1b4b}
+/* 识别诊断模式：检测/轨迹叠加层 + 诊断面板（不改识别结果，只显示中间结果） */
+#diag-layer{position:absolute;inset:0;pointer-events:none;z-index:12}
+.diag-box{position:absolute;pointer-events:auto;cursor:pointer;border:2px solid #38bdf8;box-sizing:border-box;
+  background:rgba(56,189,248,.06);border-radius:3px}
+.diag-box:hover{background:rgba(56,189,248,.2)}
+.diag-box.selected{outline:2px solid #fff;outline-offset:1px}
+.diag-box.stable{border-color:#34d399}
+.diag-box.confirmed{border-color:#5eead4}
+.diag-box.moving{border-color:#fbbf24;border-style:dashed}
+.diag-box.occluded{border-color:#94a3b8;border-style:dotted;background:rgba(148,163,184,.10)}
+.diag-box.reappeared{border-color:#a78bfa;border-style:dashed}
+.diag-box.collision{border-color:#fb7185;background:rgba(251,113,133,.12)}
+.diag-box.pending_association{border-color:#f472b6;border-style:dashed;background:rgba(244,114,182,.12)}
+.diag-box.unknown{border-color:#64748b;border-style:dotted}
+.diag-box .dlbl{display:none;position:absolute;left:2px;top:2px;white-space:normal;max-width:220px;
+  font-size:10px;font-weight:700;line-height:1.35;padding:2px 5px;border-radius:4px;
+  background:rgba(8,14,28,.82);color:#e2e8f0;border:1px solid rgba(148,163,184,.38);pointer-events:none}
+.diag-box:hover .dlbl,.diag-box.selected .dlbl{display:block}
+.diag-det .did{display:none}
+#diag-panel{right:12px;top:12px}
+#diag-panel-toggle{position:absolute;right:10px;top:10px;z-index:19;display:none;padding:3px 8px;
+  font-size:10px;background:rgba(8,14,28,.72);opacity:.72}
+#diag-panel-toggle:hover{opacity:1}
+.player-rivers{position:absolute;inset:0;z-index:11;pointer-events:none}
+.player-rivers.hidden{display:none}
+.player-river{position:absolute;max-width:29vw;min-width:90px;overflow:hidden;padding:4px 6px;
+  border-radius:7px;background:rgba(5,10,20,.53);border:1px solid rgba(148,163,184,.25);
+  color:#e2e8f0;font-size:10px;backdrop-filter:blur(2px)}
+.player-river .pr-head{font-size:10px;font-weight:800;color:#99f6e4;margin-bottom:2px}
+.player-river .pr-tiles{display:flex;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+.player-river .tile{min-width:23px;height:29px;padding:1px 3px;font-size:10px;flex:0 0 auto}
+.player-river.bottom{left:12px;bottom:10px}
+.player-river.right{right:12px;top:50%;transform:translateY(-50%)}
+.player-river.top{left:50%;top:10px;transform:translateX(-50%)}
+.player-river.left{left:12px;top:50%;transform:translateY(-50%)}
+.diag-box .dlbl small{font-weight:500;opacity:.85}
+.diag-box .dlbl .t3{color:#93c5fd;font-weight:500}
+.diag-box .dlbl .own-unknown{color:#fca5a5;font-weight:800}
+.diag-det{position:absolute;border:1px dashed rgba(148,163,184,.55);pointer-events:none;box-sizing:border-box}
+.diag-det.rejected{border-color:rgba(248,113,113,.7)}
+.diag-det .did{position:absolute;left:-1px;top:-12px;font-size:9px;line-height:1.3;color:#cbd5e1;
+  background:rgba(15,23,42,.78);padding:0 3px;border-radius:3px;white-space:nowrap}
+#diag-panel{position:absolute;right:356px;top:12px;width:308px;max-height:72%;overflow:auto;z-index:18;
+  pointer-events:auto;background:rgba(8,14,28,.93);border:1px solid rgba(94,234,212,.4);border-radius:10px;
+  padding:9px 11px;font-size:11px;color:#e2e8f0;line-height:1.5;display:none;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+#diag-panel.open{display:block}
+#diag-panel h5{margin:0 0 6px;font-size:12px;color:#5eead4;display:flex;justify-content:space-between;align-items:center;gap:6px;
+  cursor:move;touch-action:none;user-select:none}
+#diag-panel.hud-dragging{opacity:.9}
+#diag-panel h5 button{padding:1px 6px;font-size:10px;min-width:0}
+#diag-panel .kv{display:grid;grid-template-columns:92px 1fr;gap:1px 6px;margin-bottom:4px}
+#diag-panel .kv b{color:#94a3b8;font-weight:500}
+#diag-panel .kv .v{color:#e2e8f0;word-break:break-all}
+#diag-panel .sec-t{margin:6px 0 2px;font-size:10px;color:#94a3b8;letter-spacing:.5px}
+#diag-panel .tr-item{border-left:2px solid rgba(148,163,184,.45);padding:1px 0 1px 6px;margin:2px 0;color:#cbd5e1}
+#diag-panel .tr-item.warn{border-left-color:#fb7185;color:#fecdd3}
+#diag-panel .tr-item.ok{border-left-color:#34d399;color:#d1fae5}
+#diag-panel .tag{display:inline-block;padding:0 5px;border-radius:4px;font-size:10px;margin-right:4px;
+  background:rgba(148,163,184,.18);border:1px solid rgba(148,163,184,.35)}
+#diag-panel .tag.st-confirmed{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.5);color:#a7f3d0}
+#diag-panel .tag.st-pending{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.5);color:#fde68a}
+#diag-panel .tag.st-candidate{background:rgba(148,163,184,.18);color:#cbd5e1}
+#diag-panel .tag.st-revoked{background:rgba(248,113,113,.18);border-color:rgba(248,113,113,.5);color:#fecaca}
+#diag-panel .muted{color:#94a3b8}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;
   backdrop-filter:blur(7px);box-shadow:0 6px 26px rgba(0,0,0,.35)}
 .panel-title{font-size:12px;font-weight:800;color:#d7f9f1;display:flex;justify-content:space-between;
@@ -339,6 +403,18 @@ button.warn{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.4);col
 input[type=range]{flex:1;min-width:100px;accent-color:var(--accent)}
 select{background:#152036;color:var(--text);border:1px solid #26365a;border-radius:8px;padding:5px 7px;font-size:12px}
 label.ck{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:11px;white-space:nowrap}
+.range-box{position:fixed;right:14px;bottom:64px;z-index:35;width:min(390px,calc(100vw - 28px));padding:10px 12px;
+  border:1px solid rgba(94,234,212,.4);border-radius:10px;background:rgba(8,14,28,.94);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.range-box.hidden{display:none}
+.range-head,.range-fields,.range-actions{display:flex;align-items:center;gap:8px}
+.range-head{justify-content:space-between;color:#99f6e4;font-size:12px;margin-bottom:8px}
+.range-fields{margin-bottom:7px}
+.range-fields label{display:flex;align-items:center;gap:4px;color:#cbd5e1;font-size:11px;flex:1}
+.range-box input{min-width:0;background:#0d1526;color:#e2e8f0;border:1px solid #26365a;border-radius:6px;padding:6px 7px;font-size:11px}
+.range-fields input{width:100%}
+#range-note{width:100%;box-sizing:border-box;margin-bottom:7px}
+.range-actions{justify-content:flex-end}
+#range-msg{min-height:14px}
 .drawer{position:fixed;left:0;right:0;top:48px;bottom:56px;z-index:40;background:rgba(6,10,19,.985);
   border-top:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.55);overflow:auto}
 .drawer.hidden{display:none}
@@ -470,6 +546,10 @@ body.clean .hud-bottom{left:16px;right:16px}
   <img id="screen" alt="第一视角画面">
   <div id="draw-layer"></div>
   <div id="recog-layer"></div>
+  <div id="diag-layer"></div>
+  <div id="diag-panel"></div>
+  <button type="button" id="diag-panel-toggle" title="显示/隐藏诊断详情">诊断面板</button>
+  <div id="player-rivers" class="player-rivers"></div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
   <div class="learn-tip hidden" id="learn-tip">学习模式：拖拽画框标注漏掉/框错的牌，点识别框可纠正</div>
   <div class="hud-layer" id="hud-layer">
@@ -539,6 +619,8 @@ body.clean .hud-bottom{left:16px;right:16px}
   <button id="btn-play" class="primary">▶ 播放</button>
   <button id="btn-back" title="后退 5 秒">-5s</button>
   <button id="btn-fwd" title="前进 5 秒">+5s</button>
+  <button id="btn-range" title="输入视频时间范围并复制问题定位信息">区间</button>
+  <button id="btn-rivers" title="显示或隐藏按玩家方位排列的出牌记录">记牌方位</button>
   <input id="seek" type="range" min="0" max="1000" value="0" step="1">
   <select id="speed" title="播放速度">
     <option value="0.5">0.5×</option><option value="1" selected>1.0×</option>
@@ -548,11 +630,23 @@ body.clean .hud-bottom{left:16px;right:16px}
   <label class="ck"><input type="checkbox" id="panel-toggle" checked> 侧栏</label>
   <button id="btn-fullscreen" title="全屏显示（F 键切换，Esc 退出）">⛶ 全屏</button>
   <button id="btn-learn" class="warn" title="识别到牌自动暂停，点画面上的框直接纠正并写入学习库">🎓 学习模式：关</button>
+  <button id="btn-diag" class="warn" title="识别诊断：显示 det_id/track_id、分类 Top3、运动状态、归属依据与事件编号；只旁路记录，不改识别结果">🔍 识别诊断：关</button>
   <button id="btn-entry" class="warn">✎ 录入 / 纠错</button>
   <button id="btn-quickbar" class="warn" title="显示/隐藏快速记牌条">⌨ 记牌条：开</button>
   <a class="btn" href="/">⟵ 选择玩法</a>
 </footer>
 
+<div class="range-box hidden" id="range-box">
+  <div class="range-head"><b>问题片段定位</b><button type="button" id="range-close" class="mini">收起</button></div>
+  <div class="range-fields">
+    <label>开始 <input id="range-start" type="text" inputmode="decimal" placeholder="00:01:08.250"></label>
+    <label>结束 <input id="range-end" type="text" inputmode="decimal" placeholder="00:01:10.500"></label>
+  </div>
+  <input id="range-note" type="text" placeholder="问题描述，例如：七筒漏识、把下家判成我">
+  <div class="range-actions"><button type="button" id="range-go" class="primary">定位并应用区间</button>
+    <button type="button" id="range-copy">复制问题位置</button></div>
+  <div id="range-msg" class="hint">格式 HH:MM:SS.mmm，也可输入秒数；时间按原视频时间轴。显示毫秒，实际精度受视频帧率限制。</div>
+</div>
 <div class="drawer hidden" id="entry-drawer">
   <div class="drawer-inner">
     <div class="drawer-head">标记与纠错 · 当前视频时间 <b id="entry-time">00:00</b>
@@ -668,6 +762,9 @@ body.clean .hud-bottom{left:16px;right:16px}
     <option value="normal">正常</option><option value="collision">碰撞后</option>
     <option value="tilted">斜牌</option><option value="occluded">被遮挡</option>
   </select></div>
+  <div class="lc-row" id="lc-new-row" style="display:none"><label>新牌</label>
+    <label class="ck" style="white-space:normal"><input type="checkbox" id="lc-new" checked> 新打的牌（框与旧牌重叠也不覆盖旧牌）</label>
+  </div>
   <div class="lc-btns">
     <button type="button" id="lc-save" class="primary">更正并记住</button>
     <button type="button" id="lc-delete" class="danger">忽略误检</button>
@@ -681,7 +778,8 @@ body.clean .hud-bottom{left:16px;right:16px}
   "use strict";
   var SID = "__SID__";
   var META = __META__;
-  var START = Number(META.start_time), END = Number(META.end_time);
+  var SESSION_START = Number(META.start_time), SESSION_END = Number(META.end_time);
+  var START = SESSION_START, END = SESSION_END;
   var RULE = META.rule || {};
   var TILES = RULE.tiles || [];
   var PLAYERS = META.players || ["我","下家","对家","上家"];
@@ -713,6 +811,8 @@ body.clean .hud-bottom{left:16px;right:16px}
   var pollAgain = false;
   // 学习模式：识别到牌自动暂停 + 点击识别框直接纠正（写入学习库）
   var learnMode = false, learnPauseT = null, learnCardSel = null, learnLock = false;
+  // 识别诊断模式：叠加层显示 det_id/track_id/Top3/状态/归属问号/事件编号，点击看完整诊断
+  var diagMode = false, diagSel = null, diagBusy = false, diagPanelOpen = false;
   // 眼镜提示面板：可拖拽 / 拉伸 / 调透明度，位置与透明度存 localStorage
   var HUD_LAYOUT_KEY = 'mahjong_hud_layout_v1';
 
@@ -723,14 +823,24 @@ body.clean .hud-bottom{left:16px;right:16px}
     });
   }
   function fmt(sec){
-    sec = Math.max(0, Math.round(Number(sec) || 0));
-    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    var mm = String(m).padStart(2,'0'), ss = String(s).padStart(2,'0');
-    return h > 0 ? String(h).padStart(2,'0') + ':' + mm + ':' + ss : mm + ':' + ss;
+    var total = Math.max(0, Math.round((Number(sec) || 0) * 1000));
+    var h = Math.floor(total / 3600000), m = Math.floor((total % 3600000) / 60000);
+    var s = Math.floor((total % 60000) / 1000), ms = total % 1000;
+    return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' +
+      String(s).padStart(2,'0') + '.' + String(ms).padStart(3,'0');
+  }
+  function parseTime(value){
+    var s = String(value || '').trim();
+    if (/^\\d+(?:\\.\\d{1,3})?$/.test(s)) return Number(s);
+    var m = s.match(/^(?:(\\d{1,2}):)?(\\d{1,2}):(\\d{2})(?:\\.(\\d{1,3}))?$/);
+    if (!m) return NaN;
+    var h = Number(m[1] || 0), min = Number(m[2]), sec = Number(m[3]);
+    if (min > 59 || sec > 59) return NaN;
+    return h * 3600 + min * 60 + sec + Number(('0.' + (m[4] || '0')));
   }
   // 提交给后端的时间与轮询一致（毫秒精度），避免暂停时刚标记的事件因浮点舍入落到“未来”而被隐藏
   function tStamp(){ return Number(T.toFixed(3)); }
-  function fmtT(sec){ return Number(sec).toFixed(1) + 's'; }
+  function fmtT(sec){ return Number(sec).toFixed(3) + 's'; }
   function suitClass(tile){
     if (tile === '东风' || tile === '南风' || tile === '西风' || tile === '北风'
         || tile === '红中' || tile === '发财' || tile === '白板') return 'zi';
@@ -749,6 +859,7 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   function updateClock(){
     $('t-now').textContent = fmt(T);
+    $('t-end').textContent = fmt(END);
     $('entry-time').textContent = fmt(T);
     if (!seekDragging) {
       var ratio = (T - START) / Math.max(0.001, END - START);
@@ -938,6 +1049,11 @@ body.clean .hud-bottom{left:16px;right:16px}
         '. 到【录入 / 纠错】里删掉记错的那条，牌河和记牌会跟着改正' +
         '<button type="button" class="mini danger marks-dedupe-btn"' + (dupN ? '' : ' style="display:none"') + '>删除重复标记</button></div>';
     }
+    var oc = data.order_check || null;
+    if (oc && oc.ok === false && (oc.violations || []).length){
+      html += '<div class="issue-box">⚠ 出牌顺序不符合逆时针轮转（庄家先出、逆时针，没人吃碰杠时各家张数最多差 1 张）：' +
+        esc(oc.summary || '') + '. 点“待确认”核对归属，或到【录入 / 纠错】改正记错的牌。</div>';
+    }
     if (!nMarked && !nAuto && !records.length){
       markedEl.innerHTML = html + '<span class="muted">还没有人出牌' +
         (auto ? '；第一张牌上桌后会请你点一下是谁打的，之后按逆时针轮转自动归属' : '') + '</span>';
@@ -971,6 +1087,25 @@ body.clean .hud-bottom{left:16px;right:16px}
         '<div class="hand-row">' + (chips || '') + autoHtml + meldHtml + '</div></div>';
     }).join('');
     markedEl.innerHTML = html;
+  }
+
+  function renderPlayerRivers(data){
+    var layer = $('player-rivers');
+    if (!layer) return;
+    var rivers = (data && data.rivers) || {};
+    var names = [PLAYERS[0] || '我', PLAYERS[1] || '下家', PLAYERS[2] || '对家', PLAYERS[3] || '上家'];
+    var positions = ['bottom','right','top','left'];
+    layer.innerHTML = names.map(function(name, i){
+      var items = (rivers[name] && rivers[name].ordered) || [];
+      if (!items.length) return '';
+      var chips = items.map(function(item){
+        var tile = String(item.tile || '?'), auto = item.source === 'auto';
+        return '<span class="tile ' + suitClass(tile) + (auto ? ' auto' : '') + '" title="' +
+          esc(fmtT(item.t || 0) + (auto ? ' · 自动识别' : ' · 手动记录')) + '">' + esc(tile) + '</span>';
+      }).join('');
+      return '<div class="player-river ' + positions[i] + '"><div class="pr-head">' + esc(name) +
+        ' · ' + items.length + '张</div><div class="pr-tiles">' + chips + '</div></div>';
+    }).join('');
   }
 
   // ---------------- 学习模式：画面识别框 + 点击纠正 ----------------
@@ -1024,6 +1159,236 @@ body.clean .hud-bottom{left:16px;right:16px}
     layer.innerHTML = html;
   }
 
+  // ---------------- 识别诊断模式：检测/轨迹叠加 + 中间结果面板 ----------------
+  function diagStateClass(state){
+    var s = String(state || 'unknown');
+    var ok = ['stable','confirmed','moving','occluded','reappeared','collision','pending_association','unknown','removed'];
+    return ok.indexOf(s) >= 0 ? s : 'unknown';
+  }
+  function fmtTop3(list){
+    if (!list || !list.length) return '—';
+    return list.slice(0, 3).map(function(x){
+      var p = Number(x.p != null ? x.p : (x.share || 0));
+      return esc(x.tile || '?') + ' ' + p.toFixed(2);
+    }).join(' / ');
+  }
+  function diagOwnerText(t){
+    return (t.owner === 'unknown' || !t.owner) ? '?' : t.owner;
+  }
+  function trDesc(x){
+    x = x || {};
+    var tt = (x.t != null) ? Number(x.t).toFixed(1) + 's ' : '';
+    var tid = (x.track_id != null) ? '#' + x.track_id + ' ' : '';
+    switch (x.type){
+      case 'new_track': return tt + '新轨迹 ' + tid + (x.tile || '?') + ' (det D' + (x.det_id == null ? '—' : x.det_id) + ', ' + (x.motion_state || '') + ')';
+      case 'removed_track': return tt + '轨迹移除 ' + tid + (x.tile || '?') + (x.event_id ? '（事件 #' + x.event_id + '）' : '');
+      case 'occluded': return tt + '进入遮挡 ' + tid + (x.from ? '（原 ' + x.from + '）' : '');
+      case 'reappeared': return tt + '遮挡后重新出现 ' + tid + (x.to ? '（' + x.to + '）' : '');
+      case 'moving': return tt + '开始移动 ' + tid;
+      case 'settled': return tt + '落定稳定 ' + tid;
+      case 'moved': return tt + '身份转移/位置变化 ' + tid + ' ' + JSON.stringify(x.prev_bbox || []) + ' → ' + JSON.stringify(x.bbox || []);
+      case 'jump': return tt + '位置跳变 ' + tid + ' ' + (x.dist_tiles != null ? x.dist_tiles + ' 张牌' : '');
+      case 'collision': return tt + '碰撞隔离 ' + tid;
+      case 'pending_association': return tt + '身份待确认 ' + tid + ' 候选 ' + JSON.stringify(x.candidates || []);
+      case 'owner_changed': return tt + '归属变化 ' + tid + ' ' + (x.from || '?') + ' → ' + (x.to || '?') + '（' + (x.owner_source || '') + ' ' + Number(x.owner_conf || 0).toFixed(2) + '）';
+      case 'tile_changed': return tt + '牌名变化 ' + tid + ' ' + (x.from || '?') + ' → ' + (x.to || '?');
+      case 'event_bound': return tt + '绑定牌局事件 ' + tid + ' → #' + x.event_id + ' ' + (x.tile || '?') + ' / ' + (x.owner || '?');
+      case 'det_reassigned': return tt + '检测编号切换 ' + tid + ' D' + x.from_det + ' → D' + x.to_det;
+      case 'state_change': return tt + '状态 ' + tid + ' ' + (x.from || '?') + ' → ' + (x.to || '?');
+      default: return tt + (x.type || '变化') + ' ' + tid;
+    }
+  }
+  function renderDiag(data){
+    var layer = $('diag-layer'), panel = $('diag-panel');
+    if (!layer || !panel) return;
+    if (!diagMode){
+      layer.innerHTML = ''; panel.classList.remove('open');
+      $('diag-panel-toggle').style.display = 'none'; return;
+    }
+    panel.classList.toggle('open', !!diagPanelOpen);
+    $('diag-panel-toggle').style.display = 'block';
+    var rec = (data && data.recognition) || {};
+    var diag = (data && data.diagnostics) || null;
+    if (!diag){
+      layer.innerHTML = '';
+      panel.innerHTML = '<h5><span>识别诊断</span></h5><div class="muted">' +
+        (data && data.diag_enabled ? '等待识别线程产生诊断帧…' : '诊断未开启（点上方“识别诊断”按钮开启）') + '</div>';
+      return;
+    }
+    var fw = diag.frame_w || rec.frame_w || 0, fh = diag.frame_h || rec.frame_h || 0;
+    var targets = diag.targets || [], dets = diag.raw_dets || [];
+    var html = '';
+    // 原始检测（含被过滤掉的）：细虚线框 + D编号；被拒绝的用红色虚线
+    dets.forEach(function(d){
+      if (!d || !d.bbox) return;
+      var r = boxToScreen(d.bbox, fw, fh);
+      if (!r || r.width < 2 || r.height < 2) return;
+      var bad = (d.status !== 'kept' && d.status !== 'hand');
+      var why = d.status === 'rejected' ? (d.reject_reason || 'rejected') : d.status;
+      html += '<div class="diag-det' + (bad ? ' rejected' : '') + '" style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) +
+        'px;width:' + r.width.toFixed(1) + 'px;height:' + r.height.toFixed(1) + 'px" title="原始检测 D' + esc(d.det_id) + ' ' +
+        esc(d.tile) + ' ' + Number(d.conf || 0).toFixed(2) + ' · ' + esc(why) + '">' +
+        '<span class="did">D' + esc(d.det_id) + (bad ? '·' + esc(why) : '') + '</span></div>';
+    });
+    // 轨迹目标：不同颜色/线型区分稳定/移动/遮挡/待确认/已确认/碰撞；归属未知显示 ?
+    targets.forEach(function(t){
+      if (!t || !t.bbox) return;
+      var r = boxToScreen(t.bbox, fw, fh);
+      if (!r || r.width < 2 || r.height < 2) return;
+      var st = diagStateClass(t.motion_state);
+      var own = diagOwnerText(t);
+      var conf = Number(t.class_conf || 0).toFixed(2);
+      var lbl = '<b>#' + esc(t.track_id) + '</b> D' + esc(t.det_id == null ? '—' : t.det_id) + ' ' + esc(t.tile || '?') +
+        ' <small>' + conf + '</small> <span class="' + (own === '?' ? 'own-unknown' : '') + '">' + esc(own) + '</span>' +
+        '<br><span class="t3">top3 ' + fmtTop3(t.class_top3) + '</span>';
+      html += '<div class="diag-box ' + st + (diagSel === t.track_id ? ' selected' : '') + '" data-track="' + esc(t.track_id) + '"' +
+        ' style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) + 'px;width:' + r.width.toFixed(1) + 'px;height:' + r.height.toFixed(1) + 'px"' +
+        ' title="点击查看完整诊断">' + '<span class="dlbl">' + lbl + '</span></div>';
+    });
+    layer.innerHTML = html;
+    renderDiagPanel(data);
+  }
+  function renderDiagPanel(data){
+    var panel = $('diag-panel');
+    if (!panel) return;
+    var rec = (data && data.recognition) || {};
+    var diag = (data && data.diagnostics) || {};
+    var targets = diag.targets || [];
+    var t = null;
+    for (var i = 0; i < targets.length; i++){
+      if (String(targets[i].track_id) === String(diagSel)){ t = targets[i]; break; }
+    }
+    var html = '';
+    function kv(k, v){ return '<div><b>' + k + '</b></div><div class="v">' + v + '</div>'; }
+    if (!t){
+      var stCount = {};
+      targets.forEach(function(x){ var k = diagStateClass(x.motion_state); stCount[k] = (stCount[k] || 0) + 1; });
+      var ev = diag.events || {};
+      var trs = diag.transitions || [];
+      html += '<h5 title="拖动这里可移动诊断面板"><span>识别诊断 · 帧 ' + esc(diag.frame != null ? diag.frame : '—') + ' · t=' + Number(diag.t || 0).toFixed(1) + 's</span>' +
+        '<button type="button" id="diag-close" class="mini">收起</button></h5>';
+      if (diag.note) html += '<div class="muted" style="margin-bottom:4px">' + esc(diag.note) + '</div>';
+      html += '<div class="muted">源帧 t=' + (diag.source_t != null ? Number(diag.source_t).toFixed(1) + 's' : '—') +
+        (diag.saved ? ' · 回放' : '') + ' · 轨迹 ' + targets.length + ' 个 · 原始检测 ' + (diag.raw_dets || []).length + ' 个' +
+        (rec.stale_s ? ' · 滞后 ' + Number(rec.stale_s).toFixed(1) + 's' : '') + '</div>';
+      var parts = Object.keys(stCount).map(function(k){ return k + ' ' + stCount[k]; }).join('、');
+      html += '<div class="sec-t">状态分布</div><div>' + (parts || '—') + '</div>';
+      var turn = diag.turn || {};
+      if (Object.keys(turn).length){
+        html += '<div class="sec-t">轮转</div><div>上一位 ' + esc(turn.last_player || '—') + ' → 该 ' + esc(turn.next_player || '—') +
+          ' 出牌 · ' + (turn.turn_certain ? '确定' : '不确定') +
+          (turn.conflict ? ' · 冲突 ' + turn.conflict : '') + (turn.collision ? ' · 碰撞 ' + turn.collision : '') + '</div>';
+      }
+      var created = ev.created || [], skipped = ev.skipped || [], updated = ev.updated || [];
+      html += '<div class="sec-t">本帧事件层</div>';
+      html += '<div>新建 ' + created.length + ' 条' + (created.length ? '：' + created.map(function(e){ return '#' + e.event_id + ' ' + esc(e.tile) + '/' + esc(e.player); }).join('、') : '') + '</div>';
+      if (updated.length) html += '<div>补归属 ' + updated.map(function(e){ return '#' + e.event_id + '→' + esc(e.player); }).join('、') + '</div>';
+      if (skipped.length){
+        html += '<div class="muted">未生成事件 ' + skipped.length + ' 个：' + skipped.slice(0, 6).map(function(s){ return '#' + esc(s.track_id) + ' ' + esc(s.reason); }).join('、') + (skipped.length > 6 ? '…' : '') + '</div>';
+      }
+      if (trs.length){
+        html += '<div class="sec-t">状态变化</div>' + trs.slice(-8).map(function(x){
+          var cls = (x.type === 'collision' || x.type === 'owner_changed' || x.type === 'tile_changed') ? ' warn' : ((x.type === 'event_bound' || x.type === 'settled') ? ' ok' : '');
+          return '<div class="tr-item' + cls + '">' + esc(trDesc(x)) + '</div>';
+        }).join('');
+      }
+      html += '<div class="sec-t">操作</div>' +
+        '<div><button type="button" id="diag-annotate" class="mini">框选新牌（漏检）</button> ' +
+        '<span class="muted">自动暂停，可拖框新建轨迹，不覆盖旧牌</span></div>' +
+        '<div class="muted">点画面上的诊断框查看该目标的 15 项诊断字段；诊断只记录，不改识别结果。</div>';
+      panel.innerHTML = html;
+      var btn = $('diag-close');
+      if (btn) btn.addEventListener('click', function(){
+        diagPanelOpen = false; panel.classList.remove('open');
+      });
+      var annBtn = $('diag-annotate');
+      if (annBtn) annBtn.addEventListener('click', function(){
+        if (!learnMode) setLearnMode(true);
+        setPlaying(false);
+        panel.classList.remove('open');
+        var tip = $('learn-tip');
+        if (tip) tip.textContent = '漏检纠正：在新牌上拖框 → 勾选“新打的牌”→ 选牌名和归属；旧牌不会被覆盖';
+      });
+      return;
+    }
+    html += '<h5 title="拖动这里可移动诊断面板"><span>诊断 · track #' + esc(t.track_id) + ' / det D' + esc(t.det_id == null ? '—' : t.det_id) + '</span>' +
+      '<button type="button" id="diag-back" class="mini">返回总览</button></h5>' +
+      '<div><button type="button" id="diag-fix-box" class="mini">纠正这个框（改牌名/归属）</button></div>';
+    var quad = t.quad ? JSON.stringify(t.quad) : '—（模型未输出四角点）';
+    html += '<div class="kv">' +
+      kv('det_id', esc(t.det_id == null ? '—' : t.det_id)) +
+      kv('track_id', esc(t.track_id)) +
+      kv('bbox', esc(JSON.stringify(t.bbox || []))) +
+      kv('quad', esc(quad)) +
+      kv('class_top3', fmtTop3(t.class_top3)) +
+      kv('class_conf', Number(t.class_conf || 0).toFixed(3)) +
+      kv('motion_state', '<span class="tag">' + esc(t.motion_state) + '</span>' + (t.moved ? ' 已移动' : '') + (t.reappeared ? ' 重新出现' : '') + (t.collision ? ' 碰撞' : '')) +
+      kv('association_candidates', esc((t.association_candidates || []).length ? JSON.stringify(t.association_candidates) : '—')) +
+      kv('association_score', esc(t.association_score == null ? '—' : Number(t.association_score).toFixed(3))) +
+      kv('owner', (t.owner === 'unknown' ? '<span class="own-unknown">? (unknown)</span>' : esc(t.owner)) + ' <span class="muted">' + esc(t.owner_source || '未知') + '</span>') +
+      kv('owner_source', esc(t.owner_source || '未知') + (t.owner_source_raw ? ' <span class="muted">(' + esc(t.owner_source_raw) + ')</span>' : '')) +
+      kv('owner_conf', Number(t.owner_conf || 0).toFixed(3)) +
+      kv('event_id', esc(t.event_id == null ? '—（未生成事件）' : t.event_id)) +
+      kv('event_status', '<span class="tag st-' + esc(t.event_status || '') + '">' + esc(t.event_status) + '</span>') +
+      '</div>';
+    html += '<div class="sec-t">补充（判定中间量）</div><div class="kv">' +
+      kv('牌名/来源', esc(t.tile || '?') + ' <span class="muted">' + esc(t.label_source || '—') + '</span>' + (t.locked ? ' 已锁定' : ' 未锁定')) +
+      kv('检测原始', esc(t.det_tile || '—') + ' / ' + Number(t.det_conf || 0).toFixed(3)) +
+      kv('移动后候选', esc((t.reid_candidates || []).length ? JSON.stringify(t.reid_candidates) : '—')) +
+      kv('命中/漏检', esc(t.hits) + ' / ' + esc(t.misses) + ' 帧') +
+      kv('首次出现', t.first_t != null ? Number(t.first_t).toFixed(2) + 's' : '—') +
+      kv('手来向', esc(t.origin_zone || '—') + ' / ' + Number(t.origin_conf || 0).toFixed(2)) +
+      kv('事件牌名', esc(t.event_tile || '—') + ' · 事件归属 ' + esc(t.event_zone || '—')) +
+      '</div>';
+    var trs2 = (diag.transitions || []).filter(function(x){ return String(x.track_id) === String(t.track_id); });
+    if (trs2.length){
+      html += '<div class="sec-t">本帧该目标的变化</div>' + trs2.map(function(x){
+        return '<div class="tr-item' + (x.type === 'collision' || x.type === 'owner_changed' || x.type === 'tile_changed' ? ' warn' : '') + '">' + esc(trDesc(x)) + '</div>';
+      }).join('');
+    }
+    panel.innerHTML = html;
+    var back = $('diag-back');
+    if (back) back.addEventListener('click', function(){ diagSel = null; renderDiag(lastView); });
+    var fixBtn = $('diag-fix-box');
+    if (fixBtn) fixBtn.addEventListener('click', function(e){
+      if (!learnMode) setLearnMode(true);
+      setPlaying(false);
+      openAnnotateCard(t.bbox, e.clientX, e.clientY);
+      if ($('lc-new')) $('lc-new').checked = false;   // 这是已有轨迹：改牌名/归属，不新建
+      var tip = $('learn-tip');
+      if (tip) tip.textContent = '纠正已有轨迹：直接选牌名/归属，不会新建重复的牌';
+    });
+  }
+  function setDiagUi(on){
+    diagMode = !!on;
+    diagPanelOpen = false;
+    var panelToggle = $('diag-panel-toggle');
+    if (panelToggle) panelToggle.style.display = diagMode ? 'block' : 'none';
+    var btn = $('btn-diag');
+    if (btn){
+      btn.textContent = '🔍 识别诊断：' + (diagMode ? '开' : '关');
+      btn.style.background = diagMode ? 'linear-gradient(135deg,#0d9488,#0284c7)' : '';
+    }
+    if (!diagMode){
+      diagSel = null;
+      var layer = $('diag-layer'), panel = $('diag-panel');
+      if (layer) layer.innerHTML = '';
+      if (panel){ panel.classList.remove('open'); panel.innerHTML = ''; }
+    }
+  }
+  function toggleDiag(){
+    if (diagBusy) return;
+    diagBusy = true;
+    var want = !diagMode;
+    postJson('/api/glasses/' + SID + '/diag', {t: tStamp(), on: want}).then(function(res){
+      if (res.ok && res.data && !res.data.error){
+        setDiagUi(want);
+        if (res.data.view) render(res.data.view);
+        else poll();
+      }
+    }).catch(function(){ /* 忽略网络错误 */ }).then(function(){ diagBusy = false; });
+  }
+
   // 识别到新牌面（画面稳定）时自动暂停，方便用户逐张纠正
   function maybeLearnPause(data){
     if (!learnMode || !playing || learnLock) return;
@@ -1064,6 +1429,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     var zoneSel = $('lc-zone');
     zoneSel.parentElement.style.display = kind === 'table' ? '' : 'none';
     if ($('lc-context-row')) $('lc-context-row').style.display = 'none';
+    if ($('lc-new-row')) $('lc-new-row').style.display = 'none';
     $('lc-save').textContent = '更正并记住';
     $('lc-delete').textContent = '忽略误检';
     if (kind === 'table') {
@@ -1094,6 +1460,8 @@ body.clean .hud-bottom{left:16px;right:16px}
       PLAYERS.map(function(p){ return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
     if ($('lc-context-row')) $('lc-context-row').style.display = '';
     if ($('lc-context')) $('lc-context').value = 'normal';
+    if ($('lc-new-row')) $('lc-new-row').style.display = '';
+    if ($('lc-new')) $('lc-new').checked = true;
     $('lc-save').textContent = '标注并记住';
     $('lc-delete').textContent = '不是牌';
     $('lc-msg').textContent = '';
@@ -1130,7 +1498,9 @@ body.clean .hud-bottom{left:16px;right:16px}
       var ctx = $('lc-context') ? $('lc-context').value : 'normal';
       req = postLearnCorrection({action: 'annotate', body: {
         t: tStamp(), box: sel.box, tile: deleteMode ? '' : tile,
-        zone: deleteMode ? '' : zone, kind: deleteMode ? 'non_tile' : 'tile', context: ctx
+        zone: deleteMode ? '' : zone, kind: deleteMode ? 'non_tile' : 'tile',
+        context: ctx,
+        force_new: deleteMode ? false : !!($('lc-new') && $('lc-new').checked)
       }});
     } else if (sel.kind === 'hand'){
       // 手牌接口按整手提交：复制当前手牌，替换被点的那张
@@ -1317,6 +1687,10 @@ body.clean .hud-bottom{left:16px;right:16px}
         var turnTxt = '';
         if (pendN) turnTxt = '｜<span style="color:#fde68a;font-weight:700">' + pendN + ' 张待确认是谁打的（?）</span>';
         else if (turn.turn_certain && turn.next_player) turnTxt = '｜该 ' + esc(turn.next_player) + ' 出牌';
+        var ocBanner = data.order_check || null;
+        if (ocBanner && ocBanner.ok === false && (ocBanner.violations || []).length){
+          turnTxt += '｜<span style="color:#fca5a5;font-weight:700" title="' + esc(ocBanner.summary || '') + '">⚠ 出牌顺序不符逆时针轮转</span>';
+        }
         var badges = [];
         if (rec.saved) badges.push('已保存结果');
         if (rec.hand_locked) badges.push('手牌已锁定');
@@ -1347,6 +1721,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     renderHidden(data.hidden_inference || null);
     renderOpponents(data.opponents || [], data);
     renderMarkedEvents(data);
+    renderPlayerRivers(data);
     syncQuickPlayer(data);
     renderQuickBar();
     renderSuggestions(data);
@@ -1392,7 +1767,9 @@ body.clean .hud-bottom{left:16px;right:16px}
       var nAnn = Number(data.annotations_total || 0);
       if (tipEl) tipEl.textContent = '学习模式：拖拽画框标注漏掉/框错的牌，点框可纠正' + (nAnn ? '（已教 ' + nAnn + ' 张）' : '');
     }
+    setDiagUi(!!data.diag_enabled);
     renderLearnBoxes(data);
+    renderDiag(data);
     maybeLearnPause(data);
   }
 
@@ -2109,6 +2486,58 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   // 学习模式开关
   $('btn-learn').addEventListener('click', function(){ setLearnMode(!learnMode); });
+  // 识别诊断开关（只旁路记录与显示中间结果，不改识别/追踪/事件判定）
+  $('btn-diag').addEventListener('click', toggleDiag);
+  $('diag-panel-toggle').addEventListener('click', function(){
+    diagPanelOpen = !diagPanelOpen;
+    if (lastView) renderDiag(lastView);
+  });
+  $('btn-range').addEventListener('click', function(){ $('range-box').classList.toggle('hidden'); });
+  $('range-close').addEventListener('click', function(){ $('range-box').classList.add('hidden'); });
+  $('btn-rivers').addEventListener('click', function(){
+    var overlay = $('player-rivers');
+    overlay.classList.toggle('hidden');
+    this.classList.toggle('primary', !overlay.classList.contains('hidden'));
+  });
+  $('range-go').addEventListener('click', function(){
+    var a = parseTime($('range-start').value), b = parseTime($('range-end').value);
+    var msg = $('range-msg');
+    if (!isFinite(a) || !isFinite(b) || b <= a){ msg.textContent = '时间格式无效，结束时间必须晚于开始时间。'; return; }
+    if (a < SESSION_START || b > SESSION_END){ msg.textContent = '区间超出当前视频会话范围：' + fmt(SESSION_START) + ' ~ ' + fmt(SESSION_END); return; }
+    if (playing) setPlaying(false);
+    START = a; END = b; T = START;
+    $('range-start').value = fmt(START); $('range-end').value = fmt(END);
+    msg.textContent = '已定位并应用区间 ' + fmt(START) + ' ~ ' + fmt(END) + '。';
+    updateClock(); showSnapshot(T); poll();
+  });
+  $('range-copy').addEventListener('click', function(){
+    var note = $('range-note').value.trim();
+    var text = '视频：' + (META.video_name || $('video-name').textContent || '当前视频') +
+      '\\n问题时间：' + fmt(START) + ' ~ ' + fmt(END) + (note ? '\\n问题：' + note : '');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ $('range-msg').textContent = '已复制时间范围和问题描述，可粘贴给我。'; })
+        .catch(function(){ $('range-msg').textContent = text; });
+    } else { $('range-msg').textContent = text; }
+  });
+  $('diag-layer').addEventListener('click', function(e){
+    var box = e.target && e.target.closest ? e.target.closest('.diag-box') : null;
+    if (!box || !diagMode) return;
+    var raw = box.getAttribute('data-track');
+    var tid = (raw != null && raw !== '' && !isNaN(Number(raw))) ? Number(raw) : raw;
+    if (learnMode && lastView && lastView.diagnostics){
+      var targets = lastView.diagnostics.targets || [], target = null;
+      for (var i = 0; i < targets.length; i++) if (String(targets[i].track_id) === String(tid)) { target = targets[i]; break; }
+      if (target && target.bbox){
+        setPlaying(false); openAnnotateCard(target.bbox, e.clientX, e.clientY);
+        if ($('lc-new')) $('lc-new').checked = false;
+        e.stopPropagation(); return;
+      }
+    }
+    diagSel = (String(diagSel) === String(tid)) ? null : tid;
+    diagPanelOpen = true;
+    e.stopPropagation();
+    if (lastView) renderDiag(lastView);
+  });
   // 识别框点击：弹出纠正卡片
   $('recog-layer').addEventListener('click', function(e){
     var box = e.target && e.target.closest ? e.target.closest('.recog-box') : null;
@@ -2120,7 +2549,7 @@ body.clean .hud-bottom{left:16px;right:16px}
   $('lc-delete').addEventListener('click', function(){ saveLearnCorrection(true); });
   $('lc-cancel').addEventListener('click', closeLearnCard);
   // 窗口尺寸变化时重画识别框（contain 映射随布局变化）
-  window.addEventListener('resize', function(){ if (lastView) renderLearnBoxes(lastView); });
+  window.addEventListener('resize', function(){ if (lastView) { renderLearnBoxes(lastView); renderDiag(lastView); } });
   document.addEventListener('click', function(e){
     var card = $('learn-card');
     if (card.classList.contains('hidden')) return;
@@ -2146,6 +2575,50 @@ body.clean .hud-bottom{left:16px;right:16px}
   panelToggle.addEventListener('change', function(){
     document.body.classList.toggle('clean', !panelToggle.checked);
   });
+
+  // 诊断面板：拖标题栏移动（位置存 localStorage，刷新后仍在）
+  (function(){
+    var panel = $('diag-panel');
+    if (!panel) return;
+    var KEY = 'mahjong_diag_panel_v1';
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      if (s.left != null && s.top != null && !isNaN(s.left) && !isNaN(s.top)){
+        panel.style.left = Number(s.left) + 'px';
+        panel.style.top = Number(s.top) + 'px';
+        panel.style.right = 'auto';
+      }
+    } catch (e) {}
+    var dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    panel.addEventListener('pointerdown', function(e){
+      if (!e.target.closest || !e.target.closest('#diag-panel h5')) return;
+      if (e.target.closest('button') || e.button !== 0) return;
+      dragging = true; sx = e.clientX; sy = e.clientY;
+      ox = panel.offsetLeft; oy = panel.offsetTop;
+      panel.style.right = 'auto';
+      panel.style.left = ox + 'px'; panel.style.top = oy + 'px';
+      panel.classList.add('hud-dragging');
+      try { panel.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    panel.addEventListener('pointermove', function(e){
+      if (!dragging) return;
+      var stage = $('stage');
+      var maxL = Math.max(0, stage.clientWidth - 60), maxT = Math.max(0, stage.clientHeight - 60);
+      panel.style.left = Math.max(0, Math.min(maxL, ox + e.clientX - sx)) + 'px';
+      panel.style.top = Math.max(0, Math.min(maxT, oy + e.clientY - sy)) + 'px';
+    });
+    function endDrag(){
+      if (!dragging) return;
+      dragging = false;
+      panel.classList.remove('hud-dragging');
+      try { localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(panel.offsetLeft), top: Math.round(panel.offsetTop)
+      })); } catch (e) {}
+    }
+    panel.addEventListener('pointerup', endDrag);
+    panel.addEventListener('pointercancel', endDrag);
+  })();
 
   // ---- 眼镜提示面板：拖拽移动 / 拉伸 / 透明度（本地保存）----
   (function(){
@@ -2254,6 +2727,7 @@ body.clean .hud-bottom{left:16px;right:16px}
   });
 
   $('video-name').textContent = META.video_name || '';
+  $('range-start').value = fmt(START); $('range-end').value = fmt(END);
   $('t-end').textContent = fmt(END);
   buildTilePad();
   buildQuickPad();

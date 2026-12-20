@@ -530,7 +530,8 @@ def test_glasses_view_marked_mode_uses_river_inference():
     auto = {
         "ok": True, "t": 3.0, "status": "running",
         "hand_tiles": ["1万"], "hand": [{"tile": "1万", "conf": 0.9, "box": [0, 0, 10, 10]}], "hand_conf": 0.9,
-        "table": [{"tile": "白板", "zone": "上家", "conf": 0.6, "box": [0, 0, 10, 10]}],
+        "table": [{"tile": "白板", "zone": "上家", "zone_source": "origin", "ev_origin": True,
+                   "conf": 0.6, "box": [0, 0, 10, 10]}],
         "table_by_zone": {"上家": ["白板"]}, "n_dets": 1, "frame_w": 1920, "frame_h": 1080,
     }
     view = build_glasses_view(
@@ -547,7 +548,8 @@ def test_glasses_view_marked_mode_uses_river_inference():
     assert by_name["上家"]["visible_tiles"] == ["白板"]
     assert by_name["上家"]["auto_count"] == 1 and by_name["上家"]["marked_count"] == 0
     assert view["state"]["discard_count"] == 3
-    assert view["rivers"]["上家"] == {"marked": [], "auto": ["白板"]}
+    assert view["rivers"]["上家"]["auto"] == ["白板"]
+    assert view["rivers"]["上家"]["ordered"][0]["tile"] == "白板"
     assert view["pending"] == []
     assert any("按记牌推演" in n for n in view["notes"])
     assert any("牌河与记牌 = 你标记的牌" in n for n in view["notes"])
@@ -573,7 +575,7 @@ def test_glasses_view_lists_uncertain_auto_tiles_as_pending():
     assert [(p["tile"], p["guess"], p["track_id"]) for p in view["pending"]] == [
         ("西风", "下家", 7), ("发财", "", 8),
     ]
-    assert all(v == {"marked": [], "auto": []} for v in view["rivers"].values())
+    assert all(v["marked"] == [] and v["auto"] == [] and v["ordered"] == [] for v in view["rivers"].values())
     assert view["table_by_zone"]["待确认"] == ["西风", "发财"]
     remaining = {c["tile"]: c["remaining"] for c in view["tile_counter"]}
     assert remaining["西风"] == 3 and remaining["发财"] == 3
@@ -595,7 +597,7 @@ def test_glasses_view_does_not_count_opening_detections_before_hand():
     view = build_glasses_view(
         doc, doc.effective_rules(), sess.analysis_at(3.0), [], 3.0, meta, auto_result=auto,
     )
-    assert view["pending"] == [] and view["rivers"]["上家"] == {"marked": [], "auto": []}
+    assert view["pending"] == [] and view["rivers"]["上家"]["marked"] == [] and view["rivers"]["上家"]["auto"] == []
     assert {c["tile"]: c["remaining"] for c in view["tile_counter"]}["9筒"] == 4
     assert any("开局阶段" in n and "1 处检测先不记牌" in n for n in view["notes"])
     # 这一行仍然带着 predeal 标记：学习模式据此不画框、不自动暂停（见页面测试），记牌/待确认都不包含它
@@ -787,8 +789,11 @@ def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
         with urllib.request.urlopen(base + path, timeout=10) as response:
             return json.loads(response.read().decode("utf-8"))
 
-    def det(tile, x):
-        return {"tile": tile, "conf": 0.9, "box": [x, 300.0, x + 80, 410.0], "zone": "对家"}
+    def det(tile, x, origin_zone=None):
+        row = {"tile": tile, "conf": 0.9, "box": [x, 300.0, x + 80, 410.0], "zone": "对家"}
+        if origin_zone:
+            row.update(origin_zone=origin_zone, origin_conf=0.95)
+        return row
 
     try:
         sid = server.create_glasses_session(
@@ -832,7 +837,7 @@ def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
         view = res["view"]
         assert view["time"] == pytest.approx(11.5)
         assert view["pending"] == []
-        assert view["rivers"]["我"] == {"marked": ["西风"], "auto": []}
+        assert view["rivers"]["我"]["marked"] == ["西风"] and view["rivers"]["我"]["auto"] == []
         assert view["table_tiles"][0]["marked"] is True and view["table_tiles"][0]["zone"] == "我"
         assert view["turn"]["next_player"] == "下家" and view["turn"]["turn_certain"] is True
         # 标记和识别指的是同一张牌：只算一次
@@ -846,13 +851,13 @@ def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
         assert status == 400 and res["code"] == "duplicate"
 
         # 之后上桌的牌：不用再点，按逆时针轮转自动归到下家
-        rows = [det("西风", 100), det("北风", 700)]
+        rows = [det("西风", 100), det("北风", 700, origin_zone="下家")]
         feed(13.0, rows)
         feed(14.0, rows)
         _sync_auto_from_memory(rec)
         view = get(f"/api/glasses/{sid}?t=14.5")
-        assert view["rivers"]["下家"] == {"marked": [], "auto": ["北风"]}
-        assert view["rivers"]["我"] == {"marked": ["西风"], "auto": []}
+        assert view["rivers"]["下家"]["marked"] == [] and view["rivers"]["下家"]["auto"] == ["北风"]
+        assert view["rivers"]["我"]["marked"] == ["西风"] and view["rivers"]["我"]["auto"] == []
         assert view["pending"] == [] and view["turn"]["next_player"] == "对家"
         remaining = {c["tile"]: c["remaining"] for c in view["tile_counter"]}
         assert remaining["西风"] == 3 and remaining["北风"] == 3
@@ -866,7 +871,7 @@ def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
         assert status == 200, res
         assert res["view"]["records"] == []
         assert res["view"]["pending"] and res["view"]["pending"][0]["tile"] == "西风"
-        # 没有锚点时后面的牌也只是猜测，不进任何人的牌河
+        # 撤销唯一的轮转锚点后，北风的手来向与默认轮转冲突，不应硬记到任何人的牌河
         assert res["view"]["rivers"]["下家"]["auto"] == []
         assert {c["tile"]: c["remaining"] for c in res["view"]["tile_counter"]}["西风"] == 3
     finally:
@@ -901,8 +906,11 @@ def test_opening_chips_are_ignored_and_a_discard_mark_starts_the_count(tmp_path)
         with urllib.request.urlopen(base + path, timeout=10) as response:
             return json.loads(response.read().decode("utf-8"))
 
-    def det(tile, x):
-        return {"tile": tile, "conf": 0.9, "box": [x, 300.0, x + 80, 410.0], "zone": "对家"}
+    def det(tile, x, origin_zone=None):
+        row = {"tile": tile, "conf": 0.9, "box": [x, 300.0, x + 80, 410.0], "zone": "对家"}
+        if origin_zone:
+            row.update(origin_zone=origin_zone, origin_conf=0.95)
+        return row
 
     try:
         sid = server.create_glasses_session(
@@ -944,7 +952,7 @@ def test_opening_chips_are_ignored_and_a_discard_mark_starts_the_count(tmp_path)
         assert status == 200, res
         view = res["view"]
         assert view["turn"]["hand_seen"] is True
-        assert view["rivers"]["我"] == {"marked": ["西风"], "auto": []}
+        assert view["rivers"]["我"]["marked"] == ["西风"] and view["rivers"]["我"]["auto"] == []
         assert view["turn"]["next_player"] == "下家" and view["turn"]["turn_certain"] is True
         # 手牌识别不到时系统不替用户断定“桌上那两处是筹码”：它们进“待确认”，由用户点一下
         assert sorted(p["tile"] for p in view["pending"]) == ["1筒", "9筒"]
@@ -967,10 +975,10 @@ def test_opening_chips_are_ignored_and_a_discard_mark_starts_the_count(tmp_path)
         assert remaining["西风"] == 3 and remaining["9筒"] == 4 and remaining["1筒"] == 4
 
         # 之后的牌照常自动归属，不用再点
-        feed(26.0, chips + [det("西风", 900), det("北风", 1200)])
-        feed(27.0, chips + [det("西风", 900), det("北风", 1200)])
+        feed(26.0, chips + [det("西风", 900), det("北风", 1200, origin_zone="下家")])
+        feed(27.0, chips + [det("西风", 900), det("北风", 1200, origin_zone="下家")])
         view = get(f"/api/glasses/{sid}?t=27.5")
-        assert view["rivers"]["下家"] == {"marked": [], "auto": ["北风"]} and view["pending"] == []
+        assert view["rivers"]["下家"]["marked"] == [] and view["rivers"]["下家"]["auto"] == ["北风"] and view["pending"] == []
         assert view["state"]["discard_count"] == 2
     finally:
         server.stop()
