@@ -1125,6 +1125,10 @@ class TableMemory:
             # 碰撞重组：落点周围的牌归属拿不准。只有本家手牌减少（我打的，最可靠）才自动解除，
             # 否则一律标问号：不进任何人的牌河，不把后面的牌带成“确定”的轮转。
             if hand:
+                if tr.collision:
+                    # 碰撞解除：上游重新确定后，下游此前被牵连成待确认的牌要跟着重排回来，
+                    # 否则会出现“牌河里确定过的牌弹回 pending 且再也回不来”。
+                    self._need_reattribute = True
                 tr.collision = False
             else:
                 tr.zone = origin_zone if origin_ok else tr.det_zone
@@ -1561,6 +1565,21 @@ class TableMemory:
                 tr.decided = True
                 tr.zone_uncertain = False
                 tr.owner_unknown = False
+                tr.conflict = False
+                tr.zone_conf = 1.0
+                self._last_player = tr.zone
+                self._last_discard_id = tr.track_id
+                self._turn_certain = True
+                continue
+            if (
+                tr.decided and not tr.zone_uncertain and tr.zone in ZONES
+                and tr.zone_source == "hand" and tr.ev_hand
+            ):
+                # 已经确定、且有本家手牌减少证据（我打的）的牌是锚点：
+                # 归属来自手牌、不依赖上游轮转，上游短暂碰撞/待确认触发的整链重推不该把它拉回 pending
+                # （案例：牌河里已 confirmed 的“发财/我”，上游一张牌进碰撞区后被判 hand_conflict 弹回）。
+                # 保持结论并继续作为轮转锚点；用户确认/事件冻结的牌已在上面单独处理。
+                # 注意：手来向（origin）不算锚点——它与轮转冲突时本就应回待确认（origin_conflict）。
                 tr.conflict = False
                 tr.zone_conf = 1.0
                 self._last_player = tr.zone
