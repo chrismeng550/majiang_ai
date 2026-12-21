@@ -45,6 +45,7 @@ from typing import Any, Iterator, Mapping, Optional, Sequence
 import numpy as np
 
 from mahjong.label_calibration import calibrate as _calibrate_tile_label
+from mahjong.label_calibration import remap_trusted_det as _remap_trusted_det
 
 try:
     import cv2  # type: ignore
@@ -72,6 +73,8 @@ TABLE_CLS_STRONG = 0.80       # 覆盖高置信度检测标签所需的四方向
 TABLE_CLS_ROTATIONS = (0, 90, 180, 270)   # 桌面牌分类复核的四个方向
 TABLE_ROI = (0.27, 0.20, 0.80, 0.58)      # 桌面牌局部放大检测区域（画面比例 x1, y1, x2, y2）
 TABLE_NMS_IOU = 0.45          # 桌面牌去重 IoU 阈值
+TABLE_SAME_LABEL_IOU = 0.30   # 同牌名重复框的 IoU 阈值（不同牌名只按 TABLE_NMS_IOU 合并，避免把挤在一起的相邻牌并掉）
+HAND_BAND_OVERLAP = 0.20      # 手牌横带内与已识别手牌框的 IoU 低于此值 → 视为副露/漏检手牌，保留而不是按手牌丢弃
 TABLE_MAX_AREA_FRAC = 0.012   # 桌面牌检测框面积上限（占整幅画面）：一张牌不可能这么大，超出的是骰子盘/整段牌墙
 TABLE_FACE_MIN = 0.20         # 框内“连通的米白牌面”至少占多少比例：牌面必有大片浅色底，骰子盘/空桌垫/手没有
 CLS_INPUT_SIZE = 224
@@ -706,10 +709,13 @@ class GlassesVision:
                     debug_dets[det_i] = {"status": "hand", "reject_reason": "hand_zone"}
                 continue
             if _in_hand_band(d["box"], hand_band):
-                rejected["hand"] += 1
-                if debug:
-                    debug_dets[det_i] = {"status": "rejected", "reject_reason": "hand_band"}
-                continue
+                # 与已识别手牌框几乎不重叠的检测，多半是摆在手牌前的副露（碰/吃/杠）或漏检的手牌；
+                # 不能整条横带一刀切（实测 f0302/f0303 的碰 2万×3、3/4/5条 都被 hand_band 丢掉了）。
+                if _hand_band_overlap(d["box"], hand_rows) >= HAND_BAND_OVERLAP:
+                    rejected["hand"] += 1
+                    if debug:
+                        debug_dets[det_i] = {"status": "rejected", "reject_reason": "hand_band"}
+                    continue
             if float(d["conf"]) < TABLE_MIN_CONF:
                 if debug:
                     debug_dets[det_i] = {"status": "rejected", "reject_reason": "low_conf"}
@@ -748,7 +754,11 @@ class GlassesVision:
                 "det_tile": str(d["tile"]),
                 "roi": bool(d.get("_roi")),
             })
-        table_rows = _dedupe_rows(table_rows, TABLE_NMS_IOU)
+        # 桌面牌挤在一起（斜视角）时，旧规则里的“中心落在对方框内”会把相邻牌当重复框丢掉
+        # （实测 59 帧里 24 条标注因此变成漏检）；生产改只用 IoU + 同牌名 IoU 去重。
+        table_rows = _dedupe_rows(
+            table_rows, TABLE_NMS_IOU, same_iou=TABLE_SAME_LABEL_IOU, geometric=False,
+        )
         if not fast or debug:
             if known_boxes and not debug:
                 known = [list(b[:4]) for b in known_boxes if b is not None and len(b) >= 4]
@@ -979,13 +989,24 @@ class GlassesVision:
                 if debug:
                     continue
                 accept = votes >= len(chunk) and best_conf >= TABLE_CLS_STRONG
+                if not accept:
+                    # 可信检测标签保留；但做配置驱动的定向混淆校正（默认规则：南风 + 分类器弱支持 → 西风）
+                    det_tile0 = str(row.get("det_tile") or row.get("tile") or "")
+                    new_tile, new_conf = _remap_trusted_det(
+                        det_tile0, det_conf, top_tile, votes, best_conf,
+                    )
+                    if new_tile != str(row.get("tile") or ""):
+                        row["tile"] = new_tile
+                        row["conf"] = round(float(new_conf), 3)
+                        row["cls_source"] = "det_remap"
+                    continue
             else:
                 accept = (
                     (votes >= 3 and best_conf >= TABLE_CLS_MIN)
                     or (votes >= 2 and best_conf >= TABLE_CLS_ACCEPT)
                 )
-            if not accept:
-                continue
+                if not accept:
+                    continue
             # P2：桌面牌牌名的可配置后处理校准（纯函数，enabled=false 时直通；手牌流程不调用）
             if best_probs is not None:
                 cal_tile, cal_conf = _calibrate_tile_label(top_tile, best_conf, best_probs, _TILE_CLASSES)
@@ -1048,6 +1069,17 @@ def _in_hand_band(box: Sequence[float], band: Optional[tuple[float, float, float
     return overlap >= 0.5 * height and left <= cx <= right
 
 
+def _hand_band_overlap(box: Sequence[float], hand_rows: Sequence[Mapping[str, Any]]) -> float:
+    """检测框与已识别手牌框的最大 IoU；用来区分“重复的手牌框”和“副露/漏检手牌”。"""
+    best = 0.0
+    for h in hand_rows or ():
+        hb = h.get("box") if isinstance(h, Mapping) else None
+        if not hb or len(hb) < 4:
+            continue
+        best = max(best, _iou(box, hb))
+    return best
+
+
 def _box_in_known(box: Sequence[float], known: Sequence[Sequence[float]]) -> bool:
     """检测框中心是否落在任一已知（已锁定）牌框内（略外扩）——同一张牌的重复检测。"""
     if not known:
@@ -1077,15 +1109,19 @@ def _nms_rows(rows: Sequence[dict[str, Any]], iou_thr: float) -> list[dict[str, 
 
 def _dedupe_rows(
     rows: Sequence[dict[str, Any]], iou_thr: float = 0.35, center_ratio: float = 0.60,
-    same_label_ratio: float = 0.40,
+    same_label_ratio: float = 0.40, same_iou: float = 0.0, geometric: bool = True,
 ) -> list[dict[str, Any]]:
     """去掉指向同一张牌的重复检测框（保留置信度更高的）。
 
     桌面牌是斜着摆的，同一个牌面常被检出 2~3 个不同角度/大小的框：它们的 IoU 可能不高，
-    但中心几乎重合（实测同一张牌两个框中心只差 10~60px）。这里同时按 IoU、
-    “中心落在对方框内（按较小边长比例）”、“一个框的中心落在另一个框里（外扩 8%）
+    但中心几乎重合（实测同一张牌两个框中心只差 10~60px）。默认（``geometric=True``）同时按
+    IoU、“中心落在对方框内（按较小边长比例）”、“一个框的中心落在另一个框里（外扩 8%）
     且两框面积相差不超过 1.8 倍”，以及“同牌名且中心极近（≤0.4 倍最大边长）”去重，
-    解决一张牌叠好几个框、以及牌挤在一起时同一个牌面被两个错位框各认一次的问题。
+    解决一张牌叠好几个框的问题。
+
+    ``geometric=False`` 是桌面牌生产口径：只按 ``IoU > iou_thr`` 合并，另外同牌名且
+    ``IoU > same_iou`` 也算重复。几何包含规则在牌挤在一起时会把相邻的不同牌当重复框删掉
+    （实测 59 帧丢 24 条标注），生产不用；默认值保持旧行为，兼容既有测试/调用。
     """
     kept: list[dict[str, Any]] = []
     for row in sorted(rows, key=lambda r: -float(r.get("conf") or 0.0)):
@@ -1093,9 +1129,16 @@ def _dedupe_rows(
         dup = False
         for k in kept:
             kb = k["box"]
-            if _iou(box, kb) > iou_thr:
+            iou = _iou(box, kb)
+            if iou > iou_thr:
                 dup = True
                 break
+            tile_a, tile_b = str(row.get("tile") or ""), str(k.get("tile") or "")
+            if not geometric:
+                if same_iou > 0.0 and tile_a and tile_a == tile_b and iou > same_iou:
+                    dup = True
+                    break
+                continue
             ax, ay = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
             bx, by = (kb[0] + kb[2]) / 2.0, (kb[1] + kb[3]) / 2.0
             aw, ah = max(1.0, box[2] - box[0]), max(1.0, box[3] - box[1])
@@ -1104,7 +1147,6 @@ def _dedupe_rows(
                     and abs(ay - by) <= center_ratio * min(ah, bh)):
                 dup = True
                 break
-            tile_a, tile_b = str(row.get("tile") or ""), str(k.get("tile") or "")
             if (tile_a and tile_a == tile_b
                     and abs(ax - bx) <= same_label_ratio * max(aw, ah, bw, bh)
                     and abs(ay - by) <= same_label_ratio * max(aw, ah, bw, bh)):

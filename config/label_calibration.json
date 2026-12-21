@@ -1,6 +1,6 @@
 {
   "enabled": false,
-  "note": "P2 桌面牌类先验校准。离线实验（outputs/calib/report.md）显示纯后处理只能从 57.1% 提到 57.5%（S3），天花板低；默认关闭，需显式开启才生效。手牌流程不受影响。",
+  "note": "P2 桌面牌类先验校准。bias（logit 偏置）默认关闭（离线只 +1 条）；det_remap 为 2026-12-21 新增的定向混淆校正（可信检测南风 + 分类器弱支持 → 西风），离线 294 条标注上单帧 +13 条；可在 det_remap.enabled=false 一键关闭。手牌流程不受影响。",
   "strategy": "logit_bias",
   "bias": {
     "南风": -0.5,
@@ -8,5 +8,22 @@
     "3筒": -0.4,
     "8筒": -0.25
   },
-  "min_confidence": 0.30
+  "min_confidence": 0.3,
+  "det_remap": {
+    "enabled": true,
+    "rules": [
+      {
+        "from": "南风",
+        "to": "西风",
+        "min_det_conf": 0.65,
+        "keep_if": {
+          "tile": "南风",
+          "min_votes": 2,
+          "min_conf": 0.55,
+          "single_vote_conf": 0.85
+        },
+        "evidence": "trusted det=南风 rows: 真值西风14 / 南风3 / 北风1；真南风均满足 keep_if"
+      }
+    ]
+  }
 }

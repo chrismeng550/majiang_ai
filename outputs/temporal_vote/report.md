@@ -1,8 +1,8 @@
 # 跨帧牌名投票评测（Top1）
 
-- 数据：`outputs/eval_bench/labels.jsonl`（294 条 / 59 帧）+ `outputs/eval_bench/dump/labeled_off-500_-250_0_250_500.jsonl`（59 帧 × 5 偏移）
-- 评分：`outputs/eval_bench/score.py` 口径（同帧 45px 最近邻；分母 294 条已知真值；锚点=offset 0 能配对的 245 条，matched=245 / missed=49 与 V0 相同）
-- 复算：`.venv/Scripts/python.exe -X utf8 scripts/eval_temporal_vote.py`（只读共享数据，只写 `outputs/temporal_vote/`）
+- 数据：`outputs/eval_bench/labels.jsonl`（294 条 / 59 帧）+ `outputs\eval_bench\dump\labeled_off-500_-250_0_250_500.jsonl`（59 帧 × 5 偏移）
+- 评分：`outputs/eval_bench/score.py` 口径（同帧 45px 最近邻；分母 294 条已知真值；锚点=offset 0 能配对的 245 条，matched=245 / missed=49）
+- 复算：`.venv/Scripts/python.exe -X utf8 scripts/eval_temporal_vote.py --dump outputs\eval_bench\dump\labeled_off-500_-250_0_250_500.jsonl --out-dir outputs\temporal_vote`（只读 dump，只写 out-dir）
 - 昨天基线：`preds_baseline_labeled.jsonl` 167/294 = **56.8%**
 
 ## 各口径 Top1
@@ -17,7 +17,7 @@
 
 来源：`summary.csv`、`preds_v0.jsonl`、`preds_final.jsonl`、`changes.csv`。
 
-**结论**：接入跨帧牌名投票后，生产口径 Top1 = **184/294 = 62.6%**，相对当前单帧（175/294=59.5%）**+9 条**，相对昨天 56.8% 基线 **+17 条 / +5.8 pp**；变对 13 条、变错 4 条（明细 `changes.csv`）。达到“今天 ≥62%”目标。
+**结论**：接入跨帧牌名投票后，生产口径 Top1 = **184/294 = 62.6%**，相对当前单帧（175/294=59.5%）**+9 条**，相对昨天 56.8% 基线 **+17 条 / +5.8 pp**；变对 13 条、变错 4 条（明细 `changes.csv`）。
 
 ## 分层（接入后 vs 单帧）
 

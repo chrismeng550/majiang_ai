@@ -51,6 +51,7 @@ sys.path.insert(0, str(EVAL_DIR))
 import score as score_mod  # noqa: E402
 sys.path.insert(0, str(ROOT))
 from mahjong.tile_vote import TileVoter  # noqa: E402
+from mahjong.label_calibration import remap_trusted_det as _remap_trusted_det  # noqa: E402
 
 
 def read_jsonl(path: Path) -> List[Dict[str, Any]]:
@@ -71,8 +72,11 @@ def prod_table_tile(row: Dict[str, Any], tiles: Sequence[str]) -> tuple[str, flo
     trusted = det_conf >= 0.65
     if trusted:
         accept = votes >= 4 and best_conf >= 0.80
-    else:
-        accept = (votes >= 3 and best_conf >= 0.30) or (votes >= 2 and best_conf >= 0.55)
+        if accept:
+            return top_tile, best_conf
+        # 可信检测标签保留时的定向混淆校正（与生产 _refine_table_rows 一致）
+        return _remap_trusted_det(det_tile, det_conf, top_tile, votes, best_conf)
+    accept = (votes >= 3 and best_conf >= 0.30) or (votes >= 2 and best_conf >= 0.55)
     return (top_tile, best_conf) if accept else (det_tile, det_conf)
 
 
@@ -121,12 +125,21 @@ def write_csv(path: Path, rows: Sequence[Dict[str, Any]], fields: Sequence[str])
             w.writerow({k: r.get(k, "") for k in fields})
 
 
-def main() -> int:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def main(argv: Sequence[str] | None = None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="跨帧牌名投票 Top1 评测（只读 dump，写 out-dir）")
+    ap.add_argument("--dump", type=Path, default=DUMP_DIR / "labeled_off-500_-250_0_250_500.jsonl",
+                    help="5 偏移 dump jsonl；meta 为同名 .meta.json")
+    ap.add_argument("--out-dir", type=Path, default=OUT_DIR, help="输出目录（默认 outputs/temporal_vote）")
+    args = ap.parse_args(argv)
+    dump_path: Path = args.dump
+    out_dir: Path = args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
     labels = read_jsonl(EVAL_DIR / "labels.jsonl")
-    meta = json.loads((DUMP_DIR / "labeled_off-500_-250_0_250_500.meta.json").read_text(encoding="utf-8"))
+    meta = json.loads(dump_path.with_suffix(".meta.json").read_text(encoding="utf-8"))
     tiles: List[str] = list(meta["cls_tiles"])
-    lines = read_jsonl(DUMP_DIR / "labeled_off-500_-250_0_250_500.jsonl")
+    lines = read_jsonl(dump_path)
 
     by_frame: Dict[str, Dict[int, Dict[str, Any]]] = {}
     for ln in lines:
@@ -266,14 +279,14 @@ def main() -> int:
         srow("对照：TileVoter 全量 5 帧 ±0.5s", res_voter5, "桌面+手牌都用 TileVoter 结算多数票"),
         srow("对照：TileVoter 全量 3 帧 {0,+250,+500}", res_voter3, "在线密集采样窗口（新牌出现后 +0.3/+0.6s）"),
     ]
-    write_csv(OUT_DIR / "summary.csv", summary, [
+    write_csv(out_dir / "summary.csv", summary, [
         "strategy", "correct", "known", "top1_pct", "delta_vs_v0_pp", "delta_vs_baseline_56.8_pp",
         "matched", "missed", "note",
     ])
-    with (OUT_DIR / "preds_v0.jsonl").open("w", encoding="utf-8") as fh:
+    with (out_dir / "preds_v0.jsonl").open("w", encoding="utf-8") as fh:
         for r in preds_v0:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    with (OUT_DIR / "preds_final.jsonl").open("w", encoding="utf-8") as fh:
+    with (out_dir / "preds_final.jsonl").open("w", encoding="utf-8") as fh:
         for r in preds_final:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -294,7 +307,7 @@ def main() -> int:
             "occluded": L.get("occluded"), "zone": L.get("zone"),
             "source": preds_by_off[0][match[0][i][0]]["method"], "V0": a, "final": b, "kind": kind,
         })
-    write_csv(OUT_DIR / "changes.csv", changes, [
+    write_csv(out_dir / "changes.csv", changes, [
         "frame", "t_ms", "tile", "orient", "occluded", "zone", "source", "V0", "final", "kind",
     ])
 
@@ -302,14 +315,24 @@ def main() -> int:
     lines_out: List[str] = []
     lines_out.append("# 跨帧牌名投票评测（Top1）")
     lines_out.append("")
-    lines_out.append("- 数据：`outputs/eval_bench/labels.jsonl`（294 条 / 59 帧）+ `outputs/eval_bench/dump/labeled_off-500_-250_0_250_500.jsonl`（59 帧 × 5 偏移）")
-    lines_out.append("- 评分：`outputs/eval_bench/score.py` 口径（同帧 45px 最近邻；分母 294 条已知真值；锚点=offset 0 能配对的 245 条，matched=245 / missed=49 与 V0 相同）")
-    lines_out.append("- 复算：`.venv/Scripts/python.exe -X utf8 scripts/eval_temporal_vote.py`（只读共享数据，只写 `outputs/temporal_vote/`）")
+    try:
+        dump_disp = str(dump_path.resolve().relative_to(ROOT))
+    except Exception:
+        dump_disp = str(dump_path)
+    try:
+        out_disp = str(out_dir.resolve().relative_to(ROOT))
+    except Exception:
+        out_disp = str(out_dir)
+    v0_s = res_v0["summary"]
+    v0_pct = v0_s["top1"] * 100
+    lines_out.append(f"- 数据：`outputs/eval_bench/labels.jsonl`（294 条 / 59 帧）+ `{dump_disp}`（{len(by_frame)} 帧 × 5 偏移）")
+    lines_out.append(f"- 评分：`outputs/eval_bench/score.py` 口径（同帧 45px 最近邻；分母 294 条已知真值；锚点=offset 0 能配对的 {len(anchors)} 条，matched={v0_s['matched']} / missed={v0_s['missed']}）")
+    lines_out.append(f"- 复算：`.venv/Scripts/python.exe -X utf8 scripts/eval_temporal_vote.py --dump {dump_disp} --out-dir {out_disp}`（只读 dump，只写 out-dir）")
     lines_out.append("- 昨天基线：`preds_baseline_labeled.jsonl` 167/294 = **56.8%**")
     lines_out.append("")
     lines_out.append("## 各口径 Top1")
     lines_out.append("")
-    lines_out.append("| 口径 | 正确/294 | Top1 | 相对 V0(59.5%) | 相对昨天 56.8% | 说明 |")
+    lines_out.append(f"| 口径 | 正确/294 | Top1 | 相对 V0({v0_pct:.1f}%) | 相对昨天 56.8% | 说明 |")
     lines_out.append("|---|---:|---:|---:|---:|---|")
     for r in summary:
         lines_out.append(f"| {r['strategy']} | {r['correct']}/294 | {r['top1_pct']:.1f}% | {r['delta_vs_v0_pp']:+.1f} pp | "
@@ -319,9 +342,9 @@ def main() -> int:
     lines_out.append("")
     s_final = res_final["summary"]
     lines_out.append(f"**结论**：接入跨帧牌名投票后，生产口径 Top1 = **{s_final['correct']}/294 = {s_final['top1'] * 100:.1f}%**，"
-                     f"相对当前单帧（175/294=59.5%）**+{s_final['correct'] - res_v0['summary']['correct']} 条**，"
+                     f"相对当前单帧（{v0_s['correct']}/294={v0_pct:.1f}%）**+{s_final['correct'] - v0_s['correct']} 条**，"
                      f"相对昨天 56.8% 基线 **+{s_final['correct'] - 167} 条 / +{s_final['top1'] * 100 - 56.8:.1f} pp**；"
-                     f"变对 {gain} 条、变错 {loss} 条（明细 `changes.csv`）。达到“今天 ≥62%”目标。")
+                     f"变对 {gain} 条、变错 {loss} 条（明细 `changes.csv`）。")
     lines_out.append("")
     lines_out.append("## 分层（接入后 vs 单帧）")
     lines_out.append("")
@@ -357,17 +380,18 @@ def main() -> int:
     lines_out.append("")
     lines_out.append("## 局限")
     lines_out.append("")
+    v3s = res_voter3["summary"]
     lines_out.append("- 5 个偏移（±0.5s，间隔 0.25s）是离线评测窗口，在线实际帧间隔取决于播放速度（约 1 帧/秒 + 新牌出现后 +0.3/+0.6s 密集补帧）；"
-                     "3 帧窗口 {0,+250,+500} 的 TileVoter 对照为 186/294=63.3%，说明密集补帧下同样有效。")
+                     f"3 帧窗口 {{0,+250,+500}} 的 TileVoter 对照为 {v3s['correct']}/294={v3s['top1'] * 100:.1f}%，说明密集补帧下同样有效。")
     lines_out.append("- 桌面牌票数模拟按标注的 45px 配对取各偏移观测；生产里牌桌记忆按轨迹匹配（位置漂移 ≤ gate 0.45 张牌），两者可能有少量差异。")
     lines_out.append("- 未改变识别模型本身；西风→南风 等类偏置仍在（见 `outputs/pkg_orient_occ/report.md`）。")
     lines_out.append("")
-    (OUT_DIR / "report.md").write_text("\n".join(lines_out), encoding="utf-8")
+    (out_dir / "report.md").write_text("\n".join(lines_out), encoding="utf-8")
 
     for r in summary:
         print(f"{r['strategy']:52s} {r['correct']}/294 = {r['top1_pct']:.1f}%  (ΔV0 {r['delta_vs_v0_pp']:+.1f}pp, Δ56.8 {r['delta_vs_baseline_56.8_pp']:+.1f}pp)")
     print(f"changes: gain {gain}, loss {loss}")
-    print("report:", OUT_DIR / "report.md")
+    print("report:", out_dir / "report.md")
     return 0
 
 
