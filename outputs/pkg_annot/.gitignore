@@ -1,2 +1,4 @@
 # 可复算的大体积 dump（preannotate.py 头注释有重算命令）
 dump_unlabeled.jsonl
+# 复核批次里的帧副本（由 build_review_batches.py 从 eval_bench/frames 重新拷贝）
+review/*/frames/
