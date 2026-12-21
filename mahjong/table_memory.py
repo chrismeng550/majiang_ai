@@ -2063,6 +2063,23 @@ class TableMemory:
         tr.co_streak = 0
         tr.pending_box, tr.pending_streak, tr.pending_votes = None, 0, {}
 
+    def _landing_occupied(self, box: Sequence[float], subject_id: int) -> bool:
+        """长跳落点上是否已经有另一条活轨迹（非本轨迹、非隐藏/开局/已拿走/已移除）。
+
+        落点已有主时，这次“身份转移”会顶掉落点真牌的轨迹、让旧轨迹占用真牌位置（案例24：
+        北风从 742 长跳到 1036，落点画面里本就有另一张活的北风）。这种情况宁可不转移，
+        把这个检测交回主关联去匹配落点上的真牌。
+        """
+        for other in self._tracks.values():
+            if other.track_id == subject_id or not other.live:
+                continue
+            if other.hidden or other.predeal or other.claimed or other.removed:
+                continue
+            ref = other.settled_box if (other.settled and other.settled_box) else other.box
+            if tile_distance(box, ref) <= self.gate:
+                return True
+        return False
+
     def _pair_transfers(
         self,
         t: float,
@@ -2103,6 +2120,7 @@ class TableMemory:
             return True
 
         cand: list[tuple[float, int, int]] = []
+        release_map: dict[tuple[int, int], str] = {}   # (检测序号, 轨迹 id) → 近距异牌名释放时采纳的新牌名
         for i in free:
             if not _isolated(i):
                 continue
@@ -2116,18 +2134,29 @@ class TableMemory:
                 dist = tile_distance(box, ref)
                 if dist <= max(self.gate, self.handover_dist):
                     continue   # 门限内由主关联匹配；0.45~0.9 张牌的小幅换框交给 handover 逻辑
-                # 串牌守卫：非保护轨迹（非用户确认/非标记绑定/未写事件）的长距离“身份转移”，
-                # 只在新检测牌名高置信一致时允许；牌名不一致（西风轨迹落到红中上）视为串牌，不继承旧身份。
-                # 推牌的真实位移通常 ≤1.5 张牌；本视频 5 起串牌里 3 起（74.235/74.710/74.960）位移 1.8~2.6 张牌。
+                # 串牌守卫：非保护轨迹（非用户确认/非标记绑定/未写事件）的距离转移分两类处理。
+                # 推牌的真实位移通常 ≤1.5 张牌；本视频 5 起串牌里 3 起位移 1.8~2.6 张牌。
                 protected = bool(tr.user_fixed or tr.mark_key is not None or tr.event_frozen)
                 if dist > self.jump_guard_dist and not protected:
+                    # 类(a) 长跳：原来只要求同牌名高置信一致就放行，导致旧轨迹占用落点真牌的位置
+                    # （案例24：北风 2.6 张牌跳到另一张活北风上，把真牌轨迹顶掉）。现在即便同牌名高置信，
+                    # 也要检查落点是否已有别的活轨迹；有主则不转移，把这个检测交回主关联去匹配真牌。
                     same_label = bool(
                         d_tile and tr.label and d_tile == tr.label
                         and d_conf >= self.jump_guard_label_conf
                     )
-                    if not same_label:
+                    if not same_label or self._landing_occupied(box, tr.track_id):
                         self.jump_guard_skips += 1
                         continue
+                elif dist > max(self.gate, self.handover_dist) and not protected:
+                    # 类(b) 近距（0.9~1.6 张牌）异牌名高置信：旧牌名应尽快释放、按新证据重识别
+                    # （案例12：北风 1.33 张牌到发财牌位，检测标签=发财高置信，却一直继承“北风”到 69.268）。
+                    # 位置照常跟过去，但不再继承旧牌名：进 reid 复核、首票新牌名、归属先不推进轮转。
+                    if (
+                        d_tile and tr.label and d_tile != tr.label
+                        and d_conf >= self.jump_guard_label_conf
+                    ):
+                        release_map[(i, tr.track_id)] = d_tile
                 # 运动方向连续性：旧轨迹消失前有速度时，位移方向应大体一致；明显相反视为相反证据
                 vx, vy = getattr(tr, "vel", (0.0, 0.0))
                 speed = math.hypot(vx, vy)
@@ -2198,16 +2227,23 @@ class TableMemory:
             matched.add(tid)
             with contextlib.suppress(Exception):
                 dets[i]["assoc_score"] = round(-float(items[0][0]), 3)   # 诊断：关联分（越大越可信）
-            self._transfer(tr, dets[i], t, matched)
+            # 类(b) 近距异牌名：位置照常转移，但旧牌名不继承，进 reid 复核（首票为新牌名）
+            self._transfer(tr, dets[i], t, matched, release_label=release_map.get((i, tid)))
             consumed.add(i)
             moved_map[i] = tid
         return consumed, moved_map
 
     def _transfer(
-        self, tr: TileTrack, det: Mapping[str, Any], t: float, matched_ids: Optional[set[int]] = None
+        self, tr: TileTrack, det: Mapping[str, Any], t: float, matched_ids: Optional[set[int]] = None,
+        release_label: Optional[str] = None,
     ) -> None:
         """同一张牌被推走：位置由第 4 步的 ``_observe`` 跟到新框；seq / 牌名 / 归属 / 用户标记全部保留，
-        不新增牌河条目（本帧这个检测会作为该轨迹的匹配，不再新建轨迹）。"""
+        不新增牌河条目（本帧这个检测会作为该轨迹的匹配，不再新建轨迹）。
+
+        ``release_label`` 非空时（类(b) 近距异牌名高置信）：旧牌名立即释放进 reid 复核，
+        归属暂不推进轮转（``zone_uncertain=True``），由后续帧一致证据按 ``_maybe_reid`` 采纳新牌名。
+        用户确认 / 标记绑定 / 事件冻结的轨迹不会走到这里（调用方已排除）。
+        """
         ref = tr.settled_box if (tr.settled and tr.settled_box) else tr.box
         dist = tile_distance(det["box"], ref)
         tr.moved = True
@@ -2223,6 +2259,14 @@ class TableMemory:
         tr.reid_votes = {}
         tr.reid_hits = 0
         tr.reid_stable = 0
+        if release_label:
+            # 旧牌名不当场改写（保证据门槛），但启动复核：新牌名第一票，归属先挂起
+            tr.reid_active = True
+            tr.reid_votes = {release_label: float(det.get("conf") or 0.0) * self._weight}
+            tr.reid_hits = 1
+            tr.zone_uncertain = True
+            tr.owner_unknown = True
+            self.last_change = True
         tr.settled = False
         tr.settled_box = None
         tr.move_streak = 0
