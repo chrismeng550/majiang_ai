@@ -507,8 +507,9 @@ def build_glasses_view(
     auto_hand_rows = list(auto.get("hand") or []) if auto_available else []
     auto_table_all = [r for r in (auto.get("table") or []) if isinstance(r, Mapping)] if auto_available else []
     auto_melds = [dict(m) for m in (auto.get("melds") or []) if isinstance(m, Mapping)] if auto_available else []
-    # 副露牌（吃/碰/杠）不是打出的牌；被吃碰拿走的弃牌也不再算牌河
-    auto_table = [r for r in auto_table_all if not r.get("meld") and not r.get("claimed")]
+    # 被吃碰拿走的弃牌不再显示；副露牌（吃/碰/杠）保留在 table_tiles 里（带 meld=True），
+    # 这样学习模式/桌面框仍能看到它们，但下面算牌河/待确认时会排除，不当成打出的牌。
+    auto_table = [r for r in auto_table_all if not r.get("claimed")]
     turn = auto.get("turn") if isinstance(auto.get("turn"), Mapping) else {}
     region = auto.get("region") if isinstance(auto.get("region"), Mapping) else None
     hand_locked = bool(auto.get("hand_locked")) if auto_available else False
@@ -526,7 +527,7 @@ def build_glasses_view(
     # 已被标记覆盖的桌面牌（``marked``）不重复计：标记和识别指的是同一张物理牌。
     # 开局阶段（``predeal``：还没识别到手牌时刚冒出来的检测）先不当牌。
     spec = get_tile_spec(rules)
-    auto_unmarked = [r for r in auto_table if not r.get("marked") and not r.get("predeal")]
+    auto_unmarked = [r for r in auto_table if not r.get("meld") and not r.get("marked") and not r.get("predeal")]
     extra_visible = [str(r.get("tile")) for r in auto_unmarked if str(r.get("tile") or "") in spec.copies]
     # 副露牌也是桌面上可见的牌，计入“未见牌”扣除（不是打出的牌，不进牌河）
     for meld in auto_melds:

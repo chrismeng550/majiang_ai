@@ -383,6 +383,44 @@ def _boxes_near(a: Any, b: Any) -> bool:
     return abs(acx - bcx) <= 0.65 * max(aw, bw) and abs(acy - bcy) <= 0.65 * max(ah, bh)
 
 
+def _collapse_overlapping_table_rows(rows: Any) -> Any:
+    """合并几乎完全重叠的桌面检测行（同一张牌被检出两个框，标签可能不同）。
+
+    评测里多出来的重复行不影响最近邻配对，但实机牌桌记忆会把它们当成两条轨迹 → 碰撞/待确认，
+    HUD 的框也会叠在一起。这里只在交集占较小框面积 > 85% 时合并（保留置信度高的一行）；
+    相邻牌在斜视角下的重叠通常远低于这个比例（实测约 0.25~0.45），不会被并掉。
+    用户已纠正/已固定的行不参与合并。
+    """
+    if not isinstance(rows, list) or len(rows) < 2:
+        return rows
+    ordered = sorted(range(len(rows)), key=lambda i: -float((rows[i] or {}).get("conf") or 0.0))
+    kept: list[int] = []
+    kept_boxes: list[tuple[list[float], float, bool]] = []
+    for i in ordered:
+        row = rows[i] or {}
+        box = row.get("box")
+        fixed = bool(row.get("user_fixed") or row.get("corrected") or row.get("marked"))
+        dup = False
+        if box and len(box) >= 4 and not fixed:
+            a1 = max(1.0, (float(box[2]) - float(box[0])) * (float(box[3]) - float(box[1])))
+            for kb, a2, kfixed in kept_boxes:
+                if kfixed:
+                    continue
+                ix1, iy1 = max(float(box[0]), kb[0]), max(float(box[1]), kb[1])
+                ix2, iy2 = min(float(box[2]), kb[2]), min(float(box[3]), kb[3])
+                inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+                if inter / min(a1, a2) > 0.85:
+                    dup = True
+                    break
+        if dup:
+            continue
+        kept.append(i)
+        if box and len(box) >= 4:
+            kept_boxes.append(([float(v) for v in box[:4]],
+                               max(1.0, (float(box[2]) - float(box[0])) * (float(box[3]) - float(box[1]))), fixed))
+    return [rows[i] for i in kept]
+
+
 def _manual_hand_active(record: "LiveSessionRecord", t: float) -> bool:
     """用户手动纠正的手牌在当前时刻是否生效（只作用于保存时刻附近，不锁死整段视频）。
 
@@ -1198,6 +1236,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 res, frame, record.video_path, rules, learner=ann_learner,
                 collision_boxes=coll_boxes,
             )
+
+        # 2.5) 合并几乎完全重叠的重复框（同一张牌两个检测框），避免实机牌桌记忆把它们当两条轨迹碰撞
+        with contextlib.suppress(Exception):
+            if isinstance(res.get("table"), list):
+                res["table"] = _collapse_overlapping_table_rows(res["table"])
 
         # 3) 区域提示：把固定画面比例的区域猜测换成锁定的牌桌区域
         if region_lock is not None:

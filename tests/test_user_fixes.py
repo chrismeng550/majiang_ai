@@ -106,8 +106,11 @@ def test_diag_panel_is_not_closed_by_polling_render():
     assert "if (on && !was) diagPanelOpen = true" in body
     # 自动识别的副露要在牌河区域显示出来，而不是只写在分析提示里
     assert "autoMeldChip" in html and "自动副露" in html
-    # 学习模式下记牌器/侧栏不拦截点击，否则盖住左侧手牌框导致“点框没反应”
-    assert "body.learn-mode #counter-panel, body.learn-mode #hud-panel{pointer-events:none}" in html
+    # 学习模式只让左下角记牌器不拦截点击；眼镜提示面板必须保持可点/可拖/可拉伸
+    assert "body.learn-mode #counter-panel{pointer-events:none;opacity:.42}" in html
+    assert "body.learn-mode #hud-panel{pointer-events:none}" not in html
+    assert "body.learn-mode #hud-panel{pointer-events:auto}" in html
+    assert "learn-hand-toggle" in html
 
 
 def test_learn_card_sends_uncertain_zone_as_empty_prev_zone():

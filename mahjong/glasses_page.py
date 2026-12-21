@@ -246,9 +246,11 @@ button,select,input{font-family:inherit}
 .recog-box.hand .lbl{background:var(--accent2);color:#3b2600}
 .recog-box.corrected .lbl{background:var(--ok);color:#04231f}
 .recog-box .lbl small{font-weight:500;opacity:.8}
-.learn-tip{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:16;pointer-events:none;
+.learn-tip{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:16;pointer-events:auto;
   background:rgba(5,10,20,.88);border:1px solid var(--accent);border-radius:8px;padding:5px 12px;
-  font-size:12px;color:#d7f9f1;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+  font-size:12px;color:#d7f9f1;box-shadow:0 4px 18px rgba(0,0,0,.4);white-space:nowrap}
+.learn-tip label{display:inline-flex;align-items:center;gap:4px;margin-left:10px;cursor:pointer;font-size:11px;color:#bae6fd}
+.learn-tip input{vertical-align:middle}
 .learn-tip.hidden{display:none}
 .learn-card{position:fixed;z-index:60;width:250px;background:var(--panel-solid);border:1px solid var(--accent);
   border-radius:10px;padding:10px 12px;box-shadow:0 12px 40px rgba(0,0,0,.6);font-size:12px}
@@ -263,10 +265,12 @@ button,select,input{font-family:inherit}
 /* 学习模式拖拽画框（框住模型漏掉/框错的牌） */
 #draw-layer{position:absolute;inset:0;pointer-events:none;z-index:13}
 body.learn-mode #draw-layer{pointer-events:auto;cursor:crosshair}
-/* 学习模式：记牌器/眼镜提示面板不拦截点击（记牌器实际渲染宽度会超出 210px，盖住左侧手牌框），
-   否则点被盖住的手牌/桌面牌识别框没有任何反应 */
-body.learn-mode #counter-panel, body.learn-mode #hud-panel{pointer-events:none}
-body.learn-mode #counter-panel{opacity:.42}
+/* 学习模式：只让左下角记牌器不拦截点击（它实际渲染宽度会超出 210px，盖住左侧手牌框）；
+   眼镜提示面板必须保持可点击/可拖动/可拉伸，否则学习模式下用户点不了面板。 */
+body.learn-mode #counter-panel{pointer-events:none;opacity:.42}
+body.learn-mode #hud-panel{pointer-events:auto}
+body.learn-mode .recog-box.hand{opacity:.32}
+body.learn-mode .recog-box.hand:hover{opacity:1}
 .draw-rect{position:absolute;border:2px dashed #fbbf24;background:rgba(251,191,36,.12);pointer-events:none;border-radius:3px}
 .recog-box.learned{border-color:#a78bfa;background:rgba(167,139,250,.14)}
 .recog-box.learned .lbl{background:#a78bfa;color:#1e1b4b}
@@ -555,7 +559,9 @@ body.clean .hud-bottom{left:16px;right:16px}
   <button type="button" id="diag-panel-toggle" title="显示/隐藏诊断详情">诊断面板</button>
   <div id="player-rivers" class="player-rivers"></div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-  <div class="learn-tip hidden" id="learn-tip">学习模式：拖拽画框标注漏掉/框错的牌，点识别框可纠正</div>
+  <div class="learn-tip hidden" id="learn-tip">学习模式：拖拽画框标注漏掉/框错的牌，点框可纠正
+    <label title="默认隐藏手牌框，优先显示公共区域（桌面/牌河）的牌"><input type="checkbox" id="learn-hand-toggle"> 显示手牌框</label>
+  </div>
   <div class="hud-layer" id="hud-layer">
     <aside class="panel" id="counter-panel">
       <div class="panel-title">记牌器 <span id="counter-sub">剩余张数 = 总张数 − 已见牌</span></div>
@@ -815,6 +821,7 @@ body.clean .hud-bottom{left:16px;right:16px}
   var pollAgain = false;
   // 学习模式：识别到牌自动暂停 + 点击识别框直接纠正（写入学习库）
   var learnMode = false, learnPauseT = null, learnCardSel = null, learnLock = false;
+  var showHandBoxes = false;   // 学习模式默认只画桌面/公共区域的框；手牌已锁定时不再用 13 个框喧宾夺主
   // 识别诊断模式：叠加层显示 det_id/track_id/Top3/状态/归属问号/事件编号，点击看完整诊断
   var diagMode = false, diagSel = null, diagBusy = false, diagPanelOpen = false;
   // 眼镜提示面板：可拖拽 / 拉伸 / 调透明度，位置与透明度存 localStorage
@@ -1178,7 +1185,7 @@ body.clean .hud-bottom{left:16px;right:16px}
         'px;height:' + r.height.toFixed(1) + 'px"' + tip + '>' +
         '<span class="lbl">' + label + '</span></div>';
     }
-    handRows.forEach(function(row, i){ addBox(row, 'hand', i); });
+    if (showHandBoxes) handRows.forEach(function(row, i){ addBox(row, 'hand', i); });
     tableRows.forEach(function(row, i){ addBox(row, 'table', i); });
     layer.innerHTML = html;
   }
@@ -2519,6 +2526,11 @@ body.clean .hud-bottom{left:16px;right:16px}
 
   // 学习模式开关
   $('btn-learn').addEventListener('click', function(){ setLearnMode(!learnMode); });
+  var learnHandToggle = $('learn-hand-toggle');
+  if (learnHandToggle) learnHandToggle.addEventListener('change', function(){
+    showHandBoxes = !!learnHandToggle.checked;
+    if (lastView) renderLearnBoxes(lastView);
+  });
   // 识别诊断开关（只旁路记录与显示中间结果，不改识别/追踪/事件判定）
   $('btn-diag').addEventListener('click', toggleDiag);
   $('diag-panel-toggle').addEventListener('click', function(){

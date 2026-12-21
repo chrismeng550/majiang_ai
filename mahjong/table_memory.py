@@ -1408,6 +1408,17 @@ class TableMemory:
                         max(float(tr.first_t) for tr in chosen) - min(float(tr.first_t) for tr in chosen)
                     ) <= 1.0
                     if prev_match is not None or together:
+                        # 有副露带配置时，完整可见但一张都不在副露带里的牌组不按副露处理：
+                        # 中央牌河的三张牌可能被模型都认成同一个牌名（如 3 张都读成北风），
+                        # 以前会被误判成“碰”并从 HUD 隐藏，用户看到的就是“牌框没了”。
+                        if prev_match is None and self.meld_zone_lookup is not None:
+                            zone_hits = 0
+                            for tr in chosen:
+                                with contextlib.suppress(Exception):
+                                    if str(self.meld_zone_lookup(tr.box) or "") in ZONES:
+                                        zone_hits += 1
+                            if zone_hits == 0:
+                                continue
                         candidates.append((prev_match, action, tile, tiles, chosen))
             else:
                 # A two-tile pair/sequence plus the matching missing discard is
