@@ -34,6 +34,13 @@ def load_jsonl(p: Path):
     return [json.loads(x) for x in Path(p).read_text(encoding="utf-8-sig").splitlines() if x.strip()]
 
 
+def _rel(p: Path) -> str:
+    try:
+        return Path(p).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(p)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", type=Path, default=BASE)
@@ -77,9 +84,9 @@ def main():
     scene_of = lambda f: str(man.get(f, {}).get("场景类别") or "")
     lines = [
         "# 标注合并报告", "",
-        f"- base：`{args.base.relative_to(ROOT).as_posix()}` {len(base)} 行 / {len(base_frames)} 帧",
+        f"- base：`{_rel(args.base)}` {len(base)} 行 / {len(base_frames)} 帧",
         f"- reviewed：`{args.reviewed}` {len(rev)} 行 / {len(rev_by_frame)} 帧（其中新帧 {len(new_frames)}、覆盖旧帧 {len(old_frames_updated)}）",
-        f"- 合并后：`{args.out.relative_to(ROOT).as_posix()}` **{len(merged)} 行 / {len({r['frame'] for r in merged})} 帧**",
+        f"- 合并后：`{_rel(args.out)}` **{len(merged)} 行 / {len({r['frame'] for r in merged})} 帧**",
         f"- 异常行 {len(bad)} 条" + ("：" + "；".join(f"#{i} {why} {v}" for i, why, v in bad[:10]) if bad else ""), "",
         "## 新增帧场景分布", "",
         "| 场景 | 新增帧 | 行数 |", "|---|---:|---:|",

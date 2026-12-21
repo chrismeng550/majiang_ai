@@ -1,0 +1,66 @@
+{
+ "new_frames_sorted": [
+  "f0304_0300000ms_crowd.jpg",
+  "f0306_0300100ms_push.jpg",
+  "f0308_0300300ms_rot.jpg",
+  "f0310_0304000ms_crowd.jpg",
+  "f0315_0308000ms_crowd.jpg",
+  "f0319_0311000ms_crowd.jpg",
+  "f0320_0311950ms_crowd.jpg"
+ ],
+ "fold_of_frame": {
+  "f0304_0300000ms_crowd.jpg": 0,
+  "f0306_0300100ms_push.jpg": 0,
+  "f0308_0300300ms_rot.jpg": 0,
+  "f0310_0304000ms_crowd.jpg": 1,
+  "f0315_0308000ms_crowd.jpg": 1,
+  "f0319_0311000ms_crowd.jpg": 1,
+  "f0320_0311950ms_crowd.jpg": 1
+ },
+ "fold0": {
+  "train_new_frames": [
+   "f0310_0304000ms_crowd.jpg",
+   "f0315_0308000ms_crowd.jpg",
+   "f0319_0311000ms_crowd.jpg",
+   "f0320_0311950ms_crowd.jpg"
+  ],
+  "test_new_frames": [
+   "f0304_0300000ms_crowd.jpg",
+   "f0306_0300100ms_push.jpg",
+   "f0308_0300300ms_rot.jpg"
+  ],
+  "test_new_top1": [
+   56,
+   63
+  ],
+  "old_insample": [
+   294,
+   294
+  ]
+ },
+ "fold1": {
+  "train_new_frames": [
+   "f0304_0300000ms_crowd.jpg",
+   "f0306_0300100ms_push.jpg",
+   "f0308_0300300ms_rot.jpg"
+  ],
+  "test_new_frames": [
+   "f0310_0304000ms_crowd.jpg",
+   "f0315_0308000ms_crowd.jpg",
+   "f0319_0311000ms_crowd.jpg",
+   "f0320_0311950ms_crowd.jpg"
+  ],
+  "test_new_top1": [
+   91,
+   100
+  ],
+  "old_insample": [
+   294,
+   294
+  ]
+ },
+ "old_timeblock4_probe": [
+  236,
+  294
+ ]
+}

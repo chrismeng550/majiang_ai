@@ -1,0 +1,35 @@
+{
+ "frames": 7,
+ "labels": 163,
+ "matched": 161,
+ "missed": 2,
+ "correct": 158,
+ "wrong": 3,
+ "top1": 0.9693251533742331,
+ "elapsed_s": 12.5,
+ "labels_file": "outputs/pkg_annot/labels_v2.jsonl",
+ "cls_model": "",
+ "wrong_pairs": [
+  [
+   "f0304_0300000ms_crowd.jpg",
+   "3万",
+   "西风",
+   "横",
+   "中间出牌区"
+  ],
+  [
+   "f0304_0300000ms_crowd.jpg",
+   "1筒",
+   "9条",
+   "横",
+   "中间出牌区"
+  ],
+  [
+   "f0306_0300100ms_push.jpg",
+   "9万",
+   "9条",
+   "横",
+   "中间出牌区"
+  ]
+ ]
+}

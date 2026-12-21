@@ -33,8 +33,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--frames", required=True, help="逗号分隔的帧文件名；all=全部 59 帧")
     ap.add_argument("--detail", action="store_true", help="对每条漏检/错判打印附近的预测框")
+    ap.add_argument("--labels", default=str(EVAL / "labels.jsonl"), help="标注文件（默认 eval_bench/labels.jsonl）")
+    ap.add_argument("--out-json", default=None, help="把汇总结果写到这个 json 文件")
     args = ap.parse_args()
-    labels = [json.loads(l) for l in open(EVAL / "labels.jsonl", encoding="utf-8") if l.strip()]
+    labels = [json.loads(l) for l in open(args.labels, encoding="utf-8-sig") if l.strip()]
     frames = sorted({r["frame"] for r in labels})
     if args.frames != "all":
         frames = [f.strip() for f in args.frames.split(",") if f.strip()]
@@ -68,6 +70,15 @@ def main():
         print(f"  MISS {l['frame']} {l['tile']} {l['orient']} {l['zone']} ({l['cx']},{l['cy']})")
     for l, p in wrong:
         print(f"  WRONG {l['frame']} {l['tile']} -> {p} {l['orient']} {l['zone']}")
+    if args.out_json:
+        import os
+        Path(args.out_json).write_text(json.dumps({
+            "frames": len(frames), "labels": len(lab), "matched": len(matched), "missed": len(missed),
+            "correct": ok, "wrong": len(wrong), "top1": ok / len(lab) if lab else 0.0,
+            "elapsed_s": round(elapsed, 1), "labels_file": str(args.labels),
+            "cls_model": os.environ.get("MAHJONG_CLS_MODEL", ""),
+            "wrong_pairs": [[l["frame"], l["tile"], p, l["orient"], l["zone"]] for l, p in wrong],
+        }, ensure_ascii=False, indent=1), encoding="utf-8")
     if args.detail:
         for i in missed:
             l = lab[i]

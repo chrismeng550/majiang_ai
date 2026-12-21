@@ -1,0 +1,13 @@
+{
+ "frames": 59,
+ "labels": 294,
+ "matched": 288,
+ "missed": 6,
+ "correct": 288,
+ "wrong": 0,
+ "top1": 0.9795918367346939,
+ "elapsed_s": 64.3,
+ "labels_file": "D:\\ai\\majiang_ai\\outputs\\eval_bench\\labels.jsonl",
+ "cls_model": "outputs/pkg_finetune/_tmp_v1.onnx",
+ "wrong_pairs": []
+}
