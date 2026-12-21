@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import os
 import sys
 import threading
 from collections import Counter
@@ -56,16 +57,19 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = PROJECT_ROOT / "models"
 DETECTOR_MODEL = MODEL_DIR / "mahjong-detect-ed-s-640.onnx"
 CLASSIFIER_MODEL = MODEL_DIR / "mahjong-cls-ed-s-224.onnx"
+# 线性探针头模型（同一骨干 + 用 294 条标注重训的 fc 层，见 outputs/pkg_finetune/）：
+# 本地存在时优先使用；环境变量 MAHJONG_CLS_MODEL 可强制指定任意分类器权重（离线实验用）
+PROBE_CLASSIFIER_MODEL = MODEL_DIR / "mahjong-cls-ed-s-224-probe.onnx"
 HAND_DETECTOR_MODEL = MODEL_DIR / "mahjong-yolo-s.onnx"
 
 # ---------------------------------------------------------------- 识别参数
-DETECT_CONF = 0.22            # D-FINE 输出阈值（默认 0.5 会漏掉大量桌面牌）
+DETECT_CONF = 0.10            # D-FINE 输出阈值（默认 0.5 会漏掉大量桌面牌；0.10 + 后续过滤，评测配对 277→285）
 HAND_ZONE_Y = 0.67            # 画面纵向超过该比例的区域视为本家手牌区
 HAND_RATIO = (0.45, 1.08)     # 手牌单张宽高比；多张牌被框成一张时宽高比 > 1.1，直接剔除
-HAND_MIN_CONF = 0.20          # 手牌候选框最低检测置信度
+HAND_MIN_CONF = 0.10          # 手牌候选框最低检测置信度（与 DETECT_CONF 一致放宽，候选聚类+分类复核兜底）
 HAND_TTA_CONF = 0.30          # 手牌首轮分类置信度低于该值时，追加翻转/多裁剪融合
 HAND_CLS_MIN = 0.05           # 手牌分类置信度低于该值时回退到检测模型牌名（兜底）
-TABLE_MIN_CONF = 0.25         # 桌面牌最低检测置信度
+TABLE_MIN_CONF = 0.10         # 桌面牌最低检测置信度（0.10；漏检靠非牌面过滤/去重/分类投票兜底，桌面行 8.2→9.8/帧）
 TABLE_TRUST_CONF = 0.65       # 桌面牌检测置信度达到该值视为高置信度检测标签（只在四方向强一致时才改判）
 TABLE_CLS_ACCEPT = 0.55       # 2/4 方向一致时采用分类器牌名所需的最低最高置信度
 TABLE_CLS_MIN = 0.30          # 3/4 及以上方向一致时采用分类器牌名所需的最低最高置信度
@@ -293,16 +297,26 @@ def _muted_stdout() -> Iterator[None]:
             yield
 
 
+def default_classifier_path() -> Path:
+    """分类器权重选择：环境变量 MAHJONG_CLS_MODEL > 本地探针头模型 > 原版模型。"""
+    env = str(os.environ.get("MAHJONG_CLS_MODEL") or "").strip()
+    if env:
+        return Path(env)
+    if PROBE_CLASSIFIER_MODEL.exists():
+        return PROBE_CLASSIFIER_MODEL
+    return CLASSIFIER_MODEL
+
+
 class GlassesVision:
     """自动识别引擎：封装 ONNX 检测器与分类器（线程安全，懒加载）。"""
 
     def __init__(
         self,
         detector_path: str | Path = DETECTOR_MODEL,
-        classifier_path: str | Path = CLASSIFIER_MODEL,
+        classifier_path: str | Path | None = None,
     ) -> None:
         self.detector_path = Path(detector_path)
-        self.classifier_path = Path(classifier_path)
+        self.classifier_path = Path(classifier_path) if classifier_path else default_classifier_path()
         self._lock = threading.Lock()
         self._detector: Any = None
         self._classifier: Any = None

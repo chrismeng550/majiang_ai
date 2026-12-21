@@ -1,0 +1,40 @@
+# 由 outputs/pkg_detect/export_det_dataset.py 生成；图像不复制，直接指向评测帧目录
+path: D:/ai/majiang_ai/outputs/eval_bench/frames
+train: ../eval_bench/frames
+val: ../eval_bench/frames
+nc: 34
+names:
+  0: 1条
+  1: 2条
+  2: 3条
+  3: 4条
+  4: 5条
+  5: 6条
+  6: 7条
+  7: 8条
+  8: 9条
+  9: 1万
+  10: 2万
+  11: 3万
+  12: 4万
+  13: 5万
+  14: 6万
+  15: 7万
+  16: 8万
+  17: 9万
+  18: 1筒
+  19: 2筒
+  20: 3筒
+  21: 4筒
+  22: 5筒
+  23: 6筒
+  24: 7筒
+  25: 8筒
+  26: 9筒
+  27: 东风
+  28: 发财
+  29: 北风
+  30: 红中
+  31: 南风
+  32: 西风
+  33: 白板

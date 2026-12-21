@@ -1,0 +1,4 @@
+# 可复算的大体积 dump / 评测输出
+dump_*.jsonl
+temporal_vote_*/preds_*.jsonl
+temporal_vote_*/changes.csv

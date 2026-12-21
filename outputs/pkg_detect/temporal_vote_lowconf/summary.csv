@@ -1,0 +1,6 @@
+﻿strategy,correct,known,top1_pct,delta_vs_v0_pp,delta_vs_baseline_56.8_pp,matched,missed,note
+"V0 单帧(生产口径,offset=0)",285,294,96.9,0.0,40.1,285,9,当前生产单帧输出（等价 preds_baseline 口径）
+接入后：桌面记忆票数(lock_min_hits=3)+手牌TileVoter,278,294,94.6,-2.4,37.8,285,9,生产模拟（在线设置）
+对照：同上但 lock_min_hits=2,278,294,94.6,-2.4,37.8,285,9,旧锁定门槛（2 帧锁定）
+对照：TileVoter 全量 5 帧 ±0.5s,283,294,96.3,-0.7,39.5,285,9,桌面+手牌都用 TileVoter 结算多数票
+"对照：TileVoter 全量 3 帧 {0,+250,+500}",283,294,96.3,-0.7,39.5,285,9,在线密集采样窗口（新牌出现后 +0.3/+0.6s）

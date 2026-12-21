@@ -1,0 +1,5 @@
+# 可复算的大体积中间产物（脚本见同目录）
+features.npz
+dump_*.jsonl
+temporal_vote_*/preds_*.jsonl
+temporal_vote_*/changes.csv

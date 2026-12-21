@@ -14,6 +14,18 @@
 | `mahjong-cls-ed-s-224.onnx` | 单张牌分类（34 类） | 7.5 MB | `https://hf-mirror.com/leeyunjai/easydetect-hub/resolve/main/rf100vl-mahjong/ed-s-224-cls/rf100vl-mahjong-ed-s-224-cls.onnx`（原始：`https://huggingface.co/leeyunjai/easydetect-hub/resolve/main/rf100vl-mahjong/ed-s-224-cls/rf100vl-mahjong-ed-s-224-cls.onnx`） |
 | `mahjong-yolo-s.onnx` | 本家手牌补充检测（YOLO11s，35 类含 UNKNOWN） | 38 MB | `https://raw.githubusercontent.com/z2lab-plus/Mahjong-YOLO/main/models/mahjong-yolo-s.onnx`（国内可用 `https://ghproxy.net/` 前缀） |
 
+## 本地可选：分类器线性探针头（2026-12-21）
+
+原版 `mahjong-cls-ed-s-224.onnx` 的 1024 维特征（`/net/Flatten_output_0`）其实分得开西风/南风/北风，
+只是最后那层 `net.fc` 权重偏得厉害。用 294 条人工标注（旋转 + ±15° 抖动增强）以残差方式重训 fc 层后，
+分类器级准确率从 63.3% 提到时间分块 CV 80.6%（同段视频新帧），留出 fold0 帧端到端单帧 62.8% → 90.7%。
+
+- 权重：`outputs/pkg_finetune/head_weights.npz`（全量 294 行，部署用）、`head_weights_trainfold.npz`（只用 fold1-3，干净评测用）
+- 生成模型：`python outputs/pkg_finetune/make_probe_model.py` → `models/mahjong-cls-ed-s-224-probe.onnx`
+- 生效规则：`mahjong/vision_auto.py::default_classifier_path()` 依次取 环境变量 `MAHJONG_CLS_MODEL` → 本地探针模型 → 原版模型；
+  即把探针模型放到 `models/` 下即自动启用，删掉即回退原版，图结构与输入输出契约不变。
+- 实验脚本与报告：`outputs/pkg_finetune/`（`report.md`）。
+
 ## 下载命令
 
 PowerShell（在项目根目录执行）：

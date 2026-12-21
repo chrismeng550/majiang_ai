@@ -1,0 +1,16 @@
+{
+ "out": "head_weights_trainfold.npz",
+ "train_folds": [
+  1,
+  2,
+  3
+ ],
+ "n_train_rows": 251,
+ "lam": 0.003,
+ "epochs": 400,
+ "lr": 0.05,
+ "train_rows_top1": 251,
+ "train_rows_n": 251,
+ "heldout_rows_top1": 41,
+ "heldout_rows_n": 43
+}

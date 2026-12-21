@@ -1,0 +1,54 @@
+{
+ "baseline": 186,
+ "n": 294,
+ "configs": {
+  "std_jit_lam3e-4": {
+   "timeblock": 227,
+   "frame4": 270
+  },
+  "std_jit_lam1e-3": {
+   "timeblock": 227,
+   "frame4": 268
+  },
+  "std_jit_lam3e-3": {
+   "timeblock": 227,
+   "frame4": 268
+  },
+  "std_jit_lam1e-2": {
+   "timeblock": 222,
+   "frame4": 262
+  },
+  "std_nojit_lam1e-3": {
+   "timeblock": 224,
+   "frame4": 263
+  },
+  "raw_jit_lam1e-3": {
+   "timeblock": 226,
+   "frame4": 268
+  },
+  "raw_jit_lam1e-2": {
+   "timeblock": 226,
+   "frame4": 263
+  },
+  "l2_jit_lam3e-4": {
+   "timeblock": 221,
+   "frame4": 251
+  },
+  "l2_jit_lam1e-3": {
+   "timeblock": 206,
+   "frame4": 237
+  },
+  "resid_std_jit_lam1e-3": {
+   "timeblock": 237,
+   "frame4": 273
+  },
+  "resid_std_jit_lam1e-2": {
+   "timeblock": 228,
+   "frame4": 268
+  },
+  "resid_std_jit_lam1e-1": {
+   "timeblock": 234,
+   "frame4": 268
+  }
+ }
+}
