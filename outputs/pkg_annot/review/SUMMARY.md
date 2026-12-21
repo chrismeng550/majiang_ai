@@ -7,7 +7,10 @@
 - **batch1_holdout 已完成**：用户实际标注 7 帧（300~312s：f0304/f0306/f0308/f0310/f0315/f0319/f0320）163 条，
   已合并进 `../labels_v2.jsonl`（457 行/66 帧）并重训探针头 v2（见 `outputs/pkg_finetune/report_v2.md`）。
   开局 8 帧（f0001~f0021）不在本次导出中；认不清的牌取消未标（不计入分母）。
-- **batch2_train / batch3_train 待标注**（28 帧 + 19 帧）。
+- **batch2_train 已完成**（2026-12-21 下午）：28 帧 / 535 条 → `batch2_labels.jsonl`，合并进 `../labels_v3.jsonl`（992 行/94 帧），
+  重训探针头 v3 并部署（见 `outputs/pkg_finetune/report_v3.md`）。
+- **batch3_train 待标注**（19 帧 / 413 行，43~98s，push 7 / crowd 4 / rot 3 / meld 3 / occ 2）：
+  用户 12-21 已停，下次继续从这里开始；帧清单 `batch3_train/frames.txt`，预标注 `batch3_train/preannot.jsonl`。
 
 ## batch1_holdout：15 帧 / 226 行预标注（high 175，mid/low 51）
 

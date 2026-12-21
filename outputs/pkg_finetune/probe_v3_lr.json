@@ -1,0 +1,42 @@
+{
+ "stability": {
+  "lr=0.05,epochs=400": {
+   "clean": 93,
+   "perturbed": 88,
+   "n": 100
+  },
+  "lr=0.02,epochs=400": {
+   "clean": 94,
+   "perturbed": 94,
+   "n": 100
+  },
+  "lr=0.01,epochs=400": {
+   "clean": 94,
+   "perturbed": 94,
+   "n": 100
+  },
+  "lr=0.01,epochs=800": {
+   "clean": 94,
+   "perturbed": 94,
+   "n": 100
+  }
+ },
+ "lambda_sweep": {
+  "0.001": {
+   "b1_2fold": 150,
+   "b2_2fold": 523
+  },
+  "0.003": {
+   "b1_2fold": 150,
+   "b2_2fold": 523
+  },
+  "0.01": {
+   "b1_2fold": 150,
+   "b2_2fold": 523
+  },
+  "0.03": {
+   "b1_2fold": 153,
+   "b2_2fold": 525
+  }
+ }
+}

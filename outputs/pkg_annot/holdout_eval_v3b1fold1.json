@@ -1,0 +1,49 @@
+{
+ "frames": 4,
+ "labels": 100,
+ "matched": 100,
+ "missed": 0,
+ "correct": 95,
+ "wrong": 5,
+ "top1": 0.95,
+ "elapsed_s": 9.1,
+ "labels_file": "outputs/pkg_annot/labels_v3.jsonl",
+ "cls_model": "models/_v3b1f1.onnx",
+ "wrong_pairs": [
+  [
+   "f0315_0308000ms_crowd.jpg",
+   "2万",
+   "1万",
+   "倒",
+   "中间出牌区"
+  ],
+  [
+   "f0315_0308000ms_crowd.jpg",
+   "5万",
+   "9万",
+   "倒",
+   "中间出牌区"
+  ],
+  [
+   "f0319_0311000ms_crowd.jpg",
+   "5万",
+   "9万",
+   "倒",
+   "中间出牌区"
+  ],
+  [
+   "f0319_0311000ms_crowd.jpg",
+   "2万",
+   "1万",
+   "倒",
+   "中间出牌区"
+  ],
+  [
+   "f0320_0311950ms_crowd.jpg",
+   "5万",
+   "9万",
+   "倒",
+   "中间出牌区"
+  ]
+ ]
+}

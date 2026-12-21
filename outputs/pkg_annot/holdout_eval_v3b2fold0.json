@@ -1,0 +1,35 @@
+{
+ "frames": 14,
+ "labels": 188,
+ "matched": 188,
+ "missed": 0,
+ "correct": 185,
+ "wrong": 3,
+ "top1": 0.9840425531914894,
+ "elapsed_s": 17.3,
+ "labels_file": "outputs/pkg_annot/labels_v3.jsonl",
+ "cls_model": "models/_v3b2f0.onnx",
+ "wrong_pairs": [
+  [
+   "f0041_0047136ms_rot.jpg",
+   "5筒",
+   "1筒",
+   "正",
+   "我手牌"
+  ],
+  [
+   "f0062_0056875ms_occ.jpg",
+   "7万",
+   "9万",
+   "正",
+   "我手牌"
+  ],
+  [
+   "f0131_0071643ms_occ.jpg",
+   "发财",
+   "北风",
+   "横",
+   "中间出牌区"
+  ]
+ ]
+}

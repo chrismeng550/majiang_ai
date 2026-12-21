@@ -46,6 +46,7 @@ def main():
     ap.add_argument("--base", type=Path, default=BASE)
     ap.add_argument("--reviewed", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=HERE / "labels_v2.jsonl")
+    ap.add_argument("--report", type=Path, default=HERE / "merge_report.md")
     args = ap.parse_args()
 
     base = load_jsonl(args.base)
@@ -101,7 +102,7 @@ def main():
     lines += ["", "## 合并后朝向 / 区域", ""]
     for key in ("orient", "zone", "occluded"):
         lines.append(f"- {key}：" + "、".join(f"{k} {v}" for k, v in Counter(r.get(key) for r in merged).most_common()))
-    (HERE / "merge_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"merged rows={len(merged)} frames={len({r['frame'] for r in merged})} new_frames={len(new_frames)} bad={len(bad)}")
 
 

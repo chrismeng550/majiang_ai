@@ -1,0 +1,21 @@
+{
+ "frames": 28,
+ "labels": 535,
+ "matched": 525,
+ "missed": 10,
+ "correct": 524,
+ "wrong": 1,
+ "top1": 0.9794392523364486,
+ "elapsed_s": 30.0,
+ "labels_file": "outputs/pkg_annot/labels_v3.jsonl",
+ "cls_model": "models/_v3full.onnx",
+ "wrong_pairs": [
+  [
+   "f0131_0071643ms_occ.jpg",
+   "发财",
+   "北风",
+   "横",
+   "中间出牌区"
+  ]
+ ]
+}

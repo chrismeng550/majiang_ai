@@ -4,3 +4,4 @@ dump_*.jsonl
 temporal_vote_*/preds_*.jsonl
 temporal_vote_*/changes.csv
 features_v2.npz
+features_v3.npz

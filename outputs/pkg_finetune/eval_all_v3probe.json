@@ -1,0 +1,21 @@
+{
+ "frames": 59,
+ "labels": 294,
+ "matched": 288,
+ "missed": 6,
+ "correct": 287,
+ "wrong": 1,
+ "top1": 0.9761904761904762,
+ "elapsed_s": 66.3,
+ "labels_file": "D:\\ai\\majiang_ai\\outputs\\eval_bench\\labels.jsonl",
+ "cls_model": "models/_v3full.onnx",
+ "wrong_pairs": [
+  [
+   "f0303_0180000ms_normal.jpg",
+   "8筒",
+   "南风",
+   "横",
+   "中间出牌区"
+  ]
+ ]
+}
