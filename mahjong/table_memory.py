@@ -370,6 +370,7 @@ class TableMemory:
         lock_share: float = 0.70,     # 锁定所需的票数份额
         lock_votes: float = 1.50,     # 锁定所需的累计证据（约两帧 0.75 的置信度）
         lock_fallback_hits: int = 4,  # 连续看到这么多帧仍锁不上时按最高票锁定，避免标签来回跳
+        lock_min_hits: int = 2,       # 锁定牌名至少要看这么多帧（跨帧票数）：默认 2 保持旧行为；在线识别线程传 3，避免最早两帧的误判把牌名定死
         min_hits: int = 2,            # 连续看到几帧才算真的牌（也是确认进牌河、判定归属的帧数）
         occlude_after: int = 2,       # 连续漏检几帧算“被遮挡”
         remove_after: int = 20,       # 未锁定的牌连续漏检几帧后移除
@@ -423,6 +424,7 @@ class TableMemory:
         self.lock_share = float(lock_share)
         self.lock_votes = float(lock_votes)
         self.lock_fallback_hits = int(lock_fallback_hits)
+        self.lock_min_hits = int(lock_min_hits)
         self.min_hits = int(min_hits)
         self.occlude_after = int(occlude_after)
         self.remove_after = int(remove_after)
@@ -862,9 +864,10 @@ class TableMemory:
         if track.moving or track.pending_association:
             return   # 移动中不锁定牌名；身份待确认的牌先不锁定
         label, share, total = self._top(track)
-        if not label or track.hits < self.min_hits or total < self.lock_votes:
+        if not label or track.hits < max(self.min_hits, self.lock_min_hits) or total < self.lock_votes:
             return
-        # 证据一致时两帧就锁定；模型反复改口的牌看到 lock_fallback_hits 帧后按最高票锁定，
+        # 证据一致且看够 lock_min_hits 帧才锁定（跨帧票数，避免最早两帧的误判把牌名定死）；
+        # 模型反复改口的牌看到 lock_fallback_hits 帧后按最高票锁定，
         # 之后不再重新识别/不再跳标签（矛盾交给 4 张规则或用户纠正处理）。
         if share >= self.lock_share or track.hits >= self.lock_fallback_hits:
             track.label = label

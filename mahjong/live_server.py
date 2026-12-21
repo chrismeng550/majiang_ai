@@ -89,6 +89,7 @@ from .live import (
 )
 from .live_page import render_live_page
 from .rules import get_tile_spec
+from .tile_vote import TileVoter
 from .table_memory import (
     HandLock,
     HandStabilizer,
@@ -214,6 +215,7 @@ class LiveSessionRecord:
     table_memory: Any = None
     hand_stabilizer: Any = None
     hand_lock: Any = None
+    tile_voter: Any = None      # 跨帧牌名多数投票器（手牌；见 mahjong/tile_vote.py）
     region_lock: Any = None
     region_locked_t: float = 0.0
     saved_mode: bool = False   # 用户手动开关（默认关）：仅在已保存记录附近时段回放，其余时段实时识别
@@ -556,8 +558,10 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
         fw, fh = _video_size_cached(record.video_path)
         return meld_zone_of_box(box, fw, fh)
 
+    # lock_min_hits=3：新牌至少看 3 帧（跨帧票数）才锁定牌名，避免最早两帧的误判把牌名定死；
+    # 配合密集采样（新牌出现后 +0.3s/+0.6s 补帧）与手牌 TileVoter，整体牌名 Top1 见 outputs/temporal_vote/。
     memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
-                          meld_zone_lookup=_meld_zone)
+                          meld_zone_lookup=_meld_zone, lock_min_hits=3)
     record.table_memory = memory
     return memory
 
@@ -1041,6 +1045,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     if record.own_hand:
         hand_lock.reset(record.own_hand, locked=True)
     record.hand_lock = hand_lock
+    tile_voter = TileVoter()   # 跨帧牌名多数投票（手牌）：同一位置最近窗口内的多次识别做多数票
+    record.tile_voter = tile_voter
     region_lock: Optional[RegionLock] = load_region_lock(record.video_path, record.learning_dir)
     record.region_lock = region_lock
     learner = TileLearner(record.learning_dir)   # 用户忽略过的误检外观（负样本）
@@ -1119,6 +1125,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             _mh = list(record.own_hand) if _manual_hand_active(record, t) else []
             hand_stab.reset(_mh)
             hand_lock.reset(_mh)
+            tile_voter.reset()
             prev_gray = None
             recent_frames.clear()
             resume_reset = False
@@ -1129,6 +1136,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             _mh = list(record.own_hand) if _manual_hand_active(record, t) else []
             hand_stab.reset(_mh)
             hand_lock.reset(_mh)
+            tile_voter.reset()
             recent_frames.clear()
         gray = _small_gray(frame, 640)
         motion = None
@@ -1229,6 +1237,14 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                         row["origin_ambiguous"] = True
                         row["origin_conf"] = max(float(row.get("origin_conf") or 0.0),
                                                  float(origin.get("confidence") or 0.0))
+
+        # 4.5) 跨帧牌名多数投票（手牌）：把最近窗口内同一位置的多次识别做多数票，压掉单帧抖动/误判
+        #      （手牌识别逐帧独立，单帧把“西风”认成“南风”很常见；多数票后更稳。原牌名留在 tile_raw）
+        with contextlib.suppress(Exception):
+            hand_rows = res.get("hand") or []
+            if hand_rows:
+                tile_voter.vote(t, hand_rows)
+                res["hand_tiles"] = [str(row.get("tile") or "") for row in hand_rows]
 
         # 5) 手牌：未锁定时由稳定器去抖并尝试锁定；锁定后不再逐帧重认，只按事件更新
         hs = hand_stab.update(t, res.get("hand_tiles") or [])
