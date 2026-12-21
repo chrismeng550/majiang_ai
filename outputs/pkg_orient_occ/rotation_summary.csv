@@ -1,0 +1,7 @@
+﻿group,n_wrong_table,any_dir_hit_n,any_dir_hit_pct,avg_hit_n,avg_hit_pct,no_direction_hits,vote_dispersion,truth_top_blocked,trusted_det_kept_prod_would_fix,trusted_n,truth_has_vote_n
+正,45,14,31.1,9,20.0,31,9,3,2,26,14
+横,5,3,60.0,2,40.0,2,1,2,0,2,3
+斜,10,5,50.0,1,10.0,5,4,1,0,3,5
+倒,3,1,33.3,0,0.0,2,1,0,0,1,1
+斜倒合计,13,6,46.2,1,7.7,7,5,1,0,4,6
+全部,63,23,36.5,12,19.0,40,15,6,2,32,23
