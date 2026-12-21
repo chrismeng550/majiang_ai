@@ -44,6 +44,8 @@ from typing import Any, Iterator, Mapping, Optional, Sequence
 
 import numpy as np
 
+from mahjong.label_calibration import calibrate as _calibrate_tile_label
+
 try:
     import cv2  # type: ignore
 except Exception:  # pragma: no cover
@@ -131,6 +133,10 @@ ZONE_LABELS = ("我", "下家", "对家", "上家")
 
 def class_to_tile(name: str) -> Optional[str]:
     return _CLASS_TO_TILE.get(str(name))
+
+
+# P2 校准用的类别顺序（牌名），与 CLS_ORDER / 34 维概率一一对应
+_TILE_CLASSES = [class_to_tile(c) or "" for c in CLS_ORDER]
 
 
 def _top3_probs(
@@ -980,6 +986,11 @@ class GlassesVision:
                 )
             if not accept:
                 continue
+            # P2：桌面牌牌名的可配置后处理校准（纯函数，enabled=false 时直通；手牌流程不调用）
+            if best_probs is not None:
+                cal_tile, cal_conf = _calibrate_tile_label(top_tile, best_conf, best_probs, _TILE_CLASSES)
+                if cal_tile != top_tile:
+                    top_tile, best_conf = cal_tile, cal_conf
             if top_tile != str(row.get("tile") or ""):
                 row["tile"] = top_tile
                 row["conf"] = round(best_conf, 3)
