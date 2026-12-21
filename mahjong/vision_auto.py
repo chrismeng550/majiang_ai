@@ -88,6 +88,8 @@ CLS_BATCH_SIZE = 4            # 分类模型批量大小（实测 4 张/批吞�
 HAND_CROP_VARIANTS = ((0.0, 0.0), (0.0, 0.04), (0.05, 0.04))
 # 手牌漏检/合并框修复：按相邻牌等宽间距拆开合并框、补相邻牌之间的缺口
 HAND_REPAIR_MIN_ROWS = 5       # 至少认出这么多张手牌才启用修复（避免开局/副露后误补）
+HAND_OVERSIZE_SLACK = 0.08     # 手牌带上方多少画面高度内，被桌面牌 oversize 拒掉的框按手牌回收
+HAND_OVERSIZE_MAX_W = 2.4      # 回收框宽度上限（× 手牌中位宽度），超过按牌墙/三张以上不救
 HAND_SPLIT_RATIO = 1.55        # 框宽超过中位牌宽的这么多倍 → 可能是两张牌挤成一个框
 HAND_SPLIT_MIN = 0.35          # 拆开后每个子框分类置信度至少达到此值才采用
 HAND_GAP_MIN_RATIO = 1.60      # 相邻中心距超过正常间距的 1.6 倍 → 中间可能漏了一张
@@ -676,6 +678,12 @@ class GlassesVision:
         # 按相邻牌等宽间距拆开合并框、检查缺口补漏检（只在高置信度时补，补不到就保持原样）
         hand_rows, repaired = self._repair_hand_rows(frame, hand_rows, allowed)
         hand_rows.sort(key=lambda r: r["box"][0])
+        # 1b) 手牌带上方被当桌面牌 oversize 拒掉的手牌/手牌合并框回收（实测 f0061 5条、f0064 5条+白板）：
+        #     手拿高时手牌中心会高过 HAND_ZONE_Y，进不了手牌候选，又被桌面牌面积上限拒掉。
+        late_rows, rescued_ids = self._rescue_hand_oversize(frame, dets, hand_rows, allowed)
+        if late_rows:
+            hand_rows = sorted(hand_rows + late_rows, key=lambda r: r["box"][0])
+            repaired += len(late_rows)
         hand_tiles = [r["tile"] for r in hand_rows]
 
         # 2) 桌面可见牌（手牌区域之外）：整帧候选 + 中央区域局部放大候选 → 非牌面过滤 → 去重 → 分类复核
@@ -714,6 +722,10 @@ class GlassesVision:
                     next_id += 1
         for d in table_dets:
             det_i = int(d["_det_id"])
+            if det_i in rescued_ids:
+                if debug:
+                    debug_dets[det_i] = {"status": "hand", "reject_reason": "oversize_hand_rescued"}
+                continue
             x1, y1, x2, y2 = d["box"]
             bw, bh = x2 - x1, y2 - y1
             cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
@@ -855,6 +867,68 @@ class GlassesVision:
             else:
                 out.append(None)
         return out
+
+    def _rescue_hand_oversize(
+        self, frame: np.ndarray, dets: Sequence[Mapping[str, Any]],
+        hand_rows: Sequence[Mapping[str, Any]], allowed: set[str],
+    ) -> tuple[list[dict[str, Any]], set[int]]:
+        """把紧贴手牌带、被桌面牌 oversize 规则拒掉的检测框按手牌回收。
+
+        条件：面积超过 ``TABLE_MAX_AREA_FRAC``（本来会被桌面牌拒掉）、框底进入手牌带或中心距
+        ``HAND_ZONE_Y`` 不超过 ``HAND_OVERSIZE_SLACK``、高度在手牌范围内、宽度不超过
+        ``HAND_OVERSIZE_MAX_W`` 张手牌、检测置信度 >= ``HAND_MIN_CONF``。
+        宽度超过 ``HAND_SPLIT_RATIO`` 张手牌时按等宽拆成 2 张分别分类；任一子框置信度低于
+        ``HAND_SPLIT_MIN`` 就整框不回收（宁缺毋滥）。已被手牌候选收进去的框（中心落在某张已识别
+        手牌框内或与之高度重合）跳过，避免同一张牌在手牌结果里出现两次。
+        返回 ``(新行, 被回收的检测下标集合)``。
+        """
+        h, w = frame.shape[:2]
+        zone_y = HAND_ZONE_Y * h
+        widths = sorted(float(r["box"][2]) - float(r["box"][0]) for r in hand_rows if r.get("box"))
+        med_w = widths[len(widths) // 2] if widths else 0.075 * w
+        if med_w <= 1.0:
+            return [], set()
+        rows: list[dict[str, Any]] = []
+        ids: set[int] = set()
+        known_boxes = [r["box"] for r in hand_rows if r.get("box") and len(r["box"]) >= 4]
+        for i, d in enumerate(dets):
+            if d.get("tile") not in allowed:
+                continue
+            x1, y1, x2, y2 = (float(v) for v in d["box"])
+            bw, bh = x2 - x1, y2 - y1
+            if bw * bh <= TABLE_MAX_AREA_FRAC * w * h:
+                continue
+            # 已在手牌候选里（中心落在某张已识别手牌框内 / 与手牌框 IoU 高）的框不再回收，避免重复输出
+            if _box_in_known(d["box"], known_boxes) or any(
+                _iou(d["box"], kb) >= 0.5 for kb in known_boxes
+            ):
+                continue
+            cx, cy = (x1 + x2) / 2.0, (y1 + y2) / 2.0
+            if y2 < zone_y or cy < zone_y - HAND_OVERSIZE_SLACK * h:
+                continue
+            if bh < 0.10 * h or bh > 0.25 * h:
+                continue
+            if bw > 2.0 * bh:
+                continue                      # 扁平宽框是横放的副露/桌面牌，不是立着的手牌
+            if bw > HAND_OVERSIZE_MAX_W * med_w:
+                continue
+            if float(d.get("conf") or 0.0) < HAND_MIN_CONF:
+                continue
+            k = 2 if bw > HAND_SPLIT_RATIO * med_w else 1
+            step = bw / k
+            sub_boxes = [[x1 + step * j, y1, x1 + step * (j + 1), y2] for j in range(k)]
+            preds = self._classify_boxes_single(frame, sub_boxes, allowed)
+            if any(p is None or p[1] < HAND_SPLIT_MIN for p in preds):
+                continue
+            for box, pred in zip(sub_boxes, preds):
+                tile, conf = pred
+                rows.append({
+                    "tile": tile, "conf": round(float(conf), 3),
+                    "box": [round(float(v), 1) for v in box],
+                    "repaired": "oversize", "model_tile": str(d.get("tile") or ""),
+                })
+            ids.add(i)
+        return rows, ids
 
     def _repair_hand_rows(
         self, frame: np.ndarray, rows: Sequence[Mapping[str, Any]], allowed: set[str]

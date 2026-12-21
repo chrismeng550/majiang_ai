@@ -216,3 +216,63 @@ def test_repair_hand_rows_leaves_uncertain_gap_empty(monkeypatch):
     monkeypatch.setattr(engine, "_classify_probs", lambda crops, mode="letter": [low for _ in crops])
     repaired, n = engine._repair_hand_rows(frame, rows, {"1万", "1筒"})
     assert n == 0 and len(repaired) == len(rows)
+
+
+# ---------------------------------------------------------------------------
+# 手牌带上方被桌面牌 oversize 拒掉的手牌回收（_rescue_hand_oversize）
+# ---------------------------------------------------------------------------
+
+def test_rescue_hand_oversize_splits_merged_box(monkeypatch):
+    """手牌带上方、面积超过桌面牌上限的合并框 → 按手牌回收，宽框等宽拆成 2 张分别分类。"""
+    engine = GlassesVision()
+    frame = np.zeros((720, 1280, 3), dtype=np.uint8)
+    rows = [{"tile": "1筒", "conf": 0.9, "box": [x, 560, x + 60, 660]} for x in (100, 170, 240, 310, 380)]
+    dets = [{"tile": "5条", "conf": 0.5, "box": [440, 430, 580, 540]}]
+    monkeypatch.setattr(
+        engine, "_classify_boxes_single",
+        lambda frame_, boxes, allowed: [("5条", 0.9), ("白板", 0.88)][: len(boxes)],
+    )
+    rescued, ids = engine._rescue_hand_oversize(frame, dets, rows, {"5条", "白板"})
+    assert ids == {0}
+    assert [r["tile"] for r in rescued] == ["5条", "白板"]
+    assert all(r["repaired"] == "oversize" and r["model_tile"] == "5条" for r in rescued)
+    assert rescued[0]["box"][2] == pytest.approx(510, abs=1.0)
+    assert rescued[1]["box"][0] == pytest.approx(510, abs=1.0)
+
+
+def test_rescue_hand_oversize_ignores_flat_meld_box():
+    """横放的副露/桌面牌是扁平宽框（宽 > 2×高）→ 不按手牌回收。"""
+    engine = GlassesVision()
+    frame = np.zeros((720, 1280, 3), dtype=np.uint8)
+    rows = [{"tile": "1筒", "conf": 0.9, "box": [x, 560, x + 60, 660]} for x in (100, 170, 240, 310, 380)]
+    dets = [{"tile": "2万", "conf": 0.6, "box": [300, 400, 500, 480]}]
+    rescued, ids = engine._rescue_hand_oversize(frame, dets, rows, {"2万"})
+    assert rescued == [] and ids == set()
+
+
+def test_rescue_hand_oversize_skips_box_already_in_hand_rows():
+    """同一张牌已经在手牌结果里（中心落在已识别手牌框内）→ 不再回收，避免重复输出。"""
+    engine = GlassesVision()
+    frame = np.zeros((720, 1280, 3), dtype=np.uint8)
+    merged = [100, 420, 240, 540]           # 140×120 = 16800 > 1.2% 画面面积
+    rows = [{"tile": "1筒", "conf": 0.9, "box": [x, 560, x + 60, 660]} for x in (300, 370, 440, 510, 580)]
+    rows.append({"tile": "8万", "conf": 0.98, "box": merged})
+    dets = [{"tile": "8万", "conf": 0.7, "box": merged}]
+    rescued, ids = engine._rescue_hand_oversize(frame, dets, rows, {"8万"})
+    assert rescued == [] and ids == set()
+
+
+def test_rescue_hand_oversize_drops_uncertain_split(monkeypatch):
+    """拆开后任一子框分类置信度低于 HAND_SPLIT_MIN → 整框不回收（宁缺毋滥）。"""
+    from mahjong.vision_auto import HAND_SPLIT_MIN
+
+    engine = GlassesVision()
+    frame = np.zeros((720, 1280, 3), dtype=np.uint8)
+    rows = [{"tile": "1筒", "conf": 0.9, "box": [x, 560, x + 60, 660]} for x in (100, 170, 240, 310, 380)]
+    dets = [{"tile": "5条", "conf": 0.5, "box": [440, 430, 580, 540]}]
+    monkeypatch.setattr(
+        engine, "_classify_boxes_single",
+        lambda frame_, boxes, allowed: [("5条", 0.9), ("白板", HAND_SPLIT_MIN - 0.05)],
+    )
+    rescued, ids = engine._rescue_hand_oversize(frame, dets, rows, {"5条", "白板"})
+    assert rescued == [] and ids == set()
