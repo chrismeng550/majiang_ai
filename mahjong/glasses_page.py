@@ -542,6 +542,251 @@ body.clean .hud-bottom{left:16px;right:16px}
   #counter-panel{width:230px}
   .hud-bottom{left:252px;right:414px}
 }
+/* ================= AR 智能眼镜全屏悬浮 HUD v2 ================= */
+:root{--bg:#03070d;--panel:rgba(15,23,34,.58);--panel-solid:#0f1722;--line:rgba(148,210,235,.25);
+  --text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--accent2:#f59e0b;--danger:#ef4444;--ok:#34d399;
+  --cyan:#22d3ee;--glass:rgba(15,23,34,.58);--glass-line:rgba(148,210,235,.25);
+  --purple:rgba(139,92,246,.28);--purple-text:#ddd6fe}
+html,body{background:#000;color:#cbd5e1}
+.hidden{display:none!important}
+.stage{position:fixed;inset:0;background:#000;overflow:hidden}
+.stage img{width:100vw;height:100vh;object-fit:contain;display:block;background:#000}
+.corner{position:absolute;width:34px;height:34px;border:2px solid rgba(56,189,248,.85);pointer-events:none;z-index:16;
+  filter:drop-shadow(0 0 6px rgba(56,189,248,.45))}
+.corner.tl{left:12px;top:12px;border-right:0;border-bottom:0;border-top-left-radius:4px}
+.corner.tr{right:12px;top:12px;border-left:0;border-bottom:0;border-top-right-radius:4px}
+.corner.bl{left:12px;bottom:12px;border-right:0;border-top:0;border-bottom-left-radius:4px}
+.corner.br{right:12px;bottom:12px;border-left:0;border-top:0;border-bottom-right-radius:4px}
+.edge-ticks{position:absolute;top:15%;bottom:15%;width:9px;z-index:15;pointer-events:none;opacity:.42;
+  background:repeating-linear-gradient(to bottom,rgba(56,189,248,.75) 0 1px,transparent 1px 14px)}
+.edge-ticks.left{left:6px;border-left:1px solid rgba(56,189,248,.42)}
+.edge-ticks.right{right:6px;border-right:1px solid rgba(56,189,248,.42)}
+.hud-layer{position:absolute;inset:0;pointer-events:none;z-index:20}
+.hud-card{position:absolute;pointer-events:auto;color:#cbd5e1;font-size:12px;line-height:1.45;
+  background:rgba(15,23,34,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(148,210,235,.25);border-radius:14px;
+  box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(148,210,235,.08)}
+.hud-card .card-title{font-size:13px;font-weight:700;color:#e2e8f0;letter-spacing:.3px}
+.hud-card .card-sub{font-size:10.5px;color:#94a3b8;font-weight:400}
+.hud-todo{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;
+  background:rgba(148,163,184,.16);border:1px solid rgba(148,163,184,.28);color:#94a3b8;
+  font-size:11px;font-weight:600;font-style:italic}
+.hud-demo-val{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;
+  background:rgba(56,189,248,.18);border:1px dashed rgba(125,211,252,.55);color:#e0f2fe;font-size:11px;font-weight:700;font-style:normal}
+.hud-demo-banner{position:absolute;left:16px;bottom:146px;z-index:72;pointer-events:none;
+  padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:800;color:#fde68a;
+  background:rgba(120,53,15,.78);border:1px solid rgba(245,158,11,.72);box-shadow:0 0 18px rgba(245,158,11,.4)}
+/* 顶部极简浮动工具栏 */
+.topbar{position:fixed;top:8px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);
+  height:auto;min-height:38px;max-width:calc(100vw - 20px);display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:3px 5px;padding:4px 10px;border-radius:18px;z-index:50;font-size:11.5px;white-space:nowrap;
+  background:rgba(15,23,34,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(148,210,235,.25);box-shadow:0 4px 22px rgba(0,0,0,.45)}
+.topbar>*{flex:0 0 auto}
+.topbar::-webkit-scrollbar{display:none}
+.topbar #mode-badge,.topbar .vname{display:none}
+.topbar .brand{font-size:12.5px;font-weight:800;color:#e2e8f0;letter-spacing:.4px}
+.topbar .brand .dot{width:7px;height:7px;background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+.topbar .badge{font-size:10.5px;padding:2px 7px}
+.topbar .vname{max-width:16vw;font-size:10.5px;color:#94a3b8}
+.topbar .clock{margin-left:0;font-size:11.5px;color:#cbd5e1;font-variant-numeric:tabular-nums}
+.topbar .clock b{color:#38bdf8}
+.topbar button,.topbar .btn,.topbar label.ck{font-size:10.5px;padding:4px 8px;border-radius:999px;gap:3px;
+  background:rgba(30,41,59,.5);border:1px solid rgba(148,210,235,.2);color:#cbd5e1}
+.topbar button:hover,.topbar .btn:hover{border-color:#38bdf8;color:#e0f2fe;background:rgba(56,189,248,.14)}
+.topbar button.primary{background:linear-gradient(135deg,#0891b2,#38bdf8);border-color:transparent;color:#04131f;font-weight:800}
+.topbar label.ck{padding:3px 8px;white-space:nowrap}
+.topbar input[type=checkbox]{accent-color:#38bdf8;margin:0;vertical-align:middle}
+#btn-pending span{font-variant-numeric:tabular-nums;font-weight:800}
+#btn-pending.hot{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.6);color:#fde68a;
+  box-shadow:0 0 12px rgba(245,158,11,.3)}
+#btn-ui-demo.active{background:rgba(56,189,248,.24);border-color:rgba(125,211,252,.75);color:#e0f2fe}
+/* 左上：AI 识别状态胶囊 */
+#hud-status-pill{left:14px;top:54px;min-width:232px;max-width:min(340px,30vw);padding:9px 12px 8px;
+  border-color:rgba(56,189,248,.34);background:linear-gradient(135deg,rgba(15,23,34,.72),rgba(15,23,34,.5))}
+.status-line{display:flex;align-items:center;gap:8px}
+.status-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#64748b}
+.status-dot.ok{background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.8);animation:hudPulse 2s infinite}
+.status-dot.warn{background:#f59e0b;box-shadow:0 0 9px rgba(245,158,11,.7)}
+.status-dot.bad{background:#ef4444;box-shadow:0 0 9px rgba(239,68,68,.75)}
+.status-dot.off{background:#64748b}
+@keyframes hudPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.status-text{font-size:13.5px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-icons{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.status-icons svg{width:16px;height:12px;opacity:.85}
+.battery{display:inline-block;width:20px;height:10px;border:1px solid rgba(148,210,235,.6);border-radius:2px;position:relative;padding:1px}
+.battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;background:rgba(148,210,235,.6);border-radius:0 1px 1px 0}
+.battery i{display:block;height:100%;width:78%;background:#34d399;border-radius:1px}
+.battery.warn i{width:48%;background:#f59e0b}.battery.bad i{width:22%;background:#ef4444}.battery.off i{width:10%;background:#64748b}
+.status-sub{margin-top:4px;font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 正上方：焦点动态 / 对家预警浮卡 */
+#hud-top-alert{left:50%;top:88px;transform:translateX(-50%);width:clamp(360px,40vw,580px);padding:10px 14px 9px;
+  text-align:center;border-color:rgba(56,189,248,.3);border-radius:16px;overflow:hidden}
+#hud-top-alert:before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(56,189,248,.9),rgba(34,211,238,.9),transparent);
+  box-shadow:0 0 10px rgba(56,189,248,.8)}
+.alert-title{font-size:13px;color:#cbd5e1;letter-spacing:.3px}
+.alert-title b{font-size:15px;font-weight:800;color:#f8fafc}
+.alert-guess{color:#f59e0b;font-weight:700}
+.alert-tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:6px}
+.alert-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5}
+.alert-tag.meld{background:rgba(139,92,246,.28);color:#ddd6fe;border:1px solid rgba(139,92,246,.45)}
+.alert-tag.warn{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.45)}
+.alert-tag.danger{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
+.alert-tag.clickable{cursor:pointer}
+.alert-tag.clickable:hover{background:rgba(245,158,11,.3)}
+.alert-predict{margin-top:6px;font-size:11.5px;color:#94a3b8}
+/* 右上：剩余牌池卡 */
+#hud-pool-card{right:14px;top:54px;width:clamp(260px,23vw,330px);padding:9px 12px;cursor:pointer;
+  border-color:rgba(56,189,248,.32)}
+#hud-pool-card:hover{border-color:rgba(56,189,248,.6)}
+#hud-pool-card .card-head{display:flex;align-items:center;gap:7px}
+#hud-pool-card .card-title{font-size:13.5px;color:#f8fafc}
+#hud-pool-card .card-sub{margin-left:auto;font-size:10px}
+#hud-pool-card .mini{padding:2px 8px;font-size:10.5px;border-radius:999px}
+.pool-sub{font-size:10px;color:#94a3b8;margin-top:2px}
+.pool-summary{margin-top:7px;font-size:12.5px;font-weight:800;color:#f8fafc;font-variant-numeric:tabular-nums;
+  display:flex;flex-wrap:wrap;gap:3px 7px;align-items:center}
+.pool-summary .pg{white-space:nowrap}
+.pool-summary .pg b{color:#38bdf8;font-weight:800}
+.pool-summary .pool-sep{color:#475569}
+.pool-zi{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px;color:#cbd5e1;font-variant-numeric:tabular-nums}
+.zi-item{display:inline-flex;align-items:center;gap:1px;padding:1px 5px;border-radius:6px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.18)}
+.zi-item b{color:#e0f2fe;font-weight:800}
+.zi-item.rem-0{opacity:.45;filter:grayscale(.6)}
+.zi-item.rem-0 b{color:#94a3b8}
+/* 中左 / 中右：上家 / 下家卡 */
+#hud-left-card{left:14px;top:50%;transform:translateY(-50%);width:clamp(180px,16vw,240px);padding:10px 11px;border-color:rgba(56,189,248,.36)}
+#hud-right-card{right:14px;top:50%;transform:translateY(-50%);width:clamp(180px,16vw,240px);padding:10px 11px;border-color:rgba(56,189,248,.36)}
+.side-card:before{content:"";position:absolute;inset:4px;border-radius:10px;border:1px solid rgba(56,189,248,.12);pointer-events:none}
+.side-card.turn-active{border-color:rgba(56,189,248,.95);
+  box-shadow:0 0 0 1px rgba(56,189,248,.35),0 0 22px rgba(56,189,248,.3),inset 0 1px 0 rgba(148,210,235,.12)}
+.side-card .crosshair{position:absolute;right:8px;top:8px;width:18px;height:18px;pointer-events:none;opacity:.62;
+  background-image:radial-gradient(rgba(125,211,252,.9) 1px,transparent 1.2px);background-size:5px 5px}
+.side-head{display:flex;align-items:baseline;gap:7px}
+.side-name{font-size:14px;font-weight:800;color:#f8fafc;letter-spacing:.5px}
+.side-count{font-size:10.5px;color:#94a3b8;font-variant-numeric:tabular-nums;margin-left:auto}
+.side-label{font-size:10px;color:#7dd3fc;letter-spacing:1px;margin:8px 0 4px}
+.side-river{display:flex;flex-wrap:wrap;gap:3px;max-height:118px;overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+.river-chip{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;padding:0 4px;
+  border-radius:5px;font-size:10.5px;font-weight:800;background:rgba(248,250,252,.92);color:#0f172a;border:1px solid rgba(203,213,225,.8)}
+.river-chip.wan{color:#b91c1c}.river-chip.tong{color:#1d4ed8}.river-chip.tiao{color:#15803d}.river-chip.zi{color:#7e22ce}
+.river-chip.auto{background:rgba(226,232,240,.32);color:#e2e8f0;border-style:dashed;border-color:rgba(148,163,184,.6)}
+.side-melds{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.side-melds:empty{display:none}
+.meld-tag{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;
+  background:rgba(139,92,246,.28);color:#ddd6fe;border:1px solid rgba(139,92,246,.4)}
+.side-hint{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.hint-tag{display:inline-flex;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700}
+.hint-tag.warn{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+.hint-tag.danger{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+.todo-row{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;color:#94a3b8;min-height:20px}
+.todo-k{color:#94a3b8;white-space:nowrap}
+/* 底部居中：本家最优策略卡 */
+#hud-bottom-strategy{left:50%;bottom:62px;transform:translateX(-50%);width:clamp(460px,52vw,720px);max-width:calc(100vw - 28px);
+  padding:10px 14px 9px;border-radius:16px;border-color:rgba(56,189,248,.34);overflow:hidden}
+#hud-bottom-strategy:before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(56,189,248,.75),transparent)}
+.strategy-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.strategy-head .card-title{font-size:13.5px;color:#e2e8f0}
+.strategy-sub{font-size:10.5px;color:#94a3b8}
+.strategy-badges{margin-left:auto;display:inline-flex;gap:6px}
+.strategy-badges .mini{padding:2px 8px;font-size:10.5px;border-radius:999px}
+.strategy-badges .mini.has-bad{border-color:rgba(239,68,68,.55);color:#fca5a5}
+.strategy-predict{margin-top:6px;font-size:11.5px;color:#94a3b8}
+.strategy-row{display:flex;align-items:flex-start;gap:10px;margin-top:5px;flex-wrap:wrap}
+.strategy-rec{flex:1 1 280px;min-width:0;font-size:12.5px;color:#e2e8f0;font-variant-numeric:tabular-nums;line-height:1.55}
+.strategy-rec b{color:#f8fafc;font-size:14px}
+.rec-waits{color:#7dd3fc;font-size:11.5px}
+.strategy-risk{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.risk-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.risk-pill .risk-k{font-weight:700;opacity:.92}
+.risk-pill.safe{background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.45)}
+.risk-pill.danger{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.45)}
+.risk-pill .hud-todo{background:rgba(15,23,34,.35);border-color:rgba(148,163,184,.3);color:#cbd5e1}
+#hand-strip{margin-top:6px;padding:0;gap:2px}
+#hand-strip .tile.big{min-width:24px;height:26px;font-size:10.5px;padding:0 3px}
+/* 最新事件 toast（短条，不挡牌桌） */
+#latest-event{position:absolute;left:50%;bottom:236px;transform:translateX(-50%);z-index:18;pointer-events:none;
+  background:rgba(15,23,34,.62);backdrop-filter:blur(10px);border:1px solid rgba(148,210,235,.22);
+  border-left:3px solid #f59e0b;border-radius:10px;padding:5px 12px;font-size:11.5px;font-weight:700;color:#e2e8f0;
+  max-width:min(640px,80vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 本家手牌 / 规则详情抽屉（默认收起，玻璃态；保留拖拽/拉伸/透明度） */
+#hud-panel{display:none;position:fixed;left:max(14px,calc(50% - 280px));top:54px;right:auto;bottom:auto;
+  width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 132px);padding:10px 13px;overflow:auto;z-index:46;
+  background:rgba(15,23,34,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(148,210,235,.35);border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.55);
+  flex-direction:column;gap:8px;resize:both;pointer-events:auto}
+#hud-panel.open{display:flex}
+#hud-panel .panel-title{color:#e0f2fe}
+#hud-panel .sec-t{color:#7dd3fc}
+/* 完整记牌器浮层（点击右上角剩余牌池卡展开） */
+#counter-panel{display:none;position:fixed;left:50%;top:50%;right:auto;bottom:auto;transform:translateX(-50%) translateY(-50%);
+  width:min(560px,calc(100vw - 28px));max-height:78vh;overflow:auto;padding:12px 14px;z-index:52;
+  pointer-events:auto;border-radius:14px;background:rgba(15,23,34,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(148,210,235,.42);box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 26px rgba(56,189,248,.18)}
+#counter-panel.open{display:block}
+#counter-panel .panel-title{font-size:13px;color:#e0f2fe;margin-bottom:8px;gap:8px}
+#counter-panel #counter-sub{font-weight:400;font-size:10px;color:#94a3b8;margin-right:auto}
+#counter-panel .panel-title .mini{padding:2px 9px;font-size:10.5px;border-radius:999px}
+/* 快速记牌条 / 待确认条（重交互工具：默认收起，玻璃态） */
+.quick-bar{position:absolute;left:50%;top:278px;transform:translateX(-50%);z-index:24;max-width:min(760px,92vw);
+  background:rgba(15,23,34,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(148,210,235,.28);border-radius:14px;padding:7px 10px 8px;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.qb-title{color:#7dd3fc}
+.qb-players .chip{background:rgba(30,41,59,.6);border-color:rgba(148,210,235,.22);color:#cbd5e1}
+.qb-players .chip.active{background:linear-gradient(135deg,#0891b2,#38bdf8);border-color:transparent;color:#04131f}
+.suggest-bar{position:absolute;left:50%;top:222px;transform:translateX(-50%);z-index:25;max-width:78vw}
+.suggest-bar.flash .sg-chip{box-shadow:0 0 0 2px rgba(245,158,11,.6),0 0 18px rgba(245,158,11,.45)}
+.sg-chip{background:rgba(15,23,34,.82);backdrop-filter:blur(10px)}
+/* 底部极简播控条 */
+.controls{position:fixed;inset:auto 0 0 0;height:50px;display:flex;align-items:center;gap:8px;padding:0 14px;z-index:50;
+  background:linear-gradient(180deg,rgba(5,10,18,.3),rgba(5,10,18,.84));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid rgba(148,210,235,.18);font-size:12px;opacity:.72;transition:opacity .2s}
+.controls:hover{opacity:1}
+.controls button,.controls .btn,.controls select{background:rgba(30,41,59,.6);border:1px solid rgba(148,210,235,.22);
+  color:#e2e8f0;border-radius:999px;padding:5px 11px;font-size:11.5px}
+.controls button:hover,.controls .btn:hover{border-color:#38bdf8;color:#e0f2fe}
+.controls button.primary{background:linear-gradient(135deg,#0891b2,#38bdf8);border:0;color:#04131f;font-weight:800}
+.controls input[type=range]{accent-color:#38bdf8}
+.controls .ck{color:#94a3b8;font-size:11px}
+/* 抽屉 / 区间 / 学习卡片玻璃态微调 */
+.drawer{background:rgba(5,10,18,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:60;border-top:0;padding-top:52px}
+.drawer-inner{padding:14px 18px 42px;max-width:1320px;margin:0 auto}
+.drawer-head{color:#e0f2fe}
+.drawer-head b{color:#38bdf8}
+.box{background:rgba(15,23,34,.66);border:1px solid rgba(148,210,235,.2)}
+.range-box{position:fixed;right:14px;bottom:60px;z-index:70;width:min(390px,calc(100vw - 28px));padding:11px 13px;
+  border:1px solid rgba(148,210,235,.35);border-radius:14px;background:rgba(15,23,34,.88);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);box-shadow:0 10px 34px rgba(0,0,0,.5)}
+.range-head{color:#7dd3fc}
+.learn-tip{position:absolute;left:50%;top:86px;transform:translateX(-50%);z-index:34;pointer-events:auto;
+  background:rgba(15,23,34,.8);backdrop-filter:blur(10px);border:1px solid rgba(56,189,248,.5);
+  color:#e0f2fe;border-radius:999px;padding:5px 14px;font-size:11.5px;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.learn-tip label{color:#7dd3fc}
+.learn-card{background:rgba(15,23,34,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(56,189,248,.45);border-radius:14px}
+.player-river{background:rgba(15,23,34,.55);border:1px solid rgba(148,210,235,.22);border-radius:10px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.player-river .pr-head{color:#7dd3fc}
+/* 学习模式：HUD 浮卡让位给识别框（提示面板仍可点/可拖/可拉伸） */
+body.learn-mode .hud-card{pointer-events:none;opacity:.32}
+body.learn-mode #hud-top-alert{display:none}
+body.learn-mode #hud-panel{pointer-events:auto;opacity:1}
+body.learn-mode #hud-pool-popover,body.learn-mode #hud-todo-demo-banner{pointer-events:none}
+body.clean #hud-panel,body.clean #counter-panel,body.clean #quick-bar,body.clean #suggest-bar{display:none}
+@media (max-width:1150px){
+  #hud-left-card,#hud-right-card{width:160px;padding:8px}
+  #hud-pool-card{width:230px}
+  #hud-status-pill{max-width:250px}
+  .topbar .vname{display:none}
+  #hud-bottom-strategy{width:calc(100vw - 28px)}
+}
+@media (max-height:760px){
+  #hud-left-card,#hud-right-card{max-height:46vh;overflow:auto}
+  #hud-top-alert{padding:8px 12px}
+  #hud-bottom-strategy{padding:8px 12px}
+}
 </style>
 </head>
 <body>
@@ -551,6 +796,18 @@ body.clean .hud-bottom{left:16px;right:16px}
   <span id="mode-badge" class="badge playing">自动识别 · 本地 ONNX 视觉模型</span>
   <span id="video-name" class="vname"></span>
   <div class="clock"><b id="t-now">00:00</b> / <span id="t-end">00:00</span></div>
+  <button id="btn-rivers" title="显示或隐藏按玩家方位排列的出牌记录">记牌方位</button>
+  <button id="btn-hud-detail" title="展开/收起 本家手牌与规则详情">本家手牌/规则详情</button>
+  <button id="btn-learn" class="warn" title="识别到牌自动暂停，点画面上的框直接纠正并写入学习库">🎓 学习模式：关</button>
+  <button id="btn-diag" class="warn" title="识别诊断：显示 det_id/track_id、分类 Top3、运动状态、归属依据与事件编号；只旁路记录，不改识别结果">🔍 识别诊断：关</button>
+  <button id="btn-entry" class="warn">✎ 录入 / 纠错</button>
+  <button id="btn-quickbar" class="warn" title="显示/隐藏快速记牌条">⌨ 记牌条：关</button>
+  <button id="btn-pending" title="待确认归属：点击展开待确认归属快捷处理条">待确认 <span id="pending-count">0</span></button>
+  <label class="ck" title="自动忽略误检（和以前忽略过的筹码/牌背长得像的就不算牌）"><input type="checkbox" id="auto-ignore-toggle" checked> 自动忽略</label>
+  <label class="ck" title="显示/隐藏 HUD 面板（记牌器/详情/快速记牌条）"><input type="checkbox" id="panel-toggle" checked> 面板</label>
+  <button id="btn-fullscreen" title="全屏显示（F 键切换，Esc 退出）">⛶ 全屏</button>
+  <button id="btn-ui-demo" title="预览待做排版（模拟数据）" aria-label="预览待做排版（模拟数据）">预览排版</button>
+  <a class="btn" href="/">⟵ 玩法</a>
 </div>
 
 <div class="stage" id="stage">
@@ -562,12 +819,88 @@ body.clean .hud-bottom{left:16px;right:16px}
   <button type="button" id="diag-panel-toggle" title="显示/隐藏诊断详情">诊断面板</button>
   <div id="player-rivers" class="player-rivers"></div>
   <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="edge-ticks left"></div><div class="edge-ticks right"></div>
   <div class="learn-tip hidden" id="learn-tip">学习模式：拖拽画框标注漏掉/框错的牌，点框可纠正
     <label title="默认隐藏手牌框，优先显示公共区域（桌面/牌河）的牌"><input type="checkbox" id="learn-hand-toggle"> 显示手牌框</label>
   </div>
   <div class="hud-layer" id="hud-layer">
+    <!-- AR HUD v2 · 6 大浮动模块 -->
+    <div class="hud-card" id="hud-status-pill" title="AI 识别状态">
+      <div class="status-line">
+        <span class="status-dot off" id="hud-status-dot"></span>
+        <span class="status-text" id="hud-status-text">AI · 等待识别</span>
+        <span class="status-icons" aria-hidden="true">
+          <svg viewBox="0 0 16 12" fill="none" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 9.5v1.5M5 7.5v3.5M8.5 5.5v5.5M12 3.5v7.5"/></svg>
+          <span class="battery ok" id="hud-battery"><i></i></span>
+        </span>
+      </div>
+      <div class="status-sub" id="hud-status-sub">眼镜视角 · 智能麻将 · 等待开局 | HUD v2</div>
+    </div>
+
+    <div class="hud-card" id="hud-top-alert">
+      <div class="alert-title" id="hud-alert-title">等待开局 · 监测牌面中</div>
+      <div class="alert-tags" id="hud-alert-tags"></div>
+      <div class="alert-predict">预测牌型：<span id="hud-alert-predict-val"><span class="hud-todo" title="待后端接入对手牌型预测；当前仅保留排版占位">待做（对手牌型预测未接入）</span></span></div>
+    </div>
+
+    <div class="hud-card" id="hud-pool-card" title="记牌器 · 剩余张数 = 总张数 − 已见牌（点击展开完整记牌器）">
+      <div class="card-head">
+        <span class="card-title">剩余牌池</span>
+        <span class="card-sub">记牌器</span>
+        <button type="button" id="hud-pool-expand" class="mini" title="展开完整 34 张记牌器">展开</button>
+      </div>
+      <div class="pool-sub">记牌器 · 剩余张数 = 总张数 − 已见牌</div>
+      <div class="pool-summary" id="hud-pool-summary">万 — | 条 — | 筒 — | 字 —</div>
+      <div class="pool-zi" id="hud-pool-zi"><span class="muted">字牌：—</span></div>
+    </div>
+
+    <aside class="hud-card side-card" id="hud-left-card">
+      <span class="crosshair" aria-hidden="true"></span>
+      <div class="side-head"><span class="side-name" id="hud-left-name">上家</span><span class="side-count" id="hud-left-count">已出 0 张</span></div>
+      <div class="side-label">已打</div>
+      <div class="side-river" id="hud-left-river"><span class="muted">暂无出牌</span></div>
+      <div class="side-melds" id="hud-left-melds"></div>
+      <div class="side-hint" id="hud-left-hint" style="display:none"></div>
+      <div class="todo-row"><span class="todo-k">预测牌型：</span><span class="todo-val" id="hud-left-shape"><span class="hud-todo" title="待后端接入：上家牌型预测">待做</span></span></div>
+      <div class="todo-row"><span class="todo-k">可能需要：</span><span class="todo-val" id="hud-left-need"><span class="hud-todo" title="待后端接入：上家可能需要牌">待做</span></span></div>
+    </aside>
+
+    <aside class="hud-card side-card" id="hud-right-card">
+      <span class="crosshair" aria-hidden="true"></span>
+      <div class="side-head"><span class="side-name" id="hud-right-name">下家</span><span class="side-count" id="hud-right-count">已出 0 张</span></div>
+      <div class="side-label">已打</div>
+      <div class="side-river" id="hud-right-river"><span class="muted">暂无出牌</span></div>
+      <div class="side-melds" id="hud-right-melds"></div>
+      <div class="side-hint" id="hud-right-hint" style="display:none"></div>
+      <div class="todo-row"><span class="todo-k">预测牌型：</span><span class="todo-val" id="hud-right-shape"><span class="hud-todo" title="待后端接入：下家牌型预测">待做</span></span></div>
+      <div class="todo-row"><span class="todo-k">可能需要：</span><span class="todo-val" id="hud-right-need"><span class="hud-todo" title="待后端接入：下家可能需要牌">待做</span></span></div>
+    </aside>
+
+    <section class="hud-card" id="hud-bottom-strategy">
+      <div class="strategy-head">
+        <span class="card-title">本家最优策略 · 综合收益最高</span>
+        <span class="strategy-sub" id="hud-strategy-sub">当前处于等待手牌 / 向听分析状态</span>
+        <span class="strategy-badges">
+          <button type="button" class="mini" id="hud-strategy-checks" title="查看规则检查明细">规则检查 —</button>
+          <button type="button" class="mini" id="btn-strategy-detail" title="展开本家手牌 / 规则详情">手牌/详情 ▾</button>
+        </span>
+      </div>
+      <div class="strategy-predict">预测牌型：<span id="hud-strategy-predict-val"><span class="hud-todo" title="待后端接入：番种与收益预测；当前仅保留排版占位">待做（番种与收益预测未接入）</span></span></div>
+      <div class="strategy-row">
+        <div class="strategy-rec" id="hud-strategy-rec"><span class="muted">推荐待留：识别手牌后自动计算</span></div>
+        <div class="strategy-risk" id="hud-strategy-risk">
+          <span class="risk-pill safe" title="安全打：暂无精确点炮风险计算"><span class="risk-k">安全打：</span><span class="hud-todo" title="待后端接入：精确安全打 / 点炮风险计算">待做</span></span>
+          <span class="risk-pill danger" title="慎打 · 点炮风险：暂无精确点炮风险计算"><span class="risk-k">慎打 · 点炮风险：</span><span class="hud-todo" title="待后端接入：精确安全打 / 点炮风险计算">待做</span></span>
+        </div>
+      </div>
+      <div class="hand-strip" id="hand-strip"></div>
+    </section>
+
+    <div class="toast" id="latest-event">等待开局…</div>
+    <div id="hud-todo-demo-banner" class="hud-demo-banner hidden">演示排版模式（模拟数据）</div>
+
     <aside class="panel" id="counter-panel">
-      <div class="panel-title">记牌器 <span id="counter-sub">剩余张数 = 总张数 − 已见牌</span></div>
+      <div class="panel-title"><span>剩余牌池 · 记牌器 <span id="counter-sub">剩余张数 = 总张数 − 已见牌</span></span><button type="button" id="hud-pool-close" class="mini" title="收起完整记牌器">收起</button></div>
       <div id="counter-groups"><div class="muted">正在加载…</div></div>
     </aside>
 
@@ -575,6 +908,7 @@ body.clean .hud-bottom{left:16px;right:16px}
       <div class="panel-title hud-drag" id="hud-drag" title="拖动标题栏移动面板；右下角可拉伸大小">
         <span>眼镜提示 <span id="phase-chip">等待开局</span></span>
         <span class="hud-tools">
+          <button type="button" id="hud-panel-close" title="收起详情面板">✕</button>
           <input type="range" id="hud-alpha" min="10" max="95" value="55" title="面板透明度（越小越透明，越能看到后面的牌）">
           <button type="button" id="hud-reset" title="恢复面板默认位置/大小/透明度">↺</button>
         </span>
@@ -610,13 +944,9 @@ body.clean .hud-bottom{left:16px;right:16px}
       </div>
     </aside>
 
-    <div class="hud-bottom">
-      <div class="toast" id="latest-event">等待开局…</div>
-      <div class="hand-strip" id="hand-strip"></div>
-    </div>
   </div>
 
-  <div class="quick-bar" id="quick-bar">
+  <div class="quick-bar hidden" id="quick-bar">
     <div class="qb-head">
       <span class="qb-title">快速记牌</span>
       <span class="qb-players" id="qb-players"></span>
@@ -632,21 +962,13 @@ body.clean .hud-bottom{left:16px;right:16px}
   <button id="btn-play" class="primary">▶ 播放</button>
   <button id="btn-back" title="后退 5 秒">-5s</button>
   <button id="btn-fwd" title="前进 5 秒">+5s</button>
-  <button id="btn-range" title="输入视频时间范围并复制问题定位信息">区间</button>
-  <button id="btn-rivers" title="显示或隐藏按玩家方位排列的出牌记录">记牌方位</button>
   <input id="seek" type="range" min="0" max="1000" value="0" step="1">
   <select id="speed" title="播放速度">
     <option value="0.5">0.5×</option><option value="1" selected>1.0×</option>
     <option value="2">2.0×</option><option value="4">4.0×</option>
   </select>
+  <button id="btn-range" title="输入视频时间范围并复制问题定位信息">区间</button>
   <label class="ck"><input type="checkbox" id="hud-toggle" checked> HUD</label>
-  <label class="ck"><input type="checkbox" id="panel-toggle" checked> 侧栏</label>
-  <button id="btn-fullscreen" title="全屏显示（F 键切换，Esc 退出）">⛶ 全屏</button>
-  <button id="btn-learn" class="warn" title="识别到牌自动暂停，点画面上的框直接纠正并写入学习库">🎓 学习模式：关</button>
-  <button id="btn-diag" class="warn" title="识别诊断：显示 det_id/track_id、分类 Top3、运动状态、归属依据与事件编号；只旁路记录，不改识别结果">🔍 识别诊断：关</button>
-  <button id="btn-entry" class="warn">✎ 录入 / 纠错</button>
-  <button id="btn-quickbar" class="warn" title="显示/隐藏快速记牌条">⌨ 记牌条：开</button>
-  <a class="btn" href="/">⟵ 选择玩法</a>
 </footer>
 
 <div class="range-box hidden" id="range-box">
@@ -727,9 +1049,7 @@ body.clean .hud-bottom{left:16px;right:16px}
             <span id="corr-msg"></span>
           </div>
           <div class="row" style="margin-top:8px">
-            <label class="ck" title="你点过“忽略”的误检（筹码、牌背…）会记住样子；以后长得像的检测直接忽略，不用反复点">
-              <input type="checkbox" id="auto-ignore-toggle" checked> 自动忽略误检（和以前忽略过的筹码/牌背长得像的就不算牌）
-            </label>
+            <span class="muted" title="你点过“忽略”的误检（筹码、牌背…）会记住样子；以后长得像的检测直接忽略，不用反复点">自动忽略误检：顶部工具栏可开关（和以前忽略过的筹码/牌背长得像的就不算牌）</span>
             <span id="auto-ignore-info" class="muted"></span>
           </div>
           <div class="row" style="margin-top:8px">
@@ -1681,6 +2001,279 @@ body.clean .hud-bottom{left:16px;right:16px}
       }).catch(function(){ btn.disabled = false; if (msg) msg.textContent = '网络错误'; });
   });
 
+  // ---------------- AR HUD v2：待做占位配置 & 演示预览（默认关闭，绝不默认显示模拟数据） ----------------
+  var UI_DEMO = /[?&]uiDemo=1(?:&|$)/.test(location.search);
+  var HUD_TODO_SLOTS = {
+    alert_predict: {label: '待做（对手牌型预测未接入）', tip: '待后端接入：对手牌型预测；当前仅保留排版占位', demo: '清一色 · 万 64%'},
+    left_shape: {label: '待做', tip: '待后端接入：上家牌型预测', demo: '混一色 · 筒 41%'},
+    left_need: {label: '待做', tip: '待后端接入：上家可能需要牌', demo: '3万、6筒'},
+    right_shape: {label: '待做', tip: '待后端接入：下家牌型预测', demo: '碰碰胡 · 条 33%'},
+    right_need: {label: '待做', tip: '待后端接入：下家可能需要牌', demo: '2筒、8条'},
+    strategy_predict: {label: '待做（番种与收益预测未接入）', tip: '待后端接入：番种与收益预测；当前仅保留排版占位', demo: '平胡 · 预计 2 番 · 收益 +12'},
+    safe_discard: {label: '待做', tip: '待后端接入：精确安全打 / 点炮风险计算', demo: '1万、9筒'},
+    danger_discard: {label: '待做', tip: '待后端接入：精确安全打 / 点炮风险计算', demo: '5万、7筒'}
+  };
+  // 统一占位渲染：有真实值 → 真实值；无真实值 → 默认「待做」柔和胶囊（带 tooltip）；仅 UI_DEMO 预览时才填示例值
+  function renderTodoOrReal(realVal, todoLabel, demoVal, tipLabel){
+    var hasReal = !(realVal == null || realVal === '' || (Array.isArray(realVal) && !realVal.length));
+    if (hasReal) return esc(String(realVal));
+    if (UI_DEMO) return '<span class="hud-demo-val">' + esc(demoVal == null ? '示例' : String(demoVal)) + '</span>';
+    return '<span class="hud-todo" title="' + esc(tipLabel || ('待后端接入：' + (todoLabel || '待做'))) + '">' +
+      esc(todoLabel || '待做') + '</span>';
+  }
+  function renderSlot(slotKey, realVal){
+    var s = HUD_TODO_SLOTS[slotKey] || {label: '待做', tip: '待后端能力接入', demo: '示例'};
+    return renderTodoOrReal(realVal, s.label, s.demo, s.tip);
+  }
+  function setUiDemo(on){
+    UI_DEMO = !!on;
+    document.body.classList.toggle('ui-demo', UI_DEMO);
+    var banner = $('hud-todo-demo-banner');
+    if (banner) banner.classList.toggle('hidden', !UI_DEMO);
+    var btn = $('btn-ui-demo');
+    if (btn) btn.classList.toggle('active', UI_DEMO);
+    renderHudModules(lastView || {});
+  }
+  var HUD_MELD_NAMES = {peng: '碰', chi: '吃', ming_gang: '明杠', gang: '杠', an_gang: '暗杠', bu_gang: '补杠'};
+  function hudMeldText(m){
+    if (!m) return {label: '副露', tiles: '', short: '副露'};
+    var label = m.action_label || HUD_MELD_NAMES[m.action] || m.action || '副露';
+    var tiles = (m.tiles && m.tiles.length ? m.tiles : [m.tile]).filter(Boolean).map(String);
+    var txt;
+    if (m.action === 'chi' && tiles.length >= 3) txt = tiles.join('-');
+    else txt = String(m.tile || tiles[0] || '');
+    return {label: label, tiles: txt, short: label + (txt ? ' ' + txt : '')};
+  }
+  function renderHudStatus(data){
+    data = data || {};
+    var rec = data.recognition || {}, rule = data.rule || {};
+    var stale = Number(rec.stale_s || 0), phase = data.phase || 'waiting';
+    var dot = 'off', text = 'AI · 等待识别';
+    if (rec.warming) { dot = 'warn'; text = 'AI · 模型预热中'; }
+    else if (rec.status === 'unavailable') { dot = 'bad'; text = 'AI · 模型不可用'; }
+    else if (rec.status === 'error') { dot = 'bad'; text = 'AI · 识别出错'; }
+    else if (rec.auto || rec.status === 'running') {
+      if (stale >= 1.5) { dot = 'warn'; text = 'AI · 识别滞后 ' + stale.toFixed(1) + 's'; }
+      else { dot = 'ok'; text = 'AI · 实时识别中'; }
+    } else if (data.auto_status === 'off' || rec.status === 'off') { dot = 'off'; text = 'AI · 未开启（手动录入）'; }
+    var dt = $('hud-status-dot'); if (dt) dt.className = 'status-dot ' + dot;
+    var tx = $('hud-status-text'); if (tx) tx.textContent = text;
+    var sub = '眼镜视角 · 智能' + (rule.name || '麻将') + ' · ' + (data.phase_label || phase);
+    if (rec.saved) sub += ' · 已保存回放';
+    if (rec.auto_t != null) {
+      sub += ' · 识别 t=' + Number(rec.auto_t).toFixed(1) + 's';
+      if (stale >= 1.5) sub += '（滞后 ' + stale.toFixed(1) + 's）';
+    }
+    sub += ' | HUD v2';
+    var se = $('hud-status-sub'); if (se) se.textContent = sub;
+    var bat = $('hud-battery'); if (bat) bat.className = 'battery ' + (dot === 'ok' ? 'ok' : dot === 'warn' ? 'warn' : dot === 'bad' ? 'bad' : 'off');
+  }
+  function renderTopAlert(data){
+    data = data || {};
+    var pending = data.pending || [];
+    var latestEv = data.latest_event || null;
+    var lastPlaced = (data.turn && data.turn.last_placed) || null;
+    var autoMelds = (data.melds || []).filter(function(m){ return m && m.action; });
+    var meldLast = null;
+    autoMelds.forEach(function(m){ if (meldLast == null || Number(m.t || 0) >= Number(meldLast.t || 0)) meldLast = m; });
+    var title = '等待开局 · 监测牌面中';
+    var evT = latestEv ? Number(latestEv.timestamp || 0) : -1;
+    var lp = (lastPlaced && lastPlaced.player) ? lastPlaced : null;
+    var lpP = lp ? Number(lp.t || 0) : -1;
+    var mP = meldLast ? Number(meldLast.t || 0) : -1;
+    var top = Math.max(evT, lpP, mP);
+    if (top >= 0) {
+      if (mP >= 0 && top === mP && meldLast) {
+        var mt = hudMeldText(meldLast);
+        title = '<b>' + esc(meldLast.player || '?') + '</b> · ' + esc(mt.label) + ' <b>' + esc(mt.tiles) + '</b>';
+      } else if (lp && lpP >= evT) {
+        var guess = lp.certain === false ? '<span class="alert-guess">待确认 · </span>' : '';
+        title = (lp.player ? '<b>' + esc(lp.player) + '</b> · ' : '') + guess + '已打 <b>' + esc(lp.tile || '?') + '</b>';
+      } else if (latestEv) {
+        var evTiles = latestEv.tiles && latestEv.tiles.length > 1 ? latestEv.tiles.join(' ') : (latestEv.tile || '');
+        if (latestEv.action === 'discard' || !latestEv.action) {
+          title = '<b>' + esc(latestEv.player || '?') + '</b> · 已打 <b>' + esc(evTiles || '?') + '</b>';
+        } else {
+          title = '<b>' + esc(latestEv.player || '?') + '</b> · ' + esc(latestEv.action_label || '出牌') + ' <b>' + esc(evTiles || '') + '</b>';
+        }
+      }
+    }
+    var tags = [];
+    if (meldLast) { var mtx = hudMeldText(meldLast); tags.push({cls: 'meld', html: esc((meldLast.player ? meldLast.player + ' · ' : '') + mtx.short)}); }
+    autoMelds.slice(-2).forEach(function(m){
+      if (m === meldLast) return;
+      var mx = hudMeldText(m);
+      tags.push({cls: 'meld', html: esc((m.player ? m.player + ' · ' : '') + mx.short)});
+    });
+    if (latestEv && latestEv.action && latestEv.action !== 'discard' && !meldLast) {
+      var et = latestEv.tiles && latestEv.tiles.length ? latestEv.tiles.join(' ') : (latestEv.tile || '');
+      tags.push({cls: 'meld', html: esc((latestEv.player || '') + ' · ' + (latestEv.action_label || latestEv.action) + ' ' + et)});
+    }
+    if (pending.length) tags.push({cls: 'warn clickable', action: 'show-pending', html: '待确认归属 ' + pending.length + ' 张 · 点击处理'});
+    var oc = data.order_check || null;
+    if (oc && oc.ok === false && (oc.violations || []).length) tags.push({cls: 'danger', html: '出牌顺序不符逆时针轮转'});
+    (data.opponents || []).forEach(function(p){
+      if (!p || !p.name) return;
+      var hint = String(p.tenpai_hint == null ? '' : p.tenpai_hint);
+      if (p.inferred && hint && hint !== '—' && hint !== '-') tags.push({cls: 'warn', html: esc(p.name + ' 听牌风险 ' + hint)});
+      if (p.danger_tiles && p.danger_tiles.length) tags.push({cls: 'danger', html: esc(p.name + ' 危险牌 ' + p.danger_tiles.slice(0, 3).join('、'))});
+    });
+    if (tags.length > 4) {
+      var moreN = tags.length - 3;
+      tags = tags.slice(0, 3);
+      tags.push({cls: 'warn', html: '+' + moreN + ' 条状态'});
+    }
+    if (UI_DEMO && !tags.length) {
+      tags.push({cls: 'meld', html: '碰 八万'});
+      tags.push({cls: 'warn', html: '听牌风险 · 中'});
+    }
+    var tagEl = $('hud-alert-tags');
+    if (tagEl) tagEl.innerHTML = tags.map(function(x){
+      return '<span class="alert-tag ' + x.cls + '"' + (x.action ? ' data-action="' + x.action + '" title="点击展开待确认归属快捷处理条"' : '') + '>' + x.html + '</span>';
+    }).join('');
+    var titleEl = $('hud-alert-title'); if (titleEl) titleEl.innerHTML = title;
+    var predEl = $('hud-alert-predict-val'); if (predEl) predEl.innerHTML = renderSlot('alert_predict', '');
+  }
+  var HUD_ZI_SHORT = {'东风': '东', '南风': '南', '西风': '西', '北风': '北', '红中': '中', '发财': '发', '白板': '白'};
+  function renderPoolCard(data){
+    data = data || {};
+    var groups = data.tile_groups || [];
+    var order = ['万', '条', '筒', '字', '花'], byName = {};
+    groups.forEach(function(g){ byName[String(g.group || '')] = g.tiles || []; });
+    var parts = [];
+    order.forEach(function(name){
+      var tiles = byName[name];
+      if (!tiles || !tiles.length) return;
+      var rem = 0, tot = 0;
+      tiles.forEach(function(c){ rem += Number(c.remaining || 0); tot += Number(c.total || 0); });
+      parts.push('<span class="pg' + (rem <= 0 ? ' zero' : '') + '">' + esc(name) + ' <b>' + rem + '</b>/' + tot + '</span>');
+    });
+    var sumEl = $('hud-pool-summary');
+    if (sumEl) sumEl.innerHTML = parts.length ? parts.join('<span class="pool-sep">|</span>') : '万 — | 条 — | 筒 — | 字 —';
+    var zi = byName['字'] || [];
+    var ziEl = $('hud-pool-zi');
+    if (ziEl) {
+      if (!zi.length) ziEl.innerHTML = '<span class="muted">字牌：—</span>';
+      else ziEl.innerHTML = zi.map(function(c){
+        var nm = HUD_ZI_SHORT[c.tile] || c.tile;
+        var rem = Number(c.remaining || 0);
+        return '<span class="zi-item' + (rem <= 0 ? ' rem-0' : '') + '" title="' + esc(c.tile + ' 剩余 ' + rem + ' / ' + c.total) + '">' +
+          esc(nm) + '<b>' + rem + '</b></span>';
+      }).join('');
+    }
+  }
+  function renderSideCard(side, data, name){
+    data = data || {};
+    var rivers = data.rivers || {};
+    var riv = rivers[name] || {};
+    var ordered = riv.ordered || [];
+    var card = $('hud-' + side + '-card');
+    var st = data.state || {};
+    if (card) card.classList.toggle('turn-active', !!name && st.current_player === name);
+    var nmEl = $('hud-' + side + '-name'); if (nmEl) nmEl.textContent = name || '';
+    var cntEl = $('hud-' + side + '-count'); if (cntEl) cntEl.textContent = '已出 ' + ordered.length + ' 张';
+    var riverEl = $('hud-' + side + '-river');
+    if (riverEl) {
+      if (!ordered.length) riverEl.innerHTML = '<span class="muted">暂无出牌</span>';
+      else riverEl.innerHTML = ordered.map(function(item){
+        var tile = String(item.tile || '?');
+        var auto = item.source === 'auto';
+        return '<span class="river-chip ' + suitClass(tile) + (auto ? ' auto' : '') + '" title="' +
+          esc(fmtT(item.t || 0) + (auto ? ' · 自动识别' : ' · 手动标记')) + '">' + esc(tile) + '</span>';
+      }).join('');
+    }
+    var melds = [];
+    (data.melds || []).forEach(function(m){ if (m && m.action && m.player === name) melds.push({auto: true, m: m}); });
+    (data.records || []).forEach(function(r){
+      if (r && r.player === name && r.action && r.action !== 'discard' && r.action !== 'draw') melds.push({auto: false, m: r});
+    });
+    var meldEl = $('hud-' + side + '-melds');
+    if (meldEl) meldEl.innerHTML = melds.map(function(x){
+      var t = hudMeldText(x.m);
+      return '<span class="meld-tag" title="' + esc(x.auto ? '自动识别副露（不计入牌河）' : '手动标记副露') + '">' + esc(t.short) + '</span>';
+    }).join('');
+    var opp = (data.opponents || []).filter(function(p){ return p && p.name === name; })[0] || null;
+    var hintEl = $('hud-' + side + '-hint');
+    if (hintEl) {
+      var bits = [];
+      if (opp && opp.inferred) {
+        var h = String(opp.tenpai_hint == null ? '' : opp.tenpai_hint);
+        if (h && h !== '—' && h !== '-') bits.push('<span class="hint-tag warn">听牌风险 ' + esc(h) + '</span>');
+        if (opp.danger_tiles && opp.danger_tiles.length) bits.push('<span class="hint-tag danger">危险牌 ' + esc(opp.danger_tiles.slice(0, 4).join('、')) + '</span>');
+      }
+      hintEl.innerHTML = bits.join('');
+      hintEl.style.display = bits.length ? '' : 'none';
+    }
+    var shapeEl = $('hud-' + side + '-shape'); if (shapeEl) shapeEl.innerHTML = renderSlot(side + '_shape', '');
+    var needEl = $('hud-' + side + '-need'); if (needEl) needEl.innerHTML = renderSlot(side + '_need', '');
+    // 悬停显示现有暗牌均匀先验基线（不冒充“预测牌型/可能需要”）
+    var hi = (data.hidden_inference && data.hidden_inference.by_player && data.hidden_inference.by_player[name]) || null;
+    var tip = '';
+    if (hi && hi.top && hi.top.length) {
+      tip = '暗牌均匀先验基线（未校准，仅供参考，不是预测牌型）：' +
+        hi.top.slice(0, 4).map(function(x){ return x.tile + ' ' + Math.round(Number(x.prob || 0) * 100) + '%'; }).join('、');
+    }
+    if (card) card.title = tip;
+  }
+  function renderBottomStrategy(data){
+    data = data || {};
+    var ha = data.hand_analysis || null;
+    var recEl = $('hud-strategy-rec'), subEl = $('hud-strategy-sub'), checksBtn = $('hud-strategy-checks'), riskEl = $('hud-strategy-risk');
+    if (recEl) {
+      if (ha && ha.available && ha.recommendations && ha.recommendations.length) {
+        var r = ha.recommendations[0];
+        var waits = (r.waits || []).slice(0, 4).map(function(w){ return esc(w.tile) + '(' + (w.remaining == null ? '?' : w.remaining) + ')'; }).join('、');
+        recEl.innerHTML = '推荐打：<b>' + esc(r.discard) + '</b>（' + esc(r.shanten_label || ha.shanten_label || '') +
+          ' · 进张 <b>' + Number(r.waits_total || 0) + '</b> 张）' +
+          '<span class="rec-waits">｜推荐待留/有效牌：' + (waits || '—') + '</span>';
+      } else if (ha && ha.available) {
+        var ws = (ha.waits || []).slice(0, 5).map(function(w){ return esc(w.tile) + '(' + (w.remaining == null ? '?' : w.remaining) + ')'; }).join('、');
+        recEl.innerHTML = '推荐待留：' + (ws || '识别手牌后自动计算') + ' <span class="muted">（' + esc(ha.shanten_label || '') + ' · 进张 ' + Number(ha.waits_total || 0) + ' 张）</span>';
+      } else {
+        recEl.innerHTML = '<span class="muted">推荐待留：识别手牌后自动计算</span>';
+      }
+    }
+    if (subEl) {
+      if (ha && ha.available) subEl.textContent = '当前：' + (ha.shanten_label || '—') + ' · 手牌 ' + Number(ha.hand_count || 0) + ' 张';
+      else subEl.textContent = '当前处于等待手牌 / 向听分析状态';
+    }
+    var checks = data.checks || [];
+    if (checksBtn) {
+      if (!checks.length) { checksBtn.textContent = '规则检查 —'; checksBtn.className = 'mini'; }
+      else {
+        var nOk = checks.filter(function(c){ return c.ok === true; }).length;
+        var nBad = checks.filter(function(c){ return c.ok === false; }).length;
+        checksBtn.textContent = '规则检查 ✓' + nOk + (nBad ? ' ✕' + nBad : '') + ' · ' + checks.length + ' 项';
+        checksBtn.className = 'mini' + (nBad ? ' has-bad' : '');
+      }
+    }
+    var predEl = $('hud-strategy-predict-val'); if (predEl) predEl.innerHTML = renderSlot('strategy_predict', '');
+    if (riskEl) {
+      var danger = [];
+      (data.opponents || []).forEach(function(p){
+        (p && p.danger_tiles ? p.danger_tiles : []).forEach(function(t){ if (danger.indexOf(t) < 0) danger.push(t); });
+      });
+      var dangerReal = danger.length ? danger.slice(0, 6).join('、') : '';
+      riskEl.innerHTML =
+        '<span class="risk-pill safe" title="安全打：暂无精确点炮风险计算"><span class="risk-k">安全打：</span>' + renderSlot('safe_discard', '') + '</span>' +
+        '<span class="risk-pill danger" title="慎打 · 点炮风险：对手危险牌来自现有手牌推演；精确点炮风险待接入"><span class="risk-k">慎打 · 点炮风险：</span>' + renderSlot('danger_discard', dangerReal) + '</span>';
+    }
+  }
+  function renderHudModules(data){
+    data = data || {};
+    renderHudStatus(data);
+    renderTopAlert(data);
+    renderPoolCard(data);
+    var names = [PLAYERS[0] || '我', PLAYERS[1] || '下家', PLAYERS[2] || '对家', PLAYERS[3] || '上家'];
+    renderSideCard('left', data, names[3]);
+    renderSideCard('right', data, names[1]);
+    renderBottomStrategy(data);
+    var n = (data.pending || []).length;
+    var pc = $('pending-count'); if (pc) pc.textContent = String(n);
+    var pb = $('btn-pending'); if (pb) pb.classList.toggle('hot', n > 0);
+    var db = $('btn-ui-demo'); if (db) db.classList.toggle('active', UI_DEMO);
+  }
+
   function render(data){
     lastView = data;
     var rule = data.rule || {};
@@ -1768,6 +2361,7 @@ body.clean .hud-bottom{left:16px;right:16px}
     renderOpponents(data.opponents || [], data);
     renderMarkedEvents(data);
     renderPlayerRivers(data);
+    renderHudModules(data);
     syncQuickPlayer(data);
     renderQuickBar();
     renderSuggestions(data);
@@ -2763,6 +3357,58 @@ body.clean .hud-bottom{left:16px;right:16px}
       ro.observe(panel);
     }
   })();
+  // ---------------- AR HUD v2 交互：详情抽屉 / 完整记牌器 / 待确认 / 演示预览 ----------------
+  function toggleHudDetail(force){
+    var panel = $('hud-panel'); if (!panel) return;
+    var on = (force == null) ? !panel.classList.contains('open') : !!force;
+    panel.classList.toggle('open', on);
+  }
+  var btnHudDetail = $('btn-hud-detail');
+  if (btnHudDetail) btnHudDetail.addEventListener('click', function(){ toggleHudDetail(); });
+  var btnStrategyDetail = $('btn-strategy-detail');
+  if (btnStrategyDetail) btnStrategyDetail.addEventListener('click', function(){ toggleHudDetail(true); });
+  var hudPanelClose = $('hud-panel-close');
+  if (hudPanelClose) hudPanelClose.addEventListener('click', function(){ toggleHudDetail(false); });
+  var btnStrategyChecks = $('hud-strategy-checks');
+  if (btnStrategyChecks) btnStrategyChecks.addEventListener('click', function(){
+    toggleHudDetail(true);
+    var sec = $('checks-sec');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({block: 'nearest'});
+  });
+  var poolCard = $('hud-pool-card'), poolPanel = $('counter-panel');
+  if (poolCard && poolPanel) poolCard.addEventListener('click', function(e){
+    if (e) e.stopPropagation();
+    poolPanel.classList.toggle('open');
+    var open = poolPanel.classList.contains('open');
+    var ex = $('hud-pool-expand'); if (ex) ex.textContent = open ? '收起' : '展开';
+  });
+  var poolCloseBtn = $('hud-pool-close');
+  if (poolCloseBtn && poolPanel) poolCloseBtn.addEventListener('click', function(e){
+    if (e) e.stopPropagation();
+    poolPanel.classList.remove('open');
+    var ex = $('hud-pool-expand'); if (ex) ex.textContent = '展开';
+  });
+  function showPendingBar(){
+    var bar = $('suggest-bar');
+    if (!bar) return;
+    if (bar.classList.contains('hidden') && lastView) renderSuggestions(lastView);
+    bar.classList.remove('hidden');
+    bar.classList.add('flash');
+    setTimeout(function(){ bar.classList.remove('flash'); }, 1200);
+  }
+  var btnPending = $('btn-pending');
+  if (btnPending) btnPending.addEventListener('click', showPendingBar);
+  var topAlertEl = $('hud-top-alert');
+  if (topAlertEl) topAlertEl.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-action="show-pending"]') : null;
+    if (t) showPendingBar();
+  });
+  var btnUiDemo = $('btn-ui-demo');
+  if (btnUiDemo) btnUiDemo.addEventListener('click', function(){ setUiDemo(!UI_DEMO); });
+  document.addEventListener('keydown', function(e){
+    if (e.code === 'Escape' && poolPanel) poolPanel.classList.remove('open');
+  });
+
   document.addEventListener('keydown', function(e){
     var tag = e.target && e.target.tagName;
     if (e.code === 'Space' && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
@@ -2784,6 +3430,7 @@ body.clean .hud-bottom{left:16px;right:16px}
   buildQuickPad();
   renderQuickChips();
   renderQuickBar();
+  setUiDemo(UI_DEMO);
   // 支持 ?t=秒 直接定位到指定画面（便于回看/分享某个时刻）
   var _tParam = /[?&]t=([0-9]+(?:\.[0-9]+)?)/.exec(location.search);
   if (_tParam) {
