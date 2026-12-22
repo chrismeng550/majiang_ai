@@ -213,8 +213,8 @@ def main() -> None:
     def frac(tag, lo, key):
         dts = dt_detail[(tag, lo)]
         return sum(1 for d in dts if key(d)) / max(len(dts), 1)
-    for lo in (40.0, 280.0):
-        A(f"- **{lo:g}-{lo+60:g}s**：p2_live 中 `dt<=0.45` 的命中样本 dt p50/p90 见第 4 节；")
+    for lo, hi in SEGS:
+        A(f"- **{lo:g}-{hi:g}s**：p2_live 中 `dt<=0.45` 的命中样本 dt p50/p90 见第 4 节；")
         A(f"  全 GT `dt>0.2` 占比 p0b {frac('p0b',lo,lambda d:d>0.2):.1%} → p2_live {frac('p2_live',lo,lambda d:d>0.2):.1%}。")
     A("- **dt_or_alignment 的构成**：主要来自**采样/帧间隔对齐**——GT 标注帧与识别结果帧不是同一时刻，")
     A("  结果帧间隔约 0.4–1.5s，取最近帧必然带来 0.2–0.45s 偏差；其次是上述 `alt=t±0.35` 的**结果时间戳标签 bug**。")
