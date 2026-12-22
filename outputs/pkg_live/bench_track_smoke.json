@@ -1,0 +1,179 @@
+{
+  "tag": "track_smoke",
+  "segments": [
+    {
+      "segment": [
+        40.0,
+        50.0
+      ],
+      "speed": 1.0,
+      "samples": 79,
+      "results": 5,
+      "result_fps": 0.5,
+      "lag_p50": 2.73,
+      "lag_p90": 5.09,
+      "lag_max": 5.81,
+      "lag_over_1_5": 0.937,
+      "lag_over_3": 0.405,
+      "rows_mean": 0.68,
+      "uncertain_ratio": 1.0,
+      "owner_unknown_ratio": 1.0,
+      "locked_ratio": 1.0,
+      "gt_frames_hit": 0,
+      "gt_matched": 0,
+      "gt_correct": 0,
+      "gt_top1": null,
+      "gt_total": 0,
+      "gt_recall": null,
+      "pred_precision": null,
+      "zone_certain_ratio": null,
+      "frame_ms_mean": 838.0,
+      "frame_ms_fast": 745.0,
+      "frame_ms_full": 894.0,
+      "n_fast": 3,
+      "n_full": 5,
+      "wrong_sample": [],
+      "track_total": 110,
+      "tentative_ratio_tracks": 0.509,
+      "occluded_ratio_tracks": 0.0,
+      "uncertain_sources": {
+        "det": 42,
+        "turn": 12
+      },
+      "uncertain_flags": {},
+      "results_dump": [
+        {
+          "t": 40.0,
+          "fast": false,
+          "n_rows": 0,
+          "rows": [],
+          "hand": [],
+          "tracks": 2
+        },
+        {
+          "t": 43.672,
+          "fast": true,
+          "n_rows": 1,
+          "rows": [
+            {
+              "tile": "1筒",
+              "zone": "上家",
+              "unc": true,
+              "cx": 881.4,
+              "cy": 398.9,
+              "det": "1筒",
+              "dc": 0.236,
+              "cc": 0.0,
+              "src": "auto",
+              "hits": 3,
+              "ft": 40.0,
+              "top3": [
+                "1筒:0.883",
+                "白板:0.025",
+                "4万:0.022"
+              ]
+            }
+          ],
+          "hand": [
+            "5筒",
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "5条",
+            "白板"
+          ],
+          "tracks": 2
+        },
+        {
+          "t": 45.484,
+          "fast": true,
+          "n_rows": 0,
+          "rows": [],
+          "hand": [
+            "5筒",
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "5条",
+            "白板",
+            "2万"
+          ],
+          "tracks": 0
+        },
+        {
+          "t": 46.406,
+          "fast": false,
+          "n_rows": 0,
+          "rows": [],
+          "hand": [
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "5条",
+            "白板",
+            "2万",
+            "8万",
+            "白板",
+            "2万"
+          ],
+          "tracks": 1
+        },
+        {
+          "t": 48.234,
+          "fast": true,
+          "n_rows": 0,
+          "rows": [],
+          "hand": [
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "5条",
+            "白板",
+            "2万",
+            "8万",
+            "1筒",
+            "2万",
+            "发财",
+            "2万",
+            "2万"
+          ],
+          "tracks": 0
+        }
+      ],
+      "track_metrics": {
+        "track_switches": 0,
+        "wrong_merges": 0,
+        "duplicate_events": 0,
+        "occlusion_recovery": {
+          "num": 0,
+          "den": 0,
+          "rate": null
+        },
+        "confirm_latency_p50": null,
+        "confirm_latency_p90": null,
+        "confirm_latency_n": 0,
+        "confirm_latency_alt_p50": null,
+        "confirm_latency_alt_p90": null,
+        "confirm_latency_alt_n": 0,
+        "per_class": [],
+        "error_stages": {},
+        "totals": {
+          "gt_rows": 0,
+          "matched": 0,
+          "correct": 0,
+          "errors": 0,
+          "dump_frames": 5
+        },
+        "top_wrong_pairs": [],
+        "cases": {}
+      }
+    }
+  ]
+}

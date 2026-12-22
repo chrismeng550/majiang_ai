@@ -76,6 +76,11 @@ TABLE_CLS_MIN = 0.30          # 3/4 及以上方向一致时采用分类器牌�
 TABLE_CLS_STRONG = 0.80       # 覆盖高置信度检测标签所需的四方向一致置信度（实测 9万 0.97 可纠正 5万 0.69）
 TABLE_CLS_ROTATIONS = (0, 90, 180)   # 桌面牌分类复核方向（动态实测 0/90/180 与四方向 Top1 0.948 vs 0.956，耗时省约 25%）
 TABLE_ROI = (0.27, 0.20, 0.80, 0.58)      # 桌面牌局部放大检测区域（画面比例 x1, y1, x2, y2）
+# ---------------------------------------------------------------- 画面质量评估（Step 2）
+QUALITY_SHARP_MIN = 40.0      # 裁片拉普拉斯方差低于该值视为模糊：只用于位置追踪，不作为牌名投票证据
+                              # （labels_v3 GT 裁片 p1≈120；动态密片段 52–72s p1≈38，阈值只拦最模糊的约 1–2.5%）
+QUALITY_BRIGHT_MIN = 35.0     # 裁片平均亮度过低（欠曝）同样不作为牌名证据
+QUALITY_BRIGHT_MAX = 230.0    # 裁片平均亮度过高（过曝）
 TABLE_NMS_IOU = 0.45          # 桌面牌去重 IoU 阈值
 TABLE_SAME_LABEL_IOU = 0.30   # 同牌名重复框的 IoU 阈值（不同牌名只按 TABLE_NMS_IOU 合并，避免把挤在一起的相邻牌并掉）
 HAND_BAND_OVERLAP = 0.20      # 手牌横带内与已识别手牌框的 IoU 低于此值 → 视为副露/漏检手牌，保留而不是按手牌丢弃
@@ -832,6 +837,7 @@ class GlassesVision:
                 continue
             if debug:
                 debug_dets[det_i] = {"status": "kept", "reject_reason": ""}
+            q = _crop_quality(frame, d["box"])
             table_rows.append({
                 "tile": d["tile"],
                 "zone": zone,
@@ -842,6 +848,11 @@ class GlassesVision:
                 "det_conf": round(float(d["conf"]), 3),
                 "det_tile": str(d["tile"]),
                 "roi": bool(d.get("_roi")),
+                # 画面质量（清晰度/亮度/对比度/综合分）：供 TableMemory 决定该帧是否作牌名证据
+                "sharpness": q["sharpness"],
+                "brightness": q["brightness"],
+                "contrast": q["contrast"],
+                "quality": q["quality"],
             })
         # 桌面牌挤在一起（斜视角）时，旧规则里的“中心落在对方框内”会把相邻牌当重复框丢掉
         # （实测 59 帧里 24 条标注因此变成漏检）；生产改只用 IoU + 同牌名 IoU 去重。
@@ -1294,6 +1305,44 @@ def _hand_band_overlap(box: Sequence[float], hand_rows: Sequence[Mapping[str, An
             continue
         best = max(best, _iou(box, hb))
     return best
+
+
+def _crop_quality(frame: Any, box: Sequence[float]) -> dict[str, float]:
+    """裁片质量评估：清晰度（拉普拉斯方差）/ 亮度 / 对比度，CPU 成本 < 1ms/张。
+
+    只读画面像素，不参与识别判定；结果随桌面行进入 ``TableMemory``，由
+    ``quality_weighting`` 决定低质量帧是否只做位置追踪、不作牌名投票证据。
+    """
+    zero = {"sharpness": 0.0, "brightness": 0.0, "contrast": 0.0, "quality": 0.0}
+    if cv2 is None or frame is None or not box or len(box) < 4:
+        return zero
+    try:
+        h, w = frame.shape[:2]
+        x1 = max(0, min(w - 1, int(round(float(box[0])))))
+        y1 = max(0, min(h - 1, int(round(float(box[1])))))
+        x2 = max(x1 + 1, min(w, int(round(float(box[2])))))
+        y2 = max(y1 + 1, min(h, int(round(float(box[3])))))
+        crop = frame[y1:y2, x1:x2]
+        if crop.size == 0:
+            return zero
+        gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY) if crop.ndim == 3 else crop
+        sharp = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+        bright = float(gray.mean())
+        contrast = float(gray.std())
+        q_sharp = max(0.0, min(1.0, sharp / max(1.0, 3.0 * QUALITY_SHARP_MIN)))
+        q_bright = 1.0
+        if bright < QUALITY_BRIGHT_MIN:
+            q_bright = max(0.0, bright / max(1.0, QUALITY_BRIGHT_MIN))
+        elif bright > QUALITY_BRIGHT_MAX:
+            q_bright = max(0.0, (255.0 - bright) / max(1.0, 255.0 - QUALITY_BRIGHT_MAX))
+        return {
+            "sharpness": round(sharp, 1),
+            "brightness": round(bright, 1),
+            "contrast": round(contrast, 1),
+            "quality": round(0.7 * q_sharp + 0.3 * q_bright, 3),
+        }
+    except Exception:
+        return zero
 
 
 def _box_in_known(box: Sequence[float], known: Sequence[Sequence[float]]) -> bool:

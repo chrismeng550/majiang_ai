@@ -315,6 +315,9 @@ class TileTrack:
     refresh_tile: str = ""
     refresh_streak: int = 0
     refresh_weight: float = 0.0
+    # 质量加权/去相关（quality_weighting）：记录上一帧有效牌名证据，连续帧同牌名打折（相邻帧高度相关）
+    last_ev_tile: str = ""
+    last_ev_t: float = -1e9
     pending_association: bool = False   # 身份关联有歧义：等确认，不生成牌局事件
     assoc_candidates: list[int] = field(default_factory=list)
     pending_stable: int = 0      # live_tracking：身份待确认后连续稳定匹配的帧数（够了自动解除）
@@ -425,6 +428,12 @@ class TableMemory:
         refresh_min_conf: float = 0.65,  # 稳定错名刷新：单帧置信度下限（低于此不累积证据）
         refresh_votes: float = 1.00,  # 稳定错名刷新：累计证据达到该值才改判（fast 帧权重 0.25，需完整帧参与）
         allow_stable_refresh: bool = False,  # 默认关（静态语义：锁定后不改）；仅在线动态识别链路开启
+        quality_weighting: bool = False,     # 默认关；开启后按裁片质量加权、低质量帧不作牌名证据、连续帧去相关
+        min_sharpness: float = 40.0,         # 拉普拉斯方差低于此值视为模糊（只追踪不投票）
+        min_brightness: float = 35.0,        # 平均亮度低于此值视为欠曝
+        max_brightness: float = 230.0,       # 平均亮度高于此值视为过曝
+        decorrelate_window: float = 0.35,    # 相邻两帧间隔小于该值（秒）且牌名相同时，第二帧票权重打折
+        decorrelate_discount: float = 0.50,  # 连续相关帧的票权重折扣（不把连续重复帧当独立证据）
         live_turn_recovery: bool = False,  # 动态/实时链路专用：不确定轮转链连续若干张干净弃牌后自洽恢复（默认关，零回归）
         live_tracking: bool = False,       # 动态/实时链路专用：抗重复框/自动解除假碰撞/长期副露扫描（默认关，零回归）
         turn_recover_streak: int = 3,      # 连续多少张干净轮转弃牌后恢复确定态
@@ -487,6 +496,12 @@ class TableMemory:
         self.refresh_min_conf = float(refresh_min_conf)
         self.refresh_votes = float(refresh_votes)
         self.allow_stable_refresh = bool(allow_stable_refresh)
+        self.quality_weighting = bool(quality_weighting)
+        self.min_sharpness = float(min_sharpness)
+        self.min_brightness = float(min_brightness)
+        self.max_brightness = float(max_brightness)
+        self.decorrelate_window = float(decorrelate_window)
+        self.decorrelate_discount = float(decorrelate_discount)
         self.live_turn_recovery = bool(live_turn_recovery)
         self.live_tracking = bool(live_tracking)
         self.turn_recover_streak = max(1, int(turn_recover_streak))
@@ -624,6 +639,44 @@ class TableMemory:
             track.reid_hits = 0
         # 证据不足/冲突：保留原牌名与 reid_votes 里的多个候选，不随意选择一个
 
+    def _quality_factor(self, d: Mapping[str, Any]) -> float:
+        """画面质量权重：低质量帧（模糊/欠曝/过曝）返回 0，只用于位置追踪、不作牌名证据；
+        正常帧按清晰度在 0.5~1.0 之间加权（拉普拉斯方差 40→0.5，≥120→1.0）。"""
+        sharp = d.get("sharpness")
+        if sharp is None:
+            return 1.0
+        try:
+            sharp = float(sharp)
+        except (TypeError, ValueError):
+            return 1.0
+        if sharp < self.min_sharpness:
+            return 0.0
+        bright = d.get("brightness")
+        if bright is not None:
+            try:
+                bright = float(bright)
+            except (TypeError, ValueError):
+                bright = 127.0
+            if bright < self.min_brightness or bright > self.max_brightness:
+                return 0.0
+        return max(0.5, min(1.0, sharp / max(1.0, 3.0 * self.min_sharpness)))
+
+    def _evidence_weight(self, tr: TileTrack, d: Mapping[str, Any], t: float, weight: float) -> float:
+        """质量加权 + 连续帧去相关：相邻帧高度相关，不把连续重复帧当独立证据。"""
+        q = self._quality_factor(d)
+        if q <= 0.0:
+            return 0.0
+        weight *= q
+        tile = str(d.get("tile") or "")
+        if (
+            tile and tile == tr.last_ev_tile
+            and (float(t) - float(tr.last_ev_t)) < self.decorrelate_window
+        ):
+            weight *= self.decorrelate_discount
+        tr.last_ev_tile = tile
+        tr.last_ev_t = float(t)
+        return weight
+
     def _maybe_refresh_label(
         self, tr: TileTrack, d: Mapping[str, Any], t: float, delta: float
     ) -> None:
@@ -636,6 +689,9 @@ class TableMemory:
         稳定证据；静态抖动/单帧误检不会触发。用户确认过 / 绑定事件 / 用户标记的牌绝不改。
         """
         if not self.allow_stable_refresh or d.get("cls_skipped"):
+            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
+            return
+        if self.quality_weighting and self._quality_factor(d) <= 0.0:
             tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
             return
         # 刷新证据优先用分类复核结果（cls_tile/cls_conf）；检测标签未复核或低置信不能改锁定牌名
@@ -656,7 +712,7 @@ class TableMemory:
             tr.refresh_streak += 1
         else:
             tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = tile, 1, 0.0
-        tr.refresh_weight += conf * self._weight
+        tr.refresh_weight += conf * self._weight * (self._quality_factor(d) if self.quality_weighting else 1.0)
         if tr.refresh_streak >= self.refresh_frames and tr.refresh_weight >= self.refresh_votes:
             old = tr.label
             tr.label = tile
@@ -959,7 +1015,11 @@ class TableMemory:
         self._next_seq += 1
         track.hits = 1
         if d.get("tile"):
-            track.votes[d["tile"]] = d.get("conf", 0.0) * self._weight
+            weight = d.get("conf", 0.0) * self._weight
+            if self.quality_weighting:
+                weight = self._evidence_weight(track, d, t, weight)
+            if weight > 0.0:
+                track.votes[d["tile"]] = weight
         self._restore(track)
         self._tracks[track.track_id] = track
         self.last_change = True
@@ -2114,6 +2174,11 @@ class TableMemory:
                     else (r.get("class_conf") if r.get("class_conf") is not None else (r.get("conf") or 0.0))
                 ),
                 "cls_tile": str(r.get("cls_tile") or ""),
+                # 画面质量（清晰度/亮度/对比度/综合分）：quality_weighting 开启时决定该帧是否作牌名证据
+                "sharpness": r.get("sharpness"),
+                "brightness": r.get("brightness"),
+                "contrast": r.get("contrast"),
+                "quality": r.get("quality"),
                 "quad": r.get("quad"),
                 "assoc_candidates": [int(x) for x in (r.get("assoc_candidates") or []) if str(x).isdigit()],
             })
@@ -2556,14 +2621,17 @@ class TableMemory:
         skip_label_evidence = bool(d.get("cls_skipped") and tr.label is not None and tr.label_source != "user")
         if d["tile"] and not skip_label_evidence:
             weight = d["conf"] * self._weight
-            if tr.label is None:
-                tr.votes[d["tile"]] = tr.votes.get(d["tile"], 0.0) + weight
-            elif (
-                not tr.user_fixed and not tr.event_frozen
-                and (tr.moving or tr.reid_active or tr.moved or delta > self.moving_tol)
-            ):
-                tr.reid_votes[d["tile"]] = tr.reid_votes.get(d["tile"], 0.0) + weight
-                tr.reid_hits += 1
+            if self.quality_weighting:
+                weight = self._evidence_weight(tr, d, t, weight)
+            if weight > 0.0:
+                if tr.label is None:
+                    tr.votes[d["tile"]] = tr.votes.get(d["tile"], 0.0) + weight
+                elif (
+                    not tr.user_fixed and not tr.event_frozen
+                    and (tr.moving or tr.reid_active or tr.moved or delta > self.moving_tol)
+                ):
+                    tr.reid_votes[d["tile"]] = tr.reid_votes.get(d["tile"], 0.0) + weight
+                    tr.reid_hits += 1
         if tr.reid_active and not tr.moving and tr.reid_hits >= 2 and delta <= self.settle_tol:
             self._maybe_reid(tr, t)
         self._update_settle(tr, prev_box, d["box"], t)

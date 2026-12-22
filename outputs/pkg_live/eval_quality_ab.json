@@ -1,0 +1,25 @@
+{
+  "n_frames": 67,
+  "gt_frames": 79,
+  "crops": 544,
+  "low_sharpness": 6,
+  "A": {
+    "label": "A_quality_OFF",
+    "gt_total": 351,
+    "matched": 256,
+    "correct": 176,
+    "top1": 0.6875,
+    "stale_lock_det_right": 34
+  },
+  "B": {
+    "label": "B_quality_ON",
+    "gt_total": 351,
+    "matched": 256,
+    "correct": 176,
+    "top1": 0.6875,
+    "stale_lock_det_right": 34
+  },
+  "delta_top1": 0.0,
+  "fixes_A": 19,
+  "fixes_B": 19
+}

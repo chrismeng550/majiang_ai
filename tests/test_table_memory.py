@@ -842,3 +842,95 @@ def test_stable_refresh_never_overrides_user_or_event_frozen():
     for i in range(5):
         out = _upd(mem, 3.0 + i, [_det("西风", 100, conf=0.95)])
         assert out[0]["tile"] == "南风"
+
+
+# ---------------------------------------------------------------------------
+# 画面质量加权 + 连续帧去相关（Step 2，opt-in）
+# ---------------------------------------------------------------------------
+
+def test_quality_weighting_blurry_frame_not_used_as_evidence():
+    """低清晰度（模糊）帧只用于追踪，不作为牌名投票证据；清晰帧正常锁定。"""
+    mem = _mem(quality_weighting=True)
+    for i in range(4):
+        out = _upd(mem, 1.0 + i, [_det("南风", 100, conf=0.95, sharpness=10.0, brightness=120.0)])
+    assert out[0]["tile"] in ("?", "") or out[0]["locked"] is False
+    for i in range(2):
+        out = _upd(mem, 10.0 + i, [_det("西风", 100, conf=0.95, sharpness=300.0, brightness=120.0)])
+    assert out[0]["tile"] == "西风" and out[0]["locked"] is True
+
+
+def test_quality_weighting_decorrelates_adjacent_same_tile_frames():
+    """相邻 0.1s 内同牌名重复帧打折（不把连续重复帧当独立证据）；间隔 >0.35s 正常计票。"""
+    mem = _mem(quality_weighting=True, lock_votes=1.5, lock_min_hits=2)
+    # 0.1s 间隔两帧：0.9 + 0.45 = 1.35 < 1.5，不锁定
+    out = _upd(mem, 1.0, [_det("5万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    out = _upd(mem, 1.1, [_det("5万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    assert out[0]["locked"] is False
+    # 第三帧（0.1s 后）再 +0.45 → 1.8 ≥ 1.5 锁定
+    out = _upd(mem, 1.2, [_det("5万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    assert out[0]["locked"] is True and out[0]["tile"] == "5万"
+    # 间隔 1.0s 的两帧不打折：1.8 直接锁定
+    mem2 = _mem(quality_weighting=True, lock_votes=1.5, lock_min_hits=2)
+    _upd(mem2, 1.0, [_det("6万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    out = _upd(mem2, 2.0, [_det("6万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    assert out[0]["locked"] is True and out[0]["tile"] == "6万"
+
+
+def test_quality_weighting_blurry_frame_does_not_refresh_locked_label():
+    """已锁定牌名后，模糊帧即使分类给出不同牌名也不累积刷新证据。"""
+    mem = _mem(allow_stable_refresh=True, quality_weighting=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.95, sharpness=300.0, brightness=120.0)])
+    out = _upd(mem, 2.0, [_det("南风", 100, conf=0.95, sharpness=300.0, brightness=120.0)])
+    assert out[0]["tile"] == "南风" and out[0]["locked"] is True
+    for i in range(5):
+        out = _upd(mem, 3.0 + i, [_det(
+            "西风", 100, conf=0.95, sharpness=10.0, brightness=120.0,
+            cls_tile="西风", cls_conf=0.95,
+        )])
+        assert out[0]["tile"] == "南风"
+
+
+# ---------------------------------------------------------------------------
+# 画面质量加权 + 连续帧去相关（Step 2，opt-in）
+# ---------------------------------------------------------------------------
+
+def test_quality_weighting_blurry_frame_not_used_as_evidence():
+    """低清晰度（模糊）帧只用于追踪，不作为牌名投票证据；清晰帧正常锁定。"""
+    mem = _mem(quality_weighting=True)
+    for i in range(4):
+        out = _upd(mem, 1.0 + i, [_det("南风", 100, conf=0.95, sharpness=10.0, brightness=120.0)])
+    assert out[0]["tile"] in ("?", "") or out[0]["locked"] is False
+    for i in range(2):
+        out = _upd(mem, 10.0 + i, [_det("西风", 100, conf=0.95, sharpness=300.0, brightness=120.0)])
+    assert out[0]["tile"] == "西风" and out[0]["locked"] is True
+
+
+def test_quality_weighting_decorrelates_adjacent_same_tile_frames():
+    """相邻 0.1s 内同牌名重复帧打折（不把连续重复帧当独立证据）；间隔 >0.35s 正常计票。"""
+    mem = _mem(quality_weighting=True, lock_votes=1.5, lock_min_hits=2)
+    # 0.1s 间隔两帧：0.9 + 0.45 = 1.35 < 1.5，不锁定
+    out = _upd(mem, 1.0, [_det("5万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    out = _upd(mem, 1.1, [_det("5万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    assert out[0]["locked"] is False
+    # 第三帧（0.1s 后）再 +0.45 → 1.8 ≥ 1.5 锁定
+    out = _upd(mem, 1.2, [_det("5万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    assert out[0]["locked"] is True and out[0]["tile"] == "5万"
+    # 间隔 1.0s 的两帧不打折：1.8 直接锁定
+    mem2 = _mem(quality_weighting=True, lock_votes=1.5, lock_min_hits=2)
+    _upd(mem2, 1.0, [_det("6万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    out = _upd(mem2, 2.0, [_det("6万", 100, conf=0.9, sharpness=300.0, brightness=120.0)])
+    assert out[0]["locked"] is True and out[0]["tile"] == "6万"
+
+
+def test_quality_weighting_blurry_frame_does_not_refresh_locked_label():
+    """已锁定牌名后，模糊帧即使分类给出不同牌名也不累积刷新证据。"""
+    mem = _mem(allow_stable_refresh=True, quality_weighting=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.95, sharpness=300.0, brightness=120.0)])
+    out = _upd(mem, 2.0, [_det("南风", 100, conf=0.95, sharpness=300.0, brightness=120.0)])
+    assert out[0]["tile"] == "南风" and out[0]["locked"] is True
+    for i in range(5):
+        out = _upd(mem, 3.0 + i, [_det(
+            "西风", 100, conf=0.95, sharpness=10.0, brightness=120.0,
+            cls_tile="西风", cls_conf=0.95,
+        )])
+        assert out[0]["tile"] == "南风"

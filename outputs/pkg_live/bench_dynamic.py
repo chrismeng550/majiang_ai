@@ -27,6 +27,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "outputs" / "eval_bench"))
+# track 级指标：纯函数库，只读 results_dump + GT，不改采样/调度/旧字段。
+sys.path.insert(0, str(ROOT / "outputs" / "pkg_live_audit"))
+try:
+    from track_metrics_lib import compute_track_metrics
+except ImportError:  # 库缺失时基准仍可独立运行，仅新字段标记为不可用
+    compute_track_metrics = None
 
 DEFAULT_VIDEO = ROOT / "data" / "uploads" / "沉浸式打麻将，第一视角。 [BV1hrNkeCEhr].mp4"
 DEFAULT_LABELS = ROOT / "outputs" / "pkg_annot" / "labels_v3.jsonl"
@@ -334,6 +340,9 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
         "uncertain_sources": dict(src_cnt.most_common()),
         "uncertain_flags": dict(flag_cnt.most_common()),
         "results_dump": results_dump,
+        # 新增（向后兼容）：track 级指标，纯函数、只读快照，不改任何旧字段
+        "track_metrics": (compute_track_metrics(gt, results_dump, (start, end), with_cases=False)
+                          if compute_track_metrics is not None else {"available": False}),
     }
     return out
 

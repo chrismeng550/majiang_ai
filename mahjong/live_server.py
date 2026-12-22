@@ -128,6 +128,11 @@ AUTO_FAST_LAG = 1.8   # 上一帧处理期间目标时间前进超过该值 → 
 # 手牌锁定后不再逐帧重认：每隔这么久才完整识别一次手牌（发现出牌/摸牌、允许重锁），
 # 其余帧跳过整条手牌分支（省 ~0.45s/帧，播放时识别更跟得上）；手牌框沿用上一帧做横带过滤。
 HAND_RECHECK_GAP = 3.5   # 手牌锁定后每隔多少秒复核一次（复核帧会顺带跑 ROI 与桌面牌完整分类）
+# 关键帧门控（Step 3）：桌面 ROI 与上一帧几乎没变化时跳过 ROI 局部放大检测（省 ~170ms/帧），
+# 变化大或超过 ROI_GAP 时立即做；检测/跟踪仍逐帧进行（整帧跳过会打断跟踪连续性，已实测否决）。
+# 0.5s 采样实测：40–100s 约 27% 帧、280–320s 约 23% 帧桌面平均绝对差 < 8。
+KEYFRAME_DIFF = 8.0      # 桌面 ROI 平均绝对差低于该值视为画面几乎没变（0..255）
+KEYFRAME_ROI = (0.27, 0.20, 0.80, 0.58)   # 与 TABLE_ROI 一致：桌面牌区域
 ORIGIN_CAPTURE_MIN_CONF = 0.60  # 与 TableMemory.origin_min_conf 对齐；0.72 以上才会成为强归属
 ORIGIN_CAPTURE_MIN_SAMPLES = 2
 # “回放已保存结果”是按时段混合的：只有当前时间点 ±该窗口内有保存的事件/手牌快照才回放，
@@ -157,6 +162,35 @@ def _require_cv2() -> Any:
             "（或 opencv-python），然后重新运行。"
         )
     return cv2
+
+
+def _desk_small_gray(frame: Any) -> Any:
+    """桌面 ROI 缩略灰度（关键帧门控用，<2ms）。cv2 不可用/帧无效返回 None。"""
+    if cv2 is None or frame is None or getattr(frame, "size", 0) == 0:
+        return None
+    try:
+        h, w = frame.shape[:2]
+        x1 = max(0, int(KEYFRAME_ROI[0] * w))
+        y1 = max(0, int(KEYFRAME_ROI[1] * h))
+        x2 = min(w, int(KEYFRAME_ROI[2] * w))
+        y2 = min(h, int(KEYFRAME_ROI[3] * h))
+        if x2 <= x1 or y2 <= y1:
+            return None
+        roi = frame[y1:y2, x1:x2]
+        gray = cv2.cvtColor(roi, cv2.COLOR_BGR2GRAY) if roi.ndim == 3 else roi
+        return cv2.resize(gray, (240, 110), interpolation=cv2.INTER_AREA)
+    except Exception:
+        return None
+
+
+def _desk_diff(prev: Any, cur: Any) -> Optional[float]:
+    """两帧桌面 ROI 缩略灰度的平均绝对差（0..255）；无法比较返回 None。"""
+    if prev is None or cur is None or getattr(prev, "shape", None) != getattr(cur, "shape", None):
+        return None
+    try:
+        return float(cv2.mean(cv2.absdiff(prev, cur))[0])
+    except Exception:
+        return None
 
 
 def _parse_box_safe(value: Any) -> Optional[list[float]]:
@@ -625,11 +659,15 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     # 真实歧义/冲突/碰撞仍保持待确认。MAHJONG_LIVE_TURN_RECOVERY=0 一键回退 P0 语义。
     live_recovery = _live_turn_recovery_enabled()
     live_tracking = _live_tracking_enabled()
+    # quality_weighting：按裁片质量（清晰度/亮度）加权投票，低质量帧只追踪不作牌名证据，
+    # 连续帧同牌名打折（不把连续重复帧当独立证据）；MAHJONG_QUALITY_WEIGHTING=0 一键回退。
+    quality_weighting = os.environ.get("MAHJONG_QUALITY_WEIGHTING", "1") != "0"
     record.live_turn_recovery = live_recovery
     record.live_tracking = live_tracking
     memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
                           meld_zone_lookup=_meld_zone, lock_min_hits=2, fast_weight=0.25,
-                          allow_stable_refresh=True, live_turn_recovery=live_recovery,
+                          allow_stable_refresh=True, quality_weighting=quality_weighting,
+                          live_turn_recovery=live_recovery,
                           turn_recover_streak=2,
                           live_tracking=live_tracking, assoc_margin=0.20 if live_tracking else 0.40)
     record.table_memory = memory
@@ -1481,6 +1519,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
     try:
         reader = VideoFrameReader(record.video_path)
+        last_key_gray: Any = None       # 上一次真正跑识别的帧的桌面 ROI 缩略灰度（关键帧门控）
+        keyframe_gate = os.environ.get("MAHJONG_KEYFRAME_GATE", "1") != "0"
         last_bucket: Optional[int] = None
         last_fast = False
         last_t_seen: Optional[float] = None
@@ -1594,12 +1634,24 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             if frame is None:
                 time.sleep(0.1)
                 continue
+            # 关键帧门控（Step 3）：桌面 ROI 与上一帧几乎没变化（desk_diff < KEYFRAME_DIFF）时，
+            # 不重复做 ROI 局部放大检测（省 ~170ms/帧）；桌面有明显变化或超过 ROI_GAP 时立即做。
+            # 注意：不能整帧跳过 `_run`——那会让轨迹错过帧、身份关联断裂（实测 280–320s 重复行增多、
+            # Top1 从 0.59 掉到 0.29），所以这里只门控最贵的 ROI 分支，检测/跟踪仍逐帧进行。
+            key_gray = _desk_small_gray(frame)
+            desk_diff = _desk_diff(last_key_gray, key_gray)
+            last_key_gray = key_gray
             fast = (chase > 0) or (
                 last_t_seen is not None and (t - last_t_seen) >= AUTO_FAST_LAG
             ) or (last_bucket is not None and (t - float(last_bucket)) >= AUTO_FAST_LAG)
             # 播放中按 ROI_GAP 隔一段时间做一次 ROI 局部放大检测（保留小牌召回，同时大幅降低平均帧耗时）；
-            # 暂停/几乎停住时每次都做，方便补全当前画面。
-            roi_now = (not fast) and ((not playing) or (t - last_roi_t) >= ROI_GAP or (t - last_roi_t) < 0)
+            # 桌面有明显变化（desk_diff >= KEYFRAME_DIFF）时立即做一次；暂停/几乎停住时每次都做。
+            roi_now = (not fast) and (
+                (not playing)
+                or (keyframe_gate and desk_diff is not None and desk_diff >= KEYFRAME_DIFF)
+                or (t - last_roi_t) >= ROI_GAP
+                or (t - last_roi_t) < 0
+            )
             res = _run(frame, t, rules, fast, roi=roi_now)
             last_bucket = bucket
             last_fast = fast
