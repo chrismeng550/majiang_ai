@@ -238,6 +238,9 @@ button,select,input{font-family:inherit}
 .recog-box{position:absolute;pointer-events:auto;cursor:pointer;border:2px solid var(--accent);
   border-radius:5px;background:rgba(94,234,212,.08);transition:background .15s,border-color .15s}
 .recog-box:hover{background:rgba(94,234,212,.28);border-color:#fff}
+.recog-box.uncertain{border-style:dashed;border-color:#94a3b8;background:rgba(148,163,184,.10)}
+.recog-box.uncertain:hover{background:rgba(148,163,184,.24);border-color:#cbd5e1}
+.recog-box.uncertain .lbl{background:#64748b;color:#f1f5f9}
 .recog-box.hand{border-color:var(--accent2);background:rgba(251,191,36,.08)}
 .recog-box.hand:hover{background:rgba(251,191,36,.3)}
 .recog-box.corrected{border-color:var(--ok);background:rgba(52,211,153,.14)}
@@ -1176,11 +1179,14 @@ body.clean .hud-bottom{left:16px;right:16px}
       if (!r || r.width < 2 || r.height < 2) return;
       var corrected = row.corrected ? ' corrected' : '';
       var learned = (row.learned || row.learned_source === 'annotation') ? ' learned' : '';
-      var zoneTxt = (kind === 'table' && (row.zone_uncertain || !row.zone)) ? '待确认' : (row.zone || '');
-      var label = esc(row.tile || '?') + (zoneTxt && kind === 'table' ? ' <small>·' + esc(zoneTxt) + '</small>' : '') +
+      var uncertain = (kind === 'table' && (row.zone_uncertain || !row.zone)) ? ' uncertain' : '';
+      // 牌名已确认就正常显示牌名；归属未定只用中性弱样式提示，不在 label 上拼接状态文字
+      var label = esc(row.tile || '?') +
         (row.learned_source === 'annotation' ? ' <small>·你教的</small>' : '');
-      var tip = row.learned_note ? (' title="' + esc(row.learned_note) + '（点击可纠正）"') : ' title="点击纠正这张牌"';
-      html += '<div class="recog-box ' + kind + corrected + learned + '" data-kind="' + kind + '" data-idx="' + idx + '"' +
+      var tipText = row.learned_note ? (row.learned_note + '（点击可纠正）') : '点击纠正这张牌';
+      if (uncertain) tipText += '；归属待确认：点击选择是谁打的';
+      var tip = ' title="' + esc(tipText) + '"';
+      html += '<div class="recog-box ' + kind + uncertain + corrected + learned + '" data-kind="' + kind + '" data-idx="' + idx + '"' +
         ' style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) + 'px;width:' + r.width.toFixed(1) +
         'px;height:' + r.height.toFixed(1) + 'px"' + tip + '>' +
         '<span class="lbl">' + label + '</span></div>';

@@ -2413,11 +2413,16 @@ class TableMemory:
             ]
 
     def locked_boxes(self, motion: Any = None) -> list[list[float]]:
-        """已确认的牌在（按 ``motion`` 推算后的）当前帧里的框，供识别线程跳过这些牌的分类复核。"""
+        """已确认且**上一帧还看得见**的牌在（按 ``motion`` 推算后的）当前帧里的框，供识别线程跳过分类复核。
+
+        只返回 ``misses == 0`` 且非遮挡的轨迹：被挡住/离开桌面的旧牌框如果继续算“已知框”，
+        会把落在同一位置的新牌吞掉（新牌不再送分类复核，直接沿用检测模型的错牌名——
+        动态回放实测 西风 被检测成 南风 后锁死）。
+        """
         with self._lock:
             boxes: list[list[float]] = []
             for tr in self._tracks.values():
-                if tr.label is None or tr.removed:
+                if tr.label is None or tr.removed or tr.misses > 0 or tr.state == OCCLUDED:
                     continue
                 box = warp_box(tr.box, motion) if motion is not None else list(tr.box)
                 if box is not None:

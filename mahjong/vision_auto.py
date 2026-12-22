@@ -595,6 +595,8 @@ class GlassesVision:
         fast: bool = False,
         known_boxes: Optional[Sequence[Sequence[float]]] = None,
         debug: bool = False,
+        skip_hand: bool = False,
+        hand_boxes_hint: Optional[Sequence[Sequence[float]]] = None,
     ) -> dict[str, Any]:
         """识别一帧：本家手牌 + 桌面可见牌（按区域）。
 
@@ -603,6 +605,12 @@ class GlassesVision:
 
         ``known_boxes``：牌桌记忆里已锁定的牌框（当前帧坐标）。与这些框重合的桌面牌
         不再送分类复核（牌名/归属由记忆负责），只保留检测结果用于位置匹配，省分类耗时。
+
+        ``skip_hand=True``：跳过本家手牌整条分支（YOLO 手牌检测 + 聚类 + 分类），返回空的
+        ``hand``/``hand_tiles`` 且 ``hand_skipped=True``。只给“手牌已锁定”的快速帧用：
+        手牌锁定后不再逐帧重认，省掉约 0.45s/帧（见 live_server 的 fast 帧）。
+        ``hand_boxes_hint``：跳过手牌识别时，用上一帧手牌框（可经运动矩阵变换）继续做
+        “手牌横带”过滤，避免手拿得高时手牌被当成桌面牌。
 
         ``debug=True``：识别诊断模式。对**所有**桌面牌候选都跑一次分类、记录分类 Top3 概率，
         并返回每个原始检测的 ``det_diag``（含被过滤掉的框及原因）。不改变任何识别结果，
@@ -618,7 +626,10 @@ class GlassesVision:
         dets = [d for d in dets if d["tile"] in allowed]
 
         # 1) 本家手牌：候选框聚类 → 分类（低置信度追加翻转/多裁剪复核）→ 按从左到右排序
-        clusters = self._cluster_candidates(self._hand_candidates(frame, dets, allowed))
+        #    skip_hand：手牌已锁定，跳过整条手牌分支（连 YOLO 手牌检测也不跑）
+        clusters = [] if skip_hand else self._cluster_candidates(
+            self._hand_candidates(frame, dets, allowed)
+        )
         clusters.sort(key=lambda cl: -max(float(c.get("conf") or 0.0) for c in cl))
         clusters = clusters[:14]
         clusters.sort(key=lambda cl: min(float(c["box"][0]) for c in cl))
@@ -676,22 +687,33 @@ class GlassesVision:
             })
         hand_rows.sort(key=lambda r: r["box"][0])
         # 按相邻牌等宽间距拆开合并框、检查缺口补漏检（只在高置信度时补，补不到就保持原样）
-        hand_rows, repaired = self._repair_hand_rows(frame, hand_rows, allowed)
+        hand_rows, repaired = ([], 0) if skip_hand else self._repair_hand_rows(frame, hand_rows, allowed)
         hand_rows.sort(key=lambda r: r["box"][0])
         # 1b) 手牌带上方被当桌面牌 oversize 拒掉的手牌/手牌合并框回收（实测 f0061 5条、f0064 5条+白板）：
         #     手拿高时手牌中心会高过 HAND_ZONE_Y，进不了手牌候选，又被桌面牌面积上限拒掉。
-        late_rows, rescued_ids = self._rescue_hand_oversize(frame, dets, hand_rows, allowed)
+        late_rows, rescued_ids = ([], set()) if skip_hand else self._rescue_hand_oversize(
+            frame, dets, hand_rows, allowed
+        )
         if late_rows:
             hand_rows = sorted(hand_rows + late_rows, key=lambda r: r["box"][0])
             repaired += len(late_rows)
         hand_tiles = [r["tile"] for r in hand_rows]
+
+        # skip_hand：手牌框用上一帧的提示框（已按运动变换）继续做横带过滤，只用于过滤、不输出
+        band_src: list[Any] = hand_rows
+        if skip_hand:
+            band_src = [
+                {"box": [float(v) for v in b[:4]]}
+                for b in (hand_boxes_hint or ())
+                if b is not None and len(b) >= 4
+            ]
 
         # 2) 桌面可见牌（手牌区域之外）：整帧候选 + 中央区域局部放大候选 → 非牌面过滤 → 去重 → 分类复核
         table_rows: list[dict[str, Any]] = []
         rejected = {"oversize": 0, "back": 0, "face": 0, "hand": 0}
         debug_dets: dict[int, dict[str, str]] = {}   # 仅诊断模式：det_id → 处理结果
         # 本家手牌在画面里实际占的横带：手拿高/拿低时界线上移，手牌会被当成桌面牌
-        hand_band = _hand_band(hand_rows)
+        hand_band = _hand_band(band_src)
         # 桌面牌候选：整帧检测 + 中央牌堆区域的局部放大检测。
         # 整帧检测输入被缩到 640 宽，牌堆里每张牌只剩 ~35×20 像素，斜着挤在一起的牌经常被框成
         # 两三张一张的大框或直接漏检；把中央区域裁出来放大再检测一次，同样的模型能多检出 1 倍以上
@@ -737,7 +759,7 @@ class GlassesVision:
             if _in_hand_band(d["box"], hand_band):
                 # 与已识别手牌框几乎不重叠的检测，多半是摆在手牌前的副露（碰/吃/杠）或漏检的手牌；
                 # 不能整条横带一刀切（实测 f0302/f0303 的碰 2万×3、3/4/5条 都被 hand_band 丢掉了）。
-                if _hand_band_overlap(d["box"], hand_rows) >= HAND_BAND_OVERLAP:
+                if _hand_band_overlap(d["box"], band_src) >= HAND_BAND_OVERLAP:
                     rejected["hand"] += 1
                     if debug:
                         debug_dets[det_i] = {"status": "rejected", "reject_reason": "hand_band"}
@@ -835,6 +857,7 @@ class GlassesVision:
             "hand_tiles": hand_tiles,
             "hand_conf": round(float(hand_conf), 3),
             "hand_repaired": repaired,
+            "hand_skipped": bool(skip_hand),
             "table": table_rows,
             "table_by_zone": by_zone,
             "n_dets": len(dets),

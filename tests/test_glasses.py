@@ -762,6 +762,20 @@ def test_glasses_page_learning_mode_ignores_predeal_detections():
     assert "开局就有（筹码、骰子盘之类）· 不算牌" in html
 
 
+def test_glasses_page_learn_boxes_separate_tile_and_zone_uncertainty():
+    """牌名确认后正常显示牌名；归属待确认只用 uncertain 弱样式和 title 提示，不在 label 拼“·待确认”。"""
+    html = render_glasses_page("sid1", _meta())
+    learn_boxes = html[html.index("function renderLearnBoxes"):html.index("function maybeLearnPause")]
+    assert "'·' + esc(zoneTxt)" not in learn_boxes
+    assert "·待确认" not in learn_boxes
+    assert "' uncertain'" in learn_boxes
+    assert "class=\"recog-box ' + kind + uncertain" in learn_boxes
+    assert ".recog-box.uncertain" in html
+    assert ".recog-box.uncertain .lbl" in html
+    # toast / 待确认条仍保留“待确认”字样
+    assert "待确认" in html
+
+
 def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
     """端到端：“待确认”里点一下是谁打的 → 这张牌绑上标记、成为轮转锚点；之后的牌自动归属；记牌不重复计。"""
     from mahjong.live_server import _sync_auto_from_memory, _sync_marks

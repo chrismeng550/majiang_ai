@@ -276,3 +276,35 @@ def test_rescue_hand_oversize_drops_uncertain_split(monkeypatch):
     )
     rescued, ids = engine._rescue_hand_oversize(frame, dets, rows, {"5条", "白板"})
     assert rescued == [] and ids == set()
+
+
+def test_analyze_frame_skip_hand_skips_hand_branch_and_uses_hint_band(monkeypatch):
+    """手牌锁定后的快速帧：skip_hand 连 YOLO 手牌检测也不跑，但仍用上一帧手牌框做横带过滤，
+    手拿得高（中心略高于 HAND_ZONE_Y）的手牌不会被当成桌面牌。"""
+    rules = load_ruleset_config("hainan_mahjong")
+    engine = GlassesVision()
+    table_box = [900.0, 350.0, 960.0, 470.0]       # 桌面中央的牌：正常保留
+    raised_hand_box = [800.0, 640.0, 860.0, 760.0]  # 手拿高的手牌：cy=700 < 0.67*1080，单看区域不算手牌区
+    dets = [
+        {"tile": "9筒", "raw_name": "Circle 9", "conf": 0.9, "box": table_box},
+        {"tile": "西风", "raw_name": "Wind 3", "conf": 0.9, "box": raised_hand_box},
+    ]
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    _tile_face(frame, table_box)
+    _tile_face(frame, raised_hand_box)
+    hint = [[760.0, 620.0, 880.0, 780.0], [890.0, 620.0, 1010.0, 780.0], [1020.0, 620.0, 1140.0, 780.0]]
+    called = {"yolo": False}
+
+    def _yolo(_frame):
+        called["yolo"] = True
+        return []
+
+    monkeypatch.setattr(engine, "_detect", lambda frame: list(dets))
+    monkeypatch.setattr(engine, "_detect_hand_yolo", _yolo)
+
+    res = engine.analyze_frame(frame, rules, skip_hand=True, hand_boxes_hint=hint)
+    assert res["hand_skipped"] is True
+    assert res["hand"] == [] and res["hand_tiles"] == []
+    assert called["yolo"] is False, "skip_hand 时不应再跑 YOLO 手牌检测"
+    assert [r["tile"] for r in res["table"]] == ["9筒"]
+    assert res["table_rejected"]["hand"] == 1

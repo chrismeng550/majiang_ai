@@ -1,0 +1,98 @@
+{
+  "tag": "baseline",
+  "segments": [
+    {
+      "segment": [
+        40.0,
+        100.0
+      ],
+      "speed": 1.0,
+      "samples": 575,
+      "results": 28,
+      "result_fps": 0.467,
+      "lag_p50": 2.84,
+      "lag_p90": 6.13,
+      "lag_max": 10.37,
+      "lag_over_1_5": 0.962,
+      "lag_over_3": 0.447,
+      "rows_mean": 4.74,
+      "uncertain_ratio": 0.876,
+      "owner_unknown_ratio": 0.876,
+      "locked_ratio": 0.62,
+      "gt_frames_hit": 39,
+      "gt_matched": 858,
+      "gt_correct": 530,
+      "gt_top1": 0.618,
+      "zone_certain_ratio": 0.118,
+      "frame_ms_mean": 1009.0,
+      "frame_ms_fast": 732.0,
+      "frame_ms_full": 1143.0,
+      "n_fast": 15,
+      "n_full": 31,
+      "wrong_sample": [
+        [
+          "2筒",
+          "5筒"
+        ],
+        [
+          "2筒",
+          "5筒"
+        ],
+        [
+          "2筒",
+          "5筒"
+        ],
+        [
+          "2筒",
+          "5筒"
+        ],
+        [
+          "2筒",
+          "5筒"
+        ],
+        [
+          "2筒",
+          "5筒"
+        ],
+        [
+          "2筒",
+          "5筒"
+        ],
+        [
+          "2筒",
+          "5筒"
+        ]
+      ]
+    },
+    {
+      "segment": [
+        280.0,
+        320.0
+      ],
+      "speed": 1.0,
+      "samples": 374,
+      "results": 23,
+      "result_fps": 0.575,
+      "lag_p50": 2.24,
+      "lag_p90": 3.7,
+      "lag_max": 5.0,
+      "lag_over_1_5": 0.848,
+      "lag_over_3": 0.214,
+      "rows_mean": 11.39,
+      "uncertain_ratio": 1.0,
+      "owner_unknown_ratio": 1.0,
+      "locked_ratio": 0.659,
+      "gt_frames_hit": 0,
+      "gt_matched": 0,
+      "gt_correct": 0,
+      "gt_top1": null,
+      "zone_certain_ratio": null,
+      "frame_ms_mean": 863.0,
+      "frame_ms_fast": 603.0,
+      "frame_ms_full": 978.0,
+      "n_fast": 12,
+      "n_full": 27,
+      "wrong_sample": []
+    }
+  ]
+}

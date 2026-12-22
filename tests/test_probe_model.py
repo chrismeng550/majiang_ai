@@ -16,7 +16,9 @@ from mahjong import vision_auto  # noqa: E402
 
 PROBE = ROOT / "models" / "mahjong-cls-ed-s-224-probe.onnx"
 BASE = ROOT / "models" / "mahjong-cls-ed-s-224.onnx"
-WEIGHTS = ROOT / "outputs" / "pkg_finetune" / "head_weights.npz"
+# 部署中的探针头是 v3（2026-12-21 起，head_weights_v3.npz → models/mahjong-cls-ed-s-224-probe.onnx）；
+# v1（head_weights.npz）/ v2（head_weights_v2.npz）仅作回退保留。
+WEIGHTS = ROOT / "outputs" / "pkg_finetune" / "head_weights_v3.npz"
 
 
 def test_default_classifier_path_env_override(monkeypatch, tmp_path):
