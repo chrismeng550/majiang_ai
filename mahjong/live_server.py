@@ -603,8 +603,11 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     # 配合密集采样（新牌出现后 +0.3s/+0.6s 补帧）与手牌 TileVoter，整体牌名 Top1 见 outputs/temporal_vote/。
     # 快速帧（只有检测牌名、没有分类复核）的票权重调低到 0.25：需要 6 帧快速票或 2 帧完整票
     # 才能锁定牌名，避免“检测模型把 西风 认成 南风”在追赶帧里被抢先锁定（动态回放实测）。
+    # allow_stable_refresh=True：动态播放时首帧锁错、后续每帧都认对却被票池挡住的“锁死不改”，
+    # 靠连续 refresh_frames 帧高置信一致证据刷新（静态语义/单测仍默认关，零回归）。
     memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
-                          meld_zone_lookup=_meld_zone, lock_min_hits=3, fast_weight=0.25)
+                          meld_zone_lookup=_meld_zone, lock_min_hits=3, fast_weight=0.25,
+                          allow_stable_refresh=True)
     record.table_memory = memory
     return memory
 

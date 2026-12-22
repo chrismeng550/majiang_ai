@@ -20,6 +20,10 @@ def _det(tile, x, y=300, w=80, h=110, zone="对家", conf=0.9, **extra):
     return row
 
 
+def out_tile(out):
+    return out[0]["tile"]
+
+
 def _mem(**kwargs):
     kwargs.setdefault("turn_order", ("我", "下家", "对家", "上家"))
     kwargs.setdefault("start_player", "我")
@@ -783,3 +787,58 @@ def test_settled_track_unlocks_when_pushed_and_reidentifies():
     assert len(out) == 1
     assert out[0]["tile"] == "6万" and out[0]["locked"] is True
     assert any("大幅移动" in f["reason"] for f in mem.fixes)
+
+
+# ---------------------------------------------------------------------------
+# 稳定错名刷新（动态播放 opt-in）
+# ---------------------------------------------------------------------------
+
+def test_stable_refresh_disabled_by_default():
+    """默认静态语义：锁定后连续多帧改口也不刷新牌名（既有不变量）。"""
+    mem = _mem()
+    _upd(mem, 1.0, [_det("5万", 100, conf=0.9)])
+    _upd(mem, 2.0, [_det("5万", 100, conf=0.9)])
+    assert out_tile(_upd(mem, 2.0, [_det("5万", 100, conf=0.9)])) == "5万"
+    for i in range(5):
+        out = _upd(mem, 3.0 + i, [_det("6万", 100, conf=0.95)])
+        assert out[0]["tile"] == "5万"
+
+
+def test_stable_refresh_fixes_locked_wrong_tile_when_opted_in():
+    """开启后：首帧锁错（南风），后续稳定连续多帧认对（西风）→ 刷新成西风。"""
+    mem = _mem(allow_stable_refresh=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.9)])
+    out = _upd(mem, 2.0, [_det("南风", 100, conf=0.9)])
+    assert out[0]["tile"] == "南风" and out[0]["locked"] is True
+    for i in range(3):
+        out = _upd(mem, 3.0 + i, [_det("西风", 100, conf=0.9)])
+    assert out[0]["tile"] == "西风"
+    assert out[0]["source"] == "refresh"
+    assert any("刷新锁错牌名" in f["reason"] for f in mem.fixes)
+
+
+def test_stable_refresh_requires_consistent_frames_and_high_conf():
+    """单帧改口 / 低置信 / 牌名来回跳都不刷新，防动态抖动误改。"""
+    mem = _mem(allow_stable_refresh=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.9)])
+    _upd(mem, 2.0, [_det("南风", 100, conf=0.9)])
+    # 单帧改口
+    assert out_tile(_upd(mem, 3.0, [_det("西风", 100, conf=0.95)])) == "南风"
+    # 低置信连续 4 帧
+    for i in range(4):
+        assert out_tile(_upd(mem, 4.0 + i, [_det("西风", 100, conf=0.5)])) == "南风"
+    # 高置信但牌名来回跳（西风/北风交替）
+    for i in range(6):
+        assert out_tile(_upd(mem, 9.0 + i, [_det("西风" if i % 2 == 0 else "北风", 100, conf=0.9)])) == "南风"
+
+
+def test_stable_refresh_never_overrides_user_or_event_frozen():
+    """用户确认过 / 绑定牌局事件的牌，位置可以更新但牌名绝不被自动刷新。"""
+    mem = _mem(allow_stable_refresh=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.9)])
+    out = _upd(mem, 2.0, [_det("南风", 100, conf=0.9)])
+    tid = out[0]["track_id"]
+    mem.confirm(tid, tile="南风", zone="我")  # 用户确认
+    for i in range(5):
+        out = _upd(mem, 3.0 + i, [_det("西风", 100, conf=0.95)])
+        assert out[0]["tile"] == "南风"

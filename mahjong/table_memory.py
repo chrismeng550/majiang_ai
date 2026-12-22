@@ -309,6 +309,11 @@ class TileTrack:
     reid_votes: dict[str, float] = field(default_factory=dict)   # 移动后的牌名证据（不直接覆盖旧牌名）
     reid_hits: int = 0
     reid_stable: int = 0
+    # 稳定错名刷新：已锁定且位置不动的轨迹，首帧锁错时后续每帧的正确牌名都被挡在票池外。
+    # 连续多帧稳定给出同一个不同于 label 的牌名且证据足够 → 刷新牌名（见 _maybe_refresh_label）。
+    refresh_tile: str = ""
+    refresh_streak: int = 0
+    refresh_weight: float = 0.0
     pending_association: bool = False   # 身份关联有歧义：等确认，不生成牌局事件
     assoc_candidates: list[int] = field(default_factory=list)
     reappeared: bool = False     # 遮挡后重新出现
@@ -411,6 +416,10 @@ class TableMemory:
         collision_radius: float = 1.5,  # 碰撞影响半径（单位：一张牌）：落点附近这么多范围内的牌受牵连
         moving_tol: float = 0.30,     # 帧间位移超过多少张牌算“正在移动”
         move_settle_frames: int = 2,  # 移动后连续稳定几帧才恢复锁定/复核牌名
+        refresh_frames: int = 2,      # 稳定错名刷新：连续这么多帧给出同一个新牌名才刷新（防单帧抖动）
+        refresh_min_conf: float = 0.65,  # 稳定错名刷新：单帧置信度下限（低于此不累积证据）
+        refresh_votes: float = 1.00,  # 稳定错名刷新：累计证据达到该值才改判（fast 帧权重 0.25，需完整帧参与）
+        allow_stable_refresh: bool = False,  # 默认关（静态语义：锁定后不改）；仅在线动态识别链路开启
         assoc_margin: float = 0.40,   # 身份关联：第一名与第二名分差小于此值算“多个可能匹配”→ 待确认
         assoc_min_vel: float = 0.10,  # 速度超过此值才用运动方向连续性（张/帧）
         memory_lookup: Optional[Callable[..., Optional[Mapping[str, Any]]]] = None,
@@ -465,6 +474,10 @@ class TableMemory:
         self.collision_radius = float(collision_radius)
         self.moving_tol = float(moving_tol)
         self.move_settle_frames = int(move_settle_frames)
+        self.refresh_frames = int(refresh_frames)
+        self.refresh_min_conf = float(refresh_min_conf)
+        self.refresh_votes = float(refresh_votes)
+        self.allow_stable_refresh = bool(allow_stable_refresh)
         self.assoc_margin = float(assoc_margin)
         self.assoc_min_vel = float(assoc_min_vel)
         self._hand_seen = False       # 这个片段里是否已经识别到本家手牌（= 已经发牌）
@@ -589,6 +602,46 @@ class TableMemory:
             track.reid_votes = {}
             track.reid_hits = 0
         # 证据不足/冲突：保留原牌名与 reid_votes 里的多个候选，不随意选择一个
+
+    def _maybe_refresh_label(
+        self, tr: TileTrack, d: Mapping[str, Any], t: float, delta: float
+    ) -> None:
+        """稳定错名刷新：修「第一帧锁错、之后每帧都认对却被票池挡住」的锁死问题。
+
+        与 ``_maybe_reid`` 互斥：reid 处理“大幅移动/碰撞后”的改判；这里只处理
+        “位置一直没动、非移动非复核”的轨迹。要求连续 ``refresh_frames`` 帧给出同一个
+        不同于 ``tr.label`` 的高置信牌名，且累计证据达到 ``refresh_votes`` 才改判——
+        动态下 fast 帧权重低（0.25），单靠 fast 帧攒不够票数，天然要求分类复核参与的
+        稳定证据；静态抖动/单帧误检不会触发。用户确认过 / 绑定事件 / 用户标记的牌绝不改。
+        """
+        if not self.allow_stable_refresh:
+            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
+            return
+        tile = str(d.get("tile") or "")
+        eligible = (
+            tr.label is not None and tile and tile != tr.label
+            and not tr.user_fixed and not tr.event_frozen and tr.mark_key is None
+            and not tr.claimed and tr.meld_id is None
+            and not tr.moving and not tr.reid_active and not tr.moved
+            and delta <= self.moving_tol
+            and float(d.get("conf") or 0.0) >= self.refresh_min_conf
+        )
+        if not eligible:
+            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
+            return
+        if tile == tr.refresh_tile:
+            tr.refresh_streak += 1
+        else:
+            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = tile, 1, 0.0
+        tr.refresh_weight += float(d["conf"]) * self._weight
+        if tr.refresh_streak >= self.refresh_frames and tr.refresh_weight >= self.refresh_votes:
+            old = tr.label
+            tr.label = tile
+            tr.label_source = "refresh"
+            tr.votes = {tile: tr.refresh_weight}
+            tr.conflict = False
+            self._add_fix(t, tr, old, "稳定画面连续多帧一致刷新锁错牌名")
+            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
 
     def _update_settle(
         self, track: TileTrack, prev_box: Sequence[float], box: Sequence[float], t: float
@@ -2085,6 +2138,7 @@ class TableMemory:
         if tr.reid_active and not tr.moving and tr.reid_hits >= 2 and delta <= self.settle_tol:
             self._maybe_reid(tr, t)
         self._update_settle(tr, prev_box, d["box"], t)
+        self._maybe_refresh_label(tr, d, t, delta)
 
     def _split(self, tr: TileTrack, p: Mapping[str, Any], t: float) -> None:
         """嫌疑位置确实是另一张牌：拆成新轨迹（首次看到的时间按嫌疑位置第一次出现算）。"""
