@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import threading
 import time
 import uuid
@@ -216,6 +217,7 @@ class LiveSessionRecord:
     auto_stop: threading.Event = field(default_factory=threading.Event)
     auto_thread: Optional[threading.Thread] = None
     table_memory: Any = None
+    live_turn_recovery: Optional[bool] = None   # 动态轮转链自洽恢复开关（MAHJONG_LIVE_TURN_RECOVERY，默认开；=0 回退 P0）
     hand_stabilizer: Any = None
     hand_lock: Any = None
     tile_voter: Any = None      # 跨帧牌名多数投票器（手牌；见 mahjong/tile_vote.py）
@@ -580,6 +582,12 @@ def table_marks(record: "LiveSessionRecord") -> tuple:
     return tuple(out)
 
 
+def _live_turn_recovery_enabled() -> bool:
+    """动态/实时链路是否启用轮转链自洽恢复（默认开；MAHJONG_LIVE_TURN_RECOVERY=0 一键回退 P0 语义）。"""
+    raw = str(os.environ.get("MAHJONG_LIVE_TURN_RECOVERY", "1")).strip().lower()
+    return raw not in ("0", "false", "off", "no", "")
+
+
 def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     """取会话的牌桌记忆；没有就按当前玩法建一份（自动识别关闭时手动标注/纠正也要能落到记忆里）。"""
     memory = getattr(record, "table_memory", None)
@@ -605,9 +613,14 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     # 才能锁定牌名，避免“检测模型把 西风 认成 南风”在追赶帧里被抢先锁定（动态回放实测）。
     # allow_stable_refresh=True：动态播放时首帧锁错、后续每帧都认对却被票池挡住的“锁死不改”，
     # 靠连续 refresh_frames 帧高置信一致证据刷新（静态语义/单测仍默认关，零回归）。
+    # live_turn_recovery：动态播放 ~1s/帧时没有手牌/标记锚点，轮转链从第一张起全部待确认且永不恢复；
+    # 开启后连续 3 张干净轮转弃牌即可自洽恢复（zone_source="turn_recovered"、zone_conf=0.75，低于强锚点），
+    # 真实歧义/冲突/碰撞仍保持待确认。MAHJONG_LIVE_TURN_RECOVERY=0 一键回退 P0 语义。
+    live_recovery = _live_turn_recovery_enabled()
+    record.live_turn_recovery = live_recovery
     memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
                           meld_zone_lookup=_meld_zone, lock_min_hits=3, fast_weight=0.25,
-                          allow_stable_refresh=True)
+                          allow_stable_refresh=True, live_turn_recovery=live_recovery)
     record.table_memory = memory
     return memory
 
@@ -1348,13 +1361,29 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 res["hand_tiles"] = [str(row.get("tile") or "") for row in hand_rows]
 
         # 5) 手牌：未锁定时由稳定器去抖并尝试锁定；锁定后不再逐帧重认，只按事件更新
-        hs = hand_stab.update(t, res.get("hand_tiles") or [])
+        hand_skipped = bool(res.get("hand_skipped"))
+        # 跳过手牌识别的帧回填的是锁定手牌、不是新观测：必须告诉稳定器 observe=False，
+        # 否则它会把上一张观测到的“少了一张”的待确认状态当成长时间不变而清掉，discard 永远不触发。
+        hs = hand_stab.update(t, res.get("hand_tiles") or [], observe=not hand_skipped)
         hl = hand_lock.update(
             t, res.get("hand") or [], allow_relock=not _manual_hand_active(record, t),
         )
         if hand_lock.locked:
-            if hs.get("discard") and hand_lock.apply_discard(t, hs.get("discard")):
+            relocked = bool(hl.get("just_locked") or hl.get("relocked"))
+            if relocked:
+                # 锁定/重锁时把稳定器对齐到锁定手牌，避免两边状态错位导致后续变化判定异常；
+                # 这一帧的“新增/少一张”已被锁定结果吸收，不再重复 apply（否则会多补/多扣）。
                 hand_stab.reset(hand_lock.tiles)
+            elif not hand_skipped:
+                _added = [str(x) for x in (hs.get("added") or [])]
+                _discard = hs.get("discard")
+                if _added and (not hs.get("removed") or _discard):
+                    # 摸牌/遮挡解除（或一次 1 换 1 的前半）：把新看到的牌补进锁定手牌，
+                    # 这样随后 14→13 的减少才能正确 apply_discard（否则会报“锁定手牌里没有这张”）
+                    for _a in _added:
+                        hand_lock.apply_draw(t, _a)
+                if _discard and hand_lock.apply_discard(t, _discard):
+                    hand_stab.reset(hand_lock.tiles)
             stable_tiles = list(hand_lock.tiles)
         else:
             stable_tiles = [str(x) for x in (hs.get("tiles") or [])]

@@ -420,6 +420,9 @@ class TableMemory:
         refresh_min_conf: float = 0.65,  # 稳定错名刷新：单帧置信度下限（低于此不累积证据）
         refresh_votes: float = 1.00,  # 稳定错名刷新：累计证据达到该值才改判（fast 帧权重 0.25，需完整帧参与）
         allow_stable_refresh: bool = False,  # 默认关（静态语义：锁定后不改）；仅在线动态识别链路开启
+        live_turn_recovery: bool = False,  # 动态/实时链路专用：不确定轮转链连续若干张干净弃牌后自洽恢复（默认关，零回归）
+        turn_recover_streak: int = 3,      # 连续多少张干净轮转弃牌后恢复确定态
+        turn_recover_max_gap: float = 12.0,  # 相邻两张恢复候选的确认时间间隔上限（秒）
         assoc_margin: float = 0.40,   # 身份关联：第一名与第二名分差小于此值算“多个可能匹配”→ 待确认
         assoc_min_vel: float = 0.10,  # 速度超过此值才用运动方向连续性（张/帧）
         memory_lookup: Optional[Callable[..., Optional[Mapping[str, Any]]]] = None,
@@ -478,6 +481,10 @@ class TableMemory:
         self.refresh_min_conf = float(refresh_min_conf)
         self.refresh_votes = float(refresh_votes)
         self.allow_stable_refresh = bool(allow_stable_refresh)
+        self.live_turn_recovery = bool(live_turn_recovery)
+        self.turn_recover_streak = max(1, int(turn_recover_streak))
+        self.turn_recover_max_gap = float(turn_recover_max_gap)
+        self.turn_recover_conf = 0.75   # 恢复段归属置信度：明显低于强锚点（hand 0.9 / user 1.0 / turn 0.85 确定）
         self.assoc_margin = float(assoc_margin)
         self.assoc_min_vel = float(assoc_min_vel)
         self._hand_seen = False       # 这个片段里是否已经识别到本家手牌（= 已经发牌）
@@ -503,6 +510,10 @@ class TableMemory:
         self._next_override: Optional[str] = None   # 吃/碰/杠后：下一张由吃碰的人打（不一定是上家的下家）
         self._hand_hint: Optional[tuple[str, float]] = None   # (本家刚打出的牌, 时间)
         self._chain_broken_t: Optional[float] = None          # 刚撤回过一张误检：下一张的归属标待确认
+        # live 轮转链自洽恢复（live_turn_recovery=True 才使用）：
+        self._recover_run: list[int] = []            # 连续“干净轮转弃牌”候选的 track_id
+        self._recover_last_t: Optional[float] = None  # 上一个候选的确认时间
+        self._recover_block_frame: Optional[int] = None  # 撤回误检后，第一张新确认的牌不参与恢复计数（用帧号固化）
         self._used_fix_ids: set[int] = set()
         self.fixes: list[dict[str, Any]] = []
         self.auto_ignores: list[dict[str, Any]] = []   # 被负样本自动忽略的检测（给 HUD 看）
@@ -561,6 +572,9 @@ class TableMemory:
         self._claim = False
         self._next_override = None
         self._hand_hint = None
+        self._recover_run = []
+        self._recover_last_t = None
+        self._recover_block_frame = None
         self._hand_seen = False
         self._hand_frames = 0
         self._deal_t = None
@@ -901,6 +915,11 @@ class TableMemory:
             track.zone_uncertain = True
             track.owner_unknown = True
             track.assoc_candidates = [int(x) for x in (d.get("assoc_candidates") or [])]
+        if self.live_turn_recovery and (
+            track.pending_association or track.collision or track.origin_ambiguous
+        ):
+            # 真实的关联歧义 / 碰撞 / 手来向歧义：必须保持待确认，并打断轮转链自洽恢复的连续计数
+            self._break_turn_recovery()
         self._next_id += 1
         self._next_seq += 1
         track.hits = 1
@@ -1112,6 +1131,62 @@ class TableMemory:
     def _hint_active(self, t: float) -> bool:
         return bool(self._hand_hint) and (float(t) - self._hand_hint[1]) <= self.hand_window
 
+    def _break_turn_recovery(self) -> None:
+        """打断“轮转链自洽恢复”的连续计数：遇到歧义/冲突/锚点/断链/撤回都必须清零。"""
+        self._recover_run = []
+        self._recover_last_t = None
+
+    def _maybe_recover_turn(
+        self, tr: TileTrack, t: float, *, clean: bool,
+    ) -> bool:
+        """live 轮转链自洽恢复：连续 ``turn_recover_streak`` 张干净弃牌后，把这段轮转链恢复为确定态。
+
+        - 只改这 ``turn_recover_streak`` 张干净轮转牌：``zone_source="turn_recovered"``、``zone_conf=0.75``
+          （低于强锚点 hand 0.9 / user 1.0 / 确定轮转 0.85，保留证据分层）；
+        - 恢复后 ``_turn_certain=True``，后续牌按正常逆时针轮转推进；
+        - 不是干净弃牌（歧义/冲突/碰撞/待确认/断链/间隔过大/同人连打）→ 清零计数，绝不洗白。
+        返回当前这张是否属于被恢复的片段。
+        """
+        if not self.live_turn_recovery:
+            return False
+        if not clean:
+            self._break_turn_recovery()
+            return False
+        if (
+            self._recover_last_t is not None
+            and not (0.0 <= float(t) - self._recover_last_t <= self.turn_recover_max_gap)
+        ):
+            self._break_turn_recovery()
+        if self._recover_run:
+            last_tr = self._tracks.get(self._recover_run[-1])
+            if (
+                last_tr is None
+                or last_tr.zone not in ZONES
+                or last_tr.zone == tr.zone
+                or self._next_of(last_tr.zone) != tr.zone
+            ):
+                self._break_turn_recovery()
+        if not self._recover_run or self._recover_run[-1] != tr.track_id:
+            self._recover_run.append(tr.track_id)
+        self._recover_last_t = float(t)
+        if len(self._recover_run) < self.turn_recover_streak:
+            return False
+        recovered_ids = list(self._recover_run)
+        self._recover_run = []
+        self._recover_last_t = None
+        for tid in recovered_ids:
+            item = self._tracks.get(tid)
+            if item is None:
+                continue
+            item.zone_source = "turn_recovered"
+            item.zone_uncertain = False
+            item.owner_unknown = False
+            item.conflict = False
+            item.decided = True
+            item.zone_conf = self.turn_recover_conf
+        self._turn_certain = True
+        return tr.track_id in recovered_ids
+
     def _decide(self, tr: TileTrack, prev: Optional[TileTrack], t: float, *, replay: bool) -> None:
         """判定一张已确认的牌是谁打的。
 
@@ -1124,6 +1199,7 @@ class TableMemory:
         拿不准的牌 ``zone_uncertain=True``，在 HUD 里列进“待确认（?）”。
         """
         was_decided = tr.decided
+        turn_was_certain = self._turn_certain
         hand = tr.ev_hand if (replay and was_decided) else self._hint_active(t)
         # “上一张弃牌被吃碰拿走”：漏检达到阈值时先当作这种可能，但归属仍受轮转约束（见下）。
         claim = tr.ev_claim if (replay and was_decided) else (
@@ -1138,6 +1214,8 @@ class TableMemory:
         used_origin = False
         if tr.event_frozen:
             # 牌局事件层：已经写入牌局事件的牌，牌名/归属/时间不被自动改写；只作为轮转锚点或不确定断点
+            if self.live_turn_recovery:
+                self._break_turn_recovery()
             tr.decided = True
             tr.conflict = False
             if tr.zone in ZONES and not tr.zone_uncertain:
@@ -1157,6 +1235,8 @@ class TableMemory:
             return
         if tr.pending_association:
             # 身份关联有歧义：归属不猜、不推进轮转，等用户点待确认
+            if self.live_turn_recovery:
+                self._break_turn_recovery()
             tr.zone, tr.zone_source, tr.zone_uncertain = "", "pending_association", True
             tr.owner_unknown, tr.decided, tr.conflict = True, True, False
             tr.zone_conf = 0.1
@@ -1168,6 +1248,8 @@ class TableMemory:
             return
         if tr.origin_ambiguous and not hand and not tr.collision:
             # 多只手同时在动：手来向不可靠，也不能仅凭轮转硬判 → owner_unknown
+            if self.live_turn_recovery:
+                self._break_turn_recovery()
             tr.zone, tr.zone_source, tr.zone_uncertain = "", "origin_ambiguous", True
             tr.owner_unknown, tr.decided, tr.conflict = True, True, False
             tr.zone_conf = 0.0
@@ -1186,7 +1268,11 @@ class TableMemory:
                     # 否则会出现“牌河里确定过的牌弹回 pending 且再也回不来”。
                     self._need_reattribute = True
                 tr.collision = False
+                if self.live_turn_recovery:
+                    self._break_turn_recovery()   # 强锚点（手牌）面前清零恢复计数
             else:
+                if self.live_turn_recovery:
+                    self._break_turn_recovery()
                 tr.zone = origin_zone if origin_ok else tr.det_zone
                 tr.zone_source = "origin" if origin_ok else "collision"
                 tr.zone_uncertain = True
@@ -1236,6 +1322,10 @@ class TableMemory:
                         # 轮转本身可靠，手牌却说此刻我在出牌：没人能连出两张，多半是手牌识别抖动的假信号
                         hand = False
                         zone, source, uncertain = expected, "turn", False
+                    elif self.live_turn_recovery:
+                        # live 恢复模式：不确定轮转链只是猜测，本家手牌减少是直接证据（强锚点最高优先），
+                        # 直接判“我打的”并触发 _reattribute() 重排下游。
+                        zone, source, uncertain = "我", "hand", False
                     else:
                         # 轮转链本身不确定（上一张在碰撞区/归属未知）：手牌证据虽强，但与逆时针轮转
                         # 冲突时不能直接判“我打的”——留空标待确认，不让不可能的出牌顺序进入牌河。
@@ -1254,11 +1344,26 @@ class TableMemory:
                 used_origin = True
             else:
                 zone, source, uncertain = expected, "turn", not self._turn_certain
+        broken_chain = False
         if not replay and self._chain_broken_t is not None and source != "origin":
             uncertain = True   # 刚撤回过一张“其实不是牌”的东西，这一张该是谁打的拿不准
+            broken_chain = True
         if chain_uncertain and source != "origin" and not hand:
             uncertain = True   # 上一张在碰撞区/待确认，这一张也不跟着硬判，等用户确认后重排
-        conflict = bool(zone) and zone == self._last_player and not claim
+        tainted = False
+        if (
+            self.live_turn_recovery and self._recover_block_frame is not None
+            and tr.confirm_frame > self._recover_block_frame
+        ):
+            # 撤回误检后的第一张新确认的牌：不参与恢复计数（对应 _chain_broken_t 的语义，跨 replay 也成立）
+            tainted = True
+            self._recover_block_frame = None
+        # live 恢复模式：不确定链上的手牌锚点覆盖（prior _last_player 只是猜的，不算“同人连打”）
+        hand_anchor_override = bool(
+            self.live_turn_recovery and hand and source == "hand" and not turn_was_certain
+            and zone in ZONES and not claim
+        )
+        conflict = bool(zone) and zone == self._last_player and not claim and not hand_anchor_override
         if conflict:
             # 同一个人连出两张，不符合规则：标出来等用户处理，这条不推进轮转
             tr.conflict = True
@@ -1296,7 +1401,32 @@ class TableMemory:
                 tr.label, tr.label_source = self._hand_hint[0], "hand"
             self._hand_hint = None
         if conflict:
+            if self.live_turn_recovery:
+                self._break_turn_recovery()   # 同人连打：保持待确认，打断恢复计数
             return
+        # ---- live 轮转链自洽恢复（opt-in）：连续 N 张干净轮转弃牌后把这段标为 turn_recovered ----
+        recovered_here = False
+        if self.live_turn_recovery:
+            clean_turn = bool(
+                source == "turn" and zone in ZONES and uncertain and not conflict
+                and not claim and not hand and not used_origin and not broken_chain and not tainted
+                and not tr.collision and not tr.pending_association and not tr.origin_ambiguous
+                and tr.meld_id is None and not tr.user_fixed and tr.mark_key is None
+                and not tr.event_frozen
+            )
+            recovered_here = self._maybe_recover_turn(tr, t, clean=clean_turn)
+            if recovered_here:
+                uncertain = False
+                tr.zone_source = "turn_recovered"
+                tr.zone_uncertain = False
+                tr.owner_unknown = False
+                tr.zone_conf = self.turn_recover_conf
+        # 强锚点（手牌减少）在不确定链上确立了确定态：触发 _reattribute() 重排下游
+        if (
+            not replay and self.live_turn_recovery and hand and not uncertain and source == "hand"
+            and not turn_was_certain
+        ):
+            self._need_reattribute = True
         # 归属与轮转冲突时留空（owner_unknown）：不把冲突玩家写进牌河，
         # 但保留上一家作为轮转锚点，让“该谁出牌”仍指向正确的下一位（只是不确定）。
         if zone or source not in ("origin_conflict", "hand_conflict"):
@@ -1336,6 +1466,10 @@ class TableMemory:
         if changed:
             self._chain_broken_t = t
             self._need_reattribute = True
+            if self.live_turn_recovery:
+                # 刚撤回过一张误检：恢复计数清零，且下一张新确认的牌不参与恢复（对应 _chain_broken_t 语义）
+                self._break_turn_recovery()
+                self._recover_block_frame = self._frames
 
     def _vanished_amid_new_tiles(self, track: TileTrack, window: float = 2.5) -> bool:
         """``track`` 最后一次被看到的前后 ``window`` 秒内，有没有更晚上桌、现在还在的牌。
@@ -1607,10 +1741,12 @@ class TableMemory:
         self._turn_certain = False
         self._claim = False
         self._next_override = None
+        self._break_turn_recovery()   # 重推时恢复计数从头来（replay 会按同样规则重建）
         history = self._chain()
         for i, tr in enumerate(history):
             if tr.event_frozen:
                 # 已写入牌局事件的牌：保持事件里的牌名/归属不变，只按它是否确定继续往下推
+                self._break_turn_recovery()
                 tr.decided = True
                 tr.conflict = False
                 if tr.zone in ZONES and not tr.zone_uncertain:
@@ -1637,6 +1773,7 @@ class TableMemory:
                 self._last_player = tr.zone
                 self._last_discard_id = tr.track_id
                 self._turn_certain = True
+                self._break_turn_recovery()
                 continue
             if (
                 tr.decided and not tr.zone_uncertain and tr.zone in ZONES
@@ -1652,6 +1789,7 @@ class TableMemory:
                 self._last_player = tr.zone
                 self._last_discard_id = tr.track_id
                 self._turn_certain = True
+                self._break_turn_recovery()
                 continue
             self._decide(tr, history[i - 1] if i > 0 else None,
                          tr.confirm_t if tr.confirm_t is not None else 0.0, replay=True)
@@ -1660,6 +1798,7 @@ class TableMemory:
         if claimed and history and claimed[-1].track_id == history[-1].track_id:
             self._next_override = claimed[-1].claimed_by
             self._turn_certain = True
+            self._break_turn_recovery()
 
     # ------------------------------------------------------------------ 对外
     def update(
@@ -1945,6 +2084,8 @@ class TableMemory:
                     ):
                         tr.collision = True
                         tr.zone_uncertain = True
+                        if self.live_turn_recovery:
+                            self._break_turn_recovery()
                         self.last_change = True
 
             # 4) 逐轨迹更新（只更新本帧之前就在的轨迹；新建的已经记好第一眼）
@@ -2415,6 +2556,8 @@ class TableMemory:
         if marked:
             self.last_change = True
             self._need_reattribute = True
+            if self.live_turn_recovery:
+                self._break_turn_recovery()
         return involved
 
     def _handover(self, tr: TileTrack, t: float, matched_ids: Optional[set[int]] = None) -> None:
@@ -2933,13 +3076,20 @@ class HandStabilizer:
             discard = removed[0]
         return self._result(False, removed, added, discard)
 
-    def update(self, t: float, tiles: Sequence[str]) -> dict[str, Any]:
+    def update(self, t: float, tiles: Sequence[str], *, observe: bool = True) -> dict[str, Any]:
         """喂入一帧识别出的手牌，返回稳定后的手牌与相对上一稳定状态的变化。
 
         ``discard``：这一帧确认“我打出了一张牌”时是那张牌的牌名；其它变化为 None。
+        ``observe=False``：手牌已锁定、这一帧跳过手牌识别（skip_hand），回填的是锁定手牌而不是
+        新观测——只维持“稳定”计数，绝不能清掉已观测到的待确认变化（否则下一次复核永远凑不齐
+        “连续两帧一致”，``discard`` 永远不触发）。
         """
         tiles = [str(x) for x in (tiles or [])]
         with self._lock:
+            if not observe:
+                if self.current:
+                    self._stable += 1
+                return self._result(bool(self.current))
             if not tiles:
                 self._empty += 1
                 self._stable = 0
