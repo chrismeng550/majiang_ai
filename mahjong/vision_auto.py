@@ -74,7 +74,7 @@ TABLE_TRUST_CONF = 0.65       # 桌面牌检测置信度达到该值视为高置
 TABLE_CLS_ACCEPT = 0.55       # 2/4 方向一致时采用分类器牌名所需的最低最高置信度
 TABLE_CLS_MIN = 0.30          # 3/4 及以上方向一致时采用分类器牌名所需的最低最高置信度
 TABLE_CLS_STRONG = 0.80       # 覆盖高置信度检测标签所需的四方向一致置信度（实测 9万 0.97 可纠正 5万 0.69）
-TABLE_CLS_ROTATIONS = (0, 90, 180, 270)   # 桌面牌分类复核的四个方向
+TABLE_CLS_ROTATIONS = (0, 90, 180)   # 桌面牌分类复核方向（动态实测 0/90/180 与四方向 Top1 0.948 vs 0.956，耗时省约 25%）
 TABLE_ROI = (0.27, 0.20, 0.80, 0.58)      # 桌面牌局部放大检测区域（画面比例 x1, y1, x2, y2）
 TABLE_NMS_IOU = 0.45          # 桌面牌去重 IoU 阈值
 TABLE_SAME_LABEL_IOU = 0.30   # 同牌名重复框的 IoU 阈值（不同牌名只按 TABLE_NMS_IOU 合并，避免把挤在一起的相邻牌并掉）
@@ -95,6 +95,7 @@ HAND_SPLIT_MIN = 0.35          # 拆开后每个子框分类置信度至少达�
 HAND_GAP_MIN_RATIO = 1.60      # 相邻中心距超过正常间距的 1.6 倍 → 中间可能漏了一张
 HAND_GAP_MAX_RATIO = 2.60      # 超过 2.6 倍说明不是单纯少一张，不补
 HAND_GAP_MIN = 0.45            # 缺口补漏的分类置信度门槛（宁缺毋滥）
+HAND_YOLO_SKIP_MIN = 10        # D-FINE 已给出这么多手牌候选时不再跑 YOLO 补充检测（省 ~170ms/帧；D-FINE 少时仍跑 YOLO 兜底）
 
 _YOLO_NAMES: list[str] = []
 for _r in range(1, 8):
@@ -323,6 +324,8 @@ class GlassesVision:
         self._detector: Any = None
         self._classifier: Any = None
         self._hand_detector: Any = None
+        self._ov_cls: Any = None
+        self._ov_out: Any = None
         self._warmed = False
         self.load_error: Optional[str] = None
 
@@ -349,6 +352,23 @@ class GlassesVision:
         self._classifier = ort.InferenceSession(
             str(self.classifier_path), providers=["CPUExecutionProvider"]
         )
+        # 分类器默认再编译一份 OpenVINO CPU 版本（实测 88 张桌面牌 4 方向裁片 641ms → 344ms，
+        # 输出与 ONNX Runtime 逐元素一致 maxdiff<1e-5）；OpenVINO 不可用/编译失败自动只用 ORT。
+        # MAHJONG_CLS_BACKEND=onnx 可强制关闭 OpenVINO（排查/对照用）。
+        self._ov_cls = None
+        self._ov_out = None
+        backend = str(os.environ.get("MAHJONG_CLS_BACKEND", "auto")).strip().lower()
+        if backend != "onnx":
+            try:
+                import openvino as ov  # type: ignore
+                core = ov.Core()
+                model = core.read_model(str(self.classifier_path))
+                compiled = core.compile_model(model, "CPU")
+                self._ov_cls = compiled
+                self._ov_out = compiled.output(0)
+            except Exception:
+                self._ov_cls = None
+                self._ov_out = None
         if HAND_DETECTOR_MODEL.exists():
             self._hand_detector = ort.InferenceSession(
                 str(HAND_DETECTOR_MODEL), providers=["CPUExecutionProvider"]
@@ -366,7 +386,10 @@ class GlassesVision:
                 blank = np.zeros((640, 640, 3), dtype=np.uint8)
                 with _muted_stdout():
                     self._detector(blank, conf=DETECT_CONF)
-                self._classifier.run(None, {"image": np.zeros((1, 3, 224, 224), dtype=np.float32)})
+                if self._ov_cls is not None:
+                    self._ov_cls(np.zeros((1, 3, 224, 224), dtype=np.float32))
+                else:
+                    self._classifier.run(None, {"image": np.zeros((1, 3, 224, 224), dtype=np.float32)})
                 if self._hand_detector is not None:
                     self._hand_detector.run(
                         None, {"images": np.zeros((1, 3, 640, 640), dtype=np.float32)}
@@ -451,6 +474,15 @@ class GlassesVision:
             return []
         self._ensure_loaded()
         out: list[np.ndarray] = []
+        ov_cls = getattr(self, "_ov_cls", None)
+        if ov_cls is not None:
+            for start in range(0, len(tensors), batch_size):
+                chunk = tensors[start:start + batch_size]
+                batch = np.stack(chunk).astype(np.float32)
+                res = ov_cls(batch)
+                probs = np.asarray(res[self._ov_out], dtype=np.float32)
+                out.extend(np.asarray(row, dtype=np.float32) for row in probs)
+            return out
         for start in range(0, len(tensors), batch_size):
             chunk = tensors[start:start + batch_size]
             batch = np.stack(chunk).astype(np.float32)
@@ -530,6 +562,10 @@ class GlassesVision:
             if float(d.get("conf") or 0.0) < HAND_MIN_CONF:
                 continue
             cands.append({**d, "src": "det"})
+        if len(cands) >= HAND_YOLO_SKIP_MIN:
+            # D-FINE 已经覆盖整排手牌（实测多数帧识别结果与叠加 YOLO 完全一致）：不再跑 YOLO（~170ms）。
+            # 只有 D-FINE 手牌候选不足（被手挡/只认出几张）时才用 YOLO 补充检测兜底。
+            return cands
         for d in self._detect_hand_yolo(frame):
             if d["tile"] in allowed:
                 cands.append(d)
@@ -597,6 +633,8 @@ class GlassesVision:
         debug: bool = False,
         skip_hand: bool = False,
         hand_boxes_hint: Optional[Sequence[Sequence[float]]] = None,
+        roi: Optional[bool] = None,
+        cluster_duplicates: bool = False,
     ) -> dict[str, Any]:
         """识别一帧：本家手牌 + 桌面可见牌（按区域）。
 
@@ -724,7 +762,10 @@ class GlassesVision:
             dd["_det_id"] = i
             dd["_roi"] = False
             table_dets.append(dd)
-        if not fast and getattr(self, "_detector", None) is not None:
+        # ``roi=False``：跳过中央牌堆局部放大检测（约 200ms/帧），仍保留桌面牌分类复核；
+        # 在线调度隔帧开启（见 live_server），兼顾召回与帧率。缺省 None = 旧行为（非 fast 才做 ROI）。
+        use_roi = (not fast) if roi is None else bool(roi)
+        if use_roi and getattr(self, "_detector", None) is not None:
             roi = _table_roi_box(w, h, hand_band)
             if roi is not None:
                 rx1, ry1, rx2, ry2 = roi
@@ -810,7 +851,10 @@ class GlassesVision:
         if not fast or debug:
             if known_boxes and not debug:
                 known = [list(b[:4]) for b in known_boxes if b is not None and len(b) >= 4]
-                todo = [r for r in table_rows if not _box_in_known(r["box"], known)]
+                for r in table_rows:
+                    if _box_in_known(r["box"], known):
+                        r["cls_skipped"] = True   # 已知牌框：未做分类复核，牌名只是检测标签
+                todo = [r for r in table_rows if not r.get("cls_skipped")]
             elif known_boxes and debug:
                 # 诊断模式：已锁定的牌也要看到“分类模型会认成什么”（否则无法判断分类错还是记忆保护）
                 known = [list(b[:4]) for b in known_boxes if b is not None and len(b) >= 4]
@@ -820,7 +864,9 @@ class GlassesVision:
                     self._refine_table_rows(frame, locked_rows, allowed, debug=True, classify_only=True)
             else:
                 todo = table_rows
-            self._refine_table_rows(frame, todo, allowed, debug=debug)
+            self._refine_table_rows(
+                frame, todo, allowed, debug=debug, cluster_duplicates=bool(cluster_duplicates),
+            )
         table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         by_zone: dict[str, list[str]] = {}
         for row in table_rows:
@@ -869,6 +915,32 @@ class GlassesVision:
         if debug:
             out["det_diag"] = det_diag
         return out
+
+    @staticmethod
+    def _rows_likely_same(a: Mapping[str, Any], b: Mapping[str, Any], label_a: str, label_b: str) -> bool:
+        """两个桌面行是否指向同一张牌（用于动态链路只分类一次代表框）。"""
+        ba, bb = a.get("box") or [], b.get("box") or []
+        if len(ba) < 4 or len(bb) < 4:
+            return False
+        acx, acy = (float(ba[0]) + float(ba[2])) / 2.0, (float(ba[1]) + float(ba[3])) / 2.0
+        bcx, bcy = (float(bb[0]) + float(bb[2])) / 2.0, (float(bb[1]) + float(bb[3])) / 2.0
+        aw, ah = max(1.0, float(ba[2]) - float(ba[0])), max(1.0, float(ba[3]) - float(ba[1]))
+        bw, bh = max(1.0, float(bb[2]) - float(bb[0])), max(1.0, float(bb[3]) - float(bb[1]))
+        dist = max(abs(acx - bcx) / max(aw, bw), abs(acy - bcy) / max(ah, bh))
+        same_label = bool(label_a and label_b and label_a == label_b)
+        if same_label and dist <= 0.42:
+            return True
+        if dist <= 0.28:
+            return True
+        if same_label:
+            a_area, b_area = aw * ah, bw * bh
+            a_in_b = (bb[0] <= acx <= bb[2] and bb[1] <= acy <= bb[3])
+            b_in_a = (ba[0] <= bcx <= ba[2] and ba[1] <= bcy <= ba[3])
+            if a_in_b and a_area <= 0.72 * b_area:
+                return True
+            if b_in_a and b_area <= 0.72 * a_area:
+                return True
+        return False
 
     def _classify_boxes_single(
         self, frame: np.ndarray, boxes: Sequence[Sequence[float]], allowed: set[str]
@@ -1045,7 +1117,7 @@ class GlassesVision:
 
     def _refine_table_rows(
         self, frame: np.ndarray, rows: list[dict[str, Any]], allowed: set[str],
-        debug: bool = False, classify_only: bool = False,
+        debug: bool = False, classify_only: bool = False, cluster_duplicates: bool = False,
     ) -> None:
         """桌面牌牌名复核（原地修改 ``rows``）。
 
@@ -1056,11 +1128,44 @@ class GlassesVision:
           >= ``TABLE_CLS_STRONG`` 时才改判（避免分类器低置信度猜测覆盖可靠的检测标签）；
         - 其余保留检测模型牌名/置信度。
 
+        ``cluster_duplicates=True``（动态链路）：同一张牌被整帧/局部放大检测重复框了多次时，
+        只对每簇置信度最高的代表框做四方向分类，其余重复框直接复制代表框结果——牌名精度不变，
+        但桌面牌多/重复框多时分类耗时按比例下降；动态模式下也避免重复框拿到不同牌名而互相碰撞。
+
         ``debug=True``（识别诊断）：记录 ``class_top3`` / ``cls_conf``；高置信度检测标签不改判。
         ``classify_only=True``：只记录分类结果，绝不改写牌名/置信度。
         """
         if not rows:
             return
+        if cluster_duplicates and len(rows) > 1:
+            order = sorted(range(len(rows)), key=lambda i: -float(rows[i].get("conf") or 0.0))
+            groups: list[list[int]] = []
+            for idx in order:
+                row = rows[idx]
+                label = str(row.get("det_tile") or row.get("tile") or "")
+                placed = False
+                for g in groups:
+                    if any(self._rows_likely_same(row, rows[j], label, str(rows[j].get("det_tile") or rows[j].get("tile") or "")) for j in g):
+                        g.append(idx)
+                        placed = True
+                        break
+                if not placed:
+                    groups.append([idx])
+            if any(len(g) > 1 for g in groups):
+                reps = [g[0] for g in groups]
+                self._refine_table_rows(
+                    frame, [rows[i] for i in reps], allowed, debug=debug, classify_only=classify_only,
+                )
+                for g in groups:
+                    if len(g) < 2:
+                        continue
+                    rep = rows[g[0]]
+                    for i in g[1:]:
+                        row = rows[i]
+                        for key in ("tile", "conf", "class_top3", "cls_conf", "cls_tile", "cls_source"):
+                            if key in rep:
+                                row[key] = rep[key]
+                return
         tensors: list[np.ndarray] = []
         spans: list[tuple[int, int]] = []
         for row in rows:
@@ -1192,18 +1297,33 @@ def _hand_band_overlap(box: Sequence[float], hand_rows: Sequence[Mapping[str, An
 
 
 def _box_in_known(box: Sequence[float], known: Sequence[Sequence[float]]) -> bool:
-    """检测框中心是否落在任一已知（已锁定）牌框内（略外扩）——同一张牌的重复检测。"""
+    """检测框是否就是某个已知（已锁定）牌框——同一张牌本帧的检测框。
+
+    旧实现只看“中心落在已知框外扩 15% 内”：牌堆密集时相邻牌（中心只差 0.5~0.8 张牌）
+    也会落进邻牌的外扩框里，于是整排牌都被当成“已识别过”跳过分类复核，只能沿用检测模型
+    原始牌名（实测动态回放里大量“东风→南风”“发财→西风”就是这么来的）。
+    现在要求：IoU 足够高，或中心几乎重合且尺寸相近（同一张牌的检测抖动）。
+    """
     if not known:
         return False
     bcx = (float(box[0]) + float(box[2])) / 2.0
     bcy = (float(box[1]) + float(box[3])) / 2.0
     bw = max(1.0, float(box[2]) - float(box[0]))
     bh = max(1.0, float(box[3]) - float(box[1]))
+    b_area = bw * bh
     for kb in known:
+        if len(kb) < 4:
+            continue
         kw = max(1.0, float(kb[2]) - float(kb[0]))
         kh = max(1.0, float(kb[3]) - float(kb[1]))
-        if (float(kb[0]) - 0.15 * kw <= bcx <= float(kb[2]) + 0.15 * kw
-                and float(kb[1]) - 0.15 * kh <= bcy <= float(kb[3]) + 0.15 * kh):
+        if _iou(box, kb) >= 0.30:
+            return True
+        kcx = (float(kb[0]) + float(kb[2])) / 2.0
+        kcy = (float(kb[1]) + float(kb[3])) / 2.0
+        dx = abs(bcx - kcx) / max(bw, kw)
+        dy = abs(bcy - kcy) / max(bh, kh)
+        ratio = b_area / max(1.0, kw * kh)
+        if dx <= 0.25 and dy <= 0.25 and 0.55 <= ratio <= 1.8:
             return True
     return False
 

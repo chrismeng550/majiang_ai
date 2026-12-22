@@ -775,6 +775,16 @@ body.learn-mode #hud-top-alert{display:none}
 body.learn-mode #hud-panel{pointer-events:auto;opacity:1}
 body.learn-mode #hud-pool-popover,body.learn-mode #hud-todo-demo-banner{pointer-events:none}
 body.clean #hud-panel,body.clean #counter-panel,body.clean #quick-bar,body.clean #suggest-bar{display:none}
+/* 全屏 / 沉浸观看模式：隐藏顶栏与播控条，只留 HUD + 视频；Esc 或右上角按钮退出 */
+#btn-exit-immersive{display:none;position:fixed;top:10px;right:12px;z-index:95;padding:6px 13px;border-radius:999px;
+  font-size:12px;font-weight:700;color:#e0f2fe;background:rgba(15,23,34,.62);border:1px solid rgba(148,210,235,.45);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#btn-exit-immersive:hover{border-color:#38bdf8;background:rgba(56,189,248,.22)}
+body.immersive .topbar{display:none!important}
+body.immersive .controls{display:none!important}
+body.immersive #btn-exit-immersive{display:inline-flex;align-items:center;gap:6px}
+body.immersive .corner.tl{top:12px}
+body.immersive #hud-pool-popover{bottom:24px!important}
 @media (max-width:1150px){
   #hud-left-card,#hud-right-card{width:160px;padding:8px}
   #hud-pool-card{width:230px}
@@ -968,8 +978,10 @@ body.clean #hud-panel,body.clean #counter-panel,body.clean #quick-bar,body.clean
     <option value="2">2.0×</option><option value="4">4.0×</option>
   </select>
   <button id="btn-range" title="输入视频时间范围并复制问题定位信息">区间</button>
+  <button id="btn-fullscreen-foot" title="全屏观看（隐藏顶栏/播控条；F 键切换，Esc 退出）">⛶ 全屏</button>
   <label class="ck"><input type="checkbox" id="hud-toggle" checked> HUD</label>
 </footer>
+<button id="btn-exit-immersive" type="button" title="退出全屏（Esc）">⤢ 退出全屏</button>
 
 <div class="range-box hidden" id="range-box">
   <div class="range-head"><b>问题片段定位</b><button type="button" id="range-close" class="mini">收起</button></div>
@@ -3069,33 +3081,82 @@ body.clean #hud-panel,body.clean #counter-panel,body.clean #quick-bar,body.clean
     if (!hidden && lastView) renderSuggestions(lastView);
   });
 
-  // 全屏显示（按钮 / F 键切换，Esc 退出）
+  // 全屏观看（按钮 / F 键切换，Esc 退出）
+  // 两层：① 浏览器 Fullscreen API（隐藏浏览器地址栏/任务栏）；② body.immersive 沉浸模式
+  // （隐藏顶栏与播控条、只留 HUD+视频）。某些内嵌浏览器/预览面板会拒绝 requestFullscreen，
+  // 这时仍会进沉浸模式，保证“全屏看”可用；进入状态记到 localStorage，刷新后保持。
+  var FS_KEY = 'mahjong_glasses_immersive_v1';
   var btnFull = $('btn-fullscreen');
+  var btnFullFoot = $('btn-fullscreen-foot');
+  var btnExitImm = $('btn-exit-immersive');
+  function isBrowserFullscreen(){
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function inImmersive(){
+    return document.body.classList.contains('immersive') || isBrowserFullscreen();
+  }
+  function applyImmersive(on, persist){
+    on = !!on;
+    document.body.classList.toggle('immersive', on);
+    if (btnFull) btnFull.textContent = on ? '⤢ 退出全屏' : '⛶ 全屏';
+    if (btnFullFoot) btnFullFoot.textContent = on ? '⤢ 退出全屏' : '⛶ 全屏';
+    if (persist !== false) {
+      try { localStorage.setItem(FS_KEY, on ? '1' : '0'); } catch (e) {}
+    }
+    if (on) clampHudPanel();
+  }
+  function exitBrowserFullscreen(){
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) { try { exit.call(document); } catch (err) {} }
+  }
   function toggleFullscreen(){
-    if (!document.fullscreenElement) {
-      var el = document.documentElement;
-      var req = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (req) {
-        try {
-          var maybe = req.call(el);
-          if (maybe && maybe.catch) maybe.catch(function(){});
-        } catch (err) { /* 某些环境不支持全屏 */ }
-      }
-    } else {
-      var exit = document.exitFullscreen || document.webkitExitFullscreen;
-      if (exit) {
-        try { exit.call(document); } catch (err) {}
-      }
+    if (inImmersive()) {
+      exitBrowserFullscreen();
+      applyImmersive(false, true);
+      return;
+    }
+    applyImmersive(true, true);   // 先开沉浸模式：即使 Fullscreen API 被拒绝也能全屏看
+    var el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req) {
+      try {
+        var maybe = req.call(el);
+        if (maybe && maybe.catch) maybe.catch(function(){ /* API 被拒：保留沉浸模式 */ });
+      } catch (err) { /* 不支持全屏的环境：保留沉浸模式 */ }
     }
   }
   function syncFullBtn(){
-    if (!btnFull) return;
-    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    btnFull.textContent = on ? '⤢ 退出全屏' : '⛶ 全屏';
+    var on = inImmersive();
+    if (btnFull) btnFull.textContent = on ? '⤢ 退出全屏' : '⛶ 全屏';
+    if (btnFullFoot) btnFullFoot.textContent = on ? '⤢ 退出全屏' : '⛶ 全屏';
+    if (on) clampHudPanel();
   }
   if (btnFull) btnFull.addEventListener('click', toggleFullscreen);
-  document.addEventListener('fullscreenchange', syncFullBtn);
-  document.addEventListener('webkitfullscreenchange', syncFullBtn);
+  if (btnFullFoot) btnFullFoot.addEventListener('click', toggleFullscreen);
+  if (btnExitImm) btnExitImm.addEventListener('click', function(){ toggleFullscreen(); });
+  document.addEventListener('fullscreenchange', function(){
+    // 用户按 Esc 退出浏览器全屏时，一并退出沉浸模式
+    if (!isBrowserFullscreen() && !document.body.classList.contains('immersive')) syncFullBtn();
+    else if (!isBrowserFullscreen()) applyImmersive(false, true);
+    else syncFullBtn();
+  });
+  document.addEventListener('webkitfullscreenchange', function(){
+    if (!isBrowserFullscreen() && document.body.classList.contains('immersive')) applyImmersive(false, true);
+    else syncFullBtn();
+  });
+  try {
+    if (localStorage.getItem(FS_KEY) === '1') applyImmersive(true, false);
+  } catch (e) {}
+  // 视频区域双击切换全屏（不拦截 HUD 卡片/按钮）
+  (function(){
+    var stageEl = $('stage');
+    if (!stageEl) return;
+    stageEl.addEventListener('dblclick', function(e){
+      var t = e.target;
+      if (t && t.closest && t.closest('#hud-layer,button,input,select,.drawer,.recog-box')) return;
+      toggleFullscreen();
+    });
+  })();
 
   phaseBanner.addEventListener('click', function(e){
     var resume = e.target && e.target.id === 'btn-resume-live' ? e.target : null;
@@ -3265,6 +3326,22 @@ body.clean #hud-panel,body.clean #counter-panel,body.clean #quick-bar,body.clean
     panel.addEventListener('pointercancel', endDrag);
   })();
 
+  // 全屏/窗口尺寸变化后把拖到屏幕外的手动布局拉回可见范围
+  function clampHudPanel(){
+    var pnl = $('hud-panel');
+    if (!pnl) return;
+    var maxL = Math.max(0, window.innerWidth - 120);
+    var maxT = Math.max(0, window.innerHeight - 80);
+    if (pnl.style.left && pnl.style.left !== 'auto') {
+      var l = parseInt(pnl.style.left, 10), t = parseInt(pnl.style.top, 10);
+      if (!isNaN(l) && l > maxL) pnl.style.left = maxL + 'px';
+      if (!isNaN(t) && t > maxT) pnl.style.top = maxT + 'px';
+    }
+  }
+  window.addEventListener('resize', clampHudPanel);
+  window.addEventListener('fullscreenchange', clampHudPanel);
+  window.addEventListener('webkitfullscreenchange', clampHudPanel);
+
   // ---- 眼镜提示面板：拖拽移动 / 拉伸 / 透明度（本地保存）----
   (function(){
     var panel = $('hud-panel'), handle = $('hud-drag');
@@ -3298,6 +3375,7 @@ body.clean #hud-panel,body.clean #counter-panel,body.clean #quick-bar,body.clean
       }
       if (s.width != null && !isNaN(s.width)) panel.style.width = Math.max(200, Number(s.width)) + 'px';
       if (s.height != null && !isNaN(s.height)) panel.style.height = Math.max(160, Number(s.height)) + 'px';
+      clampHudPanel();
     }
     applyLayout();
 
@@ -3416,6 +3494,9 @@ body.clean #hud-panel,body.clean #counter-panel,body.clean #quick-bar,body.clean
     }
     if ((e.key === 'f' || e.key === 'F') && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
       e.preventDefault(); toggleFullscreen();
+    }
+    if (e.code === 'Escape' && document.body.classList.contains('immersive') && !isBrowserFullscreen()) {
+      applyImmersive(false, true);
     }
     if (e.code === 'Escape') closeEntry();
   });

@@ -127,7 +127,7 @@ AUTO_STALE_TOL = 8.0
 AUTO_FAST_LAG = 1.8   # 上一帧处理期间目标时间前进超过该值 → 本帧走快速模式（跳过桌面牌复核）
 # 手牌锁定后不再逐帧重认：每隔这么久才完整识别一次手牌（发现出牌/摸牌、允许重锁），
 # 其余帧跳过整条手牌分支（省 ~0.45s/帧，播放时识别更跟得上）；手牌框沿用上一帧做横带过滤。
-HAND_RECHECK_GAP = 2.0
+HAND_RECHECK_GAP = 3.5   # 手牌锁定后每隔多少秒复核一次（复核帧会顺带跑 ROI 与桌面牌完整分类）
 ORIGIN_CAPTURE_MIN_CONF = 0.60  # 与 TableMemory.origin_min_conf 对齐；0.72 以上才会成为强归属
 ORIGIN_CAPTURE_MIN_SAMPLES = 2
 # “回放已保存结果”是按时段混合的：只有当前时间点 ±该窗口内有保存的事件/手牌快照才回放，
@@ -218,6 +218,7 @@ class LiveSessionRecord:
     auto_thread: Optional[threading.Thread] = None
     table_memory: Any = None
     live_turn_recovery: Optional[bool] = None   # 动态轮转链自洽恢复开关（MAHJONG_LIVE_TURN_RECOVERY，默认开；=0 回退 P0）
+    live_tracking: Optional[bool] = None        # 动态抗重复框/自动解除假碰撞/长期副露扫描开关（MAHJONG_LIVE_TRACKING，默认开；=0 回退）
     hand_stabilizer: Any = None
     hand_lock: Any = None
     tile_voter: Any = None      # 跨帧牌名多数投票器（手牌；见 mahjong/tile_vote.py）
@@ -588,6 +589,12 @@ def _live_turn_recovery_enabled() -> bool:
     return raw not in ("0", "false", "off", "no", "")
 
 
+def _live_tracking_enabled() -> bool:
+    """动态/实时链路是否启用抗重复框 / 自动解除假碰撞 / 长期副露扫描（默认开；MAHJONG_LIVE_TRACKING=0 回退）。"""
+    raw = str(os.environ.get("MAHJONG_LIVE_TRACKING", "1")).strip().lower()
+    return raw not in ("0", "false", "off", "no", "")
+
+
 def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     """取会话的牌桌记忆；没有就按当前玩法建一份（自动识别关闭时手动标注/纠正也要能落到记忆里）。"""
     memory = getattr(record, "table_memory", None)
@@ -617,10 +624,14 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     # 开启后连续 3 张干净轮转弃牌即可自洽恢复（zone_source="turn_recovered"、zone_conf=0.75，低于强锚点），
     # 真实歧义/冲突/碰撞仍保持待确认。MAHJONG_LIVE_TURN_RECOVERY=0 一键回退 P0 语义。
     live_recovery = _live_turn_recovery_enabled()
+    live_tracking = _live_tracking_enabled()
     record.live_turn_recovery = live_recovery
+    record.live_tracking = live_tracking
     memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
-                          meld_zone_lookup=_meld_zone, lock_min_hits=3, fast_weight=0.25,
-                          allow_stable_refresh=True, live_turn_recovery=live_recovery)
+                          meld_zone_lookup=_meld_zone, lock_min_hits=2, fast_weight=0.25,
+                          allow_stable_refresh=True, live_turn_recovery=live_recovery,
+                          turn_recover_streak=2,
+                          live_tracking=live_tracking, assoc_margin=0.20 if live_tracking else 0.40)
     record.table_memory = memory
     return memory
 
@@ -1131,6 +1142,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     last_hand_save_t: Optional[float] = None
     last_hand_boxes: list[list[float]] = []   # 上一帧识别到的手牌框（快速帧跳过手牌识别时做横带过滤用）
     last_hand_full_t: float = -1e9            # 上一次完整识别手牌的时间（锁定后按 HAND_RECHECK_GAP 复核）
+    last_roi_t: float = -1e9                  # 上一次做中央牌堆局部放大检测（ROI）的时间
+    ROI_GAP = 1.0                             # 动态播放时 ROI 局部放大检测的间隔（秒）：既保留召回又省 ~200ms/帧
     resume_reset = False   # 刚从“回放已保存结果”切回实时：下一帧先清空牌桌记忆/手牌，避免拿旧状态续上
 
     def _store(res: dict[str, Any], bucket: int, fast: bool, t: Optional[float] = None) -> None:
@@ -1156,6 +1169,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     def _analyze(
         frame: Any, rules: Any, fast: bool, known_boxes: Optional[Sequence[Sequence[float]]] = None,
         skip_hand: bool = False, hand_boxes_hint: Optional[Sequence[Sequence[float]]] = None,
+        roi: bool = True,
     ) -> dict[str, Any]:
         # 已关闭 40×40 像素模板的“样本自动覆盖”：它分不清牌，会把本来正确的牌改错
         # （如 7万→8万）。用户纠错改由牌桌记忆按整条轨迹生效（/correct → memory.confirm）。
@@ -1168,6 +1182,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             extra["skip_hand"] = True
             if hand_boxes_hint:
                 extra["hand_boxes_hint"] = hand_boxes_hint
+        if not roi:
+            extra["roi"] = False
         if known_boxes:
             try:
                 return engine.analyze_frame(
@@ -1186,9 +1202,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             except TypeError:
                 return engine.analyze_frame(frame, rules, fast=fast)
 
-    def _run(frame: Any, t: float, rules: Any, fast: bool) -> dict[str, Any]:
+    def _run(frame: Any, t: float, rules: Any, fast: bool, roi: bool = True) -> dict[str, Any]:
         """单帧识别 + 手牌锁定 + 牌桌记忆（区域锁定 / 手来向 / 轮转归属 / 吃碰杠 / 规则纠错）。"""
-        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset, last_hand_boxes, last_hand_full_t
+        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset, last_hand_boxes, last_hand_full_t, last_roi_t
         if resume_reset:
             # 中间一段是回放、没跑实时识别：牌桌记忆停在回放前，直接续上会把旧轨迹套到新画面
             with contextlib.suppress(Exception):
@@ -1270,8 +1286,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 hand_hint.append(list(_wb or _b))
         res = _analyze(
             frame, rules, fast=fast, known_boxes=known, skip_hand=skip_hand,
-            hand_boxes_hint=hand_hint or None,
+            hand_boxes_hint=hand_hint or None, roi=roi,
         )
+        if roi and not fast:
+            last_roi_t = float(t)
         if res.get("hand"):
             with contextlib.suppress(Exception):
                 last_hand_boxes = [list(r["box"]) for r in res["hand"] if r.get("box")]
@@ -1440,6 +1458,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             by_zone.setdefault(str(r.get("zone") or UNKNOWN_ZONE), []).append(str(r.get("tile") or ""))
         res["table"] = visible
         res["table_by_zone"] = by_zone
+        # 牌河/记牌用的“上桌确认过的弃牌历史”：含当前被手挡住/已离开画面的轨迹，
+        # 避免玩家打出的牌因一帧看不到就从牌河里消失（用户反馈“打了很多牌都没记住”）。
+        with contextlib.suppress(Exception):
+            res["table_history"] = memory.history_rows()
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
         res["turn"] = memory.summary()
@@ -1465,10 +1487,13 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         probes_left = 0   # 画面停在当前秒时，再看这一秒里相邻的两个时刻（见下面的注释）
         skipped_bucket: Optional[int] = None
         last_target_t: Optional[float] = None
+        last_target_advance_wall = time.monotonic()
         while not record.auto_stop.is_set():
             t = float(record.target_t)
             t = min(max(t, record.start_time), max(record.start_time, record.end_time - 0.05))
             bucket = int(t)
+            if last_target_t is not None and t > last_target_t + 1e-3:
+                last_target_advance_wall = time.monotonic()
             if last_target_t is not None and t < last_target_t - 0.5:
                 # 往回拖进度条：更晚时点的旧结果不能再用（否则 _store 的“防过时结果覆盖”会把
                 # 新时点的结果一直挡掉）；清掉后重新识别，并重置牌桌记忆/手牌避免拿旧状态续上。
@@ -1498,10 +1523,15 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 time.sleep(0.15)
                 continue
             skipped_bucket = None
-            # 播放中目标时间持续前进：即使还在同一个整数秒内，也要识别新画面；
-            # 只有目标时间停住（暂停）时，才走下面的“补完整识别 / 回看 t±0.35s”分支。
-            playing = last_t_seen is not None and (t - last_t_seen) >= 0.30
+            # 播放中目标时间持续前进：即使还在同一个整数秒内（前端每 ~0.38s 推一次时间），也要识别新画面；
+            # 只有目标时间真的停住（暂停）时，才走下面的“补完整识别 / 回看 t±0.35s”分支。
+            playing = last_t_seen is not None and (t - last_t_seen) >= 0.10
             if bucket == last_bucket and not playing:
+                # 识别比前端推时间还快（或刚启动）：目标时间在 0.65s 内刚前进过，可能只是下一次轮询还没到，
+                # 稍等而不是把当前帧当“暂停”去补拍 t±0.35s（那会白做几帧、拖慢节奏、产出重复时间点）。
+                if time.monotonic() - last_target_advance_wall < 0.65 and last_t_seen is not None:
+                    time.sleep(0.03)
+                    continue
                 if last_fast:
                     # 画面停在当前秒：把刚才的快速结果补成完整识别（含桌面牌分类复核）
                     time.sleep(0.2)
@@ -1567,7 +1597,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             fast = (chase > 0) or (
                 last_t_seen is not None and (t - last_t_seen) >= AUTO_FAST_LAG
             ) or (last_bucket is not None and (t - float(last_bucket)) >= AUTO_FAST_LAG)
-            res = _run(frame, t, rules, fast)
+            # 播放中按 ROI_GAP 隔一段时间做一次 ROI 局部放大检测（保留小牌召回，同时大幅降低平均帧耗时）；
+            # 暂停/几乎停住时每次都做，方便补全当前画面。
+            roi_now = (not fast) and ((not playing) or (t - last_roi_t) >= ROI_GAP or (t - last_roi_t) < 0)
+            res = _run(frame, t, rules, fast, roi=roi_now)
             last_bucket = bucket
             last_fast = fast
             last_t_seen = t

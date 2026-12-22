@@ -399,9 +399,19 @@ def build_rivers(
             continue
         zone = str(r.get("zone") or "")
         persisted_event = bool(r.get("event_id") or r.get("event_frozen") or r.get("saved_id"))
-        witnessed = bool(r.get("ev_hand") or r.get("ev_origin") or r.get("user") or r.get("user_fixed") or persisted_event)
+        # ev_turn：动态链路里按逆时针轮转确定归属的牌（zone_source=turn/turn_recovered 且非待确认）。
+        # 旧语义/静态测试行没有该标记，仍按“没有动作见证的静态牌不进牌河”处理（pending）。
+        turn_ok = bool(
+            r.get("ev_turn") and zone in players and not r.get("zone_uncertain")
+            and str(r.get("zone_source") or "") in ("turn", "turn_recovered")
+        )
+        witnessed = bool(
+            r.get("ev_hand") or r.get("ev_origin") or r.get("user") or r.get("user_fixed")
+            or persisted_event or turn_ok
+        )
         trusted_owner = (
             str(r.get("zone_source") or "") in ("hand", "origin", "user", "mark")
+            or turn_ok
             or (persisted_event and zone in players)
         )
         if r.get("zone_uncertain") or zone not in rivers or not witnessed or not trusted_owner:
@@ -510,6 +520,10 @@ def build_glasses_view(
     # 被吃碰拿走的弃牌不再显示；副露牌（吃/碰/杠）保留在 table_tiles 里（带 meld=True），
     # 这样学习模式/桌面框仍能看到它们，但下面算牌河/待确认时会排除，不当成打出的牌。
     auto_table = [r for r in auto_table_all if not r.get("claimed")]
+    # 牌河/记牌优先用牌桌记忆的“弃牌历史”（含被手挡住/离开画面的已确认牌），
+    # 只有旧版/已保存的识别结果没有该字段时才退回当前可见桌面牌。
+    auto_history = [r for r in (auto.get("table_history") or []) if isinstance(r, Mapping)] if auto_available else []
+    auto_river_src = auto_history if auto_history else auto_table
     turn = auto.get("turn") if isinstance(auto.get("turn"), Mapping) else {}
     region = auto.get("region") if isinstance(auto.get("region"), Mapping) else None
     hand_locked = bool(auto.get("hand_locked")) if auto_available else False
@@ -527,7 +541,10 @@ def build_glasses_view(
     # 已被标记覆盖的桌面牌（``marked``）不重复计：标记和识别指的是同一张物理牌。
     # 开局阶段（``predeal``：还没识别到手牌时刚冒出来的检测）先不当牌。
     spec = get_tile_spec(rules)
-    auto_unmarked = [r for r in auto_table if not r.get("meld") and not r.get("marked") and not r.get("predeal")]
+    auto_unmarked = [
+        r for r in auto_river_src
+        if not r.get("meld") and not r.get("marked") and not r.get("predeal") and not r.get("claimed")
+    ]
     extra_visible = [str(r.get("tile")) for r in auto_unmarked if str(r.get("tile") or "") in spec.copies]
     # 副露牌也是桌面上可见的牌，计入“未见牌”扣除（不是打出的牌，不进牌河）
     for meld in auto_melds:
