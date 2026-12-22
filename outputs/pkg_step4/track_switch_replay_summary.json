@@ -1,0 +1,23 @@
+{
+  "frames": 112,
+  "events": 39,
+  "dup_events": 1,
+  "summary": {
+    "40-100s": {
+      "track_switches": 16,
+      "tile_changed_switches": 13,
+      "recreated_or_swap": 8,
+      "old_still_alive_new_added": 7,
+      "old_track_replaced": 1
+    },
+    "280-320s": {
+      "track_switches": 23,
+      "tile_changed_switches": 23,
+      "coexist_swap": 3,
+      "old_still_alive_new_added": 6,
+      "recreated_or_swap": 12,
+      "old_track_replaced": 2
+    }
+  },
+  "fixes": 20
+}
