@@ -1,0 +1,130 @@
+{
+  "segments": {
+    "280:320": {
+      "gt_total": 162,
+      "gt_matched": 162,
+      "gt_correct": 135,
+      "gt_recall": 1.0,
+      "gt_top1": 0.833,
+      "result_fps": 0.325,
+      "track_switches": 0,
+      "wrong_merges": 0,
+      "duplicate_events": 0,
+      "dump_frames": 13,
+      "history_last_n": 22,
+      "near_pairs_last_n": 0,
+      "near_pairs_last": []
+    },
+    "300:312": {
+      "gt_total": 1064,
+      "gt_matched": 765,
+      "gt_correct": 765,
+      "gt_recall": 0.719,
+      "gt_top1": 1.0,
+      "result_fps": 0.083,
+      "track_switches": 1,
+      "wrong_merges": 1,
+      "duplicate_events": 0,
+      "dump_frames": 3,
+      "history_last_n": 11,
+      "near_pairs_last_n": 1,
+      "near_pairs_last": [
+        {
+          "tile": "9条",
+          "dist": 0.816,
+          "seq": [
+            7,
+            8
+          ]
+        }
+      ],
+      "hand_alignment_300_311.9": {
+        "gt_frames": 3,
+        "gt_tiles": 23,
+        "pred_tiles": 24,
+        "multiset_hit": 18,
+        "tile_accuracy": 0.7826,
+        "count_mae": 1.0,
+        "details": [
+          {
+            "t_ms": 300000,
+            "gt_n": 5,
+            "pred_n": 7,
+            "matched": 3,
+            "gt_tiles": [
+              "5万",
+              "8万",
+              "7条",
+              "3万",
+              "3万"
+            ],
+            "pred_tiles": [
+              "1筒",
+              "3万",
+              "3万",
+              "3万",
+              "7条",
+              "2条",
+              "发财"
+            ]
+          },
+          {
+            "t_ms": 300100,
+            "gt_n": 7,
+            "pred_n": 7,
+            "matched": 5,
+            "gt_tiles": [
+              "6筒",
+              "发财",
+              "7条",
+              "3筒",
+              "2条",
+              "1筒",
+              "3万"
+            ],
+            "pred_tiles": [
+              "1筒",
+              "3万",
+              "3万",
+              "3万",
+              "7条",
+              "2条",
+              "发财"
+            ]
+          },
+          {
+            "t_ms": 300300,
+            "gt_n": 11,
+            "pred_n": 10,
+            "matched": 10,
+            "gt_tiles": [
+              "9万",
+              "3万",
+              "3筒",
+              "6筒",
+              "2条",
+              "1筒",
+              "8筒",
+              "7条",
+              "3万",
+              "3万",
+              "发财"
+            ],
+            "pred_tiles": [
+              "1筒",
+              "3筒",
+              "6筒",
+              "8筒",
+              "3万",
+              "3万",
+              "3万",
+              "7条",
+              "2条",
+              "发财"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
