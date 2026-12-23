@@ -786,6 +786,21 @@ body.immersive .controls{display:none!important}
 body.immersive #btn-exit-immersive{display:inline-flex;align-items:center;gap:6px}
 body.immersive .corner.tl{top:12px}
 body.immersive #hud-pool-popover{bottom:24px!important}
+/* 未归属统一显示栏（归属关闭时）：所有自动识别到的桌面出牌按时间顺序集中显示，沉浸/全屏也可见 */
+#hud-unowned-river{left:14px;top:116px;width:clamp(250px,29vw,400px);max-height:190px;overflow-y:auto;padding:8px 10px 7px;
+  border-color:rgba(125,211,252,.38);z-index:22}
+#hud-unowned-river .un-owned-head{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+#hud-unowned-river .card-title{font-weight:800;color:#e0f2fe}
+#hud-unowned-river .un-owned-cnt{font-size:11px;color:#7dd3fc;font-weight:700}
+#hud-unowned-river .un-owned-tip{font-size:10px;color:#94a3b8;margin-left:auto}
+#hud-unowned-river .un-owned-tiles{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+#hud-unowned-river .un-owned-tiles .tile{min-width:27px;height:33px;padding:1px 4px;font-size:11px}
+#btn-owner-float{display:none;position:fixed;top:10px;right:118px;z-index:95;padding:6px 13px;border-radius:999px;
+  font-size:12px;font-weight:700;color:#e0f2fe;background:rgba(15,23,34,.62);border:1px solid rgba(148,210,235,.45);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#btn-owner-float:hover{border-color:#38bdf8;background:rgba(56,189,248,.22)}
+#btn-owner-float.on{border-color:rgba(125,211,252,.8);background:rgba(56,189,248,.28);color:#e0f2fe}
+body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
 @media (max-width:1150px){
   #hud-left-card,#hud-right-card{width:160px;padding:8px}
   #hud-pool-card{width:230px}
@@ -853,6 +868,11 @@ body.immersive #hud-pool-popover{bottom:24px!important}
       <div class="alert-title" id="hud-alert-title">等待开局 · 监测牌面中</div>
       <div class="alert-tags" id="hud-alert-tags"></div>
       <div class="alert-predict">预测牌型：<span id="hud-alert-predict-val"><span class="hud-todo" title="待后端接入对手牌型预测；当前仅保留排版占位">待做（对手牌型预测未接入）</span></span></div>
+    </div>
+
+    <div class="hud-card" id="hud-unowned-river" style="display:none" title="归属显示已关闭：桌面打出的牌只显示牌名，按时间顺序统一显示在这里">
+      <div class="un-owned-head"><span class="card-title">未归属 · 已识别出牌</span><span class="un-owned-cnt" id="hud-unowned-count">0 张</span><span class="un-owned-tip">归属已关 · 只显示牌名</span></div>
+      <div class="un-owned-tiles" id="hud-unowned-tiles"><span class="muted">等待识别桌面打出的牌…</span></div>
     </div>
 
     <div class="hud-card" id="hud-pool-card" title="记牌器 · 剩余张数 = 总张数 − 已见牌（点击展开完整记牌器）">
@@ -947,7 +967,7 @@ body.immersive #hud-pool-popover{bottom:24px!important}
         <div id="opponents"><span class="muted">暂无识别结果</span></div>
       </div>
       <div class="sec">
-        <div class="sec-t">牌河 · 谁打了什么（同一张牌只算一次）</div>
+        <div class="sec-t" id="marked-title">牌河 · 谁打了什么（同一张牌只算一次）</div>
         <div id="marked-events"><span class="muted">还没有人出牌。第一张牌上桌后会请你点一下是谁打的，之后按逆时针轮转自动归属</span></div>
       </div>
       <div class="sec">
@@ -984,6 +1004,7 @@ body.immersive #hud-pool-popover{bottom:24px!important}
   <label class="ck"><input type="checkbox" id="hud-toggle" checked> HUD</label>
 </footer>
 <button id="btn-exit-immersive" type="button" title="退出全屏（Esc）">⤢ 退出全屏</button>
+<button id="btn-owner-float" type="button" title="归属（谁打的）功能：默认关闭，只显示牌名；点此可手动开启">归属：关</button>
 
 <div class="range-box hidden" id="range-box">
   <div class="range-head"><b>问题片段定位</b><button type="button" id="range-close" class="mini">收起</button></div>
@@ -1328,10 +1349,13 @@ body.immersive #hud-pool-popover{bottom:24px!important}
   function renderOpponents(opponents, data){
     var title = $('opponents-title');
     var auto = !!(data && data.recognition && data.recognition.auto);
+    var ownerOff = !!(data && data.owner_enabled === false);
     if (title) {
-      title.textContent = auto
-        ? '对手出牌与推演（你标记的 + 自动识别按轮转判定的）'
-        : '对手推演（按你的记牌：听牌风险 / 危险牌 / 标签）';
+      title.textContent = ownerOff
+        ? '对手推演（归属已关闭：自动识别牌统一见“未归属”，这里只按你的标记推演）'
+        : auto
+          ? '对手出牌与推演（你标记的 + 自动识别按轮转判定的）'
+          : '对手推演（按你的记牌：听牌风险 / 危险牌 / 标签）';
     }
     var list = opponents || [];
     if (!list.length) {
@@ -1368,13 +1392,13 @@ body.immersive #hud-pool-popover{bottom:24px!important}
 
   // 牌河：你标记的 + 自动识别按轮转判定的（虚线框），同一张牌只算一次；标记里不符合规则的高亮
   var MELD_NAMES = {peng: '碰', chi: '吃', ming_gang: '明杠', gang: '杠', an_gang: '暗杠', bu_gang: '补杠'};
-  function autoMeldChip(m){
+  function autoMeldChip(m, ownerOff){
     var label = MELD_NAMES[m.action] || m.action || '副露';
     var tiles = (m.tiles && m.tiles.length ? m.tiles : [m.tile]).filter(Boolean).join(' ');
-    var tip = '自动识别到的副露（不计入牌河）' + (m.uncertain ? '；归属待确认' : '；依据 ' + (m.source || '画面'));
+    var tip = '自动识别到的副露（不计入牌河）' + (ownerOff ? '；归属已关闭' : (m.uncertain ? '；归属待确认' : '；依据 ' + (m.source || '画面')));
     return '<span class="meld-chip" title="' + esc(tip) + '">' + esc(label) + ' ' + esc(tiles) +
       (m.from_player ? ' ←' + esc(m.from_player) : '') +
-      (m.uncertain ? ' <small>待确认</small>' : '') + '</span>';
+      ((m.uncertain && !ownerOff) ? ' <small>待确认</small>' : '') + '</span>';
   }
   function renderMarkedEvents(data){
     if (!markedEl) return;
@@ -1386,6 +1410,10 @@ body.immersive #hud-pool-popover{bottom:24px!important}
     var autoMelds = (data.melds || []).filter(function(m){ return m && m.action; });
     var auto = !!(data.recognition && data.recognition.auto);
     var ownerOff = data.owner_enabled === false;
+    var mtEl = $('marked-title');
+    if (mtEl) mtEl.textContent = ownerOff
+      ? '未归属 · 自动识别出的牌（同一张牌只算一次）'
+      : '牌河 · 谁打了什么（同一张牌只算一次）';
     var unowned = rivers['未归属'] || null;
     var order = PLAYERS.slice();
     if (unowned && ((unowned.auto || []).length || (unowned.ordered || []).length)) order.push('未归属');
@@ -1434,7 +1462,7 @@ body.immersive #hud-pool-popover{bottom:24px!important}
       var marked = r.marked || [], autoTiles = r.auto || [];
       var items = records.filter(function(x){ return x && x.player === p; });
       var melds = items.filter(function(x){ return x.action !== 'discard'; });
-      var autoMeldHtml = autoMelds.filter(function(m){ return m.player === p; }).map(autoMeldChip).join('');
+      var autoMeldHtml = autoMelds.filter(function(m){ return m.player === p; }).map(function(m){ return autoMeldChip(m, ownerOff); }).join('');
       if (!marked.length && !autoTiles.length && !melds.length && !autoMeldHtml) return '';
       var discRecs = items.filter(function(x){ return x.action === 'discard'; });
       var chips = marked.map(function(t, i){
@@ -1456,14 +1484,15 @@ body.immersive #hud-pool-popover{bottom:24px!important}
       var cntTxt = isUnowned
         ? ('已识别 ' + autoTiles.length + ' 张 · 归属已关')
         : ('已出 ' + (marked.length + autoTiles.length) + ' 张');
-      return '<div class="river"><div class="river-h"><b>' + esc(p) + '</b> ' +
+      return '<div class="river"><div class="river-h"><b>' + esc(isUnowned ? '未归属（统一显示）' : p) + '</b> ' +
         '<span class="cnt">' + cntTxt + '</span></div>' +
         '<div class="hand-row">' + (chips || '') + autoHtml + meldHtml + autoMeldHtml + '</div></div>';
     }).join('');
     var unknownMelds = autoMelds.filter(function(m){ return !m.player || PLAYERS.indexOf(m.player) < 0; });
     if (unknownMelds.length){
-      html += '<div class="river"><div class="river-h"><b>副露</b> <span class="cnt">自动识别 · 归属待确认</span></div>' +
-        '<div class="hand-row">' + unknownMelds.map(autoMeldChip).join('') + '</div></div>';
+      html += '<div class="river"><div class="river-h"><b>副露</b> <span class="cnt">' +
+        (ownerOff ? '自动识别 · 未归属' : '自动识别 · 归属待确认') + '</span></div>' +
+        '<div class="hand-row">' + unknownMelds.map(function(m){ return autoMeldChip(m, ownerOff); }).join('') + '</div></div>';
     }
     markedEl.innerHTML = html;
   }
@@ -1484,6 +1513,29 @@ body.immersive #hud-pool-popover{bottom:24px!important}
       }).join('');
       return '<div class="player-river ' + positions[i] + '"><div class="pr-head">' + esc(name) +
         ' · ' + items.length + '张</div><div class="pr-tiles">' + chips + '</div></div>';
+    }).join('');
+  }
+
+  // 未归属统一显示栏：归属关闭时所有自动识别到的桌面出牌按时间顺序集中显示（全屏/沉浸也可见）
+  function renderUnownedRiver(data){
+    var box = $('hud-unowned-river');
+    if (!box) return;
+    data = data || {};
+    var ownerOff = data.owner_enabled === false;
+    var un = (data.rivers && data.rivers['未归属']) || null;
+    var items = (un && (un.ordered && un.ordered.length ? un.ordered : (un.auto || []).map(function(t){ return {tile: t}; }))) || [];
+    if (!ownerOff) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    var cnt = $('hud-unowned-count'); if (cnt) cnt.textContent = items.length + ' 张';
+    var tilesEl = $('hud-unowned-tiles'); if (!tilesEl) return;
+    if (!items.length) {
+      tilesEl.innerHTML = '<span class="muted">等待识别桌面打出的牌…（识别到后按时间顺序统一显示在这里）</span>';
+      return;
+    }
+    tilesEl.innerHTML = items.map(function(it){
+      var tile = String(it.tile || '?');
+      return '<span class="tile auto ' + suitClass(tile) + '" title="' +
+        esc((it.t != null ? fmtT(it.t) + ' · ' : '') + '自动识别 · 未归属（归属已关）') + '">' + esc(tile) + '</span>';
     }).join('');
   }
 
@@ -2102,41 +2154,64 @@ body.immersive #hud-pool-popover{bottom:24px!important}
     var meldLast = null;
     autoMelds.forEach(function(m){ if (meldLast == null || Number(m.t || 0) >= Number(meldLast.t || 0)) meldLast = m; });
     var title = '等待开局 · 监测牌面中';
+    var ownerOff = data.owner_enabled === false;
+    var unowned = (data.rivers && data.rivers['未归属']) || null;
+    var unOrd = (unowned && unowned.ordered) || [];
     var evT = latestEv ? Number(latestEv.timestamp || 0) : -1;
     var lp = (lastPlaced && lastPlaced.player) ? lastPlaced : null;
     var lpP = lp ? Number(lp.t || 0) : -1;
     var mP = meldLast ? Number(meldLast.t || 0) : -1;
-    var top = Math.max(evT, lpP, mP);
-    if (top >= 0) {
-      if (mP >= 0 && top === mP && meldLast) {
-        var mt = hudMeldText(meldLast);
-        title = '<b>' + esc(meldLast.player || '?') + '</b> · ' + esc(mt.label) + ' <b>' + esc(mt.tiles) + '</b>';
-      } else if (lp && lpP >= evT) {
-        var guess = lp.certain === false ? '<span class="alert-guess">待确认 · </span>' : '';
-        title = (lp.player ? '<b>' + esc(lp.player) + '</b> · ' : '') + guess + '已打 <b>' + esc(lp.tile || '?') + '</b>';
+    if (ownerOff) {
+      // 归属关闭：只显示“识别到哪张牌（未归属）”，不显示谁打的/待确认
+      var unLast = unOrd.length ? unOrd[unOrd.length - 1] : null;
+      var unT = unLast ? Number(unLast.t || 0) : -1;
+      if (mP >= 0 && mP >= unT && mP >= evT && meldLast) {
+        var mt0 = hudMeldText(meldLast);
+        title = '识别到副露 · ' + esc(mt0.label) + ' <b>' + esc(mt0.tiles) + '</b>';
+      } else if (unLast && unT >= evT) {
+        title = '识别到 <b>' + esc(unLast.tile || '?') + '</b> <span class="alert-sub">· 未归属（已识别 ' + unOrd.length + ' 张）</span>';
       } else if (latestEv) {
-        var evTiles = latestEv.tiles && latestEv.tiles.length > 1 ? latestEv.tiles.join(' ') : (latestEv.tile || '');
+        var evTiles0 = latestEv.tiles && latestEv.tiles.length > 1 ? latestEv.tiles.join(' ') : (latestEv.tile || '');
         if (latestEv.action === 'discard' || !latestEv.action) {
-          title = '<b>' + esc(latestEv.player || '?') + '</b> · 已打 <b>' + esc(evTiles || '?') + '</b>';
+          title = '<b>' + esc(latestEv.player || '?') + '</b> · 已打 <b>' + esc(evTiles0 || '?') + '</b>';
         } else {
-          title = '<b>' + esc(latestEv.player || '?') + '</b> · ' + esc(latestEv.action_label || '出牌') + ' <b>' + esc(evTiles || '') + '</b>';
+          title = '<b>' + esc(latestEv.player || '?') + '</b> · ' + esc(latestEv.action_label || '出牌') + ' <b>' + esc(evTiles0 || '') + '</b>';
+        }
+      }
+    } else {
+      var top = Math.max(evT, lpP, mP);
+      if (top >= 0) {
+        if (mP >= 0 && top === mP && meldLast) {
+          var mt = hudMeldText(meldLast);
+          title = '<b>' + esc(meldLast.player || '?') + '</b> · ' + esc(mt.label) + ' <b>' + esc(mt.tiles) + '</b>';
+        } else if (lp && lpP >= evT) {
+          var guess = lp.certain === false ? '<span class="alert-guess">待确认 · </span>' : '';
+          title = (lp.player ? '<b>' + esc(lp.player) + '</b> · ' : '') + guess + '已打 <b>' + esc(lp.tile || '?') + '</b>';
+        } else if (latestEv) {
+          var evTiles = latestEv.tiles && latestEv.tiles.length > 1 ? latestEv.tiles.join(' ') : (latestEv.tile || '');
+          if (latestEv.action === 'discard' || !latestEv.action) {
+            title = '<b>' + esc(latestEv.player || '?') + '</b> · 已打 <b>' + esc(evTiles || '?') + '</b>';
+          } else {
+            title = '<b>' + esc(latestEv.player || '?') + '</b> · ' + esc(latestEv.action_label || '出牌') + ' <b>' + esc(evTiles || '') + '</b>';
+          }
         }
       }
     }
     var tags = [];
-    if (meldLast) { var mtx = hudMeldText(meldLast); tags.push({cls: 'meld', html: esc((meldLast.player ? meldLast.player + ' · ' : '') + mtx.short)}); }
+    if (meldLast) { var mtx = hudMeldText(meldLast); tags.push({cls: 'meld', html: esc((!ownerOff && meldLast.player ? meldLast.player + ' · ' : '') + mtx.short)}); }
     autoMelds.slice(-2).forEach(function(m){
       if (m === meldLast) return;
       var mx = hudMeldText(m);
-      tags.push({cls: 'meld', html: esc((m.player ? m.player + ' · ' : '') + mx.short)});
+      tags.push({cls: 'meld', html: esc((!ownerOff && m.player ? m.player + ' · ' : '') + mx.short)});
     });
     if (latestEv && latestEv.action && latestEv.action !== 'discard' && !meldLast) {
       var et = latestEv.tiles && latestEv.tiles.length ? latestEv.tiles.join(' ') : (latestEv.tile || '');
       tags.push({cls: 'meld', html: esc((latestEv.player || '') + ' · ' + (latestEv.action_label || latestEv.action) + ' ' + et)});
     }
-    if (pending.length) tags.push({cls: 'warn clickable', action: 'show-pending', html: '待确认归属 ' + pending.length + ' 张 · 点击处理'});
+    if (ownerOff) tags.push({cls: 'meld', html: '归属已关 · 只显示牌名'});
+    if (!ownerOff && pending.length) tags.push({cls: 'warn clickable', action: 'show-pending', html: '待确认归属 ' + pending.length + ' 张 · 点击处理'});
     var oc = data.order_check || null;
-    if (oc && oc.ok === false && (oc.violations || []).length) tags.push({cls: 'danger', html: '出牌顺序不符逆时针轮转'});
+    if (!ownerOff && oc && oc.ok === false && (oc.violations || []).length) tags.push({cls: 'danger', html: '出牌顺序不符逆时针轮转'});
     (data.opponents || []).forEach(function(p){
       if (!p || !p.name) return;
       var hint = String(p.tenpai_hint == null ? '' : p.tenpai_hint);
@@ -2194,12 +2269,14 @@ body.immersive #hud-pool-popover{bottom:24px!important}
     var ordered = riv.ordered || [];
     var card = $('hud-' + side + '-card');
     var st = data.state || {};
+    var ownerOff = data.owner_enabled === false;
     if (card) card.classList.toggle('turn-active', !!name && st.current_player === name);
     var nmEl = $('hud-' + side + '-name'); if (nmEl) nmEl.textContent = name || '';
-    var cntEl = $('hud-' + side + '-count'); if (cntEl) cntEl.textContent = '已出 ' + ordered.length + ' 张';
+    var cntEl = $('hud-' + side + '-count'); if (cntEl) cntEl.textContent = ownerOff ? '归属已关' : ('已出 ' + ordered.length + ' 张');
     var riverEl = $('hud-' + side + '-river');
     if (riverEl) {
-      if (!ordered.length) riverEl.innerHTML = '<span class="muted">暂无出牌</span>';
+      if (ownerOff) riverEl.innerHTML = '<span class="muted">不按方位显示，见“未归属”栏</span>';
+      else if (!ordered.length) riverEl.innerHTML = '<span class="muted">暂无出牌</span>';
       else riverEl.innerHTML = ordered.map(function(item){
         var tile = String(item.tile || '?');
         var auto = item.source === 'auto';
@@ -2388,6 +2465,7 @@ body.immersive #hud-pool-popover{bottom:24px!important}
     renderOpponents(data.opponents || [], data);
     renderMarkedEvents(data);
     renderPlayerRivers(data);
+    renderUnownedRiver(data);
     renderHudModules(data);
     syncQuickPlayer(data);
     renderQuickBar();
@@ -2402,16 +2480,21 @@ body.immersive #hud-pool-popover{bottom:24px!important}
 
     // 最新一条：标记和自动识别里时间更晚的那个
     var markEv = data.latest_event || null;
+    var ownerOff = data.owner_enabled === false;
+    var unOrd = (ownerOff && data.rivers && data.rivers['未归属'] && data.rivers['未归属'].ordered) || [];
     var autoLast = (data.turn && data.turn.last_placed) || null;
     var pendLast = (data.pending || []).slice(-1)[0] || null;
     var latest;
-    if (autoLast && autoLast.player && (!markEv || Number(autoLast.t) > Number(markEv.timestamp))) {
+    if (ownerOff && unOrd.length && (!markEv || Number(unOrd[unOrd.length - 1].t || 0) > Number(markEv.timestamp))) {
+      var ul = unOrd[unOrd.length - 1];
+      latest = '识别到 ' + (ul.tile || '?') + '（未归属 · 共识别 ' + unOrd.length + ' 张）';
+    } else if (!ownerOff && autoLast && autoLast.player && (!markEv || Number(autoLast.t) > Number(markEv.timestamp))) {
       var howTxt = {turn: '按逆时针轮转', hand: '本家手牌少了一张', mark: '按你的标记', user: '你确认过',
         origin: '看手从哪一侧伸进来', claim: '上一张被吃碰拿走，按规则猜的', det: '按画面位置猜的'}[autoLast.source] || '自动识别';
       latest = autoLast.certain
         ? '自动识别：' + autoLast.player + ' 打 ' + autoLast.tile + '（' + howTxt + '）'
         : '新牌 ' + autoLast.tile + ' 上桌：还不确定是谁打的，点画面上方“待确认”里的人物';
-    } else if (!markEv && pendLast) {
+    } else if (!ownerOff && !markEv && pendLast) {
       latest = '新牌 ' + pendLast.tile + ' 上桌：还不确定是谁打的，点画面上方“待确认”里的人物';
     } else if (markEv) {
       latest = markEv.text;
@@ -2649,14 +2732,17 @@ body.immersive #hud-pool-popover{bottom:24px!important}
   function syncOwnerMode(data){
     var on = !!(data && data.owner_enabled);
     if (!ownerBusy) ownerEnabled = on;
-    var b = $('btn-owner');
-    if (b) {
-      b.textContent = (ownerBusy ? ownerEnabled : on) ? '归属：开' : '归属：关';
-      b.classList.toggle('on', ownerBusy ? ownerEnabled : on);
-      b.title = (ownerBusy ? ownerEnabled : on)
-        ? '归属（谁打的）已开启：按轮转/副露判断每张牌是谁打的，拿不准的进“待确认”；点击关闭'
-        : '归属（谁打的）已关闭（默认）：桌面牌只显示牌名，统一放在“未归属”；点击开启';
-    }
+    var onNow = ownerBusy ? ownerEnabled : on;
+    var ownerTitle = onNow
+      ? '归属（谁打的）已开启：按轮转/副露判断每张牌是谁打的，拿不准的进“待确认”；点击关闭'
+      : '归属（谁打的）已关闭（默认）：桌面牌只显示牌名，统一放在“未归属”；点击开启';
+    ['btn-owner', 'btn-owner-float'].forEach(function(id){
+      var b = $(id);
+      if (!b) return;
+      b.textContent = onNow ? '归属：开' : '归属：关';
+      b.classList.toggle('on', onNow);
+      b.title = ownerTitle;
+    });
     var pb = $('btn-pending');
     if (pb) pb.style.display = on ? '' : 'none';
   }
@@ -2993,9 +3079,8 @@ body.immersive #hud-pool-popover{bottom:24px!important}
     if (!window.confirm('清理本视频旧版（v1）学习数据（旧版纠正/忽略/标记）？\n\n会先把数据库备份到 data/learning/backups/，新版记录保留。')) return;
     cmAction('legacy_purge', {});
   });
-  // 归属（谁打的）开关：默认关；点击切换
-  var btnOwnerEl = $('btn-owner');
-  if (btnOwnerEl) btnOwnerEl.addEventListener('click', function(){
+  // 归属（谁打的）开关：默认关；点击切换（顶部按钮与沉浸模式右上角浮动按钮共用）
+  function toggleOwnerMode(){
     if (ownerBusy) return;
     ownerBusy = true;
     var want = !ownerEnabled;
@@ -3004,6 +3089,10 @@ body.immersive #hud-pool-popover{bottom:24px!important}
       ownerEnabled = want;
       afterPost(res, 'corr-msg');
     }).catch(function(){ ownerBusy = false; corrMsg.textContent = '网络错误'; if (lastView) render(lastView); });
+  }
+  ['btn-owner', 'btn-owner-float'].forEach(function(id){
+    var el = $(id);
+    if (el) el.addEventListener('click', toggleOwnerMode);
   });
   // 自动忽略开关（记住用户忽略过的误检样子，以后长得像的自动忽略）
   $('auto-ignore-toggle').addEventListener('change', function(){

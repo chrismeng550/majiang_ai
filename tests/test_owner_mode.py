@@ -17,10 +17,10 @@ def _build_doc():
     return GameDocument.create_new(load_ruleset_config("hainan_mahjong"))
 
 
-def _auto(rows):
+def _auto(rows, turn=None):
     return {
         "ok": True, "hand_tiles": HAND, "hand": [], "hand_conf": 0.9, "hand_locked": True,
-        "table": rows, "table_by_zone": {}, "turn": {}, "melds": [], "auto_fixes": [],
+        "table": rows, "table_by_zone": {}, "turn": dict(turn or {}), "melds": [], "auto_fixes": [],
         "n_dets": len(rows), "frame_w": 1920, "frame_h": 1080,
     }
 
@@ -176,3 +176,48 @@ def test_owner_env_default_can_enable(tmp_path, monkeypatch):
         assert server.get_session(sid).owner_enabled is True
     finally:
         server.stop()
+
+
+def test_owner_off_hides_attribution_in_turn_and_notes_and_page_has_unowned_bar():
+    rows = [_row("白板", 0, zone="对家", zone_source="turn", zone_uncertain=False)]
+    doc = _build_doc()
+    sess = LiveAnalysisSession(doc, 0.0, 60.0, mode=SYNC_MODE, video_name="tiny.mp4")
+    meta = {
+        "session_id": "sid_test", "video_name": "tiny.mp4", "start_time": 0.0, "end_time": 60.0,
+        "mode": SYNC_MODE, "is_simulated": False,
+        "rule": {"id": "hainan_mahjong", "name": "海南麻将", "tile_count": 136, "tile_set": "basic_136",
+                 "tiles": list(load_ruleset_config("hainan_mahjong").get("tiles") or [])},
+    }
+    turn = {
+        "next_player": "上家", "last_player": "对家", "turn_certain": True,
+        "last_placed": {"t": 9.0, "tile": "白板", "player": "对家", "certain": False, "source": "turn"},
+        "hand_seen": True,
+    }
+    auto = _auto(rows, turn=turn)
+    view = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(10.0), [], 10.0, meta,
+        auto_result=auto, owner_enabled=False,
+    )
+    # 归属关闭：不向界面暴露谁打的/轮到谁/待确认
+    assert view["turn"]["last_placed"]["player"] == ""
+    assert view["turn"]["last_placed"]["certain"] is True
+    assert view["turn"]["last_placed"]["tile"] == "白板"
+    assert "next_player" not in view["turn"] and "turn_certain" not in view["turn"]
+    assert view["turn"]["hand_seen"] is True
+    notes = "\n".join(view["notes"])
+    assert "待确认" not in notes and "谁打的不看画面位置" not in notes
+    assert "归属显示已关闭" in notes
+    # 开启归属后恢复原语义
+    view_on = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(10.0), [], 10.0, meta,
+        auto_result=auto, owner_enabled=True,
+    )
+    assert view_on["turn"]["last_placed"]["player"] == "对家"
+    assert view_on["turn"]["next_player"] == "上家"
+
+    from mahjong.glasses_page import render_glasses_page
+    html = render_glasses_page("sid_test", meta)
+    assert 'id="hud-unowned-river"' in html and 'id="hud-unowned-tiles"' in html
+    assert 'id="btn-owner-float"' in html and '>归属：关</button>' in html
+    assert "归属已关 · 只显示牌名" in html
+    assert "识别到 <b>" in html  # 归属关闭时顶部提示只报牌名

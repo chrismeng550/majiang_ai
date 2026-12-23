@@ -97,6 +97,26 @@ def test_hand_v2_switch(monkeypatch):
     assert LS._hand_v2_enabled() is True
 
 
+def test_init_waits_for_stable_rest_count_after_partial_frame():
+    # 首帧只认出 10 张（遮挡/残缺）不能直接当 10 张基线锁死；看到 13 张完整手牌立即初始化
+    tr = LS.HandEvidenceTracker()
+    r = tr.update(0.0, make_rows(BASE13[:10]))
+    assert r["reason"] == "init_wait" and tr.current == []
+    r = tr.update(0.3, make_rows(BASE13[:10]))
+    assert r["reason"] == "init_wait" and tr.current == []
+    r = tr.update(0.6, make_rows(BASE13))
+    assert r["reason"] == "init" and len(tr.current) == 13 and r["full_n"] == 13
+
+
+def test_init_accepts_melded_10_tile_hand_when_stable():
+    # 副露后 10 张手牌：连续稳定观测 >=2 次且持续 >=1.2s 才作为基线
+    tr = LS.HandEvidenceTracker()
+    r = tr.update(0.0, make_rows(BASE13[:10]))
+    assert r["reason"] == "init_wait" and tr.current == []
+    r = tr.update(1.5, make_rows(BASE13[:10]))
+    assert r["reason"] == "init" and len(tr.current) == 10 and r["full_n"] == 10
+
+
 def test_init_requires_min_hand_and_full_n():
     tr = LS.HandEvidenceTracker()
     r = tr.update(0.0, make_rows(BASE13[:7]))
@@ -323,15 +343,43 @@ def test_change_pending_covers_draw_window():
 # ---------------------------------------------------------------------------
 
 def test_filter_hand_rows_removes_straddle_box():
+    # 跨两牌的伪框：比单张牌明显更宽（~1.5×中位牌宽）且同时压住左右邻居
     rows = [
         {"tile": "白板", "conf": 0.99, "box": [1409.0, 677.0, 1540.0, 850.0]},
-        {"tile": "发财", "conf": 0.99, "box": [1504.0, 681.0, 1640.0, 850.0]},   # 横跨白板/7筒
+        {"tile": "发财", "conf": 0.99, "box": [1490.0, 677.0, 1690.0, 855.0]},   # 横跨白板/7筒
         {"tile": "7筒", "conf": 0.68, "box": [1596.0, 686.0, 1732.0, 858.0]},
     ]
     kept, dropped, _ref = LS._filter_hand_rows(rows, frame_h=FRAME_H)
     tiles = [r["tile"] for r in kept]
     assert "发财" not in tiles and "白板" in tiles and "7筒" in tiles, tiles
     assert dropped >= 1
+
+
+def test_filter_hand_rows_keeps_real_13_tile_hand_with_adjacent_overlap():
+    # 实拍 t=66.81/69.77 几何：13 张正常手牌，相邻框 IoU 约 0.05~0.18，全部保留
+    # （旧规则两侧 IoU>=0.10 会把第 7~11 张连续误删，HUD 只剩 10 张）
+    xs = [116, 257, 391, 520, 645, 765, 881, 990, 1099, 1205, 1308, 1409, 1573]
+    tiles = ["1筒", "2筒", "5筒", "5筒", "2万", "2万", "4万", "7万", "8万", "8万", "5条", "白板", "7筒"]
+    rows = []
+    for i, (x, tile) in enumerate(zip(xs, tiles)):
+        w = 136 if i < 12 else 167
+        rows.append({"tile": tile, "conf": 0.99, "box": [float(x), 665.0, float(x + w), 851.0]})
+    kept, _dropped, _ref = LS._filter_hand_rows(rows, frame_h=FRAME_H)
+    assert [r["tile"] for r in kept] == tiles
+    assert len(kept) == 13
+
+
+def test_filter_hand_rows_keeps_tilted_hand_with_large_cy_offset():
+    # 手牌被抬起/斜放：单张中心 y 偏离横带中位约 0.7 牌高，仍应保留（旧容差 0.42 会误删）
+    rows = make_rows(BASE13[:10], y0=700.0)
+    rows.append({"tile": "8万", "conf": 0.95, "box": [1100.0, 826.0, 1240.0, 1010.0]})  # cy≈918, 偏离≈0.7h
+    kept, _dropped, _ref = LS._filter_hand_rows(rows, frame_h=FRAME_H)
+    assert "8万" in [r["tile"] for r in kept]
+    # 偏离过大（>1.5 牌高）仍应剔除
+    rows2 = make_rows(BASE13[:10], y0=700.0)
+    rows2.append({"tile": "9万", "conf": 0.95, "box": [1100.0, 1000.0, 1240.0, 1180.0]})
+    kept2, _d2, _ref2 = LS._filter_hand_rows(rows2, frame_h=FRAME_H)
+    assert "9万" not in [r["tile"] for r in kept2]
 
 
 def test_filter_hand_rows_keeps_normal_adjacent_overlap():

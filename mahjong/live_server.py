@@ -507,7 +507,7 @@ def _manual_hand_active(record: "LiveSessionRecord", t: float) -> bool:
 # 完整手牌帧门槛 + 变化持续确认产出 discard，并给出证据质量；MAHJONG_HAND_V2=0 回退旧链路。
 HAND_V2_MIN_CONF = 0.40          # 手牌行最低置信度（低于该值视为噪声行）
 HAND_V2_BAND_Y_FRAC = 0.55       # 手牌横带：框中心 y 必须低于画面高度的该比例
-HAND_V2_BAND_CY_TOL = 0.42       # 框中心 y 相对手牌横带基准的最大偏离（×中位牌高）
+HAND_V2_BAND_CY_TOL = 0.85       # 框中心 y 相对手牌横带基准的最大偏离（×中位牌高；手牌斜放/抬牌时中心可偏 ~0.8 牌高）
 HAND_V2_BAND_H_RANGE = (0.55, 1.80)   # 牌高相对中位牌高的允许范围
 HAND_V2_BAND_W_RANGE = (0.50, 1.90)   # 牌宽相对中位牌宽的允许范围
 HAND_V2_CONFIRM_OBS = 3          # 手牌状态变化需连续观测的帧数（0.3s 采样≈0.9s，压掉瞬时误读/遮挡）
@@ -667,10 +667,11 @@ def _filter_hand_rows(
             dropped += 1
             continue
         out.append(r)
-    # Step 5B-R4：跨牌框剔除——手牌并排立着，正常框最多和一侧邻居轻微重叠；
-    # 同时压住左右两张牌（两侧 IoU 都 >=0.10）的框是横跨两牌的伪框，
-    # 分类器会把它读成离谱牌名并高置信锁死（实拍：白板+7筒 跨框 → 0.993“发财”，
-    # 之后 4 帧全对也救不回锁定手牌）。剔除与两侧邻居都重叠的那个框。
+    # Step 5B-R4（R8-P2 修正）：跨牌框剔除——手牌并排立着，正常相邻牌框横向只轻微重叠
+    # （实拍相邻 IoU 约 0.06~0.18，牌宽/中位牌宽约 0.9~1.27），所以不能只凭“两侧 IoU>=0.10”
+    # 判定（旧阈值把从第 8 张起连续 4~5 张正常手牌整段误删，实拍 13 张只认出 8~10 张）。
+    # 真正的跨牌伪框是横跨两张牌：宽度明显大于单张牌（≥1.25×中位牌宽），且同时压住左右邻居
+    # （两侧 IoU 都 ≥0.12）。实拍：白板+7筒 跨框 → 0.993“发财”，之后 4 帧全对也救不回锁定手牌。
     if len(out) >= 3:
         out.sort(key=lambda r: r["box"][0])
 
@@ -685,9 +686,12 @@ def _filter_hand_rows(
             return inter / (a + c - inter)
 
         straddle: set[int] = set()
+        ref_w = max(1.0, float(cur_ref.get("w") or 1.0))
         for i in range(1, len(out) - 1):
             b = out[i]["box"]
-            if _iou(b, out[i - 1]["box"]) >= 0.10 and _iou(b, out[i + 1]["box"]) >= 0.10:
+            if (b[2] - b[0]) < 1.25 * ref_w:
+                continue
+            if _iou(b, out[i - 1]["box"]) >= 0.12 and _iou(b, out[i + 1]["box"]) >= 0.12:
                 straddle.add(i)
         if straddle:
             out = [r for i, r in enumerate(out) if i not in straddle]
@@ -732,6 +736,9 @@ class HandEvidenceTracker:
         self._low_obs = 0
         self._low_full = 0
         self._low_t = 0.0
+        self._init_cand: Optional[list[str]] = None   # 首次建立基线前的候选（10/7/4/1 张需稳定确认）
+        self._init_obs = 0
+        self._init_t = 0.0
         self.last_reason = ""
         self.last_quality = 0.0
         self.last_rejected = 0
@@ -753,6 +760,9 @@ class HandEvidenceTracker:
         self._low_obs = 0
         self._low_full = 0
         self._low_t = 0.0
+        self._init_cand = None
+        self._init_obs = 0
+        self._init_t = 0.0
         self.last_reason = ""
         self.last_quality = 0.0
 
@@ -829,9 +839,24 @@ class HandEvidenceTracker:
         self._empty = 0
         n = len(tiles)
         # 0) 首次建立手牌状态：只在张数达到 min_hand 时初始化（残缺帧不当基线）
+        #    R8-P2：13/14 张（无副露完整手牌）立即初始化；10/7/4/1 张（可能是副露后手牌，
+        #    也可能只是第一帧被手臂挡住的残缺手牌）必须连续稳定观测 >=2 次且持续 >=1.2s 才
+        #    建立基线——否则首帧只认出 10 张时会把基线锁成 10 张，之后看到 13 张也被当成
+        #    “整手换牌/遮挡”拖 20 多秒才纠正（实拍 47s 首帧 10 张 → 71s 才恢复 13 张）。
         if not self.current:
             if n < self.min_hand:
+                self._init_cand = None
+                self._init_obs = 0
                 return self._result(False, reason="init_wait", rejected=rejected)
+            if n < 13:
+                if self._init_cand == tiles:
+                    self._init_obs += 1
+                else:
+                    self._init_cand = list(tiles)
+                    self._init_obs = 1
+                    self._init_t = t
+                if not (self._init_obs >= 2 and (t - self._init_t) >= HAND_V2_RESET_MIN_S):
+                    return self._result(False, reason="init_wait", rejected=rejected)
             self.current = tiles
             self._pending = None
             self._pending_obs = 0
@@ -841,6 +866,8 @@ class HandEvidenceTracker:
             self._low = None
             self._low_obs = 0
             self._low_full = 0
+            self._init_cand = None
+            self._init_obs = 0
             self._full_hist.clear()
             self._record_full(t, n)
             return self._result(False, changed=False, reason="init", rejected=rejected,
@@ -2568,9 +2595,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 hand_lock.reset(hs.get("tiles") or [], locked=True)
                 hl = {"locked": True, "just_locked": False, "relocked": False}
             else:
-                # 只把“完整手牌帧”喂给 HandLock：残缺帧（手臂遮挡/漏检）不参与重锁，
-                # 否则锁定手牌会被 12 张/10 张的遮挡帧改写成残缺手牌。
-                lock_rows_v2 = hand_rows_v2 if (hs.get("full") or not hand_lock.locked) else []
+                # 只把“完整手牌帧”喂给 HandLock：残缺帧（手臂遮挡/漏检）不参与锁定/重锁，
+                # 否则锁定手牌会被 12 张/10 张的遮挡帧改写成残缺手牌（R8-P2：未锁定时同样要求 full）。
+                lock_rows_v2 = hand_rows_v2 if hs.get("full") else []
                 hl = hand_lock.update(
                     t, lock_rows_v2, allow_relock=not _manual_hand_active(record, t),
                 )

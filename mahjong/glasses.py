@@ -492,6 +492,24 @@ def _turn_notes(turn: Any, pending: Sequence[Mapping[str, Any]]) -> list[str]:
     return out
 
 
+def _turn_for_view(turn: Mapping[str, Any], owner_enabled: bool) -> dict[str, Any]:
+    """归属关闭时裁掉 turn 里的“谁打的/轮到谁/是否确定”字段，避免界面误显示待确认归属。"""
+    out = dict(turn or {})
+    if owner_enabled:
+        return out
+    lp = out.get("last_placed")
+    if isinstance(lp, Mapping):
+        out["last_placed"] = {
+            "t": lp.get("t"), "tile": lp.get("tile"), "player": "", "certain": True,
+            "source": "auto", "owner_hidden": True,
+        }
+    else:
+        out.pop("last_placed", None)
+    for key in ("next_player", "last_player", "turn_certain", "turn_reason", "next_conf"):
+        out.pop(key, None)
+    return out
+
+
 def build_glasses_view(
     doc: Any,
     rules: Mapping[str, Any],
@@ -777,15 +795,19 @@ def build_glasses_view(
                         f"{p.get('name')}（按记牌推演）：已出 {p.get('discard_count', 0)} 张；{tags}；"
                         f"听牌风险 {p.get('tenpai_hint', '—')}；危险牌 {danger}。"
                     )
-            notes.append(
-                "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检。"
-                "桌面牌是谁打的不看画面位置，按轮转规则判定（庄家先出、逆时针，吃碰后从吃碰的人继续）；"
-                "拿不准的标“待确认”。"
-            )
             if owner_enabled:
+                notes.append(
+                    "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检。"
+                    "桌面牌是谁打的不看画面位置，按轮转规则判定（庄家先出、逆时针，吃碰后从吃碰的人继续）；"
+                    "拿不准的标“待确认”。"
+                )
                 notes.extend(_turn_notes(turn, pending))
             else:
-                notes.append("归属显示已关闭（默认）：桌面牌只显示牌名、统一放在“未归属”，不判断谁打的；需要时点顶部“归属：关”手动开启。")
+                notes.append(
+                    "自动识别基于本地视觉模型：本家手牌较可靠，桌面牌被手遮挡/倾斜/过小时会漏检。"
+                    "归属显示已关闭（默认）：桌面打出的牌只识别牌名，不判断是谁打的，统一显示在“未归属”栏；"
+                    "需要判断归属时点右上角/顶部的“归属：关”手动开启。"
+                )
             if owner_enabled and order_check.get("checked") and not order_check.get("ok"):
                 notes.append(
                     "⚠ 出牌顺序校验未通过：" + str(order_check.get("summary") or "")
@@ -1005,7 +1027,8 @@ def build_glasses_view(
         # 归属（谁打的）功能开关：默认关，可在 HUD 顶部手动开启
         "owner_enabled": bool(owner_enabled),
         # 牌桌记忆的轮转状态：next_player / last_player / last_placed / chain_broken …
-        "turn": dict(turn),
+        # 归属关闭时不向界面暴露“谁打的/待确认”语义，只保留时间/手牌状态等字段
+        "turn": _turn_for_view(turn, owner_enabled),
         # 逆时针轮转顺序校验（连出两张 / 跳过某家 / 各家张数相差超过 1 张）
         "order_check": order_check,
         "auto_ignore": bool(auto.get("auto_ignore", True)),
