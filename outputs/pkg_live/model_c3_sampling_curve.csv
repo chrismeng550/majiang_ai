@@ -1,0 +1,5 @@
+﻿step_s,frames,gt_total,aligned_gt,align_missed,correct,matched,wrong,missed,all_correct_rate,recall,top1,hard_status
+0.3,201,351,351,0,275,307,32,44,0.7835,0.8746,0.8958,FAIL
+0.5,121,351,351,0,262,301,39,50,0.7464,0.8575,0.8704,FAIL
+0.6,101,351,351,0,246,289,43,62,0.7009,0.8234,0.8512,FAIL
+0.9,67,351,351,0,241,283,42,68,0.6866,0.8063,0.8516,FAIL
