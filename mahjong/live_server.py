@@ -726,6 +726,10 @@ class HandEvidenceTracker:
         self.confirm_min_s = float(confirm_min_s)
         self.current: list[str] = []
         self._pending: Optional[list[str]] = None
+        # R8-P5：待确认候选的“核心变化”——相对 current 少了哪几张（_pending_rem）/ 多了哪几张（_pending_add）。
+        # 一帧里多出来的牌（误检/摸牌）或个别被挡住的牌只算噪声，不重置确认计数（见 update 第 4 步）。
+        self._pending_rem: list[str] = []
+        self._pending_add: list[str] = []
         self._pending_obs = 0
         self._pending_t = 0.0
         self._stable_obs = 0
@@ -749,11 +753,16 @@ class HandEvidenceTracker:
     def band(self) -> Optional[dict[str, float]]:
         return dict(self._ref) if self._ref else None
 
-    def reset(self, tiles: Optional[Sequence[str]] = None) -> None:
-        self.current = sorted([str(x) for x in (tiles or []) if str(x or "").strip()], key=_hand_tile_sort_key)
+    def _clear_pending(self) -> None:
+        """清空待确认的变化候选（含 R8-P5 的核心增减）。"""
         self._pending = None
+        self._pending_rem, self._pending_add = [], []
         self._pending_obs = 0
         self._pending_t = 0.0
+
+    def reset(self, tiles: Optional[Sequence[str]] = None) -> None:
+        self.current = sorted([str(x) for x in (tiles or []) if str(x or "").strip()], key=_hand_tile_sort_key)
+        self._clear_pending()
         self._stable_obs = 0
         self._empty = 0
         self._full_hist.clear()
@@ -942,6 +951,7 @@ class HandEvidenceTracker:
         # 2) 与当前状态一致：稳定
         if tiles == cur:
             self._pending = None
+            self._pending_rem, self._pending_add = [], []
             self._pending_obs = 0
             self._stable_obs += 1
             if self._draw is not None:
@@ -955,6 +965,7 @@ class HandEvidenceTracker:
         if added and not removed:
             self.current = tiles
             self._pending = None
+            self._pending_rem, self._pending_add = [], []
             self._pending_obs = 0
             self._pending_t = 0.0
             self._stable_obs = 1   # 本帧本身即新状态的一次观测
@@ -963,13 +974,51 @@ class HandEvidenceTracker:
             self._record_full(t, n)
             return self._result(False, added=added, changed=True, reason="draw",
                                 rejected=rejected, full=True)
-        # 4) 变化候选：完整帧上必须持续确认（去抖/抑制瞬时遮挡与误检）
-        if self._pending == tiles:
-            self._pending_obs += 1
-        else:
-            self._pending = list(tiles)
+        # 4) 变化候选：完整帧上必须持续确认（去抖/抑制瞬时遮挡与误检）。
+        #    R8-P5：候选按“相对当前手牌的核心增减”累计，而不是要求每一帧看到的整手牌完全一致：
+        #    实拍 76.2–84.3s 白板→3条 之间夹着 12 张遮挡帧，以及多出 1~2 张误检牌（9筒/7筒）的帧，
+        #    整手集合每帧都被噪声改写 → 旧逻辑每次都把确认计数清零，出牌确认被拖到 8s 后。
+        #    现在：新一帧的增减只要“包含”当前候选核心（多出来的是噪声/摸牌）就继续累计；新一帧
+        #    若是更小的核心（噪声牌不再出现）则收窄核心、保留起始时间；互不相容才重新开始。
+        def _covers(big: Sequence[str], small: Sequence[str]) -> bool:
+            return not (Counter(small) - Counter(big))
+
+        def _compose(rem: Sequence[str], add: Sequence[str]) -> list[str]:
+            cc = Counter(cur)
+            cc.subtract(Counter(rem))
+            cc.update(Counter(add))
+            return sorted([k for k, c in cc.items() for _ in range(max(0, c))], key=_hand_tile_sort_key)
+
+        if self._pending is None or not (self._pending_rem or self._pending_add):
+            self._pending_rem, self._pending_add = list(removed), list(added)
             self._pending_obs = 1
             self._pending_t = t
+        elif _covers(removed, self._pending_rem) and _covers(added, self._pending_add):
+            self._pending_obs += 1            # 同一核心变化（含多出的噪声牌/摸到的牌）
+        elif _covers(self._pending_rem, removed) and _covers(self._pending_add, added):
+            self._pending_rem, self._pending_add = list(removed), list(added)   # 核心收窄
+            self._pending_obs += 1
+        else:
+            self._pending_rem, self._pending_add = list(removed), list(added)
+            self._pending_obs = 1
+            self._pending_t = t
+        self._pending = _compose(self._pending_rem, self._pending_add)
+        # 3.5) 摸牌只被看到 1 帧（抖动/误检）就消失：核心变化正好是“刚摸到的那张没了” → 直接撤回，
+        #      不等确认。下一帧已经回到静息张数，说明那张牌的观测只有 1 帧、不可信（实拍 80.7s
+        #      多认出的 9筒，下一帧就没了；等 3 帧确认会让 HandLock 多挂 2~4 秒才同步拿掉）。
+        draw = self._draw or {}
+        draw_tile = str(draw.get("tile") or "")
+        if (
+            draw_tile and int(draw.get("obs") or 0) <= 1 and not self._pending_add
+            and self._pending_rem == [draw_tile] and len(cur) > full_n
+            and len(self._pending) == len(cur) - 1
+        ):
+            self.current = list(self._pending)
+            self._clear_pending()
+            self._stable_obs = 1
+            self._draw = None
+            return self._result(False, removed=removed, changed=True, reason="draw_jitter",
+                                rejected=rejected, full=True)
         persist = t - self._pending_t
         confirmed = (
             self._pending_obs >= self.confirm_obs
@@ -978,6 +1027,11 @@ class HandEvidenceTracker:
         if not confirmed:
             return self._result(True, removed=removed, added=added, reason="confirming",
                                 pending=True, rejected=rejected)
+        # 确认后按“核心变化”得出新手牌：噪声多出来的牌/摸牌不带进新状态
+        removed = list(self._pending_rem)
+        added = list(self._pending_add)
+        tiles = _compose(removed, added)
+        n = len(tiles)
         n_cur, n_new = len(cur), n
         full_ok = (n_cur >= full_n and n_new >= full_n)
         one_swap = (n_cur == n_new and len(removed) == 1 and len(added) == 1)
@@ -992,9 +1046,7 @@ class HandEvidenceTracker:
         # 5) 摸牌后同一张牌消失：摸牌只被完整看到 1 帧 → 抖动（不产出）；持续看到 → 摸切
         if one_less and draw_tile and removed[0] == draw_tile and full_ok:
             self.current = tiles
-            self._pending = None
-            self._pending_obs = 0
-            self._pending_t = 0.0
+            self._clear_pending()
             self._stable_obs = 1
             self._draw = None
             if draw_obs <= 1:
@@ -1011,14 +1063,13 @@ class HandEvidenceTracker:
         elif one_less and full_ok and n_cur > full_n and settled_less:
             is_discard = True
         if is_discard:
+            obs_before = self._pending_obs
             self.current = tiles
-            self._pending = None
-            self._pending_obs = 0
-            self._pending_t = 0.0
+            self._clear_pending()
             self._stable_obs = 1
             self._draw = None
             self._record_full(t, n)
-            q = 0.55 + 0.15 * min(3, self._pending_obs) + 0.10 * min(1.0, persist / 0.6)
+            q = 0.55 + 0.15 * min(3, obs_before) + 0.10 * min(1.0, persist / 0.6)
             if one_less:
                 q += 0.05
             if full_n >= 13:
@@ -1030,9 +1081,7 @@ class HandEvidenceTracker:
         # 7) 遮挡/多张缺失/整体换手：不当作状态变化；持续很久才接受为新手牌（不产出出牌）
         if self._pending_obs >= HAND_V2_RESET_OBS and persist >= HAND_V2_RESET_MIN_S:
             self.current = tiles
-            self._pending = None
-            self._pending_obs = 0
-            self._pending_t = 0.0
+            self._clear_pending()
             self._stable_obs = self.confirm_obs
             self._draw = None
             self._record_full(t, n)
@@ -2634,6 +2683,13 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             elif not hand_skipped:
                 _added = [str(x) for x in (hs.get("added") or [])]
                 _discard = hs.get("discard")
+                if hs.get("reason") == "draw_jitter":
+                    # R8-P5：摸牌只被完整看到 1 帧就消失（遮挡解除后的误检/抖动）→ 证据层已把这张撤掉，
+                    # 锁定手牌也要同步拿掉；否则 HandLock 会一直多挂这张（如 9筒）直到下次重锁，
+                    # HUD 手牌比真实多一张（与证据层 current 不一致）。
+                    for _just in [str(x) for x in (hs.get("removed") or [])]:
+                        if _just in hand_lock.tiles:
+                            hand_lock.apply_discard(t, _just)
                 if _added and (not hs.get("removed") or _discard):
                     # 摸牌/遮挡解除（或一次 1 换 1 的前半）：把新看到的牌补进锁定手牌，
                     # 这样随后 14→13 的减少才能正确 apply_discard（否则会报“锁定手牌里没有这张”）

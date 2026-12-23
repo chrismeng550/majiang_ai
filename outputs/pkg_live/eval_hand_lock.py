@@ -99,6 +99,11 @@ def main() -> None:
             else:
                 added = [str(x) for x in (hs.get("added") or [])]
                 discard = hs.get("discard")
+                if hs.get("reason") == "draw_jitter":
+                    # R8-P5：与 live_server 同步——摸牌只看到 1 帧（抖动）时证据层已撤回，锁定手牌也拿掉
+                    for _just in [str(x) for x in (hs.get("removed") or [])]:
+                        if _just in lock.tiles:
+                            lock.apply_discard(tt, _just)
                 if added and (not hs.get("removed") or discard):
                     for a in added:
                         lock.apply_draw(tt, a)

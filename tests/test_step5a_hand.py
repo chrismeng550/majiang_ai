@@ -415,3 +415,72 @@ def test_occlusion_candidate_window_accepts_stable_10_after_12_tile_frames():
     assert sorted(tr.current, key=LS._hand_tile_sort_key) == sorted(ten, key=LS._hand_tile_sort_key)
     last = [x for x in out if x["reason"] == "state_reset"][-1]
     assert last["full"] is True
+
+
+# ---------------------------------------------------------------------------
+# R8-P5：换牌确认滞后——候选按“核心增减”累计，不被噪声帧清零
+# 实拍 76.2–84.3s 白板→3条：中间夹着 12 张遮挡帧、多出 1~2 张误检牌（9筒/7筒）的帧，
+# 整手集合每帧都被改写 → 旧逻辑每次重置确认计数，出牌被拖到 8s 后才确认。
+# ---------------------------------------------------------------------------
+# 与实拍手牌一致：白板（后来打出）在手里，没有 3条
+HAND_W = ["1筒", "2筒", "5筒", "5筒", "7筒", "2万", "2万", "4万", "7万", "8万", "8万", "5条", "白板"]
+
+
+def _swap_base(remove_tile, add_tiles):
+    return [x for x in HAND_W if x != remove_tile] + list(add_tiles)
+
+
+def test_one_swap_confirms_through_noisy_superset_frames():
+    """1 换 1 的候选遇到“核心变化 + 多出来的噪声牌”的帧，确认计数继续累计（不被清零）。"""
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(HAND_W))
+    x1 = _swap_base("白板", ["3条"])                       # 白板→3条（核心变化）
+    noisy = [x for x in HAND_W if x not in ("白板", "5条")] + ["3条", "7筒"]   # 核心 + 噪声(5条被挡/多出7筒)
+    res = feed(tr, 1.8, [x1, x1, noisy])
+    assert res[-1]["reason"] == "discard" and res[-1]["discard"] == "白板"
+    assert res[-1]["added"] == ["3条"] and res[-1]["removed"] == ["白板"]
+    assert "3条" in tr.current and "白板" not in tr.current and len(tr.current) == 13
+
+
+def test_occlusion_and_extra_drawn_tile_do_not_reset_pending_swap():
+    """实拍顺序：swap、swap、12 张遮挡、噪声帧、14 张（多摸/误检一张）→ 第 3 个一致观测即确认。"""
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(HAND_W))
+    x1 = _swap_base("白板", ["3条"])
+    twelve = [x for x in x1 if x != "5条"]
+    noisy = [x for x in HAND_W if x not in ("白板", "5条")] + ["3条", "7筒"]
+    seq = [x1, twelve, x1, noisy, twelve, noisy]
+    res = feed(tr, 1.8, seq)
+    discs = has_discard(res, "白板")
+    assert len(discs) == 1 and discs[0]["reason"] == "discard"
+    assert len(tr.current) == 13 and "3条" in tr.current
+    assert tr.current.count("7筒") == 1    # 噪声多出来的那张 7筒 不带进新手牌
+
+
+def test_noisy_first_candidate_shrinks_to_core_and_keeps_start_time():
+    """先看到“核心+噪声”的候选、随后噪声消失：核心收窄但已累计的观测保留 → 第 3 帧即确认。"""
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(HAND_W))
+    x1 = _swap_base("白板", ["3条"])
+    noisy = [x for x in HAND_W if x not in ("白板", "5条")] + ["3条", "7筒"]
+    res = feed(tr, 1.8, [noisy, x1, x1])
+    assert res[0]["reason"] == "confirming" and res[1]["reason"] == "confirming"
+    assert res[2]["reason"] == "discard" and res[2]["discard"] == "白板"
+    assert res[2]["removed"] == ["白板"] and res[2]["added"] == ["3条"]
+
+
+def test_incompatible_candidate_restarts_pending():
+    """互不相容的新候选（换了另一张牌）要重新计数，不能借上一候选的观测提前确认。"""
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(HAND_W))
+    x1 = _swap_base("白板", ["3条"])
+    y = _swap_base("白板", ["9万"])
+    res = feed(tr, 1.8, [x1, y, y])
+    assert not has_discard(res)          # y 只看到 2 帧（0.3s）：不能确认
+    assert tr._pending_obs == 2
+    r = tr.update(2.7, make_rows(y))
+    assert r["reason"] == "discard" and r["discard"] == "白板" and r["added"] == ["9万"]

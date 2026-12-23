@@ -1084,3 +1084,58 @@ def test_gone_track_not_revived_by_different_tile_at_same_spot():
     _upd(mem, t, [_det("6万", 100)])
     _upd(mem, t + 0.5, [_det("6万", 100)])
     assert len(mem.history_rows()) == 2
+
+
+# ---------------------------------------------------------------------------
+# R8-P5：relabel 后历史旧条目同步
+# ---------------------------------------------------------------------------
+
+def test_relabel_after_confirmation_syncs_history_entry_in_place():
+    """已进入弃牌历史的轨迹被改判牌名：旧历史条目原地同步为新牌名（不新增条目、序号/时间不变）。"""
+    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1, strong_refresh=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.95)])
+    _upd(mem, 2.0, [_det("南风", 100, conf=0.95)])
+    hist = mem.history_rows()
+    assert len(hist) == 1 and hist[0]["tile"] == "南风"
+    tid, seq, first_t = hist[0]["track_id"], hist[0]["seq"], hist[0]["first_t"]
+    # 单帧强分类证据把这张牌改判为 西风
+    out = _upd(mem, 3.0, [_det("西风", 100, conf=0.95, det_tile="西风", cls_tile="西风", cls_conf=0.95)])
+    assert out[0]["tile"] == "西风" and out[0]["source"] == "strong_refresh"
+    hist2 = mem.history_rows()
+    assert len(hist2) == 1, "改判不能把同一张牌变成两条历史"
+    assert hist2[0]["track_id"] == tid and hist2[0]["seq"] == seq and hist2[0]["first_t"] == first_t
+    assert hist2[0]["tile"] == "西风", "旧历史条目要跟着新牌名同步"
+
+
+def test_copies_rule_does_not_rename_meld_or_claimed_tiles():
+    """副本改判只改普通弃牌：副露牌（meld_id）和已被认领的弃牌（claimed）的牌名被副露组/历史引用，不动。"""
+    from mahjong.table_memory import ACTIVE, TileTrack
+
+    mem = _mem()
+
+    def track(tid, conf, **kw):
+        tr = TileTrack(track_id=tid, seq=tid, box=[100.0 + 150 * tid, 300.0, 180.0 + 150 * tid, 410.0],
+                       zone="对家", first_t=1.0, first_box=[100.0 + 150 * tid, 300.0, 180.0 + 150 * tid, 410.0],
+                       last_t=2.0)
+        tr.state = ACTIVE
+        tr.hits = 3
+        tr.label = "2万"
+        tr.label_source = "auto"
+        tr.votes = {"2万": conf, "3万": 0.01}
+        for k, v in kw.items():
+            setattr(tr, k, v)
+        mem._tracks[tid] = tr
+        return tr
+
+    meld1 = track(1, 0.60, meld_id=1)
+    meld2 = track(2, 0.61, meld_id=1)
+    claimed = track(3, 0.62, claimed=True, claimed_by="下家")
+    normal1 = track(4, 0.99)
+    normal2 = track(5, 0.98)
+    mem._deal_t = 1.0     # 已经发牌：这些是牌桌上的牌（不是开局旧东西）
+    mem._apply_copies_rule(10.0, [])
+    # 2万 共 5 张（上限 4）：只能从普通弃牌里挑证据最弱的改判；副露/认领牌不动
+    assert meld1.label == "2万" and meld2.label == "2万"
+    assert claimed.label == "2万"
+    assert [normal1.label, normal2.label].count("2万") <= 1
+    assert normal1.label == "3万" or normal2.label == "3万"

@@ -100,3 +100,33 @@ def test_meld_zone_overrides_conflicting_origin_votes():
         assert tr.meld_id == meld["id"] and tr.zone == UP and tr.zone_uncertain is False
     # 副露牌不进任何人的牌河
     assert all(WHITE not in mem.counted_tiles() for _ in [0])
+
+
+def test_meld_cluster_bridges_wide_span_tiles_in_same_band():
+    """副露簇要做连通分量扩张：三张 2万 里第 1、2 张直接相距 >1.35 张牌，靠第 3 张串起来。
+
+    实拍 r8p4b：本家碰 2万 的三张框中心 1186 / 974 / 1090 px（宽 136/154/126）：
+    1186↔974 相距 1.38 张牌（>1.35），1186↔1090 = 0.71、1090↔974 = 0.76。
+    旧实现单趟聚类：第 1 张（1186）先把 974 挡在门外、只吸收 1090，974 不会再回头看 →
+    簇永远只有 2 张 → 凑不成碰 → 碰的 3 张 2万 全部漏成弃牌进历史（未归属里 2万×3~4 的根因）。
+    """
+    from mahjong.table_regions import meld_zone_of_box
+
+    mem = TableMemory(
+        COPIES, turn_order=(ME, NEXT, OPP, UP), start_player=ME,
+        meld_zone_lookup=lambda box: meld_zone_of_box(box, 1920, 1080),
+        live_tracking=True,
+    )
+    rows = [
+        {"tile": "2万", "conf": 0.95, "box": [1118, 600, 1254, 678], "zone": ME},   # 右 1186
+        {"tile": "2万", "conf": 0.92, "box": [896, 604, 1050, 669], "zone": ME},    # 左 973
+        {"tile": "2万", "conf": 0.90, "box": [1027, 598, 1153, 673], "zone": ME},   # 中 1090
+    ]
+    for i in range(4):
+        mem.update(1.0 + i * 0.5, rows, hand_tiles=HAND)
+    assert len(mem.melds) == 1, "三张同牌成组应识别为本家碰 2万"
+    meld = mem.melds[0]
+    assert meld["action"] == "peng" and meld["tile"] == "2万" and meld["player"] == ME
+    assert len(meld["track_ids"]) == 3
+    # 副露牌不进弃牌历史（否则就是未归属里多出来的 2万×3）
+    assert all(r["tile"] != "2万" for r in mem.history_rows())

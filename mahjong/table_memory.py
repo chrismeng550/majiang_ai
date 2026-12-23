@@ -1208,6 +1208,9 @@ class TableMemory:
                         tr for tr in tracks
                         if current_label(tr) == label and not tr.user_fixed and tr.mark_key is None
                         and not tr.event_frozen
+                        # R8-P5：副露牌 / 已被吃碰拿走的弃牌不参与改判——它们的牌名已被副露组
+                        # （memory.melds 的 tiles / 历史条目）引用，被改判会让副露组和历史对不上。
+                        and tr.meld_id is None and not tr.claimed
                     ),
                     key=lambda tr: self._top(tr)[1],
                 )
@@ -2137,18 +2140,29 @@ class TableMemory:
         for i, seed in enumerate(recent):
             if seed.track_id in used:
                 continue
+            # R8-P5：副露簇按“同一副露带 + 相邻（≤1.35 张牌）”做连通分量扩张（迭代到不再增长）。
+            # 旧实现单趟只拿后面的轨迹和“当时已有成员”比：三张牌的副露里，若第 1、2 张在序号上
+            # 相邻但位置相隔 >1.35 张牌（实拍 2万碰：974 / 1090 / 1186 px，87↔82 相距 1.38），
+            # 第 2 张被判“不相邻”后不会再回头看，等第 3 张把 1、2 串起来时它已经出局 →
+            # 簇只有 2 张 → 凑不成碰 → 碰的 3 张 2万 全部漏成弃牌进历史（未归属里 2万×3~4 的根因）。
             cluster = [seed]
-            for other in recent[i + 1:]:
-                if other.track_id in used:
-                    continue
-                if self.live_tracking:
-                    # 长期扫描：同一副露带 + 空间上紧挨着即可，不要求首次看到都在同一瞬间
-                    if _meld_zone(other.box) != _meld_zone(seed.box):
+            cluster_ids = {seed.track_id}
+            grew = True
+            while grew:
+                grew = False
+                for other in recent:
+                    if other.track_id in used or other.track_id in cluster_ids:
                         continue
-                elif abs(float(other.first_t) - float(seed.first_t)) > self.meld_window:
-                    continue
-                if any(tile_distance(other.box, m.box) <= 1.35 for m in cluster):
-                    cluster.append(other)
+                    if self.live_tracking:
+                        # 长期扫描：同一副露带 + 空间上紧挨着即可，不要求首次看到都在同一瞬间
+                        if _meld_zone(other.box) != _meld_zone(seed.box):
+                            continue
+                    elif abs(float(other.first_t) - float(seed.first_t)) > self.meld_window:
+                        continue
+                    if any(tile_distance(other.box, m.box) <= 1.35 for m in cluster):
+                        cluster.append(other)
+                        cluster_ids.add(other.track_id)
+                        grew = True
             if len(cluster) < 2:
                 continue
             labels = [str(tr.label or self._top(tr)[0] or "") for tr in cluster]
