@@ -1,0 +1,37 @@
+{
+  "video": "D:\\ai\\majiang_ai\\data\\uploads\\沉浸式打麻将，第一视角。 [BV1hrNkeCEhr].mp4",
+  "frame_size": [
+    1920,
+    1080
+  ],
+  "params": {
+    "start_s": 40.0,
+    "end_s": 320.0,
+    "step_s": 0.9,
+    "match_px": 45.0,
+    "dedup_s": 1.8,
+    "max_events": 100,
+    "pre_offsets_s": [
+      -1.2,
+      -0.8,
+      -0.4,
+      0.0
+    ],
+    "img_width": 960,
+    "river_x_norm": [
+      0.27,
+      0.85
+    ],
+    "river_y_norm": [
+      0.2,
+      0.585
+    ]
+  },
+  "frames_scanned": 312,
+  "frames_with_frame": 275,
+  "raw_events": 413,
+  "dedup_events": 364,
+  "events": 100,
+  "sampled": true,
+  "note": "player 与 tile_correct 留空；tile 为模型预填参考列，归属必须由人工看图确认"
+}
