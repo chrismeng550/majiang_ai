@@ -1,50 +1,288 @@
 {
   "events": 100,
-  "gt_total": 113,
-  "gt_with_tile": 113,
+  "gt_total": 116,
+  "gt_split": {
+    "known_discards": 46,
+    "unknown_discards": 62,
+    "meld": 8,
+    "meld_by_action": {
+      "meld_unknown": 2,
+      "meld_peng": 3,
+      "meld_chi": 3
+    }
+  },
+  "primary_scope": "action==discard 且 player∈{我,下家,对家,上家}",
+  "primary": {
+    "gt": 46,
+    "strict": {
+      "matched": 3,
+      "gt_match_rate": 0.0652,
+      "event_match_rate": 0.03,
+      "tolerance": "|dt|<=1.5s, tile相同, 中心距<=45.0px"
+    },
+    "loose": {
+      "matched": 3,
+      "gt_match_rate": 0.0652,
+      "tolerance": "|dt|<=1.5s, tile相同"
+    },
+    "time_pos": {
+      "matched": 4,
+      "gt_match_rate": 0.087,
+      "tolerance": "|dt|<=1.5s, 中心距<=45.0px（忽略tile）"
+    },
+    "diagnosis": {
+      "gt_with_event_within_tol": 24,
+      "gt_with_event_within_tol_rate": 0.5217,
+      "gt_with_event_within_3s": 35,
+      "median_nearest_dt_s": 1.492
+    },
+    "gt_by_segment": {
+      "40-100": 45,
+      "100-280": 1
+    },
+    "strict_matched_by_segment": {
+      "40-100": 3
+    },
+    "strict_median_dt_s": 0.366,
+    "strict_median_dist_px": 7.2,
+    "samples": [
+      {
+        "event_id": "E0007",
+        "t_gt_s": 86.08,
+        "t_event_s": 85.9,
+        "tile": "3筒",
+        "dt_s": 0.18,
+        "dist_px": 7.2
+      },
+      {
+        "event_id": "E0000",
+        "t_gt_s": 52.066,
+        "t_event_s": 51.7,
+        "tile": "西风",
+        "dt_s": 0.366,
+        "dist_px": 2.0
+      },
+      {
+        "event_id": "E0001",
+        "t_gt_s": 60.984,
+        "t_event_s": 61.6,
+        "tile": "西风",
+        "dt_s": 0.616,
+        "dist_px": 11.8
+      }
+    ],
+    "unmatched_events_sample": [
+      {
+        "event_id": "E0002",
+        "t_ms": 61600.0,
+        "tile": "白板",
+        "cx": 844.4,
+        "cy": 395.1,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0003",
+        "t_ms": 67900.0,
+        "tile": "北风",
+        "cx": 837.5,
+        "cy": 390.9,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0004",
+        "t_ms": 71500.0,
+        "tile": "8万",
+        "cx": 782.4,
+        "cy": 387.4,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0005",
+        "t_ms": 74200.0,
+        "tile": "北风",
+        "cx": 1082.2,
+        "cy": 413.5,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0006",
+        "t_ms": 76000.0,
+        "tile": "西风",
+        "cx": 1202.8,
+        "cy": 398.2,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0008",
+        "t_ms": 85900.0,
+        "tile": "9筒",
+        "cx": 1164.0,
+        "cy": 423.6,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0009",
+        "t_ms": 88600.0,
+        "tile": "发财",
+        "cx": 1122.9,
+        "cy": 333.5,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0010",
+        "t_ms": 93100.0,
+        "tile": "8条",
+        "cx": 953.8,
+        "cy": 330.4,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0011",
+        "t_ms": 93100.0,
+        "tile": "1条",
+        "cx": 995.0,
+        "cy": 374.1,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0012",
+        "t_ms": 95800.0,
+        "tile": "2万",
+        "cx": 816.3,
+        "cy": 409.1,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0013",
+        "t_ms": 96700.0,
+        "tile": "西风",
+        "cx": 1116.6,
+        "cy": 392.3,
+        "player": "",
+        "tile_correct": ""
+      },
+      {
+        "event_id": "E0014",
+        "t_ms": 101200.0,
+        "tile": "北风",
+        "cx": 958.7,
+        "cy": 405.4,
+        "player": "",
+        "tile_correct": ""
+      }
+    ]
+  },
+  "all_discards_reference": {
+    "gt": 108,
+    "strict_matched": 6,
+    "strict_gt_match_rate": 0.0556,
+    "loose_matched": 9,
+    "loose_gt_match_rate": 0.0833,
+    "time_pos_matched": 9,
+    "time_pos_gt_match_rate": 0.0833
+  },
+  "meld_events": [
+    {
+      "t_s": 66.814,
+      "tile": "发财",
+      "player": "下家",
+      "action": "meld_unknown",
+      "event_hits": []
+    },
+    {
+      "t_s": 75.811,
+      "tile": "白板",
+      "player": "下家",
+      "action": "meld_unknown",
+      "event_hits": []
+    },
+    {
+      "t_s": 79.1,
+      "tile": "白板",
+      "player": "上家",
+      "action": "meld_peng",
+      "event_hits": []
+    },
+    {
+      "t_s": 94.0,
+      "tile": "南风",
+      "player": "下家",
+      "action": "meld_peng",
+      "event_hits": []
+    },
+    {
+      "t_s": 120.0,
+      "tile": "2万",
+      "player": "下家",
+      "action": "meld_chi",
+      "event_hits": []
+    },
+    {
+      "t_s": 180.0,
+      "tile": "2万",
+      "player": "我",
+      "action": "meld_peng",
+      "event_hits": []
+    },
+    {
+      "t_s": 180.0,
+      "tile": "3条",
+      "player": "我",
+      "action": "meld_chi",
+      "event_hits": []
+    },
+    {
+      "t_s": 300.0,
+      "tile": "7万",
+      "player": "我",
+      "action": "meld_chi",
+      "event_hits": []
+    }
+  ],
+  "meld_note": "副露事件（碰/吃/杠）不是牌河出牌，不参与主口径匹配；event_hits 仅表示同时间窗内存在同牌名提取事件，不代表匹配。",
+  "gt_with_tile": 116,
   "strict": {
-    "matched": 6,
-    "gt_match_rate": 0.0531,
-    "event_match_rate": 0.06,
+    "matched": 3,
+    "gt_match_rate": 0.0652,
+    "event_match_rate": 0.03,
     "tolerance": "|dt|<=1.5s, tile相同, 中心距<=45.0px"
   },
   "loose": {
-    "matched": 9,
-    "gt_match_rate": 0.0796,
+    "matched": 3,
+    "gt_match_rate": 0.0652,
     "tolerance": "|dt|<=1.5s, tile相同"
   },
   "time_pos": {
-    "matched": 9,
-    "gt_match_rate": 0.0796,
+    "matched": 4,
+    "gt_match_rate": 0.087,
     "tolerance": "|dt|<=1.5s, 中心距<=45.0px（忽略tile）"
   },
   "diagnosis": {
-    "gt_with_event_within_tol": 81,
-    "gt_with_event_within_tol_rate": 0.7168,
-    "gt_with_event_within_3s": 97,
-    "median_nearest_dt_s": 1.0
+    "gt_with_event_within_tol": 24,
+    "gt_with_event_within_tol_rate": 0.5217,
+    "gt_with_event_within_3s": 35,
+    "median_nearest_dt_s": 1.492
   },
   "gt_by_segment": {
-    "40-100": 74,
-    "100-280": 20,
-    "280-320": 19
-  },
-  "strict_matched_by_segment": {
-    "40-100": 4,
-    "280-320": 1,
+    "40-100": 45,
     "100-280": 1
   },
+  "strict_matched_by_segment": {
+    "40-100": 3
+  },
   "strict_median_dt_s": 0.366,
-  "strict_median_dist_px": 16.0,
+  "strict_median_dist_px": 7.2,
   "samples": [
-    {
-      "event_id": "E0005",
-      "t_gt_s": 74.326,
-      "t_event_s": 74.2,
-      "tile": "北风",
-      "dt_s": 0.126,
-      "dist_px": 16.0
-    },
     {
       "event_id": "E0007",
       "t_gt_s": 86.08,
@@ -52,14 +290,6 @@
       "tile": "3筒",
       "dt_s": 0.18,
       "dist_px": 7.2
-    },
-    {
-      "event_id": "E0097",
-      "t_gt_s": 308.0,
-      "t_event_s": 308.2,
-      "tile": "8万",
-      "dt_s": 0.2,
-      "dist_px": 20.3
     },
     {
       "event_id": "E0000",
@@ -76,14 +306,6 @@
       "tile": "西风",
       "dt_s": 0.616,
       "dist_px": 11.8
-    },
-    {
-      "event_id": "E0022",
-      "t_gt_s": 120.0,
-      "t_event_s": 119.2,
-      "tile": "9筒",
-      "dt_s": 0.8,
-      "dist_px": 33.3
     }
   ],
   "unmatched_events_sample": [
@@ -111,6 +333,15 @@
       "tile": "8万",
       "cx": 782.4,
       "cy": 387.4,
+      "player": "",
+      "tile_correct": ""
+    },
+    {
+      "event_id": "E0005",
+      "t_ms": 74200.0,
+      "tile": "北风",
+      "cx": 1082.2,
+      "cy": 413.5,
       "player": "",
       "tile_correct": ""
     },
@@ -183,15 +414,6 @@
       "tile": "北风",
       "cx": 958.7,
       "cy": 405.4,
-      "player": "",
-      "tile_correct": ""
-    },
-    {
-      "event_id": "E0015",
-      "t_ms": 101200.0,
-      "tile": "3筒",
-      "cx": 761.3,
-      "cy": 366.8,
       "player": "",
       "tile_correct": ""
     }

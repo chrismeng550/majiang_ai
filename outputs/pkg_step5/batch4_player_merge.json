@@ -1,0 +1,29 @@
+{
+  "upgraded_to_known": 8,
+  "added": 3,
+  "conflicts": 3,
+  "conflict_list": [
+    {
+      "t": 56.47,
+      "tile": "西风",
+      "old": "我",
+      "new": "下家"
+    },
+    {
+      "t": 63.24,
+      "tile": "北风",
+      "old": "对家",
+      "new": "上家"
+    },
+    {
+      "t": 87.25,
+      "tile": "3筒",
+      "old": "下家",
+      "new": "对家"
+    }
+  ],
+  "tile_fixed": 14,
+  "notes_saved": 5,
+  "known_discards_now": 46,
+  "total_gt": 116
+}

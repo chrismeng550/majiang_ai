@@ -1,0 +1,108 @@
+{
+  "gt_total": 116,
+  "runs": {
+    "bench_p6_r5.json": {
+      "per_segment": [
+        {
+          "available": true,
+          "evaluable": 45,
+          "matched": 37,
+          "unmatched": 8,
+          "correct": 0,
+          "wrong": 1,
+          "unknown": 36,
+          "owner_top1": 0.0,
+          "wrong_owner_rate": 0.027,
+          "owner_unknown_rate": 0.973,
+          "owner_empty_rate": 0.1081,
+          "owner_uncertain_rate": 0.8649,
+          "certain_rate": 0.027,
+          "per_player": {
+            "上家": {
+              "n": 4,
+              "correct": 0,
+              "wrong": 0,
+              "unknown": 4,
+              "top1": 0.0
+            },
+            "下家": {
+              "n": 8,
+              "correct": 0,
+              "wrong": 0,
+              "unknown": 8,
+              "top1": 0.0
+            },
+            "对家": {
+              "n": 7,
+              "correct": 0,
+              "wrong": 0,
+              "unknown": 7,
+              "top1": 0.0
+            },
+            "我": {
+              "n": 18,
+              "correct": 0,
+              "wrong": 1,
+              "unknown": 17,
+              "top1": 0.0
+            }
+          },
+          "chain_break_count": 1
+        },
+        {
+          "available": true,
+          "evaluable": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "owner_top1": null,
+          "wrong_owner_rate": null,
+          "owner_unknown_rate": null,
+          "owner_empty_rate": null,
+          "owner_uncertain_rate": null,
+          "certain_rate": null,
+          "per_player": {
+            "上家": {
+              "n": 0,
+              "correct": 0,
+              "wrong": 0,
+              "unknown": 0,
+              "top1": null
+            },
+            "下家": {
+              "n": 0,
+              "correct": 0,
+              "wrong": 0,
+              "unknown": 0,
+              "top1": null
+            },
+            "对家": {
+              "n": 0,
+              "correct": 0,
+              "wrong": 0,
+              "unknown": 0,
+              "top1": null
+            },
+            "我": {
+              "n": 0,
+              "correct": 0,
+              "wrong": 0,
+              "unknown": 0,
+              "top1": null
+            }
+          },
+          "chain_break_count": 2
+        }
+      ],
+      "agg": {
+        "owner_top1": 0.0,
+        "wrong_owner_rate": 0.027,
+        "owner_unknown_rate": 0.973,
+        "owner_empty_rate": 0.1081,
+        "chain_break_count": 3
+      }
+    }
+  }
+}
