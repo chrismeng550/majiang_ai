@@ -1,0 +1,184 @@
+{
+  "new_tracks": 235,
+  "segments": {
+    "280-320s": {
+      "n": 123,
+      "sparse_play": {
+        "usable": 0,
+        "usable_rate": 0.0,
+        "conf_p50": null,
+        "conf_p90": null,
+        "players": {},
+        "ambiguous": 0,
+        "samples0": 123,
+        "v2_usable": 0,
+        "v2_usable_rate": 0.0,
+        "v2_conf_p50": null,
+        "v2_players": {},
+        "agree_ref": "0/34",
+        "v2_agree_ref": "0/88"
+      },
+      "dense_paused": {
+        "usable": 28,
+        "usable_rate": 0.228,
+        "conf_p50": 0.944,
+        "conf_p90": 1.0,
+        "players": {
+          "我": 6,
+          "下家": 13,
+          "对家": 1,
+          "上家": 8
+        },
+        "ambiguous": 12,
+        "samples0": 83,
+        "v2_usable": 76,
+        "v2_usable_rate": 0.618,
+        "v2_conf_p50": 0.663,
+        "v2_players": {
+          "我": 6,
+          "对家": 14,
+          "下家": 34,
+          "上家": 22
+        },
+        "agree_ref": "11/34",
+        "v2_agree_ref": "37/88"
+      },
+      "dense_post": {
+        "usable": 27,
+        "usable_rate": 0.22,
+        "conf_p50": 1.0,
+        "conf_p90": 1.0,
+        "players": {
+          "我": 3,
+          "下家": 23,
+          "上家": 1
+        },
+        "ambiguous": 7,
+        "samples0": 89,
+        "v2_usable": 69,
+        "v2_usable_rate": 0.561,
+        "v2_conf_p50": 0.663,
+        "v2_players": {
+          "下家": 47,
+          "上家": 14,
+          "对家": 8
+        },
+        "agree_ref": "6/34",
+        "v2_agree_ref": "23/88"
+      },
+      "dense_ref": {
+        "usable": 34,
+        "usable_rate": 0.276,
+        "conf_p50": 0.699,
+        "conf_p90": 1.0,
+        "players": {
+          "对家": 3,
+          "我": 7,
+          "下家": 21,
+          "上家": 3
+        },
+        "ambiguous": 6,
+        "samples0": 79,
+        "v2_usable": 88,
+        "v2_usable_rate": 0.715,
+        "v2_conf_p50": 0.667,
+        "v2_players": {
+          "我": 15,
+          "对家": 15,
+          "上家": 17,
+          "下家": 41
+        }
+      }
+    },
+    "40-100s": {
+      "n": 112,
+      "sparse_play": {
+        "usable": 0,
+        "usable_rate": 0.0,
+        "conf_p50": null,
+        "conf_p90": null,
+        "players": {},
+        "ambiguous": 0,
+        "samples0": 112,
+        "v2_usable": 0,
+        "v2_usable_rate": 0.0,
+        "v2_conf_p50": null,
+        "v2_players": {},
+        "agree_ref": "0/28",
+        "v2_agree_ref": "0/82"
+      },
+      "dense_paused": {
+        "usable": 10,
+        "usable_rate": 0.089,
+        "conf_p50": 0.648,
+        "conf_p90": 1.0,
+        "players": {
+          "上家": 3,
+          "对家": 4,
+          "我": 2,
+          "下家": 1
+        },
+        "ambiguous": 12,
+        "samples0": 90,
+        "v2_usable": 45,
+        "v2_usable_rate": 0.402,
+        "v2_conf_p50": 0.534,
+        "v2_players": {
+          "我": 5,
+          "下家": 31,
+          "对家": 8,
+          "上家": 1
+        },
+        "agree_ref": "5/28",
+        "v2_agree_ref": "19/82"
+      },
+      "dense_post": {
+        "usable": 20,
+        "usable_rate": 0.179,
+        "conf_p50": 1.0,
+        "conf_p90": 1.0,
+        "players": {
+          "下家": 14,
+          "上家": 3,
+          "对家": 3
+        },
+        "ambiguous": 6,
+        "samples0": 86,
+        "v2_usable": 68,
+        "v2_usable_rate": 0.607,
+        "v2_conf_p50": 0.663,
+        "v2_players": {
+          "下家": 41,
+          "上家": 2,
+          "我": 5,
+          "对家": 20
+        },
+        "agree_ref": "4/28",
+        "v2_agree_ref": "19/82"
+      },
+      "dense_ref": {
+        "usable": 28,
+        "usable_rate": 0.25,
+        "conf_p50": 0.866,
+        "conf_p90": 1.0,
+        "players": {
+          "我": 5,
+          "下家": 15,
+          "对家": 1,
+          "上家": 7
+        },
+        "ambiguous": 6,
+        "samples0": 76,
+        "v2_usable": 82,
+        "v2_usable_rate": 0.732,
+        "v2_conf_p50": 0.663,
+        "v2_players": {
+          "我": 20,
+          "上家": 24,
+          "下家": 33,
+          "对家": 5
+        }
+      }
+    }
+  }
+}

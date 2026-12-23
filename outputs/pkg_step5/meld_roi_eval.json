@@ -1,0 +1,167 @@
+{
+  "frames": 24,
+  "roi_off": {
+    "by_zone": {
+      "下家副露带": {
+        "n": 16,
+        "hit": 16,
+        "tile_ok": 13,
+        "recall": 1.0,
+        "tile_recall": 0.812
+      },
+      "对家副露带": {
+        "n": 0,
+        "hit": 0,
+        "tile_ok": 0,
+        "recall": null,
+        "tile_recall": null
+      },
+      "上家副露带": {
+        "n": 41,
+        "hit": 41,
+        "tile_ok": 41,
+        "recall": 1.0,
+        "tile_recall": 1.0
+      },
+      "我副露带": {
+        "n": 17,
+        "hit": 17,
+        "tile_ok": 16,
+        "recall": 1.0,
+        "tile_recall": 0.941
+      }
+    },
+    "total": {
+      "n": 74,
+      "hit": 74,
+      "tile_ok": 70,
+      "recall": 1.0,
+      "tile_recall": 0.946
+    },
+    "frames": 48,
+    "frame_ms_mean": 662.7,
+    "frame_ms_median": 605.2
+  },
+  "roi_on": {
+    "by_zone": {
+      "下家副露带": {
+        "n": 16,
+        "hit": 16,
+        "tile_ok": 13,
+        "recall": 1.0,
+        "tile_recall": 0.812
+      },
+      "对家副露带": {
+        "n": 0,
+        "hit": 0,
+        "tile_ok": 0,
+        "recall": null,
+        "tile_recall": null
+      },
+      "上家副露带": {
+        "n": 41,
+        "hit": 41,
+        "tile_ok": 41,
+        "recall": 1.0,
+        "tile_recall": 1.0
+      },
+      "我副露带": {
+        "n": 17,
+        "hit": 17,
+        "tile_ok": 16,
+        "recall": 1.0,
+        "tile_recall": 0.941
+      }
+    },
+    "total": {
+      "n": 74,
+      "hit": 74,
+      "tile_ok": 70,
+      "recall": 1.0,
+      "tile_recall": 0.946
+    },
+    "frames": 48,
+    "frame_ms_mean": 710.5,
+    "frame_ms_median": 612.9
+  },
+  "latency_delta_paired_median": 0.003,
+  "latency_delta_mean_of_passes": 0.072,
+  "latency_delta_median_of_passes": 0.013,
+  "budget_delta": 0.15,
+  "tile_mismatch_off": [
+    {
+      "frame": "f0302_0120000ms_normal.jpg",
+      "zone": "下家副露带",
+      "gt_tile": "4万",
+      "pred_tile": "3万",
+      "roi": true,
+      "cx": 1281,
+      "cy": 325
+    },
+    {
+      "frame": "f0302_0120000ms_normal.jpg",
+      "zone": "下家副露带",
+      "gt_tile": "3万",
+      "pred_tile": "南风",
+      "roi": true,
+      "cx": 1307,
+      "cy": 348
+    },
+    {
+      "frame": "f0302_0120000ms_normal.jpg",
+      "zone": "下家副露带",
+      "gt_tile": "2万",
+      "pred_tile": "南风",
+      "roi": true,
+      "cx": 1336,
+      "cy": 374
+    },
+    {
+      "frame": "f0303_0180000ms_normal.jpg",
+      "zone": "我副露带",
+      "gt_tile": "4条",
+      "pred_tile": "5条",
+      "roi": false,
+      "cx": 1267,
+      "cy": 637
+    }
+  ],
+  "tile_mismatch_on": [
+    {
+      "frame": "f0302_0120000ms_normal.jpg",
+      "zone": "下家副露带",
+      "gt_tile": "4万",
+      "pred_tile": "3万",
+      "roi": true,
+      "cx": 1281,
+      "cy": 325
+    },
+    {
+      "frame": "f0302_0120000ms_normal.jpg",
+      "zone": "下家副露带",
+      "gt_tile": "3万",
+      "pred_tile": "南风",
+      "roi": true,
+      "cx": 1307,
+      "cy": 348
+    },
+    {
+      "frame": "f0302_0120000ms_normal.jpg",
+      "zone": "下家副露带",
+      "gt_tile": "2万",
+      "pred_tile": "南风",
+      "roi": true,
+      "cx": 1336,
+      "cy": 374
+    },
+    {
+      "frame": "f0303_0180000ms_normal.jpg",
+      "zone": "我副露带",
+      "gt_tile": "4条",
+      "pred_tile": "5条",
+      "roi": false,
+      "cx": 1267,
+      "cy": 637
+    }
+  ]
+}

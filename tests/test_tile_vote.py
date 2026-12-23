@@ -227,4 +227,7 @@ def test_auto_worker_hand_rows_go_through_tile_voter(tmp_path):
     assert record.auto_result is not None
     # 多数票（西风 2 : 南风 1）进入手牌稳定器 → 锁定手牌为西风；单帧 t=1.0 的原始识别是南风
     assert record.auto_result["hand_tiles"] == ["西风"], record.auto_result.get("hand_tiles")
+    # Step 4 时间对齐：探针结果 t=画面显示时刻，input_t=真实输入帧（t±0.35s），评测按 input_t 对齐
+    assert record.auto_result["t"] == 1.0
+    assert record.auto_result.get("input_t") in (0.65, 1.35), record.auto_result.get("input_t")
     assert record.tile_voter is not None and record.tile_voter.slot_count() >= 1

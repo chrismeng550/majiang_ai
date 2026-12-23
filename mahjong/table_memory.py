@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import contextlib
 import math
+import os
 import threading
 from collections import Counter
 from dataclasses import dataclass, field
@@ -287,6 +288,7 @@ class TileTrack:
     origin_zone: str = ""          # 手来向证据：看谁的手从哪一侧伸进来放的（"" = 没拍到/不确定）
     origin_conf: float = 0.0       # 手来向置信度 0~1
     origin_side: str = ""          # top / left / right / bottom
+    origin_samples: int = 0        # 手来向运动样本数（Step5B-R2：强 origin 需 samples>=origin_strong_samples）
     ev_origin: bool = False        # 判定时是否采用了手来向证据
     claimed: bool = False          # 这张弃牌已被吃/碰/杠拿走（不再算牌河里的牌）
     claimed_by: str = ""           # 谁拿走的（手来向/轮转推断）
@@ -342,6 +344,8 @@ class TileTrack:
     cls_box: Optional[list[float]] = None   # 最近一次真实分类复核时的牌框（位置漂移后需要重新复核）
     cls_t: float = 0.0               # 最近一次真实分类复核的时间
     assoc_score: Optional[float] = None   # 最近一次身份关联/匹配分数
+    ambiguity_passed: bool = False   # Step5B：单张歧义已降级传递——本身 owner_unknown，但不打断下游轮转链
+    pending_meld: bool = False       # Step5B-R2：副露带两张同牌的 pending 锚点成员（不确认、不进牌河）
 
     @property
     def live(self) -> bool:
@@ -440,6 +444,16 @@ class TableMemory:
         turn_recover_max_gap: float = 12.0,  # 相邻两张恢复候选的确认时间间隔上限（秒）
         assoc_margin: float = 0.40,   # 身份关联：第一名与第二名分差小于此值算“多个可能匹配”→ 待确认
         assoc_min_vel: float = 0.10,  # 速度超过此值才用运动方向连续性（张/帧）
+        rebind_dist: float = 1.0,   # 遮挡重出现重绑：旧轨迹在原位置附近重现允许的最大位移（张牌）
+        rebind_window: float = 4.0,  # 遮挡重出现重绑：旧轨迹消失到重现的最大时间间隔（秒）
+        live_meld_turn: bool = False,      # Step5B：副露确认后“下一张由副露者打”的 override 不被普通判定/重排清掉（默认关）
+        live_ambiguity_pass: bool = False, # Step5B：单张歧义降级传递，不永久打断轮转链（默认关）
+        live_flag_release_hits: int = 0,   # Step5B：>0 时高置信稳定帧可单帧解除假 collision/pending（0=保持旧 2 帧）
+        origin_weak_mode: bool = False,    # Step5B-R2：弱 origin 冲突保留轮转 zone 待确认，不洪水留空（默认关）
+        origin_strong_samples: int = 3,    # Step5B-R2：强 origin 需 samples>=该值（缺 samples 按 0 视为弱证据）
+        meld_recall_v2: Optional[bool] = None,      # Step5B-R2：副露多候选取最高分候选 + 分差 margin（live 默认开，None=live 门控）
+        meld_pending_pairs: Optional[bool] = None,  # Step5B-R2：副露带两张同牌记 pending 锚点（live 默认开，None=live 门控）
+        meld_candidate_margin: float = 0.5,  # Step5B-R2：副露候选最高分与次高分的最小分差
         memory_lookup: Optional[Callable[..., Optional[Mapping[str, Any]]]] = None,
         meld_zone_lookup: Optional[Callable[[Sequence[float]], str]] = None,
         on_user_fix: Optional[Callable[[TileTrack, str, Any], Optional[int]]] = None,
@@ -509,6 +523,27 @@ class TableMemory:
         self.turn_recover_conf = 0.75   # 恢复段归属置信度：明显低于强锚点（hand 0.9 / user 1.0 / turn 0.85 确定）
         self.assoc_margin = float(assoc_margin)
         self.assoc_min_vel = float(assoc_min_vel)
+        self.rebind_dist = float(rebind_dist)
+        self.rebind_window = float(rebind_window)
+        # Step5B/R2 开关：显式参数 OR (live 门控 + 环境变量) 开启，静态链路（live_tracking=False）全关
+        _live_gate = bool(live_tracking or live_turn_recovery)
+
+        def _env_on(name: str) -> bool:
+            return str(os.environ.get(name, "0")).strip().lower() in ("1", "true", "on", "yes")
+
+        self.live_meld_turn = bool(live_meld_turn) or bool(_live_gate and _env_on("MAHJONG_LIVE_MELD_TURN"))
+        self.live_ambiguity_pass = bool(live_ambiguity_pass) or bool(_live_gate and _env_on("MAHJONG_LIVE_AMBIGUITY_PASS"))
+        _rel_env = str(os.environ.get("MAHJONG_LIVE_FLAG_RELEASE_HITS", "")).strip()
+        self.live_flag_release_hits = max(0, int(live_flag_release_hits)
+                                          or (int(_rel_env) if _rel_env.isdigit() and _live_gate else 0))
+        self.origin_weak_mode = bool(origin_weak_mode) or bool(_live_gate and _env_on("MAHJONG_ORIGIN_WEAK_MODE"))
+        self.origin_strong_samples = max(1, int(origin_strong_samples))
+        self.meld_recall_v2 = _live_gate if meld_recall_v2 is None else bool(meld_recall_v2)
+        self.meld_pending_pairs = _live_gate if meld_pending_pairs is None else bool(meld_pending_pairs)
+        self.meld_candidate_margin = float(meld_candidate_margin)
+        self._meld_override: Optional[str] = None   # Step5B：副露确认后的接棒玩家（跨 _decide/_reattribute 保留）
+        self._meld_override_t: Optional[float] = None
+        self.pending_melds: list[dict[str, Any]] = []   # Step5B-R2：副露带两张同牌的 pending 锚点
         self._hand_seen = False       # 这个片段里是否已经识别到本家手牌（= 已经发牌）
         self._hand_frames = 0         # 连续几帧认到少量手牌（1 张以上、不到 hand_seen_min 张）
         self._deal_t: Optional[float] = None   # 发牌被认出来的时刻（识别到手牌，或用户记了一条出牌）
@@ -572,7 +607,8 @@ class TableMemory:
             return None
         return self.turn_order[(self.turn_order.index(player) + 1) % len(self.turn_order)]
 
-    def _match_score(self, box: Sequence[float], ref: Sequence[float]) -> Optional[float]:
+    def _match_score(self, box: Sequence[float], ref: Sequence[float],
+                     tr: Optional[TileTrack] = None) -> Optional[float]:
         """``box`` 能不能算是位于 ``ref`` 的那张牌；能则给出匹配分（越高越好）。"""
         ratio = _area(box) / _area(ref)
         if ratio > self.size_ratio or ratio < 1.0 / self.size_ratio:
@@ -582,7 +618,28 @@ class TableMemory:
         dist = tile_distance(box, ref)
         if dist > self.gate:
             return None
-        return box_iou(box, ref) - dist
+        score = box_iou(box, ref) - dist
+        if self.live_tracking:
+            # 动态链路：密集牌堆里纯中心距离分不开相邻牌（0.35 张牌位移就断轨/换身份）。
+            # 加入框尺寸连续性：同一张牌的框宽高跨帧稳定，相邻牌常因朝向/远近尺寸不同。
+            bw, bh = float(box[2] - box[0]), float(box[3] - box[1])
+            rw, rh = float(ref[2] - ref[0]), float(ref[3] - ref[1])
+            if min(bw, bh, rw, rh) > 0.0:
+                score += 0.30 * (min(bw, rw) / max(bw, rw)) * (min(bh, rh) / max(bh, rh))
+            # 运动方向连续性：位移明显时，位移方向与轨迹最近速度一致加分。
+            # 只加分不否决：陈旧速度不应把真实回位的牌拒之门外。
+            if tr is not None and dist > self.settle_tol:
+                vx, vy = tr.vel
+                speed = math.hypot(vx, vy)
+                if speed >= self.assoc_min_vel:
+                    ref_w = max(1.0, rw)
+                    dx = ((box[0] + box[2]) / 2.0 - (ref[0] + ref[2]) / 2.0) / ref_w
+                    dy = ((box[1] + box[3]) / 2.0 - (ref[1] + ref[3]) / 2.0) / ref_w
+                    norm = math.hypot(dx, dy)
+                    if norm > 1e-6:
+                        cos = (dx * vx + dy * vy) / (norm * speed)
+                        score += 0.25 * max(0.0, cos)
+        return score
 
     def _reset(self) -> None:
         self._tracks.clear()
@@ -603,6 +660,9 @@ class TableMemory:
         self._used_fix_ids.clear()
         self.fixes.clear()
         self.melds.clear()
+        self.pending_melds.clear()
+        self._meld_override = None
+        self._meld_override_t = None
         self._next_meld_id = 1
         self.transfers.clear()
         self.last_change = False
@@ -880,7 +940,10 @@ class TableMemory:
             if self.live_tracking and tr.zone_source == "meld_zone" and tr.meld_id is None:
                 # 副露带里刚出现、暂列副露候补的明牌：先不算弃牌、不进轮转；若 6 秒内没凑成
                 # 吃/碰/杠，_decide 会把它当普通牌处理（避免副露带里长期单个牌永远待确认）
-                continue
+                # Step5B：live_ambiguity_pass 时超过 6 秒仍未成组的候补必须回到链里，否则会永久卡住。
+                _now = float(self._last_t if self._last_t is not None else 0.0)
+                if not (self.live_ambiguity_pass and _now - float(tr.first_t) > 6.0):
+                    continue
             out.append(tr)
         return out
 
@@ -980,6 +1043,7 @@ class TableMemory:
             origin_zone=str(d.get("origin_zone") or ""),
             origin_conf=float(d.get("origin_conf") or 0.0),
             origin_side=str(d.get("origin_side") or ""),
+            origin_samples=int(d.get("origin_samples") or 0),
             origin_ambiguous=bool(d.get("origin_ambiguous")),
         )
         if track.origin_zone not in ZONES:
@@ -1139,7 +1203,10 @@ class TableMemory:
             if tr.pending_association:
                 if tr.hits >= 2 and tr.misses == 0 and not tr.moving:
                     tr.pending_stable += 1
-                    if tr.pending_stable >= 2:
+                    # Step5B：高置信已确认轨迹可单帧解除（live_flag_release_hits>0）
+                    _need = 1 if (self.live_flag_release_hits > 0 and tr.confirmed
+                                  and tr.hits >= self.live_flag_release_hits) else 2
+                    if tr.pending_stable >= _need:
                         tr.pending_association = False
                         tr.collision = False
                         tr.assoc_candidates = []
@@ -1162,7 +1229,10 @@ class TableMemory:
                 )
                 if tr.hits >= 2 and tr.misses == 0 and not tr.moving and not near_busy:
                     tr.collision_stable += 1
-                    if tr.collision_stable >= 2:
+                    # Step5B：高置信已确认轨迹可单帧解除（live_flag_release_hits>0）
+                    _need = 1 if (self.live_flag_release_hits > 0 and tr.confirmed
+                                  and tr.hits >= self.live_flag_release_hits) else 2
+                    if tr.collision_stable >= _need:
                         tr.collision = False
                         tr.collision_stable = 0
                         tr.decided = False
@@ -1393,6 +1463,16 @@ class TableMemory:
         self._turn_certain = True
         return tr.track_id in recovered_ids
 
+    def _last_strong_anchor(self) -> bool:
+        """上一位弃牌是否是“强锚点”（Step5B：歧义降级传递只允许强锚点传，不洗白）。"""
+        if not self._turn_certain or self._last_discard_id is None:
+            return False
+        p = self._tracks.get(self._last_discard_id)
+        if p is None:
+            return False
+        return (p.owner_locked or p.user_fixed or p.mark_key is not None or p.event_frozen
+                or p.zone_source in ("hand", "turn_recovered", "origin"))
+
     def _decide(self, tr: TileTrack, prev: Optional[TileTrack], t: float, *, replay: bool) -> None:
         """判定一张已确认的牌是谁打的。
 
@@ -1406,6 +1486,12 @@ class TableMemory:
         """
         was_decided = tr.decided
         turn_was_certain = self._turn_certain
+        # Step5B：副露接棒锚点（上家碰白板后下一张由上家打）。超过 12s 未消费则过期。
+        if self.live_meld_turn and self._meld_override in ZONES and self._meld_override_t is not None:
+            if t - float(self._meld_override_t) > 12.0:
+                self._meld_override = None
+                self._meld_override_t = None
+        has_meld_anchor = bool(self.live_meld_turn and self._meld_override in ZONES)
         if (
             replay and self.live_tracking and tr.owner_locked and not tr.user_fixed
             and tr.zone in ZONES and not tr.zone_uncertain
@@ -1437,6 +1523,7 @@ class TableMemory:
         )
         origin_strong = origin_ok and float(tr.origin_conf) >= self.origin_strong_conf
         used_origin = False
+        weak_conflict = False
         if tr.event_frozen:
             # 牌局事件层：已经写入牌局事件的牌，牌名/归属/时间不被自动改写；只作为轮转锚点或不确定断点
             if self.live_turn_recovery:
@@ -1477,10 +1564,16 @@ class TableMemory:
             tr.owner_unknown, tr.decided, tr.conflict = True, True, False
             tr.zone_conf = 0.1
             tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, False
-            # 身份待确认：不把上一张“是谁打的”抹掉，否则下一张会重新按第一张牌处理，
-            # 同一个玩家可以再次被判成出牌人（跳过中间那家）。只把轮转标记为不确定。
-            self._last_discard_id = tr.track_id
-            self._turn_certain, self._claim, self._next_override = False, False, None
+            if self.live_ambiguity_pass and self._last_strong_anchor():
+                # Step5B：歧义降级传递——保留强锚点上游的轮转链，本身仍待确认
+                tr.ambiguity_passed = True
+                self._last_discard_id = tr.track_id
+                self._claim = False
+            else:
+                # 身份待确认：不把上一张“是谁打的”抹掉，否则下一张会重新按第一张牌处理，
+                # 同一个玩家可以再次被判成出牌人（跳过中间那家）。只把轮转标记为不确定。
+                self._last_discard_id = tr.track_id
+                self._turn_certain, self._claim, self._next_override = False, False, None
             return
         if tr.origin_ambiguous and not hand and not tr.collision:
             # 多只手同时在动：手来向不可靠，也不能仅凭轮转硬判 → owner_unknown
@@ -1509,6 +1602,20 @@ class TableMemory:
             else:
                 if self.live_turn_recovery:
                     self._break_turn_recovery()
+                if self.live_ambiguity_pass and self._last_strong_anchor():
+                    # Step5B：单张歧义降级传递——牌本身 owner_unknown，但强锚点上游的轮转链不被打断
+                    tr.zone = origin_zone if origin_ok else tr.det_zone
+                    tr.zone_source = "origin" if origin_ok else "collision"
+                    tr.zone_uncertain = True
+                    tr.owner_unknown = True
+                    tr.zone_conf = round(min(0.5, float(tr.origin_conf or 0.0)), 3) if origin_ok else 0.2
+                    tr.decided = True
+                    tr.conflict = False
+                    tr.ambiguity_passed = True
+                    tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, origin_ok
+                    self._last_discard_id = tr.track_id
+                    self._claim = False
+                    return   # 保留 _last_player/_turn_certain（强锚点）
                 tr.zone = origin_zone if origin_ok else tr.det_zone
                 tr.zone_source = "origin" if origin_ok else "collision"
                 tr.zone_uncertain = True
@@ -1526,8 +1633,9 @@ class TableMemory:
         chain_uncertain = bool(
             prev is not None and prev.zone_source != "meld_zone"
             and (prev.collision or prev.zone_uncertain)
+            and not (self.live_ambiguity_pass and prev.ambiguity_passed)
         )
-        if self._last_player is None:
+        if self._last_player is None and not has_meld_anchor:
             # 还不知道上一位是谁：手牌证据最可靠；其次是手来向；都没有才按画面区域猜
             if hand:
                 zone, source, uncertain = "我", "hand", False
@@ -1552,7 +1660,10 @@ class TableMemory:
             else:
                 zone, source, uncertain = expected_claim, "claim", True
         else:
-            expected = self._next_override or self._next_of(self._last_player) or ""
+            # Step5B：副露确认后的接棒玩家独立保存，优先级高于纯逆时针猜测。
+            expected = (self._next_override
+                        or (self._meld_override if has_meld_anchor else "")
+                        or self._next_of(self._last_player) or "")
             if hand:
                 if expected != "我":
                     if self._turn_certain:
@@ -1577,10 +1688,16 @@ class TableMemory:
                     # 手来向与逆时针轮转冲突（典型：下家打完直接认成上家，跳过对家）：
                     # 不再把这个玩家显示出来，否则 HUD 上就会出现“跳过对家”的假顺序。
                     # 留空 = owner_unknown，不进牌河、不推进轮转，等用户点“待确认”。
-                    zone, source, uncertain = "", "origin_conflict", True
+                    # Step5B-R2：弱 origin（conf<0.72 或 samples<3）冲突不再留空洪水——保留轮转
+                    # zone 但标待确认（zone_conf=0.4）；强 origin 冲突仍留空。
+                    strong_origin = origin_strong and int(tr.origin_samples) >= self.origin_strong_samples
+                    if self.origin_weak_mode and not strong_origin:
+                        zone, source, uncertain, weak_conflict = expected, "turn", True, True
+                    else:
+                        zone, source, uncertain = "", "origin_conflict", True
                 used_origin = True
             else:
-                zone, source, uncertain = expected, "turn", not self._turn_certain
+                zone, source, uncertain = expected, "turn", not (self._turn_certain or has_meld_anchor)
         broken_chain = False
         if not replay and self._chain_broken_t is not None and source != "origin":
             uncertain = True   # 刚撤回过一张“其实不是牌”的东西，这一张该是谁打的拿不准
@@ -1630,6 +1747,8 @@ class TableMemory:
                 "claim": 0.45,
                 "det": 0.3,
             }.get(source, 0.5)
+        if weak_conflict:
+            tr.zone_conf = 0.4   # Step5B-R2：弱 origin 冲突保留轮转 zone 但置信度显著低于确定轮转 0.85
         tr.decided = True
         tr.ev_hand, tr.ev_claim, tr.ev_origin = hand, claim, used_origin
         if hand and not replay and self._hand_hint is not None:
@@ -1675,6 +1794,11 @@ class TableMemory:
         self._claim = False
         self._next_override = None
         self._chain_broken_t = None
+        # Step5B：副露接棒被“下一张弃牌确实由副露者打出”消费后清除（否则 12s 超时自动过期）
+        if self.live_meld_turn and self._meld_override in ZONES and zone in ZONES:
+            if zone == self._meld_override and not uncertain and tr.meld_id is None:
+                self._meld_override = None
+                self._meld_override_t = None
 
     def _retract_vanished(self, t: float) -> None:
         """牌河最靠后、确认后没几秒就不见了的那张 → 多半根本不是牌（筹码堆、牌背），从牌河里撤回。
@@ -1760,6 +1884,57 @@ class TableMemory:
                     return "chi", seq[0], seq
         return None
 
+    def _set_meld_override(self, player: str) -> None:
+        """Step5B：确认副露后记下“下一张由副露者打”的独立锚点（仅 live_meld_turn 开启时）。"""
+        if not self.live_meld_turn or player not in ZONES:
+            return
+        self._meld_override = player
+        self._meld_override_t = float(self._last_t if self._last_t is not None else 0.0)
+        self._next_override = player
+        self._turn_certain = True
+
+    def _register_pending_meld(self, zone: str, tile: str, track_ids: list[int], t: float) -> None:
+        """Step5B-R2：副露带两张同牌 → pending 锚点（不确认、不进牌河），第三张出现转正。"""
+        for pm in self.pending_melds:
+            if pm.get("player") == zone and pm.get("tile") == tile:
+                pm["track_ids"] = list(dict.fromkeys(pm.get("track_ids", []) + track_ids))
+                pm["t"] = round(float(t), 3)
+                for tid in track_ids:
+                    tr = self._tracks.get(tid)
+                    if tr is not None:
+                        tr.pending_meld = True
+                return
+        self.pending_melds.append({
+            "player": zone, "tile": tile, "t": round(float(t), 3),
+            "track_ids": list(track_ids), "source": "meld_zone_pending",
+        })
+        for tid in track_ids:
+            tr = self._tracks.get(tid)
+            if tr is not None:
+                tr.pending_meld = True
+
+    def _meld_candidate_score(self, prev: Optional[TileTrack], chosen: Sequence[TileTrack]) -> float:
+        """Step5B-R2：副露候选评分（越高越可信）——消失弃牌补全 +1.0、同副露带比例 +1.0×比例、
+        origin 票一致 +0.5×占比。多候选时取最高分且分差 >= meld_candidate_margin。"""
+        score = 1.0 if prev is not None else 0.0
+        if self.meld_zone_lookup is not None and chosen:
+            zones = []
+            for tr in chosen:
+                with contextlib.suppress(Exception):
+                    zones.append(str(self.meld_zone_lookup(tr.box) or ""))
+            if zones and any(z in ZONES for z in zones):
+                top_z, top_n = Counter(zones).most_common(1)[0]
+                if top_z in ZONES:
+                    score += 1.0 * (top_n / len(zones))
+        votes: Counter[str] = Counter()
+        for tr in chosen:
+            if tr.origin_zone in ZONES and tr.origin_conf >= self.origin_min_conf:
+                votes[tr.origin_zone] += float(tr.origin_conf)
+        if votes:
+            top_v = votes.most_common(1)[0][1]
+            score += 0.5 * (top_v / float(sum(votes.values())))
+        return score
+
     def _detect_melds(self, t: float) -> None:
         """Infer a claimed meld from the visible tiles plus the missing discard.
 
@@ -1825,6 +2000,12 @@ class TableMemory:
             if len(cluster) < 2:
                 continue
             labels = [str(tr.label or self._top(tr)[0] or "") for tr in cluster]
+            # Step5B-R2：副露带两张同牌 → pending 锚点（不确认、不进牌河），第三张出现转正
+            if (self.meld_pending_pairs and len(cluster) == 2
+                    and labels[0] == labels[1] and labels[0] and self.live_tracking):
+                zone = _meld_zone(cluster[0].box)
+                if zone in ZONES:
+                    self._register_pending_meld(zone, labels[0], [tr.track_id for tr in cluster], t)
             first_seq = min(tr.seq for tr in cluster)
             prevs = [
                 tr for tr in history
@@ -1896,7 +2077,17 @@ class TableMemory:
                         continue
                     candidates.append((prev, action, tile, tiles, chosen))
             if len(candidates) != 1:
-                continue
+                # Step5B-R2：多候选不再整组跳过——取最高分候选且分差 >= meld_candidate_margin
+                if self.meld_recall_v2 and len(candidates) >= 2:
+                    scored = sorted(
+                        ((self._meld_candidate_score(c[0], c[4]), c) for c in candidates),
+                        key=lambda x: -x[0])
+                    if scored[0][0] - scored[1][0] >= self.meld_candidate_margin:
+                        prev, action, tile, tiles, chosen = scored[0][1]
+                    else:
+                        continue
+                else:
+                    continue
 
             prev, action, tile, tiles, chosen = candidates[0]
             if action == "gang":
@@ -1977,6 +2168,7 @@ class TableMemory:
                 if player in ZONES:
                     self._next_override = player
                     self._turn_certain = True
+                    self._set_meld_override(player)
                 break
             meld_id = self._next_meld_id
             self._next_meld_id += 1
@@ -2019,9 +2211,16 @@ class TableMemory:
             if player in ZONES:
                 self._next_override = player
                 self._turn_certain = not uncertain
+                self._set_meld_override(player)
             else:
                 self._next_override = None
                 self._turn_certain = False
+            # Step5B-R2：pending 锚点转正时清理
+            if self.meld_pending_pairs:
+                for tr in chosen:
+                    tr.pending_meld = False
+                self.pending_melds = [pm for pm in self.pending_melds
+                                      if not (pm.get("player") == player and pm.get("tile") == tile)]
             break
 
     def _advance_turn(self) -> None:
@@ -2116,6 +2315,11 @@ class TableMemory:
             self._next_override = claimed[-1].claimed_by
             self._turn_certain = True
             self._break_turn_recovery()
+        elif self.live_meld_turn and self._meld_override in ZONES:
+            # Step5B：_reattribute 结束也要从副露接棒锚点恢复 _next_override（原实现只读 claimed，
+            # 会丢掉“上家碰白板后继续出牌”的 override → 截图主诉）
+            self._next_override = self._meld_override
+            self._turn_certain = True
 
     # ------------------------------------------------------------------ 对外
     def update(
@@ -2157,6 +2361,7 @@ class TableMemory:
                 "origin_zone": origin_zone if origin_zone in ZONES else "",
                 "origin_conf": origin_conf,
                 "origin_side": str(r.get("origin_side") or origin.get("side") or ""),
+                "origin_samples": int(r.get("origin_samples") or origin.get("samples") or 0),
                 "origin_ambiguous": bool(r.get("origin_ambiguous") or origin.get("ambiguous")),
                 "non_tile": bool(r.get("non_tile")),
                 "non_tile_score": r.get("non_tile_score"),
@@ -2241,12 +2446,12 @@ class TableMemory:
             pair_scores: dict[tuple[int, int], tuple[float, bool]] = {}
             for i, d in enumerate(dets):
                 for tr in tracks:
-                    score = self._match_score(d["box"], tr.box)
+                    score = self._match_score(d["box"], tr.box, tr)
                     via_orig = False
                     if score is None:
                         orig = orig_boxes.get(tr.track_id)
                         if orig is not None:
-                            score = self._match_score(d["box"], orig)
+                            score = self._match_score(d["box"], orig, tr)
                             via_orig = score is not None
                     if score is not None:
                         key = (i, tr.track_id)
@@ -2316,7 +2521,7 @@ class TableMemory:
                 for i, d in enumerate(dets):
                     if i in prim:
                         continue
-                    score = self._match_score(d["box"], tr.pending_box)
+                    score = self._match_score(d["box"], tr.pending_box, tr)
                     if score is not None and (best is None or score > best[0]):
                         best = (score, i)
                 if best is not None:
@@ -2344,6 +2549,11 @@ class TableMemory:
                 free = [i for i in free if i not in consumed]
                 prim.update(moved_map)   # 转移后的轨迹在本帧“匹配上了”，第 4 步照常更新位置/漏检计数
                 moved_ids = set(moved_map.values())
+                # 2.6) 遮挡重出现重绑：连续漏检 >=2 帧的旧轨迹在原位置附近（<1 张牌）重现
+                # → 按位置+尺寸+牌名+方向绑回原 track_id，而不是新建轨迹造成身份切换/牌名互换。
+                if self.live_tracking and free:
+                    rebound = self._rebind_occluded(t, dets, free, tracks, prim, pend, ambiguous_dets)
+                    free = [i for i in free if i not in rebound]
                 taken: set[int] = set()
                 # 刚才还在、这一帧没看到的老牌旁边冒出的孤立新框，多半是同一张牌换了个框。
                 # 但被用户忽略的轨迹只在“刚还在、就在原地”时才继续吸收（避免很久以前忽略的筹码
@@ -2613,6 +2823,7 @@ class TableMemory:
             tr.origin_zone = str(d["origin_zone"])
             tr.origin_conf = float(d.get("origin_conf") or 0.0)
             tr.origin_side = str(d.get("origin_side") or "")
+            tr.origin_samples = int(d.get("origin_samples") or 0)
         if d.get("origin_ambiguous") and not tr.decided:
             tr.origin_ambiguous = True
             tr.origin_conf = max(float(tr.origin_conf or 0.0), float(d.get("origin_conf") or 0.0))
@@ -2819,6 +3030,101 @@ class TableMemory:
             consumed.add(i)
             moved_map[i] = tid
         return consumed, moved_map
+
+    def _rebind_occluded(
+        self,
+        t: float,
+        dets: Sequence[Mapping[str, Any]],
+        free: Sequence[int],
+        tracks: Sequence[TileTrack],
+        prim: dict[int, int],
+        pend: Mapping[int, int],
+        ambiguous_dets: set[int],
+    ) -> set[int]:
+        """遮挡/短暂消失的旧轨迹在原位置附近重现：绑回原 track_id（仅动态链路）。
+
+        主关联 gate=0.45 张牌、handover 只看 misses<=1、身份转移只看 >0.9 张牌：
+        连续漏检 >=2 帧的轨迹在 0.45~1.0 张牌范围内重现时三条路都接不住，只能新建轨迹
+        → 密集牌堆里身份一断、牌名就换到相邻牌上（Step 4 回放 280–320s 23 次切换全部牌名变化）。
+        这里按 位置+尺寸+牌名+方向 综合评分重绑：
+        - 唯一合理候选 → 继承原 track_id（第 4 步照常 _observe，OCCLUDED 会标 reappeared）；
+        - 多个相似候选 / 多个新框争同一旧轨迹 → 标 pending_association 待确认，不强行重绑；
+        - 高置信异牌名（>=0.70）是“原牌重现”的强相反证据 → 不重绑，交给新建轨迹。
+        返回被消耗（已重绑）的检测序号集合。
+        """
+        used = set(prim.values()) | set(pend.values())
+        olds = [
+            tr for tr in tracks
+            if tr.track_id not in used and tr.live and not tr.hidden
+            and not tr.predeal and not tr.claimed and tr.state != TENTATIVE
+            and tr.misses >= 2
+            and 0.0 <= (t - float(tr.last_t)) <= self.rebind_window
+        ]
+        if not olds or not free:
+            return set()
+        cand: list[tuple[float, int, int]] = []
+        for i in free:
+            if i in ambiguous_dets:
+                continue   # 主关联双向歧义：保持待确认，不强行重绑
+            box = dets[i]["box"]
+            d_tile = str(dets[i].get("tile") or "")
+            d_conf = float(dets[i].get("conf") or 0.0)
+            for tr in olds:
+                ref = tr.settled_box if (tr.settled and tr.settled_box) else tr.box
+                if not _adjacent(box, ref, self.rebind_dist, self.size_ratio):
+                    continue
+                if d_tile and tr.label and d_tile != tr.label and d_conf >= 0.70:
+                    continue   # 高置信异牌名：多半是落在这附近的另一张新牌
+                dist = tile_distance(box, ref)
+                bw, bh = float(box[2] - box[0]), float(box[3] - box[1])
+                rw, rh = float(ref[2] - ref[0]), float(ref[3] - ref[1])
+                size_term = 0.0
+                if min(bw, bh, rw, rh) > 0.0:
+                    size_term = 0.30 * (min(bw, rw) / max(bw, rw)) * (min(bh, rh) / max(bh, rh))
+                bonus = 0.8 if (d_tile and tr.label and d_tile == tr.label and d_conf >= 0.5) else 0.0
+                vx, vy = tr.vel
+                speed = math.hypot(vx, vy)
+                dir_bonus = 0.0
+                if speed >= self.assoc_min_vel:
+                    ref_w = max(1.0, rw)
+                    dx = ((box[0] + box[2]) / 2.0 - (ref[0] + ref[2]) / 2.0) / ref_w
+                    dy = ((box[1] + box[3]) / 2.0 - (ref[1] + ref[3]) / 2.0) / ref_w
+                    norm = math.hypot(dx, dy)
+                    if norm > 1e-6:
+                        cos = (dx * vx + dy * vy) / (norm * speed)
+                        dir_bonus = 0.30 * max(0.0, cos)
+                gap = max(0.0, float(t) - float(tr.last_t))
+                cand.append((-dist + size_term + bonus + dir_bonus - 0.15 * gap, i, tr.track_id))
+        if not cand:
+            return set()
+        by_det: dict[int, list[tuple[float, int]]] = {}
+        for score, i, tid in cand:
+            by_det.setdefault(i, []).append((score, tid))
+        best_for_track: dict[int, list[int]] = {}
+        for i, items in by_det.items():
+            items.sort(reverse=True)
+            best_for_track.setdefault(items[0][1], []).append(i)
+        consumed: set[int] = set()
+        for i, items in by_det.items():
+            ambiguous = (
+                (len(items) >= 2 and (items[0][0] - items[1][0]) < self.assoc_margin)
+                or len(best_for_track.get(items[0][1], [])) > 1
+            )
+            if ambiguous:
+                dets[i]["pending_association"] = True
+                dets[i]["assoc_candidates"] = [tid for _s, tid in items[:4]]
+                dets[i]["collision"] = True
+                continue
+            tid = items[0][1]
+            prim[i] = tid
+            consumed.add(i)
+            # 唯一候选重绑成功：解除“附近有刚消失旧轨迹”的保守待确认标记
+            dets[i]["pending_association"] = False
+            dets[i]["collision"] = False
+            dets[i]["assoc_candidates"] = []
+            with contextlib.suppress(Exception):
+                dets[i]["assoc_score"] = round(float(items[0][0]), 3)
+        return consumed
 
     def _transfer(
         self, tr: TileTrack, det: Mapping[str, Any], t: float, matched_ids: Optional[set[int]] = None,

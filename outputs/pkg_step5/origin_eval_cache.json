@@ -1,0 +1,4714 @@
+[
+ {
+  "eid": "E035",
+  "seg": "40-100s",
+  "t": 51.7,
+  "tile": "白板",
+  "true_player": "我",
+  "quality": "good",
+  "box": [
+   849.0,
+   432.2,
+   922.4,
+   472.1
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.71
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "我": 1.56
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.79
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "我": 16.0
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.595,
+   "samples": 2,
+   "votes": {
+    "下家": 5.2,
+    "我": 7.7
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.392,
+   "samples": 1,
+   "votes": {
+    "我": 1.22
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.392,
+   "agree": false,
+   "single": "B",
+   "win": "B",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E037",
+  "seg": "40-100s",
+  "t": 53.5,
+  "tile": "白板",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   849.4,
+   432.7,
+   919.9,
+   470.0
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.81
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.47
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "对家": 3.02
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "上家": 6.3
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.454,
+   "samples": 2,
+   "votes": {
+    "我": 1.62,
+    "上家": 0.81
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.452,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E039",
+  "seg": "40-100s",
+  "t": 57.1,
+  "tile": "白板",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   917.3,
+   375.4,
+   1007.5,
+   419.3
+  ],
+  "v2_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.8
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.5,
+   "samples": 2,
+   "votes": {
+    "上家": 1.07,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.629,
+   "samples": 7,
+   "votes": {
+    "我": 1.0,
+    "上家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.801,
+   "samples": 2,
+   "votes": {
+    "下家": 4.23,
+    "我": 0.35
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.771,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E042",
+  "seg": "40-100s",
+  "t": 67.0,
+  "tile": "发财",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1086.7,
+   296.4,
+   1181.0,
+   402.8
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.526,
+   "samples": 2,
+   "votes": {
+    "我": 1.34,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.503,
+   "samples": 2,
+   "votes": {
+    "对家": 1.1,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.637,
+   "samples": 7,
+   "votes": {
+    "下家": 1.94,
+    "对家": 1.1
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.787,
+   "samples": 2,
+   "votes": {
+    "下家": 2.14
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.751,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E044",
+  "seg": "40-100s",
+  "t": 67.9,
+  "tile": "发财",
+  "true_player": "下家",
+  "quality": "good",
+  "box": [
+   1009.9,
+   334.0,
+   1116.2,
+   377.4
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.75
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.508,
+   "samples": 2,
+   "votes": {
+    "上家": 1.15,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.535,
+   "samples": 7,
+   "votes": {
+    "下家": 1.72,
+    "上家": 1.15,
+    "对家": 0.35
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.532,
+   "samples": 2,
+   "votes": {
+    "下家": 3.7,
+    "上家": 3.3
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.767,
+   "samples": 2,
+   "votes": {
+    "下家": 4.0
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.72,
+   "agree": false,
+   "single": "A",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E046",
+  "seg": "40-100s",
+  "t": 70.6,
+  "tile": "白板",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   973.6,
+   397.1,
+   1013.2,
+   427.0
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.42
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.65
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.637,
+   "samples": 7,
+   "votes": {
+    "上家": 1.05,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "上家": 10.8
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 2,
+   "votes": {},
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.0,
+   "agree": false
+  }
+ },
+ {
+  "eid": "E048",
+  "seg": "40-100s",
+  "t": 71.5,
+  "tile": "北风",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   904.3,
+   355.8,
+   1041.8,
+   434.9
+  ],
+  "v2_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.72
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.497,
+   "samples": 2,
+   "votes": {
+    "上家": 1.05,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.654,
+   "samples": 7,
+   "votes": {
+    "对家": 1.9,
+    "上家": 1.0
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.775,
+   "samples": 2,
+   "votes": {
+    "上家": 5.76,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.732,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E051",
+  "seg": "40-100s",
+  "t": 73.3,
+  "tile": "9筒",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1011.7,
+   393.0,
+   1076.1,
+   454.2
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "我": 1.85
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "我": 1.43
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.883,
+   "samples": 7,
+   "votes": {
+    "下家": 2.65,
+    "我": 0.35
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.895,
+   "samples": 2,
+   "votes": {
+    "我": 8.38
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.95,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E053",
+  "seg": "40-100s",
+  "t": 74.2,
+  "tile": "北风",
+  "true_player": "我",
+  "quality": "good",
+  "box": [
+   1010.1,
+   372.9,
+   1135.0,
+   452.9
+  ],
+  "v2_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.492,
+   "samples": 2,
+   "votes": {
+    "对家": 1.01,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.39
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.514,
+   "samples": 7,
+   "votes": {
+    "我": 1.58,
+    "对家": 1.5
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.614,
+   "samples": 2,
+   "votes": {
+    "下家": 1.11,
+    "我": 4.54
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.547,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E055",
+  "seg": "40-100s",
+  "t": 76.0,
+  "tile": "西风",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1143.2,
+   371.2,
+   1262.1,
+   412.2
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.501,
+   "samples": 2,
+   "votes": {
+    "我": 1.08,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.52
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.57
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 7.1
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.76,
+   "samples": 1,
+   "votes": {
+    "下家": 2.05
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.71,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E057",
+  "seg": "40-100s",
+  "t": 77.8,
+  "tile": "西风",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   934.9,
+   440.0,
+   1052.5,
+   469.9
+  ],
+  "v2_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.59
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.42
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.4
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.77,
+   "samples": 2,
+   "votes": {
+    "上家": 5.76,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.726,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E060",
+  "seg": "40-100s",
+  "t": 78.7,
+  "tile": "红中",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   927.0,
+   353.9,
+   1038.5,
+   404.0
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.78
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.523,
+   "samples": 2,
+   "votes": {
+    "上家": 1.3,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.56
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.615,
+   "samples": 2,
+   "votes": {
+    "上家": 6.7,
+    "对家": 4.2
+   },
+   "ambiguous": true
+  },
+  "v1_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "上家": 10.5
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.671,
+   "samples": 1,
+   "votes": {
+    "上家": 2.88,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.601,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E062",
+  "seg": "40-100s",
+  "t": 80.5,
+  "tile": "红中",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   928.0,
+   354.4,
+   1038.3,
+   403.9
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.513,
+   "samples": 2,
+   "votes": {
+    "我": 1.2,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.46
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.37
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 11.6
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.767,
+   "samples": 2,
+   "votes": {
+    "我": 3.84,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.72,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E064",
+  "seg": "40-100s",
+  "t": 82.3,
+  "tile": "红中",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   927.8,
+   354.2,
+   1038.4,
+   403.7
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.51
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.515,
+   "samples": 2,
+   "votes": {
+    "我": 1.22,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.395,
+   "samples": 7,
+   "votes": {
+    "对家": 1.22,
+    "我": 1.16,
+    "下家": 0.7
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.487,
+   "samples": 2,
+   "votes": {
+    "我": 1.0,
+    "下家": 2.26
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.472,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E066",
+  "seg": "40-100s",
+  "t": 83.2,
+  "tile": "9万",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   794.0,
+   350.6,
+   924.5,
+   406.6
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.67
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.495,
+   "samples": 2,
+   "votes": {
+    "我": 1.03,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.768,
+   "samples": 7,
+   "votes": {
+    "我": 2.31,
+    "下家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.763,
+   "samples": 2,
+   "votes": {
+    "下家": 1.7,
+    "我": 7.68
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.715,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E069",
+  "seg": "40-100s",
+  "t": 83.2,
+  "tile": "白板",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1187.7,
+   422.1,
+   1239.0,
+   449.9
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.67
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.495,
+   "samples": 2,
+   "votes": {
+    "我": 1.03,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.78,
+   "samples": 7,
+   "votes": {
+    "我": 2.48,
+    "下家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.767,
+   "samples": 2,
+   "votes": {
+    "上家": 0.85,
+    "我": 7.68,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.72,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E071",
+  "seg": "40-100s",
+  "t": 85.9,
+  "tile": "1条",
+  "true_player": "我",
+  "quality": "good",
+  "box": [
+   1050.1,
+   353.1,
+   1166.6,
+   392.9
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.74
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.501,
+   "samples": 2,
+   "votes": {
+    "上家": 1.08,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.552,
+   "samples": 7,
+   "votes": {
+    "下家": 1.77,
+    "上家": 1.08,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 82.1
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.682,
+   "samples": 2,
+   "votes": {
+    "上家": 0.85,
+    "我": 6.24,
+    "下家": 3.58
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.613,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E073",
+  "seg": "40-100s",
+  "t": 87.7,
+  "tile": "9万",
+  "true_player": "上家",
+  "quality": "fair",
+  "box": [
+   1157.0,
+   395.2,
+   1232.2,
+   435.4
+  ],
+  "v2_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.46
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.48
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.52,
+   "samples": 7,
+   "votes": {
+    "下家": 1.56,
+    "上家": 1.09,
+    "对家": 0.35
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.388,
+   "samples": 2,
+   "votes": {
+    "我": 3.12,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.388,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E075",
+  "seg": "40-100s",
+  "t": 88.6,
+  "tile": "发财",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1068.4,
+   305.7,
+   1176.6,
+   363.6
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.506,
+   "samples": 2,
+   "votes": {
+    "我": 1.13,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.511,
+   "samples": 2,
+   "votes": {
+    "我": 1.18,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.415,
+   "samples": 7,
+   "votes": {
+    "上家": 1.28,
+    "我": 1.11,
+    "对家": 0.35,
+    "下家": 0.35
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.494,
+   "samples": 2,
+   "votes": {
+    "下家": 2.14
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.476,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E078",
+  "seg": "40-100s",
+  "t": 92.2,
+  "tile": "3筒",
+  "true_player": "上家",
+  "quality": "fair",
+  "box": [
+   1086.6,
+   341.4,
+   1202.7,
+   391.0
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.511,
+   "samples": 2,
+   "votes": {
+    "上家": 1.18,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.56
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.623,
+   "samples": 7,
+   "votes": {
+    "对家": 2.04,
+    "上家": 1.23
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.43,
+   "samples": 2,
+   "votes": {
+    "上家": 2.32,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.43,
+   "agree": false,
+   "single": "B",
+   "win": "B",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E080",
+  "seg": "40-100s",
+  "t": 93.1,
+  "tile": "1条",
+  "true_player": "上家",
+  "quality": "fair",
+  "box": [
+   934.7,
+   346.0,
+   1055.6,
+   401.0
+  ],
+  "v2_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.6
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.5,
+   "samples": 2,
+   "votes": {
+    "上家": 1.07,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "对家": 3.1
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.424,
+   "samples": 2,
+   "votes": {
+    "对家": 1.55,
+    "上家": 2.22
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.424,
+   "agree": false,
+   "single": "A",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E082",
+  "seg": "40-100s",
+  "t": 93.1,
+  "tile": "3筒",
+  "true_player": "上家",
+  "quality": "fair",
+  "box": [
+   1010.4,
+   330.4,
+   1122.9,
+   371.2
+  ],
+  "v2_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.6
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.5,
+   "samples": 2,
+   "votes": {
+    "上家": 1.07,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "对家": 3.1
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.424,
+   "samples": 2,
+   "votes": {
+    "对家": 1.55,
+    "上家": 2.22
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.424,
+   "agree": false,
+   "single": "A",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E084",
+  "seg": "40-100s",
+  "t": 94.9,
+  "tile": "1条",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   933.4,
+   345.3,
+   1056.1,
+   404.9
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.511,
+   "samples": 2,
+   "votes": {
+    "上家": 1.17,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.624,
+   "samples": 7,
+   "votes": {
+    "对家": 2.01,
+    "上家": 1.21
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.74,
+   "samples": 2,
+   "votes": {
+    "对家": 2.32
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.68,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E087",
+  "seg": "40-100s",
+  "t": 95.8,
+  "tile": "2万",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   774.8,
+   382.0,
+   858.4,
+   440.9
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.527,
+   "samples": 2,
+   "votes": {
+    "上家": 1.35,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.509,
+   "samples": 2,
+   "votes": {
+    "上家": 1.16,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.785,
+   "samples": 7,
+   "votes": {
+    "上家": 2.55,
+    "对家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "对家": 36.1
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.692,
+   "samples": 2,
+   "votes": {
+    "上家": 2.88,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.622,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E089",
+  "seg": "40-100s",
+  "t": 95.8,
+  "tile": "9万",
+  "true_player": "上家",
+  "quality": "good",
+  "box": [
+   804.4,
+   287.1,
+   872.4,
+   317.4
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.527,
+   "samples": 2,
+   "votes": {
+    "上家": 1.35,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.509,
+   "samples": 2,
+   "votes": {
+    "上家": 1.16,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.785,
+   "samples": 7,
+   "votes": {
+    "上家": 2.55,
+    "对家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.752,
+   "samples": 2,
+   "votes": {
+    "上家": 14.3,
+    "对家": 43.4
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.692,
+   "samples": 2,
+   "votes": {
+    "上家": 2.88,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.622,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E091",
+  "seg": "40-100s",
+  "t": 95.8,
+  "tile": "发财",
+  "true_player": "上家",
+  "quality": "good",
+  "box": [
+   857.6,
+   285.5,
+   918.5,
+   317.6
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.527,
+   "samples": 2,
+   "votes": {
+    "上家": 1.35,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.509,
+   "samples": 2,
+   "votes": {
+    "上家": 1.16,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.785,
+   "samples": 7,
+   "votes": {
+    "上家": 2.55,
+    "对家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.759,
+   "samples": 2,
+   "votes": {
+    "上家": 12.3,
+    "对家": 38.8
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.692,
+   "samples": 2,
+   "votes": {
+    "上家": 2.88,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.622,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E093",
+  "seg": "40-100s",
+  "t": 96.7,
+  "tile": "3筒",
+  "true_player": "上家",
+  "quality": "fair",
+  "box": [
+   1009.2,
+   329.8,
+   1122.5,
+   372.4
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.75
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.512,
+   "samples": 2,
+   "votes": {
+    "上家": 1.19,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.794,
+   "samples": 7,
+   "votes": {
+    "上家": 2.69,
+    "对家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.63,
+   "samples": 2,
+   "votes": {
+    "上家": 5.3,
+    "对家": 3.1
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.381,
+   "samples": 2,
+   "votes": {
+    "上家": 1.9,
+    "对家": 1.49
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.381,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E096",
+  "seg": "40-100s",
+  "t": 98.5,
+  "tile": "9万",
+  "true_player": "上家",
+  "quality": "good",
+  "box": [
+   832.9,
+   324.1,
+   946.7,
+   380.3
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.532,
+   "samples": 2,
+   "votes": {
+    "上家": 1.42,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.39
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.453,
+   "samples": 7,
+   "votes": {
+    "上家": 1.38,
+    "下家": 1.43,
+    "对家": 0.35
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.57,
+   "samples": 2,
+   "votes": {
+    "上家": 5.4,
+    "对家": 4.1
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.406,
+   "samples": 2,
+   "votes": {
+    "上家": 2.88,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.406,
+   "agree": false,
+   "single": "A",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E098",
+  "seg": "40-100s",
+  "t": 98.5,
+  "tile": "3筒",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1010.2,
+   329.3,
+   1122.8,
+   371.8
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.44
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.69
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.667,
+   "samples": 7,
+   "votes": {
+    "上家": 1.28,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.383,
+   "samples": 2,
+   "votes": {
+    "上家": 2.88,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.383,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E100",
+  "seg": "40-100s",
+  "t": 99.4,
+  "tile": "红中",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   803.7,
+   356.5,
+   939.1,
+   413.5
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.536,
+   "samples": 2,
+   "votes": {
+    "我": 1.47,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.54
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.58,
+   "samples": 7,
+   "votes": {
+    "我": 1.37,
+    "下家": 1.88
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.785,
+   "samples": 2,
+   "votes": {
+    "上家": 1.0,
+    "下家": 0.98,
+    "我": 3.84
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.747,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E000",
+  "seg": "280-320s",
+  "t": 282.7,
+  "tile": "1万",
+  "true_player": "我",
+  "quality": "good",
+  "box": [
+   662.2,
+   361.6,
+   845.5,
+   490.4
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.517,
+   "samples": 2,
+   "votes": {
+    "下家": 1.24,
+    "我": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.631,
+   "samples": 7,
+   "votes": {
+    "对家": 1.01,
+    "上家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "上家": 37.7
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.541,
+   "samples": 2,
+   "votes": {
+    "我": 10.1,
+    "上家": 8.5
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.835,
+   "samples": 2,
+   "votes": {
+    "上家": 5.3
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.83,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E001",
+  "seg": "280-320s",
+  "t": 282.7,
+  "tile": "9万",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   923.7,
+   332.2,
+   1040.3,
+   386.7
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.83
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "上家": 1.49
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.711,
+   "samples": 2,
+   "votes": {
+    "下家": 6.1,
+    "上家": 14.9
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.648,
+   "samples": 2,
+   "votes": {
+    "对家": 0.85,
+    "我": 4.8
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.578,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E002",
+  "seg": "280-320s",
+  "t": 283.6,
+  "tile": "红中",
+  "true_player": "上家",
+  "quality": "fair",
+  "box": [
+   674.0,
+   323.8,
+   810.9,
+   392.3
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.515,
+   "samples": 2,
+   "votes": {
+    "我": 1.22,
+    "上家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.49
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.546,
+   "samples": 7,
+   "votes": {
+    "我": 1.41,
+    "上家": 1.7
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.835,
+   "samples": 2,
+   "votes": {
+    "上家": 3.58
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.83,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E004",
+  "seg": "280-320s",
+  "t": 285.4,
+  "tile": "红中",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   730.3,
+   299.6,
+   831.2,
+   371.8
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.54
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.69
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 34.4
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.779,
+   "samples": 2,
+   "votes": {
+    "我": 3.12,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.738,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E005",
+  "seg": "280-320s",
+  "t": 287.2,
+  "tile": "9万",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   938.1,
+   334.3,
+   1049.0,
+   382.2
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.514,
+   "samples": 2,
+   "votes": {
+    "我": 1.2,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.512,
+   "samples": 2,
+   "votes": {
+    "我": 1.19,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "下家": 3.12
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.438,
+   "samples": 2,
+   "votes": {
+    "我": 1.0,
+    "下家": 3.58
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.438,
+   "agree": false,
+   "single": "B",
+   "win": "B",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E006",
+  "seg": "280-320s",
+  "t": 289.9,
+  "tile": "西风",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   1033.5,
+   407.9,
+   1119.3,
+   431.1
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.8
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.764,
+   "samples": 7,
+   "votes": {
+    "我": 2.26,
+    "下家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.567,
+   "samples": 2,
+   "votes": {
+    "上家": 5.8,
+    "下家": 7.6
+   },
+   "ambiguous": true
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.842,
+   "samples": 2,
+   "votes": {
+    "我": 5.31,
+    "上家": 1.91
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.844,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E007",
+  "seg": "280-320s",
+  "t": 289.9,
+  "tile": "北风",
+  "true_player": "下家",
+  "quality": "good",
+  "box": [
+   1216.7,
+   302.7,
+   1299.5,
+   338.2
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.77
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.56
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.764,
+   "samples": 7,
+   "votes": {
+    "我": 2.26,
+    "下家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.542,
+   "samples": 2,
+   "votes": {
+    "上家": 6.9,
+    "我": 5.8
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.69,
+   "samples": 2,
+   "votes": {
+    "下家": 1.0,
+    "上家": 2.0,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.62,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E008",
+  "seg": "280-320s",
+  "t": 291.7,
+  "tile": "东风",
+  "true_player": "对家",
+  "quality": "fair",
+  "box": [
+   886.5,
+   288.0,
+   989.0,
+   323.4
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.532,
+   "samples": 2,
+   "votes": {
+    "我": 1.41,
+    "上家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.535,
+   "samples": 2,
+   "votes": {
+    "我": 1.46,
+    "上家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.47,
+   "samples": 7,
+   "votes": {
+    "我": 1.42,
+    "对家": 1.57,
+    "上家": 0.35
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.51,
+   "samples": 2,
+   "votes": {
+    "我": 1.0,
+    "上家": 6.46
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.485,
+   "agree": false,
+   "single": "B",
+   "win": "B",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E009",
+  "seg": "280-320s",
+  "t": 292.6,
+  "tile": "6万",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1042.1,
+   350.6,
+   1158.2,
+   386.3
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.38
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.65
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.688,
+   "samples": 7,
+   "votes": {
+    "上家": 1.49,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.61,
+   "samples": 2,
+   "votes": {
+    "上家": 6.1,
+    "对家": 9.5
+   },
+   "ambiguous": true
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.627,
+   "samples": 1,
+   "votes": {
+    "上家": 2.88,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.557,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E011",
+  "seg": "280-320s",
+  "t": 295.3,
+  "tile": "红中",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   875.5,
+   349.4,
+   983.5,
+   386.5
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.83
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.51
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.431,
+   "samples": 7,
+   "votes": {
+    "对家": 1.47,
+    "我": 1.25,
+    "下家": 0.7
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.656,
+   "samples": 2,
+   "votes": {
+    "上家": 3.7,
+    "下家": 7.1
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 1,
+   "votes": {},
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.0,
+   "agree": false
+  }
+ },
+ {
+  "eid": "E012",
+  "seg": "280-320s",
+  "t": 296.2,
+  "tile": "东风",
+  "true_player": "我",
+  "quality": "good",
+  "box": [
+   1051.6,
+   389.3,
+   1162.5,
+   433.4
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.52,
+   "samples": 2,
+   "votes": {
+    "我": 1.27,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.68
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.69
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 96.3
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.33,
+   "samples": 1,
+   "votes": {
+    "我": 3.84,
+    "对家": 1.32,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.33,
+   "agree": false,
+   "single": "A",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E013",
+  "seg": "280-320s",
+  "t": 298.0,
+  "tile": "8条",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   659.7,
+   363.1,
+   853.5,
+   490.0
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.79
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.81
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.72
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.556,
+   "samples": 2,
+   "votes": {
+    "下家": 5.8,
+    "上家": 7.2
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.642,
+   "samples": 2,
+   "votes": {
+    "我": 3.84,
+    "上家": 2.26
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.573,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E014",
+  "seg": "280-320s",
+  "t": 299.8,
+  "tile": "西风",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   897.3,
+   325.2,
+   1012.1,
+   359.4
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.531,
+   "samples": 2,
+   "votes": {
+    "下家": 1.41,
+    "我": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.43
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.484,
+   "samples": 7,
+   "votes": {
+    "上家": 1.34,
+    "下家": 1.58,
+    "我": 0.35
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "我": 33.5
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.76,
+   "samples": 1,
+   "votes": {
+    "我": 4.54
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.71,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E015",
+  "seg": "280-320s",
+  "t": 299.8,
+  "tile": "东风",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   903.0,
+   302.6,
+   1014.8,
+   335.0
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.531,
+   "samples": 2,
+   "votes": {
+    "下家": 1.41,
+    "我": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.43
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.484,
+   "samples": 7,
+   "votes": {
+    "上家": 1.34,
+    "下家": 1.58,
+    "我": 0.35
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "我": 31.9
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.76,
+   "samples": 1,
+   "votes": {
+    "我": 4.54
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.71,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E016",
+  "seg": "280-320s",
+  "t": 300.7,
+  "tile": "东风",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   1102.3,
+   393.5,
+   1194.8,
+   428.6
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.502,
+   "samples": 2,
+   "votes": {
+    "我": 1.09,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.78,
+   "samples": 7,
+   "votes": {
+    "我": 2.48,
+    "下家": 0.7
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.726,
+   "samples": 1,
+   "votes": {
+    "我": 3.12,
+    "对家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.659,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E018",
+  "seg": "280-320s",
+  "t": 304.3,
+  "tile": "9万",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   631.3,
+   313.7,
+   753.9,
+   361.7
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.61
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.4
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.539,
+   "samples": 7,
+   "votes": {
+    "上家": 1.63,
+    "下家": 1.39
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.527,
+   "samples": 2,
+   "votes": {
+    "上家": 6.1,
+    "对家": 6.8
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.398,
+   "samples": 2,
+   "votes": {
+    "上家": 2.09,
+    "对家": 1.48
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.398,
+   "agree": false,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E019",
+  "seg": "280-320s",
+  "t": 304.3,
+  "tile": "东风",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1101.5,
+   393.6,
+   1195.8,
+   428.7
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.524,
+   "samples": 2,
+   "votes": {
+    "我": 1.32,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.67
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.52
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 69.6
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 17.5
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.685,
+   "samples": 1,
+   "votes": {
+    "我": 3.84,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.616,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E020",
+  "seg": "280-320s",
+  "t": 305.2,
+  "tile": "9万",
+  "true_player": "我",
+  "quality": "good",
+  "box": [
+   728.3,
+   317.7,
+   845.1,
+   361.0
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.85
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "下家": 3.48
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 40.4
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.719,
+   "samples": 2,
+   "votes": {
+    "对家": 0.85,
+    "我": 3.12,
+    "下家": 0.96
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.649,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E021",
+  "seg": "280-320s",
+  "t": 306.1,
+  "tile": "8万",
+  "true_player": "我",
+  "quality": "good",
+  "box": [
+   631.7,
+   327.6,
+   753.6,
+   363.8
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.42
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.63
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "下家": 2.98
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 5.8,
+    "对家": 3.0
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 1,
+   "votes": {},
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.0,
+   "agree": false
+  }
+ },
+ {
+  "eid": "E022",
+  "seg": "280-320s",
+  "t": 307.0,
+  "tile": "4筒",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   890.5,
+   303.7,
+   1056.2,
+   369.2
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.528,
+   "samples": 2,
+   "votes": {
+    "我": 1.37,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.514,
+   "samples": 2,
+   "votes": {
+    "我": 1.21,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.662,
+   "samples": 7,
+   "votes": {
+    "我": 1.23,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 22.1
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.681,
+   "samples": 2,
+   "votes": {
+    "我": 4.84,
+    "下家": 2.14
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.611,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E023",
+  "seg": "280-320s",
+  "t": 308.8,
+  "tile": "9条",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   833.1,
+   347.3,
+   925.9,
+   391.6
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.515,
+   "samples": 2,
+   "votes": {
+    "我": 1.21,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.514,
+   "samples": 2,
+   "votes": {
+    "我": 1.21,
+    "下家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "下家": 3.0
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.804,
+   "samples": 2,
+   "votes": {
+    "我": 3.12,
+    "下家": 2.39
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.777,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E025",
+  "seg": "280-320s",
+  "t": 310.6,
+  "tile": "9万",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   888.0,
+   289.4,
+   997.6,
+   316.4
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.537,
+   "samples": 2,
+   "votes": {
+    "下家": 1.49,
+    "对家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "对家",
+   "side": "top",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "对家": 1.55
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.538,
+   "samples": 7,
+   "votes": {
+    "下家": 1.57,
+    "对家": 1.35
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.539,
+   "samples": 2,
+   "votes": {
+    "下家": 2.8,
+    "上家": 3.3
+   },
+   "ambiguous": true
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.377,
+   "samples": 2,
+   "votes": {
+    "上家": 1.97,
+    "对家": 0.96
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.377,
+   "agree": false,
+   "single": "B",
+   "win": "B",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E026",
+  "seg": "280-320s",
+  "t": 314.2,
+  "tile": "8筒",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   735.2,
+   273.1,
+   828.3,
+   315.1
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.506,
+   "samples": 2,
+   "votes": {
+    "我": 1.13,
+    "上家": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "上家": 1.47
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "上家": 1.37
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.816,
+   "samples": 2,
+   "votes": {
+    "我": 0.85,
+    "上家": 4.55,
+    "对家": 0.35
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.794,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E027",
+  "seg": "280-320s",
+  "t": 316.0,
+  "tile": "2万",
+  "true_player": "我",
+  "quality": "good",
+  "box": [
+   700.7,
+   317.8,
+   782.1,
+   360.6
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.85
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "下家": 3.3
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 47.5
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.702,
+   "samples": 2,
+   "votes": {
+    "我": 3.12,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.632,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E028",
+  "seg": "280-320s",
+  "t": 316.0,
+  "tile": "2万",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   786.0,
+   307.7,
+   856.5,
+   344.1
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.85
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "下家": 3.3
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 55.1
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.702,
+   "samples": 2,
+   "votes": {
+    "我": 3.12,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.632,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E029",
+  "seg": "280-320s",
+  "t": 316.0,
+  "tile": "西风",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   815.5,
+   286.6,
+   863.5,
+   313.7
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.85
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "下家": 3.3
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "下家": 55.4
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.702,
+   "samples": 2,
+   "votes": {
+    "我": 3.12,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.632,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E030",
+  "seg": "280-320s",
+  "t": 316.0,
+  "tile": "5万",
+  "true_player": "我",
+  "quality": "fair",
+  "box": [
+   952.1,
+   294.8,
+   1060.2,
+   368.7
+  ],
+  "v2_A": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.85
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 1.0,
+   "samples": 7,
+   "votes": {
+    "下家": 3.3
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.664,
+   "samples": 2,
+   "votes": {
+    "下家": 27.8,
+    "我": 55.0
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.702,
+   "samples": 2,
+   "votes": {
+    "我": 3.12,
+    "下家": 0.7
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.632,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E032",
+  "seg": "280-320s",
+  "t": 317.8,
+  "tile": "3筒",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   821.2,
+   401.4,
+   943.7,
+   493.5
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "我": 1.42
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.526,
+   "samples": 2,
+   "votes": {
+    "下家": 1.35,
+    "我": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.73
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "我": 70.9
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.853,
+   "samples": 2,
+   "votes": {
+    "我": 4.8
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.865,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E033",
+  "seg": "280-320s",
+  "t": 317.8,
+  "tile": "9筒",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   908.0,
+   401.3,
+   1033.0,
+   490.1
+  ],
+  "v2_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "我": 1.42
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.526,
+   "samples": 2,
+   "votes": {
+    "下家": 1.35,
+    "我": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.85,
+   "samples": 7,
+   "votes": {
+    "下家": 1.73
+   },
+   "ambiguous": false
+  },
+  "v1_B": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "我": 75.8
+   },
+   "ambiguous": false
+  },
+  "v1_A": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.853,
+   "samples": 2,
+   "votes": {
+    "我": 4.8
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.865,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ },
+ {
+  "eid": "E034",
+  "seg": "280-320s",
+  "t": 318.7,
+  "tile": "3筒",
+  "true_player": "unknown",
+  "quality": "bad",
+  "box": [
+   1071.8,
+   424.8,
+   1175.3,
+   462.8
+  ],
+  "v2_A": {
+   "player": "上家",
+   "side": "left",
+   "confidence": 0.517,
+   "samples": 2,
+   "votes": {
+    "上家": 1.24,
+    "我": 0.35
+   },
+   "ambiguous": false
+  },
+  "v2_B": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.663,
+   "samples": 2,
+   "votes": {
+    "下家": 1.62
+   },
+   "ambiguous": false
+  },
+  "v2_6": {
+   "player": "下家",
+   "side": "right",
+   "confidence": 0.512,
+   "samples": 7,
+   "votes": {
+    "我": 1.55,
+    "下家": 1.62
+   },
+   "ambiguous": true
+  },
+  "v1_B": {
+   "player": "",
+   "side": "",
+   "confidence": 0.0,
+   "samples": 0,
+   "votes": {}
+  },
+  "v1_A": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 1.0,
+   "samples": 2,
+   "votes": {
+    "我": 107.5
+   },
+   "ambiguous": false
+  },
+  "v21": {
+   "player": "我",
+   "side": "bottom",
+   "confidence": 0.715,
+   "samples": 2,
+   "votes": {
+    "上家": 2.41,
+    "我": 4.79
+   },
+   "ambiguous": false,
+   "calib": true,
+   "raw_conf": 0.645,
+   "agree": true,
+   "single": "",
+   "win": "A",
+   "shape_full": false
+  }
+ }
+]

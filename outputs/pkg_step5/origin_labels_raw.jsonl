@@ -1,0 +1,4 @@
+{"eid":"E035","t":51.7,"tile":"白板","true_player":"下家","hand_visible":true,"quality":"fair","note":"右侧白袖手下家伸手放白板，牌在红框右邻（框略偏到桌面罗盘灯）"}
+{"eid":"E037","t":53.5,"tile":"白板","true_player":"unknown","hand_visible":false,"quality":"bad","note":"红框内白板已在桌面，窗口内无手在框附近放牌（轨迹重建）"}
+{"eid":"E039","t":57.1,"tile":"白板","true_player":"unknown","hand_visible":false,"quality":"bad","note":"白板已在桌面，窗口内仅边缘有手但未接触/放置框附近牌"}
+{"eid":"E042","t":67.0,"tile":"发财","true_player":"下家","hand_visible":true,"quality":"good","note":"右侧白袖手下家从右侧伸入放置白牌到红框附近，手回收清晰"}

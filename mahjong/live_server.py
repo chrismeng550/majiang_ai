@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import math
 import os
 import threading
 import time
@@ -108,6 +109,7 @@ from .table_regions import (
     meld_zone_of_box,
     save_region_lock,
     should_relock,
+    skin_mask,
     warp_region_lock,
 )
 from .video import read_frame_at_time, video_info
@@ -135,6 +137,21 @@ KEYFRAME_DIFF = 8.0      # 桌面 ROI 平均绝对差低于该值视为画面几
 KEYFRAME_ROI = (0.27, 0.20, 0.80, 0.58)   # 与 TABLE_ROI 一致：桌面牌区域
 ORIGIN_CAPTURE_MIN_CONF = 0.60  # 与 TableMemory.origin_min_conf 对齐；0.72 以上才会成为强归属
 ORIGIN_CAPTURE_MIN_SAMPLES = 2
+# Step 5A：播放中出牌追拍 / 手来向 v2 增强（env MAHJONG_PLAY_DENSE / MAHJONG_ORIGIN_V2 一键回退）
+ORIGIN_FRESH_WINDOW = 1.2      # first_t 在此窗口内的轨迹视为“新出牌”，允许算手来向（不被 known 跳过）
+PENDING_ORIGIN_TTL = 2.0       # 追拍算出的 origin 待回填有效期（秒）
+PLAY_DENSE_GAPS = (0.3, 0.6)   # 追拍帧相对本帧的时间偏移（秒）
+PLAY_DENSE_MAX_FRAMES = 2      # 每个出牌事件最多补 2 帧
+PLAY_DENSE_MIN_INTERVAL = 2.0  # 两次追拍的全局最小间隔（秒）
+PLAY_DENSE_MAX_LAG = 1.5       # 结果已落后目标超过该值就不再补帧（不追赶）
+ORIGIN_MIN_AREA_FRAC = 0.0006  # 运动肤色块最小面积占画面比
+ORIGIN_LINK_PX = 48.0          # 跨帧手部位移关联半径（640 宽尺度）
+# Step 5A-R2：v2.1 校准层（env MAHJONG_ORIGIN_CALIB 一键回退）
+ORIGIN_CALIB_TABLE = ((0.0, 0.0), (0.30, 0.30), (0.45, 0.45), (0.55, 0.62),
+                      (0.65, 0.72), (0.80, 0.82), (1.0, 0.92))
+ORIGIN_B_VETO = 0.65           # B 窗口强到该值且与 A 冲突时，整窗判歧义（否决）
+ORIGIN_WINDOW_A = (-0.4, 0.4)  # A 窗口：t±0.4 全帧
+ORIGIN_WINDOW_B = (0.0, 0.65)  # B 窗口：t→t+0.3/0.6 追拍段
 # “回放已保存结果”是按时段混合的：只有当前时间点 ±该窗口内有保存的事件/手牌快照才回放，
 # 其余时段照常实时识别并继续保存；saved_mode 只是用户手动开关（默认关）。
 SAVED_NEAR_TOL = 5.0
@@ -664,11 +681,25 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     quality_weighting = os.environ.get("MAHJONG_QUALITY_WEIGHTING", "1") != "0"
     record.live_turn_recovery = live_recovery
     record.live_tracking = live_tracking
+    # occlude_after=4（仅动态链路）：0.9s 采样下连续漏检 2 帧（1.8s）就移出 rows() 偏激进——
+    # 遮挡/部分遮挡的检测召回只有 83.6%，牌被手挡一下就从桌面行里消失、重现时易被当新牌。
+    # 保留 4 帧（~3.6s）再转 OCCLUDED，配合遮挡重出现重绑（_rebind_occluded）减少身份切换。
+    # Step 5B 接线（调度集成）：副露接棒 override 不被重排清掉 / 单张歧义降级传递（仅强锚点）/
+    # 高置信稳定帧快速解除假碰撞。默认开，MAHJONG_LIVE_MELD_TURN=0、MAHJONG_LIVE_AMBIGUITY_PASS=0、
+    # MAHJONG_LIVE_FLAG_RELEASE_HITS=0 分别一键回退；静态链路（live_tracking=False）全部保持旧语义。
+    def _step5b_flag(name: str) -> bool:
+        return str(os.environ.get(name, "1")).strip().lower() not in ("0", "false", "off", "no", "")
+    _rel_raw = str(os.environ.get("MAHJONG_LIVE_FLAG_RELEASE_HITS", "3")).strip()
+    _release_hits = (int(_rel_raw) if _rel_raw.isdigit() else 3) if live_tracking else 0
     memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
                           meld_zone_lookup=_meld_zone, lock_min_hits=2, fast_weight=0.25,
                           allow_stable_refresh=True, quality_weighting=quality_weighting,
                           live_turn_recovery=live_recovery,
                           turn_recover_streak=2,
+                          occlude_after=4 if live_tracking else 2,
+                          live_meld_turn=live_tracking and _step5b_flag("MAHJONG_LIVE_MELD_TURN"),
+                          live_ambiguity_pass=live_tracking and _step5b_flag("MAHJONG_LIVE_AMBIGUITY_PASS"),
+                          live_flag_release_hits=_release_hits,
                           live_tracking=live_tracking, assoc_margin=0.20 if live_tracking else 0.40)
     record.table_memory = memory
     return memory
@@ -1096,16 +1127,495 @@ def _record_diag_frame(
 
 
 def _origin_hint_usable(origin: Any) -> bool:
-    """手来向证据达到记忆层的最低采信门限；强弱归属仍由 TableMemory 再判定。"""
+    """手来向证据达到记忆层的最低采信门限；强弱归属仍由 TableMemory 再判定。
+
+    校准结果（calib=True）经多窗口投票，允许 1 个样本（旧语义对非校准结果不变：仍要 >=2）。"""
     try:
+        min_samples = 1 if origin.get("calib") else ORIGIN_CAPTURE_MIN_SAMPLES
         return bool(
             origin.get("player")
-            and int(origin.get("samples") or 0) >= ORIGIN_CAPTURE_MIN_SAMPLES
+            and int(origin.get("samples") or 0) >= min_samples
             and float(origin.get("confidence") or 0.0) >= ORIGIN_CAPTURE_MIN_CONF
             and not origin.get("ambiguous")
         )
     except Exception:
         return False
+
+
+# ---------------------------------------------------------------------------
+# Step 5A：手来向 v2（放牌后回收窗口也能判来向）+ 播放中出牌追拍
+# ---------------------------------------------------------------------------
+
+def _env_flag(name: str, default: str = "1") -> bool:
+    return str(os.environ.get(name, default)).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _origin_v2_enabled() -> bool:
+    """动态链路是否启用手来向 v2 增强（默认开；MAHJONG_ORIGIN_V2=0 回退旧 detect_hand_origin）。"""
+    return _env_flag("MAHJONG_ORIGIN_V2")
+
+
+def _play_dense_enabled() -> bool:
+    """播放态是否在出牌瞬间追拍 1~2 帧（默认开；MAHJONG_PLAY_DENSE=0 回退“只在暂停补帧”）。"""
+    return _env_flag("MAHJONG_PLAY_DENSE")
+
+
+def _origin_calib_enabled() -> bool:
+    """是否启用 v2.1 校准层（侧别先验/形状门槛/多窗口投票/conf 映射；默认开，=0 回退 v2 原值）。"""
+    return _env_flag("MAHJONG_ORIGIN_CALIB")
+
+
+def _side_from_origin_vector(dx: float, dy: float, nx: float, ny: float,
+                             short_side: float, min_frac: float = 0.035) -> str:
+    """由手部位移向量判断来向侧别；向量太小退回手位置最靠哪条画面边（中心附近返回 ""）。"""
+    if max(abs(dx), abs(dy)) >= min_frac * max(1.0, float(short_side)):
+        if abs(dx) >= abs(dy):
+            return "right" if dx > 0 else "left"
+        return "top" if dy < 0 else "bottom"
+    dists = {"top": ny, "bottom": 1.0 - ny, "left": nx, "right": 1.0 - nx}
+    s = min(dists, key=dists.get)
+    return "" if dists[s] >= 0.45 else s
+
+
+_ORIGIN_SIDE_TO_PLAYER = {"bottom": "我", "left": "上家", "top": "对家", "right": "下家"}
+
+
+def _origin_moving_skin_blobs(frames: Sequence[tuple[float, Any]],
+                              tile_center: tuple[float, float],
+                              min_area_frac: float) -> list[list[dict[str, Any]]]:
+    """逐帧提取“运动中的肤色块”（相对前一帧变化 >12 的肤色像素），聚成按帧的 blob 列表。
+
+    blob = dict(t,cx,cy,x1,y1,x2,y2,area,dist,edges,nx,ny,w,h)；离落点超过 0.75 对角线的丢弃。
+    """
+    import cv2
+    import numpy as np
+
+    per_frame: list[list[dict[str, Any]]] = []
+    prev_gray = None
+    for tt, img in frames:
+        h, w = img.shape[:2]
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        blobs: list[dict[str, Any]] = []
+        if prev_gray is not None:
+            mask = skin_mask(img)
+            diff = cv2.absdiff(gray, prev_gray)
+            _, mv = cv2.threshold(diff, 12, 255, cv2.THRESH_BINARY)
+            moving = cv2.bitwise_and(mask, mv)
+            moving = cv2.dilate(moving, np.ones((5, 5), np.uint8), iterations=1)
+            cs, _ = cv2.findContours(moving, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            diag = math.hypot(w, h)
+            for c in cs:
+                a = float(cv2.contourArea(c))
+                if a < min_area_frac * w * h:
+                    continue
+                x, y, bw, bh = cv2.boundingRect(c)
+                cx, cy = x + bw / 2.0, y + bh / 2.0
+                dist = math.hypot(cx - tile_center[0], cy - tile_center[1])
+                if dist > 0.75 * diag:
+                    continue
+                edges = []
+                if y + bh >= h - 3:
+                    edges.append("bottom")
+                if x <= 3:
+                    edges.append("left")
+                if y <= 3:
+                    edges.append("top")
+                if x + bw >= w - 3:
+                    edges.append("right")
+                blobs.append({"t": float(tt), "cx": cx, "cy": cy, "x1": x, "y1": y,
+                              "x2": x + bw, "y2": y + bh, "area": a, "dist": dist,
+                              "edges": edges, "nx": cx / max(1.0, float(w)),
+                              "ny": cy / max(1.0, float(h)), "w": bw, "h": bh})
+        per_frame.append(blobs)
+        prev_gray = gray
+    return per_frame
+
+
+def _origin_pick_samples(per_frame: list[list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """每帧选离落点最近的运动肤色块作为“手”样本（多只手时先取最近的那只）。"""
+    samples: list[dict[str, Any]] = []
+    for blobs in per_frame:
+        if not blobs:
+            continue
+        samples.append(min(blobs, key=lambda b: b["dist"]))
+    return samples
+
+
+def _origin_skin_blobs(frames: Sequence[tuple[float, Any]],
+                       tile_center: tuple[float, float],
+                       min_area_frac: float) -> list[list[dict[str, Any]]]:
+    """逐帧提取静态肤色块（不要求运动差分；v2.1 校准窗口的帧里手臂可能全程在场）。
+
+    blob 结构同 _origin_moving_skin_blobs。
+    """
+    import cv2
+
+    per_frame: list[list[dict[str, Any]]] = []
+    for tt, img in frames:
+        h, w = img.shape[:2]
+        mask = skin_mask(img)
+        diag = math.hypot(w, h)
+        cs, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        blobs: list[dict[str, Any]] = []
+        for c in cs:
+            a = float(cv2.contourArea(c))
+            if a < min_area_frac * w * h:
+                continue
+            x, y, bw, bh = cv2.boundingRect(c)
+            cx, cy = x + bw / 2.0, y + bh / 2.0
+            dist = math.hypot(cx - tile_center[0], cy - tile_center[1])
+            if dist > 0.75 * diag:
+                continue
+            edges = []
+            if y + bh >= h - 3:
+                edges.append("bottom")
+            if x <= 3:
+                edges.append("left")
+            if y <= 3:
+                edges.append("top")
+            if x + bw >= w - 3:
+                edges.append("right")
+            blobs.append({"t": float(tt), "cx": cx, "cy": cy, "x1": x, "y1": y,
+                          "x2": x + bw, "y2": y + bh, "area": a, "dist": dist,
+                          "edges": edges, "nx": cx / max(1.0, float(w)),
+                          "ny": cy / max(1.0, float(h)), "w": bw, "h": bh})
+        per_frame.append(blobs)
+    return per_frame
+
+
+def _estimate_origin_enhanced(frames: Sequence[tuple[float, Any]], tile_box: Optional[Sequence[float]],
+                              min_area_frac: float = ORIGIN_MIN_AREA_FRAC) -> dict[str, Any]:
+    """手来向 v2：不要求手“单调接近”牌——放牌后回收窗口（t→t+0.3→t+0.6）也能判来向。
+
+    与 detect_hand_origin 同 schema（player/side/confidence/samples/votes/ambiguous）：
+    1) 逐帧取“运动中的肤色块”，每帧选离落点最近的作为手样本；
+    2) 向量票：离落点最近样本（放置时刻）→更早样本=伸手向量（1.0）、→更晚样本=收手向量（0.85）；
+    3) 手区位置票：最早/最晚样本位置最靠哪条边（各 0.35）；
+    4) confidence = share × sample_q × shape_q（2 样本 3 帧窗口校准到 0.663，可用但非强证据）；
+       第二名票 >= 0.35×总票 → ambiguous，且 conf 打 8 折（低于可用线，交给轮转兜底）。
+    """
+    empty = {"player": "", "side": "", "confidence": 0.0, "samples": 0, "votes": {}, "ambiguous": False}
+    if not frames or tile_box is None or len(frames) < 2:
+        return empty
+    h0, w0 = frames[0][1].shape[:2]
+    tcx = (float(tile_box[0]) + float(tile_box[2])) / 2.0
+    tcy = (float(tile_box[1]) + float(tile_box[3])) / 2.0
+    per_frame = _origin_moving_skin_blobs(frames, (tcx, tcy), min_area_frac)
+    samples = _origin_pick_samples(per_frame)
+    if len(samples) < 2:
+        return empty
+    k = min(range(len(samples)), key=lambda i: samples[i]["dist"])
+    kk = samples[k]
+    votes: dict[str, float] = {}
+
+    def add(side: str, weight: float) -> None:
+        p = _ORIGIN_SIDE_TO_PLAYER.get(side or "")
+        if p and weight > 0:
+            votes[p] = votes.get(p, 0.0) + weight
+
+    if k > 0:
+        s0 = samples[0]
+        add(_side_from_origin_vector(s0["cx"] - kk["cx"], s0["cy"] - kk["cy"],
+                                     s0["nx"], s0["ny"], h0), 1.0)
+    if k < len(samples) - 1:
+        s1 = samples[-1]
+        add(_side_from_origin_vector(s1["cx"] - kk["cx"], s1["cy"] - kk["cy"],
+                                     s1["nx"], s1["ny"], h0), 0.85)
+    for b in (samples[0], samples[-1]):
+        dists = {"top": b["ny"], "bottom": 1.0 - b["ny"], "left": b["nx"], "right": 1.0 - b["nx"]}
+        add(min(dists, key=dists.get), 0.35)
+    if not votes:
+        return {**empty, "samples": len(samples)}
+    total = sum(votes.values())
+    ranked = sorted(votes.items(), key=lambda kv: -kv[1])
+    player, top = ranked[0]
+    second = ranked[1][1] if len(ranked) > 1 else 0.0
+    share = top / total
+    ambiguous = second >= 0.35 * total
+    sample_q = min(1.0, 0.78 + 0.22 * (len(samples) - 2))
+    shape_q = 1.0 if 0 < k < len(samples) - 1 else 0.85
+    conf = share * sample_q * shape_q
+    if ambiguous:
+        conf *= 0.8
+    side = (min(kk["edges"], key=lambda s: ("bottom", "left", "top", "right").index(s))
+            if kk["edges"]
+            else min({"top": kk["ny"], "bottom": 1.0 - kk["ny"], "left": kk["nx"],
+                      "right": 1.0 - kk["nx"]}, key=lambda s: {"top": kk["ny"], "bottom": 1.0 - kk["ny"],
+                                                               "left": kk["nx"], "right": 1.0 - kk["nx"]}[s]))
+    return {"player": player, "side": side, "confidence": round(conf, 3),
+            "samples": len(samples), "votes": {p: round(v, 2) for p, v in votes.items()},
+            "ambiguous": ambiguous}
+
+
+def _is_new_discard_row(row: Any, t: float) -> bool:
+    """本帧新出现在桌面的出牌轨迹（非副露/未被拿走/非副露带）：追拍与 origin 回填的候选。"""
+    try:
+        if not isinstance(row, dict) or row.get("meld") or row.get("claimed"):
+            return False
+        if str(row.get("zone_source") or "") == "meld_zone":
+            return False
+        return abs(float(row.get("first_t") or -1e9) - float(t)) <= 0.06
+    except (TypeError, ValueError):
+        return False
+
+
+def _has_new_discard_track(res: Any, t: float) -> bool:
+    """本帧结果里是否有“刚出现的新出牌轨迹”（追拍触发条件，与 _is_new_discard_row 同判定）。"""
+    try:
+        return any(_is_new_discard_row(r, t) for r in ((res or {}).get("table_tracks") or []))
+    except Exception:
+        return False
+
+
+def _dense_frames_tail(frames: Any) -> list:
+    """取末尾“连续相邻间隔 <=0.45s”的密帧段（播放 ~1s 间隔中夹的追拍帧窗口）。"""
+    items = list(frames or [])
+    if len(items) < 2:
+        return items
+    tail = [items[-1]]
+    for i in range(len(items) - 2, -1, -1):
+        if float(items[i + 1][0]) - float(items[i][0]) <= 0.45:
+            tail.insert(0, items[i])
+        else:
+            break
+    return tail
+
+
+def _pop_pending_origin(pending: list, box: Optional[Sequence[float]], t: float) -> Optional[dict]:
+    """从追拍算好的待回填 origin 里按“时间 TTL + 框中心距离”取出最匹配的一条（取出即移除）。"""
+    if not pending or not box:
+        return None
+    try:
+        cx = (float(box[0]) + float(box[2])) / 2.0
+        cy = (float(box[1]) + float(box[3])) / 2.0
+        half = max(1.0, float(box[2]) - float(box[0])) * 0.6
+    except (TypeError, ValueError):
+        return None
+    best, best_d = None, None
+    for i, p in enumerate(pending):
+        try:
+            if float(t) - float(p.get("t") or 0.0) > PENDING_ORIGIN_TTL:
+                continue
+            pcx = (float(p["box"][0]) + float(p["box"][2])) / 2.0
+            pcy = (float(p["box"][1]) + float(p["box"][3])) / 2.0
+        except (KeyError, TypeError, ValueError):
+            continue
+        d = math.hypot(pcx - cx, pcy - cy)
+        if d <= half and (best_d is None or d < best_d):
+            best, best_d = i, d
+    if best is None:
+        return None
+    return pending.pop(best)
+
+
+# ---------------------------------------------------------------------------
+# Step 5A-R2：v2.1 校准层（侧别先验归一 / 形状门槛 / 多窗口投票 / conf 校准映射）
+# ---------------------------------------------------------------------------
+
+def _origin_calib_conf(raw: float) -> float:
+    """raw 证据分 → 校准 conf（分箱线性插值，使 conf>=0.72 箱真实精度 >=80%）。"""
+    x = max(0.0, min(1.0, float(raw)))
+    for (x0, y0), (x1, y1) in zip(ORIGIN_CALIB_TABLE, ORIGIN_CALIB_TABLE[1:]):
+        if x <= x1:
+            return round(y0 + (y1 - y0) * (x - x0) / (x1 - x0), 3)
+    return ORIGIN_CALIB_TABLE[-1][1]
+
+
+def _origin_window_frames(frames: Any, t: float, lo: float, hi: float) -> list:
+    """取 [t+lo, t+hi] 窗口内的帧（含边界），按时间升序。"""
+    _eps = 1e-6
+    try:
+        got = [x for x in (frames or []) if lo - _eps <= float(x[0]) - float(t) <= hi + _eps]
+    except (TypeError, ValueError):
+        return []
+    return sorted(got, key=lambda x: float(x[0]))
+
+
+def _origin_blob_side_prior(b: dict) -> dict[str, float]:
+    """运动肤色块的几何侧别先验（第一视角：底=我、左=上家、顶=对家、右=下家）。
+
+    针对 v2 可用样本“偏下家/右侧”的系统性偏置做归一：
+    - 贴底大臂（>=2 万像素）→ 我 3.2（近景本人大臂）；
+    - 贴底小臂 → 右下玩家手臂为主（right 0.8 > bottom 0.6）；
+    - 同时贴底+顶（横跨画面的近景手臂）或 贴顶+右且巨大（从右下伸到上方的长臂）→ 我 2.6；
+    - 贴顶长条（宽高比 >=1.5 且偏左）→ 上家横伸手臂；贴顶短条 → 对家；
+    - 未贴边 → 按中心最靠的边给 0.5 弱票。
+    """
+    w: dict[str, float] = {}
+    e = set(b.get("edges") or [])
+    try:
+        area = float(b.get("area") or 0.0)
+        bw = max(1.0, float(b.get("w") or 1.0))
+        bh = max(1.0, float(b.get("h") or 1.0))
+        nx = float(b.get("nx") if b.get("nx") is not None else 0.5)
+        ny = float(b.get("ny") if b.get("ny") is not None else 0.5)
+    except (TypeError, ValueError):
+        return w
+    ar = bw / bh
+    if {"bottom", "top"} <= e:
+        return {"bottom": 2.6}
+    if "top" in e and "right" in e and area >= 20000.0:
+        return {"bottom": 2.6}
+    if "bottom" in e:
+        if area >= 20000.0:
+            w["bottom"] = 3.2
+        else:
+            w["right"] = 0.8
+            w["bottom"] = 0.6
+    if "left" in e:
+        w["left"] = w.get("left", 0.0) + 1.3
+    if "top" in e:
+        if "left" in e or (ar >= 1.5 and nx < 0.75):
+            w["left"] = w.get("left", 0.0) + 1.1
+        else:
+            w["top"] = w.get("top", 0.0) + 1.1
+    if "right" in e and "bottom" not in e:
+        w["right"] = w.get("right", 0.0) + 1.2
+    if not e:
+        dists = {"top": ny, "bottom": 1.0 - ny, "left": nx, "right": 1.0 - nx}
+        s = min(dists, key=dists.get)
+        w[s] = w.get(s, 0.0) + 0.5
+    return w
+
+
+def _origin_predict_window(frames: Sequence[tuple[float, Any]], tile_box: Optional[Sequence[float]],
+                           min_area_frac: float = ORIGIN_MIN_AREA_FRAC) -> dict[str, Any]:
+    """v2.1 单窗口估计：几何先验票（blob_side_prior×面积权重）+ 向量票 + 位置票。
+
+    返回 player/side/raw/samples/share/votes/ambiguous/shape_full；
+    raw = share × shape(0<k<n-1 完整接近-回收形状 1.0 否则 0.8) × sample_q(>=2 样本 1.0 否则 0.7)。
+    """
+    empty = {"player": "", "side": "", "raw": 0.0, "share": 0.0, "samples": 0,
+             "votes": {}, "ambiguous": True, "shape_full": False}
+    if not frames or tile_box is None or len(frames) < 2:
+        return empty
+    h0, w0 = frames[0][1].shape[:2]
+    tcx = (float(tile_box[0]) + float(tile_box[2])) / 2.0
+    tcy = (float(tile_box[1]) + float(tile_box[3])) / 2.0
+    per_frame = _origin_skin_blobs(frames, (tcx, tcy), min_area_frac)
+    # 跨帧把 blob 聚成手部轨迹（位移 <=48px 关联），每条轨迹独立投票前先选“放牌手”轨迹
+    tracks: list[list[dict]] = []
+    active: list[list[dict]] = []
+    for blobs in per_frame:
+        used = set()
+        new_active: list[list[dict]] = []
+        for tr in active:
+            last = tr[-1]
+            best, bd = None, ORIGIN_LINK_PX
+            for i, b in enumerate(blobs):
+                if i in used:
+                    continue
+                d = math.hypot(b["cx"] - last["cx"], b["cy"] - last["cy"])
+                if d < bd:
+                    best, bd = i, d
+            if best is not None:
+                used.add(best)
+                tr.append(dict(blobs[best]))
+                new_active.append(tr)
+            else:
+                tracks.append(tr)
+        for i, b in enumerate(blobs):
+            if i in used:
+                continue
+            new_active.append([dict(b)])
+        active = new_active
+    tracks.extend(active)
+    cands = []
+    for tr in tracks:
+        if not tr:
+            continue
+        k = min(range(len(tr)), key=lambda i: tr[i]["dist"])
+        amax = max(b["area"] for b in tr)
+        score = (amax ** 0.5) / (20.0 + tr[k]["dist"]) * (0.6 + 0.4 * min(1.0, len(tr) / 3.0))
+        cands.append((score, tr, k))
+    if not cands:
+        return empty
+    cands.sort(key=lambda x: -x[0])
+    _score, tr, k = cands[0]
+    votes: dict[str, float] = {}
+
+    def add(side: str, weight: float) -> None:
+        p = _ORIGIN_SIDE_TO_PLAYER.get(side or "")
+        if p and weight > 0:
+            votes[p] = votes.get(p, 0.0) + weight
+
+    kk = tr[k]
+    if k > 0:
+        s0 = tr[0]
+        add(_side_from_origin_vector(s0["cx"] - kk["cx"], s0["cy"] - kk["cy"],
+                                     s0["nx"], s0["ny"], h0), 1.0)
+    if k < len(tr) - 1:
+        s1 = tr[-1]
+        add(_side_from_origin_vector(s1["cx"] - kk["cx"], s1["cy"] - kk["cy"],
+                                     s1["nx"], s1["ny"], h0), 0.85)
+    for b in tr:
+        wt = min(1.2, 0.5 + b["area"] / 20000.0)
+        for side, sw in _origin_blob_side_prior(b).items():
+            add(side, sw * wt)
+    for b in (tr[0], tr[-1]):
+        dists = {"top": b["ny"], "bottom": 1.0 - b["ny"], "left": b["nx"], "right": 1.0 - b["nx"]}
+        add(min(dists, key=dists.get), 0.35)
+    if not votes:
+        return {**empty, "samples": len(tr)}
+    total = sum(votes.values())
+    ranked = sorted(votes.items(), key=lambda kv: -kv[1])
+    player, top = ranked[0]
+    second = ranked[1][1] if len(ranked) > 1 else 0.0
+    share = top / total
+    ambiguous = second >= 0.35 * total
+    shape_full = len(tr) >= 2 and 0 < k < len(tr) - 1
+    sample_q = 1.0 if len(tr) >= 2 else 0.7
+    raw = round(share * (1.0 if shape_full else 0.8) * sample_q, 3)
+    side = (min(kk["edges"], key=lambda s: ("bottom", "left", "top", "right").index(s))
+            if kk.get("edges") else "")
+    return {"player": player, "side": side, "raw": raw, "share": round(share, 3),
+            "samples": len(tr), "votes": {p: round(v, 2) for p, v in votes.items()},
+            "ambiguous": ambiguous, "shape_full": shape_full}
+
+
+def _estimate_origin_calibrated(frames_a: Sequence[tuple[float, Any]],
+                                frames_b: Sequence[tuple[float, Any]],
+                                tile_box: Optional[Sequence[float]]) -> dict[str, Any]:
+    """v2.1 多窗口投票 + conf 校准：A=t±0.4 全帧窗口为主，B=t→t+0.3/0.6 追拍窗口确认/否决。
+
+    - 两窗口一致：raw=0.5*(rA+rB)+0.15（升）；
+    - 冲突且 B 强（>=0.65）：整窗 ambiguous（否决，不给玩家）；
+    - 冲突且 B 弱：取 A，raw 打 0.85 折；
+    - 单窗口可用：A 折 0.9、B 折 0.7（A 窗口证据更完整）；
+    - 最终 confidence = _origin_calib_conf(raw)。
+    """
+    empty = {"player": "", "side": "", "confidence": 0.0, "samples": 0, "votes": {},
+             "ambiguous": False, "calib": True, "raw_conf": 0.0}
+    if tile_box is None:
+        return empty
+    pA = _origin_predict_window(frames_a, tile_box) if frames_a else {"player": "", "raw": 0.0, "ambiguous": True}
+    pB = _origin_predict_window(frames_b, tile_box) if frames_b else {"player": "", "raw": 0.0, "ambiguous": True}
+    rA = float(pA.get("raw") or 0.0)
+    rB = float(pB.get("raw") or 0.0)
+    uA = bool(pA.get("player")) and not pA.get("ambiguous") and rA >= 0.45
+    uB = bool(pB.get("player")) and not pB.get("ambiguous") and rB >= 0.45
+    if uA and uB and pA["player"] == pB["player"]:
+        raw, player, amb, agree, single = min(1.0, 0.5 * (rA + rB) + 0.15), pA["player"], False, True, None
+    elif uA and uB:
+        if rB >= ORIGIN_B_VETO:
+            raw, player, amb, agree, single = round(0.55 * max(rA, rB), 3), "", True, False, None
+        else:
+            raw, player, amb, agree, single = round(rA * 0.85, 3), pA["player"], False, False, None
+    elif uA:
+        raw, player, amb, agree, single = round(rA * 0.9, 3), pA["player"], False, False, "A"
+    elif uB:
+        raw, player, amb, agree, single = round(rB * 0.7, 3), pB["player"], False, False, "B"
+    else:
+        return empty
+    src = pA if (uA and (not uB or pA["player"] == pB["player"] or single is None)) else pB
+    if uA and uB and pA["player"] != pB["player"]:
+        src = pA
+    samples = int((src or {}).get("samples") or 0)
+    return {"player": player, "side": str((src or {}).get("side") or ""),
+            "confidence": _origin_calib_conf(raw), "samples": samples,
+            "votes": dict((src or {}).get("votes") or {}), "ambiguous": amb,
+            "calib": True, "agree": agree, "single": single,
+            "raw_conf": round(float(raw), 3), "rA": rA, "rB": rB}
 
 
 def _auto_worker(record: "LiveSessionRecord") -> None:
@@ -1172,6 +1682,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     record.annotation_learner = ann_learner
     prev_gray: Any = None
     recent_frames: deque = deque(maxlen=10)      # 最近 2~3 秒的小图，用于判断手从哪一侧伸进来
+    pending_origins: list[dict[str, Any]] = []   # Step 5A：播放追拍算好的手来向，待下一帧按框回填
+    last_play_dense_t: float = -1e9              # 上次追拍时间（全局频率上限 PLAY_DENSE_MIN_INTERVAL）
     saved_keys: set[tuple] = set()
     with contextlib.suppress(Exception):
         for ev in list_recognition_events(record.video_path, learning_dir=record.learning_dir):
@@ -1184,12 +1696,16 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     ROI_GAP = 1.0                             # 动态播放时 ROI 局部放大检测的间隔（秒）：既保留召回又省 ~200ms/帧
     resume_reset = False   # 刚从“回放已保存结果”切回实时：下一帧先清空牌桌记忆/手牌，避免拿旧状态续上
 
-    def _store(res: dict[str, Any], bucket: int, fast: bool, t: Optional[float] = None) -> None:
+    def _store(res: dict[str, Any], bucket: int, fast: bool, t: Optional[float] = None,
+               input_t: Optional[float] = None) -> None:
         res["ok"] = True
         res["bucket"] = bucket
         res["fast"] = bool(fast)
         if t is not None:
             res["t"] = round(float(t), 3)
+            # 模型实际输入帧的时间：暂停探针（t±0.35s）/密集补帧（t+0.3/0.6s）与显示时间 t 不同。
+            # 评测按 input_t 对齐 GT，剥离“结果时间戳≠输入帧”造成的 dt_or_alignment 假错。
+            res["input_t"] = round(float(t if input_t is None else input_t), 3)
         with record.auto_lock:
             # 播放中追赶旧目标时，不要让过时结果覆盖已经更新到更晚时间点的结果
             prev = record.auto_result
@@ -1253,6 +1769,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             tile_voter.reset()
             prev_gray = None
             recent_frames.clear()
+            pending_origins.clear()   # Step 5A：重置后待回填的手来向也作废（框位置已不可信）
             last_hand_boxes = []
             last_hand_full_t = -1e9
             resume_reset = False
@@ -1368,45 +1885,82 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     row["zone"] = rz
 
         # 4) 手来向：对还没锁定的新牌，回看最近几帧判断谁的手伸进来放的
-        #    只有末尾有连续 >=3 帧的“密帧”（相邻间隔 <=0.45s，如暂停时 t/t+0.3/t+0.6 补帧）
-        #    才用：动态播放时帧间隔 ~1 秒，多只手同时在动会被误判成“手来向有歧义”，
-        #    把轮转链一路带成待确认。稀疏帧直接不用手来向，交给轮转规则 + 手牌证据。
+        #    只有末尾有连续 >=3 帧的“密帧”（相邻间隔 <=0.45s，如暂停时 t/t+0.3/t+0.6 补帧、
+        #    播放中出牌追拍帧）才用。Step 5A：
+        #    - fresh_boxes：first_t 在 ORIGIN_FRESH_WINDOW 内的新轨迹即使已进 known 也允许算 origin
+        #      （高置信首帧下一帧就进 known，旧逻辑轮不到它——而 origin 只在轨迹早期被采信）；
+        #    - 优先 v2/校准层（放牌后回收窗口也能判来向），MAHJONG_ORIGIN_V2=0 回退旧实现；
+        #    - 追拍帧算好的 pending_origins 按框回填（追拍发生在上一轮 _auto_worker 循环里）。
         table_rows = res.get("table") or []
-        frames_list: list[Any] = []
-        if table_rows and recent_frames:
-            frames_list = [recent_frames[-1]]
-            for _item in reversed(list(recent_frames)[:-1]):
-                if float(frames_list[0][0]) - float(_item[0]) <= 0.45:
-                    frames_list.insert(0, _item)
-                else:
-                    break
+        frames_list = _dense_frames_tail(recent_frames) if recent_frames else []
+        fresh_boxes: set[tuple[int, int]] = set()
+        if table_rows and memory is not None:
+            with contextlib.suppress(Exception):
+                for r in memory.rows():
+                    if _is_new_discard_row(r, t):
+                        b = r.get("box") or []
+                        if len(b) >= 4:
+                            fresh_boxes.add((int((float(b[0]) + float(b[2])) / 2.0),
+                                             int((float(b[1]) + float(b[3])) / 2.0)))
         if table_rows and len(frames_list) >= 3:
             scale = 640.0 / float(frame_w) if frame_w else 1.0
 
             def _in_known(box: Sequence[float]) -> bool:
                 cx = (float(box[0]) + float(box[2])) / 2.0
                 cy = (float(box[1]) + float(box[3])) / 2.0
+                # 新鲜出牌框：先于 known 判定，不跳过（Step 5A）
+                if (int(cx), int(cy)) in fresh_boxes:
+                    return False
                 for kb in known:
                     if float(kb[0]) <= cx <= float(kb[2]) and float(kb[1]) <= cy <= float(kb[3]):
-                        return True
+                        return False if (int(cx), int(cy)) in fresh_boxes else True
                 return False
 
+            use_v2 = _origin_v2_enabled()
+            use_calib = use_v2 and _origin_calib_enabled()
             for row in table_rows:
                 box = row.get("box")
                 if not box or _in_known(box):
                     continue
                 with contextlib.suppress(Exception):
                     sbox = [float(v) * scale for v in box[:4]]
-                    origin = detect_hand_origin(frames_list, sbox)
+                    origin = None
+                    if use_calib:
+                        # v2.1：A=t±0.4 全帧窗口为主，B=t→t+0.65 追拍窗口确认/否决
+                        origin = _estimate_origin_calibrated(
+                            _origin_window_frames(frames_list, t, *ORIGIN_WINDOW_A),
+                            _origin_window_frames(frames_list, t, *ORIGIN_WINDOW_B), sbox)
+                    elif use_v2:
+                        origin = _estimate_origin_enhanced(frames_list, sbox)
+                    else:
+                        origin = detect_hand_origin(frames_list, sbox)
+                    if origin is None:
+                        continue
                     if _origin_hint_usable(origin):
                         row["origin_zone"] = origin["player"]
                         row["origin_conf"] = float(origin["confidence"])
                         row["origin_side"] = origin.get("side", "")
+                        row["origin_samples"] = int(origin.get("samples") or 0)
                     if origin.get("ambiguous"):
                         # 多只手同时在动：记录“手来向有歧义”，归属层据此标 owner_unknown，不靠轮转硬判
                         row["origin_ambiguous"] = True
                         row["origin_conf"] = max(float(row.get("origin_conf") or 0.0),
                                                  float(origin.get("confidence") or 0.0))
+
+        # 4.2) 追拍算好的 origin 回填（Step 5A 轻量抓拍：追拍帧没跑检测，结果先挂账，下一帧按框取用）
+        if table_rows and pending_origins:
+            for row in table_rows:
+                box = row.get("box")
+                if not box or row.get("origin_zone"):
+                    continue
+                got = _pop_pending_origin(pending_origins, box, t)
+                if got:
+                    row["origin_zone"] = got.get("origin_zone", "")
+                    row["origin_conf"] = float(got.get("origin_conf") or 0.0)
+                    row["origin_side"] = got.get("origin_side", "")
+                    row["origin_samples"] = int(got.get("origin_samples") or 0)
+                    if got.get("origin_ambiguous"):
+                        row["origin_ambiguous"] = True
 
         # 4.5) 跨帧牌名多数投票（手牌）：把最近窗口内同一位置的多次识别做多数票，压掉单帧抖动/误判
         #      （手牌识别逐帧独立，单帧把“西风”认成“南风”很常见；多数票后更稳。原牌名留在 tile_raw）
@@ -1608,7 +2162,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                         continue
                     res = _run(frame, alt, record.doc.effective_rules(), False)
                     probes_left -= 1
-                    _store(res, bucket, False, t=t)   # 结果仍对应画面当前显示的时刻
+                    _store(res, bucket, False, t=t, input_t=alt)   # t=画面显示时刻；input_t=真实输入帧
                 else:
                     time.sleep(0.05)
                 continue
@@ -1677,7 +2231,73 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     last_t_seen = tt
                     extra += 1
                     did_dense = True
-                    _store(r2, bucket, False, t=t)
+                    _store(r2, bucket, False, t=t, input_t=tt)
+            # 4.6) Step 5A：播放中出牌时刻追拍（轻量抓拍，不跑检测/分类模型）
+            #      新出牌轨迹出现的瞬间，手→桌面的过程只有 0.3~0.6s，~1fps 主帧拍不到 →
+            #      手来向证据在播放态几乎恒为 0（Step 5A 诊断：sparse_play 可用率 0%）。
+            #      这里只 read_at + 缩图进 recent_frames，并用密帧窗口就地算 origin 挂账
+            #      （pending_origins），下一帧 _run 按框回填；预算：每事件 <=2 帧、
+            #      全局间隔 >=PLAY_DENSE_MIN_INTERVAL、结果落后目标 >PLAY_DENSE_MAX_LAG 不追。
+            if (
+                playing and not fast and not record.auto_stop.is_set()
+                and _play_dense_enabled() and cv2 is not None
+                and t - last_play_dense_t >= PLAY_DENSE_MIN_INTERVAL
+                and float(record.target_t) - t <= PLAY_DENSE_MAX_LAG
+                and _has_new_discard_track(res, t)
+            ):
+                last_play_dense_t = t
+                fw = float(res.get("frame_w") or 1920) or 1920.0
+                scale640 = 640.0 / fw
+                grabbed = 0
+                for k in PLAY_DENSE_GAPS:
+                    tt = round(t + k, 3)
+                    if grabbed >= PLAY_DENSE_MAX_FRAMES or tt >= record.end_time:
+                        continue
+                    if tt > float(record.target_t) + 0.45 or float(record.target_t) - t > PLAY_DENSE_MAX_LAG + 0.8:
+                        break
+                    try:
+                        f2 = reader.read_at(tt)
+                    except Exception:
+                        f2 = None
+                    if f2 is None:
+                        break
+                    try:
+                        sh, sw = f2.shape[:2]
+                        small2 = cv2.resize(f2, (640, max(1, int(round(sh * 640.0 / sw)))),
+                                           interpolation=cv2.INTER_AREA)
+                    except Exception:
+                        continue
+                    recent_frames.append((tt, small2))
+                    grabbed += 1
+                # 就地用密帧窗口给本帧新出牌轨迹算 origin（失败也没关系：下一帧主路径还会算）
+                with contextlib.suppress(Exception):
+                    win = _dense_frames_tail(list(recent_frames))
+                    if len(win) >= 3 and _origin_v2_enabled():
+                        use_calib = _origin_calib_enabled()
+                        for r in res.get("table_tracks") or []:
+                            if not _is_new_discard_row(r, t):
+                                continue
+                            box = r.get("box") or []
+                            if len(box) < 4:
+                                continue
+                            sbox = [float(v) * scale640 for v in box[:4]]
+                            if use_calib:
+                                o = _estimate_origin_calibrated(
+                                    _origin_window_frames(win, t, *ORIGIN_WINDOW_A),
+                                    _origin_window_frames(win, t, *ORIGIN_WINDOW_B), sbox)
+                            else:
+                                o = _estimate_origin_enhanced(win, sbox)
+                            if not (o.get("player") or o.get("ambiguous")):
+                                continue
+                            pending_origins.append({
+                                "t": t, "box": [float(v) for v in box[:4]],
+                                "origin_zone": str(o.get("player") or ""),
+                                "origin_conf": float(o.get("confidence") or 0.0),
+                                "origin_side": str(o.get("side") or ""),
+                                "origin_samples": int(o.get("samples") or 0),
+                                "origin_ambiguous": bool(o.get("ambiguous")),
+                            })
+                        del pending_origins[:-8]
             # 已经补过加密帧的秒、或播放中目标持续前进时，不再回看 t±0.35s
             # （那会回到过去的时间，触发整桌重置，也白白拖慢播放时的识别节奏）
             probes_left = 0 if (fast or did_dense or playing) else 2

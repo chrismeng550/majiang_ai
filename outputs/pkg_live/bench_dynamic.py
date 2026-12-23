@@ -30,12 +30,15 @@ sys.path.insert(0, str(ROOT / "outputs" / "eval_bench"))
 # track 级指标：纯函数库，只读 results_dump + GT，不改采样/调度/旧字段。
 sys.path.insert(0, str(ROOT / "outputs" / "pkg_live_audit"))
 try:
-    from track_metrics_lib import compute_track_metrics
+    from track_metrics_lib import compute_track_metrics, load_owner_gt, compute_owner_metrics
 except ImportError:  # 库缺失时基准仍可独立运行，仅新字段标记为不可用
     compute_track_metrics = None
+    load_owner_gt = None
+    compute_owner_metrics = None
 
 DEFAULT_VIDEO = ROOT / "data" / "uploads" / "沉浸式打麻将，第一视角。 [BV1hrNkeCEhr].mp4"
 DEFAULT_LABELS = ROOT / "outputs" / "pkg_annot" / "labels_v3.jsonl"
+DEFAULT_OWNER_GT = ROOT / "outputs" / "pkg_step5" / "owner_events_gt.jsonl"
 MATCH_PX = 45.0
 
 
@@ -99,7 +102,8 @@ def _match_gt(rows, gt_rows):
 
 
 def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: float,
-                poll_s: float, sample_s: float, timings: list, verbose: bool = False) -> dict:
+                poll_s: float, sample_s: float, timings: list, verbose: bool = False,
+                owner_gt: list | None = None) -> dict:
     from mahjong.live_server import LiveSessionRecord, _auto_worker
     from mahjong.vision_auto import get_vision_engine
 
@@ -171,8 +175,11 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
                 if isinstance(res, dict):
                     snap = {
                         "t": float(res.get("t", 0.0)),
+                        # 模型实际输入帧时间（暂停探针/密集补帧与显示时间 t 不同）；旧结果无此字段时回退 t
+                        "input_t": float(res.get("input_t", res.get("t", 0.0))),
                         "fast": bool(res.get("fast")),
                         "rows": [{
+                            "track_id": r.get("track_id"),
                             "tile": str(r.get("tile") or ""),
                             "zone": str(r.get("zone") or ""),
                             "zone_uncertain": bool(r.get("zone_uncertain")),
@@ -188,6 +195,9 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
                             "source": str(r.get("source") or ""),
                             "hits": int(r.get("hits") or 0),
                             "first_t": float(r.get("first_t") or 0.0),
+                            "origin_zone": str(r.get("origin_zone") or ""),
+                            "origin_conf": float(r.get("origin_conf") or 0.0),
+                            "origin_side": str(r.get("origin_side") or ""),
                             "top3": [str(x.get("tile") or "") + ":" + str(x.get("share") or x.get("p") or "") for x in (r.get("class_top3") or [])[:3]],
                         } for r in (res.get("table") or []) if isinstance(r, dict)],
                         "hand": list(res.get("hand_tiles") or []),
@@ -238,17 +248,22 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
     results_dump = []
     seen_dump = set()
     for s in samples:
-        key = round(s["t"], 2)
+        # 按 (显示时间, 输入帧时间) 去重：暂停探针同一 t 的不同 alt 输入帧不再被吞掉
+        key = (round(s["t"], 2), round(s.get("input_t", s["t"]), 3))
         if key in seen_dump:
             continue
         seen_dump.add(key)
         results_dump.append({
-            "t": s["t"], "fast": s["fast"], "n_rows": len(s["rows"]),
+            "t": s["t"], "input_t": s.get("input_t", s["t"]),
+            "fast": s["fast"], "n_rows": len(s["rows"]),
             "rows": [{"tile": r["tile"], "zone": r["zone"], "unc": r["zone_uncertain"],
+                      "tid": r.get("track_id"),
                       "cx": round((r["box"][0] + r["box"][2]) / 2, 1) if len(r["box"]) >= 4 else None,
                       "cy": round((r["box"][1] + r["box"][3]) / 2, 1) if len(r["box"]) >= 4 else None,
                       "det": r.get("det_tile"), "dc": r.get("det_conf"), "cc": r.get("cls_conf"),
                       "src": r.get("source"), "hits": r.get("hits"), "ft": r.get("first_t"),
+                      "origin_zone": r.get("origin_zone", ""), "origin_conf": r.get("origin_conf", 0.0),
+                      "origin_side": r.get("origin_side", ""),
                       "top3": r.get("top3")}
                      for r in s["rows"]],
             "hand": s.get("hand"),
@@ -293,8 +308,9 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
                     flag_cnt["ev_origin"] += 1
     for s in samples:
         key = None
+        st = s.get("input_t", s["t"])   # 按真实输入帧时间对齐 GT（剥离探针/补帧的时间戳错位）
         for t_ms in gt:
-            if abs(t_ms / 1000.0 - s["t"]) <= 0.45:
+            if abs(t_ms / 1000.0 - st) <= 0.45:
                 key = t_ms
                 break
         if key is None:
@@ -322,7 +338,7 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
         "uncertain_ratio": round(sum(unc) / max(sum(n_rows), 1), 3),
         "owner_unknown_ratio": round(sum(own) / max(sum(n_rows), 1), 3),
         "locked_ratio": round(sum(locked) / max(sum(n_rows), 1), 3),
-        "gt_frames_hit": sum(1 for t_ms in gt if any(abs(t_ms / 1000.0 - s["t"]) <= 0.45 for s in samples)),
+        "gt_frames_hit": sum(1 for t_ms in gt if any(abs(t_ms / 1000.0 - s.get("input_t", s["t"])) <= 0.45 for s in samples)),
         "gt_matched": gt_matched, "gt_correct": gt_ok,
         "gt_top1": round(gt_ok / gt_matched, 3) if gt_matched else None,
         "gt_total": gt_total,
@@ -344,6 +360,12 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
         "track_metrics": (compute_track_metrics(gt, results_dump, (start, end), with_cases=False)
                           if compute_track_metrics is not None else {"available": False}),
     }
+    # 事件级归属指标（Step 5B）：谁打的牌。无 GT / 库缺失时标不可用，旧字段不变。
+    owner = (compute_owner_metrics(owner_gt or [], results_dump, (start, end))
+             if compute_owner_metrics is not None else {"available": False})
+    out["owner"] = owner
+    for k in ("owner_top1", "wrong_owner_rate", "owner_unknown_rate", "chain_break_count"):
+        out[k] = owner.get(k)
     return out
 
 
@@ -357,12 +379,14 @@ def main():
     ap.add_argument("--poll", type=float, default=0.9, help="模拟前端推 target_t 的间隔秒")
     ap.add_argument("--sample", type=float, default=0.1)
     ap.add_argument("--out-dir", default=str(ROOT / "outputs" / "pkg_live"))
+    ap.add_argument("--owner-gt", default=str(DEFAULT_OWNER_GT), help="事件级归属真值 jsonl")
     args = ap.parse_args()
 
     from mahjong.glasses import load_ruleset_config
 
     rules = load_ruleset_config("hainan_mahjong")
     gt = _load_gt(Path(args.labels))
+    owner_gt = load_owner_gt(args.owner_gt) if load_owner_gt is not None else []
     timings: list = []
     segs = []
     for part in args.segments.split(","):
@@ -370,7 +394,8 @@ def main():
         segs.append((float(a), float(b)))
     results = []
     for a, b in segs:
-        r = run_segment(Path(args.video), rules, gt, a, b, args.speed, args.poll, args.sample, timings)
+        r = run_segment(Path(args.video), rules, gt, a, b, args.speed, args.poll, args.sample, timings,
+                        owner_gt=owner_gt)
         results.append(r)
         print(json.dumps({k: v for k, v in r.items() if k != "results_dump"}, ensure_ascii=False))
     out_path = Path(args.out_dir) / f"bench_{args.tag}.json"

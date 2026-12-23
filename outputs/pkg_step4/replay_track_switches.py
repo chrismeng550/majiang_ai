@@ -54,8 +54,19 @@ def _iou(a, b):
     return inter / max(1e-6, aa + ab - inter)
 
 
+CACHE = OUT / "replay_detection_cache.jsonl"
+
+
 def build_cache(eng, rules, reader):
-    """返回 [(segment, t, table_rows, hand_tiles), ...]"""
+    """返回 [(segment, t, table_rows, hand_tiles), ...]；检测结果落盘缓存（与 TableMemory 版本无关）。"""
+    if CACHE.exists():
+        seq = []
+        for line in CACHE.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                seq.append((r["seg"], r["t"], r["rows"], r["hand"]))
+        print(f"使用检测缓存 {CACHE.name}（{len(seq)} 帧）", flush=True)
+        return seq
     seq = []
     for start, end in SEGMENTS:
         t = start
@@ -66,6 +77,9 @@ def build_cache(eng, rules, reader):
             res = eng.analyze_frame(frame, rules, fast=False)
             seq.append((f"{start:g}-{end:g}s", t, res.get("table") or [], res.get("hand_tiles") or []))
             t += 0.9
+    with CACHE.open("w", encoding="utf-8") as fh:
+        for seg, t, rows, hand in seq:
+            fh.write(json.dumps({"seg": seg, "t": t, "rows": rows, "hand": hand}, ensure_ascii=False) + "\n")
     return seq
 
 
@@ -77,6 +91,7 @@ def run_memory(seq):
         lock_min_hits=2, fast_weight=0.25, allow_stable_refresh=True,
         quality_weighting=True, live_tracking=True, live_turn_recovery=True,
         turn_recover_streak=2, assoc_margin=0.20,
+        occlude_after=4,   # 与 live_server._ensure_table_memory 在线参数一致（遮挡保留更久）
     )
     snaps = []
     for seg, t, rows, hand in seq:
@@ -122,9 +137,25 @@ def analyze_snaps(snaps):
         if seg != seg_p:
             continue
         dt = t - t_prev
-        # 1:1 nearest matching within 45px
-        used, pairs = set(), []
-        for rb in cur:
+        # 1:1 匹配（45px）：先按真实 track_id 配对同身份行，再对剩余行做最近邻。
+        # 纯贪心最近邻会把同 id 的行抢配给相邻轨迹，制造单向 coexist 假切换（Step 4 报告 4.1 口径问题）。
+        used, used_cur, pairs = set(), set(), []
+        prev_by_id = {}
+        for j, ra in enumerate(prev):
+            prev_by_id.setdefault(ra["track_id"], j)
+        for k, rb in enumerate(cur):
+            j = prev_by_id.get(rb["track_id"])
+            if j is None or j in used:
+                continue
+            ra = prev[j]
+            d = math.hypot(rb["cx"] - ra["cx"], rb["cy"] - ra["cy"])
+            if d <= MATCH_PX:
+                used.add(j)
+                used_cur.add(k)
+                pairs.append((ra, rb, d))
+        for k, rb in enumerate(cur):
+            if k in used_cur:
+                continue
             cb = (rb["cx"], rb["cy"])
             best, best_d = None, MATCH_PX
             for j, ra in enumerate(prev):
@@ -198,14 +229,17 @@ def main():
     from mahjong.vision_auto import get_vision_engine
     from mahjong.video import VideoFrameReader
 
-    eng = get_vision_engine()
-    if not eng.warmup():
-        raise SystemExit(f"模型未就绪：{eng.load_error}")
     rules = load_ruleset_config("hainan_mahjong")
-    reader = VideoFrameReader(str(VIDEO))
-    print("构建缓存（40–100s、280–320s 每 0.9s 一帧）…", flush=True)
-    seq = build_cache(eng, rules, reader)
-    reader.close()
+    if CACHE.exists():
+        seq = build_cache(None, rules, None)   # 有检测缓存：不需要模型/视频（便于基线对照回放）
+    else:
+        eng = get_vision_engine()
+        if not eng.warmup():
+            raise SystemExit(f"模型未就绪：{eng.load_error}")
+        reader = VideoFrameReader(str(VIDEO))
+        print("构建缓存（40–100s、280–320s 每 0.9s 一帧）…", flush=True)
+        seq = build_cache(eng, rules, reader)
+        reader.close()
     print(f"缓存 {len(seq)} 帧，回放 TableMemory…", flush=True)
     snaps, mem = run_memory(seq)
     events, dup_events, summary = analyze_snaps(snaps)

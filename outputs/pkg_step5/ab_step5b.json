@@ -1,0 +1,78 @@
+{
+  "base": {
+    "40-100s": {
+      "owner_top1": 0.0357,
+      "wrong_owner_rate": 0.2143,
+      "owner_unknown_rate": 0.75,
+      "chain_break_count": 32,
+      "matched": 28,
+      "evaluable": 34
+    },
+    "280-320s": {
+      "owner_top1": 1.0,
+      "wrong_owner_rate": 0.0,
+      "owner_unknown_rate": 0.0,
+      "chain_break_count": 8,
+      "matched": 3,
+      "evaluable": 3
+    },
+    "melds": [
+      [
+        "我",
+        "peng",
+        "东风",
+        298.9
+      ],
+      [
+        "我",
+        "chi",
+        "7万",
+        291.7
+      ],
+      [
+        "上家",
+        "chi",
+        "7万",
+        298.9
+      ]
+    ]
+  },
+  "fix": {
+    "40-100s": {
+      "owner_top1": 0.0357,
+      "wrong_owner_rate": 0.2143,
+      "owner_unknown_rate": 0.75,
+      "chain_break_count": 32,
+      "matched": 28,
+      "evaluable": 34
+    },
+    "280-320s": {
+      "owner_top1": 0.6667,
+      "wrong_owner_rate": 0.3333,
+      "owner_unknown_rate": 0.0,
+      "chain_break_count": 7,
+      "matched": 3,
+      "evaluable": 3
+    },
+    "melds": [
+      [
+        "我",
+        "peng",
+        "东风",
+        298.9
+      ],
+      [
+        "我",
+        "chi",
+        "7万",
+        291.7
+      ],
+      [
+        "上家",
+        "chi",
+        "7万",
+        298.9
+      ]
+    ]
+  }
+}

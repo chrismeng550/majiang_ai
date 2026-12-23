@@ -1,0 +1,73 @@
+{
+  "40-100s": {
+    "breaks": 2,
+    "reasons": {
+      "other:turn": 2
+    },
+    "cases": [
+      {
+        "t_from": 75.1,
+        "t_to": 76.0,
+        "tid": 36,
+        "tile": "8万",
+        "zone_from": "我",
+        "zone_to": "我",
+        "src_from": "turn_recovered",
+        "src_to": "turn",
+        "reason": "other:turn"
+      },
+      {
+        "t_from": 90.4,
+        "t_to": 91.3,
+        "tid": 32,
+        "tile": "3筒",
+        "zone_from": "上家",
+        "zone_to": "上家",
+        "src_from": "turn",
+        "src_to": "turn",
+        "reason": "other:turn"
+      }
+    ]
+  },
+  "280-320s": {
+    "breaks": 3,
+    "reasons": {
+      "weak_origin_downgrade": 3
+    },
+    "cases": [
+      {
+        "t_from": 294.4,
+        "t_to": 295.3,
+        "tid": 19,
+        "tile": "红中",
+        "zone_from": "对家",
+        "zone_to": "对家",
+        "src_from": "origin",
+        "src_to": "origin",
+        "reason": "weak_origin_downgrade"
+      },
+      {
+        "t_from": 297.1,
+        "t_to": 298.0,
+        "tid": 40,
+        "tile": "7万",
+        "zone_from": "我",
+        "zone_to": "我",
+        "src_from": "meld_zone",
+        "src_to": "turn",
+        "reason": "weak_origin_downgrade"
+      },
+      {
+        "t_from": 301.6,
+        "t_to": 302.5,
+        "tid": 54,
+        "tile": "6万",
+        "zone_from": "我",
+        "zone_to": "我",
+        "src_from": "meld_zone",
+        "src_to": "turn",
+        "reason": "weak_origin_downgrade"
+      }
+    ]
+  }
+}

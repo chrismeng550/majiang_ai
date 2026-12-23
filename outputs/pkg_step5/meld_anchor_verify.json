@@ -1,0 +1,157 @@
+{
+  "meld_events": 8,
+  "anchor_established": 6,
+  "anchor_rate": 0.75,
+  "high_conf_events": 6,
+  "high_conf_established": 6,
+  "results": [
+    {
+      "t": 66.814,
+      "player": "下家",
+      "tile": "发财",
+      "action": "meld_unknown",
+      "tiles": [
+        "发财"
+      ],
+      "confidence": "medium",
+      "method": "replay_cache",
+      "anchor": "none",
+      "confirmed": null,
+      "pending": null
+    },
+    {
+      "t": 75.811,
+      "player": "下家",
+      "tile": "白板",
+      "action": "meld_unknown",
+      "tiles": [
+        "白板"
+      ],
+      "confidence": "medium",
+      "method": "replay_cache",
+      "anchor": "none",
+      "confirmed": null,
+      "pending": null
+    },
+    {
+      "t": 79.1,
+      "player": "上家",
+      "tile": "白板",
+      "action": "meld_peng",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "confidence": "high",
+      "method": "replay_cache",
+      "anchor": "confirmed",
+      "confirmed": {
+        "t": 79.6,
+        "action": "peng",
+        "source": "meld_zone"
+      },
+      "pending": null
+    },
+    {
+      "t": 94.0,
+      "player": "下家",
+      "tile": "南风",
+      "action": "meld_peng",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "confidence": "high",
+      "method": "replay_cache",
+      "anchor": "confirmed",
+      "confirmed": {
+        "t": 93.1,
+        "action": "peng",
+        "source": "meld_zone"
+      },
+      "pending": null
+    },
+    {
+      "t": 120.0,
+      "player": "下家",
+      "tile": "2万",
+      "action": "meld_chi",
+      "tiles": [
+        "2万",
+        "3万",
+        "4万"
+      ],
+      "confidence": "high",
+      "method": "synth_labels",
+      "anchor": "confirmed",
+      "confirmed": {
+        "t": 120.0,
+        "action": "chi",
+        "source": "meld_zone"
+      },
+      "pending": null
+    },
+    {
+      "t": 180.0,
+      "player": "我",
+      "tile": "2万",
+      "action": "meld_peng",
+      "tiles": [
+        "2万",
+        "2万",
+        "2万"
+      ],
+      "confidence": "high",
+      "method": "synth_labels",
+      "anchor": "confirmed",
+      "confirmed": {
+        "t": 180.0,
+        "action": "peng",
+        "source": "meld_zone"
+      },
+      "pending": null
+    },
+    {
+      "t": 180.0,
+      "player": "我",
+      "tile": "3条",
+      "action": "meld_chi",
+      "tiles": [
+        "3条",
+        "4条",
+        "5条"
+      ],
+      "confidence": "high",
+      "method": "synth_labels",
+      "anchor": "confirmed",
+      "confirmed": {
+        "t": 180.0,
+        "action": "chi",
+        "source": "meld_zone"
+      },
+      "pending": null
+    },
+    {
+      "t": 300.0,
+      "player": "我",
+      "tile": "7万",
+      "action": "meld_chi",
+      "tiles": [
+        "7万",
+        "8万",
+        "9万"
+      ],
+      "confidence": "high",
+      "method": "replay_cache",
+      "anchor": "confirmed",
+      "confirmed": {
+        "t": 291.7,
+        "action": "chi",
+        "source": "meld_zone"
+      },
+      "pending": null
+    }
+  ]
+}

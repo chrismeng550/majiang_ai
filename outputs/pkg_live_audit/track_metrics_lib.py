@@ -25,6 +25,7 @@
 """
 from __future__ import annotations
 
+import json
 import math
 import statistics
 from collections import Counter, defaultdict
@@ -52,6 +53,12 @@ def _percentile(values: Iterable[float], q: float) -> float | None:
     return round(vals[min(len(vals) - 1, int(len(vals) * q))], 3)
 
 
+def _frame_input_t(f: dict) -> float:
+    """结果帧的对齐时间：优先 input_t（模型实际输入帧），旧 dump 回退结果 t。"""
+    v = f.get("input_t")
+    return _f(v if v is not None else f.get("t"))
+
+
 def _center(r: dict) -> tuple[float, float] | None:
     cx, cy = r.get("cx"), r.get("cy")
     if cx is None or cy is None:
@@ -76,7 +83,7 @@ def dedup_pairs(gt: dict, results_dump: list[dict], segment: Iterable[float],
     """去重快照配对；未配上的 GT 也产出一条 pred=None 的记录（用于 detection_miss）。"""
     lo, hi = float(segment[0]), float(segment[1])
     frames = sorted((f for f in (results_dump or []) if f.get("rows") is not None),
-                    key=lambda s: _f(s.get("t")))
+                    key=_frame_input_t)
     pairs: list[dict] = []
     if not frames:
         return pairs
@@ -84,8 +91,8 @@ def dedup_pairs(gt: dict, results_dump: list[dict], segment: Iterable[float],
         gt_t = t_ms / 1000.0
         if not (lo <= gt_t <= hi):
             continue
-        best = min(frames, key=lambda s: abs(_f(s.get("t")) - gt_t))
-        dt = abs(_f(best.get("t")) - gt_t)
+        best = min(frames, key=lambda s: abs(_frame_input_t(s) - gt_t))
+        dt = abs(_frame_input_t(best) - gt_t)
         if dt > tol_s:
             continue
         rows = best.get("rows") or []
@@ -132,8 +139,8 @@ def dedup_pairs(gt: dict, results_dump: list[dict], segment: Iterable[float],
                 "hits": 0, "ft": None, "src": "", "zone": "", "unc": False,
                 "dc": 0.0, "cc": 0.0,
             }
-            p.update({"_t": _f(best.get("t")), "_gt_t": gt_t, "_dt": dt,
-                      "_fast": bool(best.get("fast")), "_frame_t": _f(best.get("t"))})
+            p.update({"_t": _frame_input_t(best), "_gt_t": gt_t, "_dt": dt,
+                      "_fast": bool(best.get("fast")), "_frame_t": _frame_input_t(best)})
             pairs.append(p)
     return pairs
 
@@ -164,9 +171,9 @@ def _match_across(prev_rows: list[dict], cur_rows: list[dict],
 
 def _adjacent_frames(results_dump: list[dict]) -> list[tuple[dict, dict]]:
     frames = sorted((f for f in (results_dump or []) if f.get("rows") is not None),
-                    key=lambda s: _f(s.get("t")))
+                    key=_frame_input_t)
     return [(frames[i - 1], frames[i]) for i in range(1, len(frames))
-            if 0 < _f(frames[i].get("t")) - _f(frames[i - 1].get("t")) <= FRAME_GAP_S]
+            if 0 < _frame_input_t(frames[i]) - _frame_input_t(frames[i - 1]) <= FRAME_GAP_S]
 
 
 def stage_of(p: dict) -> str:
@@ -199,32 +206,39 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
     """纯函数：给定单段 GT / results_dump / segment，返回 track 级指标字典。"""
     pairs = dedup_pairs(gt, results_dump, segment, match_px, tol_s)
     frames = sorted((f for f in (results_dump or []) if f.get("rows") is not None),
-                    key=lambda s: _f(s.get("t")))
+                    key=_frame_input_t)
     adj = _adjacent_frames(results_dump or [])
     cases: dict[str, list] = {"track_switches": [], "wrong_merges": [],
                               "duplicate_events": [], "occlusion_recovery": []}
 
-    # 1) track_switches：相邻帧同一实体 ft 变化
+    # 1) track_switches：相邻帧同一实体轨迹身份变化（优先真实 track_id，旧 dump 回退 ft）
     switches = 0
     for fa, fb in adj:
         for ra, rb in _match_across(fa.get("rows") or [], fb.get("rows") or [], match_px):
             fta, ftb = ra.get("ft"), rb.get("ft")
-            if fta is None or ftb is None or abs(_f(ftb) - _f(fta)) <= FT_EPS:
+            ida, idb = ra.get("tid"), rb.get("tid")
+            if ida is not None and idb is not None:
+                changed = ida != idb
+            else:
+                changed = not (fta is None or ftb is None or abs(_f(ftb) - _f(fta)) <= FT_EPS)
+            if not changed:
                 continue
             switches += 1
             if with_cases and len(cases["track_switches"]) < 12:
                 cases["track_switches"].append({
-                    "t": round(_f(fb.get("t")), 3), "tile": rb.get("tile"),
+                    "t": round(_frame_input_t(fb), 3), "tile": rb.get("tile"),
                     "ft_from": round(_f(fta), 3), "ft_to": round(_f(ftb), 3),
+                    "tid_from": ida, "tid_to": idb,
                     "cx": rb.get("cx"), "cy": rb.get("cy"),
                 })
 
     # 2) wrong_merges：同一帧同 ft 覆盖多 GT / 相邻帧同 ft 未移动却换 GT
     merges = 0
     for f in frames:
-        near_gt = _gt_rows_near(gt, _f(f.get("t")), tol_s)
-        # 轨迹身份 = (first_t, tile)：冷启动多张牌共享 ft，单用 ft 会把不同轨迹误并成一条。
-        by_ft: dict[tuple[float, str], list[dict]] = defaultdict(list)
+        near_gt = _gt_rows_near(gt, _frame_input_t(f), tol_s)
+        # 轨迹身份优先真实 track_id；旧 dump 回退 (first_t, tile)：冷启动多张牌共享 ft，
+        # 单用 ft 会把不同轨迹误并成一条。
+        by_ft: dict[tuple, list[dict]] = defaultdict(list)
         for r in f.get("rows") or []:
             c = _center(r)
             if c is None:
@@ -233,7 +247,9 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
                     default=None)
             if g is None or _dist(c, (_f(g.get("cx")), _f(g.get("cy")))) > match_px:
                 continue
-            by_ft[(round(_f(r.get("ft")), 2), str(r.get("tile") or ""))].append({"r": r, "g": g})
+            tid = r.get("tid")
+            key = ("tid", tid) if tid is not None else (round(_f(r.get("ft")), 2), str(r.get("tile") or ""))
+            by_ft[key].append({"r": r, "g": g})
         for (ft, _tile), items in by_ft.items():
             uniq = {}
             for it in items:
@@ -251,7 +267,7 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
             merges += len(uniq) - 1
             if with_cases and len(cases["wrong_merges"]) < 12:
                 cases["wrong_merges"].append({
-                    "t": round(_f(f.get("t")), 3), "ft": ft,
+                    "t": round(_frame_input_t(f), 3), "ft": ft,
                     "gt": [{"tile": t, "cx": k[0], "cy": k[1]} for k, t in uniq.items()],
                 })
     for fa, fb in adj:
@@ -259,14 +275,19 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
             ca, cb = _center(ra), _center(rb)
             if ca is None or cb is None or _dist(ca, cb) > match_px:
                 continue   # 位置变了 = 真移动，不算错误合并
-            fta, ftb = ra.get("ft"), rb.get("ft")
-            if fta is None or ftb is None or abs(_f(ftb) - _f(fta)) > FT_EPS:
-                continue
+            ida, idb = ra.get("tid"), rb.get("tid")
+            if ida is not None and idb is not None:
+                if ida != idb:
+                    continue
+            else:
+                fta, ftb = ra.get("ft"), rb.get("ft")
+                if fta is None or ftb is None or abs(_f(ftb) - _f(fta)) > FT_EPS:
+                    continue
             if str(ra.get("tile") or "") != str(rb.get("tile") or ""):
                 continue
-            ga = min(_gt_rows_near(gt, _f(fa.get("t")), tol_s),
+            ga = min(_gt_rows_near(gt, _frame_input_t(fa), tol_s),
                      key=lambda g: _dist(ca, (_f(g.get("cx")), _f(g.get("cy")))), default=None)
-            gb = min(_gt_rows_near(gt, _f(fb.get("t")), tol_s),
+            gb = min(_gt_rows_near(gt, _frame_input_t(fb), tol_s),
                      key=lambda g: _dist(cb, (_f(g.get("cx")), _f(g.get("cy")))), default=None)
             if ga is None or gb is None:
                 continue
@@ -275,7 +296,7 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
                 merges += 1
                 if with_cases and len(cases["wrong_merges"]) < 12:
                     cases["wrong_merges"].append({
-                        "t": round(_f(fb.get("t")), 3), "ft": round(_f(ftb), 3),
+                        "t": round(_frame_input_t(fb), 3), "ft": round(_f(rb.get("ft")), 3),
                         "gt_from": str(ga.get("tile")), "gt_to": str(gb.get("tile")),
                     })
 
@@ -283,6 +304,9 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
     dup = 0
     for fa, fb in adj:
         for ra, rb in _match_across(fa.get("rows") or [], fb.get("rows") or [], match_px):
+            ida, idb = ra.get("tid"), rb.get("tid")
+            if ida is not None and idb is not None and ida == idb:
+                continue   # 同一条真实轨迹的延续不是重复事件
             fta, ftb = ra.get("ft"), rb.get("ft")
             if fta is None or ftb is None:
                 continue
@@ -291,7 +315,7 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
                 dup += 1
                 if with_cases and len(cases["duplicate_events"]) < 12:
                     cases["duplicate_events"].append({
-                        "t": round(_f(fb.get("t")), 3), "tile": rb.get("tile"),
+                        "t": round(_frame_input_t(fb), 3), "tile": rb.get("tile"),
                         "ft_from": round(_f(fta), 3), "ft_to": round(_f(ftb), 3),
                         "cx": rb.get("cx"), "cy": rb.get("cy"),
                     })
@@ -303,8 +327,8 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
         gt_t = t_ms / 1000.0
         if not (float(segment[0]) <= gt_t <= float(segment[1])):
             continue
-        f = min(frames, key=lambda s: abs(_f(s.get("t")) - gt_t), default=None)
-        if f is None or abs(_f(f.get("t")) - gt_t) > tol_s:
+        f = min(frames, key=lambda s: abs(_frame_input_t(s) - gt_t), default=None)
+        if f is None or abs(_frame_input_t(f) - gt_t) > tol_s:
             continue
         rows = f.get("rows") or []
         for g in grows:
@@ -312,7 +336,7 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
             ent = min(entities, key=lambda e: _dist(e["pos"], gc), default=None)
             if ent is None or _dist(ent["pos"], gc) > match_px:
                 ent = {"pos": gc, "tile": str(g.get("tile") or ""), "seen": False,
-                       "ft": None, "t0": gt_t}
+                       "ft": None, "tid": None, "t0": gt_t}
                 entities.append(ent)
             def _row_key(x: dict) -> tuple[float, float]:
                 c = _center(x)
@@ -323,18 +347,25 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
             matched = bool(r and c and _dist(c, gc) <= match_px)
             if matched:
                 cur_ft = None if r.get("ft") is None else _f(r.get("ft"))
+                cur_tid = r.get("tid")
                 cur_tile = str(r.get("tile") or "")
                 if ent["seen"] is False and ent.get("was_seen"):
                     rec_den += 1
-                    ok = (cur_tile == ent["tile"] and cur_ft is not None and
-                          ent["ft"] is not None and abs(cur_ft - ent["ft"]) <= FT_EPS)
+                    if cur_tid is not None and ent.get("tid") is not None:
+                        same_id = cur_tid == ent["tid"]
+                    else:
+                        same_id = (cur_ft is not None and ent["ft"] is not None
+                                   and abs(cur_ft - ent["ft"]) <= FT_EPS)
+                    ok = cur_tile == ent["tile"] and same_id
                     rec_num += int(ok)
                     if with_cases and len(cases["occlusion_recovery"]) < 12:
                         cases["occlusion_recovery"].append({
                             "t": gt_t, "gt_tile": ent["tile"], "ok": ok,
                             "tile": cur_tile, "ft_before": ent["ft"], "ft_after": cur_ft,
+                            "tid_before": ent.get("tid"), "tid_after": cur_tid,
                         })
-                ent.update({"seen": True, "was_seen": True, "ft": cur_ft, "tile": cur_tile})
+                ent.update({"seen": True, "was_seen": True, "ft": cur_ft, "tid": cur_tid,
+                            "tile": cur_tile})
             else:
                 ent["seen"] = False
 
@@ -343,7 +374,7 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
     lat_alt: list[float] = []
     for e in entities:
         for f in frames:
-            ft = _f(f.get("t"))
+            ft = _frame_input_t(f)
             if ft < e["t0"] - 0.05 or ft > e["t0"] + 8.0:
                 continue
             cands = []
@@ -406,4 +437,149 @@ def compute_track_metrics(gt: dict, results_dump: list[dict], segment: Iterable[
         "top_wrong_pairs": [{"gt": k[0], "pred": k[1], "det": k[2], "stage": k[3], "count": v}
                             for k, v in wrong_pairs.most_common(12)],
         "cases": cases if with_cases else {},
+    }
+
+
+# ---------------------------------------------------------------------------
+# 事件级归属指标（Step 5B）：谁打的牌
+# ---------------------------------------------------------------------------
+OWNER_ZONES = {"我", "下家", "对家", "上家"}
+OWNER_MATCH_PX = 45.0
+OWNER_WINDOW_S = 1.5
+
+
+def load_owner_gt(path) -> list[dict]:
+    """读归属事件真值 jsonl（每行一个出牌/副露事件）。缺失文件返回空列表。"""
+    from pathlib import Path
+    p = Path(path)
+    if not p.exists():
+        return []
+    out = []
+    for line in p.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            out.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return out
+
+
+def _owner_match_row(ev: dict, rows: list[dict]) -> dict | None:
+    """框优先、牌名+时间兜底：先在 ±窗口帧内按 track_id / 45px 中心找同一物理牌，再回退牌名。"""
+    gc = (ev.get("cx"), ev.get("cy"))
+    has_center = gc[0] is not None and gc[1] is not None
+    gt_tid = ev.get("track_id")
+    tile = str(ev.get("tile") or "")
+    # 1) 同 track_id
+    if gt_tid is not None:
+        for r in rows:
+            if r.get("tid") == gt_tid:
+                return r
+    # 2) 45px 中心最近（不限牌名，物理牌优先）
+    if has_center:
+        best, best_d = None, OWNER_MATCH_PX
+        for r in rows:
+            c = _center(r)
+            if c is None:
+                continue
+            d = _dist(c, (_f(gc[0]), _f(gc[1])))
+            if d <= best_d:
+                best, best_d = r, d
+        if best is not None:
+            return best
+    # 3) 牌名 + 45px 兜底
+    if has_center:
+        best, best_d = None, OWNER_MATCH_PX
+        for r in rows:
+            if str(r.get("tile") or "") != tile:
+                continue
+            c = _center(r)
+            if c is None:
+                continue
+            d = _dist(c, (_f(gc[0]), _f(gc[1])))
+            if d <= best_d:
+                best, best_d = r, d
+        if best is not None:
+            return best
+    # 4) 无中心/无 tid 的旧 dump：按牌名兜底
+    if tile:
+        for r in rows:
+            if str(r.get("tile") or "") == tile:
+                return r
+    return None
+
+
+def compute_owner_metrics(owner_gt: list[dict], results_dump: list[dict],
+                          segment: Iterable[float]) -> dict:
+    """事件级归属：owner_top1 / wrong_owner_rate / owner_unknown_rate（strict）/
+    owner_empty_rate（留空）/ owner_uncertain_rate（有 zone 但待确认）/ chain_break_count。
+
+    可评估事件 = action==discard 且 player 为四家之一。匹配：GT 时刻 ±1.5s 的结果帧里
+    框优先找同一物理牌（见 _owner_match_row）。预测归属须 zone 为四家且 unc==False 才算
+    correct/wrong，否则计 unknown（strict：zone 非空但待确认也算 unknown）。
+    chain_break_count：相邻帧（<=1.8s）同一 track_id 从“确定”降为“不确定/留空”的次数。
+    """
+    lo, hi = float(segment[0]), float(segment[1])
+    frames = sorted((f for f in (results_dump or []) if f.get("rows") is not None),
+                    key=_frame_input_t)
+    evaluable = [e for e in (owner_gt or [])
+                 if str(e.get("action") or "") == "discard"
+                 and str(e.get("player") or "") in OWNER_ZONES
+                 and lo <= _f(e.get("t")) <= hi]
+    correct = wrong = unknown = empty = uncertain = matched = 0
+    for ev in evaluable:
+        et = _f(ev.get("t"))
+        near = [f for f in frames if abs(_frame_input_t(f) - et) <= OWNER_WINDOW_S]
+        row = None
+        for f in near:
+            row = _owner_match_row(ev, f.get("rows") or [])
+            if row is not None:
+                break
+        if row is None:
+            continue
+        matched += 1
+        zone = str(row.get("zone") or "")
+        unc = bool(row.get("unc"))
+        if zone in OWNER_ZONES and not unc:
+            if zone == str(ev.get("player")):
+                correct += 1
+            else:
+                wrong += 1
+        else:
+            unknown += 1
+            if not zone:
+                empty += 1
+            else:
+                uncertain += 1
+    # 链断：相邻帧同 tid 确定→不确定
+    breaks = 0
+    for fa, fb in _adjacent_frames(results_dump or []):
+        if not (lo <= _frame_input_t(fb) <= hi):
+            continue
+        prev = {r.get("tid"): r for r in (fa.get("rows") or []) if r.get("tid") is not None}
+        for r in fb.get("rows") or []:
+            tid = r.get("tid")
+            if tid is None or tid not in prev:
+                continue
+            ra = prev[tid]
+            za, zb = str(ra.get("zone") or ""), str(r.get("zone") or "")
+            ca = za in OWNER_ZONES and not bool(ra.get("unc"))
+            cb = zb in OWNER_ZONES and not bool(r.get("unc"))
+            if ca and not cb:
+                breaks += 1
+    n = matched or 1
+    return {
+        "available": True,
+        "evaluable": len(evaluable),
+        "matched": matched,
+        "unmatched": len(evaluable) - matched,
+        "correct": correct, "wrong": wrong, "unknown": unknown,
+        "owner_top1": round(correct / n, 4) if matched else None,
+        "wrong_owner_rate": round(wrong / n, 4) if matched else None,
+        "owner_unknown_rate": round(unknown / n, 4) if matched else None,
+        "owner_empty_rate": round(empty / n, 4) if matched else None,
+        "owner_uncertain_rate": round(uncertain / n, 4) if matched else None,
+        "chain_break_count": breaks,
     }

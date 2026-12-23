@@ -47,6 +47,7 @@ import numpy as np
 
 from mahjong.label_calibration import calibrate as _calibrate_tile_label
 from mahjong.label_calibration import remap_trusted_det as _remap_trusted_det
+from mahjong.table_regions import MELD_ZONES
 
 try:
     import cv2  # type: ignore
@@ -333,6 +334,7 @@ class GlassesVision:
         self._ov_out: Any = None
         self._warmed = False
         self.load_error: Optional[str] = None
+        self._meld_roi_count = 0   # Step 5A-R2：副露带 ROI 每 4 个 ROI 帧追加一次（下家/对家）
 
     @property
     def available(self) -> bool:
@@ -788,6 +790,26 @@ class GlassesVision:
                         "_roi": True,
                     })
                     next_id += 1
+                # Step 5A-R2：副露带 ROI（下家/对家）。副露带召回仅 81.3%，中心牌堆 ROI 覆盖不到；
+                # 每 4 个 ROI 帧追加一次（控制 ~2 次额外裁切的摊销成本），MAHJONG_MELD_ROI=0 回退。
+                if _meld_roi_enabled():
+                    self._meld_roi_count += 1
+                    if self._meld_roi_count % 4 == 0:
+                        for mb in _meld_roi_boxes(w, h):
+                            mx1, my1, mx2, my2 = mb
+                            with self._lock:
+                                meld_dets = self._detect(frame[my1:my2, mx1:mx2])
+                            for d in meld_dets:
+                                bx = d["box"]
+                                table_dets.append({
+                                    "tile": d["tile"],
+                                    "raw_name": d.get("raw_name", ""),
+                                    "conf": float(d["conf"]),
+                                    "box": [bx[0] + mx1, bx[1] + my1, bx[2] + mx1, bx[3] + my1],
+                                    "_det_id": next_id,
+                                    "_roi": True,
+                                })
+                                next_id += 1
         for d in table_dets:
             det_i = int(d["_det_id"])
             if det_i in rescued_ids:
@@ -1246,6 +1268,35 @@ class GlassesVision:
             else:
                 row["conf"] = round(max(float(row.get("conf") or 0.0), best_conf), 3)
                 row["cls_source"] = row.get("cls_source") or "cls_vote"
+
+
+def _meld_roi_enabled() -> bool:
+    """副露带 ROI 是否启用（默认开；MAHJONG_MELD_ROI=0 一键回退，省额外裁切）。"""
+    return str(os.environ.get("MAHJONG_MELD_ROI", "1")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _meld_roi_boxes(width: int, height: int) -> list[tuple[int, int, int, int]]:
+    """下家/对家副露带的局部放大检测裁切框（原图像素）。
+
+    用 table_regions.MELD_ZONES 的副露带分区比例围出外接矩形（画面太小时返回空，跳过）。
+    """
+    if width < 640 or height < 360:
+        return []
+    boxes: list[tuple[int, int, int, int]] = []
+    for player in ("下家", "对家"):
+        poly = MELD_ZONES.get(player) or []
+        if not poly:
+            continue
+        xs = [p[0] for p in poly]
+        ys = [p[1] for p in poly]
+        x1 = max(0, int(round(width * min(xs))))
+        x2 = min(width, int(round(width * max(xs))))
+        y1 = max(0, int(round(height * min(ys))))
+        y2 = min(height, int(round(height * max(ys))))
+        if x2 - x1 < 120 or y2 - y1 < 60:
+            continue
+        boxes.append((x1, y1, x2, y2))
+    return boxes
 
 
 def _table_roi_box(

@@ -1,0 +1,41 @@
+{"t": 46.751, "tile": "5筒", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/user", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 46.83, "tile": "5筒", "player": "我", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 我→我、2筒→5筒"}
+{"t": 46.83, "tile": "2筒", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/user", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 52.066, "tile": "1条", "player": "对家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 我→对家、1万→1条"}
+{"t": 52.066, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→我、西风→西风"}
+{"t": 53.161, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/user", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 54.182, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/user", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 56.007, "tile": "2筒", "player": "我", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 我→我、5筒→2筒"}
+{"t": 56.357, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/user", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 56.87, "tile": "西风", "player": "下家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→下家、4筒→西风"}
+{"t": 56.87, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→我、西风→西风"}
+{"t": 57.68, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 空→我、南风→西风"}
+{"t": 57.68, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/user", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 58.105, "tile": "北风", "player": "下家", "action": "discard", "meld": false, "source": "learning_db/marks", "confidence": "high", "note": "HUD 人工录入"}
+{"t": 58.823, "tile": "西风", "player": "下家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 下家→下家、北风→西风"}
+{"t": 62.026, "tile": "西风", "player": "下家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→下家、西风→西风"}
+{"t": 62.026, "tile": "南风", "player": "对家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→对家、西风→南风"}
+{"t": 62.026, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→我、西风→西风"}
+{"t": 62.641, "tile": "北风", "player": "对家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→对家、西风→北风"}
+{"t": 64.584, "tile": "1万", "player": "我", "action": "discard", "meld": false, "source": "learning_db/marks", "confidence": "high", "note": "HUD 人工录入"}
+{"t": 65.63, "tile": "北风", "player": "上家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→上家、3条→北风"}
+{"t": 65.63, "tile": "西风", "player": "下家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→下家、西风→西风"}
+{"t": 65.63, "tile": "西风", "player": "我", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→我、北风→西风"}
+{"t": 66.002, "tile": "西风", "player": "下家", "action": "discard", "meld": false, "source": "learning_db/marks", "confidence": "high", "note": "HUD 人工录入"}
+{"t": 66.002, "tile": "北风", "player": "对家", "action": "discard", "meld": false, "source": "learning_db/marks", "confidence": "high", "note": "HUD 人工录入"}
+{"t": 66.814, "tile": "发财", "player": "下家", "action": "meld_unknown", "meld": true, "source": "labels_v3/副露带", "confidence": "medium", "note": "标注 下家副露带 同帧 发财×1；取首次出现时刻"}
+{"t": 68.344, "tile": "发财", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/hand", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 69.237, "tile": "发财", "player": "下家", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→下家、3筒→发财"}
+{"t": 69.237, "tile": "发财", "player": "我", "action": "discard", "meld": false, "source": "learning_db/corrections/桌面牌纠正", "confidence": "high", "note": "用户把 对家→我、3筒→发财"}
+{"t": 70.972, "tile": "发财", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/hand", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 72.247, "tile": "发财", "player": "我", "action": "discard", "meld": false, "source": "learning_db/recognition_events/hand", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 75.811, "tile": "白板", "player": "下家", "action": "meld_unknown", "meld": true, "source": "labels_v3/副露带", "confidence": "medium", "note": "标注 下家副露带 同帧 白板×1；取首次出现时刻"}
+{"t": 79.1, "tile": "白板", "player": "上家", "action": "meld_peng", "meld": true, "source": "labels_v3/副露带", "confidence": "high", "note": "标注 上家副露带 同帧 白板×3；取首次出现时刻"}
+{"t": 94.0, "tile": "南风", "player": "下家", "action": "meld_unknown", "meld": true, "source": "labels_v3/副露带", "confidence": "medium", "note": "标注 下家副露带 同帧 南风×1；取首次出现时刻"}
+{"t": 119.351, "tile": "南风", "player": "上家", "action": "discard", "meld": false, "source": "learning_db/recognition_events/origin", "confidence": "high", "note": "用户人工确认的出牌事件"}
+{"t": 285.0, "tile": "unknown", "player": "unknown", "action": "unknown", "meld": false, "source": "visual_review", "confidence": "low", "note": "抽帧人工核对：可见桌面牌与手部动作，但无法可靠确定出牌人与牌名，标 unknown，不猜"}
+{"t": 300.0, "tile": "7万", "player": "我", "action": "meld_unknown", "meld": true, "source": "labels_v3/副露带", "confidence": "medium", "note": "标注 我副露带 同帧 7万×1；取首次出现时刻"}
+{"t": 300.0, "tile": "unknown", "player": "unknown", "action": "unknown", "meld": false, "source": "visual_review", "confidence": "low", "note": "抽帧人工核对：可见桌面牌与手部动作，但无法可靠确定出牌人与牌名，标 unknown，不猜"}
+{"t": 308.0, "tile": "9万", "player": "我", "action": "meld_unknown", "meld": true, "source": "labels_v3/副露带", "confidence": "medium", "note": "标注 我副露带 同帧 9万×1；取首次出现时刻"}
+{"t": 308.0, "tile": "8万", "player": "我", "action": "meld_unknown", "meld": true, "source": "labels_v3/副露带", "confidence": "medium", "note": "标注 我副露带 同帧 8万×1；取首次出现时刻"}
+{"t": 310.0, "tile": "unknown", "player": "unknown", "action": "unknown", "meld": false, "source": "visual_review", "confidence": "low", "note": "抽帧人工核对：可见桌面牌与手部动作，但无法可靠确定出牌人与牌名，标 unknown，不猜"}
