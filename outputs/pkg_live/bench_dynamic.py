@@ -191,7 +191,10 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
                             "box": list(r.get("box") or []),
                             "det_tile": str(r.get("det_tile") or ""),
                             "det_conf": float(r.get("det_conf") or 0.0),
-                            "cls_conf": float(r.get("cls_conf") or 0.0),
+                            "cls_conf": float(
+                                r.get("cls_conf") if r.get("cls_conf") is not None
+                                else (r.get("class_conf") or 0.0)
+                            ),
                             "source": str(r.get("source") or ""),
                             "hits": int(r.get("hits") or 0),
                             "first_t": float(r.get("first_t") or 0.0),

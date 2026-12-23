@@ -317,6 +317,7 @@ class TileTrack:
     refresh_tile: str = ""
     refresh_streak: int = 0
     refresh_weight: float = 0.0
+    refresh_t: float = -1e9      # 最近一次累积刷新证据的时间（间隔超过 refresh_window 作废）
     # 质量加权/去相关（quality_weighting）：记录上一帧有效牌名证据，连续帧同牌名打折（相邻帧高度相关）
     last_ev_tile: str = ""
     last_ev_t: float = -1e9
@@ -432,6 +433,9 @@ class TableMemory:
         refresh_frames: int = 2,      # 稳定错名刷新：连续这么多帧给出同一个新牌名才刷新（防单帧抖动）
         refresh_min_conf: float = 0.65,  # 稳定错名刷新：单帧置信度下限（低于此不累积证据）
         refresh_votes: float = 1.00,  # 稳定错名刷新：累计证据达到该值才改判（fast 帧权重 0.25，需完整帧参与）
+        refresh_window: float = 4.0,  # 稳定错名刷新：相邻两次证据的最大间隔（秒）；跳过分类的帧不清空已累积证据
+        refresh_moved: bool = False,  # 稳定错名刷新：是否也刷新曾经“被推动过”（moved）的轨迹（默认关=旧行为）
+        row_box_mode: str = "settled",  # 输出行坐标："settled"=落定时冻结的框（旧行为）；"current"=最近一帧匹配到的检测框
         allow_stable_refresh: bool = False,  # 默认关（静态语义：锁定后不改）；仅在线动态识别链路开启
         quality_weighting: bool = False,     # 默认关；开启后按裁片质量加权、低质量帧不作牌名证据、连续帧去相关
         min_sharpness: float = 40.0,         # 拉普拉斯方差低于此值视为模糊（只追踪不投票）
@@ -513,6 +517,10 @@ class TableMemory:
         self.refresh_frames = int(refresh_frames)
         self.refresh_min_conf = float(refresh_min_conf)
         self.refresh_votes = float(refresh_votes)
+        self.refresh_window = float(refresh_window)
+        self.refresh_moved = bool(refresh_moved)
+        self.row_box_mode = str(row_box_mode or "settled")
+        self._recheck_last: dict[int, float] = {}
         self.allow_stable_refresh = bool(allow_stable_refresh)
         self.quality_weighting = bool(quality_weighting)
         self.min_sharpness = float(min_sharpness)
@@ -766,11 +774,17 @@ class TableMemory:
         动态下 fast 帧权重低（0.25），单靠 fast 帧攒不够票数，天然要求分类复核参与的
         稳定证据；静态抖动/单帧误检不会触发。用户确认过 / 绑定事件 / 用户标记的牌绝不改。
         """
-        if not self.allow_stable_refresh or d.get("cls_skipped"):
+        if not self.allow_stable_refresh:
             tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
             return
         if self.quality_weighting and self._quality_factor(d) <= 0.0:
             tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
+            return
+        # 动态链路只认分类复核证据（cls_tile/cls_conf）：fast 帧/未复核行只有检测标签（实测 Top1 约 38%），
+        # 不能让它们和复核帧拼成“连续两帧”把锁定牌名改错。
+        if self.live_tracking and not d.get("cls_tile"):
+            if tr.refresh_tile and (float(t) - float(tr.refresh_t)) > self.refresh_window:
+                tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
             return
         # 刷新证据优先用分类复核结果（cls_tile/cls_conf）；检测标签未复核或低置信不能改锁定牌名
         tile = str(d.get("cls_tile") or d.get("tile") or "")
@@ -779,17 +793,18 @@ class TableMemory:
             tr.label is not None and tile and tile != tr.label
             and not tr.user_fixed and not tr.event_frozen and tr.mark_key is None
             and not tr.claimed and tr.meld_id is None
-            and not tr.moving and not tr.reid_active and not tr.moved
+            and not tr.moving and not tr.reid_active and (self.refresh_moved or not tr.moved)
             and delta <= self.moving_tol
             and conf >= self.refresh_min_conf
         )
         if not eligible:
             tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
             return
-        if tile == tr.refresh_tile:
+        if tile == tr.refresh_tile and (float(t) - float(tr.refresh_t)) <= self.refresh_window:
             tr.refresh_streak += 1
         else:
             tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = tile, 1, 0.0
+        tr.refresh_t = float(t)
         tr.refresh_weight += conf * self._weight * (self._quality_factor(d) if self.quality_weighting else 1.0)
         if tr.refresh_streak >= self.refresh_frames and tr.refresh_weight >= self.refresh_votes:
             old = tr.label
@@ -1365,7 +1380,10 @@ class TableMemory:
             "conf": round(max(share, 0.999) if track.user_fixed else share, 3),
             "share": round(share, 3),
             "uncertain": bool(not track.user_fixed and share < self.lock_share),
-            "box": [round(v, 1) for v in (track.settled_box if (track.settled and track.settled_box) else track.box)],
+            "box": [round(v, 1) for v in (
+                track.box if self.row_box_mode == "current"
+                else (track.settled_box if (track.settled and track.settled_box) else track.box)
+            )],
             "zone": track.zone,
             "zone_source": track.zone_source,
             "zone_uncertain": bool(track.zone_uncertain),
@@ -2970,7 +2988,10 @@ class TableMemory:
             self._maybe_reid(tr, t)
         self._update_settle(tr, prev_box, d["box"], t)
         if skip_label_evidence:
-            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
+            # cls_skipped 帧不贡献证据；已锁定牌的重新分类是间歇性的（见 pick_recheck_ids），
+            # 因此不立即清空已累积的刷新证据，只在超过 refresh_window 秒没有新证据时作废。
+            if tr.refresh_tile and (float(t) - float(tr.refresh_t)) > self.refresh_window:
+                tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
         else:
             self._maybe_refresh_label(tr, d, t, delta)
 
@@ -3433,19 +3454,27 @@ class TableMemory:
                 and not tr.claimed and tr.meld_id is None
             ]
 
-    def locked_boxes(self, motion: Any = None) -> list[list[float]]:
+    def locked_boxes(
+        self, motion: Any = None, exclude_ids: Optional[Sequence[int]] = None,
+    ) -> list[list[float]]:
         """已确认且**上一帧还看得见**的牌在（按 ``motion`` 推算后的）当前帧里的框，供识别线程跳过分类复核。
 
         只返回 ``misses == 0`` 且非遮挡的轨迹：被挡住/离开桌面的旧牌框如果继续算“已知框”，
         会把落在同一位置的新牌吞掉（新牌不再送分类复核，直接沿用检测模型的错牌名——
         动态回放实测 西风 被检测成 南风 后锁死）。
+
+        ``exclude_ids``：本帧要做分类复核（``pick_recheck_ids``）的轨迹 id，它们的框不算“已知框”，
+        让识别引擎照常分类，给稳定错名刷新提供证据。
         """
+        exclude = {int(x) for x in (exclude_ids or ())}
         with self._lock:
             boxes: list[list[float]] = []
             max_miss = 2 if self.live_tracking else 0
             now_t = self._last_t or 0.0
             for tr in self._tracks.values():
                 if tr.label is None or tr.removed or tr.misses > max_miss or tr.moving:
+                    continue
+                if tr.track_id in exclude:
                     continue
                 if tr.state == OCCLUDED and not self.live_tracking:
                     continue
@@ -3455,6 +3484,34 @@ class TableMemory:
                 if box is not None:
                     boxes.append(box)
             return boxes
+
+    def pick_recheck_ids(self, t: float, budget: int = 0) -> list[int]:
+        """动态链路：挑本帧要做分类复核的已锁定轨迹（间歇复核，给稳定错名刷新提供证据）。
+
+        已锁定牌默认每帧跳过分类（省耗时），导致“首帧锁错”后再也拿不到分类证据、刷新通道永远不触发。
+        每帧按预算挑少量轨迹重新分类：检测标签与锁定牌名不一致的优先，其次按上次复核时间轮转。
+        """
+        if budget <= 0:
+            return []
+        with self._lock:
+            cands: list[tuple[int, float, int]] = []
+            for tr in self._tracks.values():
+                if tr.label is None or tr.removed or tr.moving:
+                    continue
+                if tr.user_fixed or tr.event_frozen or tr.mark_key is not None:
+                    continue
+                if tr.claimed or tr.meld_id is not None:
+                    continue
+                if tr.state != ACTIVE or tr.misses > 1:
+                    continue
+                last = float(self._recheck_last.get(tr.track_id, -1e9))
+                prio = 0 if (tr.det_tile and tr.det_tile != tr.label) else 1
+                cands.append((prio, last, tr.track_id))
+            cands.sort()
+            picked = [tid for _, _, tid in cands[:int(budget)]]
+            for tid in picked:
+                self._recheck_last[tid] = float(t)
+            return picked
 
     def bind_event(
         self, track_id: int, event_id: int, tile: str, player: str = "", t: float = 0.0

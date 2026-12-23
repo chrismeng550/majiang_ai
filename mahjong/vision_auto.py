@@ -856,8 +856,9 @@ class GlassesVision:
             # （实测 [790,364,972,433] 宽高比2.64，中心(0.46,0.37)）被分类器读成 1筒0.908，
             # 开局就污染牌池。真麻将牌宽高比 <2（立牌更高）；中心椭圆内宽高比>=2.2 的框判为夹具。
             # 注意：阈值为经验值（骰子盘宽高比临界在 2.4~2.6），误杀率待 Phase A 可见性数据集标定；
-            # MAHJONG_FIXTURE_GATE=0 回退。
-            if str(os.environ.get("MAHJONG_FIXTURE_GATE", "1")).strip().lower() not in ("0", "false", "off", "no", ""):
+            # 默认关（=0）：R8 实测该门在 280–320s 把中央横放的真牌（宽高比>2.2）当夹具拒掉，
+            # 桌面行 16→12、配对召回 0.84→0.46；需要时 MAHJONG_FIXTURE_GATE=1 手动开启。
+            if str(os.environ.get("MAHJONG_FIXTURE_GATE", "0")).strip().lower() not in ("0", "false", "off", "no", ""):
                 _cxn = ((x1 + x2) / 2.0) / float(w)
                 _cyn = ((y1 + y2) / 2.0) / float(h)
                 if bw >= 2.2 * bh and abs(_cxn - 0.46) <= 0.12 and abs(_cyn - 0.37) <= 0.10:
@@ -902,7 +903,7 @@ class GlassesVision:
         # （实测 59 帧里 24 条标注因此变成漏检）；生产改只用 IoU + 同牌名 IoU 去重。
         table_rows = _dedupe_rows(
             table_rows, TABLE_NMS_IOU, same_iou=TABLE_SAME_LABEL_IOU, geometric=False,
-            center_dup_dist=float(os.environ.get("MAHJONG_CENTER_DUP_DIST", "0.35") or 0),
+            center_dup_dist=float(os.environ.get("MAHJONG_CENTER_DUP_DIST", "0") or 0),
         )
         if not fast or debug:
             if known_boxes and not debug:

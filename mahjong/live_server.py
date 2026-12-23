@@ -1153,6 +1153,29 @@ def _live_tracking_enabled() -> bool:
     return raw not in ("0", "false", "off", "no", "")
 
 
+def _lock_recheck_budget() -> int:
+    """动态链路每帧对已锁定牌做分类复核的预算（张数）：0=关闭（旧行为，已锁定牌永远跳过分类）。
+    间歇复核给“稳定错名刷新”提供分类证据，修首帧锁错后永远改不回来的问题。"""
+    raw = str(os.environ.get("MAHJONG_LOCK_RECHECK", "4")).strip()
+    try:
+        return max(0, int(raw))
+    except ValueError:
+        return 4
+
+
+def _row_box_current() -> bool:
+    """输出行坐标用最近一帧匹配到的检测框（默认开），而不是落定时冻结的旧框；
+    MAHJONG_ROW_BOX=settled 一键回退旧行为。"""
+    raw = str(os.environ.get("MAHJONG_ROW_BOX", "current")).strip().lower()
+    return raw not in ("settled", "0", "false", "off", "no")
+
+
+def _refresh_moved_enabled() -> bool:
+    """稳定错名刷新是否也作用于“曾经被推动过(moved)”的轨迹（默认开）；MAHJONG_REFRESH_MOVED=0 回退。"""
+    raw = str(os.environ.get("MAHJONG_REFRESH_MOVED", "1")).strip().lower()
+    return raw not in ("0", "false", "off", "no")
+
+
 def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     """取会话的牌桌记忆；没有就按当前玩法建一份（自动识别关闭时手动标注/纠正也要能落到记忆里）。"""
     memory = getattr(record, "table_memory", None)
@@ -1220,7 +1243,11 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
                           # 槽位，从源头消灭“碰撞打断链→相位跳变→出牌顺序不符逆时针轮转”。
                           live_rotation_counting=live_tracking
                           and _step5b_flag("MAHJONG_LIVE_ROTATION_COUNTING"),
-                          live_tracking=live_tracking, assoc_margin=0.20 if live_tracking else 0.40)
+                          live_tracking=live_tracking, assoc_margin=0.20 if live_tracking else 0.40,
+                          # 动态牌名 95% 改造（R8）：输出当前检测框 + 允许 moved 轨迹稳定刷新 +
+                          # 已锁定牌间歇分类复核（见 _auto_worker / pick_recheck_ids）。
+                          row_box_mode="current" if _row_box_current() else "settled",
+                          refresh_moved=_refresh_moved_enabled())
     record.table_memory = memory
     return memory
 
@@ -2353,7 +2380,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         known: list[list[float]] = []
         if not fast:
             with contextlib.suppress(Exception):
-                known = memory.locked_boxes(motion)
+                recheck_ids = []
+                budget = _lock_recheck_budget()
+                if memory is not None and budget > 0:
+                    recheck_ids = memory.pick_recheck_ids(t, budget)
+                known = memory.locked_boxes(motion, exclude_ids=recheck_ids)
         # 手牌已经锁定、且不是手动纠正时段：除了每隔 HAND_RECHECK_GAP 秒（或 fast 帧之外）的复核帧，
         # 其余帧跳过整条手牌分支（省 ~0.45s/帧，播放时更跟得上）；完整识别帧仍会更新手牌、发现出牌/摸牌。
         need_hand = (

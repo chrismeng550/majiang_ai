@@ -1,0 +1,1049 @@
+{
+  "seg": [
+    280.0,
+    320.0
+  ],
+  "n_frames": 45,
+  "variants": {
+    "A_baseline": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 38,
+      "correct": 18,
+      "wrong": 20,
+      "missed": 59,
+      "all_correct_rate": 0.1856,
+      "recall": 0.3918,
+      "top1": 0.4737,
+      "fp_rows": 48,
+      "wrong_attr": {
+        "det_wrong_other": 9,
+        "det_right_final_wrong": 10,
+        "det_wrong_same": 1
+      },
+      "wrong_top": [
+        [
+          "东风->9万",
+          4
+        ],
+        [
+          "发财->西风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "9条->北风",
+          2
+        ],
+        [
+          "东风->北风",
+          2
+        ],
+        [
+          "9条->西风",
+          2
+        ],
+        [
+          "东风->西风",
+          1
+        ],
+        [
+          "2万->9条",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "西风",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "发财",
+          6
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ]
+      ],
+      "recheck_picked": 0,
+      "refresh_fixes": 0
+    },
+    "B_box_current": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 44,
+      "correct": 22,
+      "wrong": 22,
+      "missed": 53,
+      "all_correct_rate": 0.2268,
+      "recall": 0.4536,
+      "top1": 0.5,
+      "fp_rows": 42,
+      "wrong_attr": {
+        "det_wrong_other": 7,
+        "det_right_final_wrong": 14,
+        "det_wrong_same": 1
+      },
+      "wrong_top": [
+        [
+          "东风->9万",
+          4
+        ],
+        [
+          "东风->西风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "发财->北风",
+          3
+        ],
+        [
+          "9条->北风",
+          2
+        ],
+        [
+          "发财->9筒",
+          2
+        ],
+        [
+          "9条->西风",
+          2
+        ],
+        [
+          "2万->9条",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "西风",
+          5
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "发财",
+          4
+        ]
+      ],
+      "recheck_picked": 0,
+      "refresh_fixes": 0
+    },
+    "C_recheck_all": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 38,
+      "correct": 22,
+      "wrong": 16,
+      "missed": 59,
+      "all_correct_rate": 0.2268,
+      "recall": 0.3918,
+      "top1": 0.5789,
+      "fp_rows": 48,
+      "wrong_attr": {
+        "det_wrong_same": 6,
+        "det_right_final_wrong": 7,
+        "det_wrong_other": 3
+      },
+      "wrong_top": [
+        [
+          "东风->北风",
+          4
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "9条->北风",
+          3
+        ],
+        [
+          "东风->发财",
+          2
+        ],
+        [
+          "东风->9万",
+          1
+        ],
+        [
+          "9条->西风",
+          1
+        ],
+        [
+          "5万->北风",
+          1
+        ],
+        [
+          "2万->9条",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "发财",
+          9
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "西风",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "7万",
+          3
+        ]
+      ],
+      "recheck_picked": 334,
+      "refresh_fixes": 7
+    },
+    "D_recheck_b6": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 38,
+      "correct": 22,
+      "wrong": 16,
+      "missed": 59,
+      "all_correct_rate": 0.2268,
+      "recall": 0.3918,
+      "top1": 0.5789,
+      "fp_rows": 48,
+      "wrong_attr": {
+        "det_wrong_same": 6,
+        "det_right_final_wrong": 7,
+        "det_wrong_other": 3
+      },
+      "wrong_top": [
+        [
+          "东风->北风",
+          4
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "9条->北风",
+          3
+        ],
+        [
+          "东风->发财",
+          2
+        ],
+        [
+          "东风->9万",
+          1
+        ],
+        [
+          "9条->西风",
+          1
+        ],
+        [
+          "5万->北风",
+          1
+        ],
+        [
+          "2万->9条",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "发财",
+          9
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "西风",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "7万",
+          3
+        ]
+      ],
+      "recheck_picked": 239,
+      "refresh_fixes": 6
+    },
+    "E_recheck_b4": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 38,
+      "correct": 22,
+      "wrong": 16,
+      "missed": 59,
+      "all_correct_rate": 0.2268,
+      "recall": 0.3918,
+      "top1": 0.5789,
+      "fp_rows": 48,
+      "wrong_attr": {
+        "det_wrong_same": 4,
+        "det_right_final_wrong": 7,
+        "det_wrong_other": 5
+      },
+      "wrong_top": [
+        [
+          "东风->北风",
+          6
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "9条->北风",
+          3
+        ],
+        [
+          "东风->9万",
+          1
+        ],
+        [
+          "9条->西风",
+          1
+        ],
+        [
+          "5万->北风",
+          1
+        ],
+        [
+          "2万->西风",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "发财",
+          9
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "西风",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "7万",
+          3
+        ]
+      ],
+      "recheck_picked": 167,
+      "refresh_fixes": 5
+    },
+    "F_recheck_b4_boxcur": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 44,
+      "correct": 26,
+      "wrong": 18,
+      "missed": 53,
+      "all_correct_rate": 0.268,
+      "recall": 0.4536,
+      "top1": 0.5909,
+      "fp_rows": 42,
+      "wrong_attr": {
+        "det_wrong_same": 4,
+        "det_right_final_wrong": 10,
+        "det_wrong_other": 4
+      },
+      "wrong_top": [
+        [
+          "东风->北风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "发财->北风",
+          3
+        ],
+        [
+          "9条->北风",
+          3
+        ],
+        [
+          "东风->9万",
+          1
+        ],
+        [
+          "西风->北风",
+          1
+        ],
+        [
+          "9条->西风",
+          1
+        ],
+        [
+          "5万->北风",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "西风",
+          5
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "发财",
+          4
+        ]
+      ],
+      "recheck_picked": 167,
+      "refresh_fixes": 5
+    },
+    "G_b4_boxcur_rmoved": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 44,
+      "correct": 26,
+      "wrong": 18,
+      "missed": 53,
+      "all_correct_rate": 0.268,
+      "recall": 0.4536,
+      "top1": 0.5909,
+      "fp_rows": 42,
+      "wrong_attr": {
+        "det_wrong_same": 4,
+        "det_right_final_wrong": 10,
+        "det_wrong_other": 4
+      },
+      "wrong_top": [
+        [
+          "东风->北风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "发财->北风",
+          3
+        ],
+        [
+          "9条->北风",
+          3
+        ],
+        [
+          "东风->9万",
+          1
+        ],
+        [
+          "西风->北风",
+          1
+        ],
+        [
+          "9条->西风",
+          1
+        ],
+        [
+          "5万->北风",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "西风",
+          5
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "发财",
+          4
+        ]
+      ],
+      "recheck_picked": 167,
+      "refresh_fixes": 5
+    },
+    "J_b3_boxcur_rmoved": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 44,
+      "correct": 28,
+      "wrong": 16,
+      "missed": 53,
+      "all_correct_rate": 0.2887,
+      "recall": 0.4536,
+      "top1": 0.6364,
+      "fp_rows": 42,
+      "wrong_attr": {
+        "det_wrong_same": 4,
+        "det_right_final_wrong": 8,
+        "det_wrong_other": 4
+      },
+      "wrong_top": [
+        [
+          "东风->北风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "9条->北风",
+          3
+        ],
+        [
+          "东风->9万",
+          1
+        ],
+        [
+          "西风->北风",
+          1
+        ],
+        [
+          "9条->西风",
+          1
+        ],
+        [
+          "5万->北风",
+          1
+        ],
+        [
+          "发财->北风",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "西风",
+          5
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "发财",
+          4
+        ]
+      ],
+      "recheck_picked": 128,
+      "refresh_fixes": 5
+    },
+    "K_b2_boxcur_rmoved": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 44,
+      "correct": 25,
+      "wrong": 19,
+      "missed": 53,
+      "all_correct_rate": 0.2577,
+      "recall": 0.4536,
+      "top1": 0.5682,
+      "fp_rows": 42,
+      "wrong_attr": {
+        "det_wrong_other": 7,
+        "det_right_final_wrong": 11,
+        "det_wrong_same": 1
+      },
+      "wrong_top": [
+        [
+          "东风->西风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "发财->北风",
+          3
+        ],
+        [
+          "9条->北风",
+          2
+        ],
+        [
+          "2万->9条",
+          2
+        ],
+        [
+          "发财->9筒",
+          2
+        ],
+        [
+          "9条->西风",
+          2
+        ],
+        [
+          "东风->9万",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "西风",
+          5
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "发财",
+          4
+        ]
+      ],
+      "recheck_picked": 86,
+      "refresh_fixes": 2
+    },
+    "L_b0_boxcur_rmoved": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 44,
+      "correct": 22,
+      "wrong": 22,
+      "missed": 53,
+      "all_correct_rate": 0.2268,
+      "recall": 0.4536,
+      "top1": 0.5,
+      "fp_rows": 42,
+      "wrong_attr": {
+        "det_wrong_other": 7,
+        "det_right_final_wrong": 14,
+        "det_wrong_same": 1
+      },
+      "wrong_top": [
+        [
+          "东风->9万",
+          4
+        ],
+        [
+          "东风->西风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "发财->北风",
+          3
+        ],
+        [
+          "9条->北风",
+          2
+        ],
+        [
+          "发财->9筒",
+          2
+        ],
+        [
+          "9条->西风",
+          2
+        ],
+        [
+          "2万->9条",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "西风",
+          5
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "发财",
+          4
+        ]
+      ],
+      "recheck_picked": 0,
+      "refresh_fixes": 0
+    },
+    "H_all_boxcur_rmoved": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 44,
+      "correct": 29,
+      "wrong": 15,
+      "missed": 53,
+      "all_correct_rate": 0.299,
+      "recall": 0.4536,
+      "top1": 0.6591,
+      "fp_rows": 42,
+      "wrong_attr": {
+        "det_wrong_same": 4,
+        "det_right_final_wrong": 7,
+        "det_wrong_other": 4
+      },
+      "wrong_top": [
+        [
+          "东风->北风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "9条->北风",
+          3
+        ],
+        [
+          "东风->9万",
+          1
+        ],
+        [
+          "西风->北风",
+          1
+        ],
+        [
+          "9条->西风",
+          1
+        ],
+        [
+          "5万->北风",
+          1
+        ],
+        [
+          "发财->北风",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "西风",
+          5
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "发财",
+          4
+        ]
+      ],
+      "recheck_picked": 334,
+      "refresh_fixes": 8
+    },
+    "I_b6_boxcur_rmoved": {
+      "gt_frames": 7,
+      "gt_total": 97,
+      "matched": 44,
+      "correct": 29,
+      "wrong": 15,
+      "missed": 53,
+      "all_correct_rate": 0.299,
+      "recall": 0.4536,
+      "top1": 0.6591,
+      "fp_rows": 42,
+      "wrong_attr": {
+        "det_wrong_same": 4,
+        "det_right_final_wrong": 7,
+        "det_wrong_other": 4
+      },
+      "wrong_top": [
+        [
+          "东风->北风",
+          3
+        ],
+        [
+          "9筒->9万",
+          3
+        ],
+        [
+          "9条->北风",
+          3
+        ],
+        [
+          "东风->9万",
+          1
+        ],
+        [
+          "西风->北风",
+          1
+        ],
+        [
+          "9条->西风",
+          1
+        ],
+        [
+          "5万->北风",
+          1
+        ],
+        [
+          "发财->北风",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "9万",
+          10
+        ],
+        [
+          "5万",
+          6
+        ],
+        [
+          "红中",
+          6
+        ],
+        [
+          "9条",
+          6
+        ],
+        [
+          "西风",
+          5
+        ],
+        [
+          "东风",
+          5
+        ],
+        [
+          "8万",
+          5
+        ],
+        [
+          "发财",
+          4
+        ]
+      ],
+      "recheck_picked": 239,
+      "refresh_fixes": 7
+    }
+  }
+}
