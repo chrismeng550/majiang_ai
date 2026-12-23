@@ -454,6 +454,7 @@ class TableMemory:
         meld_recall_v2: Optional[bool] = None,      # Step5B-R2：副露多候选取最高分候选 + 分差 margin（live 默认开，None=live 门控）
         meld_pending_pairs: Optional[bool] = None,  # Step5B-R2：副露带两张同牌记 pending 锚点（live 默认开，None=live 门控）
         meld_candidate_margin: float = 0.5,  # Step5B-R2：副露候选最高分与次高分的最小分差
+        live_recovery_require_anchor: bool = False,  # Step5B-R4：轮转链自洽恢复需先有强锚点（默认关=P1 冷启动纯轮转也能恢复；开=防错相位 confidently wrong）
         memory_lookup: Optional[Callable[..., Optional[Mapping[str, Any]]]] = None,
         meld_zone_lookup: Optional[Callable[[Sequence[float]], str]] = None,
         on_user_fix: Optional[Callable[[TileTrack, str, Any], Optional[int]]] = None,
@@ -541,6 +542,8 @@ class TableMemory:
         self.meld_recall_v2 = _live_gate if meld_recall_v2 is None else bool(meld_recall_v2)
         self.meld_pending_pairs = _live_gate if meld_pending_pairs is None else bool(meld_pending_pairs)
         self.meld_candidate_margin = float(meld_candidate_margin)
+        self.live_recovery_require_anchor = bool(live_recovery_require_anchor) or bool(
+            _live_gate and _env_on("MAHJONG_LIVE_RECOVERY_REQUIRE_ANCHOR"))
         self._meld_override: Optional[str] = None   # Step5B：副露确认后的接棒玩家（跨 _decide/_reattribute 保留）
         self._meld_override_t: Optional[float] = None
         self.pending_melds: list[dict[str, Any]] = []   # Step5B-R2：副露带两张同牌的 pending 锚点
@@ -567,6 +570,10 @@ class TableMemory:
         self._next_override: Optional[str] = None   # 吃/碰/杠后：下一张由吃碰的人打（不一定是上家的下家）
         self._hand_hint: Optional[tuple[str, float]] = None   # (本家刚打出的牌, 时间)
         self._chain_broken_t: Optional[float] = None          # 刚撤回过一张误检：下一张的归属标待确认
+        # Step5B-R4：链上是否出现过“强锚点”（手牌/副露接棒/用户确认）。冷启动时轮转相位
+        # 无法从“连续干净弃牌”自证（任何相位都干净），turn_recovered 必须等锚点出现后才允许
+        # 把链升为确定——否则相位一错，后续整串 confidently wrong（p6_r4 实测 wrong_owner 0.36）。
+        self._anchored = False
         # live 轮转链自洽恢复（live_turn_recovery=True 才使用）：
         self._recover_run: list[int] = []            # 连续“干净轮转弃牌”候选的 track_id
         self._recover_last_t: Optional[float] = None  # 上一个候选的确认时间
@@ -651,6 +658,7 @@ class TableMemory:
         self._claim = False
         self._next_override = None
         self._hand_hint = None
+        self._anchored = False
         self._recover_run = []
         self._recover_last_t = None
         self._recover_block_frame = None
@@ -1785,6 +1793,7 @@ class TableMemory:
         if self.live_turn_recovery:
             clean_turn = bool(
                 source == "turn" and zone in ZONES and uncertain and not conflict
+                and (self._anchored or not self.live_recovery_require_anchor)   # Step5B-R4：需锚点恢复
                 and not claim and not hand and (not used_origin or weak_agree) and not broken_chain and not tainted
                 and not weak_conflict   # Step5B-R3：弱 origin 冲突降级牌有相反证据，不算“干净”轮转
                 and not tr.collision and not tr.pending_association and not tr.origin_ambiguous
@@ -1812,6 +1821,13 @@ class TableMemory:
         self._turn_certain = bool(zone) and not uncertain
         if self.live_tracking and zone in ZONES and not uncertain and not tr.user_fixed:
             tr.owner_locked = True
+        # Step5B-R4：手牌证据确定的“我打的”、用户确认/标记、事件冻结都是强锚点，
+        # 链上出现过一次即允许后续 turn_recovered 自洽恢复（_anchored 单调，reset 才清）。
+        if not uncertain and (
+            source in ("hand", "claim") or tr.user_fixed or tr.mark_key is not None
+            or tr.event_frozen
+        ):
+            self._anchored = True
         self._claim = False
         self._next_override = None
         self._chain_broken_t = None
@@ -1913,6 +1929,7 @@ class TableMemory:
         self._meld_override_t = float(self._last_t if self._last_t is not None else 0.0)
         self._next_override = player
         self._turn_certain = True
+        self._anchored = True   # Step5B-R4：副露接棒是强锚点，允许下游链转确定
 
     def _register_pending_meld(self, zone: str, tile: str, track_ids: list[int], t: float) -> None:
         """Step5B-R2：副露带两张同牌 → pending 锚点（不确认、不进牌河），第三张出现转正。"""
@@ -2289,6 +2306,7 @@ class TableMemory:
                     self._last_player = tr.zone
                     self._last_discard_id = tr.track_id
                     self._turn_certain = True
+                    self._anchored = True   # Step5B-R4：事件冻结牌（用户确认写入）= 强锚点
                 else:
                     tr.owner_unknown = True
                     tr.zone_conf = 0.0
@@ -2307,6 +2325,7 @@ class TableMemory:
                 self._last_player = tr.zone
                 self._last_discard_id = tr.track_id
                 self._turn_certain = True
+                self._anchored = True   # Step5B-R4：用户确认/标记 = 强锚点
                 self._break_turn_recovery()
                 continue
             if (
@@ -2323,6 +2342,7 @@ class TableMemory:
                 self._last_player = tr.zone
                 self._last_discard_id = tr.track_id
                 self._turn_certain = True
+                self._anchored = True   # Step5B-R4：手牌减少证据 = 强锚点
                 self._break_turn_recovery()
                 continue
             j = i - 1
@@ -3922,11 +3942,16 @@ class HandLock:
 
     @staticmethod
     def _contradicts(locked: Sequence[str], observed: Sequence[str]) -> bool:
-        """新手牌是否足以推翻锁定手牌：张数不同，或至少两张牌不同（一张牌差可能是单帧认错）。"""
+        """新手牌是否足以推翻锁定手牌：张数不同，或至少一张牌不同。
+
+        Step 5B-R4：原来是“至少两张不同”（怕单帧认错），但“锁定牌里 1 张错、观测里换成
+        1 张对”的 1换1 差异集合差恰好=1，永远触发不了重锁——实拍 7筒 被跨牌框错认成
+        发财后，连续 4 帧正确观测也救不回锁定。单帧误翻的保护交给 recheck_frames
+        （连续 3 帧同一组新牌才重锁），不在这里加门槛。"""
         if len(locked) != len(observed):
             return True
         diff = Counter(locked) - Counter(observed)
-        return sum(diff.values()) >= 2
+        return sum(diff.values()) >= 1
 
     def update(
         self, t: float, rows: Sequence[Mapping[str, Any]], *, allow_relock: bool = True,

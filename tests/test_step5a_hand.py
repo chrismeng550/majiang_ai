@@ -315,3 +315,31 @@ def test_change_pending_covers_draw_window():
     disc = has_discard(res, "9筒")
     assert len(disc) == 1 and disc[0]["reason"] == "discard_tsumogiri"
     assert tr.change_pending() is False
+
+
+# ---------------------------------------------------------------------------
+# R4：跨牌伪框剔除（实拍 t=66：白板与7筒之间横跨两牌的框被 0.993 认成发财，
+# 污染手牌锁定并伪造“我打发财”事件）
+# ---------------------------------------------------------------------------
+
+def test_filter_hand_rows_removes_straddle_box():
+    rows = [
+        {"tile": "白板", "conf": 0.99, "box": [1409.0, 677.0, 1540.0, 850.0]},
+        {"tile": "发财", "conf": 0.99, "box": [1504.0, 681.0, 1640.0, 850.0]},   # 横跨白板/7筒
+        {"tile": "7筒", "conf": 0.68, "box": [1596.0, 686.0, 1732.0, 858.0]},
+    ]
+    kept, dropped, _ref = LS._filter_hand_rows(rows, frame_h=FRAME_H)
+    tiles = [r["tile"] for r in kept]
+    assert "发财" not in tiles and "白板" in tiles and "7筒" in tiles, tiles
+    assert dropped >= 1
+
+
+def test_filter_hand_rows_keeps_normal_adjacent_overlap():
+    # 正常手牌：相邻轻微重叠（只压一侧），不能被误删
+    rows = [
+        {"tile": "1筒", "conf": 0.99, "box": [100.0, 650.0, 240.0, 850.0]},
+        {"tile": "2筒", "conf": 0.99, "box": [225.0, 655.0, 360.0, 850.0]},
+        {"tile": "5筒", "conf": 0.99, "box": [345.0, 658.0, 480.0, 850.0]},
+    ]
+    kept, _dropped, _ref = LS._filter_hand_rows(rows, frame_h=FRAME_H)
+    assert [r["tile"] for r in kept] == ["1筒", "2筒", "5筒"]

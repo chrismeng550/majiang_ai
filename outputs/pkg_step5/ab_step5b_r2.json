@@ -1,12 +1,12 @@
 {
   "base": {
     "40-100s": {
-      "owner_top1": 0.0345,
+      "owner_top1": 0.0333,
       "wrong_owner_rate": 0.0,
-      "owner_unknown_rate": 0.9655,
-      "owner_empty_rate": 0.5517,
-      "owner_uncertain_rate": 0.4138,
-      "certain_rate": 0.0345,
+      "owner_unknown_rate": 0.9667,
+      "owner_empty_rate": 0.5667,
+      "owner_uncertain_rate": 0.4,
+      "certain_rate": 0.0333,
       "per_player": {
         "上家": {
           "n": 1,
@@ -16,10 +16,10 @@
           "top1": 0.0
         },
         "下家": {
-          "n": 6,
+          "n": 7,
           "correct": 0,
           "wrong": 0,
-          "unknown": 6,
+          "unknown": 7,
           "top1": 0.0
         },
         "对家": {
@@ -38,8 +38,8 @@
         }
       },
       "chain_break_count": 2,
-      "matched": 29,
-      "evaluable": 33
+      "matched": 30,
+      "evaluable": 34
     },
     "280-320s": {
       "owner_top1": null,
@@ -118,12 +118,12 @@
   },
   "fix": {
     "40-100s": {
-      "owner_top1": 0.0345,
+      "owner_top1": 0.0333,
       "wrong_owner_rate": 0.0,
-      "owner_unknown_rate": 0.9655,
-      "owner_empty_rate": 0.4828,
-      "owner_uncertain_rate": 0.4828,
-      "certain_rate": 0.0345,
+      "owner_unknown_rate": 0.9667,
+      "owner_empty_rate": 0.5,
+      "owner_uncertain_rate": 0.4667,
+      "certain_rate": 0.0333,
       "per_player": {
         "上家": {
           "n": 1,
@@ -133,10 +133,10 @@
           "top1": 0.0
         },
         "下家": {
-          "n": 6,
+          "n": 7,
           "correct": 0,
           "wrong": 0,
-          "unknown": 6,
+          "unknown": 7,
           "top1": 0.0
         },
         "对家": {
@@ -155,8 +155,8 @@
         }
       },
       "chain_break_count": 1,
-      "matched": 29,
-      "evaluable": 33
+      "matched": 30,
+      "evaluable": 34
     },
     "280-320s": {
       "owner_top1": null,

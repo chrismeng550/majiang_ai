@@ -665,6 +665,31 @@ def _filter_hand_rows(
             dropped += 1
             continue
         out.append(r)
+    # Step 5B-R4：跨牌框剔除——手牌并排立着，正常框最多和一侧邻居轻微重叠；
+    # 同时压住左右两张牌（两侧 IoU 都 >=0.10）的框是横跨两牌的伪框，
+    # 分类器会把它读成离谱牌名并高置信锁死（实拍：白板+7筒 跨框 → 0.993“发财”，
+    # 之后 4 帧全对也救不回锁定手牌）。剔除与两侧邻居都重叠的那个框。
+    if len(out) >= 3:
+        out.sort(key=lambda r: r["box"][0])
+
+        def _iou(p: Sequence[float], q: Sequence[float]) -> float:
+            ix1, iy1 = max(p[0], q[0]), max(p[1], q[1])
+            ix2, iy2 = min(p[2], q[2]), min(p[3], q[3])
+            inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+            if inter <= 0:
+                return 0.0
+            a = max(1e-6, (p[2] - p[0]) * (p[3] - p[1]))
+            c = max(1e-6, (q[2] - q[0]) * (q[3] - q[1]))
+            return inter / (a + c - inter)
+
+        straddle: set[int] = set()
+        for i in range(1, len(out) - 1):
+            b = out[i]["box"]
+            if _iou(b, out[i - 1]["box"]) >= 0.10 and _iou(b, out[i + 1]["box"]) >= 0.10:
+                straddle.add(i)
+        if straddle:
+            out = [r for i, r in enumerate(out) if i not in straddle]
+            dropped += len(straddle)
     return out, dropped, cur_ref
 
 
@@ -1180,6 +1205,15 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
                           live_meld_turn=live_tracking and _step5b_flag("MAHJONG_LIVE_MELD_TURN"),
                           live_ambiguity_pass=live_tracking and _step5b_flag("MAHJONG_LIVE_AMBIGUITY_PASS"),
                           live_flag_release_hits=_release_hits,
+                          # Step 5B-R4：origin 强证据门槛收紧（0.72→0.80，实拍里 0.72 档的
+                          # “看手从哪一侧伸进来”把 下家·1条 判成了 上家·发财）；弱证据降级
+                          # 默认开：弱 origin 与轮转冲突时保留轮转猜测（待确认），不留空洪水。
+                          origin_strong_conf=0.80 if live_tracking else 0.72,
+                          origin_weak_mode=live_tracking and _step5b_flag("MAHJONG_ORIGIN_WEAK_MODE"),
+                          # Step5B-R4：轮转恢复需强锚点（手牌/副露/用户确认）在先——p6_r4 实测
+                          # 冷启动纯轮转恢复把错误相位转成确定（wrong_owner 0.36），宁缺毋滥。
+                          live_recovery_require_anchor=live_tracking
+                          and _step5b_flag("MAHJONG_LIVE_RECOVERY_REQUIRE_ANCHOR"),
                           live_tracking=live_tracking, assoc_margin=0.20 if live_tracking else 0.40)
     record.table_memory = memory
     return memory

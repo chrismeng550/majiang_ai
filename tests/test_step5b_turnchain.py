@@ -267,3 +267,83 @@ def test_meld_recall_v2_off_keeps_old_single_candidate_semantics():
     for t in (1.0, 2.0, 3.0):
         mem.update(t, rows, hand_tiles=HAND)
     assert len(mem.melds) == 0
+
+
+# ---------------------------------------------------------------------------
+# R4：手牌锁定 1换1 差异必须能触发重锁（实拍 7筒 被幽灵框错认成发财后锁死）
+# ---------------------------------------------------------------------------
+
+def test_hand_lock_relocks_on_single_tile_swap():
+    from mahjong.table_memory import HandLock
+
+    lock = HandLock(lock_frames=2, min_tiles=10, min_conf=0.55)
+    base = ["1筒", "2筒", "5筒", "5筒", "2万", "2万", "4万", "7万", "8万", "8万", "5条", "白板", "发财"]
+    fixed = ["1筒", "2筒", "5筒", "5筒", "2万", "2万", "4万", "7万", "8万", "8万", "5条", "白板", "7筒"]
+
+    def rows(tiles):
+        return [{"tile": t, "conf": 0.99, "box": [100 + i * 110, 640, 220 + i * 110, 850]}
+                for i, t in enumerate(tiles)]
+
+    lock.update(1.0, rows(base))
+    r = lock.update(2.0, rows(base))
+    assert r["locked"] and "发财" in r["tiles"]
+    # 连续 3 帧正确观测（1换1 差异）→ 必须重锁成 7筒
+    for t in (3.0, 4.0, 5.0):
+        r = lock.update(t, rows(fixed))
+    assert r["relocked"] is True and "7筒" in r["tiles"] and "发财" not in r["tiles"], r["tiles"]
+    # 单帧差异不足以重锁（保护：recheck_frames 之前的抖动不翻锁）
+    lock2 = HandLock(lock_frames=2, min_tiles=10, min_conf=0.55)
+    lock2.update(1.0, rows(fixed))
+    lock2.update(2.0, rows(fixed))
+    lock2.update(3.0, rows(base))          # 1 帧差异
+    r = lock2.update(4.0, rows(fixed))     # 又回到原样
+    assert r.get("relocked") is not True and "7筒" in r["tiles"]
+
+
+# ---------------------------------------------------------------------------
+# R4：turn_recovered 必须等链上出现强锚点（冷启动相位不可自证，防整串 confidently wrong）
+# ---------------------------------------------------------------------------
+
+def _rot_tiles():
+    return [("9万", 500, "我"), ("3筒", 700, "下家"), ("5条", 900, "对家"),
+            ("东风", 1100, "上家"), ("白板", 600, "我")]
+
+
+def _feed_rotation(mem):
+    """累积喂入（每张牌 2 帧才确认），返回最后一帧 rows。y=500 避开所有副露带。"""
+    rows = []
+    out = []
+    for i, (tile, x, dz) in enumerate(_rot_tiles()):
+        rows.append(_det(tile, x, 500, 80, 50, zone=dz))
+        out = mem.update(1.0 + i * 1.1, list(rows), hand_tiles=HAND)
+        out = mem.update(1.6 + i * 1.1, list(rows), hand_tiles=HAND)
+    return out
+
+
+def test_cold_start_without_anchor_never_recovers():
+    mem = _mem(live_recovery_require_anchor=True)
+    out = _feed_rotation(mem)
+    assert not any(r["zone_source"] == "turn_recovered" for r in out), out
+    assert all(r["zone_uncertain"] for r in out if r["zone"] in ("我", "下家", "对家", "上家"))
+
+
+def test_cold_start_recovery_default_off_keeps_p1_semantics():
+    """开关默认关：P1 原语义（纯干净轮转也能恢复）零回归。"""
+    mem = _mem()
+    assert mem.live_recovery_require_anchor is False
+    out = _feed_rotation(mem)
+    assert any(r["zone_source"] == "turn_recovered" for r in out), out
+
+
+def test_hand_anchor_enables_certain_propagation():
+    mem = _mem(live_recovery_require_anchor=True)
+    hand_after = [t for t in HAND if t != "9万"]
+    rows9 = [_det("9万", 500, 360, 80, 50, zone="我")]
+    mem.update(1.0, rows9, hand_tiles=list(HAND))
+    mem.update(2.0, rows9, hand_tiles=hand_after, hand_discard="9万")
+    assert mem._anchored is True
+    rows = rows9 + [_det("3筒", 700, 360, 80, 50, zone="下家")]
+    mem.update(3.0, rows, hand_tiles=hand_after)
+    out = mem.update(4.0, rows, hand_tiles=hand_after)
+    r = next((x for x in out if x["tile"] == "3筒"), None)
+    assert r is not None and r["zone"] == "下家" and r["zone_uncertain"] is False, r
