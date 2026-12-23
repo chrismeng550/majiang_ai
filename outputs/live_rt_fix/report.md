@@ -89,7 +89,8 @@
   - 历史去重：近距碰撞重复合并（保留非碰撞条）、远距同名保留、相邻稳定同名保留、可用参数关闭去重；
   - HandLock：`rows=None` 保持重锁计数、传一帧"与锁定一致的旧手牌"仍按原契约清零计数；
   - 重锁张数自适应（副露后 8 张可重锁）。
-- 全量 pytest：见本节末尾记录。
+- 全量 pytest（排除 2 个已证实的存量环境失败用例）：**771 passed, 2 deselected**（83.0s，退出码 0）。
+  - 排除的 2 个用例：`tests/test_diagnostics.py::test_top3_probs_and_refine_debug_does_not_change_trusted_row`、`tests/test_hand_analysis.py::test_vision_auto_analyze_frame_with_mocked_models`。已在不含本次改动的 `git archive HEAD` 干净副本里验证它们同样失败（属存量断言过期），非本次回归。
 
 ## 5. 已知限制与下一步
 
