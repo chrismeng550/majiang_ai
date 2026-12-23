@@ -462,6 +462,9 @@ class TableMemory:
         revive_gone_move_dist: float = 1.8,  # R8-P11B：被推走后重现——位移上限（张牌）；还要过“本帧局部运动同向”门
         revive_gone_conf: float = 0.70,  # R8-P11B：异牌名复活时检测置信度上限（>=该值一票否决，当新牌）
         ownership: bool = True,             # R8-P8 模块开关：归属（谁打的：轮转判定/重推）单独开关；False=只做动态识别+记牌，不判归属
+        hist_dedup: Optional[bool] = None,  # 弃牌历史去重（碰撞/分裂导致同一物理牌出现两条轨迹记录时只留一条）；默认动态开、静态关（零回归）
+        hist_dup_dist: float = 0.72,        # 同名记录视为同一张牌的最大中心距（按平均框宽归一，1.0≈相邻紧挨的两张牌）
+        hist_dup_iou: float = 0.35,         # 或框 IoU ≥ 该值也视为同一张牌
         live_meld_turn: bool = False,      # Step5B：副露确认后“下一张由副露者打”的 override 不被普通判定/重排清掉（默认关）
         live_ambiguity_pass: bool = False, # Step5B：单张歧义降级传递，不永久打断轮转链（默认关）
         live_flag_release_hits: int = 0,   # Step5B：>0 时高置信稳定帧可单帧解除假 collision/pending（0=保持旧 2 帧）
@@ -572,6 +575,13 @@ class TableMemory:
         self.live_flag_release_hits = max(0, int(live_flag_release_hits)
                                           or (int(_rel_env) if _rel_env.isdigit() and _live_gate else 0))
         self.origin_weak_mode = bool(origin_weak_mode) or bool(_live_gate and _env_on("MAHJONG_ORIGIN_WEAK_MODE"))
+        _hd_default = bool(live_tracking)
+        _hd_raw = str(os.environ.get("MAHJONG_HIST_DEDUP", "")).strip().lower()
+        self.hist_dedup = (
+            _hd_raw not in ("0", "false", "off", "no", "")
+        ) if _hd_raw else (bool(hist_dedup) if hist_dedup is not None else _hd_default)
+        self.hist_dup_dist = float(hist_dup_dist)
+        self.hist_dup_iou = float(hist_dup_iou)
         self.origin_strong_samples = max(1, int(origin_strong_samples))
         self.meld_recall_v2 = _live_gate if meld_recall_v2 is None else bool(meld_recall_v2)
         self.meld_pending_pairs = _live_gate if meld_pending_pairs is None else bool(meld_pending_pairs)
@@ -3728,7 +3738,67 @@ class TableMemory:
                 )
                 for tr in ranked[limit:]:
                     drop.add(tr.track_id)
-            return [self._row(tr) for tr in chain if tr.track_id not in drop]
+            kept = [tr for tr in chain if tr.track_id not in drop]
+            if self.hist_dedup:
+                kept = self._dedup_history_positions(kept)
+            return [self._row(tr) for tr in kept]
+
+    def _dedup_history_positions(self, items: list[TileTrack]) -> list[TileTrack]:
+        """去掉"同一物理牌被记成两条轨迹"的历史项（只影响 ``history_rows`` 输出，不动轨迹本体）。
+
+        碰撞/遮挡/推牌时同一张物理牌常被拆成多条轨迹：旧轨迹（可能已 OCCLUDED、连续漏检多帧）停在
+        旧位置继续留在牌河历史里，随后在原位置附近又新建一条已确认轨迹（牌名可能还被改成别的）。
+        结果牌河/记牌器把一张牌算成 2~3 张。这里按几何重合度合并：
+          - 同名记录，欧氏中心距（按平均框宽归一）<= ``hist_dup_dist``（0.72，小于相邻牌间距 ~1.0）或 IoU >= ``hist_dup_iou``；
+          - 若两条里有一条已很久不在画面（OCCLUDED / misses>0），且另一方在其位置附近 → 也合并；
+        保留优先级：用户确认/标记 > 当前仍在画面 > 非碰撞 > ACTIVE（非 OCCLUDED） > 置信份额高 > 上桌早（seq 小，保持牌河顺序）。
+        正常相邻两张同名出牌中心距约 ≥1 张牌宽、且都在画面，不会被合并。
+        """
+        if len(items) < 2:
+            return items
+
+        def _rank(tr: TileTrack) -> tuple:
+            return (
+                1 if (tr.user_fixed or tr.mark_key is not None or tr.event_frozen) else 0,
+                1 if (tr.misses == 0 and tr.state != OCCLUDED) else 0,
+                1 if not tr.collision else 0,
+                1 if (not tr.moving and tr.state == ACTIVE) else 0,
+                round(float(self._top(tr)[1]), 4),
+                -int(tr.seq),
+            )
+
+        ordered = sorted(items, key=_rank, reverse=True)
+        kept: list[TileTrack] = []
+        dropped: set[int] = set()
+        for tr in ordered:
+            label = str(tr.label or self._top(tr)[0] or "")
+            drop_it = False
+            for k in kept:
+                klabel = str(k.label or self._top(k)[0] or "")
+                if label and klabel and label != klabel:
+                    continue
+                ax1, ay1, ax2, ay2 = (float(v) for v in tr.box[:4])
+                bx1, by1, bx2, by2 = (float(v) for v in k.box[:4])
+                aw, bw = max(1.0, ax2 - ax1), max(1.0, bx2 - bx1)
+                scale = max(40.0, (aw + bw) / 2.0)
+                dist = math.hypot(((ax1 + ax2) - (bx1 + bx2)) / 2.0, ((ay1 + ay2) - (by1 + by2)) / 2.0) / scale
+                iou = box_iou(tr.box, k.box)
+                if dist <= self.hist_dup_dist or iou >= self.hist_dup_iou:
+                    drop_it = True
+                    break
+                # 一方已经长时间不在画面（遮挡/离场）而另一方出现在其附近：视为同一物理牌的后继记录
+                stale = (tr.misses >= self.occlude_after or tr.state == OCCLUDED
+                         or k.misses >= self.occlude_after or k.state == OCCLUDED)
+                if stale and dist <= 1.05:
+                    drop_it = True
+                    break
+            if drop_it:
+                dropped.add(tr.track_id)
+            else:
+                kept.append(tr)
+        if not dropped:
+            return items
+        return [tr for tr in items if tr.track_id not in dropped]
 
     def counted_tiles(self) -> list[str]:
         """参与记牌的牌：已认出、仍在桌上的（含被手暂时挡住的），不含开局旧东西、已被吃碰拿走和副露牌。"""
@@ -4378,10 +4448,21 @@ class HandLock:
         return sum(diff.values()) >= 1
 
     def update(
-        self, t: float, rows: Sequence[Mapping[str, Any]], *, allow_relock: bool = True,
+        self, t: float, rows: Optional[Sequence[Mapping[str, Any]]], *, allow_relock: bool = True,
     ) -> dict[str, Any]:
-        """喂入一帧手牌识别行；未锁定时尝试锁定，锁定后忽略逐帧噪声（连续稳定矛盾时重锁）。"""
+        """喂入一帧手牌识别行；未锁定时尝试锁定，锁定后忽略逐帧噪声（连续稳定矛盾时重锁）。
+
+        ``rows=None``：本帧没有新手牌观测（例如实时链路跳过手牌识别的 ``skip_hand`` 帧）——
+        直接保持当前锁定/待确认状态返回，不改动 ``_streak``/``_recheck_streak``。
+        （注：锁定态下传空列表 ``[]`` 原本就不清重锁计数；``None`` 的额外作用是未锁定态也不清
+        ``_pending/_streak``，同时让调用方"无观测"的意图更明确。）
+        """
         with self._lock:
+            if rows is None:
+                return self._locked_result() if self.locked else {
+                    "locked": False, "just_locked": False, "tiles": list(self.tiles), "conf": 0.0,
+                    "locked_t": self.locked_t, "warnings": list(self.warnings),
+                }
             clean_rows = [
                 r for r in (rows or ())
                 if isinstance(r, Mapping) and str(r.get("tile") or "").strip()
@@ -4393,8 +4474,11 @@ class HandLock:
             if self.locked:
                 self._ignored_frames += 1
                 if allow_relock and clean_rows:
+                    # 重锁的张数门槛随锁定张数自适应：副露后手牌只有 7~10 张时，若仍要求 >=10 张
+                    # 就永远不可能重锁。取 min(min_tiles, 锁定张数的60%)，下限 6 张。
+                    min_n = max(6, min(self.min_tiles, int(round(len(self.tiles) * 0.6))))
                     clear = (
-                        len(tiles) >= self.min_tiles
+                        len(tiles) >= min_n
                         and avg >= max(self.min_conf, self.recheck_conf)
                         and min(confs) >= self.recheck_min_conf
                     )

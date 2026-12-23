@@ -924,6 +924,17 @@ class GlassesVision:
             self._refine_table_rows(
                 frame, todo, allowed, debug=debug, cluster_duplicates=bool(cluster_duplicates),
             )
+        elif _fast_new_cls_enabled() and table_rows:
+            # fast 追赶帧：已锁定牌跳过分类，但新出现的牌仍做一次单方向分类复核（比检测标签准得多），
+            # 避免 fast 帧新牌只用检测标签导致牌名错后锁错。MAHJONG_FAST_NEW_CLS=0 回退旧行为。
+            known_fast = [list(b[:4]) for b in (known_boxes or ()) if b is not None and len(b) >= 4]
+            todo_fast = ([r for r in table_rows if not _box_in_known(r['box'], known_fast)]
+                         if known_fast else list(table_rows))
+            if todo_fast:
+                self._refine_table_rows(
+                    frame, todo_fast, allowed, debug=False,
+                    cluster_duplicates=bool(cluster_duplicates), rotations=(0,),
+                )
         table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         by_zone: dict[str, list[str]] = {}
         for row in table_rows:
@@ -1175,6 +1186,7 @@ class GlassesVision:
     def _refine_table_rows(
         self, frame: np.ndarray, rows: list[dict[str, Any]], allowed: set[str],
         debug: bool = False, classify_only: bool = False, cluster_duplicates: bool = False,
+        rotations: Optional[Sequence[int]] = None,
     ) -> None:
         """桌面牌牌名复核（原地修改 ``rows``）。
 
@@ -1194,6 +1206,7 @@ class GlassesVision:
         """
         if not rows:
             return
+        rotations = tuple(rotations) if rotations is not None else TABLE_CLS_ROTATIONS
         if cluster_duplicates and len(rows) > 1:
             order = sorted(range(len(rows)), key=lambda i: -float(rows[i].get("conf") or 0.0))
             groups: list[list[int]] = []
@@ -1212,6 +1225,7 @@ class GlassesVision:
                 reps = [g[0] for g in groups]
                 self._refine_table_rows(
                     frame, [rows[i] for i in reps], allowed, debug=debug, classify_only=classify_only,
+                    rotations=rotations,
                 )
                 for g in groups:
                     if len(g) < 2:
@@ -1226,7 +1240,7 @@ class GlassesVision:
         tensors: list[np.ndarray] = []
         spans: list[tuple[int, int]] = []
         for row in rows:
-            ts = self._table_crop_tensors(frame, row, rotations=TABLE_CLS_ROTATIONS)
+            ts = self._table_crop_tensors(frame, row, rotations=rotations)
             spans.append((len(tensors), len(tensors) + len(ts)))
             tensors.extend(ts)
         probs = self._classify_tensors(tensors)
@@ -1242,6 +1256,17 @@ class GlassesVision:
                 if tile in allowed:
                     preds.append((tile, float(p[idx]), p))
             if not preds:
+                continue
+            if len(preds) == 1 and len(rotations) == 1 and not classify_only and not debug:
+                # 单方向快速复核（fast 帧新牌专用）：置信度门槛把关，不够就保留检测标签
+                det_c = float(row.get('det_conf') if row.get('det_conf') is not None else (row.get('conf') or 0.0))
+                tr1 = det_c >= TABLE_TRUST_CONF
+                tile1, conf1, probs1 = preds[0]
+                if conf1 >= (TABLE_CLS_STRONG if tr1 else TABLE_CLS_ACCEPT):
+                    cal_t, _ = _calibrate_tile_label(tile1, conf1, probs1, _TILE_CLASSES)
+                    row['tile'] = cal_t
+                    row['conf'] = round(float(conf1), 3)
+                    row['cls_source'] = 'cls_fast1'
                 continue
             counts = Counter(tile for tile, _, _ in preds)
             top_tile, votes = counts.most_common(1)[0]
@@ -1292,6 +1317,10 @@ class GlassesVision:
             else:
                 row["conf"] = round(max(float(row.get("conf") or 0.0), best_conf), 3)
                 row["cls_source"] = row.get("cls_source") or "cls_vote"
+
+
+def _fast_new_cls_enabled() -> bool:
+    return str(os.environ.get('MAHJONG_FAST_NEW_CLS', '1')).strip().lower() not in ('0', 'false', 'off', 'no', '')
 
 
 def _meld_roi_enabled() -> bool:

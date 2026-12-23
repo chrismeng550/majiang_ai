@@ -129,7 +129,8 @@ AUTO_STALE_TOL = 8.0
 AUTO_FAST_LAG = 1.8   # 上一帧处理期间目标时间前进超过该值 → 本帧走快速模式（跳过桌面牌复核）
 # 手牌锁定后不再逐帧重认：每隔这么久才完整识别一次手牌（发现出牌/摸牌、允许重锁），
 # 其余帧跳过整条手牌分支（省 ~0.45s/帧，播放时识别更跟得上）；手牌框沿用上一帧做横带过滤。
-HAND_RECHECK_GAP = 3.5   # 手牌锁定后每隔多少秒复核一次（复核帧会顺带跑 ROI 与桌面牌完整分类）
+HAND_RECHECK_GAP = 1.2   # 手牌锁定后每隔多少秒复核一次（默认由 3.5 缩短到 1.2，见 MAHJONG_HAND_RECHECK_GAP）
+HAND_RECHECK_GAP_LEGACY = 3.5
 # 关键帧门控（Step 3）：桌面 ROI 与上一帧几乎没变化时跳过 ROI 局部放大检测（省 ~170ms/帧），
 # 变化大或超过 ROI_GAP 时立即做；检测/跟踪仍逐帧进行（整帧跳过会打断跟踪连续性，已实测否决）。
 # 0.5s 采样实测：40–100s 约 27% 帧、280–320s 约 23% 帧桌面平均绝对差 < 8。
@@ -2313,6 +2314,20 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         return
     record.auto_status = "running"
     reader = None
+    reader_aux = None   # 辅助读帧器：补帧/探针/追拍专用，避免污染主 reader 的顺序游标
+
+    def _aux_read(ts: float) -> Any:
+        """用独立解码器读非主帧时刻（t±0.35 探针、t+0.3/0.6 补帧、出牌追拍）。
+
+        主 reader 只按递增的目标时间读帧，保持顺序 grab（~95ms/帧）。若混用同一解码器，
+        补帧/追拍把游标推到 t+0.6 后，下一主帧（t+0.4）只能重新 seek（~325ms/帧）。
+        """
+        nonlocal reader_aux
+        if not _env_flag("MAHJONG_AUX_READER", "1"):
+            return reader.read_at(ts)   # 回退旧行为：补帧/追拍与主帧共用同一解码器
+        if reader_aux is None:
+            reader_aux = VideoFrameReader(record.video_path)
+        return reader_aux.read_at(ts)
 
     rules0 = record.doc.effective_rules()
     turn_order = tuple(rules0.get("turn_order") or ("我", "下家", "对家", "上家"))
@@ -2405,6 +2420,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 extra["hand_boxes_hint"] = hand_boxes_hint
         if not roi:
             extra["roi"] = False
+        # 动态链路：同一张牌被整帧/局部放大重复框出多次时，只对代表框做分类复核、其余复制结果
+        # （vision_auto._refine_table_rows 的 cluster_duplicates），牌名不变、分类张数下降。
+        if _env_flag("MAHJONG_CLUSTER_DUP", "1"):
+            extra["cluster_duplicates"] = True
         if known_boxes:
             try:
                 return engine.analyze_frame(
@@ -2494,19 +2513,29 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                         recent_frames.popleft()
 
         known: list[list[float]] = []
-        if not fast:
-            with contextlib.suppress(Exception):
+        with contextlib.suppress(Exception):
+            if not fast:
                 recheck_ids = []
                 budget = _lock_recheck_budget()
                 if memory is not None and budget > 0:
                     recheck_ids = memory.pick_recheck_ids(t, budget)
                 known = memory.locked_boxes(motion, exclude_ids=recheck_ids)
+            else:
+                # fast 帧也传已锁定框：新牌做单方向分类复核时跳过这些位置（MAHJONG_FAST_NEW_CLS=0 时不影响结果）
+                known = memory.locked_boxes(motion)
         # 手牌已经锁定、且不是手动纠正时段：除了每隔 HAND_RECHECK_GAP 秒（或 fast 帧之外）的复核帧，
         # 其余帧跳过整条手牌分支（省 ~0.45s/帧，播放时更跟得上）；完整识别帧仍会更新手牌、发现出牌/摸牌。
+        _hgap_raw = str(os.environ.get("MAHJONG_HAND_RECHECK_GAP", "")).strip()
+        try:
+            _hgap = float(_hgap_raw) if _hgap_raw else HAND_RECHECK_GAP
+        except ValueError:
+            _hgap = HAND_RECHECK_GAP
+        # fast 帧是否也复核手牌（默认开：缩短锁定手牌的错误持续时间；=0 回退旧的“仅非 fast 帧复核”）
+        _hfallow = _env_flag("MAHJONG_HAND_FAST_RECHECK", "1")
         need_hand = (
             (not hand_lock.locked)
             or _manual_hand_active(record, t)
-            or (not fast and (t - last_hand_full_t) >= HAND_RECHECK_GAP)
+            or ((not fast or _hfallow) and (t - last_hand_full_t) >= _hgap)
             # Step 5A-R3：v2 证据层在完整手牌帧上看到待确认变化时，提前（最多每 0.6s 一次）复核手牌，
             # 避免 3.5s 稀疏采样错过“摸牌→打牌”的短暂窗口；MAHJONG_HAND_V2=0 时完全不生效。
             or (_hand_v2_enabled() and hand_tracker.change_pending()
@@ -2668,14 +2697,17 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             else:
                 # 只把“完整手牌帧”喂给 HandLock：残缺帧（手臂遮挡/漏检）不参与锁定/重锁，
                 # 否则锁定手牌会被 12 张/10 张的遮挡帧改写成残缺手牌（R8-P2：未锁定时同样要求 full）。
-                lock_rows_v2 = hand_rows_v2 if hs.get("full") else []
+                # 只把"完整手牌观测"喂给 HandLock；skip_hand 帧或残缺帧传 None（无观测、保持 streak），
+                # 不再传空列表——空列表会被当成"看到 0 张牌"而清掉待锁定/重锁的连续计数。
+                lock_rows_v2 = hand_rows_v2 if (hs.get("full") and hand_rows_v2) else None
                 hl = hand_lock.update(
                     t, lock_rows_v2, allow_relock=not _manual_hand_active(record, t),
                 )
         else:
             hs = hand_stab.update(t, res.get("hand_tiles") or [], observe=not hand_skipped)
             hl = hand_lock.update(
-                t, res.get("hand") or [], allow_relock=not _manual_hand_active(record, t),
+                t, (None if hand_skipped else (res.get("hand") or [])),
+                allow_relock=not _manual_hand_active(record, t),
             )
         if hand_lock.locked:
             relocked = bool(hl.get("just_locked") or hl.get("relocked"))
@@ -2898,7 +2930,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                         probes_left -= 1
                         continue
                     try:
-                        frame = reader.read_at(alt)
+                        frame = _aux_read(alt)
                     except Exception:
                         frame = None
                     if frame is None:
@@ -2913,10 +2945,15 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             rules = record.doc.effective_rules()
             # 播放中目标时间持续前进：每帧推理约 1 秒，等推理完客户端已把目标推过好几个整数秒。
             # 这里在推理前先按“当前”目标跳过去（最多 3 次），避免页面一直拿到过时数秒的画面。
+            _chase_lag_raw = str(os.environ.get("MAHJONG_CHASE_LAG", "")).strip()
+            try:
+                _chase_lag = float(_chase_lag_raw) if _chase_lag_raw else 1.0
+            except ValueError:
+                _chase_lag = 1.0
             chase = 0
             while chase < 3:
                 now_t = float(record.target_t)
-                if now_t - t < 1.0:
+                if now_t - t < _chase_lag:
                     break
                 t2 = min(max(now_t, record.start_time), max(record.start_time, record.end_time - 0.05))
                 if int(t2) <= bucket:
@@ -2939,9 +2976,14 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             key_gray = _desk_small_gray(frame)
             desk_diff = _desk_diff(last_key_gray, key_gray)
             last_key_gray = key_gray
+            _afl_raw = str(os.environ.get("MAHJONG_AUTO_FAST_LAG", "")).strip()
+            try:
+                _afl = float(_afl_raw) if _afl_raw else AUTO_FAST_LAG
+            except ValueError:
+                _afl = AUTO_FAST_LAG
             fast = (chase > 0) or (
-                last_t_seen is not None and (t - last_t_seen) >= AUTO_FAST_LAG
-            ) or (last_bucket is not None and (t - float(last_bucket)) >= AUTO_FAST_LAG)
+                last_t_seen is not None and (t - last_t_seen) >= _afl
+            ) or (last_bucket is not None and (t - float(last_bucket)) >= _afl)
             # 播放中按 ROI_GAP 隔一段时间做一次 ROI 局部放大检测（保留小牌召回，同时大幅降低平均帧耗时）；
             # 桌面有明显变化（desk_diff >= KEYFRAME_DIFF）时立即做一次；暂停/几乎停住时每次都做。
             roi_now = (not fast) and (
@@ -2966,7 +3008,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     if extra >= 2 or int(tt) != bucket or tt >= record.end_time:
                         continue
                     try:
-                        f2 = reader.read_at(tt)
+                        f2 = _aux_read(tt)
                     except Exception:
                         f2 = None
                     if f2 is None:
@@ -3000,7 +3042,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     if tt > float(record.target_t) + 0.45 or float(record.target_t) - t > PLAY_DENSE_MAX_LAG + 0.8:
                         break
                     try:
-                        f2 = reader.read_at(tt)
+                        f2 = _aux_read(tt)
                     except Exception:
                         f2 = None
                     if f2 is None:
@@ -3052,6 +3094,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         if reader is not None:
             with contextlib.suppress(Exception):
                 reader.close()
+        if reader_aux is not None:
+            with contextlib.suppress(Exception):
+                reader_aux.close()
 
 
 def discard_conflict(
