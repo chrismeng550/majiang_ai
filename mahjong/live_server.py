@@ -26,7 +26,7 @@ import os
 import threading
 import time
 import uuid
-from collections import deque
+from collections import Counter, deque
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -492,6 +492,486 @@ def _manual_hand_active(record: "LiveSessionRecord", t: float) -> bool:
         return abs(float(t) - float(mt)) <= MANUAL_HAND_WINDOW
     except (TypeError, ValueError):
         return True
+
+
+# ---------------------------------------------------------------------------
+# Step 5A-R3：手牌出牌证据 v2（更稳的手牌行集合 + 换手容忍 + 摸牌抖动抑制）
+# ---------------------------------------------------------------------------
+# 背景：旧 HandStabilizer 直接吃逐帧手牌列表，存在三个问题：
+#   1) 手牌行里混入桌面牌/越界框/低置信误检时，张数抖动被当成“少了一张”；
+#   2) 列表顺序敏感（换手/重排被当成变化），一次重排就可能凑出 1 换 1 假出牌；
+#   3) 遮挡/摸牌瞬间（13→8→13、13→14→13 同牌）也会触发/打断稳定计数。
+# v2 只改“手牌证据层”（不改归属判定）：先做手牌横带过滤，再用顺序无关的牌集合 +
+# 完整手牌帧门槛 + 变化持续确认产出 discard，并给出证据质量；MAHJONG_HAND_V2=0 回退旧链路。
+HAND_V2_MIN_CONF = 0.40          # 手牌行最低置信度（低于该值视为噪声行）
+HAND_V2_BAND_Y_FRAC = 0.55       # 手牌横带：框中心 y 必须低于画面高度的该比例
+HAND_V2_BAND_CY_TOL = 0.42       # 框中心 y 相对手牌横带基准的最大偏离（×中位牌高）
+HAND_V2_BAND_H_RANGE = (0.55, 1.80)   # 牌高相对中位牌高的允许范围
+HAND_V2_BAND_W_RANGE = (0.50, 1.90)   # 牌宽相对中位牌宽的允许范围
+HAND_V2_CONFIRM_OBS = 3          # 手牌状态变化需连续观测的帧数（0.3s 采样≈0.9s，压掉瞬时误读/遮挡）
+HAND_V2_CONFIRM_LONG_S = 1.0     # 或只需 2 次观测但已持续至少该秒数（线上 3.5s 复核节奏）
+HAND_V2_FULL_WINDOW = 60.0       # 统计“完整手牌张数”的最近窗口（秒）
+HAND_V2_REST_COUNTS = (1, 4, 7, 10, 13)   # 静息手牌张数：13 - 3×副露数
+HAND_V2_REST_MAP = {14: 13, 11: 10, 8: 7, 5: 4, 2: 1}   # 摸牌后多一张 → 还原静息张数
+HAND_V2_SETTLED_OBS = 2          # 出牌前“旧手牌”至少稳定观测过的帧数（防止在噪声态上直接判出牌）
+HAND_V2_RESET_OBS = 4            # 多张缺失/整体换手持续这么多帧 → 接受为新手牌（不产出出牌）
+HAND_V2_RESET_MIN_S = 1.2        # 且持续至少该秒数
+HAND_V2_DRAW_GRACE_S = 0.75      # 兼容旧参数（摸切判定已改为看摸牌持续观测帧数）
+HAND_V2_RECHECK_GAP_S = 0.6      # 待确认变化/摸牌待打期间提前复核手牌的最小间隔（秒）
+
+
+def _hand_v2_enabled() -> bool:
+    """手牌出牌证据 v2 开关（默认开；MAHJONG_HAND_V2=0 回退旧 HandStabilizer 链路）。"""
+    return _env_flag("MAHJONG_HAND_V2")
+
+
+def _hand_rest_count(n: int) -> int:
+    """把观测到的张数还原成静息手牌张数（13/10/7/4/1）。
+
+    观测张数 = 静息张数（13-3k）或 摸牌后 +1；遮挡只会更少。
+    取“不小于 n-1 的最小静息张数”：14→13、13→13、12→13（13 被挡 1 张）、
+    11→10、10→10、9→10、8→7、7→7、6→7、5→4、4→4、3→4、2→1、1→1。
+    """
+    n = int(n or 0)
+    if n <= 0:
+        return 0
+    for r in HAND_V2_REST_COUNTS:
+        if r >= n - 1:
+            return r
+    return HAND_V2_REST_COUNTS[-1]
+
+
+def _hand_tile_sort_key(tile: str) -> tuple:
+    """手牌规范排序键（万→筒→条→风→箭），使比较与顺序无关（换手/重排不产生变化）。"""
+    s = str(tile or "")
+    groups = {"万": 0, "筒": 1, "条": 2}
+    winds = {"东": 0, "南": 1, "西": 2, "北": 3}
+    dragons = {"红中": 0, "中": 0, "发财": 1, "发": 1, "白板": 2, "白": 2}
+    if len(s) >= 2 and s[-1] in groups and s[:-1].isdigit():
+        return (groups[s[-1]], int(s[:-1]), 0, s)
+    if s in dragons:
+        return (4, dragons[s], 0, s)
+    if s and s[0] in winds:
+        return (3, winds[s[0]], 0, s)
+    if s and s[0] in dragons:
+        return (4, dragons[s[0]], 0, s)
+    return (9, 0, 0, s)
+
+
+def _hand_band_ref(rows: Sequence[Any]) -> Optional[dict[str, float]]:
+    """从手牌行估计横带基准（中位中心 y / 牌高 / 牌宽）。"""
+    cys, hs, ws = [], [], []
+    for r in rows or ():
+        b = r.get("box") if isinstance(r, dict) else None
+        if not b or len(b) < 4:
+            continue
+        try:
+            x1, y1, x2, y2 = (float(v) for v in b[:4])
+        except (TypeError, ValueError):
+            continue
+        if x2 <= x1 or y2 <= y1:
+            continue
+        cys.append((y1 + y2) / 2.0)
+        hs.append(y2 - y1)
+        ws.append(x2 - x1)
+    if not cys:
+        return None
+
+    def _med(vals: list[float]) -> float:
+        v = sorted(vals)
+        n = len(v)
+        return v[n // 2] if n % 2 else 0.5 * (v[n // 2 - 1] + v[n // 2])
+
+    return {"cy": _med(cys), "h": max(1.0, _med(hs)), "w": max(1.0, _med(ws))}
+
+
+def _filter_hand_rows(
+    rows: Sequence[Any], ref: Optional[dict[str, float]] = None,
+    frame_h: Optional[float] = None,
+) -> tuple[list[dict[str, Any]], int, Optional[dict[str, float]]]:
+    """手牌行横带过滤：返回 (保留行, 丢弃数, 更新后的横带基准)。
+
+    - 去掉无框/无牌名/低置信行；
+    - 去掉不在手牌横带（画面下方）的行、以及中心 y/牌宽/牌高偏离基准过多的行；
+    - 同位置重叠框只保留置信度最高的一行；
+    - 牌名优先用单帧原始值 ``tile_raw``（TileVoter 改写前）：新出现的牌会落在旧牌
+      原来的位置上，多数票会把新牌压回旧牌名约 1.1s，反而拖慢换牌识别；跨帧一致性
+      交给证据层的整手集合确认（连续观测/持续时长）来保证。
+    """
+    valid: list[dict[str, Any]] = []
+    dropped = 0
+    for r in rows or ():
+        if not isinstance(r, dict):
+            dropped += 1
+            continue
+        b = r.get("box")
+        tile = str(r.get("tile_raw") or r.get("tile") or "").strip()
+        if not b or len(b) < 4 or not tile or tile == "?":
+            dropped += 1
+            continue
+        try:
+            x1, y1, x2, y2 = (float(v) for v in b[:4])
+            conf = float(r.get("conf") or 0.0)
+        except (TypeError, ValueError):
+            dropped += 1
+            continue
+        if x2 <= x1 or y2 <= y1 or conf < HAND_V2_MIN_CONF:
+            dropped += 1
+            continue
+        if frame_h and frame_h > 0 and ((y1 + y2) / 2.0) < HAND_V2_BAND_Y_FRAC * float(frame_h):
+            dropped += 1
+            continue
+        valid.append({**r, "tile": tile, "conf": conf, "box": [x1, y1, x2, y2]})
+    cur_ref = _hand_band_ref(valid) or ref
+    if cur_ref is None:
+        return valid, dropped, None
+    # 行数太少（<3）且与上一帧基准偏离很大时，说明本帧基本全是噪声：宁可全部丢弃
+    if len(valid) < 3 and ref is not None:
+        cur_ref = ref
+    kept: list[dict[str, Any]] = []
+    for r in valid:
+        x1, y1, x2, y2 = r["box"]
+        cy = (y1 + y2) / 2.0
+        bh, bw = y2 - y1, x2 - x1
+        if abs(cy - cur_ref["cy"]) > HAND_V2_BAND_CY_TOL * cur_ref["h"]:
+            dropped += 1
+            continue
+        if not (HAND_V2_BAND_H_RANGE[0] <= bh / cur_ref["h"] <= HAND_V2_BAND_H_RANGE[1]):
+            dropped += 1
+            continue
+        if not (HAND_V2_BAND_W_RANGE[0] <= bw / cur_ref["w"] <= HAND_V2_BAND_W_RANGE[1]):
+            dropped += 1
+            continue
+        kept.append(r)
+    # 重叠框去重（同一张牌两个框）：保留置信度高的
+    kept.sort(key=lambda r: -float(r.get("conf") or 0.0))
+    out: list[dict[str, Any]] = []
+    for r in kept:
+        b = r["box"]
+        dup = False
+        for q in out:
+            qb = q["box"]
+            ix1, iy1 = max(b[0], qb[0]), max(b[1], qb[1])
+            ix2, iy2 = min(b[2], qb[2]), min(b[3], qb[3])
+            inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+            if inter <= 0:
+                continue
+            a = max(1e-6, (b[2] - b[0]) * (b[3] - b[1]))
+            c = max(1e-6, (qb[2] - qb[0]) * (qb[3] - qb[1]))
+            if inter / max(1e-6, a + c - inter) >= 0.5:
+                dup = True
+                break
+        if dup:
+            dropped += 1
+            continue
+        out.append(r)
+    return out, dropped, cur_ref
+
+
+class HandEvidenceTracker:
+    """手牌出牌证据跟踪器（Step 5A-R3 v2）。
+
+    与旧 ``HandStabilizer`` 的差异（接口兼容：``update`` 返回同名字段并额外带 ``quality``/``reason``）：
+    - 输入为**已过滤的手牌行**，内部按牌名规范排序后比较，换手/重排不产生变化；
+    - 只在“完整手牌帧”（张数 ≥ 静息张数 13/10/7/4/1）上判状态变化；残缺帧（手臂遮挡/漏检）
+      只记为遮挡，不参与变化判定、也不清掉已挂起的待确认；
+    - 完整帧上的变化（1 换 1 / 净少 1）必须持续确认（3 帧或 2 帧且持续 ≥1s）才确认；
+      且旧状态本身必须已稳定（1 换 1 需 ≥3 帧、14→13 需 ≥2 帧），避免在噪声态上直接判出牌；
+    - 摸牌（纯增加）立即采用；摸牌只被看到 1 帧后消失 → 抖动（不产出）；持续看到再消失 → 摸切；
+    - 多张缺失/整体换手持续 ≥4 帧且 ≥1.2s → 接受为新手牌基线（不产出出牌）；
+      副露后手牌变少（13→10）且连续完整看到 ≥3 次、持续 ≥1.2s → 也接受为新基线（不产出出牌）；
+    - 13→12 这种“满手牌少一张但没有摸牌过程”视为遮挡（不产出出牌），避免误报。
+    """
+
+    def __init__(
+        self, empty_after: int = 8, min_hand: int = 10,
+        confirm_obs: int = HAND_V2_CONFIRM_OBS, confirm_min_s: float = HAND_V2_CONFIRM_LONG_S,
+    ) -> None:
+        self.empty_after = int(empty_after)
+        self.min_hand = int(min_hand)
+        self.confirm_obs = max(1, int(confirm_obs))
+        self.confirm_min_s = float(confirm_min_s)
+        self.current: list[str] = []
+        self._pending: Optional[list[str]] = None
+        self._pending_obs = 0
+        self._pending_t = 0.0
+        self._stable_obs = 0
+        self._empty = 0
+        self._ref: Optional[dict[str, float]] = None
+        self._full_hist: deque = deque()   # (t, n)
+        self._full_n = 0
+        self._draw: Optional[dict[str, Any]] = None
+        self._low: Optional[list[str]] = None   # 持续不完整帧（副露/长期遮挡）
+        self._low_obs = 0
+        self._low_full = 0
+        self._low_t = 0.0
+        self.last_reason = ""
+        self.last_quality = 0.0
+        self.last_rejected = 0
+
+    def band(self) -> Optional[dict[str, float]]:
+        return dict(self._ref) if self._ref else None
+
+    def reset(self, tiles: Optional[Sequence[str]] = None) -> None:
+        self.current = sorted([str(x) for x in (tiles or []) if str(x or "").strip()], key=_hand_tile_sort_key)
+        self._pending = None
+        self._pending_obs = 0
+        self._pending_t = 0.0
+        self._stable_obs = 0
+        self._empty = 0
+        self._full_hist.clear()
+        self._full_n = _hand_rest_count(len(self.current)) if self.current else 0
+        self._draw = None
+        self._low = None
+        self._low_obs = 0
+        self._low_full = 0
+        self._low_t = 0.0
+        self.last_reason = ""
+        self.last_quality = 0.0
+
+    def _trim_full(self, t: float) -> None:
+        while self._full_hist and t - self._full_hist[0][0] > HAND_V2_FULL_WINDOW:
+            self._full_hist.popleft()
+
+    def _record_full(self, t: float, n: int) -> None:
+        if n < self.min_hand:
+            return
+        self._full_hist.append((float(t), int(n)))
+        self._trim_full(t)
+        # “完整手牌张数”= 最近窗口内看到过的最大张数还原成静息张数（14→13、11→10…）：
+        # 遮挡只会让张数变少、摸牌只是短暂多一张，所以最大值能稳定代表本手牌应有的张数。
+        mx = max((k for _, k in self._full_hist), default=int(n))
+        self._full_n = _hand_rest_count(mx)
+
+    def _result(
+        self, held: bool, removed: Sequence[str] = (), added: Sequence[str] = (),
+        discard: Optional[str] = None, *, changed: bool = False, reason: str = "",
+        quality: float = 0.0, pending: bool = False, rejected: int = 0,
+        full: bool = False,
+    ) -> dict[str, Any]:
+        if reason:
+            self.last_reason = reason
+        self.last_rejected = int(rejected)
+        return {
+            "tiles": list(self.current), "held": bool(held),
+            "removed": list(removed), "added": list(added),
+            "discard": discard, "changed": bool(changed or removed or added),
+            "quality": round(float(quality), 3), "reason": reason or self.last_reason,
+            "pending": bool(pending), "rejected_rows": int(rejected),
+            "full_n": int(self._full_n), "stable_obs": int(self._stable_obs),
+            "full": bool(full),
+        }
+
+    def change_pending(self) -> bool:
+        """是否处于“需要尽快再看一眼手牌”的窗口。
+
+        包括：完整手牌帧上的待确认变化（``_pending``），以及刚看到摸牌、还没看到打牌
+        （``_draw`` 有效）——供线上决定是否提前做下一次手牌复核。
+        """
+        return bool((self._pending is not None and self._pending_obs > 0)
+                    or self._draw is not None)
+
+    def update(
+        self, t: float, rows: Sequence[Any], *, observe: bool = True,
+        frame_h: Optional[float] = None,
+    ) -> dict[str, Any]:
+        t = float(t)
+        if not observe:
+            if self.current:
+                self._stable_obs += 1
+            return self._result(bool(self.current))
+        kept, rejected, ref = _filter_hand_rows(rows, self._ref, frame_h=frame_h)
+        if ref is not None:
+            self._ref = ref
+        tiles = sorted([str(r.get("tile") or "") for r in kept if str(r.get("tile") or "")],
+                       key=_hand_tile_sort_key)
+        if not tiles:
+            self._empty += 1
+            if self.current and self._empty >= self.empty_after:
+                removed = list(self.current)
+                self.current = []
+                self._pending = None
+                self._pending_obs = 0
+                self._draw = None
+                self._low = None
+                self._low_obs = 0
+                self._low_full = 0
+                self._stable_obs = 0
+                return self._result(False, removed, reason="empty", rejected=rejected)
+            return self._result(bool(self.current), reason="empty_obs", rejected=rejected)
+        self._empty = 0
+        n = len(tiles)
+        # 0) 首次建立手牌状态：只在张数达到 min_hand 时初始化（残缺帧不当基线）
+        if not self.current:
+            if n < self.min_hand:
+                return self._result(False, reason="init_wait", rejected=rejected)
+            self.current = tiles
+            self._pending = None
+            self._pending_obs = 0
+            self._pending_t = 0.0
+            self._stable_obs = 0
+            self._draw = None
+            self._low = None
+            self._low_obs = 0
+            self._low_full = 0
+            self._full_hist.clear()
+            self._record_full(t, n)
+            return self._result(False, changed=False, reason="init", rejected=rejected,
+                                full=(n >= self._full_n))
+        full_n = self._full_n or _hand_rest_count(n)
+        # 1) 不完整帧（张数 < 静息张数）：手臂遮挡/漏检，不参与状态变化判定，也不清掉待确认；
+        #    只有同一残缺状态长期稳定（如副露后手牌真的变少/长期固定遮挡）才接受为新手牌基线。
+        if n < full_n:
+            ccur, cnew = Counter(self.current), Counter(tiles)
+            removed = sorted((ccur - cnew).elements(), key=_hand_tile_sort_key)
+            added = sorted((cnew - ccur).elements(), key=_hand_tile_sort_key)
+            cand = Counter(self._low) if self._low is not None else None
+            if cand is not None and not (cnew - cand):
+                # 新帧是当前残缺候选的子集（遮挡更严重）：继续等，不重置候选
+                self._low_obs += 1
+                if tiles == self._low:
+                    self._low_full += 1
+            else:
+                self._low = list(tiles)
+                self._low_obs = 1
+                self._low_full = 1
+                self._low_t = t
+            low_persist = t - self._low_t
+            base = list(self._low or tiles)
+            base_n = len(base)
+            # 只接受“静息张数”作为新基线（13/10/7/4/1）；14/11/8/5/2 是摸牌态，
+            # 12/9/8… 是遮挡态，都不能当基线（否则会把后面的遮挡解除当成摸牌）。
+            # 且候选本身必须被完整看到 ≥3 次（或线上稀采样下 ≥2 次且持续 ≥2s），
+            # 只在遮挡缝隙里闪一下的 10 张残缺帧（如 40-100s 手被挡时）不会被当成副露基线。
+            valid_base = base_n in HAND_V2_REST_COUNTS
+            full_enough = (self._low_full >= 3
+                           or (self._low_full >= 2 and low_persist >= 2.0))
+            if (valid_base and full_enough and self._low_obs >= HAND_V2_RESET_OBS - 1
+                    and low_persist >= HAND_V2_RESET_MIN_S):
+                # 接受为新手牌基线（副露后 13→10，或长期固定遮挡）：不产出出牌
+                self.current = base
+                self._pending = None
+                self._pending_obs = 0
+                self._pending_t = 0.0
+                self._stable_obs = self.confirm_obs   # 已持续观测过，视为稳定态
+                self._draw = None
+                self._low = None
+                self._low_obs = 0
+                self._low_full = 0
+                self._full_hist.clear()
+                self._full_n = _hand_rest_count(base_n)
+                self._record_full(t, base_n)
+                return self._result(False, removed=removed, added=added, changed=True,
+                                    reason="state_reset", rejected=rejected,
+                                    full=(base_n >= self._full_n))
+            return self._result(bool(self.current), removed=removed, added=added,
+                                reason="occlusion", pending=True, rejected=rejected)
+        self._low = None
+        self._low_obs = 0
+        self._low_full = 0
+        cur = self.current
+        # 2) 与当前状态一致：稳定
+        if tiles == cur:
+            self._pending = None
+            self._pending_obs = 0
+            self._stable_obs += 1
+            if self._draw is not None:
+                self._draw["obs"] = int(self._draw.get("obs") or 0) + 1
+            self._record_full(t, n)
+            return self._result(False, reason="stable", rejected=rejected, full=True)
+        ccur, cnew = Counter(cur), Counter(tiles)
+        removed = sorted((ccur - cnew).elements(), key=_hand_tile_sort_key)
+        added = sorted((cnew - ccur).elements(), key=_hand_tile_sort_key)
+        # 3) 纯增加（摸牌 / 遮挡解除）：立即采用；只有单张增加才算“摸到一张”
+        if added and not removed:
+            self.current = tiles
+            self._pending = None
+            self._pending_obs = 0
+            self._pending_t = 0.0
+            self._stable_obs = 1   # 本帧本身即新状态的一次观测
+            self._draw = {"tile": added[0] if len(added) == 1 else "", "t": t, "obs": 1,
+                          "n_before": n - len(added)}
+            self._record_full(t, n)
+            return self._result(False, added=added, changed=True, reason="draw",
+                                rejected=rejected, full=True)
+        # 4) 变化候选：完整帧上必须持续确认（去抖/抑制瞬时遮挡与误检）
+        if self._pending == tiles:
+            self._pending_obs += 1
+        else:
+            self._pending = list(tiles)
+            self._pending_obs = 1
+            self._pending_t = t
+        persist = t - self._pending_t
+        confirmed = (
+            self._pending_obs >= self.confirm_obs
+            or (self._pending_obs >= 2 and persist >= self.confirm_min_s - 1e-9)
+        )
+        if not confirmed:
+            return self._result(True, removed=removed, added=added, reason="confirming",
+                                pending=True, rejected=rejected)
+        n_cur, n_new = len(cur), n
+        full_ok = (n_cur >= full_n and n_new >= full_n)
+        one_swap = (n_cur == n_new and len(removed) == 1 and len(added) == 1)
+        one_less = (n_new == n_cur - 1 and len(removed) == 1 and not added)
+        draw = self._draw or {}
+        draw_tile = str(draw.get("tile") or "")
+        draw_obs = int(draw.get("obs") or 0)
+        # 1 换 1 要求旧状态稳定更久（≥3 帧）：遮挡期里刚被重置出来的状态容易把下一帧的
+        # 单张抖动当成换牌；14→13 净少一张有“旧状态是 14 张（摸牌态）”这一额外约束，≥2 帧即可。
+        settled_swap = self._stable_obs >= max(HAND_V2_SETTLED_OBS, 3)
+        settled_less = self._stable_obs >= HAND_V2_SETTLED_OBS
+        # 5) 摸牌后同一张牌消失：摸牌只被完整看到 1 帧 → 抖动（不产出）；持续看到 → 摸切
+        if one_less and draw_tile and removed[0] == draw_tile and full_ok:
+            self.current = tiles
+            self._pending = None
+            self._pending_obs = 0
+            self._pending_t = 0.0
+            self._stable_obs = 1
+            self._draw = None
+            if draw_obs <= 1:
+                return self._result(False, removed=removed, changed=True,
+                                    reason="draw_jitter", rejected=rejected, full=True)
+            q = 0.72 + 0.10 * min(1.0, persist / 0.6)
+            return self._result(False, removed=removed, changed=True, discard=removed[0],
+                                reason="discard_tsumogiri", quality=min(0.92, q),
+                                rejected=rejected, full=True)
+        # 6) 可确认的出牌：旧状态必须已稳定（不是噪声态），且 1 换 1 或 14→13 净少一张
+        is_discard = False
+        if one_swap and full_ok and settled_swap:
+            is_discard = True
+        elif one_less and full_ok and n_cur > full_n and settled_less:
+            is_discard = True
+        if is_discard:
+            self.current = tiles
+            self._pending = None
+            self._pending_obs = 0
+            self._pending_t = 0.0
+            self._stable_obs = 1
+            self._draw = None
+            self._record_full(t, n)
+            q = 0.55 + 0.15 * min(3, self._pending_obs) + 0.10 * min(1.0, persist / 0.6)
+            if one_less:
+                q += 0.05
+            if full_n >= 13:
+                q += 0.05
+            q = min(0.95, q)
+            return self._result(False, removed=removed, added=added, changed=True,
+                                discard=removed[0], reason="discard", quality=q,
+                                rejected=rejected, full=True)
+        # 7) 遮挡/多张缺失/整体换手：不当作状态变化；持续很久才接受为新手牌（不产出出牌）
+        if self._pending_obs >= HAND_V2_RESET_OBS and persist >= HAND_V2_RESET_MIN_S:
+            self.current = tiles
+            self._pending = None
+            self._pending_obs = 0
+            self._pending_t = 0.0
+            self._stable_obs = self.confirm_obs
+            self._draw = None
+            self._record_full(t, n)
+            return self._result(False, removed=removed, added=added, changed=True,
+                                reason="state_reset", rejected=rejected, full=True)
+        reason = "occlusion" if n_new < n_cur else "reshuffle"
+        return self._result(True, removed=removed, added=added, reason=reason,
+                            pending=True, rejected=rejected)
 
 
 def _find_track_for_correction(
@@ -1659,6 +2139,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     _sync_marks(record)   # 开会话时回放进来的历史标记：能对上桌上已有的牌就绑上
     hand_stab = HandStabilizer()
     record.hand_stabilizer = hand_stab
+    hand_tracker = HandEvidenceTracker()   # Step 5A-R3：手牌出牌证据 v2（MAHJONG_HAND_V2=0 时不用）
     hand_lock = HandLock()
     if record.own_hand:
         hand_lock.reset(record.own_hand, locked=True)
@@ -1765,6 +2246,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 memory.reset()
             _mh = list(record.own_hand) if _manual_hand_active(record, t) else []
             hand_stab.reset(_mh)
+            hand_tracker.reset(_mh)
             hand_lock.reset(_mh)
             tile_voter.reset()
             prev_gray = None
@@ -1779,6 +2261,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             prev_gray = None
             _mh = list(record.own_hand) if _manual_hand_active(record, t) else []
             hand_stab.reset(_mh)
+            hand_tracker.reset(_mh)
             hand_lock.reset(_mh)
             tile_voter.reset()
             recent_frames.clear()
@@ -1832,6 +2315,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             (not hand_lock.locked)
             or _manual_hand_active(record, t)
             or (not fast and (t - last_hand_full_t) >= HAND_RECHECK_GAP)
+            # Step 5A-R3：v2 证据层在完整手牌帧上看到待确认变化时，提前（最多每 0.6s 一次）复核手牌，
+            # 避免 3.5s 稀疏采样错过“摸牌→打牌”的短暂窗口；MAHJONG_HAND_V2=0 时完全不生效。
+            or (_hand_v2_enabled() and hand_tracker.change_pending()
+                and (t - last_hand_full_t) >= HAND_V2_RECHECK_GAP_S)
         )
         skip_hand = not need_hand
         hand_hint: list[list[float]] = []
@@ -1972,18 +2459,39 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
         # 5) 手牌：未锁定时由稳定器去抖并尝试锁定；锁定后不再逐帧重认，只按事件更新
         hand_skipped = bool(res.get("hand_skipped"))
+        hand_v2 = _hand_v2_enabled()
         # 跳过手牌识别的帧回填的是锁定手牌、不是新观测：必须告诉稳定器 observe=False，
         # 否则它会把上一张观测到的“少了一张”的待确认状态当成长时间不变而清掉，discard 永远不触发。
-        hs = hand_stab.update(t, res.get("hand_tiles") or [], observe=not hand_skipped)
-        hl = hand_lock.update(
-            t, res.get("hand") or [], allow_relock=not _manual_hand_active(record, t),
-        )
+        if hand_v2:
+            # Step 5A-R3：先做手牌横带过滤，再喂给顺序无关的证据跟踪器（换手容忍/摸牌抖动抑制）
+            hand_rows_v2 = _filter_hand_rows(
+                res.get("hand") or [], hand_tracker.band(), frame_h=frame_h,
+            )[0] if not hand_skipped else []
+            hs = hand_tracker.update(t, hand_rows_v2, observe=not hand_skipped, frame_h=frame_h)
+            if not hand_skipped and hs.get("reason") == "state_reset":
+                # 证据层接受了新的手牌基线（副露后 13→10 / 长期遮挡）：锁定手牌同步对齐，
+                # 否则 HandLock 仍拿着旧的 13 张，后续 apply_draw/apply_discard 会把锁定手牌改错。
+                hand_lock.reset(hs.get("tiles") or [], locked=True)
+                hl = {"locked": True, "just_locked": False, "relocked": False}
+            else:
+                # 只把“完整手牌帧”喂给 HandLock：残缺帧（手臂遮挡/漏检）不参与重锁，
+                # 否则锁定手牌会被 12 张/10 张的遮挡帧改写成残缺手牌。
+                lock_rows_v2 = hand_rows_v2 if (hs.get("full") or not hand_lock.locked) else []
+                hl = hand_lock.update(
+                    t, lock_rows_v2, allow_relock=not _manual_hand_active(record, t),
+                )
+        else:
+            hs = hand_stab.update(t, res.get("hand_tiles") or [], observe=not hand_skipped)
+            hl = hand_lock.update(
+                t, res.get("hand") or [], allow_relock=not _manual_hand_active(record, t),
+            )
         if hand_lock.locked:
             relocked = bool(hl.get("just_locked") or hl.get("relocked"))
             if relocked:
                 # 锁定/重锁时把稳定器对齐到锁定手牌，避免两边状态错位导致后续变化判定异常；
                 # 这一帧的“新增/少一张”已被锁定结果吸收，不再重复 apply（否则会多补/多扣）。
                 hand_stab.reset(hand_lock.tiles)
+                hand_tracker.reset(hand_lock.tiles)
             elif not hand_skipped:
                 _added = [str(x) for x in (hs.get("added") or [])]
                 _discard = hs.get("discard")
@@ -1994,13 +2502,24 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                         hand_lock.apply_draw(t, _a)
                 if _discard and hand_lock.apply_discard(t, _discard):
                     hand_stab.reset(hand_lock.tiles)
+                    hand_tracker.reset(hand_lock.tiles)
             stable_tiles = list(hand_lock.tiles)
         else:
             stable_tiles = [str(x) for x in (hs.get("tiles") or [])]
+            if hand_v2 and not stable_tiles and not hand_tracker.current:
+                # 证据层还没建立手牌状态（首帧残缺/不足 min_hand）：识别结果只用于显示，
+                # 不进入出牌证据（v2 的 discard 只由完整手牌帧的集合变化产出）
+                stable_tiles = [str(x) for x in (res.get("hand_tiles") or []) if str(x or "").strip()]
         res["hand_tiles"] = stable_tiles
         res["hand_locked"] = bool(hand_lock.locked)
         res["hand_lock"] = hand_lock.summary()
         res["hand_lock_t"] = hand_lock.locked_t
+        if hand_v2:
+            res["hand_evidence"] = {
+                "v2": True, "reason": hs.get("reason", ""), "quality": float(hs.get("quality") or 0.0),
+                "discard": hs.get("discard"), "rejected_rows": int(hs.get("rejected_rows") or 0),
+                "full_n": int(hs.get("full_n") or 0), "pending": bool(hs.get("pending")),
+            }
         if len(res.get("hand") or []) != len(stable_tiles):
             res["hand"] = []
 

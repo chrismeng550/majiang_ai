@@ -1,0 +1,317 @@
+# -*- coding: utf-8 -*-
+"""Step 5A-R3：手牌出牌证据 v2 单元测试（横带过滤 / 顺序无关集合 / 摸切与抖动 / 遮挡容忍）。"""
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from mahjong import live_server as LS  # noqa: E402
+
+FRAME_H = 1080.0
+BASE13 = ["1筒", "2筒", "5筒", "5筒", "7筒", "2万", "2万", "4万", "7万", "8万", "8万", "3条", "5条"]
+
+
+def make_rows(tiles, conf=0.9, y0=700.0, h=180.0, w=75.0, x0=300.0, step=80.0, confs=None):
+    rows = []
+    for i, tile in enumerate(tiles):
+        c = float(confs[i]) if confs else float(conf)
+        rows.append({
+            "tile": tile, "conf": c,
+            "box": [x0 + i * step, y0, x0 + i * step + w, y0 + h],
+        })
+    return rows
+
+
+def feed(tracker, t0, tiles_list, dt=0.3, **kw):
+    """依次喂入若干帧，返回最后一帧的结果列表。"""
+    out = []
+    for i, tiles in enumerate(tiles_list):
+        out.append(tracker.update(round(t0 + i * dt, 3), make_rows(tiles, **kw)))
+    return out
+
+
+def has_discard(results, tile=None):
+    return [r for r in results if r.get("discard") and (tile is None or r["discard"] == tile)]
+
+
+def test_rest_count_mapping():
+    assert LS._hand_rest_count(0) == 0
+    assert LS._hand_rest_count(14) == 13
+    assert LS._hand_rest_count(13) == 13
+    assert LS._hand_rest_count(12) == 13
+    assert LS._hand_rest_count(11) == 10
+    assert LS._hand_rest_count(10) == 10
+    assert LS._hand_rest_count(9) == 10
+    assert LS._hand_rest_count(8) == 7
+    assert LS._hand_rest_count(7) == 7
+    assert LS._hand_rest_count(6) == 7
+    assert LS._hand_rest_count(5) == 4
+    assert LS._hand_rest_count(4) == 4
+    assert LS._hand_rest_count(3) == 4
+    assert LS._hand_rest_count(2) == 1
+    assert LS._hand_rest_count(1) == 1
+
+
+def test_tile_sort_key_order():
+    tiles = ["白板", "红中", "发财", "西风", "东风", "5条", "1筒", "9筒", "1万"]
+    ordered = sorted(tiles, key=LS._hand_tile_sort_key)
+    assert ordered == ["1万", "1筒", "9筒", "5条", "东风", "西风", "红中", "发财", "白板"]
+    # 注意：箭牌顺序按 中→发→白（红中 在 发财 前）
+    # 顺序无关：同牌集合不同排列排序后相等
+    assert sorted(BASE13, key=LS._hand_tile_sort_key) == sorted(list(reversed(BASE13)), key=LS._hand_tile_sort_key)
+
+
+def test_filter_hand_rows_band_conf_dup_and_raw_tile():
+    rows = make_rows(BASE13, conf=0.9)
+    # 低置信
+    rows.append({"tile": "红中", "conf": 0.2, "box": [1500, 700, 1575, 880]})
+    # 不在手牌横带（画面上方）
+    rows.append({"tile": "东风", "conf": 0.9, "box": [300, 120, 375, 300]})
+    # 偏离横带基准（y 偏下很多）
+    rows.append({"tile": "南风", "conf": 0.9, "box": [300, 1000, 375, 1180]})
+    # 与第一张重叠的重复框（低置信应被丢）
+    rows.append({"tile": "9万", "conf": 0.5, "box": [302, 702, 377, 882]})
+    # 原始牌名优先（TileVoter 改写前）
+    rows[0] = {**rows[0], "tile": "9万", "tile_raw": "1筒"}
+    kept, dropped, ref = LS._filter_hand_rows(rows, None, frame_h=FRAME_H)
+    assert len(kept) == len(BASE13)
+    assert dropped >= 4
+    assert kept[0]["tile"] == "1筒"
+    assert ref and ref["h"] == 180.0 and ref["w"] == 75.0
+    # 基准延续：第二帧只给少量行时仍用旧基准
+    kept2, _, ref2 = LS._filter_hand_rows(make_rows(BASE13[:3]), ref, frame_h=FRAME_H)
+    assert len(kept2) == 3 and ref2 is not None
+
+
+def test_hand_v2_switch(monkeypatch):
+    monkeypatch.delenv("MAHJONG_HAND_V2", raising=False)
+    assert LS._hand_v2_enabled() is True
+    monkeypatch.setenv("MAHJONG_HAND_V2", "0")
+    assert LS._hand_v2_enabled() is False
+    monkeypatch.setenv("MAHJONG_HAND_V2", "1")
+    assert LS._hand_v2_enabled() is True
+
+
+def test_init_requires_min_hand_and_full_n():
+    tr = LS.HandEvidenceTracker()
+    r = tr.update(0.0, make_rows(BASE13[:7]))
+    assert r["reason"] == "init_wait" and tr.current == []
+    r = tr.update(0.3, make_rows(BASE13))
+    assert r["reason"] == "init" and r["full_n"] == 13 and len(tr.current) == 13
+    r = tr.update(0.6, make_rows(BASE13))
+    assert r["reason"] == "stable" and r["full"] is True
+
+
+def test_order_insensitive_stable():
+    tr = LS.HandEvidenceTracker()
+    tr.update(0.0, make_rows(BASE13))
+    # 换手/重排：同一组牌不同顺序，不应产生任何变化
+    shuffled = list(reversed(BASE13))
+    for i in range(4):
+        r = tr.update(0.3 + i * 0.3, make_rows(shuffled))
+        assert r["reason"] == "stable" and not r["changed"] and r["discard"] is None
+
+
+def test_draw_then_tsumogiri_discard():
+    tr = LS.HandEvidenceTracker()
+    for i in range(5):
+        tr.update(i * 0.3, make_rows(BASE13))
+    # 摸到 9筒（14 张）
+    r = tr.update(1.5, make_rows(BASE13 + ["9筒"]))
+    assert r["reason"] == "draw" and r["added"] == ["9筒"] and r["full_n"] == 13
+    tr.update(1.8, make_rows(BASE13 + ["9筒"]))  # 摸牌被看到第 2 帧
+    # 打回 9筒（摸切）
+    res = feed(tr, 2.1, [BASE13, BASE13, BASE13])
+    discs = has_discard(res, "9筒")
+    assert len(discs) == 1
+    assert discs[0]["reason"] == "discard_tsumogiri"
+    assert discs[0]["quality"] >= 0.7 and discs[0]["full"] is True
+    assert len(tr.current) == 13 and "9筒" not in tr.current
+
+
+def test_draw_jitter_single_frame_no_discard():
+    tr = LS.HandEvidenceTracker()
+    for i in range(5):
+        tr.update(i * 0.3, make_rows(BASE13))
+    r = tr.update(1.5, make_rows(BASE13 + ["9筒"]))  # 只出现 1 帧
+    assert r["reason"] == "draw"
+    res = feed(tr, 1.8, [BASE13, BASE13, BASE13, BASE13])
+    assert not has_discard(res)
+    assert any(x["reason"] == "draw_jitter" for x in res)
+    assert len(tr.current) == 13 and "9筒" not in tr.current
+
+
+def test_one_less_discard_after_draw():
+    tr = LS.HandEvidenceTracker()
+    for i in range(5):
+        tr.update(i * 0.3, make_rows(BASE13))
+    # 摸到 7筒（14 张）持续 3 帧
+    for i in range(3):
+        r = tr.update(1.5 + i * 0.3, make_rows(BASE13 + ["7筒"]))
+    assert r["reason"] == "stable"
+    # 打出 发财（base13 里的 5条? 这里用 3条 换出：14 张去掉 3条 -> 13 张，手里留着 7筒）
+    new13 = [x for x in BASE13 if x != "3条"] + ["7筒"]
+    res = feed(tr, 2.4, [new13, new13, new13])
+    discs = has_discard(res, "3条")
+    assert len(discs) == 1 and discs[0]["reason"] == "discard"
+    assert discs[0]["quality"] >= 0.7 and discs[0]["full_n"] == 13
+
+
+def test_one_swap_discard_requires_settled():
+    # 刚初始化（旧状态未稳定）时，1 换 1 不直接判出牌，而是接受为新手牌基线
+    tr = LS.HandEvidenceTracker()
+    tr.update(0.0, make_rows(BASE13))
+    swapped = [x for x in BASE13 if x != "3条"] + ["红中"]
+    res = feed(tr, 0.3, [swapped] * 6)
+    assert not has_discard(res)
+    assert any(x["reason"] == "state_reset" for x in res)
+    assert "红中" in tr.current and "3条" not in tr.current
+
+
+def test_one_swap_discard_after_stable_state():
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    swapped = [x for x in BASE13 if x != "3条"] + ["红中"]
+    res = feed(tr, 1.8, [swapped, swapped, swapped])
+    discs = has_discard(res, "3条")
+    assert len(discs) == 1 and discs[0]["reason"] == "discard"
+    assert discs[0]["added"] == ["红中"] and discs[0]["quality"] >= 0.7
+
+
+def test_occlusion_frames_ignored_and_do_not_clear_pending():
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    swapped = [x for x in BASE13 if x != "3条"] + ["红中"]
+    # 1 帧完整变化 → 夹 2 帧遮挡（12 张、9 张）→ 再 2 帧完整变化
+    seq = [swapped, BASE13[:12], BASE13[:9], swapped, swapped]
+    res = feed(tr, 1.8, seq)
+    assert all(x["reason"] != "occlusion" or x["discard"] is None for x in res)
+    assert any(x["reason"] == "occlusion" for x in res)
+    discs = has_discard(res, "3条")
+    assert len(discs) == 1 and discs[0]["added"] == ["红中"]
+
+
+def test_partial_frames_do_not_trigger_discard():
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    # 长时间缺 1 张（12 张遮挡，不是静息张数）不应产出出牌，也不应把基线改成 12 张
+    res = feed(tr, 1.8, [BASE13[:12]] * 8)
+    assert not has_discard(res)
+    assert tr._full_n == 13 and len(tr.current) == 13
+    # 遮挡解除回到 13 张 → 稳定，无出牌
+    res2 = feed(tr, 4.5, [BASE13, BASE13])
+    assert not has_discard(res2) and res2[-1]["reason"] == "stable"
+
+
+def test_multi_missing_is_not_discard_and_not_baseline():
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    # 一次少 2 张（11 张，不是静息张数）：只能是遮挡，不产出出牌，也不改基线
+    fewer = [x for x in BASE13 if x not in ("3条", "5条")]
+    res = feed(tr, 1.8, [fewer] * 8)
+    assert not has_discard(res)
+    assert not any(x["reason"] == "state_reset" for x in res)
+    assert tr._full_n == 13 and len(tr.current) == 13
+
+
+def test_reshuffle_same_count_is_state_reset_not_discard():
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    # 同张数但换了 2 张（整体换手/重排 + 误读）：不产出出牌，持续久了接受为新手牌
+    other = [x for x in BASE13 if x not in ("3条", "5条")] + ["红中", "白板"]
+    res = feed(tr, 1.8, [other] * 6)
+    assert not has_discard(res)
+    assert any(x["reason"] == "state_reset" for x in res)
+    assert tr.current == sorted(other, key=LS._hand_tile_sort_key)
+
+
+def test_low_baseline_after_meld_then_discard():
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    ten = ["3万", "3万", "3万", "1筒", "3筒", "6筒", "8筒", "2条", "7条", "东风"]
+    # 副露后只剩 10 张：连续完整看到 3 次且持续 >=1.2s 接受为新基线
+    res = feed(tr, 1.8, [ten] * 5)
+    assert any(x["reason"] == "state_reset" for x in res)
+    assert tr._full_n == 10 and len(tr.current) == 10
+    # 1 换 1：东风 → 1筒
+    ten2 = [x for x in ten if x != "东风"] + ["1筒"]
+    res2 = feed(tr, 4.0, [ten2, ten2, ten2])
+    discs = has_discard(res2, "东风")
+    assert len(discs) == 1 and discs[0]["full_n"] == 10 and discs[0]["quality"] >= 0.6
+
+
+def test_transient_low_state_not_accepted_as_baseline():
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    ten = ["2万", "7万", "8万", "1筒", "2筒", "5筒", "5筒", "5条", "白板", "白板"]
+    # 10 张只出现 1 次，其余都是更少的子集（遮挡缝隙）：不应接受为基线
+    seq = [ten, ten[:8], ten[:7], ten[:5], ten[:3]]
+    res = feed(tr, 1.8, seq)
+    assert not any(x["reason"] == "state_reset" for x in res)
+    assert tr._full_n == 13 and len(tr.current) == 13
+
+
+def test_observe_false_keeps_state():
+    tr = LS.HandEvidenceTracker()
+    for i in range(4):
+        tr.update(i * 0.3, make_rows(BASE13))
+    swapped = [x for x in BASE13 if x != "3条"] + ["红中"]
+    tr.update(1.2, make_rows(swapped))
+    r = tr.update(1.5, [], observe=False)
+    assert r["discard"] is None and tr._pending_obs == 1
+    assert tr.change_pending() is True
+    # 继续观测 2 帧完整变化 → 确认
+    r1 = tr.update(1.8, make_rows(swapped))
+    r2 = tr.update(2.1, make_rows(swapped))
+    assert r1["discard"] is None and r2["discard"] == "3条"
+
+
+def test_reset_and_empty():
+    tr = LS.HandEvidenceTracker()
+    for i in range(4):
+        tr.update(i * 0.3, make_rows(BASE13))
+    tr.reset(BASE13 + ["7筒"])
+    assert len(tr.current) == 14 and tr._full_n == 13 and tr._pending is None
+    # 连续空观测达到 empty_after 后清空手牌
+    res = [tr.update(2.0 + i * 0.3, []) for i in range(tr.empty_after)]
+    assert res[-1]["reason"] == "empty" and tr.current == []
+
+
+def test_quality_increases_with_confirmation():
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    swapped = [x for x in BASE13 if x != "3条"] + ["红中"]
+    res = feed(tr, 1.8, [swapped] * 5)
+    disc = [r for r in res if r.get("discard")]
+    assert len(disc) == 1
+    assert 0.55 <= disc[0]["quality"] <= 0.95
+    assert disc[0]["reason"] == "discard"
+
+
+def test_change_pending_covers_draw_window():
+    """摸牌被采用后、打牌尚未看到时 change_pending() 为 True（供线上提前复核手牌）。"""
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    assert tr.change_pending() is False
+    # 摸到 9筒：立即采用，且进入“等待打牌”窗口
+    r = tr.update(1.8, make_rows(BASE13 + ["9筒"]))
+    assert r["reason"] == "draw" and tr.change_pending() is True
+    tr.update(2.1, make_rows(BASE13 + ["9筒"]))
+    res = feed(tr, 2.4, [BASE13] * 3)
+    disc = has_discard(res, "9筒")
+    assert len(disc) == 1 and disc[0]["reason"] == "discard_tsumogiri"
+    assert tr.change_pending() is False
