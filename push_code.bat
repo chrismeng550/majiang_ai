@@ -55,7 +55,12 @@ if errorlevel 1 (
 :: 推送
 echo.
 echo 正在推送到 origin/main ...
-git push -u origin main
+:: 显式绕过本机代理（全局 http.proxy=127.0.0.1:7890 没开时会连不上 GitHub）
+git -c http.proxy= -c https.proxy= push -u origin main
+if errorlevel 1 (
+    echo 直连推送失败，尝试按原配置推送...
+    git push -u origin main
+)
 
 if errorlevel 1 (
     echo.
