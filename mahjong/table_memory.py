@@ -456,6 +456,7 @@ class TableMemory:
         rebind_window: float = 4.0,  # 遮挡重出现重绑：旧轨迹消失到重现的最大时间间隔（秒）
         revive_gone_dist: float = 0.75,  # R8-P4：已离开画面的已确认牌（_gone）在原位置重现时复活原轨迹的最大位移（张牌）
         revive_gone_window: float = 45.0,  # R8-P4：_gone 轨迹多久以内允许复活（秒）
+        ownership: bool = True,             # R8-P8 模块开关：归属（谁打的：轮转判定/重推）单独开关；False=只做动态识别+记牌，不判归属
         live_meld_turn: bool = False,      # Step5B：副露确认后“下一张由副露者打”的 override 不被普通判定/重排清掉（默认关）
         live_ambiguity_pass: bool = False, # Step5B：单张歧义降级传递，不永久打断轮转链（默认关）
         live_flag_release_hits: int = 0,   # Step5B：>0 时高置信稳定帧可单帧解除假 collision/pending（0=保持旧 2 帧）
@@ -538,6 +539,7 @@ class TableMemory:
         self.decorrelate_discount = float(decorrelate_discount)
         self.live_turn_recovery = bool(live_turn_recovery)
         self.live_tracking = bool(live_tracking)
+        self.ownership = bool(ownership)
         self.turn_recover_streak = max(1, int(turn_recover_streak))
         self.turn_recover_max_gap = float(turn_recover_max_gap)
         self.turn_recover_conf = 0.75   # 恢复段归属置信度：明显低于强锚点（hand 0.9 / user 1.0 / turn 0.85 确定）
@@ -2402,6 +2404,8 @@ class TableMemory:
 
     def _advance_turn(self) -> None:
         """给已确认但还没判定的牌按顺序判定归属。"""
+        if not self.ownership:
+            return    # R8-P8：归属模块关闭——只做动态识别+记牌，不推进轮转判定
         history = self._chain()
         for i, tr in enumerate(history):
             if tr.decided:
@@ -2423,6 +2427,8 @@ class TableMemory:
         ``user=False``（自动流程内部触发，如碰撞自动解除）：动态链路保持已锁定归属不变，
         只重推未确定/待确认的牌；``user=True``（用户纠正/标记/事件绑定）：解除锁定并整链重排。
         """
+        if not self.ownership:
+            return    # R8-P8：归属模块关闭——不重推归属
         if self.live_tracking and user:
             for _tr in list(self._tracks.values()) + list(self._gone):
                 _tr.owner_locked = False

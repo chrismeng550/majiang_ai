@@ -98,6 +98,9 @@ def make_memory(row_box_mode="settled", refresh_moved=False, strong_refresh=Fals
     # 离线 A/B 之前没传 → 桌面中央 3 张同牌会被误判成“碰”（meld_visual）并把轨迹冻住（meld_id 后
     # 不再复核/刷新牌名）：离线 40–100s 0.7379，补上后 0.7721（同缓存同参）。
     kw.setdefault("meld_zone_lookup", lambda box: meld_zone_of_box(box, 1920, 1080))
+    # R8-P8：生产默认 close 归属模块（record.owner_enabled=False → TableMemory(ownership=False)，只做
+    # 动态识别+记牌）；离线 A/B 同参。40–100s 稠密 0.7749 → 0.7835（275/351，recall 0.8746=单帧上限）。
+    kw.setdefault("ownership", False)
     return TableMemory(
         copies, turn_order=("我", "下家", "对家", "上家"), start_player="我",
         lock_min_hits=2, fast_weight=0.25, allow_stable_refresh=True,

@@ -1356,7 +1356,11 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
                           # 已锁定牌间歇分类复核（见 _auto_worker / pick_recheck_ids）。
                           row_box_mode="current" if _row_box_current() else "settled",
                           refresh_moved=_refresh_moved_enabled(),
-                          strong_refresh=_strong_refresh_enabled())
+                          strong_refresh=_strong_refresh_enabled(),
+                          # R8-P8 模块开关：归属（谁打的）独立于“动态识别+记牌”。
+                          # 默认关（owner_enabled=False）→ 不跑轮转判定/重推，只认牌名、记牌、副露去重；
+                          # HUD 顶部打开归属时再启用（POST owner_mode 会同步此开关并重推）。
+                          ownership=bool(getattr(record, "owner_enabled", True)))
     record.table_memory = memory
     return memory
 
@@ -4342,6 +4346,13 @@ def _make_handler(server: LiveServer):
                     message = "已开启：与忽略过的误检相似的检测会自动忽略" if record.auto_ignore else "已关闭自动忽略"
                 elif action == "owner_mode":
                     record.owner_enabled = bool(payload.get("on", True))
+                    # R8-P8：归属是独立模块开关——同步给牌桌记忆；打开时把历史轨迹按轮转重推一遍
+                    _mem0 = getattr(record, "table_memory", None)
+                    if _mem0 is not None:
+                        with contextlib.suppress(Exception):
+                            _mem0.ownership = bool(record.owner_enabled)
+                            if record.owner_enabled:
+                                _mem0._reattribute(user=True)
                     message = (
                         "已开启归属：按轮转/副露判断每张牌是谁打的，拿不准的进“待确认”"
                         if record.owner_enabled

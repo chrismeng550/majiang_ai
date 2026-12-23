@@ -1193,3 +1193,33 @@ def test_copies_rule_counts_gone_history_tracks():
     mem._apply_copies_rule(10.0, [])
     assert live.label == "北风" and live.label_source == "rule"
     assert sum(1 for r in mem.history_rows() if r["tile"] == "西风") == 4
+
+
+# ---------------------------------------------------------------------------
+# R8-P8：模块开关——归属（谁打的）与“动态识别+记牌”解耦
+# ---------------------------------------------------------------------------
+
+def test_ownership_off_recognizes_and_counts_without_zone_decisions():
+    """归属模块关闭：牌名识别、弃牌历史/记牌照常；不推进轮转、不判 zone。"""
+    mem = _mem(ownership=False)
+    rows = [_det("5万", 100, conf=0.95), _det("6万", 400, conf=0.95)]
+    out = None
+    for i in range(4):
+        out = _upd(mem, 1.0 + i * 0.5, rows)
+    assert {r["tile"] for r in out} == {"5万", "6万"}       # 牌名照常识别
+    assert all(r["zone"] == "" for r in out)              # 不判归属
+    assert len(mem.history_rows()) == 2                   # 记牌历史照常
+    assert mem.summary().get("last_placed") is None        # 不推进轮转
+
+
+def test_ownership_on_after_off_decides_zones_on_reattribute():
+    """关闭时积累的牌，打开归属模块（HUD 顶部“归属：开”）后重推一遍即可判出归属。"""
+    mem = _mem(ownership=False)
+    rows = [_det("5万", 100, conf=0.95), _det("6万", 400, conf=0.95)]
+    for i in range(4):
+        _upd(mem, 1.0 + i * 0.5, rows)
+    assert all(r["zone"] == "" for r in mem.rows())
+    mem.ownership = True
+    mem._reattribute(user=True)
+    assert any(r["zone"] for r in mem.rows())
+    assert mem.summary().get("last_placed") is not None
