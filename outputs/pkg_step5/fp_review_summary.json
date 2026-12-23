@@ -1,0 +1,10 @@
+{
+  "total": 220,
+  "labeled": 220,
+  "true_fp": 76,
+  "missed_real": 121,
+  "merged": 23,
+  "unlabeled": 0,
+  "orig_precision": 0.4821,
+  "adj_precision": 0.6552
+}

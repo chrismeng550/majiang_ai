@@ -46,3 +46,5 @@ outputs/*/probe/
 
 # 诊断 dump（体积大，可用 scripts/eval_dump.py 重新生成）
 outputs/eval_bench/dump/
+
+outputs/pkg_step5/batch4/frames/
