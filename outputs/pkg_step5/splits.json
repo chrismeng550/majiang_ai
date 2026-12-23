@@ -1,0 +1,96 @@
+{
+  "rule": "整段视频 + 整场牌局（相邻时间戳间隔 > 300s 断场）；原视频+素材2 可训，素材3 全进 test 视角鲁棒集",
+  "gap_s": 300.0,
+  "splits": {
+    "train": [
+      "orig_g00",
+      "v2_g00"
+    ],
+    "val": [
+      "v2_g01"
+    ],
+    "test": [
+      "v3_g00",
+      "v3_g01",
+      "v2_g02"
+    ],
+    "test_viewpoint_robust": [
+      "v3_g00",
+      "v3_g01"
+    ]
+  },
+  "detail": {
+    "orig": {
+      "video": "沉浸式打麻将，第一视角。 [BV1hrNkeCEhr].mp4",
+      "n_timestamps": 104,
+      "n_games": 1,
+      "games": [
+        {
+          "start_s": 43.3,
+          "end_s": 311.9,
+          "n_frames": 104,
+          "game_id": "orig_g00",
+          "video": "沉浸式打麻将，第一视角。 [BV1hrNkeCEhr].mp4",
+          "split": "train"
+        }
+      ]
+    },
+    "v2": {
+      "video": "第一视角打麻将素材2.mp4",
+      "n_timestamps": 60,
+      "n_games": 3,
+      "games": [
+        {
+          "start_s": 60.0,
+          "end_s": 440.0,
+          "n_frames": 20,
+          "game_id": "v2_g00",
+          "video": "第一视角打麻将素材2.mp4",
+          "split": "train"
+        },
+        {
+          "start_s": 6000.0,
+          "end_s": 6380.0,
+          "n_frames": 20,
+          "game_id": "v2_g01",
+          "video": "第一视角打麻将素材2.mp4",
+          "split": "val"
+        },
+        {
+          "start_s": 12000.0,
+          "end_s": 12380.0,
+          "n_frames": 20,
+          "game_id": "v2_g02",
+          "video": "第一视角打麻将素材2.mp4",
+          "split": "test"
+        }
+      ]
+    },
+    "v3": {
+      "video": "第一视角打麻将素材3.mp4",
+      "n_timestamps": 20,
+      "n_games": 2,
+      "games": [
+        {
+          "start_s": 600.0,
+          "end_s": 780.0,
+          "n_frames": 10,
+          "game_id": "v3_g00",
+          "video": "第一视角打麻将素材3.mp4",
+          "split": "test",
+          "camera": "unknown"
+        },
+        {
+          "start_s": 4500.0,
+          "end_s": 4680.0,
+          "n_frames": 10,
+          "game_id": "v3_g01",
+          "video": "第一视角打麻将素材3.mp4",
+          "split": "test",
+          "camera": "unknown"
+        }
+      ]
+    }
+  },
+  "note": "素材3 机位字段 camera=unknown 待用户确认；不把模型预测当标签"
+}
