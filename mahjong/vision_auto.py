@@ -852,6 +852,19 @@ class GlassesVision:
                 if debug:
                     debug_dets[det_i] = {"status": "rejected", "reject_reason": "tile_back"}
                 continue
+            # Step R6（方案B-2/3）：桌面中央“宽扁夹具”门——骰子盘常被框成局部大框
+            # （实测 [790,364,972,433] 宽高比2.64，中心(0.46,0.37)）被分类器读成 1筒0.908，
+            # 开局就污染牌池。真麻将牌宽高比 <2（立牌更高）；中心椭圆内宽高比>=2.2 的框判为夹具。
+            # 注意：阈值为经验值（骰子盘宽高比临界在 2.4~2.6），误杀率待 Phase A 可见性数据集标定；
+            # MAHJONG_FIXTURE_GATE=0 回退。
+            if str(os.environ.get("MAHJONG_FIXTURE_GATE", "1")).strip().lower() not in ("0", "false", "off", "no", ""):
+                _cxn = ((x1 + x2) / 2.0) / float(w)
+                _cyn = ((y1 + y2) / 2.0) / float(h)
+                if bw >= 2.2 * bh and abs(_cxn - 0.46) <= 0.12 and abs(_cyn - 0.37) <= 0.10:
+                    rejected["fixture"] = rejected.get("fixture", 0) + 1
+                    if debug:
+                        debug_dets[det_i] = {"status": "rejected", "reject_reason": "center_fixture"}
+                    continue
             # Step 5B-R5：贴画面左右边缘的细长“立牌条”剔除——牌墙/侧立牌的白色侧面
             # 是一大片米白（通过牌面过滤），被分类器读成“白板”等（实测 t=44 右侧
             # [1874,282,1920,380] 宽46高98 → 白板0.985）。真牌河牌不会紧贴画面边且高宽比>1.6。
