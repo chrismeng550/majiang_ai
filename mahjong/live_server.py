@@ -1176,6 +1176,23 @@ def _refresh_moved_enabled() -> bool:
     return raw not in ("0", "false", "off", "no")
 
 
+def _strong_refresh_enabled() -> bool:
+    """R8-P1b：分类强证据（cls_conf>=0.90 且检测标签同向）单帧即可刷新锁定牌名（默认开）；
+    MAHJONG_STRONG_REFRESH=0 回退为“连续两帧才刷新”。"""
+    raw = str(os.environ.get("MAHJONG_STRONG_REFRESH", "1")).strip().lower()
+    return raw not in ("0", "false", "off", "no")
+
+
+def _tentative_min_conf() -> float:
+    """R8-P1b：只看到一帧的新牌（tentative）在检测置信度达到该值时也输出到可见行（默认 0.30）。
+    旧行为把它们整帧隐藏（=1.0 等效关闭），导致每张新打出的牌要等下一帧（~1s）才出现。"""
+    raw = str(os.environ.get("MAHJONG_TENTATIVE_MIN", "0.30")).strip()
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return 0.30
+
+
 def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     """取会话的牌桌记忆；没有就按当前玩法建一份（自动识别关闭时手动标注/纠正也要能落到记忆里）。"""
     memory = getattr(record, "table_memory", None)
@@ -1247,7 +1264,8 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
                           # 动态牌名 95% 改造（R8）：输出当前检测框 + 允许 moved 轨迹稳定刷新 +
                           # 已锁定牌间歇分类复核（见 _auto_worker / pick_recheck_ids）。
                           row_box_mode="current" if _row_box_current() else "settled",
-                          refresh_moved=_refresh_moved_enabled())
+                          refresh_moved=_refresh_moved_enabled(),
+                          strong_refresh=_strong_refresh_enabled())
     record.table_memory = memory
     return memory
 
@@ -2637,7 +2655,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     last_hand_sig = sig
                     last_hand_save_t = float(t)
 
-        visible = [r for r in tracked if not r.get("tentative") and r.get("tile") != "?"]
+        _tent_min = _tentative_min_conf()
+        visible = [r for r in tracked if r.get("tile") != "?"
+                   and (not r.get("tentative") or float(r.get("det_conf") or 0.0) >= _tent_min)]
         by_zone: dict[str, list[str]] = {}
         for r in visible:
             if r.get("meld") or r.get("claimed"):

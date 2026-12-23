@@ -216,3 +216,17 @@ def test_glasses_page_fullscreen_immersive_fallback():
         "e.code === 'Escape' && document.body.classList.contains('immersive')",
     ):
         assert token in html, token
+
+
+def test_r8_env_switches_defaults(monkeypatch):
+    """R8-P1b 开关默认值：强刷新默认开、tentative 输出阈值默认 0.30，均可用环境变量一键回退。"""
+    import pytest
+    from mahjong import live_server as ls
+    for k in ("MAHJONG_STRONG_REFRESH", "MAHJONG_TENTATIVE_MIN"):
+        monkeypatch.delenv(k, raising=False)
+    assert ls._strong_refresh_enabled() is True
+    assert ls._tentative_min_conf() == pytest.approx(0.30)
+    monkeypatch.setenv("MAHJONG_STRONG_REFRESH", "0")
+    monkeypatch.setenv("MAHJONG_TENTATIVE_MIN", "1.0")
+    assert ls._strong_refresh_enabled() is False
+    assert ls._tentative_min_conf() == pytest.approx(1.0)

@@ -88,7 +88,7 @@ def build_cache(seg: tuple[float, float], step: float, path: Path) -> None:
     print("wrote", path, len(items), "frames")
 
 
-def make_memory(row_box_mode="settled", refresh_moved=False, **kw):
+def make_memory(row_box_mode="settled", refresh_moved=False, strong_refresh=False, **kw):
     from mahjong.table_memory import TableMemory
     from mahjong.tiles import BASIC_TILE_NAMES
 
@@ -101,7 +101,7 @@ def make_memory(row_box_mode="settled", refresh_moved=False, **kw):
         live_flag_release_hits=3, origin_strong_conf=0.80, origin_weak_mode=True,
         live_recovery_require_anchor=True, live_rotation_counting=True,
         live_tracking=True, assoc_margin=0.20, row_box_mode=row_box_mode,
-        refresh_moved=refresh_moved, **kw,
+        refresh_moved=refresh_moved, strong_refresh=strong_refresh, **kw,
     )
 
 
@@ -120,8 +120,12 @@ def emulate(items, variant: dict) -> list[dict]:
     from mahjong.vision_auto import _box_in_known
 
     mem = make_memory(row_box_mode=variant.get("row_box_mode", "settled"),
-                      refresh_moved=bool(variant.get("refresh_moved")))
+                      refresh_moved=bool(variant.get("refresh_moved")),
+                      strong_refresh=bool(variant.get("strong_refresh")),
+                      strong_refresh_conf=float(variant.get("strong_conf", 0.90)),
+                      strong_refresh_any_conf=float(variant.get("strong_any", 0.97)))
     recheck = variant.get("recheck", "off")
+    tent_min = float(variant.get("tentative_min", 999.0))
     snaps = []
     n_recheck = 0
     for it in items:
@@ -141,7 +145,8 @@ def emulate(items, variant: dict) -> list[dict]:
             else:
                 rows_in.append(dict(r))
         tracked = mem.update(t, rows_in, motion=motion, fast=False, hand_tiles=hand or None, hand_discard=None)
-        visible = [r for r in tracked if not r.get("tentative") and r.get("tile") != "?"]
+        visible = [r for r in tracked if r.get("tile") != "?"
+                   and (not r.get("tentative") or float(r.get("det_conf") or 0.0) >= tent_min)]
         snaps.append({
             "t": t,
             "rows": [{
@@ -219,6 +224,18 @@ def eval_snaps(snaps, gt, seg):
 
 
 VARIANTS = [
+    ("M10_b6_detonly_t0", {"recheck": "budget:6", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "strong_any": 1.01, "tentative_min": 0.0}),
+    ("M11_b6_detonly_t15", {"recheck": "budget:6", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "strong_any": 1.01, "tentative_min": 0.15}),
+    ("M12_all_detonly_t0", {"recheck": "all", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "strong_any": 1.01, "tentative_min": 0.0}),
+    ("M7_strong_detonly_t30", {"recheck": "budget:4", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "strong_any": 1.01, "tentative_min": 0.30}),
+    ("M8_strong95_t30", {"recheck": "budget:4", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "strong_conf": 0.95, "tentative_min": 0.30}),
+    ("M9_strong_detonly_b6_t30", {"recheck": "budget:6", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "strong_any": 1.01, "tentative_min": 0.30}),
+    ("M1_strong", {"recheck": "budget:4", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True}),
+    ("M2_tent30", {"recheck": "budget:4", "row_box_mode": "current", "refresh_moved": True, "tentative_min": 0.30}),
+    ("M3_tent50", {"recheck": "budget:4", "row_box_mode": "current", "refresh_moved": True, "tentative_min": 0.50}),
+    ("M4_strong_tent30", {"recheck": "budget:4", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "tentative_min": 0.30}),
+    ("M5_strong_tent50", {"recheck": "budget:4", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "tentative_min": 0.50}),
+    ("M6_strong_all_tent30", {"recheck": "all", "row_box_mode": "current", "refresh_moved": True, "strong_refresh": True, "tentative_min": 0.30}),
     ("A_baseline", {"recheck": "off", "row_box_mode": "settled"}),
     ("B_box_current", {"recheck": "off", "row_box_mode": "current"}),
     ("C_recheck_all", {"recheck": "all", "row_box_mode": "settled"}),

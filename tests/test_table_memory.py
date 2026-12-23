@@ -1011,74 +1011,40 @@ def test_row_box_mode_current_uses_latest_detection_box():
 
 
 # ---------------------------------------------------------------------------
-# R8：已锁定牌间歇分类复核 + 稳定刷新容忍跳过帧 / moved + 输出当前检测框
+# R8-P1b：强分类证据单帧刷新（strong_refresh）
 # ---------------------------------------------------------------------------
 
-def test_lock_recheck_ids_prefers_det_mismatch_and_locked_boxes_excludes():
-    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1)
-    _upd(mem, 1.0, [_det("南风", 100, conf=0.95), _det("5万", 400, conf=0.95)])
-    out = _upd(mem, 2.0, [_det("南风", 100, conf=0.95), _det("5万", 400, conf=0.95)])
-    assert [r["tile"] for r in out] == ["南风", "5万"]
-    tid_bad = [r["track_id"] for r in out if r["tile"] == "南风"][0]
-    # 下一帧已锁定牌跳过分类：第一张检测标签变成西风（与锁定牌名不一致）→ 复核优先挑它
-    _upd(mem, 3.0, [
-        _det("西风", 100, conf=0.9, cls_skipped=True),
-        _det("5万", 400, conf=0.9, cls_skipped=True),
-    ])
-    assert mem.pick_recheck_ids(4.0, budget=1) == [tid_bad]
-    assert len(mem.locked_boxes()) == 2
-    assert len(mem.locked_boxes(exclude_ids=[tid_bad])) == 1
-
-
-def test_refresh_survives_skipped_frames():
-    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1)
-    _upd(mem, 1.0, [_det("南风", 100, conf=0.95)])
-    out = _upd(mem, 2.0, [_det("南风", 100, conf=0.95)])
-    assert out[0]["tile"] == "南风" and out[0]["locked"] is True
-    # 第 1 次复核：检测仍说南风（可信），分类说西风 0.95
-    _upd(mem, 3.0, [_det("南风", 100, conf=0.9, cls_tile="西风", cls_conf=0.95)])
-    # 中间夹一帧跳过分类（cls_skipped）：不清空已累积证据
-    _upd(mem, 4.0, [_det("南风", 100, conf=0.9, cls_skipped=True)])
-    # 第 2 次复核：同样西风 → 达到 refresh_frames=2 且证据 >=1.0 → 刷新
-    out = _upd(mem, 5.0, [_det("南风", 100, conf=0.9, cls_tile="西风", cls_conf=0.95)])
-    assert out[0]["tile"] == "西风" and out[0]["source"] == "refresh"
-
-
-def test_refresh_stale_evidence_expires():
-    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1, refresh_window=2.0)
-    _upd(mem, 1.0, [_det("南风", 100, conf=0.95)])
-    _upd(mem, 2.0, [_det("南风", 100, conf=0.95)])
-    _upd(mem, 3.0, [_det("南风", 100, conf=0.9, cls_tile="西风", cls_conf=0.95)])
-    # 跳过分类且超过 refresh_window(2s) → 之前累积的证据作废
-    _upd(mem, 6.0, [_det("南风", 100, conf=0.9, cls_skipped=True)])
-    out = _upd(mem, 7.0, [_det("南风", 100, conf=0.9, cls_tile="西风", cls_conf=0.95)])
-    assert out[0]["tile"] == "南风"
-
-
-def test_refresh_moved_tracks_opt_in():
-    def _run(refresh_moved):
+def test_strong_refresh_applies_on_single_strong_frame():
+    def _run(strong):
         mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1,
-                   refresh_moved=refresh_moved)
+                   strong_refresh=strong)
         _upd(mem, 1.0, [_det("南风", 100, conf=0.95)])
         out = _upd(mem, 2.0, [_det("南风", 100, conf=0.95)])
-        tid = out[0]["track_id"]
-        mem._tracks[tid].moved = True   # 曾经被推动过（位置大幅变化后落定）
-        for i in range(2):
-            out = _upd(mem, 3.0 + i, [_det("南风", 100, conf=0.9, cls_tile="西风", cls_conf=0.95)])
-        return out[0]["tile"]
-    assert _run(False) == "南风"
-    assert _run(True) == "西风"
+        assert out[0]["tile"] == "南风" and out[0]["locked"] is True
+        # 单帧：检测标签与分类复核都指向西风 0.95 → 开启时当帧即改判
+        out = _upd(mem, 3.0, [_det("西风", 100, conf=0.95, det_tile="西风", cls_tile="西风", cls_conf=0.95)])
+        return out[0]["tile"], out[0]["source"]
+    assert _run(True) == ("西风", "strong_refresh")
+    assert _run(False) == ("南风", "auto")
 
 
-def test_row_box_mode_current_uses_latest_detection_box():
-    def _run(mode):
-        mem = _mem(row_box_mode=mode)
-        for i in range(8):
-            _upd(mem, 1.0 + i, [_det("5万", 100)])
-        out = _upd(mem, 9.0, [_det("5万", 110)])   # 小幅位移（未触发解锁）
-        return out[0]["box"][0], out[0]["settled"]
-    x_settled, settled = _run("settled")
-    x_current, settled2 = _run("current")
-    assert settled and settled2
-    assert x_settled == pytest.approx(100.0, abs=0.5)
-    assert x_current == pytest.approx(110.0, abs=0.5)
+def test_strong_refresh_needs_det_agreement_or_very_high_conf():
+    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1, strong_refresh=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.95)])
+    out = _upd(mem, 2.0, [_det("南风", 100, conf=0.95)])
+    assert out[0]["tile"] == "南风"
+    # 检测仍说南风、分类只有 0.92（低于 any_conf 0.97）→ 不单帧改判
+    out = _upd(mem, 3.0, [_det("南风", 100, conf=0.95, cls_tile="西风", cls_conf=0.92)])
+    assert out[0]["tile"] == "南风"
+    # 检测同向（西风）+ 分类 0.92 → 单帧改判
+    out = _upd(mem, 4.0, [_det("西风", 100, conf=0.95, det_tile="西风", cls_tile="西风", cls_conf=0.92)])
+    assert out[0]["tile"] == "西风"
+
+
+def test_strong_refresh_skips_user_fixed_and_disabled_in_static_mode():
+    # 静态链路（live_tracking=False）即使开 strong_refresh 也不生效
+    mem = _mem(allow_stable_refresh=True, live_tracking=False, lock_min_hits=1, strong_refresh=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.95)])
+    out = _upd(mem, 2.0, [_det("南风", 100, conf=0.95)])
+    out = _upd(mem, 3.0, [_det("西风", 100, conf=0.95, det_tile="西风", cls_tile="西风", cls_conf=0.95)])
+    assert out[0]["tile"] == "南风"

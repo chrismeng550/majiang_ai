@@ -435,6 +435,9 @@ class TableMemory:
         refresh_votes: float = 1.00,  # 稳定错名刷新：累计证据达到该值才改判（fast 帧权重 0.25，需完整帧参与）
         refresh_window: float = 4.0,  # 稳定错名刷新：相邻两次证据的最大间隔（秒）；跳过分类的帧不清空已累积证据
         refresh_moved: bool = False,  # 稳定错名刷新：是否也刷新曾经“被推动过”（moved）的轨迹（默认关=旧行为）
+        strong_refresh: bool = False,  # R8-P1b：分类强证据（cls_conf>=阈值且检测标签同向）单帧即可刷新锁定牌名
+        strong_refresh_conf: float = 0.90,  # 单帧强刷新所需分类置信度
+        strong_refresh_any_conf: float = 0.97,  # 不要求检测标签同向时的分类置信度门槛（>=1.0 表示必须检测同向）
         row_box_mode: str = "settled",  # 输出行坐标："settled"=落定时冻结的框（旧行为）；"current"=最近一帧匹配到的检测框
         allow_stable_refresh: bool = False,  # 默认关（静态语义：锁定后不改）；仅在线动态识别链路开启
         quality_weighting: bool = False,     # 默认关；开启后按裁片质量加权、低质量帧不作牌名证据、连续帧去相关
@@ -519,6 +522,9 @@ class TableMemory:
         self.refresh_votes = float(refresh_votes)
         self.refresh_window = float(refresh_window)
         self.refresh_moved = bool(refresh_moved)
+        self.strong_refresh = bool(strong_refresh)
+        self.strong_refresh_conf = float(strong_refresh_conf)
+        self.strong_refresh_any_conf = float(strong_refresh_any_conf)
         self.row_box_mode = str(row_box_mode or "settled")
         self._recheck_last: dict[int, float] = {}
         self.allow_stable_refresh = bool(allow_stable_refresh)
@@ -789,6 +795,25 @@ class TableMemory:
         # 刷新证据优先用分类复核结果（cls_tile/cls_conf）；检测标签未复核或低置信不能改锁定牌名
         tile = str(d.get("cls_tile") or d.get("tile") or "")
         conf = float(d.get("cls_conf") if d.get("cls_conf") is not None else (d.get("conf") or 0.0))
+        # R8-P1b 单帧强刷新：分类强置信且检测标签同向（或分类置信接近 1）时不再等第二帧——
+        # 动态链路每 ~1s 才出一帧结果，等两帧 = 错名多挂 1~2 秒（R8-P1 离线 42 条“单帧对、记忆错”的主因）。
+        # 仅在动态链路（live_tracking）且显式开启 strong_refresh 时生效；用户确认/事件冻结/已认领的牌不动。
+        if (
+            self.strong_refresh and self.live_tracking
+            and tr.label is not None and tile and tile != tr.label
+            and conf >= self.strong_refresh_conf
+            and not tr.user_fixed and not tr.event_frozen and tr.mark_key is None
+            and not tr.claimed and tr.meld_id is None
+            and (str(d.get("det_tile") or "") == tile or conf >= self.strong_refresh_any_conf)
+        ):
+            old = tr.label
+            tr.label = tile
+            tr.label_source = "strong_refresh"
+            tr.votes = {tile: max(conf, self.strong_refresh_conf)}
+            tr.conflict = False
+            self._add_fix(t, tr, old, "强分类证据单帧刷新锁错牌名")
+            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
+            return
         eligible = (
             tr.label is not None and tile and tile != tr.label
             and not tr.user_fixed and not tr.event_frozen and tr.mark_key is None
