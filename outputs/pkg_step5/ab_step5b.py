@@ -77,6 +77,20 @@ def _enrich(rows: list[dict], seg: str, t: float, origin: dict) -> list[dict]:
     return out
 
 
+def _hand_diff_discard(prev_hand: list, cur_hand: list) -> str | None:
+    """R3 回放接线：用缓存里的逐帧手牌做张数差检测——上一帧有、这一帧少了恰好一张 → 该张是出牌。
+    （近似 live_server 手牌稳定器的 hand_discard；常量手牌会让“我”锚点在回放里永远不触发。）"""
+    if prev_hand is None or cur_hand is None:
+        return None
+    from collections import Counter
+    pc, cc = Counter(prev_hand), Counter(cur_hand)
+    missing = pc - cc
+    extra = cc - pc
+    if len(cur_hand) == len(prev_hand) - 1 and sum(missing.values()) == 1 and not extra:
+        return next(iter(missing))
+    return None
+
+
 def run(flags: dict) -> dict:
     recs = [json.loads(l) for l in CACHE.read_text(encoding="utf-8").splitlines() if l.strip()]
     origin = _load_origin()
@@ -91,10 +105,20 @@ def run(flags: dict) -> dict:
     )
     dumps: dict[str, list] = {"40-100s": [], "280-320s": []}
     anchor_hits = {"confirmed": [], "pending": []}
+    prev_hand: list | None = None
+    last_seg: str | None = None
     for rec in recs:
         seg, t = rec["seg"], float(rec["t"])
         rows = _enrich(rec.get("rows") or [], seg, t, origin)
-        mem.update(t, rows, fast=False, hand_tiles=HAND)
+        cur_hand = rec.get("hand") or None
+        if seg != last_seg:
+            prev_hand = None   # 跨段（内存会整桌重置）不延续手牌差分
+        last_seg = seg
+        hand_tiles = cur_hand if cur_hand else HAND
+        hand_discard = _hand_diff_discard(prev_hand, cur_hand)
+        mem.update(t, rows, fast=False, hand_tiles=hand_tiles, hand_discard=hand_discard)
+        if cur_hand:
+            prev_hand = cur_hand
         for m in mem.melds:
             k = (m["player"], m["tile"], round(float(m["t"]), 1))
             if k not in anchor_hits["confirmed"]:
@@ -122,6 +146,7 @@ def run(flags: dict) -> dict:
             "owner_unknown_rate": m["owner_unknown_rate"],
             "owner_empty_rate": m["owner_empty_rate"],
             "owner_uncertain_rate": m["owner_uncertain_rate"],
+            "certain_rate": m.get("certain_rate"), "per_player": m.get("per_player"),
             "chain_break_count": m["chain_break_count"],
             "matched": m["matched"], "evaluable": m["evaluable"],
         }

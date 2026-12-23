@@ -364,7 +364,7 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
     owner = (compute_owner_metrics(owner_gt or [], results_dump, (start, end))
              if compute_owner_metrics is not None else {"available": False})
     out["owner"] = owner
-    for k in ("owner_top1", "wrong_owner_rate", "owner_unknown_rate", "chain_break_count"):
+    for k in ("owner_top1", "wrong_owner_rate", "owner_unknown_rate", "certain_rate", "chain_break_count"):
         out[k] = owner.get(k)
     return out
 

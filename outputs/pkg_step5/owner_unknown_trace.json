@@ -1,0 +1,303 @@
+{
+  "events": [
+    {
+      "t": 46.751,
+      "tile": "5筒",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": false,
+      "state": "empty",
+      "flags": [],
+      "at": 46.29999999999999
+    },
+    {
+      "t": 46.83,
+      "tile": "5筒",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": false,
+      "state": "empty",
+      "flags": [],
+      "at": 46.29999999999999
+    },
+    {
+      "t": 52.066,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": false,
+      "state": "empty",
+      "flags": [],
+      "at": 51.69999999999998
+    },
+    {
+      "t": 53.161,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": false,
+      "state": "empty",
+      "flags": [],
+      "at": 51.69999999999998
+    },
+    {
+      "t": 54.182,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 53.49999999999998
+    },
+    {
+      "t": 56.357,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "上家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 57.09999999999997
+    },
+    {
+      "t": 56.87,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 56.199999999999974
+    },
+    {
+      "t": 56.87,
+      "tile": "西风",
+      "player": "下家",
+      "pred_zone": "上家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 57.09999999999997
+    },
+    {
+      "t": 57.68,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 56.199999999999974
+    },
+    {
+      "t": 57.68,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 56.199999999999974
+    },
+    {
+      "t": 58.823,
+      "tile": "西风",
+      "player": "下家",
+      "pred_zone": "上家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 57.99999999999997
+    },
+    {
+      "t": 62.026,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "上家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 60.69999999999997
+    },
+    {
+      "t": 62.026,
+      "tile": "西风",
+      "player": "下家",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 60.69999999999997
+    },
+    {
+      "t": 62.641,
+      "tile": "北风",
+      "player": "对家",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 63.39999999999996
+    },
+    {
+      "t": 65.63,
+      "tile": "西风",
+      "player": "我",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 64.29999999999997
+    },
+    {
+      "t": 65.63,
+      "tile": "西风",
+      "player": "下家",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 64.29999999999997
+    },
+    {
+      "t": 65.63,
+      "tile": "北风",
+      "player": "上家",
+      "pred_zone": "对家",
+      "src": "collision",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [
+        "collision"
+      ],
+      "at": 64.29999999999997
+    },
+    {
+      "t": 66.002,
+      "tile": "西风",
+      "player": "下家",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 65.19999999999997
+    },
+    {
+      "t": 66.002,
+      "tile": "北风",
+      "player": "对家",
+      "pred_zone": "下家",
+      "src": "turn",
+      "unc": true,
+      "state": "uncertain_with_zone",
+      "flags": [],
+      "at": 65.19999999999997
+    },
+    {
+      "t": 67.041,
+      "tile": "发财",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": false,
+      "state": "empty",
+      "flags": [],
+      "at": 66.99999999999999
+    },
+    {
+      "t": 68.344,
+      "tile": "发财",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": true,
+      "state": "empty",
+      "flags": [
+        "collision",
+        "pending"
+      ],
+      "at": 67.89999999999999
+    },
+    {
+      "t": 69.237,
+      "tile": "发财",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": true,
+      "state": "empty",
+      "flags": [
+        "collision",
+        "pending"
+      ],
+      "at": 67.89999999999999
+    },
+    {
+      "t": 69.237,
+      "tile": "发财",
+      "player": "下家",
+      "pred_zone": "",
+      "src": "det",
+      "unc": true,
+      "state": "empty",
+      "flags": [
+        "collision",
+        "pending"
+      ],
+      "at": 67.89999999999999
+    },
+    {
+      "t": 76.0,
+      "tile": "白板",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": false,
+      "state": "empty",
+      "flags": [],
+      "at": 76.90000000000005
+    },
+    {
+      "t": 83.458,
+      "tile": "9筒",
+      "player": "我",
+      "pred_zone": "",
+      "src": "det",
+      "unc": true,
+      "state": "empty",
+      "flags": [
+        "collision"
+      ],
+      "at": 83.20000000000009
+    }
+  ],
+  "reasons": {
+    "uncertain_with_zone:turn": 14,
+    "empty:det": 10,
+    "uncertain_with_zone:collision": 1
+  },
+  "states": {
+    "empty": 10,
+    "no_row": 6,
+    "uncertain_with_zone": 15,
+    "correct": 2
+  }
+}

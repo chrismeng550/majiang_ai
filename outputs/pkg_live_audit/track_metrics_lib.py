@@ -529,6 +529,8 @@ def compute_owner_metrics(owner_gt: list[dict], results_dump: list[dict],
                  and str(e.get("player") or "") in OWNER_ZONES
                  and lo <= _f(e.get("t")) <= hi]
     correct = wrong = unknown = empty = uncertain = matched = 0
+    per_player: dict[str, dict[str, int]] = {p: {"n": 0, "correct": 0, "wrong": 0, "unknown": 0}
+                                             for p in sorted(OWNER_ZONES)}
     for ev in evaluable:
         et = _f(ev.get("t"))
         near = [f for f in frames if abs(_frame_input_t(f) - et) <= OWNER_WINDOW_S]
@@ -542,13 +544,22 @@ def compute_owner_metrics(owner_gt: list[dict], results_dump: list[dict],
         matched += 1
         zone = str(row.get("zone") or "")
         unc = bool(row.get("unc"))
+        gp = str(ev.get("player") or "")
+        if gp in per_player:
+            per_player[gp]["n"] += 1
         if zone in OWNER_ZONES and not unc:
-            if zone == str(ev.get("player")):
+            if zone == gp:
                 correct += 1
+                if gp in per_player:
+                    per_player[gp]["correct"] += 1
             else:
                 wrong += 1
+                if gp in per_player:
+                    per_player[gp]["wrong"] += 1
         else:
             unknown += 1
+            if gp in per_player:
+                per_player[gp]["unknown"] += 1
             if not zone:
                 empty += 1
             else:
@@ -570,6 +581,13 @@ def compute_owner_metrics(owner_gt: list[dict], results_dump: list[dict],
             if ca and not cb:
                 breaks += 1
     n = matched or 1
+    # per-player owner_top1（按 GT 出牌人分组）+ certain_rate（预测“确定归属”的占比）
+    per_player_out = {}
+    for p, v in per_player.items():
+        per_player_out[p] = {
+            "n": v["n"], "correct": v["correct"], "wrong": v["wrong"], "unknown": v["unknown"],
+            "top1": round(v["correct"] / v["n"], 4) if v["n"] else None,
+        }
     return {
         "available": True,
         "evaluable": len(evaluable),
@@ -581,5 +599,7 @@ def compute_owner_metrics(owner_gt: list[dict], results_dump: list[dict],
         "owner_unknown_rate": round(unknown / n, 4) if matched else None,
         "owner_empty_rate": round(empty / n, 4) if matched else None,
         "owner_uncertain_rate": round(uncertain / n, 4) if matched else None,
+        "certain_rate": round((correct + wrong) / n, 4) if matched else None,
+        "per_player": per_player_out,
         "chain_break_count": breaks,
     }

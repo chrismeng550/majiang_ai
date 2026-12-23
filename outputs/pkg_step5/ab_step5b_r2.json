@@ -1,14 +1,45 @@
 {
   "base": {
     "40-100s": {
-      "owner_top1": 0.0,
+      "owner_top1": 0.0345,
       "wrong_owner_rate": 0.0,
-      "owner_unknown_rate": 1.0,
-      "owner_empty_rate": 0.5,
-      "owner_uncertain_rate": 0.5,
-      "chain_break_count": 1,
-      "matched": 26,
-      "evaluable": 30
+      "owner_unknown_rate": 0.9655,
+      "owner_empty_rate": 0.5517,
+      "owner_uncertain_rate": 0.4138,
+      "certain_rate": 0.0345,
+      "per_player": {
+        "上家": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 1,
+          "top1": 0.0
+        },
+        "下家": {
+          "n": 6,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 6,
+          "top1": 0.0
+        },
+        "对家": {
+          "n": 3,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 3,
+          "top1": 0.0
+        },
+        "我": {
+          "n": 19,
+          "correct": 1,
+          "wrong": 0,
+          "unknown": 18,
+          "top1": 0.0526
+        }
+      },
+      "chain_break_count": 2,
+      "matched": 29,
+      "evaluable": 33
     },
     "280-320s": {
       "owner_top1": null,
@@ -16,7 +47,38 @@
       "owner_unknown_rate": null,
       "owner_empty_rate": null,
       "owner_uncertain_rate": null,
-      "chain_break_count": 2,
+      "certain_rate": null,
+      "per_player": {
+        "上家": {
+          "n": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "top1": null
+        },
+        "下家": {
+          "n": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "top1": null
+        },
+        "对家": {
+          "n": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "top1": null
+        },
+        "我": {
+          "n": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "top1": null
+        }
+      },
+      "chain_break_count": 1,
       "matched": 0,
       "evaluable": 0
     },
@@ -56,14 +118,45 @@
   },
   "fix": {
     "40-100s": {
-      "owner_top1": 0.0,
-      "wrong_owner_rate": 0.0385,
-      "owner_unknown_rate": 0.9615,
-      "owner_empty_rate": 0.4231,
-      "owner_uncertain_rate": 0.5385,
-      "chain_break_count": 2,
-      "matched": 26,
-      "evaluable": 30
+      "owner_top1": 0.0345,
+      "wrong_owner_rate": 0.0,
+      "owner_unknown_rate": 0.9655,
+      "owner_empty_rate": 0.4828,
+      "owner_uncertain_rate": 0.4828,
+      "certain_rate": 0.0345,
+      "per_player": {
+        "上家": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 1,
+          "top1": 0.0
+        },
+        "下家": {
+          "n": 6,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 6,
+          "top1": 0.0
+        },
+        "对家": {
+          "n": 3,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 3,
+          "top1": 0.0
+        },
+        "我": {
+          "n": 19,
+          "correct": 1,
+          "wrong": 0,
+          "unknown": 18,
+          "top1": 0.0526
+        }
+      },
+      "chain_break_count": 1,
+      "matched": 29,
+      "evaluable": 33
     },
     "280-320s": {
       "owner_top1": null,
@@ -71,7 +164,38 @@
       "owner_unknown_rate": null,
       "owner_empty_rate": null,
       "owner_uncertain_rate": null,
-      "chain_break_count": 2,
+      "certain_rate": null,
+      "per_player": {
+        "上家": {
+          "n": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "top1": null
+        },
+        "下家": {
+          "n": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "top1": null
+        },
+        "对家": {
+          "n": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "top1": null
+        },
+        "我": {
+          "n": 0,
+          "correct": 0,
+          "wrong": 0,
+          "unknown": 0,
+          "top1": null
+        }
+      },
+      "chain_break_count": 3,
       "matched": 0,
       "evaluable": 0
     },

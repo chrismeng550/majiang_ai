@@ -1524,6 +1524,7 @@ class TableMemory:
         origin_strong = origin_ok and float(tr.origin_conf) >= self.origin_strong_conf
         used_origin = False
         weak_conflict = False
+        weak_agree = False
         if tr.event_frozen:
             # 牌局事件层：已经写入牌局事件的牌，牌名/归属/时间不被自动改写；只作为轮转锚点或不确定断点
             if self.live_turn_recovery:
@@ -1557,24 +1558,35 @@ class TableMemory:
                 tr.ev_hand, tr.ev_claim, tr.ev_origin = False, False, False
                 return
         if tr.pending_association:
-            # 身份关联有歧义：归属不猜、不推进轮转，等用户点待确认
-            if self.live_turn_recovery:
-                self._break_turn_recovery()
-            tr.zone, tr.zone_source, tr.zone_uncertain = "", "pending_association", True
-            tr.owner_unknown, tr.decided, tr.conflict = True, True, False
-            tr.zone_conf = 0.1
-            tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, False
-            if self.live_ambiguity_pass and self._last_strong_anchor():
-                # Step5B：歧义降级传递——保留强锚点上游的轮转链，本身仍待确认
-                tr.ambiguity_passed = True
-                self._last_discard_id = tr.track_id
-                self._claim = False
+            if hand:
+                # Step5B-R3：本家手牌减少是最强锚点，不能被“身份待确认”提前 return 挡掉
+                # （否则密集碰撞区里“我打的牌”永远判不出我，链也起不来——R3 追踪实证）。
+                if tr.collision:
+                    self._need_reattribute = True
+                tr.pending_association = False
+                tr.collision = False
+                tr.assoc_candidates = []
+                tr.pending_stable = 0
+                tr.collision_stable = 0
             else:
-                # 身份待确认：不把上一张“是谁打的”抹掉，否则下一张会重新按第一张牌处理，
-                # 同一个玩家可以再次被判成出牌人（跳过中间那家）。只把轮转标记为不确定。
-                self._last_discard_id = tr.track_id
-                self._turn_certain, self._claim, self._next_override = False, False, None
-            return
+                # 身份关联有歧义：归属不猜、不推进轮转，等用户点待确认
+                if self.live_turn_recovery:
+                    self._break_turn_recovery()
+                tr.zone, tr.zone_source, tr.zone_uncertain = "", "pending_association", True
+                tr.owner_unknown, tr.decided, tr.conflict = True, True, False
+                tr.zone_conf = 0.1
+                tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, False
+                if self.live_ambiguity_pass and self._last_strong_anchor():
+                    # Step5B：歧义降级传递——保留强锚点上游的轮转链，本身仍待确认
+                    tr.ambiguity_passed = True
+                    self._last_discard_id = tr.track_id
+                    self._claim = False
+                else:
+                    # 身份待确认：不把上一张“是谁打的”抹掉，否则下一张会重新按第一张牌处理，
+                    # 同一个玩家可以再次被判成出牌人（跳过中间那家）。只把轮转标记为不确定。
+                    self._last_discard_id = tr.track_id
+                    self._turn_certain, self._claim, self._next_override = False, False, None
+                return
         if tr.origin_ambiguous and not hand and not tr.collision:
             # 多只手同时在动：手来向不可靠，也不能仅凭轮转硬判 → owner_unknown
             if self.live_turn_recovery:
@@ -1682,8 +1694,16 @@ class TableMemory:
                     zone, source, uncertain = "我", "hand", False
             elif origin_ok:
                 if origin_zone == expected:
-                    # 手来向与轮转一致：轮转链本来可靠、或手来向本身够强，都算确定
-                    zone, source, uncertain = origin_zone, "origin", not (self._turn_certain or origin_strong)
+                    if origin_strong:
+                        # 强手来向与轮转一致：直接确定
+                        zone, source, uncertain = origin_zone, "origin", not (self._turn_certain or origin_strong)
+                    else:
+                        # Step5B-R3：弱 origin 与轮转**一致**时不改成 origin 来源——
+                        # 轮转本来就是猜测，弱证据只是佐证；改成 origin 来源会被
+                        # turn_recovered 的“干净轮转弃牌”排除（used_origin），密集牌堆里
+                        # 链永远凑不满恢复计数、整桌停在待确认（R3 追踪 8/24 卡在这）。
+                        zone, source, uncertain = expected, "turn", not self._turn_certain
+                        weak_agree = True
                 else:
                     # 手来向与逆时针轮转冲突（典型：下家打完直接认成上家，跳过对家）：
                     # 不再把这个玩家显示出来，否则 HUD 上就会出现“跳过对家”的假顺序。
@@ -1765,7 +1785,8 @@ class TableMemory:
         if self.live_turn_recovery:
             clean_turn = bool(
                 source == "turn" and zone in ZONES and uncertain and not conflict
-                and not claim and not hand and not used_origin and not broken_chain and not tainted
+                and not claim and not hand and (not used_origin or weak_agree) and not broken_chain and not tainted
+                and not weak_conflict   # Step5B-R3：弱 origin 冲突降级牌有相反证据，不算“干净”轮转
                 and not tr.collision and not tr.pending_association and not tr.origin_ambiguous
                 and tr.meld_id is None and not tr.user_fixed and tr.mark_key is None
                 and not tr.event_frozen
