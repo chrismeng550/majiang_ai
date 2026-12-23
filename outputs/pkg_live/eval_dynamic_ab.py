@@ -90,9 +90,14 @@ def build_cache(seg: tuple[float, float], step: float, path: Path) -> None:
 
 def make_memory(row_box_mode="settled", refresh_moved=False, strong_refresh=False, **kw):
     from mahjong.table_memory import TableMemory
+    from mahjong.table_regions import meld_zone_of_box
     from mahjong.tiles import BASIC_TILE_NAMES
 
     copies = {str(t): 4 for t in BASIC_TILE_NAMES}
+    # R8-P6：生产链路（live_server._ensure_table_memory）传了 meld_zone_lookup=_meld_zone，
+    # 离线 A/B 之前没传 → 桌面中央 3 张同牌会被误判成“碰”（meld_visual）并把轨迹冻住（meld_id 后
+    # 不再复核/刷新牌名）：离线 40–100s 0.7379，补上后 0.7721（同缓存同参）。
+    kw.setdefault("meld_zone_lookup", lambda box: meld_zone_of_box(box, 1920, 1080))
     return TableMemory(
         copies, turn_order=("我", "下家", "对家", "上家"), start_player="我",
         lock_min_hits=2, fast_weight=0.25, allow_stable_refresh=True,
