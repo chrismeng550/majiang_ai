@@ -344,6 +344,7 @@ class TileTrack:
     cls_conf: float = 0.0            # 分类模型置信度
     cls_box: Optional[list[float]] = None   # 最近一次真实分类复核时的牌框（位置漂移后需要重新复核）
     cls_t: float = 0.0               # 最近一次真实分类复核的时间
+    label_conflict: Optional[dict] = None   # R8-P11（阶段A）：已确认牌名被强单帧证据顶撞时的冲突记录（只记不改）
     assoc_score: Optional[float] = None   # 最近一次身份关联/匹配分数
     ambiguity_passed: bool = False   # Step5B：单张歧义已降级传递——本身 owner_unknown，但不打断下游轮转链
     pending_meld: bool = False       # Step5B-R2：副露带两张同牌的 pending 锚点成员（不确认、不进牌河）
@@ -438,6 +439,8 @@ class TableMemory:
         strong_refresh: bool = False,  # R8-P1b：分类强证据（cls_conf>=阈值且检测标签同向）单帧即可刷新锁定牌名
         strong_refresh_conf: float = 0.90,  # 单帧强刷新所需分类置信度
         strong_refresh_any_conf: float = 0.97,  # 不要求检测标签同向时的分类置信度门槛（>=1.0 表示必须检测同向）
+        label_lock: bool = True,       # R8-P11（阶段A）：已确认牌名保护——确认且看够 label_lock_hits 帧后，单帧强证据只记 label_conflict 不改写；moved 的旧牌不再 refresh
+        label_lock_hits: int = 3,      # 看够多少帧算“已确认的稳定牌名”
         row_box_mode: str = "settled",  # 输出行坐标："settled"=落定时冻结的框（旧行为）；"current"=最近一帧匹配到的检测框
         allow_stable_refresh: bool = False,  # 默认关（静态语义：锁定后不改）；仅在线动态识别链路开启
         quality_weighting: bool = False,     # 默认关；开启后按裁片质量加权、低质量帧不作牌名证据、连续帧去相关
@@ -528,6 +531,9 @@ class TableMemory:
         self.strong_refresh = bool(strong_refresh)
         self.strong_refresh_conf = float(strong_refresh_conf)
         self.strong_refresh_any_conf = float(strong_refresh_any_conf)
+        self.label_lock = bool(label_lock)
+        self.label_lock_hits = int(label_lock_hits)
+        self.label_conflicts: list[dict] = []   # R8-P11：已确认牌名被强单帧证据顶撞的记录（只记不改，供排查）
         self.row_box_mode = str(row_box_mode or "settled")
         self._recheck_last: dict[int, float] = {}
         self.allow_stable_refresh = bool(allow_stable_refresh)
@@ -712,6 +718,17 @@ class TableMemory:
         })
         self.fixes = self.fixes[-20:]
 
+    def _note_label_conflict(self, track: TileTrack, t: float, tile: str, conf: float, source: str) -> None:
+        """R8-P11（阶段A）：已确认牌名被强单帧证据顶撞——只记冲突，不改写牌名（供排查/后续人工确认）。"""
+        rec = {
+            "t": round(float(t), 3), "track_id": track.track_id, "zone": track.zone,
+            "label": track.label or "", "conflict": str(tile or ""),
+            "conf": round(float(conf or 0.0), 3), "source": source,
+        }
+        track.label_conflict = rec
+        self.label_conflicts.append(rec)
+        self.label_conflicts = self.label_conflicts[-100:]
+
     def _maybe_reid(self, track: TileTrack, t: float) -> None:
         """移动/碰撞后的多帧牌名复核：证据一致且足够才改判；冲突时保留原牌名与多个候选。"""
         track.reid_stable = 0
@@ -804,6 +821,12 @@ class TableMemory:
         # R8-P1b 单帧强刷新：分类强置信且检测标签同向（或分类置信接近 1）时不再等第二帧——
         # 动态链路每 ~1s 才出一帧结果，等两帧 = 错名多挂 1~2 秒（R8-P1 离线 42 条“单帧对、记忆错”的主因）。
         # 仅在动态链路（live_tracking）且显式开启 strong_refresh 时生效；用户确认/事件冻结/已认领的牌不动。
+        # R8-P11（阶段A）：牌名锁定——已确认且看够 label_lock_hits 帧的牌，牌名已是“牌局事实”：
+        #   ① 单帧强证据（strong_refresh）对已确认牌名只在「高质量帧 + 检测分类同向」时才可用；
+        #      仅凭单帧 conf>=0.97 或低质量帧（quality_factor<1）一律只记 label_conflict，不改写历史牌名；
+        #   ② moved（被推/被撞过的旧牌）不再进 refresh 候选——旧牌换个位置后画面更差，不能拿它覆盖原牌名；
+        #   ③ user_fixed / event_frozen 仍最高优先：任何路径都不动。
+        locked = bool(self.label_lock and tr.confirmed and tr.hits >= self.label_lock_hits)
         if (
             self.strong_refresh and self.live_tracking
             and tr.label is not None and tile and tile != tr.label
@@ -812,14 +835,22 @@ class TableMemory:
             and not tr.claimed and tr.meld_id is None
             and (str(d.get("det_tile") or "") == tile or conf >= self.strong_refresh_any_conf)
         ):
-            old = tr.label
-            tr.label = tile
-            tr.label_source = "strong_refresh"
-            tr.votes = {tile: max(conf, self.strong_refresh_conf)}
-            tr.conflict = False
-            self._add_fix(t, tr, old, "强分类证据单帧刷新锁错牌名")
-            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
-            return
+            _strong_ok = True
+            if locked:
+                _q = self._quality_factor(d) if self.quality_weighting else 1.0
+                _det_agree = str(d.get("det_tile") or "") == tile
+                if not (_det_agree and _q >= 1.0):
+                    self._note_label_conflict(tr, t, tile, conf, "strong_refresh")
+                    _strong_ok = False
+            if _strong_ok:
+                old = tr.label
+                tr.label = tile
+                tr.label_source = "strong_refresh"
+                tr.votes = {tile: max(conf, self.strong_refresh_conf)}
+                tr.conflict = False
+                self._add_fix(t, tr, old, "强分类证据单帧刷新锁错牌名")
+                tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
+                return
         eligible = (
             tr.label is not None and tile and tile != tr.label
             and not tr.user_fixed and not tr.event_frozen and tr.mark_key is None

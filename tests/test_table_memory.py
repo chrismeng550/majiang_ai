@@ -1196,6 +1196,79 @@ def test_copies_rule_counts_gone_history_tracks():
 
 
 # ---------------------------------------------------------------------------
+# R8-P11 阶段A：已确认牌名锁定（强单帧只记 label_conflict 不改写；低质量帧不覆盖）
+# ---------------------------------------------------------------------------
+
+def _strong(cls_tile="西风", det_tile="西风", conf=0.95, x=100, **extra):
+    return _det(cls_tile, x, conf=conf, det_tile=det_tile, cls_tile=cls_tile, cls_conf=conf, **extra)
+
+
+def test_confirmed_label_not_overwritten_by_single_strong_frame_logs_conflict():
+    """已确认牌名：仅凭单帧 conf>=0.97（检测不同向）只记 label_conflict，不改写历史牌名。"""
+    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1, strong_refresh=True)
+    for i in range(3):
+        _upd(mem, 1.0 + i * 0.5, [_det("南风", 100, conf=0.95)])
+    tr = next(iter(mem._tracks.values()))
+    assert tr.label == "南风" and tr.confirmed and tr.hits >= 3
+    # 检测仍说 南风、分类说 西风 0.99：conf>=any_conf(0.97) 但检测不同向 → 已确认牌名只记冲突
+    out = _upd(mem, 3.0, [_det("南风", 100, conf=0.95, det_tile="南风", cls_tile="西风", cls_conf=0.99)])
+    assert out[0]["tile"] == "南风", "已确认牌名不能被单帧强证据改写"
+    assert tr.label == "南风"
+    assert tr.label_conflict and tr.label_conflict["conflict"] == "西风"
+    assert any(c["track_id"] == tr.track_id and c["conflict"] == "西风" for c in mem.label_conflicts)
+    assert len(mem.history_rows()) == 1 and mem.history_rows()[0]["tile"] == "南风"
+
+
+def test_locked_label_not_overwritten_by_low_quality_frame():
+    """低质量帧（quality_factor<1）即使检测分类同向也只记冲突，不改已确认牌名。"""
+    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1,
+               strong_refresh=True, quality_weighting=True)
+    for i in range(3):
+        _upd(mem, 1.0 + i * 0.5, [_det("南风", 100, conf=0.95, sharpness=200.0)])
+    tr = next(iter(mem._tracks.values()))
+    assert tr.label == "南风" and tr.hits >= 3
+    out = _upd(mem, 3.0, [_strong("西风", "西风", 0.95, sharpness=60.0)])   # q = 0.5 < 1
+    assert out[0]["tile"] == "南风" and tr.label == "南风"
+    assert tr.label_conflict and tr.label_conflict["conflict"] == "西风"
+
+
+def test_locked_high_quality_det_agree_still_accepts_strong_refresh():
+    """已确认牌名在「高质量帧 + 检测分类同向」下仍接受单帧强刷新（保持 R8-P1b 纠错能力）。"""
+    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1,
+               strong_refresh=True, quality_weighting=True)
+    for i in range(3):
+        _upd(mem, 1.0 + i * 0.5, [_det("南风", 100, conf=0.95, sharpness=200.0)])
+    tr = next(iter(mem._tracks.values()))
+    assert tr.hits >= 3
+    out = _upd(mem, 3.0, [_strong("西风", "西风", 0.95, sharpness=200.0)])
+    assert out[0]["tile"] == "西风" and out[0]["source"] == "strong_refresh"
+    assert not mem.label_conflicts
+
+
+def test_young_track_before_lock_still_accepts_strong_refresh():
+    """未到锁定门槛（hits < label_lock_hits）的新牌仍接受单帧强刷新（保持 R8-P1b 的纠错能力）。"""
+    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1, strong_refresh=True)
+    _upd(mem, 1.0, [_det("南风", 100, conf=0.95)])
+    _upd(mem, 2.0, [_det("南风", 100, conf=0.95)])
+    tr = next(iter(mem._tracks.values()))
+    assert tr.hits == 2 and tr.hits < mem.label_lock_hits
+    out = _upd(mem, 3.0, [_strong("西风", "西风", 0.95)])
+    assert out[0]["tile"] == "西风" and out[0]["source"] == "strong_refresh"
+
+
+def test_user_fixed_confirmed_label_is_highest_priority():
+    """user_fixed 最高优先：任何强 / 多帧证据都不能改。"""
+    mem = _mem(allow_stable_refresh=True, live_tracking=True, lock_min_hits=1, strong_refresh=True)
+    for i in range(3):
+        _upd(mem, 1.0 + i * 0.5, [_det("南风", 100, conf=0.95)])
+    tr = next(iter(mem._tracks.values()))
+    tr.user_fixed = True
+    out = _upd(mem, 3.0, [_strong("西风", "西风", 0.99)])
+    assert out[0]["tile"] == "南风" and tr.label == "南风"
+    assert len(mem.history_rows()) == 1 and mem.history_rows()[0]["tile"] == "南风"
+
+
+# ---------------------------------------------------------------------------
 # R8-P8：模块开关——归属（谁打的）与“动态识别+记牌”解耦
 # ---------------------------------------------------------------------------
 
