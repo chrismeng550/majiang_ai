@@ -1296,3 +1296,100 @@ def test_ownership_on_after_off_decides_zones_on_reattribute():
     mem._reattribute(user=True)
     assert any(r["zone"] for r in mem.rows())
     assert mem.summary().get("last_placed") is not None
+
+
+# ---------------------------------------------------------------------------
+# R8-P11B（阶段 B）：_revive_gone 旧牌复活放宽（被推走后重现 + 复合证据 + 一对一 + 歧义待确认）
+# ---------------------------------------------------------------------------
+
+def _push_setup():
+    """两张已确认旧牌：西风@400、9万@700；喂 4 帧稳定，再让西风消失 4 帧进 _gone。"""
+    mem = _mem(live_tracking=True, remove_locked_after=3, lock_min_hits=1)
+    for k in range(4):
+        _upd(mem, 1.0 + k * 0.5, [_det("西风", 400, conf=0.95), _det("9万", 700, conf=0.95)])
+    h0 = {r["tile"]: r for r in mem.history_rows()}
+    tid = h0["西风"]["track_id"]
+    for k in range(4):
+        _upd(mem, 3.5 + k * 0.5, [_det("9万", 700, conf=0.95)])
+    assert any(t.track_id == tid for t in mem._gone)
+    return mem, h0["西风"], tid
+
+
+def test_old_tile_pushed_while_new_tile_appears_old_revived_new_created():
+    """旧西风被推走 1.2 张牌（本帧 9万 同向移动提供局部运动证据），同时真正出现新四筒：
+    旧西风复活原 track_id/seq/first_t；新四筒正常新建事件；历史不重复。"""
+    mem, xf0, tid = _push_setup()
+    out = _upd(mem, 5.6, [
+        _det("9万", 700 - 96, conf=0.95),     # 同排被推走 1.2 张牌（80px/张）
+        _det("西风", 400 - 96, conf=0.95),    # 旧西风被推走 1.2 张牌后重现
+        _det("4筒", 1100, conf=0.92),         # 真正的新出牌
+    ])
+    xf = next(r for r in out if r["tile"] == "西风")
+    assert xf["track_id"] == tid and xf["seq"] == xf0["seq"] and xf["first_t"] == xf0["first_t"]
+    four = next(r for r in mem.rows() if r["tile"] == "4筒")
+    assert four["track_id"] != tid and four["seq"] > xf0["seq"]
+    # 第二帧（同一批检测再喂一次）：新四筒确认进入历史，旧西风仍只有 1 条
+    _upd(mem, 6.0, [
+        _det("9万", 700 - 96, conf=0.95),
+        _det("西风", 400 - 96, conf=0.95),
+        _det("4筒", 1100, conf=0.92),
+    ])
+    hist = mem.history_rows()
+    assert sum(1 for r in hist if r["tile"] == "西风") == 1
+    assert sum(1 for r in hist if r["tile"] == "4筒") == 1
+    assert sum(1 for r in hist if r["track_id"] == tid) == 1
+
+
+def test_mismatch_high_conf_is_not_revived():
+    """异牌名 + conf≥0.70：一票否决，当新牌（不复用旧 track_id）。"""
+    mem, xf0, tid = _push_setup()
+    rows = [_det("9万", 700 - 96, conf=0.95), _det("4筒", 400 - 96, conf=0.85)]
+    out = _upd(mem, 5.6, rows)
+    four = next(r for r in out if r["tile"] == "4筒")
+    assert four["track_id"] != tid
+    _upd(mem, 6.0, rows)        # 第二帧：新四筒确认进历史
+    hist = mem.history_rows()
+    assert sum(1 for r in hist if r["tile"] == "西风") == 1     # 原西风历史仍在
+    assert sum(1 for r in hist if r["tile"] == "4筒") == 1     # 新牌
+    assert not any(r["track_id"] == tid for r in hist if r["tile"] == "4筒")
+
+
+def test_displaced_revival_needs_local_motion_evidence():
+    """异名 conf<0.70 不能单独复活：没有本帧局部运动同向证据时，移位后的低置信异名框不复用旧轨迹。"""
+    mem, xf0, tid = _push_setup()
+    # 只喂一张移位 1.2 张牌、异名且低置信的检测（9万 不动 → 没有局部运动证据）
+    out = _upd(mem, 5.6, [_det("9万", 700, conf=0.95), _det("4筒", 400 - 96, conf=0.60)])
+    four = next(r for r in out if r["tile"] == "4筒" or r["track_id"] == tid)
+    assert four["track_id"] != tid, "无局部运动证据的移位异名低置信不能复活旧轨迹"
+
+
+def test_revival_ambiguity_goes_pending_association_not_forced():
+    """一个检测同时靠近两条 _gone 旧轨迹（同分）→ 歧义，进 pending_association，不强制复活任何一条。"""
+    mem = _mem(live_tracking=True, remove_locked_after=3, lock_min_hits=1)
+    for k in range(4):
+        _upd(mem, 1.0 + k * 0.5, [_det("西风", 400, conf=0.95), _det("西风", 480, conf=0.95)])
+    tids = [t.track_id for t in mem._tracks.values()]
+    # 接下来 4 帧都看不到这两张（只喂手牌让它们漏检 → 进 _gone）
+    for k in range(4):
+        _upd(mem, 3.5 + k * 0.5, [])
+    assert len([t for t in mem._gone if t.track_id in tids]) == 2
+    # 一个新检测正好落在两者中间（距两条旧轨迹各 0.5 张牌，同分）
+    out = _upd(mem, 5.6, [_det("西风", 440, conf=0.95)])
+    assert all(r["track_id"] not in tids for r in out if r["tile"] == "西风"), "歧义时不能强制复活旧 track_id"
+    assert not any(t.track_id in tids for t in mem._tracks.values())
+    pend = [t for t in mem._tracks.values() if getattr(t, "pending_association", False)]
+    assert pend and pend[0].assoc_candidates, "歧义检测应建 pending_association 临时轨迹并带候选"
+
+
+def test_revival_keeps_user_marks_and_zone():
+    """复活保留原 track_id、seq、first_t、牌名、玩家归属与用户标记。"""
+    mem, xf0, tid = _push_setup()
+    tr0 = next(t for t in mem._gone if t.track_id == tid)
+    tr0.user_fixed = True
+    tr0.mark_key = "mk-1"
+    tr0.zone = "对家"
+    _upd(mem, 5.6, [_det("9万", 700 - 96, conf=0.95), _det("西风", 400 - 96, conf=0.95)])
+    tr = mem._tracks.get(tid)
+    assert tr is not None and tr.track_id == tid and tr.seq == xf0["seq"] and tr.first_t == xf0["first_t"]
+    assert tr.label == "西风" and tr.user_fixed is True and tr.mark_key == "mk-1"
+    assert tr.zone == "对家"
