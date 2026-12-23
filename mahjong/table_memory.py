@@ -1189,14 +1189,25 @@ class TableMemory:
             track.label_source = "auto"
 
     def _apply_copies_rule(self, t: float, hand_tiles: Sequence[str]) -> None:
-        """同一种牌不可能超过 4 张：超出时把证据最弱的那张改判为还有余量的次选牌名。"""
+        """同一种牌不可能超过 4 张：超出时把证据最弱的那张改判为还有余量的次选牌名。
+
+        R8-P7：计数与可改判池包含 ``_gone`` 里仍在弃牌历史里的轨迹（``history_rows()`` 会显示它们）。
+        旧实现只数 ``_live()``：一张牌离开画面进 ``_gone`` 后就不再计数 → 历史里出现 5 张同牌
+        （用户实拍 1:35 未归属栏 5 张西风；离线 40–100s 稠密 93–96.7s 5 张发财）。
+        """
         tracks = [tr for tr in self._live() if tr.state != TENTATIVE and not self._is_predeal(tr)]
+        gone_hist = [
+            tr for tr in self._gone
+            if tr.confirmed and not tr.hidden and not tr.claimed and tr.meld_id is None
+            and not tr.pending_association and not self._is_predeal(tr)
+        ]
+        pool = tracks + gone_hist
         seen: Counter[str] = Counter(str(x) for x in (hand_tiles or ()))
 
         def current_label(tr: TileTrack) -> Optional[str]:
             return tr.label or self._top(tr)[0]
 
-        for tr in tracks:
+        for tr in pool:
             label = current_label(tr)
             if label:
                 seen[label] += 1
@@ -1205,7 +1216,7 @@ class TableMemory:
             while count > limit:
                 offenders = sorted(
                     (
-                        tr for tr in tracks
+                        tr for tr in pool
                         if current_label(tr) == label and not tr.user_fixed and tr.mark_key is None
                         and not tr.event_frozen
                         # R8-P5：副露牌 / 已被吃碰拿走的弃牌不参与改判——它们的牌名已被副露组
@@ -3576,14 +3587,31 @@ class TableMemory:
 
         供 HUD 牌河/记牌使用：牌被打出后即使后来被手挡住、被推走或离开画面，也仍应留在牌河里，
         不能因为“这一帧看不到”就从各家的已出牌里消失。
+
+        R8-P7：同一种牌最多 ``copies_of`` 张（麻将规则硬约束）。副本规则（``_apply_copies_rule``）
+        没来得及改判掉的多余条目（证据最弱、非用户确认的）在这里不再显示——HUD 不会出现“5 张西风”。
         """
         with self._lock:
-            out: list[dict[str, Any]] = []
-            for tr in self._chain():
-                if tr.hidden or tr.claimed:
+            chain = [tr for tr in self._chain() if not tr.hidden and not tr.claimed]
+            by_tile: dict[str, list[TileTrack]] = {}
+            for tr in chain:
+                tile = str(tr.label or "")
+                if tile:
+                    by_tile.setdefault(tile, []).append(tr)
+            drop: set[int] = set()
+            for tile, group in by_tile.items():
+                limit = self.copies_of(tile)
+                if len(group) <= limit:
                     continue
-                out.append(self._row(tr))
-            return out
+                ranked = sorted(
+                    group,
+                    key=lambda tr: (bool(tr.user_fixed or tr.mark_key is not None),
+                                    round(float(self._top(tr)[1]), 4), -int(tr.seq)),
+                    reverse=True,
+                )
+                for tr in ranked[limit:]:
+                    drop.add(tr.track_id)
+            return [self._row(tr) for tr in chain if tr.track_id not in drop]
 
     def counted_tiles(self) -> list[str]:
         """参与记牌的牌：已认出、仍在桌上的（含被手暂时挡住的），不含开局旧东西、已被吃碰拿走和副露牌。"""

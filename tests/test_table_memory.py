@@ -1139,3 +1139,57 @@ def test_copies_rule_does_not_rename_meld_or_claimed_tiles():
     assert claimed.label == "2万"
     assert [normal1.label, normal2.label].count("2万") <= 1
     assert normal1.label == "3万" or normal2.label == "3万"
+
+
+# ---------------------------------------------------------------------------
+# R8-P7：未归属历史不超过 4 张同牌（实拍 1:35 出现 5 张西风；离线 93–96.7s 5 张发财）
+# ---------------------------------------------------------------------------
+
+def _hist_track(mem, tid, tile, conf=0.95, first_t=1.0, gone=False):
+    from mahjong.table_memory import ACTIVE, TileTrack
+
+    box = [100.0 + 150 * tid, 300.0, 180.0 + 150 * tid, 410.0]
+    tr = TileTrack(track_id=tid, seq=tid, box=box, zone="对家", first_t=first_t, first_box=box,
+                   last_t=first_t + 1.0)
+    tr.state = ACTIVE
+    tr.hits = 3
+    tr.confirmed = True
+    tr.label = tile
+    tr.label_source = "auto"
+    tr.votes = {tile: conf}
+    if gone:
+        tr.removed = True
+        mem._gone.append(tr)
+    else:
+        mem._tracks[tid] = tr
+    return tr
+
+
+def test_history_rows_never_exceeds_copies():
+    """同一种牌最多 copies_of 张：5 张西风里证据最弱（票数份额最低）的那条不显示。"""
+    mem = _mem(live_tracking=True)
+    mem._deal_t = 1.0
+    for i, conf in enumerate([0.99, 0.98, 0.97, 0.96, 0.60], start=1):
+        _hist_track(mem, i, "西风", conf=conf)
+    rows = mem.history_rows()
+    assert sum(1 for r in rows if r["tile"] == "西风") == 4
+    assert all(r["track_id"] != 5 for r in rows)       # 最弱的第 5 条被压掉
+    # 其余牌名不受影响：再来 4 张北风全部保留
+    for i in range(6, 10):
+        _hist_track(mem, i, "北风", conf=0.95)
+    rows = mem.history_rows()
+    assert sum(1 for r in rows if r["tile"] == "西风") == 4
+    assert sum(1 for r in rows if r["tile"] == "北风") == 4
+
+
+def test_copies_rule_counts_gone_history_tracks():
+    """已离开画面但仍在弃牌历史（_gone）的牌也要计入 4 张上限：第 5 张（live）被改判为次选。"""
+    mem = _mem(live_tracking=True)
+    mem._deal_t = 1.0
+    for i in range(1, 5):
+        _hist_track(mem, i, "西风", conf=0.99, gone=True)
+    live = _hist_track(mem, 9, "西风", conf=0.60, gone=False)
+    live.votes = {"西风": 0.60, "北风": 0.10}
+    mem._apply_copies_rule(10.0, [])
+    assert live.label == "北风" and live.label_source == "rule"
+    assert sum(1 for r in mem.history_rows() if r["tile"] == "西风") == 4
