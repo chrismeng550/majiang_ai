@@ -30,6 +30,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 LIVE = ROOT / "outputs" / "pkg_live"
 VIDEO = ROOT / "data" / "uploads" / "沉浸式打麻将，第一视角。 [BV1hrNkeCEhr].mp4"
+if not VIDEO.exists():
+    # 素材重命名后兼容：优先原文件名，不存在则用当前上传名
+    for _cand in (ROOT / "data" / "uploads" / "麻将素材1.mp4",):
+        if _cand.exists():
+            VIDEO = _cand
+            break
 LABELS = ROOT / "outputs" / "pkg_annot" / "labels_v3.jsonl"
 MATCH_PX = 45.0
 TOL_S = 0.45

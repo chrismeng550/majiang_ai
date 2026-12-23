@@ -388,6 +388,7 @@ def test_glasses_payload_shows_slightly_stale_auto_result(tmp_path):
             "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=11.0, auto_enabled=False,
         )
         rec = server.get_session(sid)
+        rec.owner_enabled = True  # 本用例断言桌面牌归属（对家）随视图返回，显式开启归属
         # 模拟识别线程已产出 t=1.0 的（快速模式）结果，当前画面已到 t=4.5（滞后 3.5 秒）
         rec.auto_enabled = True
         rec.auto_status = "running"
@@ -479,6 +480,7 @@ def test_learn_mode_correction_loop_applies_to_auto(tmp_path):
             "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=11.0, auto_enabled=False,
         )
         rec = server.get_session(sid)
+        rec.owner_enabled = True  # 本用例断言桌面牌归属纠正（对家→下家），显式开启归属
         rec.auto_enabled = True
         rec.auto_status = "running"
         # 模拟自动识别 t=2.0：手牌识别错一张（5万，实际 6万），桌面牌归属错（对家，实际下家）
@@ -1102,3 +1104,83 @@ def test_auto_ignore_toggle_reports_in_view(tmp_path):
         assert rec.auto_ignore is False and res["view"]["auto_ignore"] is False
     finally:
         server.stop()
+
+
+def test_owner_off_hides_meld_player_and_table_zone():
+    """归属关闭（默认）：副露仍识别为碰/吃，但不显示是哪一家的；桌面牌行不带 zone，不落到任何玩家牌河。"""
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+    auto = {
+        "ok": True, "t": 20.0, "status": "running",
+        "hand_tiles": ["1万"], "hand": [{"tile": "1万", "conf": 0.9, "box": [0, 0, 10, 10]}], "hand_conf": 0.9,
+        "table": [
+            {"tile": "白板", "zone": "上家", "zone_source": "meld", "zone_uncertain": False,
+             "conf": 0.9, "box": [365, 337, 459, 436], "meld": True, "meld_id": 1, "first_t": 19.0},
+            {"tile": "3万", "zone": "对家", "zone_source": "turn", "ev_turn": True,
+             "conf": 0.9, "box": [700, 300, 800, 400], "first_t": 19.5},
+        ],
+        "table_by_zone": {"上家": ["白板"], "对家": ["3万"]},
+        "melds": [{
+            "id": 1, "player": "上家", "action": "peng", "tile": "白板",
+            "tiles": ["白板", "白板", "白板"], "t": 19.0, "from_player": "我",
+            "source": "meld_zone", "uncertain": False,
+        }],
+        "n_dets": 2, "frame_w": 1920, "frame_h": 1080,
+    }
+    view = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(20.0), [], 20.0, meta,
+        auto_result=auto, owner_enabled=False,
+    )
+    assert view["owner_enabled"] is False
+    assert len(view["melds"]) == 1
+    meld = view["melds"][0]
+    assert meld["action"] == "peng" and meld["tile"] == "白板"
+    assert meld["player"] == "" and meld["from_player"] == ""
+    assert meld["owner_hidden"] is True
+    assert all(r["zone"] == "" and r["zone_source"] == "" for r in view["table_tiles"])
+    for p in ("我", "下家", "对家", "上家"):
+        assert view["rivers"][p]["auto"] == [] and view["rivers"][p]["ordered"] == []
+    assert [x["tile"] for x in view["rivers"]["未归属"]["ordered"]] == ["3万"]
+    assert all(o["discard_count"] == 0 for o in view["opponents"])
+    assert view["pending"] == []
+    assert not any("副露" in n and "上家" in n for n in view["notes"])
+
+
+def test_owner_off_hides_meld_player_and_table_zone():
+    """归属关闭（默认）：副露仍识别为碰/吃，但不显示是哪一家的；桌面牌行不带 zone，不落到任何玩家牌河。"""
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+    auto = {
+        "ok": True, "t": 20.0, "status": "running",
+        "hand_tiles": ["1万"], "hand": [{"tile": "1万", "conf": 0.9, "box": [0, 0, 10, 10]}], "hand_conf": 0.9,
+        "table": [
+            {"tile": "白板", "zone": "上家", "zone_source": "meld", "zone_uncertain": False,
+             "conf": 0.9, "box": [365, 337, 459, 436], "meld": True, "meld_id": 1, "first_t": 19.0},
+            {"tile": "3万", "zone": "对家", "zone_source": "turn", "ev_turn": True,
+             "conf": 0.9, "box": [700, 300, 800, 400], "first_t": 19.5},
+        ],
+        "table_by_zone": {"上家": ["白板"], "对家": ["3万"]},
+        "melds": [{
+            "id": 1, "player": "上家", "action": "peng", "tile": "白板",
+            "tiles": ["白板", "白板", "白板"], "t": 19.0, "from_player": "我",
+            "source": "meld_zone", "uncertain": False,
+        }],
+        "n_dets": 2, "frame_w": 1920, "frame_h": 1080,
+    }
+    view = build_glasses_view(
+        doc, doc.effective_rules(), sess.analysis_at(20.0), [], 20.0, meta,
+        auto_result=auto, owner_enabled=False,
+    )
+    assert view["owner_enabled"] is False
+    assert len(view["melds"]) == 1
+    meld = view["melds"][0]
+    assert meld["action"] == "peng" and meld["tile"] == "白板"
+    assert meld["player"] == "" and meld["from_player"] == ""
+    assert meld["owner_hidden"] is True
+    assert all(r["zone"] == "" and r["zone_source"] == "" for r in view["table_tiles"])
+    for p in ("我", "下家", "对家", "上家"):
+        assert view["rivers"][p]["auto"] == [] and view["rivers"][p]["ordered"] == []
+    assert [x["tile"] for x in view["rivers"]["未归属"]["ordered"]] == ["3万"]
+    assert all(o["discard_count"] == 0 for o in view["opponents"])
+    assert view["pending"] == []
+    assert not any("副露" in n and "上家" in n for n in view["notes"])

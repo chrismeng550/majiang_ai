@@ -1397,7 +1397,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     var tiles = (m.tiles && m.tiles.length ? m.tiles : [m.tile]).filter(Boolean).join(' ');
     var tip = '自动识别到的副露（不计入牌河）' + (ownerOff ? '；归属已关闭' : (m.uncertain ? '；归属待确认' : '；依据 ' + (m.source || '画面')));
     return '<span class="meld-chip" title="' + esc(tip) + '">' + esc(label) + ' ' + esc(tiles) +
-      (m.from_player ? ' ←' + esc(m.from_player) : '') +
+      ((m.from_player && !ownerOff) ? ' ←' + esc(m.from_player) : '') +
       ((m.uncertain && !ownerOff) ? ' <small>待确认</small>' : '') + '</span>';
   }
   function renderMarkedEvents(data){
@@ -1410,6 +1410,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     var autoMelds = (data.melds || []).filter(function(m){ return m && m.action; });
     var auto = !!(data.recognition && data.recognition.auto);
     var ownerOff = data.owner_enabled === false;
+    if (ownerOff) autoMelds = autoMelds.map(function(m){ return Object.assign({}, m, {player: '', from_player: '', uncertain: false}); });
     var mtEl = $('marked-title');
     if (mtEl) mtEl.textContent = ownerOff
       ? '未归属 · 自动识别出的牌（同一张牌只算一次）'
@@ -1567,6 +1568,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
       return;
     }
     var fw = data.recognition.frame_w, fh = data.recognition.frame_h;
+    var ownerOff = data.owner_enabled === false;
     var handRows = data.own_hand_rows || [];
     // “开局就有”的检测（predeal：还没发牌时桌上的筹码、骰子盘之类）不算牌：不画框、不用用户处理
     var tableRows = (data.table_tiles || []).filter(function(r){ return !r.predeal; });
@@ -1576,12 +1578,12 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
       if (!r || r.width < 2 || r.height < 2) return;
       var corrected = row.corrected ? ' corrected' : '';
       var learned = (row.learned || row.learned_source === 'annotation') ? ' learned' : '';
-      var uncertain = (kind === 'table' && (row.zone_uncertain || !row.zone)) ? ' uncertain' : '';
+      var uncertain = (kind === 'table' && !ownerOff && !row.owner_hidden && (row.zone_uncertain || !row.zone)) ? ' uncertain' : '';
       // 牌名已确认就正常显示牌名；归属未定只用中性弱样式提示，不在 label 上拼接状态文字
       var label = esc(row.tile || '?') +
         (row.learned_source === 'annotation' ? ' <small>·你教的</small>' : '');
       var tipText = row.learned_note ? (row.learned_note + '（点击可纠正）') : '点击纠正这张牌';
-      if (uncertain) tipText += '；归属待确认：点击选择是谁打的';
+      if (uncertain && !ownerOff) tipText += '；归属待确认：点击选择是谁打的';
       var tip = ' title="' + esc(tipText) + '"';
       html += '<div class="recog-box ' + kind + uncertain + corrected + learned + '" data-kind="' + kind + '" data-idx="' + idx + '"' +
         ' style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) + 'px;width:' + r.width.toFixed(1) +
@@ -2285,7 +2287,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
       }).join('');
     }
     var melds = [];
-    (data.melds || []).forEach(function(m){ if (m && m.action && m.player === name) melds.push({auto: true, m: m}); });
+    if (!ownerOff) (data.melds || []).forEach(function(m){ if (m && m.action && m.player === name) melds.push({auto: true, m: m}); });
     (data.records || []).forEach(function(r){
       if (r && r.player === name && r.action && r.action !== 'discard' && r.action !== 'draw') melds.push({auto: false, m: r});
     });

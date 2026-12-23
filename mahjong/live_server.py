@@ -1360,7 +1360,7 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
                           # R8-P8 模块开关：归属（谁打的）独立于“动态识别+记牌”。
                           # 默认关（owner_enabled=False）→ 不跑轮转判定/重推，只认牌名、记牌、副露去重；
                           # HUD 顶部打开归属时再启用（POST owner_mode 会同步此开关并重推）。
-                          ownership=bool(getattr(record, "owner_enabled", True)))
+                          ownership=bool(getattr(record, "owner_enabled", False)))
     record.table_memory = memory
     return memory
 
@@ -3707,6 +3707,18 @@ def _make_handler(server: LiveServer):
             view["auto_status"] = status
             view["auto_ignore"] = bool(record.auto_ignore)   # 自动忽略开关的状态不依赖识别结果是否新鲜
             view["owner_enabled"] = bool(getattr(record, "owner_enabled", False))
+            if not view["owner_enabled"] and isinstance(view.get("diagnostics"), dict):
+                # 归属关闭时诊断叠加层也不显示谁打的（底层日志仍按原样记录，仅隐藏界面归属）
+                for _t in (view["diagnostics"].get("targets") or []):
+                    if not isinstance(_t, dict):
+                        continue
+                    _t["owner"] = "unknown"
+                    _t["owner_source"] = ""
+                    _t["owner_source_raw"] = ""
+                    _t["owner_conf"] = 0.0
+                    _t["owner_zone_uncertain"] = False
+                    _t["origin_zone"] = ""
+                    _t["event_zone"] = ""
             with contextlib.suppress(Exception):
                 view["annotations_total"] = annotations_count(record.video_path, record.learning_dir)
             view["saved_mode"] = bool(use_saved)

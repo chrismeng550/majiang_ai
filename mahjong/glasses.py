@@ -537,6 +537,21 @@ def build_glasses_view(
     auto_hand_rows = list(auto.get("hand") or []) if auto_available else []
     auto_table_all = [r for r in (auto.get("table") or []) if isinstance(r, Mapping)] if auto_available else []
     auto_melds = [dict(m) for m in (auto.get("melds") or []) if isinstance(m, Mapping)] if auto_available else []
+    if not owner_enabled:
+        # 归属功能关闭：副露只保留动作/牌名，不显示是哪一家的（否则“上家 碰 白板”仍会被当成自动归属）；
+        # 桌面牌行也不带 zone/zone_source，避免 HUD 诊断/学习框继续显示“归属”。
+        auto_melds = [
+            {**m, "player": "", "from_player": "", "uncertain": False, "owner_hidden": True}
+            for m in auto_melds
+        ]
+        # 用户自己纠正/标记过的牌保留他手动选的归属（那不是“自动归属”）；只剥离自动判定出来的 zone。
+        auto_table_all = [
+            ({**r, "owner_hidden": True} if (r.get("user_fixed") or r.get("user") or r.get("marked")
+                                              or str(r.get("zone_source") or "") in ("user", "mark")) else
+             {**r, "zone": "", "zone_source": "", "zone_uncertain": False,
+              "owner_unknown": True, "owner_hidden": True})
+            for r in auto_table_all
+        ]
     # 被吃碰拿走的弃牌不再显示；副露牌（吃/碰/杠）保留在 table_tiles 里（带 meld=True），
     # 这样学习模式/桌面框仍能看到它们，但下面算牌河/待确认时会排除，不当成打出的牌。
     auto_table = [r for r in auto_table_all if not r.get("claimed")]
@@ -745,11 +760,14 @@ def build_glasses_view(
                 )
             if auto_melds:
                 meld_txt = "；".join(
-                    f"{m.get('player') or '?'} {m.get('action')} {' '.join(str(x) for x in (m.get('tiles') or []))}"
-                    + ("（待确认）" if m.get("uncertain") else "")
+                    (f"{m.get('player') or '?'} " if owner_enabled else "")
+                    + f"{m.get('action')} {' '.join(str(x) for x in (m.get('tiles') or []))}"
+                    + ("（待确认）" if (owner_enabled and m.get("uncertain")) else "")
                     for m in auto_melds[-4:]
                 )
-                notes.append(f"识别到副露（不算打出的牌）：{meld_txt}。")
+                notes.append(
+                    f"识别到副露（不算打出的牌）{'（归属已关，只显示动作和牌名）' if not owner_enabled else ''}：{meld_txt}。"
+                )
             legacy = auto.get("legacy_learning") if isinstance(auto.get("legacy_learning"), Mapping) else {}
             legacy_n = int(legacy.get("corrections") or 0) + int(legacy.get("marks") or 0)
             if legacy_n:

@@ -308,6 +308,7 @@ def test_http_correction_learning_and_marks_persist_across_sessions(tmp_path):
             "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=4.0, auto_enabled=False,
         )
         rec2 = server.get_session(sid2)
+        rec2.owner_enabled = True  # 本用例断言自动识别归属（上家）随视图返回，显式开启归属
         # 回放的标记已进入文档
         assert any(e.action == "chi" for e in rec2.doc.events)
         assert any(e.action == "discard" and e.tile == "北风" for e in rec2.doc.events)
