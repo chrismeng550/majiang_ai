@@ -600,6 +600,7 @@ html,body{background:#000;color:#cbd5e1}
 #btn-pending span{font-variant-numeric:tabular-nums;font-weight:800}
 #btn-pending.hot{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.6);color:#fde68a;
   box-shadow:0 0 12px rgba(245,158,11,.3)}
+#btn-owner.on{background:rgba(56,189,248,.2);border-color:rgba(125,211,252,.7);color:#e0f2fe}
 #btn-ui-demo.active{background:rgba(56,189,248,.24);border-color:rgba(125,211,252,.75);color:#e0f2fe}
 /* 左上：AI 识别状态胶囊 */
 #hud-status-pill{left:14px;top:54px;min-width:232px;max-width:min(340px,30vw);padding:9px 12px 8px;
@@ -813,6 +814,7 @@ body.immersive #hud-pool-popover{bottom:24px!important}
   <button id="btn-entry" class="warn">✎ 录入 / 纠错</button>
   <button id="btn-quickbar" class="warn" title="显示/隐藏快速记牌条">⌨ 记牌条：关</button>
   <button id="btn-pending" title="待确认归属：点击展开待确认归属快捷处理条">待确认 <span id="pending-count">0</span></button>
+  <button id="btn-owner" title="归属（谁打的）功能：默认关闭，只显示牌名；点此可手动开启">归属：关</button>
   <label class="ck" title="自动忽略误检（和以前忽略过的筹码/牌背长得像的就不算牌）"><input type="checkbox" id="auto-ignore-toggle" checked> 自动忽略</label>
   <label class="ck" title="显示/隐藏 HUD 面板（记牌器/详情/快速记牌条）"><input type="checkbox" id="panel-toggle" checked> 面板</label>
   <button id="btn-fullscreen" title="全屏显示（F 键切换，Esc 退出）">⛶ 全屏</button>
@@ -1383,7 +1385,10 @@ body.immersive #hud-pool-popover{bottom:24px!important}
     var issues = data.mark_issues || [];
     var autoMelds = (data.melds || []).filter(function(m){ return m && m.action; });
     var auto = !!(data.recognition && data.recognition.auto);
+    var ownerOff = data.owner_enabled === false;
+    var unowned = rivers['未归属'] || null;
     var order = PLAYERS.slice();
+    if (unowned && ((unowned.auto || []).length || (unowned.ordered || []).length)) order.push('未归属');
     records.forEach(function(r){
       if (r && r.player && order.indexOf(r.player) < 0) order.push(r.player);
     });
@@ -1409,21 +1414,23 @@ body.immersive #hud-pool-popover{bottom:24px!important}
         '<button type="button" class="mini danger marks-dedupe-btn"' + (dupN ? '' : ' style="display:none"') + '>删除重复标记</button></div>';
     }
     var oc = data.order_check || null;
-    if (oc && oc.ok === false && (oc.violations || []).length){
+    if (!ownerOff && oc && oc.ok === false && (oc.violations || []).length){
       html += '<div class="issue-box">⚠ 出牌顺序不符合逆时针轮转（庄家先出、逆时针，没人吃碰杠时各家张数最多差 1 张）：' +
         esc(oc.summary || '') + '. 点“待确认”核对归属，或到【录入 / 纠错】改正记错的牌。</div>';
     }
     if (!nMarked && !nAuto && !records.length && !autoMelds.length){
       markedEl.innerHTML = html + '<span class="muted">还没有人出牌' +
-        (auto ? '；第一张牌上桌后会请你点一下是谁打的，之后按逆时针轮转自动归属' : '') + '</span>';
+        (auto ? (ownerOff ? '；桌面牌识别后统一显示在“未归属”，需要判断谁打的可在顶部开启“归属”' : '；第一张牌上桌后会请你点一下是谁打的，之后按逆时针轮转自动归属') : '') + '</span>';
       return;
     }
     html += '<div class="muted" style="margin-bottom:4px">共 ' + (nMarked + nAuto) + ' 张：你标记 ' + nMarked + ' 张' +
       (nAuto ? '、自动识别 ' + nAuto + ' 张' : '') +
+      (ownerOff ? '（归属显示已关闭，只显示牌名）' : '') +
       (pending.length ? '、<span style="color:#fde68a">待确认 ' + pending.length + ' 张</span>' : '') +
       (autoMelds.length ? '、自动副露 ' + autoMelds.length + ' 组' : '') + '</div>';
     html += order.map(function(p){
       var r = rivers[p] || {};
+      var isUnowned = (p === '未归属');
       var marked = r.marked || [], autoTiles = r.auto || [];
       var items = records.filter(function(x){ return x && x.player === p; });
       var melds = items.filter(function(x){ return x.action !== 'discard'; });
@@ -1436,15 +1443,21 @@ body.immersive #hud-pool-popover{bottom:24px!important}
         return '<span class="tile ' + suitClass(t) + (issue ? ' issue' : '') + '"' +
           (rec ? ' title="' + esc('t=' + fmtT(rec.timestamp) + (issue ? ' · ' + rec.issue_text : '')) + '"' : '') + '>' + esc(t) + '</span>';
       }).join('');
+      var autoTitle = isUnowned
+        ? '自动识别 · 归属显示已关闭，只显示牌名'
+        : '自动识别，按轮转规则判定是这家打的';
       var autoHtml = autoTiles.map(function(t){
-        return '<span class="tile auto ' + suitClass(t) + '" title="自动识别，按轮转规则判定是这家打的">' + esc(t) + '</span>';
+        return '<span class="tile auto ' + suitClass(t) + '" title="' + esc(autoTitle) + '">' + esc(t) + '</span>';
       }).join('');
       var meldHtml = melds.map(function(x){
         return '<span class="meld-chip">' + esc(x.action_label || x.action) +
           (x.tile ? ' ' + esc(x.tile) : '') + (x.from_player ? ' ←' + esc(x.from_player) : '') + '</span>';
       }).join('');
+      var cntTxt = isUnowned
+        ? ('已识别 ' + autoTiles.length + ' 张 · 归属已关')
+        : ('已出 ' + (marked.length + autoTiles.length) + ' 张');
       return '<div class="river"><div class="river-h"><b>' + esc(p) + '</b> ' +
-        '<span class="cnt">已出 ' + (marked.length + autoTiles.length) + ' 张</span></div>' +
+        '<span class="cnt">' + cntTxt + '</span></div>' +
         '<div class="hand-row">' + (chips || '') + autoHtml + meldHtml + autoMeldHtml + '</div></div>';
     }).join('');
     var unknownMelds = autoMelds.filter(function(m){ return !m.player || PLAYERS.indexOf(m.player) < 0; });
@@ -2336,10 +2349,12 @@ body.immersive #hud-pool-popover{bottom:24px!important}
         var turn = data.turn || {};
         var pendN = (data.pending || []).length;
         var turnTxt = '';
-        if (pendN) turnTxt = '｜<span style="color:#fde68a;font-weight:700">' + pendN + ' 张待确认是谁打的（?）</span>';
-        else if (turn.turn_certain && turn.next_player) turnTxt = '｜该 ' + esc(turn.next_player) + ' 出牌';
+        if (!(data.owner_enabled === false)) {
+          if (pendN) turnTxt = '｜<span style="color:#fde68a;font-weight:700">' + pendN + ' 张待确认是谁打的（?）</span>';
+          else if (turn.turn_certain && turn.next_player) turnTxt = '｜该 ' + esc(turn.next_player) + ' 出牌';
+        }
         var ocBanner = data.order_check || null;
-        if (ocBanner && ocBanner.ok === false && (ocBanner.violations || []).length){
+        if (data.owner_enabled !== false && ocBanner && ocBanner.ok === false && (ocBanner.violations || []).length){
           turnTxt += '｜<span style="color:#fca5a5;font-weight:700" title="' + esc(ocBanner.summary || '') + '">⚠ 出牌顺序不符逆时针轮转</span>';
         }
         var badges = [];
@@ -2379,6 +2394,7 @@ body.immersive #hud-pool-popover{bottom:24px!important}
     renderSuggestions(data);
     syncAutoIgnore(data);
     syncSavedMode(data);
+    syncOwnerMode(data);
     if (drawer && !drawer.classList.contains('hidden')) {
       renderQuickEventList(data.records || []);
     }
@@ -2626,6 +2642,23 @@ body.immersive #hud-pool-popover{bottom:24px!important}
         ? '已关闭：所有检测都会进牌桌，需要你手动忽略误检'
         : (n ? '最近已自动忽略 ' + n + ' 处' : '');
     }
+  }
+
+  // 归属（谁打的）开关：默认关，只显示牌名；用户可在顶部手动开启
+  var ownerBusy = false, ownerEnabled = false;
+  function syncOwnerMode(data){
+    var on = !!(data && data.owner_enabled);
+    if (!ownerBusy) ownerEnabled = on;
+    var b = $('btn-owner');
+    if (b) {
+      b.textContent = (ownerBusy ? ownerEnabled : on) ? '归属：开' : '归属：关';
+      b.classList.toggle('on', ownerBusy ? ownerEnabled : on);
+      b.title = (ownerBusy ? ownerEnabled : on)
+        ? '归属（谁打的）已开启：按轮转/副露判断每张牌是谁打的，拿不准的进“待确认”；点击关闭'
+        : '归属（谁打的）已关闭（默认）：桌面牌只显示牌名，统一放在“未归属”；点击开启';
+    }
+    var pb = $('btn-pending');
+    if (pb) pb.style.display = on ? '' : 'none';
   }
 
   function renderQuickChips(){
@@ -2959,6 +2992,18 @@ body.immersive #hud-pool-popover{bottom:24px!important}
   $('btn-cm-purge-legacy').addEventListener('click', function(){
     if (!window.confirm('清理本视频旧版（v1）学习数据（旧版纠正/忽略/标记）？\n\n会先把数据库备份到 data/learning/backups/，新版记录保留。')) return;
     cmAction('legacy_purge', {});
+  });
+  // 归属（谁打的）开关：默认关；点击切换
+  var btnOwnerEl = $('btn-owner');
+  if (btnOwnerEl) btnOwnerEl.addEventListener('click', function(){
+    if (ownerBusy) return;
+    ownerBusy = true;
+    var want = !ownerEnabled;
+    postJson('/api/glasses/' + SID + '/owner_mode', {t: tStamp(), on: want}).then(function(res){
+      ownerBusy = false;
+      ownerEnabled = want;
+      afterPost(res, 'corr-msg');
+    }).catch(function(){ ownerBusy = false; corrMsg.textContent = '网络错误'; if (lastView) render(lastView); });
   });
   // 自动忽略开关（记住用户忽略过的误检样子，以后长得像的自动忽略）
   $('auto-ignore-toggle').addEventListener('change', function(){

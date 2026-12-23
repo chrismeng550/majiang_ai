@@ -814,6 +814,7 @@ def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
             "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=30.0, auto_enabled=False,
         )
         rec = server.get_session(sid)
+        rec.owner_enabled = True  # 本用例断言“待确认归属/自动归属”，显式开启归属
         rec.auto_enabled = True
         rec.auto_status = "running"
         rules = rec.doc.effective_rules()
@@ -931,6 +932,7 @@ def test_opening_chips_are_ignored_and_a_discard_mark_starts_the_count(tmp_path)
             "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=40.0, auto_enabled=False,
         )
         rec = server.get_session(sid)
+        rec.owner_enabled = True  # 本用例断言“自动归属/待确认”，显式开启归属
         rec.auto_enabled = True
         rec.auto_status = "running"
         spec = get_tile_spec(rec.doc.effective_rules())

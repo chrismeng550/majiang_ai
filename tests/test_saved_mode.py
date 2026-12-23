@@ -15,6 +15,13 @@ from mahjong.table_regions import build_region_lock, save_region_lock
 HAND = ["1筒", "2筒", "5筒", "5筒", "2万", "4万", "7万", "8万", "8万", "5条", "白板", "发财", "3万"]
 
 
+@pytest.fixture(autouse=True)
+def _owner_on_for_saved_mode(monkeypatch):
+    """本文件用例断言“按玩家归属后的牌河”；归属开关默认关闭，这里显式打开。
+    归属默认关闭的行为由 tests/test_owner_mode.py 单独覆盖。"""
+    monkeypatch.setenv("MAHJONG_OWNER_ENABLED", "1")
+
+
 def _make_tiny_video(path):
     cv2 = pytest.importorskip("cv2")
     np = pytest.importorskip("numpy")

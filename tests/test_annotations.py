@@ -188,6 +188,7 @@ def test_annotate_endpoint_applies_to_memory_and_can_be_undone(tmp_path):
     base = server.base_url
     try:
         sid = server.create_glasses_session("hainan_mahjong", "tiny.mp4", 0.0, 5.0, auto_enabled=False)
+        server.get_session(sid).owner_enabled = True  # 本用例断言“待确认归属”，显式开启归属
 
         def post(path, data):
             req = urllib.request.Request(

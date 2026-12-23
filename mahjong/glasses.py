@@ -42,6 +42,7 @@ VISIBLE_ACTIONS = (
 )
 MELD_ACTIONS = ("chi", "peng", "ming_gang", "an_gang", "bu_gang", "gang")
 UNKNOWN_ZONE = "待确认"   # 桌面牌还没判定是谁打的时，HUD 里显示的归属
+UNOWNED_ZONE = "未归属"   # 归属功能关闭时，所有自动识别的桌面牌统一放在这一栏
 
 
 # ---------------------------------------------------------------------------
@@ -499,6 +500,7 @@ def build_glasses_view(
     t: float,
     meta: Mapping[str, Any],
     auto_result: Optional[Mapping[str, Any]] = None,
+    owner_enabled: bool = True,
 ) -> dict[str, Any]:
     """把真实事件/自动识别结果整理成智能眼镜 HUD 所需的数据结构。
 
@@ -552,18 +554,40 @@ def build_glasses_view(
             if str(tile) in spec.copies:
                 extra_visible.append(str(tile))
     rivers, pending = build_rivers(events, auto_unmarked)
+    if not owner_enabled:
+        # 归属功能关闭（默认）：不判断“谁打的”，所有自动识别的桌面牌统一放进“未归属”栏，
+        # 不再生成待确认归属。用户标记（events）仍按玩家保留。
+        unowned: list[dict[str, Any]] = []
+        for _p in PLAYERS:
+            _slot = rivers.get(_p)
+            if not _slot:
+                continue
+            for _it in _slot.get("ordered") or []:
+                if _it.get("source") == "auto":
+                    unowned.append(dict(_it))
+            _slot["auto"] = []
+            _slot["ordered"] = [x for x in (_slot.get("ordered") or []) if x.get("source") != "auto"]
+        for _pd in pending:
+            unowned.append({"t": _pd.get("t"), "tile": _pd.get("tile"), "source": "auto",
+                            "action": "discard", "seq": 0})
+        unowned.sort(key=lambda x: (float(x.get("t") or 0.0), int(x.get("seq") or 0)))
+        rivers[UNOWNED_ZONE] = {"marked": [], "auto": [x["tile"] for x in unowned], "ordered": unowned}
+        pending = []
     # 逆时针轮转顺序校验：牌河（标记 + 自动识别归属）按时间排成序列，检查连出/跳人/张数失衡
     _turn_order = tuple(str(x) for x in (rules.get("turn_order") or ("我", "下家", "对家", "上家")))
     _setup = getattr(doc, "setup", None) or {}
     order_check = order_check_from_view(
         events, auto_unmarked, turn_order=_turn_order, dealer=str(_setup.get("dealer") or ""),
     )
-    auto_table_by_zone = {
-        zone: rivers[zone]["marked"] + rivers[zone]["auto"]
-        for zone in rivers if rivers[zone]["marked"] or rivers[zone]["auto"]
-    }
-    if pending:
-        auto_table_by_zone[UNKNOWN_ZONE] = [p["tile"] for p in pending]
+    if owner_enabled:
+        auto_table_by_zone = {
+            zone: rivers[zone]["marked"] + rivers[zone]["auto"]
+            for zone in rivers if rivers[zone]["marked"] or rivers[zone]["auto"]
+        }
+        if pending:
+            auto_table_by_zone[UNKNOWN_ZONE] = [p["tile"] for p in pending]
+    else:
+        auto_table_by_zone = {UNOWNED_ZONE: list(rivers[UNOWNED_ZONE]["auto"])} if rivers[UNOWNED_ZONE]["auto"] else {}
     if events or extra_visible:
         counter = compute_tile_counter(rules, events, effective_own, extra_visible)
         river_source = "marked" if events else "auto"
@@ -758,8 +782,11 @@ def build_glasses_view(
                 "桌面牌是谁打的不看画面位置，按轮转规则判定（庄家先出、逆时针，吃碰后从吃碰的人继续）；"
                 "拿不准的标“待确认”。"
             )
-            notes.extend(_turn_notes(turn, pending))
-            if order_check.get("checked") and not order_check.get("ok"):
+            if owner_enabled:
+                notes.extend(_turn_notes(turn, pending))
+            else:
+                notes.append("归属显示已关闭（默认）：桌面牌只显示牌名、统一放在“未归属”，不判断谁打的；需要时点顶部“归属：关”手动开启。")
+            if owner_enabled and order_check.get("checked") and not order_check.get("ok"):
                 notes.append(
                     "⚠ 出牌顺序校验未通过：" + str(order_check.get("summary") or "")
                     + "。按规则庄家先出、逆时针轮转，没人吃碰杠时各家已出张数最多差 1 张；"
@@ -973,8 +1000,10 @@ def build_glasses_view(
         "legacy_learning": dict(auto.get("legacy_learning") or {}),
         # 牌河（各玩家已出的牌）= marked（用户标记）+ auto（自动识别并按轮转判定归属）
         "rivers": rivers,
-        # 归属拿不准、等用户点一下是谁打的牌
+        # 归属拿不准、等用户点一下是谁打的牌（归属功能关闭时恒为空）
         "pending": pending,
+        # 归属（谁打的）功能开关：默认关，可在 HUD 顶部手动开启
+        "owner_enabled": bool(owner_enabled),
         # 牌桌记忆的轮转状态：next_player / last_player / last_placed / chain_broken …
         "turn": dict(turn),
         # 逆时针轮转顺序校验（连出两张 / 跳过某家 / 各家张数相差超过 1 张）

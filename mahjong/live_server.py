@@ -279,6 +279,7 @@ class LiveSessionRecord:
     saved_cutoff_ids: tuple[int, int] = (-1, -1)   # 开启回放时的保存数据截止线（事件 max id, 快照 max id）
     legacy_learning: dict = field(default_factory=dict)
     auto_ignore: bool = True   # 自动忽略与用户之前忽略过的误检长得像的检测
+    owner_enabled: bool = False   # 归属（谁打的）功能：默认关，可在 HUD 顶部手动开启；MAHJONG_OWNER_ENABLED=1 可改默认开
     marks: tuple = ()          # 用户标记的出牌 (event_id, 玩家, 牌名, 时间)，牌桌记忆按它对齐轮转
     annotation_learner: Any = None   # “我手动框、系统学”的样本匹配器（annotations 表）
     # ---- 识别诊断模式（默认关；开启后逐帧把中间结果写 JSONL，关闭不影响正常识别/播放）----
@@ -323,6 +324,7 @@ class LiveSessionRecord:
             "own_hand": list(self.own_hand),
             "auto_enabled": bool(self.auto_enabled),
             "saved_mode": bool(self.saved_mode),
+            "owner_enabled": bool(self.owner_enabled),
         }
 
 
@@ -1666,6 +1668,11 @@ def _origin_hint_usable(origin: Any) -> bool:
 
 def _env_flag(name: str, default: str = "1") -> bool:
     return str(os.environ.get(name, default)).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _owner_enabled_default() -> bool:
+    """归属（谁打的）功能默认值：默认关；MAHJONG_OWNER_ENABLED=1 可改默认开。"""
+    return _env_flag("MAHJONG_OWNER_ENABLED", "0")
 
 
 def _origin_v2_enabled() -> bool:
@@ -3035,6 +3042,7 @@ class LiveServer:
             auto_enabled=bool(auto_enabled),
             auto_status="warming" if auto_enabled else "off",
             target_t=float(start_time),
+            owner_enabled=_owner_enabled_default(),
         )
         # 注意：saved_mode 只是用户手动开关（默认关）。会话创建不再因为库里有保存记录就切成回放；
         # 默认始终实时识别并继续保存，用户主动开启后才在“保存记录附近时段”回放。
@@ -3514,9 +3522,11 @@ def _make_handler(server: LiveServer):
             view = build_glasses_view(
                 record.doc, rules, analysis, manual_hand, t, record.meta(),
                 auto_result=auto,
+                owner_enabled=bool(getattr(record, "owner_enabled", False)),
             )
             view["auto_status"] = status
             view["auto_ignore"] = bool(record.auto_ignore)   # 自动忽略开关的状态不依赖识别结果是否新鲜
+            view["owner_enabled"] = bool(getattr(record, "owner_enabled", False))
             with contextlib.suppress(Exception):
                 view["annotations_total"] = annotations_count(record.video_path, record.learning_dir)
             view["saved_mode"] = bool(use_saved)
@@ -4154,6 +4164,13 @@ def _make_handler(server: LiveServer):
                 elif action == "auto_ignore":
                     record.auto_ignore = bool(payload.get("on", True))
                     message = "已开启：与忽略过的误检相似的检测会自动忽略" if record.auto_ignore else "已关闭自动忽略"
+                elif action == "owner_mode":
+                    record.owner_enabled = bool(payload.get("on", True))
+                    message = (
+                        "已开启归属：按轮转/副露判断每张牌是谁打的，拿不准的进“待确认”"
+                        if record.owner_enabled
+                        else "已关闭归属：桌面牌只显示牌名，统一放在“未归属”"
+                    )
                 elif action == "marks_dedupe":
                     # 删掉“同一人 1 秒内重复记了同一张牌”的标记（重复点击/重复采纳造成的）
                     dup_ids = [i["event_id"] for i in find_mark_issues(record.doc.events) if i["type"] == "duplicate"]
