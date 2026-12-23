@@ -1048,3 +1048,39 @@ def test_strong_refresh_skips_user_fixed_and_disabled_in_static_mode():
     out = _upd(mem, 2.0, [_det("南风", 100, conf=0.95)])
     out = _upd(mem, 3.0, [_det("西风", 100, conf=0.95, det_tile="西风", cls_tile="西风", cls_conf=0.95)])
     assert out[0]["tile"] == "南风"
+
+
+def test_gone_track_is_revived_instead_of_duplicate_history():
+    """R8-P4：已确认后离开画面的牌（_gone）在原位置重现 → 复活原轨迹，不新建重复条目。"""
+    mem = _mem(live_tracking=True)
+    row = _det("5万", 100)
+    for k in range(5):
+        _upd(mem, 1.0 + k * 0.5, [row])
+    first = mem.history_rows()
+    assert len(first) == 1
+    tid, seq = first[0]["track_id"], first[0]["seq"]
+    t = 3.5
+    for _ in range(50):          # 长时间看不到：misses 超过 remove_locked_after → 进 _gone
+        t += 0.4
+        _upd(mem, t, [])
+    assert [r["track_id"] for r in mem.history_rows()] == [tid]
+    t += 0.4
+    _upd(mem, t, [row])          # 同一位置再次看到同一张牌
+    hist = mem.history_rows()
+    assert len(hist) == 1 and hist[0]["track_id"] == tid and hist[0]["seq"] == seq
+
+
+def test_gone_track_not_revived_by_different_tile_at_same_spot():
+    """_gone 复活要求牌名一致：同位置出现另一张牌名不同的牌 → 正常新建一条。"""
+    mem = _mem(live_tracking=True)
+    row = _det("5万", 100)
+    for k in range(5):
+        _upd(mem, 1.0 + k * 0.5, [row])
+    t = 3.5
+    for _ in range(50):
+        t += 0.4
+        _upd(mem, t, [])
+    t += 0.4
+    _upd(mem, t, [_det("6万", 100)])
+    _upd(mem, t + 0.5, [_det("6万", 100)])
+    assert len(mem.history_rows()) == 2

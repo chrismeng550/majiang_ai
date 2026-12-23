@@ -454,6 +454,8 @@ class TableMemory:
         assoc_min_vel: float = 0.10,  # 速度超过此值才用运动方向连续性（张/帧）
         rebind_dist: float = 1.0,   # 遮挡重出现重绑：旧轨迹在原位置附近重现允许的最大位移（张牌）
         rebind_window: float = 4.0,  # 遮挡重出现重绑：旧轨迹消失到重现的最大时间间隔（秒）
+        revive_gone_dist: float = 0.75,  # R8-P4：已离开画面的已确认牌（_gone）在原位置重现时复活原轨迹的最大位移（张牌）
+        revive_gone_window: float = 45.0,  # R8-P4：_gone 轨迹多久以内允许复活（秒）
         live_meld_turn: bool = False,      # Step5B：副露确认后“下一张由副露者打”的 override 不被普通判定/重排清掉（默认关）
         live_ambiguity_pass: bool = False, # Step5B：单张歧义降级传递，不永久打断轮转链（默认关）
         live_flag_release_hits: int = 0,   # Step5B：>0 时高置信稳定帧可单帧解除假 collision/pending（0=保持旧 2 帧）
@@ -543,6 +545,8 @@ class TableMemory:
         self.assoc_min_vel = float(assoc_min_vel)
         self.rebind_dist = float(rebind_dist)
         self.rebind_window = float(rebind_window)
+        self.revive_gone_dist = float(revive_gone_dist)
+        self.revive_gone_window = float(revive_gone_window)
         # Step5B/R2 开关：显式参数 OR (live 门控 + 环境变量) 开启，静态链路（live_tracking=False）全关
         _live_gate = bool(live_tracking or live_turn_recovery)
 
@@ -2720,6 +2724,12 @@ class TableMemory:
                 if self.live_tracking and free:
                     rebound = self._rebind_occluded(t, dets, free, tracks, prim, pend, ambiguous_dets)
                     free = [i for i in free if i not in rebound]
+                # 2.7) 已确认后离开画面的牌（_gone）又在原位置被看到：复活原轨迹而不是新建轨迹。
+                # 否则同一张牌会以新 track_id/新 seq 再进一次“未归属”历史（用户反馈的“一张牌重复
+                # 识别”与“打牌顺序错乱”主因之一：旧条目在旧位置，新条目排到队尾）。
+                if self.live_tracking and free and self._gone:
+                    revived = self._revive_gone(t, dets, free, tracks, prim, pend, ambiguous_dets)
+                    free = [i for i in free if i not in revived]
                 taken: set[int] = set()
                 # 刚才还在、这一帧没看到的老牌旁边冒出的孤立新框，多半是同一张牌换了个框。
                 # 但被用户忽略的轨迹只在“刚还在、就在原地”时才继续吸收（避免很久以前忽略的筹码
@@ -3293,6 +3303,97 @@ class TableMemory:
             dets[i]["assoc_candidates"] = []
             with contextlib.suppress(Exception):
                 dets[i]["assoc_score"] = round(float(items[0][0]), 3)
+        return consumed
+
+    def _revive_gone(
+        self,
+        t: float,
+        dets: Sequence[Mapping[str, Any]],
+        free: Sequence[int],
+        tracks: list[TileTrack],
+        prim: dict[int, int],
+        pend: Mapping[int, int],
+        ambiguous_dets: set[int],
+    ) -> set[int]:
+        """已确认后离开画面（长时间漏检进 ``_gone``）的牌在原位置重现：复活原轨迹，不新建。
+
+        背景：已确认的牌被手挡住/被推走一段时间后（misses >= remove_locked_after）会进 ``_gone``
+        并从 ``_tracks`` 删除。之后它再被检测到时，主关联/遮挡重绑/身份转移都看不到它，只能新建
+        一条轨迹 → 同一张牌在 ``history_rows()``（“未归属”栏）里出现两次，且新条目排在队尾导致
+        顺序错乱。这里在“建新轨迹”之前，把与 ``_gone`` 轨迹同牌名、同位置（≤ revive_gone_dist
+        张牌）的检测绑回原 track_id：保留原 seq / first_t / 牌名，历史里只有一条。
+
+        保守约束：
+        - 只认已确认、未认领（claimed）、未归副露、非开局旧东西的 ``_gone`` 轨迹；
+        - 位置必须几乎相同（≤0.75 张牌）且尺寸相近；牌名不同且检测置信度 ≥0.50 视为另一张新牌；
+        - 歧义（一个检测对多条旧轨迹 / 多条检测争一条旧轨迹）不复活，交给原有逻辑。
+        返回被消耗（已复活）的检测序号集合。
+        """
+        used = set(prim.values()) | set(pend.values())
+        olds = [
+            tr for tr in self._gone
+            if tr.confirmed and not tr.hidden and not tr.claimed and not tr.retracted
+            and tr.meld_id is None and not tr.pending_association
+            and not self._is_predeal(tr) and tr.track_id not in used
+            and 0.0 <= (t - float(tr.last_t)) <= self.revive_gone_window
+        ]
+        if not olds or not free:
+            return set()
+        cand: list[tuple[float, int, int]] = []
+        for i in free:
+            if i in ambiguous_dets:
+                continue
+            box = dets[i]["box"]
+            d_tile = str(dets[i].get("tile") or "")
+            d_conf = float(dets[i].get("conf") or 0.0)
+            for tr in olds:
+                ref = tr.settled_box if (tr.settled and tr.settled_box) else tr.box
+                if not _adjacent(box, ref, self.revive_gone_dist, self.size_ratio):
+                    continue
+                dist = tile_distance(box, ref)
+                if dist > self.revive_gone_dist:
+                    continue
+                if d_tile and tr.label and d_tile != tr.label and d_conf >= 0.50:
+                    continue   # 牌名不同且置信度不低：多半是落在这附近的另一张新牌
+                if not d_tile and dist > 0.40:
+                    continue   # 检测没给出牌名时只认几乎重合的位置
+                cand.append((-dist, i, tr.track_id))
+        if not cand:
+            return set()
+        by_det: dict[int, list[tuple[float, int]]] = {}
+        by_track: dict[int, list[int]] = {}
+        for score, i, tid in cand:
+            by_det.setdefault(i, []).append((score, tid))
+            by_track.setdefault(tid, []).append(i)
+        consumed: set[int] = set()
+        for i, items in by_det.items():
+            items.sort(reverse=True)
+            tid = items[0][1]
+            if len(items) >= 2 and (items[0][0] - items[1][0]) < self.assoc_margin:
+                continue
+            if len(by_track.get(tid, [])) > 1:
+                continue
+            tr = next((x for x in olds if x.track_id == tid), None)
+            if tr is None or tr.track_id in used:
+                continue
+            with contextlib.suppress(ValueError):
+                self._gone.remove(tr)
+            tr.removed = False
+            tr.misses = 0
+            tr.state = ACTIVE
+            tr.last_t = float(t)
+            tr.reappeared = True
+            tr.settled = False
+            tr.settled_box = None
+            self._tracks[tr.track_id] = tr
+            tracks.append(tr)   # 第 4 步照常 _observe 更新位置/牌名证据
+            prim[i] = tr.track_id
+            dets[i]["pending_association"] = False
+            dets[i]["collision"] = False
+            dets[i]["assoc_candidates"] = []
+            used.add(tr.track_id)
+            consumed.add(i)
+            self.last_change = True
         return consumed
 
     def _transfer(

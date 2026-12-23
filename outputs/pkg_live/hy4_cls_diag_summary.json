@@ -1,0 +1,174 @@
+{
+  "frames": 70,
+  "segment": [
+    40.0,
+    100.0
+  ],
+  "cache": "outputs\\pkg_live\\cache_dyn_40_100_s3.pkl",
+  "stat": {
+    "total": 351,
+    "ok": 294,
+    "wrong": 13,
+    "miss": 44
+  },
+  "rate": 0.8376,
+  "recall45": 0.8746,
+  "top1": 0.9577,
+  "denoised": {
+    "rule": "剔除 zone==区域外 与 同GT键内同牌名<=45px重复标注",
+    "removed_out": 6,
+    "removed_dup": 22,
+    "denominator": 323,
+    "ok": 290,
+    "wrong": 12,
+    "miss": 21,
+    "rate": 0.8978,
+    "recall45": 0.935,
+    "top1": 0.9603
+  },
+  "miss_breakdown": {
+    "区域外": 6,
+    "同牌重复": 22,
+    "真实漏检": 21,
+    "真实漏检细分": {
+      "merged_or_nms": 14,
+      "offset_or_occupied": 3,
+      "no_box": 4
+    }
+  },
+  "by_tile_group": {
+    "万": {
+      "total": 29,
+      "ok": 19,
+      "wrong": 2,
+      "miss": 8,
+      "rate": 0.6552,
+      "recall": 0.7241,
+      "top1": 0.9048
+    },
+    "字": {
+      "total": 256,
+      "ok": 222,
+      "wrong": 6,
+      "miss": 28,
+      "rate": 0.8672,
+      "recall": 0.8906,
+      "top1": 0.9737
+    },
+    "条": {
+      "total": 45,
+      "ok": 38,
+      "wrong": 4,
+      "miss": 3,
+      "rate": 0.8444,
+      "recall": 0.9333,
+      "top1": 0.9048
+    },
+    "筒": {
+      "total": 21,
+      "ok": 15,
+      "wrong": 1,
+      "miss": 5,
+      "rate": 0.7143,
+      "recall": 0.7619,
+      "top1": 0.9375
+    }
+  },
+  "by_zone": {
+    "上家副露带": {
+      "total": 38,
+      "ok": 30,
+      "wrong": 0,
+      "miss": 8,
+      "rate": 0.7895,
+      "recall": 0.7895,
+      "top1": 1.0
+    },
+    "下家副露带": {
+      "total": 10,
+      "ok": 7,
+      "wrong": 0,
+      "miss": 3,
+      "rate": 0.7,
+      "recall": 0.7,
+      "top1": 1.0
+    },
+    "中间出牌区": {
+      "total": 297,
+      "ok": 257,
+      "wrong": 13,
+      "miss": 27,
+      "rate": 0.8653,
+      "recall": 0.9091,
+      "top1": 0.9519
+    },
+    "区域外": {
+      "total": 6,
+      "ok": 0,
+      "wrong": 0,
+      "miss": 6,
+      "rate": 0.0,
+      "recall": 0.0,
+      "top1": null
+    }
+  },
+  "confusion_top15": [
+    {
+      "pair": "西风->9万",
+      "count": 3,
+      "example_t": 52.181
+    },
+    {
+      "pair": "北风->东风",
+      "count": 2,
+      "example_t": 67.406
+    },
+    {
+      "pair": "1条->3条",
+      "count": 1,
+      "example_t": 74.326
+    },
+    {
+      "pair": "3筒->9万",
+      "count": 1,
+      "example_t": 87.247
+    },
+    {
+      "pair": "南风->3筒",
+      "count": 1,
+      "example_t": 91.608
+    },
+    {
+      "pair": "9万->5万",
+      "count": 1,
+      "example_t": 92.0
+    },
+    {
+      "pair": "8条->2万",
+      "count": 1,
+      "example_t": 96.0
+    },
+    {
+      "pair": "2条->西风",
+      "count": 1,
+      "example_t": 96.0
+    },
+    {
+      "pair": "1条->3筒",
+      "count": 1,
+      "example_t": 96.0
+    },
+    {
+      "pair": "2万->7万",
+      "count": 1,
+      "example_t": 98.5
+    }
+  ],
+  "top3": {
+    "wrong_total": 13,
+    "with_top3_field": 13,
+    "wrong_but_top3_hit": 6,
+    "ratio": 0.4615
+  },
+  "crops": 30
+}

@@ -391,3 +391,27 @@ def test_filter_hand_rows_keeps_normal_adjacent_overlap():
     ]
     kept, _dropped, _ref = LS._filter_hand_rows(rows, frame_h=FRAME_H)
     assert [r["tile"] for r in kept] == ["1筒", "2筒", "5筒"]
+
+
+def test_occlusion_candidate_window_accepts_stable_10_after_12_tile_frames():
+    """R8-P4：残缺帧候选随窗口滑动，不再锁死在第一组（如 12 张）上。
+
+    实拍 100s 碰 2万+打 4万 后手牌 10 张，但残缺帧先出现 12/9/8 张；旧逻辑候选锁在 12 张
+    （非静息张数）→ 永远不接受稳定的 10 张基线 → HandLock 一直停在旧 13 张。
+    """
+    tr = LS.HandEvidenceTracker()
+    for i in range(6):
+        tr.update(i * 0.3, make_rows(BASE13))
+    assert len(tr.current) == 13 and tr._full_n == 13
+    ten = [x for x in BASE13 if x not in ("2万", "2万", "4万")]
+    assert len(ten) == 10
+    twelve = [x for x in BASE13 if x != "5条"]
+    seq = [twelve, twelve, twelve, BASE13[:9], BASE13[:8],
+           ten, BASE13[:9], ten, ten, ten]
+    out = feed(tr, 1.8, seq)
+    assert not has_discard(out)
+    assert any(x["reason"] == "state_reset" for x in out)
+    assert len(tr.current) == 10 and tr._full_n == 10
+    assert sorted(tr.current, key=LS._hand_tile_sort_key) == sorted(ten, key=LS._hand_tile_sort_key)
+    last = [x for x in out if x["reason"] == "state_reset"][-1]
+    assert last["full"] is True

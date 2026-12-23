@@ -518,6 +518,8 @@ HAND_V2_REST_MAP = {14: 13, 11: 10, 8: 7, 5: 4, 2: 1}   # 摸牌后多一张 →
 HAND_V2_SETTLED_OBS = 2          # 出牌前“旧手牌”至少稳定观测过的帧数（防止在噪声态上直接判出牌）
 HAND_V2_RESET_OBS = 4            # 多张缺失/整体换手持续这么多帧 → 接受为新手牌（不产出出牌）
 HAND_V2_RESET_MIN_S = 1.2        # 且持续至少该秒数
+HAND_V2_LOW_WINDOW = 4.0         # 残缺帧候选窗口（秒）：取窗口内最完整的一组作为候选，旧候选会过期
+HAND_V2_LOW_RECENT = 2.0         # 候选“最完整一组”只看最近这么多秒（更早的残缺大集合会滑出，不压住新基线）
 HAND_V2_DRAW_GRACE_S = 0.75      # 兼容旧参数（摸切判定已改为看摸牌持续观测帧数）
 HAND_V2_RECHECK_GAP_S = 0.6      # 待确认变化/摸牌待打期间提前复核手牌的最小间隔（秒）
 
@@ -736,6 +738,7 @@ class HandEvidenceTracker:
         self._low_obs = 0
         self._low_full = 0
         self._low_t = 0.0
+        self._low_hist: deque = deque()   # R8-P4：最近窗口内的残缺观测 (t, tiles)，候选随窗口滑动更新
         self._init_cand: Optional[list[str]] = None   # 首次建立基线前的候选（10/7/4/1 张需稳定确认）
         self._init_obs = 0
         self._init_t = 0.0
@@ -760,6 +763,7 @@ class HandEvidenceTracker:
         self._low_obs = 0
         self._low_full = 0
         self._low_t = 0.0
+        self._low_hist.clear()
         self._init_cand = None
         self._init_obs = 0
         self._init_t = 0.0
@@ -833,6 +837,7 @@ class HandEvidenceTracker:
                 self._low = None
                 self._low_obs = 0
                 self._low_full = 0
+                self._low_hist.clear()
                 self._stable_obs = 0
                 return self._result(False, removed, reason="empty", rejected=rejected)
             return self._result(bool(self.current), reason="empty_obs", rejected=rejected)
@@ -866,6 +871,7 @@ class HandEvidenceTracker:
             self._low = None
             self._low_obs = 0
             self._low_full = 0
+            self._low_hist.clear()
             self._init_cand = None
             self._init_obs = 0
             self._full_hist.clear()
@@ -879,31 +885,38 @@ class HandEvidenceTracker:
             ccur, cnew = Counter(self.current), Counter(tiles)
             removed = sorted((ccur - cnew).elements(), key=_hand_tile_sort_key)
             added = sorted((cnew - ccur).elements(), key=_hand_tile_sort_key)
-            cand = Counter(self._low) if self._low is not None else None
-            if cand is not None and not (cnew - cand):
-                # 新帧是当前残缺候选的子集（遮挡更严重）：继续等，不重置候选
-                self._low_obs += 1
-                if tiles == self._low:
-                    self._low_full += 1
-            else:
-                self._low = list(tiles)
-                self._low_obs = 1
-                self._low_full = 1
-                self._low_t = t
-            low_persist = t - self._low_t
-            base = list(self._low or tiles)
+            # R8-P4：残缺帧候选改为“最近窗口内观测到的最完整一组牌”，候选随窗口滑动过期。
+            # 旧逻辑把候选锁死在第一组残缺集合上（如 12 张），之后 8~11 张都是它的子集 → 候选
+            # 永远不重置；而 12 不是静息张数 → 永远不接受副露后真正稳定的 10 张基线，HandLock
+            # 一直停在旧的 13 张（实拍 100s 碰 2万+打 4万 后手牌 10 张，HUD 到 118s 仍是旧 13 张）。
+            self._low_hist.append((float(t), list(tiles)))
+            while self._low_hist and float(t) - float(self._low_hist[0][0]) > HAND_V2_LOW_WINDOW:
+                self._low_hist.popleft()
+            # 候选 = 最近 HAND_V2_LOW_RECENT 秒内观测到的最完整一组牌（张数最多；同张数取最新），
+            # 这样更早的残缺大集合（如 12 张）会随时间滑出“最近”，不会一直压住后来稳定的 10 张。
+            recent = [x for x in self._low_hist if float(t) - float(x[0]) <= HAND_V2_LOW_RECENT]
+            base = list(tiles)
+            for _tt, _tiles in recent:
+                if len(_tiles) > len(base) or (len(_tiles) == len(base) and _tt > t - 1e-9):
+                    base = list(_tiles)
             base_n = len(base)
+            full_times = [float(tt) for tt, tts in self._low_hist if tts == base]
+            low_persist = (float(t) - full_times[0]) if full_times else 0.0
+            self._low = list(base)
+            self._low_obs = len(self._low_hist)
+            self._low_full = len(full_times)
+            self._low_t = full_times[0] if full_times else float(t)
             # 只接受“静息张数”作为新基线（13/10/7/4/1）；14/11/8/5/2 是摸牌态，
             # 12/9/8… 是遮挡态，都不能当基线（否则会把后面的遮挡解除当成摸牌）。
-            # 且候选本身必须被完整看到 ≥3 次（或线上稀采样下 ≥2 次且持续 ≥2s），
+            # 候选本身必须完整看到 ≥3 次，或线上稀采样下 ≥2 次且持续 ≥2s（且总持续 ≥1.2s）；
             # 只在遮挡缝隙里闪一下的 10 张残缺帧（如 40-100s 手被挡时）不会被当成副露基线。
             valid_base = base_n in HAND_V2_REST_COUNTS
-            full_enough = (self._low_full >= 3
-                           or (self._low_full >= 2 and low_persist >= 2.0))
-            if (valid_base and full_enough and self._low_obs >= HAND_V2_RESET_OBS - 1
+            full_enough = (len(full_times) >= 3
+                           or (len(full_times) >= 2 and low_persist >= 2.0))
+            if (valid_base and full_enough and len(self._low_hist) >= 2
                     and low_persist >= HAND_V2_RESET_MIN_S):
                 # 接受为新手牌基线（副露后 13→10，或长期固定遮挡）：不产出出牌
-                self.current = base
+                self.current = list(base)
                 self._pending = None
                 self._pending_obs = 0
                 self._pending_t = 0.0
@@ -912,6 +925,7 @@ class HandEvidenceTracker:
                 self._low = None
                 self._low_obs = 0
                 self._low_full = 0
+                self._low_hist.clear()
                 self._full_hist.clear()
                 self._full_n = _hand_rest_count(base_n)
                 self._record_full(t, base_n)
@@ -923,6 +937,7 @@ class HandEvidenceTracker:
         self._low = None
         self._low_obs = 0
         self._low_full = 0
+        self._low_hist.clear()
         cur = self.current
         # 2) 与当前状态一致：稳定
         if tiles == cur:
@@ -2293,6 +2308,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     last_roi_t: float = -1e9                  # 上一次做中央牌堆局部放大检测（ROI）的时间
     ROI_GAP = 1.0                             # 动态播放时 ROI 局部放大检测的间隔（秒）：既保留召回又省 ~200ms/帧
     resume_reset = False   # 刚从“回放已保存结果”切回实时：下一帧先清空牌桌记忆/手牌，避免拿旧状态续上
+    applied_hand_melds: set[int] = set()   # R8-P4：已同步到手牌锁定的本家副露 id（每条只应用一次）
 
     def _store(res: dict[str, Any], bucket: int, fast: bool, t: Optional[float] = None,
                input_t: Optional[float] = None) -> None:
@@ -2356,7 +2372,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
     def _run(frame: Any, t: float, rules: Any, fast: bool, roi: bool = True) -> dict[str, Any]:
         """单帧识别 + 手牌锁定 + 牌桌记忆（区域锁定 / 手来向 / 轮转归属 / 吃碰杠 / 规则纠错）。"""
-        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset, last_hand_boxes, last_hand_full_t, last_roi_t
+        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset, last_hand_boxes, last_hand_full_t, last_roi_t, applied_hand_melds
         if resume_reset:
             # 中间一段是回放、没跑实时识别：牌桌记忆停在回放前，直接续上会把旧轨迹套到新画面
             with contextlib.suppress(Exception):
@@ -2366,6 +2382,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             hand_tracker.reset(_mh)
             hand_lock.reset(_mh)
             tile_voter.reset()
+            applied_hand_melds.clear()
             prev_gray = None
             recent_frames.clear()
             pending_origins.clear()   # Step 5A：重置后待回填的手来向也作废（框位置已不可信）
@@ -2381,6 +2398,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             hand_tracker.reset(_mh)
             hand_lock.reset(_mh)
             tile_voter.reset()
+            applied_hand_melds.clear()
             recent_frames.clear()
             last_hand_boxes = []
             last_hand_full_t = -1e9
@@ -2640,6 +2658,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 "v2": True, "reason": hs.get("reason", ""), "quality": float(hs.get("quality") or 0.0),
                 "discard": hs.get("discard"), "rejected_rows": int(hs.get("rejected_rows") or 0),
                 "full_n": int(hs.get("full_n") or 0), "pending": bool(hs.get("pending")),
+                # 诊断：本帧过滤后实际喂给证据层的牌（排查“为什么没重锁/为什么没确认出牌”）
+                "obs": sorted([str(r.get("tile") or "") for r in (hand_rows_v2 or []) if str(r.get("tile") or "")],
+                              key=_hand_tile_sort_key),
             }
         if len(res.get("hand") or []) != len(stable_tiles):
             res["hand"] = []
@@ -2649,6 +2670,27 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             t, res.get("table") or [], motion=motion, fast=fast,
             hand_tiles=stable_tiles, hand_discard=hs.get("discard"),
         )
+        # 6.1) 本家副露同步到手牌锁定：牌桌记忆识别出的本家吃/碰/杠（非待确认）→ 从锁定手牌移走
+        #      相应张数（碰/吃 2 张、明杠 3 张…）。否则碰后手牌 13→11→10 张，HandLock 仍拿着
+        #      旧 13 张，后续按事件减牌全部错位（实拍 100s 碰 2万 后 HUD 到 118s 仍显示旧 13 张）。
+        with contextlib.suppress(Exception):
+            for _m in (getattr(memory, "melds", None) or ()):
+                _mid = _m.get("id")
+                if _mid in applied_hand_melds:
+                    continue
+                _act = str(_m.get("action") or "")
+                if str(_m.get("player") or "") != "我" or _act not in MELD_ACTIONS or _m.get("uncertain"):
+                    continue
+                applied_hand_melds.add(_mid)
+                if hand_lock.locked:
+                    _mt = list(_m.get("tiles") or ([_m.get("tile")] if _m.get("tile") else []))
+                    hand_lock.apply_meld(float(_m.get("t") or t), _act, _mt,
+                                         from_player=str(_m.get("from_player") or ""))
+                    hand_stab.reset(hand_lock.tiles)
+                    hand_tracker.reset(hand_lock.tiles)
+                    stable_tiles = list(hand_lock.tiles)
+                    res["hand_tiles"] = stable_tiles
+                    res["hand_lock"] = hand_lock.summary()
         if record.marks:
             # 刚确认上桌的牌可能正对应一条已保存的标记（上次看过的/刚点“待确认”的）：绑上，归属以标记为准
             with contextlib.suppress(Exception):

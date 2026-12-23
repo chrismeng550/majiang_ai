@@ -204,6 +204,27 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
                             "top3": [str(x.get("tile") or "") + ":" + str(x.get("share") or x.get("p") or "") for x in (r.get("class_top3") or [])[:3]],
                         } for r in (res.get("table") or []) if isinstance(r, dict)],
                         "hand": list(res.get("hand_tiles") or []),
+                        "hand_locked": bool(res.get("hand_locked")),
+                        "hand_lock": dict(res.get("hand_lock") or {}) if isinstance(res.get("hand_lock"), dict) else {},
+                        "hand_evidence": dict(res.get("hand_evidence") or {}) if isinstance(res.get("hand_evidence"), dict) else {},
+                        "melds": [{
+                            "id": m.get("id"), "t": m.get("t"), "player": str(m.get("player") or ""),
+                            "action": str(m.get("action") or ""), "tile": str(m.get("tile") or ""),
+                            "tiles": [str(x) for x in (m.get("tiles") or [])],
+                            "uncertain": bool(m.get("uncertain")),
+                        } for m in (res.get("melds") or []) if isinstance(m, dict)],
+                        "history": [{
+                            "track_id": r.get("track_id"),
+                            "tile": str(r.get("tile") or ""),
+                            "zone": str(r.get("zone") or ""),
+                            "seq": int(r.get("seq") or 0),
+                            "first_t": float(r.get("first_t") or 0.0),
+                            "confirmed": bool(r.get("confirmed")),
+                            "tentative": bool(r.get("tentative")),
+                            "meld": bool(r.get("meld")),
+                            "claimed": bool(r.get("claimed")),
+                            "box": list(r.get("box") or []),
+                        } for r in (res.get("table_history") or []) if isinstance(r, dict)],
                         "tracks": [{
                             "tile": str(r.get("tile") or "?"),
                             "zone": str(r.get("zone") or ""),
@@ -270,6 +291,11 @@ def run_segment(video: Path, rules, gt: dict, start: float, end: float, speed: f
                       "top3": r.get("top3")}
                      for r in s["rows"]],
             "hand": s.get("hand"),
+            "hand_locked": s.get("hand_locked"),
+            "hand_lock": s.get("hand_lock") or {},
+            "hand_evidence": s.get("hand_evidence") or {},
+            "melds": s.get("melds") or [],
+            "history": s.get("history") or [],
             "tracks": len(s.get("tracks") or []),
         })
     # ---- 汇总 ----
