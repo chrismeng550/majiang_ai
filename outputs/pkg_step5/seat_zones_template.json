@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "version": 1,
+    "purpose": "R7-HY-B 任务2：座位/区域校准模板，供人工标注归属时统一四区口径",
+    "coordinate": "normalized_0_1（按1920x1080参考帧归一化，x=px/frame_w, y=px/frame_h）",
+    "fill_instruction": "用视频某帧四点坐标填写：在选定帧上按顺时针依次点出四个角点，填入对应 polygon 的 [[x1,y1],[x2,y2],[x3,y3],[x4,y4]]（归一化0~1）。polygon 为空数组表示尚未校准。用户只需在素材2里填一次，其余视频复用前人工核对。",
+    "schema_source": "mahjong/table_regions.py（ZONES=我/下家/对家/上家，MELD_ZONES，SIDE_TO_PLAYER=top:对家,left:上家,right:下家,bottom:我）与 outputs/region_design/regions.json",
+    "reuse_policy": "素材2校准一次后，其它视频复用前需人工核对镜头/座位是否一致；不一致则重新填四点。",
+    "reference_frame": {
+      "video": "素材2（待用户指定）",
+      "t_ms": null,
+      "frame_w": 1920,
+      "frame_h": 1080
+    },
+    "reference_only_not_filled": {
+      "手牌区": "outputs/region_design/regions.json 我_手牌区 [[0.03,0.585],[0.93,0.585],[0.93,0.90],[0.03,0.90]]",
+      "出牌活动区": "mahjong/vision_auto.py TABLE_ROI (0.27,0.20,0.80,0.58)；labels_v3 中间出牌区中心 x≈680~1373, y≈297~777 (1920x1080)",
+      "副露带": "mahjong/table_regions.py MELD_ZONES：我 [[0.36,0.555],[0.78,0.555],[0.78,0.625],[0.36,0.625]]；上家 [[0.15,0.24],[0.35,0.24],[0.35,0.43],[0.15,0.43]]；对家 [[0.36,0.205],[0.65,0.205],[0.65,0.265],[0.36,0.265]]；下家 [[0.66,0.24],[0.86,0.24],[0.86,0.45],[0.66,0.45]]",
+      "牌河": "位于出牌活动区内、三家用手推入的落牌区；labels_v3 中间出牌区口径，中心距≈100px内三家的牌落同一小块区域，故归属需看手来向而非落点"
+    }
+  },
+  "手牌区": {
+    "polygon": [],
+    "description": "本家（我）立着手牌所在区域，用于手牌减少锚点判定；口径对应 table_regions 我_手牌区",
+    "player": "我"
+  },
+  "出牌活动区": {
+    "polygon": [],
+    "description": "三家出牌手伸入/推牌的整块活动区域，用于判断『有手从哪一侧伸进来』；不直接决定归属",
+    "player": null
+  },
+  "副露带": {
+    "polygon": [],
+    "description": "碰/吃/杠明牌摆放带（各家牌墙前方）；与牌河区分，命中副露带不计为弃牌；口径对应 table_regions MELD_ZONES",
+    "player": null
+  },
+  "牌河": {
+    "polygon": [],
+    "description": "三家打出的牌落点区（骰子盘旁中央小块）；落点本身分不出谁打的，归属必须结合手来向/手牌锚点/轮转",
+    "player": null
+  }
+}
