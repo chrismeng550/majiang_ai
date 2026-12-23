@@ -852,6 +852,15 @@ class GlassesVision:
                 if debug:
                     debug_dets[det_i] = {"status": "rejected", "reject_reason": "tile_back"}
                 continue
+            # Step 5B-R5：贴画面左右边缘的细长“立牌条”剔除——牌墙/侧立牌的白色侧面
+            # 是一大片米白（通过牌面过滤），被分类器读成“白板”等（实测 t=44 右侧
+            # [1874,282,1920,380] 宽46高98 → 白板0.985）。真牌河牌不会紧贴画面边且高宽比>1.6。
+            _touches_edge = d["box"][0] <= 2 or d["box"][2] >= w - 2
+            if _touches_edge and bh > 1.6 * bw:
+                rejected["edge"] = rejected.get("edge", 0) + 1
+                if debug:
+                    debug_dets[det_i] = {"status": "rejected", "reject_reason": "edge_sliver"}
+                continue
             if not _looks_like_tile_face(frame, d["box"]):
                 rejected["face"] += 1
                 if debug:
