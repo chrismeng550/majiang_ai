@@ -48,3 +48,4 @@ outputs/*/probe/
 outputs/eval_bench/dump/
 
 outputs/pkg_step5/batch4/frames/
+outputs/pkg_step5/batch4/frames_v2/
