@@ -346,6 +346,7 @@ class TileTrack:
     assoc_score: Optional[float] = None   # 最近一次身份关联/匹配分数
     ambiguity_passed: bool = False   # Step5B：单张歧义已降级传递——本身 owner_unknown，但不打断下游轮转链
     pending_meld: bool = False       # Step5B-R2：副露带两张同牌的 pending 锚点成员（不确认、不进牌河）
+    turn_counted: bool = False       # Step5B-R5：已按轮转计数占用过一个出牌槽位（防重推时重复计数）
 
     @property
     def live(self) -> bool:
@@ -455,6 +456,8 @@ class TableMemory:
         meld_pending_pairs: Optional[bool] = None,  # Step5B-R2：副露带两张同牌记 pending 锚点（live 默认开，None=live 门控）
         meld_candidate_margin: float = 0.5,  # Step5B-R2：副露候选最高分与次高分的最小分差
         live_recovery_require_anchor: bool = False,  # Step5B-R4：轮转链自洽恢复需先有强锚点（默认关=P1 冷启动纯轮转也能恢复；开=防错相位 confidently wrong）
+        live_rotation_counting: Optional[bool] = None,  # Step5B-R5：轮转计数归属——每张新入河牌消耗一个轮次槽位（含碰撞/待确认牌），防相位跳变；live 默认开
+        dealer_anchor: bool = False,  # Step5B-R5：发牌且桌面尚无牌河时以庄家为首个轮转锚点——只适用于“从待开局盯整局”；中途接入会锚错相位（p6_r5b 实测），默认关
         memory_lookup: Optional[Callable[..., Optional[Mapping[str, Any]]]] = None,
         meld_zone_lookup: Optional[Callable[[Sequence[float]], str]] = None,
         on_user_fix: Optional[Callable[[TileTrack, str, Any], Optional[int]]] = None,
@@ -544,6 +547,11 @@ class TableMemory:
         self.meld_candidate_margin = float(meld_candidate_margin)
         self.live_recovery_require_anchor = bool(live_recovery_require_anchor) or bool(
             _live_gate and _env_on("MAHJONG_LIVE_RECOVERY_REQUIRE_ANCHOR"))
+        self.live_rotation_counting = (bool(live_tracking) if live_rotation_counting is None
+                                       else bool(live_rotation_counting))
+        self.dealer_anchor = bool(dealer_anchor) or bool(live_tracking and _env_on("MAHJONG_LIVE_DEALER_ANCHOR"))
+        self._next_turn: Optional[str] = None   # Step5B-R5：下一张新牌应归属的玩家（轮转计数器）
+        self._dealer_anchor: Optional[str] = None   # Step5B-R5：开局庄家锚点（重推后恢复计数器）
         self._meld_override: Optional[str] = None   # Step5B：副露确认后的接棒玩家（跨 _decide/_reattribute 保留）
         self._meld_override_t: Optional[float] = None
         self.pending_melds: list[dict[str, Any]] = []   # Step5B-R2：副露带两张同牌的 pending 锚点
@@ -659,6 +667,8 @@ class TableMemory:
         self._next_override = None
         self._hand_hint = None
         self._anchored = False
+        self._next_turn = None
+        self._dealer_anchor = None   # Step5B-R5：开局庄家锚点（_reattribute 重推后用它恢复计数器）
         self._recover_run = []
         self._recover_last_t = None
         self._recover_block_frame = None
@@ -920,6 +930,18 @@ class TableMemory:
                 tr.zone, tr.zone_source = "", "det"
                 tr.zone_uncertain = False
                 tr.conflict = False
+        if self.live_rotation_counting and self.dealer_anchor and self._next_turn is None and self._dealer_anchor is None:
+            # Step5B-R5：从“待开局”进入发牌且桌面没有既有牌河 → 庄家就是第一个出牌人，
+            # 这是免费的强锚点（HUD 的庄标记/start_player 配置），整局轮转相位从此刻起不再漂。
+            # 只挡“发牌前就在桌上的旧牌”（中途接入），同一帧刚出现的牌可能就是庄家首打，不挡。
+            with contextlib.suppress(Exception):
+                old_river = [x for x in self._live()
+                             if float(x.first_t) < t - 0.05 and not x.predeal and x.meld_id is None]
+                if not old_river and self.start_player in ZONES:
+                    self._dealer_anchor = self.start_player
+                    self._next_turn = self.start_player
+                    self._anchored = True
+                    self._turn_certain = True
         self._need_reattribute = True
 
     def _meld_zone_of(self, box: Optional[Sequence[float]]) -> str:
@@ -1481,6 +1503,35 @@ class TableMemory:
         return (p.owner_locked or p.user_fixed or p.mark_key is not None or p.event_frozen
                 or p.zone_source in ("hand", "turn_recovered", "origin"))
 
+    def _rot_advance(self, tr: TileTrack) -> None:
+        """Step5B-R5：轮转计数——每张新入河的牌消耗一个轮次槽位（哪怕归属待确认）。
+
+        物理事实：牌河里多一张牌 = 有人打了一张牌，轮转就前进一格。旧实现里碰撞/待确认牌
+        会把链打断（_turn_certain=False、相位停住），后续牌要么整体错一格、要么全部待确认——
+        正是“出牌顺序不符逆时针轮转”的来源。计数器 _next_turn 只由强证据重锚：
+        手牌减少(我)、副露接棒(副露者)、用户确认、claim。
+        """
+        if not self.live_rotation_counting or tr.turn_counted:
+            return
+        if tr.meld_id is not None or tr.predeal or str(tr.zone_source or "") == "meld_zone":
+            return
+        tr.turn_counted = True
+        zone = str(tr.zone or "")
+        if self._next_turn is None:
+            # 尚无锚点：只有强证据确定的牌才初始化计数器，否则维持旧行为
+            if zone in ZONES and not tr.zone_uncertain and (
+                    tr.ev_hand or tr.user_fixed or tr.mark_key is not None
+                    or tr.zone_source in ("hand", "claim", "meld", "turn_recovered", "origin")):
+                self._next_turn = self._next_of(zone)
+                self._anchored = True
+            return
+        owner = zone if zone in ZONES else self._next_turn
+        # 强证据与计数器冲突（如手牌说“我”但计数器指向下家）：以证据为准重锚
+        if zone in ZONES and not tr.zone_uncertain and (
+                tr.ev_hand or tr.user_fixed or tr.mark_key is not None or tr.zone_source == "claim"):
+            owner = zone
+        self._next_turn = self._next_of(owner)
+
     def _decide(self, tr: TileTrack, prev: Optional[TileTrack], t: float, *, replay: bool) -> None:
         """判定一张已确认的牌是谁打的。
 
@@ -1512,6 +1563,7 @@ class TableMemory:
             self._turn_certain = True
             self._claim, self._next_override = False, None
             self._chain_broken_t = None
+            self._rot_advance(tr)   # Step5B-R5：锁定牌也占一个轮次槽位（重推时按链序计数）
             return
         hand = tr.ev_hand if (replay and was_decided) else self._hint_active(t)
         # “上一张弃牌被吃碰拿走”：漏检达到阈值时先当作这种可能，但归属仍受轮转约束（见下）。
@@ -1594,6 +1646,7 @@ class TableMemory:
                     # 同一个玩家可以再次被判成出牌人（跳过中间那家）。只把轮转标记为不确定。
                     self._last_discard_id = tr.track_id
                     self._turn_certain, self._claim, self._next_override = False, False, None
+                self._rot_advance(tr)   # Step5B-R5：待确认牌也消耗轮转槽位（物理上它是一张入河牌）
                 return
         if tr.origin_ambiguous and not hand and not tr.collision:
             # 多只手同时在动：手来向不可靠，也不能仅凭轮转硬判 → owner_unknown
@@ -1607,6 +1660,7 @@ class TableMemory:
             # 避免下一张从“第一张牌”重新开始，让同一个人连出两张。
             self._last_discard_id = tr.track_id
             self._turn_certain, self._claim, self._next_override = False, False, None
+            self._rot_advance(tr)   # Step5B-R5：同样消耗轮转槽位
             return
         if tr.collision:
             # 碰撞重组：落点周围的牌归属拿不准。只有本家手牌减少（我打的，最可靠）才自动解除，
@@ -1635,6 +1689,7 @@ class TableMemory:
                     tr.ev_hand, tr.ev_claim, tr.ev_origin = False, claim, origin_ok
                     self._last_discard_id = tr.track_id
                     self._claim = False
+                    self._rot_advance(tr)   # Step5B-R5：碰撞牌也消耗轮转槽位（防相位跳变）
                     return   # 保留 _last_player/_turn_certain（强锚点）
                 tr.zone = origin_zone if origin_ok else tr.det_zone
                 tr.zone_source = "origin" if origin_ok else "collision"
@@ -1649,13 +1704,15 @@ class TableMemory:
                 self._turn_certain = False
                 self._claim = False
                 self._next_override = None
+                self._rot_advance(tr)   # Step5B-R5：碰撞牌也消耗轮转槽位
                 return
         chain_uncertain = bool(
             prev is not None and prev.zone_source != "meld_zone"
             and (prev.collision or prev.zone_uncertain)
             and not (self.live_ambiguity_pass and prev.ambiguity_passed)
         )
-        if self._last_player is None and not has_meld_anchor:
+        if self._last_player is None and not has_meld_anchor and not (
+                self.live_rotation_counting and self._next_turn in ZONES):
             # 还不知道上一位是谁：手牌证据最可靠；其次是手来向；都没有才按画面区域猜
             if hand:
                 zone, source, uncertain = "我", "hand", False
@@ -1668,7 +1725,9 @@ class TableMemory:
             # 上一张弃牌被吃/碰/杠拿走了：出牌的是吃碰的人。手来向只有和“上一家的下家”
             # 一致（或明确就是拿走那张牌的人）时才可信；否则仍按轮转猜并标待确认，
             # 不能让手来向把某个玩家连续判两次，跳过中间那家。
-            expected_claim = self._next_of(self._last_player) or ""
+            expected_claim = ((self._next_turn
+                               if (self.live_rotation_counting and self._next_turn in ZONES) else "")
+                              or self._next_of(self._last_player) or "")
             if hand:
                 zone, source, uncertain = "我", "hand", False
             elif origin_ok:
@@ -1681,8 +1740,12 @@ class TableMemory:
                 zone, source, uncertain = expected_claim, "claim", True
         else:
             # Step5B：副露确认后的接棒玩家独立保存，优先级高于纯逆时针猜测。
+            # Step5B-R5：开启轮转计数后，_next_turn 计数器是轮转相位的权威来源
+            # （每张入河牌都会 _rot_advance 消耗一格，碰撞/待确认牌不再造成相位跳变）。
             expected = (self._next_override
                         or (self._meld_override if has_meld_anchor else "")
+                        or (self._next_turn if (self.live_rotation_counting
+                                                and self._next_turn in ZONES) else "")
                         or self._next_of(self._last_player) or "")
             if hand:
                 if expected != "我":
@@ -1787,6 +1850,7 @@ class TableMemory:
         if conflict:
             if self.live_turn_recovery:
                 self._break_turn_recovery()   # 同人连打：保持待确认，打断恢复计数
+            self._rot_advance(tr)   # Step5B-R5：冲突牌也已入河，照样消耗槽位（相位不因此停住）
             return
         # ---- live 轮转链自洽恢复（opt-in）：连续 N 张干净轮转弃牌后把这段标为 turn_recovered ----
         recovered_here = False
@@ -1836,6 +1900,7 @@ class TableMemory:
             if zone == self._meld_override and not uncertain and tr.meld_id is None:
                 self._meld_override = None
                 self._meld_override_t = None
+        self._rot_advance(tr)   # Step5B-R5：主路径同样消耗轮转槽位
 
     def _retract_vanished(self, t: float) -> None:
         """牌河最靠后、确认后没几秒就不见了的那张 → 多半根本不是牌（筹码堆、牌背），从牌河里撤回。
@@ -1930,6 +1995,8 @@ class TableMemory:
         self._next_override = player
         self._turn_certain = True
         self._anchored = True   # Step5B-R4：副露接棒是强锚点，允许下游链转确定
+        if self.live_rotation_counting:
+            self._next_turn = player   # Step5B-R5：副露者打下一张，轮转计数器同步重锚
 
     def _register_pending_meld(self, zone: str, tile: str, track_ids: list[int], t: float) -> None:
         """Step5B-R2：副露带两张同牌 → pending 锚点（不确认、不进牌河），第三张出现转正。"""
@@ -2293,6 +2360,15 @@ class TableMemory:
         self._claim = False
         self._next_override = None
         self._break_turn_recovery()   # 重推时恢复计数从头来（replay 会按同样规则重建）
+        if self.live_rotation_counting:
+            # Step5B-R5：重推前清空轮转计数器与各牌计数标记，由 replay 逐张重建；
+            # 开局庄家锚点保留（它是全局相位基准，不依赖链上牌存在）。
+            self._next_turn = self._dealer_anchor
+            if self._dealer_anchor in ZONES:
+                self._anchored = True
+                self._turn_certain = True
+            for _tr in list(self._tracks.values()) + list(self._gone):
+                _tr.turn_counted = False
         history = self._chain()
         for i, tr in enumerate(history):
             if tr.event_frozen:
@@ -2326,6 +2402,8 @@ class TableMemory:
                 self._last_discard_id = tr.track_id
                 self._turn_certain = True
                 self._anchored = True   # Step5B-R4：用户确认/标记 = 强锚点
+                if self.live_rotation_counting:
+                    self._next_turn = self._next_of(tr.zone)   # Step5B-R5：用户锚点重锚计数器
                 self._break_turn_recovery()
                 continue
             if (
@@ -2343,6 +2421,8 @@ class TableMemory:
                 self._last_discard_id = tr.track_id
                 self._turn_certain = True
                 self._anchored = True   # Step5B-R4：手牌减少证据 = 强锚点
+                if self.live_rotation_counting:
+                    self._next_turn = self._next_of(tr.zone)   # Step5B-R5：手牌锚点重锚计数器
                 self._break_turn_recovery()
                 continue
             j = i - 1
@@ -2361,6 +2441,8 @@ class TableMemory:
             # 会丢掉“上家碰白板后继续出牌”的 override → 截图主诉）
             self._next_override = self._meld_override
             self._turn_certain = True
+            if self.live_rotation_counting:
+                self._next_turn = self._meld_override   # Step5B-R5：重推后轮转计数器同步回副露者
 
     # ------------------------------------------------------------------ 对外
     def update(

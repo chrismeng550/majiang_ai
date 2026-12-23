@@ -120,7 +120,9 @@ def test_history_rows_keeps_confirmed_tiles_after_they_leave_view():
 # ---------------------------------------------------------------------------
 
 def test_owner_locked_keeps_zone_on_auto_reattribute_but_not_on_user_replay():
-    mem = _mem()
+    # R5 轮转计数会按庄家锚点重新锁定归属（与本用例验证的“用户重排解锁”语义正交），
+    # 这里固定关闭轮转计数，保持本用例原始验证目标。
+    mem = _mem(live_rotation_counting=False)
     b1, b2 = [800, 330, 910, 375], [1000, 330, 1110, 375]   # 中央牌河，不在任何副露带
     for t in (1.0, 2.0, 3.0, 4.0):
         mem.update(t, [_det("3筒", b1, "对家"), _det("5万", b2, "下家")], hand_tiles=HAND)

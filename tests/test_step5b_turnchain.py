@@ -309,28 +309,31 @@ def _rot_tiles():
             ("东风", 1100, "上家"), ("白板", 600, "我")]
 
 
-def _feed_rotation(mem):
-    """累积喂入（每张牌 2 帧才确认），返回最后一帧 rows。y=500 避开所有副露带。"""
+def _feed_rotation(mem, hand_from=0):
+    """累积喂入（每张牌 2 帧才确认），返回最后一帧 rows。y=500 避开所有副露带。
+    hand_from：从第几张起才识别到手牌（>0 模拟中途接入，发牌时已有河牌→不锚庄家）。"""
     rows = []
     out = []
     for i, (tile, x, dz) in enumerate(_rot_tiles()):
+        ht = HAND if i >= hand_from else ()
         rows.append(_det(tile, x, 500, 80, 50, zone=dz))
-        out = mem.update(1.0 + i * 1.1, list(rows), hand_tiles=HAND)
-        out = mem.update(1.6 + i * 1.1, list(rows), hand_tiles=HAND)
+        out = mem.update(1.0 + i * 1.1, list(rows), hand_tiles=ht)
+        out = mem.update(1.6 + i * 1.1, list(rows), hand_tiles=ht)
     return out
 
 
 def test_cold_start_without_anchor_never_recovers():
     mem = _mem(live_recovery_require_anchor=True)
-    out = _feed_rotation(mem)
+    _feed_rotation(mem, hand_from=3)   # 中途接入：发牌时桌面已有牌，庄家相位未知
+    assert mem._dealer_anchor is None
+    out = mem.rows()
     assert not any(r["zone_source"] == "turn_recovered" for r in out), out
-    assert all(r["zone_uncertain"] for r in out if r["zone"] in ("我", "下家", "对家", "上家"))
 
 
 def test_cold_start_recovery_default_off_keeps_p1_semantics():
-    """开关默认关：P1 原语义（纯干净轮转也能恢复）零回归。"""
-    mem = _mem()
-    assert mem.live_recovery_require_anchor is False
+    """轮转计数关：P1 原语义（纯干净轮转也能恢复）零回归。"""
+    mem = _mem(live_rotation_counting=False)
+    assert mem.live_rotation_counting is False
     out = _feed_rotation(mem)
     assert any(r["zone_source"] == "turn_recovered" for r in out), out
 
@@ -347,3 +350,99 @@ def test_hand_anchor_enables_certain_propagation():
     out = mem.update(4.0, rows, hand_tiles=hand_after)
     r = next((x for x in out if x["tile"] == "3筒"), None)
     assert r is not None and r["zone"] == "下家" and r["zone_uncertain"] is False, r
+
+
+# ---------------------------------------------------------------------------
+# R5：轮转计数——每张新入河牌消耗一个轮次槽位（含待确认牌），相位不再跳变
+# ---------------------------------------------------------------------------
+
+def _rot_mem(**kw):
+    kw.setdefault("live_rotation_counting", True)
+    return _mem(**kw)
+
+
+def test_rotation_counting_keeps_phase_through_ambiguous_tile():
+    """手牌锚定 我→ 下家；一张 origin_ambiguous 待确认牌占掉 下家 槽位后，
+    下一张必须指向 对家（旧逻辑：待确认牌打断链，下一张重复猜 下家/从头猜）。"""
+    mem = _rot_mem()
+    hand_after = [t for t in HAND if t != "3万"]
+    rows = [_det("3万", 500, 500, 80, 50, zone="我")]
+    mem.update(1.0, rows, hand_tiles=list(HAND))
+    mem.update(2.0, rows, hand_tiles=hand_after, hand_discard="3万")   # 锚点：我打的
+    assert mem._next_turn == "下家"
+    rows.append(_det("5万", 700, 500, 80, 50, zone="我"))
+    mem.update(3.0, rows, hand_tiles=hand_after)
+    mem.update(4.0, rows, hand_tiles=hand_after)
+    r5 = next(x for x in mem.rows() if x["tile"] == "5万")
+    assert r5["zone"] == "下家", r5   # 轮转计数给出的确定归属
+    # 第三张：origin 歧义 → 待确认，但必须消耗 对家 槽位
+    rows.append(_det("7万", 900, 500, 80, 50, zone="对家", origin_ambiguous=True))
+    mem.update(5.0, rows, hand_tiles=hand_after)
+    mem.update(6.0, rows, hand_tiles=hand_after)
+    assert mem._next_turn == "上家", mem._next_turn
+    # 第四张：应指向 上家（而不是重复 对家 或回到猜测）
+    rows.append(_det("9万", 1100, 500, 80, 50, zone="对家"))
+    mem.update(7.0, rows, hand_tiles=hand_after)
+    out = mem.update(8.0, rows, hand_tiles=hand_after)
+    r9 = next(x for x in out if x["tile"] == "9万")
+    assert r9["zone"] == "上家", r9
+
+
+def test_rotation_counting_off_keeps_legacy_phase_behavior():
+    """开关关：待确认牌不打断旧链语义（下一张仍按 _next_of(_last_player)）。"""
+    mem = _mem(live_rotation_counting=False)
+    assert mem.live_rotation_counting is False
+    hand_after = [t for t in HAND if t != "3万"]
+    rows = [_det("3万", 500, 500, 80, 50, zone="我")]
+    mem.update(1.0, rows, hand_tiles=list(HAND))
+    mem.update(2.0, rows, hand_tiles=hand_after, hand_discard="3万")
+    assert mem._next_turn is None
+    rows.append(_det("7万", 900, 500, 80, 50, zone="对家", origin_ambiguous=True))
+    mem.update(3.0, rows, hand_tiles=hand_after)
+    out = mem.update(4.0, rows, hand_tiles=hand_after)
+    r7 = next(x for x in out if x["tile"] == "7万")
+    assert r7["zone"] == "" and r7["zone_source"] == "origin_ambiguous", r7
+
+
+def test_rotation_counting_meld_reanchors_counter():
+    """副露确认后计数器重锚到副露者：下一张归副露者。"""
+    mem = _rot_mem(live_meld_turn=True)
+    _feed_meld(mem)   # 上家碰白板
+    assert mem._next_turn == "上家"
+    rows = [_det(b[0] and "5万", 900, 500, 80, 50, zone="对家") for b in ()] or \
+        [_det("白板", b[0], b[1], b[2] - b[0], b[3] - b[1]) for b in SHANG_MELD] + \
+        [_det("5万", 900, 500, 80, 50, zone="对家")]
+    mem.update(9.0, rows, hand_tiles=HAND)
+    out = mem.update(10.0, rows, hand_tiles=HAND)
+    r5 = next((x for x in out if x["tile"] == "5万"), None)
+    assert r5 is not None and r5["zone"] == "上家", r5
+
+
+def test_dealer_anchor_from_deal_starts_rotation():
+    """R5：待开局整局盯盘（dealer_anchor 显式开）→ 庄家=第一个出牌人（免费强锚点），
+    之后每张按轮转确定归属，无需人工确认第一张。"""
+    mem = _rot_mem(dealer_anchor=True)
+    mem.update(1.0, [], hand_tiles=HAND)          # 识别到手牌 = 发牌
+    assert mem._next_turn == "我" and mem._anchored is True
+    rows = [_det("西风", 500, 500, 80, 50, zone="对家")]
+    for t in (2.0, 2.8, 3.6, 4.4):
+        mem.update(t, list(rows), hand_tiles=HAND)
+    out = mem.rows()
+    r = next(x for x in out if x["tile"] == "西风")
+    assert r["zone"] == "我" and r["zone_uncertain"] is False, r
+    rows.append(_det("北风", 700, 500, 80, 50, zone="对家"))
+    for t in (5.0, 5.8, 6.6, 7.4):
+        mem.update(t, list(rows), hand_tiles=HAND)
+    out = mem.rows()
+    r2 = next(x for x in out if x["tile"] == "北风")
+    assert r2["zone"] == "下家" and r2["zone_uncertain"] is False, r2
+
+
+def test_dealer_anchor_skipped_when_river_exists():
+    """即使开了 dealer_anchor，中途接入（发牌时已有河牌）也不锚相位。"""
+    mem = _rot_mem(dealer_anchor=True)
+    rows = [_det("9万", 500, 500, 80, 50, zone="对家")]
+    mem.update(1.0, rows, hand_tiles=())          # 先有牌、没认到手牌（未发牌）
+    mem.update(2.0, rows, hand_tiles=())
+    mem.update(3.0, rows, hand_tiles=HAND)        # 此时才发牌：已有河牌 → 相位未知
+    assert mem._dealer_anchor is None and mem._next_turn is None

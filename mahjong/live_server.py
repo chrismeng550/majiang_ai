@@ -1214,6 +1214,10 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
                           # 冷启动纯轮转恢复把错误相位转成确定（wrong_owner 0.36），宁缺毋滥。
                           live_recovery_require_anchor=live_tracking
                           and _step5b_flag("MAHJONG_LIVE_RECOVERY_REQUIRE_ANCHOR"),
+                          # Step 5B-R5：轮转计数归属——每张新入河牌（含碰撞/待确认）消耗一个轮次
+                          # 槽位，从源头消灭“碰撞打断链→相位跳变→出牌顺序不符逆时针轮转”。
+                          live_rotation_counting=live_tracking
+                          and _step5b_flag("MAHJONG_LIVE_ROTATION_COUNTING"),
                           live_tracking=live_tracking, assoc_margin=0.20 if live_tracking else 0.40)
     record.table_memory = memory
     return memory
