@@ -902,6 +902,7 @@ class GlassesVision:
         # （实测 59 帧里 24 条标注因此变成漏检）；生产改只用 IoU + 同牌名 IoU 去重。
         table_rows = _dedupe_rows(
             table_rows, TABLE_NMS_IOU, same_iou=TABLE_SAME_LABEL_IOU, geometric=False,
+            center_dup_dist=float(os.environ.get("MAHJONG_CENTER_DUP_DIST", "0.35") or 0),
         )
         if not fast or debug:
             if known_boxes and not debug:
@@ -1463,6 +1464,7 @@ def _nms_rows(rows: Sequence[dict[str, Any]], iou_thr: float) -> list[dict[str, 
 def _dedupe_rows(
     rows: Sequence[dict[str, Any]], iou_thr: float = 0.35, center_ratio: float = 0.60,
     same_label_ratio: float = 0.40, same_iou: float = 0.0, geometric: bool = True,
+    center_dup_dist: float = 0.0,
 ) -> list[dict[str, Any]]:
     """去掉指向同一张牌的重复检测框（保留置信度更高的）。
 
@@ -1491,6 +1493,19 @@ def _dedupe_rows(
                 if same_iou > 0.0 and tile_a and tile_a == tile_b and iou > same_iou:
                     dup = True
                     break
+                # Step R6（方案 B，数据驱动）：中心距去重——密集牌河一张牌常被检出 2~3 个
+                # 不同角度/大小的框，IoU 可能 <0.45 但中心几乎重合（实测同牌两框中心差 10~60px，
+                # 相邻真牌中心差 >=90px）。center_dup_dist>0 时按归一化中心距合并，砍重复框 FP
+                # 又不删挤在一起的相邻牌（审计实测中央牌河占 FP 80%）。默认 0=关，兼容既有行为。
+                if center_dup_dist > 0.0:
+                    ax, ay = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
+                    bx, by = (kb[0] + kb[2]) / 2.0, (kb[1] + kb[3]) / 2.0
+                    aw, ah = max(1.0, box[2] - box[0]), max(1.0, box[3] - box[1])
+                    bw, bh = max(1.0, kb[2] - kb[0]), max(1.0, kb[3] - kb[1])
+                    dist = max(abs(ax - bx) / max(aw, bw), abs(ay - by) / max(ah, bh))
+                    if dist <= center_dup_dist:
+                        dup = True
+                        break
                 continue
             ax, ay = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
             bx, by = (kb[0] + kb[2]) / 2.0, (kb[1] + kb[3]) / 2.0
