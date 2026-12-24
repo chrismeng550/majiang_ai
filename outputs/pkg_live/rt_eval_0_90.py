@@ -242,7 +242,18 @@ def main():
     ap.add_argument("--t0", type=float, default=0.0)
     ap.add_argument("--dur", type=float, default=90.0)
     ap.add_argument("--out", default=str(LIVE / "rt_live_r1.json"))
+    ap.add_argument("--env", default="", help="逗号分隔 KEY=VAL，在导入 live_server 前设置，用于吞吐参数 A/B")
     args = ap.parse_args()
+    for pair in [p for p in args.env.split(",") if p.strip()]:
+        k, _, v = pair.partition("=")
+        k, v = k.strip(), v.strip()
+        if not k:
+            continue
+        if v == "" or v.lower() == "none":
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+    os.environ.setdefault("MAHJONG_WHITE_GUARD", "1")
     snaps, status, err = run_once(args.t0, args.dur)
     river, hand_gt = load_gt_all((0.0, 200.0))
     res = score(snaps, river, hand_gt, args.t0, args.dur)
