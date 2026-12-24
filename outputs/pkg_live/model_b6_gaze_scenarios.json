@@ -1,0 +1,138 @@
+{
+  "seed": 20261224,
+  "video": "D:\\ai\\majiang_ai\\data\\uploads\\沉浸式打麻将，第一视角。 [BV1hrNkeCEhr].mp4",
+  "scan_step_s": 0.5,
+  "cream_baseline": 0.3044,
+  "real": [
+    {
+      "id": "R1",
+      "t_away_start": 231.2,
+      "t_back_start": 239.7,
+      "t_end": 245.7,
+      "evidence": "n_tiles 55->2, 232.23s shift=0.81 屏宽, 236.74s cream=0.131(基线0.304的43%), 239.24s shift=0.49",
+      "note": "伴随收牌/换局，离开前后牌堆不对应，配准仅记录不作为配对成功样本"
+    },
+    {
+      "id": "R2",
+      "t_away_start": 391.9,
+      "t_back_start": 396.9,
+      "t_end": 400.0,
+      "evidence": "n_tiles 83->2, 393.89s shift=0.72 屏宽, 394.89s shift=0.33, cream 0.41->0.81(看向非牌桌区)",
+      "note": "伴随收牌/换局，离开前后牌堆不对应"
+    }
+  ],
+  "synthetic": [
+    {
+      "id": "S1",
+      "t_pre": 69.1,
+      "t_away_start": 69.2,
+      "t_back_start": 73.15,
+      "t_end": 76.15,
+      "away_mode": "shift_zoom",
+      "back_transform": {
+        "dx_ratio": -0.3166,
+        "dy_ratio": 0.1416,
+        "scale": 0.8674,
+        "deg": -2.53
+      }
+    },
+    {
+      "id": "S2",
+      "t_pre": 74.2,
+      "t_away_start": 74.3,
+      "t_back_start": 77.73,
+      "t_end": 80.73,
+      "away_mode": "crop_other",
+      "back_transform": {
+        "dx_ratio": 0.1506,
+        "dy_ratio": -0.2041,
+        "scale": 0.9826,
+        "deg": -7.044
+      }
+    },
+    {
+      "id": "S3",
+      "t_pre": 84.4,
+      "t_away_start": 84.5,
+      "t_back_start": 87.71,
+      "t_end": 90.71,
+      "away_mode": "shift_zoom",
+      "back_transform": {
+        "dx_ratio": 0.3617,
+        "dy_ratio": -0.0964,
+        "scale": 0.9934,
+        "deg": -0.766
+      }
+    },
+    {
+      "id": "S4",
+      "t_pre": 91.0,
+      "t_away_start": 91.1,
+      "t_back_start": 93.69,
+      "t_end": 96.69,
+      "away_mode": "crop_other",
+      "back_transform": {
+        "dx_ratio": -0.2489,
+        "dy_ratio": -0.1972,
+        "scale": 0.8941,
+        "deg": -1.306
+      }
+    },
+    {
+      "id": "S5",
+      "t_pre": 96.1,
+      "t_away_start": 96.2,
+      "t_back_start": 100.27,
+      "t_end": 103.27,
+      "away_mode": "shift_zoom",
+      "back_transform": {
+        "dx_ratio": 0.1503,
+        "dy_ratio": 0.1727,
+        "scale": 0.9806,
+        "deg": -6.504
+      }
+    },
+    {
+      "id": "S6",
+      "t_pre": 98.5,
+      "t_away_start": 98.6,
+      "t_back_start": 101.58,
+      "t_end": 104.58,
+      "away_mode": "crop_other",
+      "back_transform": {
+        "dx_ratio": 0.1826,
+        "dy_ratio": -0.1604,
+        "scale": 0.8574,
+        "deg": -7.943
+      }
+    },
+    {
+      "id": "S7",
+      "t_pre": 298.0,
+      "t_away_start": 298.1,
+      "t_back_start": 301.1,
+      "t_end": 304.1,
+      "away_mode": "shift_zoom",
+      "back_transform": {
+        "dx_ratio": 0.2994,
+        "dy_ratio": -0.1697,
+        "scale": 1.1348,
+        "deg": 7.892
+      }
+    },
+    {
+      "id": "S8",
+      "t_pre": 312.4,
+      "t_away_start": 312.5,
+      "t_back_start": 315.14,
+      "t_end": 318.14,
+      "away_mode": "crop_other",
+      "back_transform": {
+        "dx_ratio": -0.2715,
+        "dy_ratio": 0.2189,
+        "scale": 1.1087,
+        "deg": 7.227
+      }
+    }
+  ]
+}

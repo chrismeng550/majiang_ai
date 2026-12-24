@@ -1,0 +1,3659 @@
+{
+  "git_head": "587068e docs: 第六轮并行任务包(视线离开-回来): B6重配准纯函数与场景库, C6账本保留/顺序验收基线与规则纯函数",
+  "table_memory_pytest": "not run by this script (run pytest separately)",
+  "ceiling_40_100": "294/351=0.8376",
+  "guard_on": false,
+  "video": "D:\\ai\\majiang_ai\\data\\uploads\\沉浸式打麻将，第一视角。 [BV1hrNkeCEhr].mp4",
+  "n_cache_frames": 68,
+  "caliber_a": {
+    "dense_v3": {
+      "all_correct_rate": 0.7664,
+      "recall": 0.8746,
+      "top1": 0.8762,
+      "correct": 269,
+      "gt_total": 351
+    },
+    "sparse_v3": {
+      "all_correct_rate": 0.6638,
+      "recall": 0.7778,
+      "top1": 0.8535,
+      "correct": 233,
+      "gt_total": 351
+    }
+  },
+  "scenarios": {
+    "S1": {
+      "scenario": "S1",
+      "description": "离开 3s（喂空列表）后回来，视角不变",
+      "away_s": 3.0,
+      "pre_end_t": 66.0,
+      "t_back": 69.0,
+      "eval_target_t": 71.0,
+      "eval_snap_t": 71.1,
+      "reset_count": 0,
+      "history_n_pre": 5,
+      "history_n_back": 4,
+      "history_first_t_pre": [
+        60.0,
+        60.0,
+        60.0,
+        60.0,
+        63.0
+      ],
+      "history_first_t_after": [
+        60.0,
+        60.0,
+        60.0,
+        63.0,
+        69.3,
+        69.3,
+        69.3,
+        70.2,
+        70.2
+      ],
+      "history_seq_pre": [
+        1,
+        2,
+        5,
+        6,
+        17
+      ],
+      "history_seq_after": [
+        1,
+        2,
+        5,
+        17,
+        24,
+        25,
+        26,
+        29,
+        30
+      ],
+      "history_tiles_pre": [
+        "西风",
+        "西风",
+        "白板",
+        "北风",
+        "白板"
+      ],
+      "history_tiles_after": [
+        "白板",
+        "西风",
+        "白板",
+        "北风",
+        "西风",
+        "发财",
+        "1条",
+        "2条",
+        "白板"
+      ],
+      "metrics_at_back": {
+        "n0": 5,
+        "n1": 4,
+        "retention_track_id": 0.8,
+        "retention_track_and_tile": 0.8,
+        "retention_pos_ok": 0.8,
+        "dup_extra": 0,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 1,
+        "unmatched_new_n": 0,
+        "order_adj_keep": 1.0,
+        "order_adj_pairs": 2,
+        "order_matched_n": 4,
+        "kendall_tau": 1.0,
+        "track_order_adj_keep": 1.0,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.2857,
+        "tentative_share_visible": 0.5714,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              994.4,
+              359.0,
+              1114.0,
+              451.9
+            ],
+            "cx": 1054.2,
+            "cy": 405.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "reappeared",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              792.3,
+              365.4,
+              883.2,
+              417.0
+            ],
+            "cx": 837.8,
+            "cy": 391.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "reappeared",
+            "pending_association": false
+          }
+        ]
+      },
+      "metrics_at_back_plus_2s": {
+        "n0": 5,
+        "n1": 9,
+        "retention_track_id": 0.8,
+        "retention_track_and_tile": 0.4,
+        "retention_pos_ok": 0.6,
+        "dup_extra": 3,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 1,
+        "unmatched_new_n": 5,
+        "order_adj_keep": 0.75,
+        "order_adj_pairs": 4,
+        "order_matched_n": 5,
+        "kendall_tau": 0.4,
+        "track_order_adj_keep": 1.0,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.25,
+        "tentative_share_visible": 0.25,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "白板",
+          "西风",
+          "白板",
+          "北风",
+          "西风",
+          "发财",
+          "1条",
+          "2条",
+          "白板"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 1,
+            "tile": "白板",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              1091.8,
+              372.5,
+              1171.9,
+              427.0
+            ],
+            "cx": 1131.8,
+            "cy": 399.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              906.7,
+              408.9,
+              1038.3,
+              470.1
+            ],
+            "cx": 972.5,
+            "cy": 439.5,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "reappeared",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "北风",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              805.2,
+              363.0,
+              910.8,
+              408.6
+            ],
+            "cx": 858.0,
+            "cy": 385.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "reappeared",
+            "pending_association": false
+          },
+          {
+            "track_id": 24,
+            "tile": "西风",
+            "seq": 24,
+            "first_t": 69.3,
+            "box": [
+              1009.4,
+              370.7,
+              1101.2,
+              422.0
+            ],
+            "cx": 1055.3,
+            "cy": 396.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 25,
+            "tile": "发财",
+            "seq": 25,
+            "first_t": 69.3,
+            "box": [
+              955.5,
+              321.0,
+              1068.2,
+              398.8
+            ],
+            "cx": 1011.9,
+            "cy": 359.9,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 26,
+            "tile": "1条",
+            "seq": 26,
+            "first_t": 69.3,
+            "box": [
+              1058.4,
+              337.5,
+              1174.6,
+              426.7
+            ],
+            "cx": 1116.5,
+            "cy": 382.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 29,
+            "tile": "2条",
+            "seq": 29,
+            "first_t": 70.2,
+            "box": [
+              1004.5,
+              402.3,
+              1092.7,
+              456.4
+            ],
+            "cx": 1048.6,
+            "cy": 429.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "unknown",
+            "pending_association": false
+          },
+          {
+            "track_id": 30,
+            "tile": "白板",
+            "seq": 30,
+            "first_t": 70.2,
+            "box": [
+              973.2,
+              397.0,
+              1013.4,
+              427.6
+            ],
+            "cx": 993.3,
+            "cy": 412.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          }
+        ]
+      },
+      "gt_return_shifted": {
+        "gt_total": 138,
+        "matched": 128,
+        "correct": 115,
+        "all": 0.8333,
+        "recall": 0.9275
+      }
+    },
+    "S2": {
+      "scenario": "S2",
+      "description": "离开 10s（喂空列表 33 帧）后回来，视角不变",
+      "away_s": 10.0,
+      "pre_end_t": 66.0,
+      "t_back": 76.0,
+      "eval_target_t": 78.0,
+      "eval_snap_t": 78.1,
+      "reset_count": 0,
+      "history_n_pre": 5,
+      "history_n_back": 5,
+      "history_first_t_pre": [
+        60.0,
+        60.0,
+        60.0,
+        60.0,
+        63.0
+      ],
+      "history_first_t_after": [
+        60.0,
+        60.0,
+        60.0,
+        63.0,
+        76.0,
+        76.0,
+        76.0,
+        76.0,
+        76.0,
+        76.0,
+        77.2,
+        77.5,
+        77.5
+      ],
+      "history_seq_pre": [
+        1,
+        2,
+        5,
+        6,
+        17
+      ],
+      "history_seq_after": [
+        2,
+        5,
+        6,
+        17,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        31,
+        32,
+        33
+      ],
+      "history_tiles_pre": [
+        "西风",
+        "西风",
+        "白板",
+        "北风",
+        "白板"
+      ],
+      "history_tiles_after": [
+        "北风",
+        "白板",
+        "北风",
+        "白板",
+        "红中",
+        "北风",
+        "1条",
+        "西风",
+        "发财",
+        "白板",
+        "9万",
+        "西风",
+        "8条"
+      ],
+      "metrics_at_back": {
+        "n0": 5,
+        "n1": 5,
+        "retention_track_id": 1.0,
+        "retention_track_and_tile": 0.8,
+        "retention_pos_ok": 1.0,
+        "dup_extra": 0,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 0,
+        "unmatched_new_n": 0,
+        "order_adj_keep": 1.0,
+        "order_adj_pairs": 4,
+        "order_matched_n": 5,
+        "kendall_tau": 1.0,
+        "track_order_adj_keep": 1.0,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.1111,
+        "tentative_share_visible": 0.8889,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "西风",
+          "北风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "北风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              890.0,
+              408.1,
+              1040.6,
+              467.4
+            ],
+            "cx": 965.3,
+            "cy": 437.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "reappeared",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          }
+        ]
+      },
+      "metrics_at_back_plus_2s": {
+        "n0": 5,
+        "n1": 13,
+        "retention_track_id": 0.8,
+        "retention_track_and_tile": 0.6,
+        "retention_pos_ok": 0.8,
+        "dup_extra": 2,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 0,
+        "unmatched_new_n": 8,
+        "order_adj_keep": 0.5,
+        "order_adj_pairs": 4,
+        "order_matched_n": 5,
+        "kendall_tau": -0.4,
+        "track_order_adj_keep": 1.0,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 0.0,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "北风",
+          "白板",
+          "北风",
+          "白板",
+          "红中",
+          "北风",
+          "1条",
+          "西风",
+          "发财",
+          "白板",
+          "9万",
+          "西风",
+          "8条"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 2,
+            "tile": "北风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              890.9,
+              407.3,
+              1033.0,
+              467.8
+            ],
+            "cx": 962.0,
+            "cy": 437.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "reappeared",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "removed",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 21,
+            "tile": "红中",
+            "seq": 21,
+            "first_t": 76.0,
+            "box": [
+              927.3,
+              354.2,
+              1038.2,
+              403.3
+            ],
+            "cx": 982.8,
+            "cy": 378.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 22,
+            "tile": "北风",
+            "seq": 22,
+            "first_t": 76.0,
+            "box": [
+              1028.6,
+              378.4,
+              1156.0,
+              450.4
+            ],
+            "cx": 1092.3,
+            "cy": 414.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 23,
+            "tile": "1条",
+            "seq": 23,
+            "first_t": 76.0,
+            "box": [
+              1098.3,
+              333.3,
+              1181.9,
+              387.8
+            ],
+            "cx": 1140.1,
+            "cy": 360.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 24,
+            "tile": "西风",
+            "seq": 24,
+            "first_t": 76.0,
+            "box": [
+              1142.8,
+              371.2,
+              1261.4,
+              411.3
+            ],
+            "cx": 1202.1,
+            "cy": 391.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 25,
+            "tile": "发财",
+            "seq": 25,
+            "first_t": 76.0,
+            "box": [
+              993.4,
+              326.3,
+              1105.2,
+              383.0
+            ],
+            "cx": 1049.3,
+            "cy": 354.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 26,
+            "tile": "白板",
+            "seq": 26,
+            "first_t": 76.0,
+            "box": [
+              1183.4,
+              414.6,
+              1317.0,
+              508.5
+            ],
+            "cx": 1250.2,
+            "cy": 461.6,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 31,
+            "tile": "9万",
+            "seq": 31,
+            "first_t": 77.2,
+            "box": [
+              825.9,
+              341.8,
+              940.2,
+              445.9
+            ],
+            "cx": 883.0,
+            "cy": 393.9,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 32,
+            "tile": "西风",
+            "seq": 32,
+            "first_t": 77.5,
+            "box": [
+              936.2,
+              440.5,
+              1051.2,
+              468.7
+            ],
+            "cx": 993.7,
+            "cy": 454.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 33,
+            "tile": "8条",
+            "seq": 33,
+            "first_t": 77.5,
+            "box": [
+              872.0,
+              296.7,
+              997.8,
+              368.0
+            ],
+            "cx": 934.9,
+            "cy": 332.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "unknown",
+            "pending_association": false
+          }
+        ]
+      },
+      "gt_return_shifted": {
+        "gt_total": 72,
+        "matched": 68,
+        "correct": 66,
+        "all": 0.9167,
+        "recall": 0.9444
+      }
+    },
+    "S3": {
+      "scenario": "S3",
+      "description": "离开 40s（超过 reset_gap=30s）后回来，视角不变",
+      "away_s": 40.0,
+      "pre_end_t": 66.0,
+      "t_back": 106.0,
+      "eval_target_t": 108.0,
+      "eval_snap_t": 108.1,
+      "reset_count": 1,
+      "history_n_pre": 5,
+      "history_n_back": 0,
+      "history_first_t_pre": [
+        60.0,
+        60.0,
+        60.0,
+        60.0,
+        63.0
+      ],
+      "history_first_t_after": [
+        106.0,
+        106.0,
+        106.0,
+        106.0,
+        106.0,
+        106.0,
+        106.0,
+        106.0,
+        106.6,
+        107.5,
+        107.8
+      ],
+      "history_seq_pre": [
+        1,
+        2,
+        5,
+        6,
+        17
+      ],
+      "history_seq_after": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        14,
+        16,
+        17
+      ],
+      "history_tiles_pre": [
+        "西风",
+        "西风",
+        "白板",
+        "北风",
+        "白板"
+      ],
+      "history_tiles_after": [
+        "红中",
+        "北风",
+        "1条",
+        "西风",
+        "发财",
+        "白板",
+        "北风",
+        "9万",
+        "白板",
+        "8条",
+        "西风"
+      ],
+      "metrics_at_back": {
+        "n0": 5,
+        "n1": 0,
+        "retention_track_id": 0.0,
+        "retention_track_and_tile": 0.0,
+        "retention_pos_ok": 0.0,
+        "dup_extra": 0,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 5,
+        "unmatched_new_n": 0,
+        "order_adj_keep": null,
+        "order_adj_pairs": 0,
+        "order_matched_n": 0,
+        "kendall_tau": 1.0,
+        "track_order_adj_keep": null,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 1.0,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": []
+      },
+      "metrics_at_back_plus_2s": {
+        "n0": 5,
+        "n1": 11,
+        "retention_track_id": 0.0,
+        "retention_track_and_tile": 0.0,
+        "retention_pos_ok": 0.0,
+        "dup_extra": 1,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 1,
+        "unmatched_new_n": 7,
+        "order_adj_keep": 0.25,
+        "order_adj_pairs": 4,
+        "order_matched_n": 5,
+        "kendall_tau": -0.4,
+        "track_order_adj_keep": null,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 0.0,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "红中",
+          "北风",
+          "1条",
+          "西风",
+          "发财",
+          "白板",
+          "北风",
+          "9万",
+          "白板",
+          "8条",
+          "西风"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 20,
+            "tile": "红中",
+            "seq": 1,
+            "first_t": 106.0,
+            "box": [
+              927.3,
+              354.2,
+              1038.2,
+              403.3
+            ],
+            "cx": 982.8,
+            "cy": 378.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 21,
+            "tile": "北风",
+            "seq": 2,
+            "first_t": 106.0,
+            "box": [
+              1028.6,
+              378.4,
+              1156.0,
+              450.4
+            ],
+            "cx": 1092.3,
+            "cy": 414.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 22,
+            "tile": "1条",
+            "seq": 3,
+            "first_t": 106.0,
+            "box": [
+              1098.3,
+              333.3,
+              1181.9,
+              387.8
+            ],
+            "cx": 1140.1,
+            "cy": 360.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 23,
+            "tile": "西风",
+            "seq": 4,
+            "first_t": 106.0,
+            "box": [
+              1142.8,
+              371.2,
+              1261.4,
+              411.3
+            ],
+            "cx": 1202.1,
+            "cy": 391.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 24,
+            "tile": "发财",
+            "seq": 5,
+            "first_t": 106.0,
+            "box": [
+              993.4,
+              326.3,
+              1105.2,
+              383.0
+            ],
+            "cx": 1049.3,
+            "cy": 354.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 25,
+            "tile": "白板",
+            "seq": 6,
+            "first_t": 106.0,
+            "box": [
+              1183.4,
+              414.6,
+              1317.0,
+              508.5
+            ],
+            "cx": 1250.2,
+            "cy": 461.6,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 26,
+            "tile": "北风",
+            "seq": 7,
+            "first_t": 106.0,
+            "box": [
+              890.9,
+              407.3,
+              1033.0,
+              467.8
+            ],
+            "cx": 962.0,
+            "cy": 437.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 27,
+            "tile": "9万",
+            "seq": 8,
+            "first_t": 106.0,
+            "box": [
+              825.9,
+              341.8,
+              940.2,
+              445.9
+            ],
+            "cx": 883.0,
+            "cy": 393.9,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 33,
+            "tile": "白板",
+            "seq": 14,
+            "first_t": 106.6,
+            "box": [
+              849.7,
+              339.7,
+              916.1,
+              362.8
+            ],
+            "cx": 882.9,
+            "cy": 351.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 35,
+            "tile": "8条",
+            "seq": 16,
+            "first_t": 107.5,
+            "box": [
+              872.0,
+              296.7,
+              997.8,
+              368.0
+            ],
+            "cx": 934.9,
+            "cy": 332.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "unknown",
+            "pending_association": false
+          },
+          {
+            "track_id": 36,
+            "tile": "西风",
+            "seq": 17,
+            "first_t": 107.8,
+            "box": [
+              936.2,
+              440.5,
+              1051.2,
+              468.7
+            ],
+            "cx": 993.7,
+            "cy": 454.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          }
+        ]
+      },
+      "gt_return_shifted": {
+        "gt_total": 72,
+        "matched": 67,
+        "correct": 67,
+        "all": 0.9306,
+        "recall": 0.9306
+      }
+    },
+    "S4": {
+      "scenario": "S4",
+      "description": "离开 4s 后回来，画面整体平移 (+0.25W, +0.05H)=(+480,+54)",
+      "away_s": 4.0,
+      "pre_end_t": 66.0,
+      "t_back": 70.0,
+      "eval_target_t": 72.0,
+      "eval_snap_t": 72.1,
+      "reset_count": 0,
+      "history_n_pre": 5,
+      "history_n_back": 4,
+      "history_first_t_pre": [
+        60.0,
+        60.0,
+        60.0,
+        60.0,
+        63.0
+      ],
+      "history_first_t_after": [
+        60.0,
+        60.0,
+        63.0,
+        70.0,
+        70.0,
+        70.0,
+        70.0,
+        70.0,
+        70.0,
+        70.9
+      ],
+      "history_seq_pre": [
+        1,
+        2,
+        5,
+        6,
+        17
+      ],
+      "history_seq_after": [
+        1,
+        5,
+        17,
+        20,
+        22,
+        24,
+        25,
+        26,
+        27,
+        30
+      ],
+      "history_tiles_pre": [
+        "西风",
+        "西风",
+        "白板",
+        "北风",
+        "白板"
+      ],
+      "history_tiles_after": [
+        "西风",
+        "白板",
+        "白板",
+        "西风",
+        "西风",
+        "1条",
+        "1条",
+        "白板",
+        "北风",
+        "8万"
+      ],
+      "metrics_at_back": {
+        "n0": 5,
+        "n1": 4,
+        "retention_track_id": 0.8,
+        "retention_track_and_tile": 0.8,
+        "retention_pos_ok": 0.0,
+        "dup_extra": 0,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 1,
+        "unmatched_new_n": 0,
+        "order_adj_keep": 1.0,
+        "order_adj_pairs": 2,
+        "order_matched_n": 4,
+        "kendall_tau": 1.0,
+        "track_order_adj_keep": 1.0,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 0.8889,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          }
+        ]
+      },
+      "metrics_at_back_plus_2s": {
+        "n0": 5,
+        "n1": 10,
+        "retention_track_id": 0.6,
+        "retention_track_and_tile": 0.6,
+        "retention_pos_ok": 0.0,
+        "dup_extra": 1,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 1,
+        "unmatched_new_n": 6,
+        "order_adj_keep": 0.75,
+        "order_adj_pairs": 4,
+        "order_matched_n": 5,
+        "kendall_tau": 0.2,
+        "track_order_adj_keep": 1.0,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 0.0,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "西风",
+          "白板",
+          "白板",
+          "西风",
+          "西风",
+          "1条",
+          "1条",
+          "白板",
+          "北风",
+          "8万"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 20,
+            "tile": "西风",
+            "seq": 20,
+            "first_t": 70.0,
+            "box": [
+              1387.3,
+              463.2,
+              1517.6,
+              523.6
+            ],
+            "cx": 1452.4,
+            "cy": 493.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 22,
+            "tile": "西风",
+            "seq": 22,
+            "first_t": 70.0,
+            "box": [
+              1677.7,
+              456.7,
+              1790.7,
+              513.7
+            ],
+            "cx": 1734.2,
+            "cy": 485.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 24,
+            "tile": "1条",
+            "seq": 24,
+            "first_t": 70.0,
+            "box": [
+              1316.5,
+              275.1,
+              1479.4,
+              340.0
+            ],
+            "cx": 1398.0,
+            "cy": 307.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 25,
+            "tile": "1条",
+            "seq": 25,
+            "first_t": 70.0,
+            "box": [
+              1538.4,
+              392.1,
+              1654.0,
+              480.5
+            ],
+            "cx": 1596.2,
+            "cy": 436.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 26,
+            "tile": "白板",
+            "seq": 26,
+            "first_t": 70.0,
+            "box": [
+              1453.2,
+              451.0,
+              1493.4,
+              481.6
+            ],
+            "cx": 1473.3,
+            "cy": 466.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 27,
+            "tile": "北风",
+            "seq": 27,
+            "first_t": 70.0,
+            "box": [
+              1383.2,
+              407.5,
+              1509.2,
+              473.0
+            ],
+            "cx": 1446.2,
+            "cy": 440.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 30,
+            "tile": "8万",
+            "seq": 30,
+            "first_t": 70.9,
+            "box": [
+              1214.1,
+              405.2,
+              1308.5,
+              476.4
+            ],
+            "cx": 1261.3,
+            "cy": 440.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          }
+        ]
+      },
+      "gt_return_shifted": {
+        "gt_total": 123,
+        "matched": 113,
+        "correct": 81,
+        "all": 0.6585,
+        "recall": 0.9187
+      }
+    },
+    "S5": {
+      "scenario": "S5",
+      "description": "离开 4s 后回来平移 (+480,+54)，且离开段喂确定性随机假框",
+      "away_s": 4.0,
+      "pre_end_t": 66.0,
+      "t_back": 70.0,
+      "eval_target_t": 72.0,
+      "eval_snap_t": 72.1,
+      "reset_count": 0,
+      "history_n_pre": 5,
+      "history_n_back": 6,
+      "history_first_t_pre": [
+        60.0,
+        60.0,
+        60.0,
+        60.0,
+        63.0
+      ],
+      "history_first_t_after": [
+        60.0,
+        60.0,
+        60.0,
+        63.0,
+        68.857,
+        70.0,
+        70.0,
+        70.0,
+        70.0,
+        70.0,
+        70.0,
+        70.9
+      ],
+      "history_seq_pre": [
+        1,
+        2,
+        5,
+        6,
+        17
+      ],
+      "history_seq_after": [
+        1,
+        2,
+        5,
+        17,
+        90,
+        114,
+        116,
+        118,
+        119,
+        120,
+        121,
+        124
+      ],
+      "history_tiles_pre": [
+        "西风",
+        "西风",
+        "白板",
+        "北风",
+        "白板"
+      ],
+      "history_tiles_after": [
+        "西风",
+        "西风",
+        "白板",
+        "白板",
+        "2万",
+        "西风",
+        "西风",
+        "1条",
+        "1条",
+        "白板",
+        "北风",
+        "8万"
+      ],
+      "metrics_at_back": {
+        "n0": 5,
+        "n1": 6,
+        "retention_track_id": 1.0,
+        "retention_track_and_tile": 1.0,
+        "retention_pos_ok": 0.0,
+        "dup_extra": 4,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 4,
+        "unmatched_new_n": 1,
+        "order_adj_keep": 1.0,
+        "order_adj_pairs": 4,
+        "order_matched_n": 5,
+        "kendall_tau": 1.0,
+        "track_order_adj_keep": 1.0,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 0.6667,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板",
+          "2万"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              983.2,
+              336.3,
+              1054.5,
+              390.8
+            ],
+            "cx": 1018.9,
+            "cy": 363.6,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              348.7,
+              719.4,
+              441.7,
+              776.9
+            ],
+            "cx": 395.2,
+            "cy": 748.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              914.3,
+              451.3,
+              1021.6,
+              526.7
+            ],
+            "cx": 968.0,
+            "cy": 489.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              649.7,
+              260.2,
+              754.4,
+              336.3
+            ],
+            "cx": 702.0,
+            "cy": 298.2,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              300.6,
+              92.6,
+              361.1,
+              164.0
+            ],
+            "cx": 330.9,
+            "cy": 128.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 90,
+            "tile": "2万",
+            "seq": 90,
+            "first_t": 68.857,
+            "box": [
+              123.4,
+              722.9,
+              210.5,
+              783.0
+            ],
+            "cx": 166.9,
+            "cy": 753.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "unknown",
+            "pending_association": false
+          }
+        ]
+      },
+      "metrics_at_back_plus_2s": {
+        "n0": 5,
+        "n1": 12,
+        "retention_track_id": 0.8,
+        "retention_track_and_tile": 0.8,
+        "retention_pos_ok": 0.0,
+        "dup_extra": 4,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 3,
+        "unmatched_new_n": 8,
+        "order_adj_keep": 0.75,
+        "order_adj_pairs": 4,
+        "order_matched_n": 5,
+        "kendall_tau": 0.2,
+        "track_order_adj_keep": 1.0,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 0.0,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "白板",
+          "2万",
+          "西风",
+          "西风",
+          "1条",
+          "1条",
+          "白板",
+          "北风",
+          "8万"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              983.2,
+              336.3,
+              1054.5,
+              390.8
+            ],
+            "cx": 1018.9,
+            "cy": 363.6,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              348.7,
+              719.4,
+              441.7,
+              776.9
+            ],
+            "cx": 395.2,
+            "cy": 748.1,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              914.3,
+              451.3,
+              1021.6,
+              526.7
+            ],
+            "cx": 968.0,
+            "cy": 489.0,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              300.6,
+              92.6,
+              361.1,
+              164.0
+            ],
+            "cx": 330.9,
+            "cy": 128.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 90,
+            "tile": "2万",
+            "seq": 90,
+            "first_t": 68.857,
+            "box": [
+              123.4,
+              722.9,
+              210.5,
+              783.0
+            ],
+            "cx": 166.9,
+            "cy": 753.0,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 114,
+            "tile": "西风",
+            "seq": 114,
+            "first_t": 70.0,
+            "box": [
+              1387.3,
+              463.2,
+              1517.6,
+              523.6
+            ],
+            "cx": 1452.4,
+            "cy": 493.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 116,
+            "tile": "西风",
+            "seq": 116,
+            "first_t": 70.0,
+            "box": [
+              1677.7,
+              456.7,
+              1790.7,
+              513.7
+            ],
+            "cx": 1734.2,
+            "cy": 485.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 118,
+            "tile": "1条",
+            "seq": 118,
+            "first_t": 70.0,
+            "box": [
+              1316.5,
+              275.1,
+              1479.4,
+              340.0
+            ],
+            "cx": 1398.0,
+            "cy": 307.6,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 119,
+            "tile": "1条",
+            "seq": 119,
+            "first_t": 70.0,
+            "box": [
+              1538.4,
+              392.1,
+              1654.0,
+              480.5
+            ],
+            "cx": 1596.2,
+            "cy": 436.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 120,
+            "tile": "白板",
+            "seq": 120,
+            "first_t": 70.0,
+            "box": [
+              1453.2,
+              451.0,
+              1493.4,
+              481.6
+            ],
+            "cx": 1473.3,
+            "cy": 466.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 121,
+            "tile": "北风",
+            "seq": 121,
+            "first_t": 70.0,
+            "box": [
+              1383.2,
+              407.5,
+              1509.2,
+              473.0
+            ],
+            "cx": 1446.2,
+            "cy": 440.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 124,
+            "tile": "8万",
+            "seq": 124,
+            "first_t": 70.9,
+            "box": [
+              1214.1,
+              405.2,
+              1308.5,
+              476.4
+            ],
+            "cx": 1261.3,
+            "cy": 440.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          }
+        ]
+      },
+      "gt_return_shifted": {
+        "gt_total": 123,
+        "matched": 112,
+        "correct": 83,
+        "all": 0.6748,
+        "recall": 0.9106
+      }
+    },
+    "S6": {
+      "scenario": "S6",
+      "description": "离开期间拖动进度条：回来后首帧 t 比 last_t 小 2s（触发回退 _reset）",
+      "away_s": 3.0,
+      "pre_end_t": 66.0,
+      "t_back": 67.0,
+      "eval_target_t": 69.0,
+      "eval_snap_t": 69.1,
+      "reset_count": 1,
+      "history_n_pre": 5,
+      "history_n_back": 0,
+      "history_first_t_pre": [
+        60.0,
+        60.0,
+        60.0,
+        60.0,
+        63.0
+      ],
+      "history_first_t_after": [
+        67.0,
+        67.0,
+        67.0,
+        67.0,
+        67.0,
+        67.0,
+        67.0,
+        67.0,
+        67.9
+      ],
+      "history_seq_pre": [
+        1,
+        2,
+        5,
+        6,
+        17
+      ],
+      "history_seq_after": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "history_tiles_pre": [
+        "西风",
+        "西风",
+        "白板",
+        "北风",
+        "白板"
+      ],
+      "history_tiles_after": [
+        "西风",
+        "北风",
+        "西风",
+        "发财",
+        "1条",
+        "1条",
+        "白板",
+        "北风",
+        "8万"
+      ],
+      "metrics_at_back": {
+        "n0": 5,
+        "n1": 0,
+        "retention_track_id": 0.0,
+        "retention_track_and_tile": 0.0,
+        "retention_pos_ok": 0.0,
+        "dup_extra": 0,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 5,
+        "unmatched_new_n": 0,
+        "order_adj_keep": null,
+        "order_adj_pairs": 0,
+        "order_matched_n": 0,
+        "kendall_tau": 1.0,
+        "track_order_adj_keep": null,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 1.0,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": []
+      },
+      "metrics_at_back_plus_2s": {
+        "n0": 5,
+        "n1": 9,
+        "retention_track_id": 0.0,
+        "retention_track_and_tile": 0.0,
+        "retention_pos_ok": 0.0,
+        "dup_extra": 1,
+        "dup_extra_same_tile": 0,
+        "unmatched_old_n": 2,
+        "unmatched_new_n": 6,
+        "order_adj_keep": 0.6667,
+        "order_adj_pairs": 3,
+        "order_matched_n": 4,
+        "kendall_tau": 0.3333,
+        "track_order_adj_keep": null,
+        "track_kendall_tau": 1.0,
+        "gt4_violation_history_rows": 0,
+        "gt4_tiles_history_rows": {},
+        "gt4_violation_raw_tracked": 0,
+        "gt4_tiles_raw_tracked": {},
+        "pending_assoc_share_live_tracks": 0.0,
+        "tentative_share_visible": 0.0,
+        "pending_share_history_rows": 0.0,
+        "h0_tiles": [
+          "西风",
+          "西风",
+          "白板",
+          "北风",
+          "白板"
+        ],
+        "h1_tiles": [
+          "西风",
+          "北风",
+          "西风",
+          "发财",
+          "1条",
+          "1条",
+          "白板",
+          "北风",
+          "8万"
+        ],
+        "h0_detail": [
+          {
+            "track_id": 1,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 60.0,
+            "box": [
+              992.4,
+              354.8,
+              1075.8,
+              407.4
+            ],
+            "cx": 1034.1,
+            "cy": 381.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 2,
+            "tile": "西风",
+            "seq": 2,
+            "first_t": 60.0,
+            "box": [
+              909.3,
+              407.3,
+              1036.1,
+              468.6
+            ],
+            "cx": 972.7,
+            "cy": 438.0,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 5,
+            "tile": "白板",
+            "seq": 5,
+            "first_t": 60.0,
+            "box": [
+              919.8,
+              196.2,
+              1002.7,
+              265.5
+            ],
+            "cx": 961.2,
+            "cy": 230.8,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 6,
+            "tile": "北风",
+            "seq": 6,
+            "first_t": 60.0,
+            "box": [
+              823.3,
+              288.6,
+              938.3,
+              358.9
+            ],
+            "cx": 880.8,
+            "cy": 323.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 17,
+            "tile": "白板",
+            "seq": 17,
+            "first_t": 63.0,
+            "box": [
+              795.2,
+              358.7,
+              896.9,
+              425.9
+            ],
+            "cx": 846.0,
+            "cy": 392.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          }
+        ],
+        "h1_detail": [
+          {
+            "track_id": 20,
+            "tile": "西风",
+            "seq": 1,
+            "first_t": 67.0,
+            "box": [
+              907.3,
+              409.2,
+              1037.6,
+              469.6
+            ],
+            "cx": 972.4,
+            "cy": 439.4,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 21,
+            "tile": "北风",
+            "seq": 2,
+            "first_t": 67.0,
+            "box": [
+              805.3,
+              362.7,
+              910.7,
+              409.5
+            ],
+            "cx": 858.0,
+            "cy": 386.1,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 22,
+            "tile": "西风",
+            "seq": 3,
+            "first_t": 67.0,
+            "box": [
+              1197.7,
+              402.7,
+              1310.7,
+              459.7
+            ],
+            "cx": 1254.2,
+            "cy": 431.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 23,
+            "tile": "发财",
+            "seq": 4,
+            "first_t": 67.0,
+            "box": [
+              955.4,
+              322.6,
+              1069.8,
+              397.8
+            ],
+            "cx": 1012.6,
+            "cy": 360.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "stable",
+            "pending_association": false
+          },
+          {
+            "track_id": 25,
+            "tile": "1条",
+            "seq": 6,
+            "first_t": 67.0,
+            "box": [
+              836.6,
+              221.0,
+              999.6,
+              286.0
+            ],
+            "cx": 918.1,
+            "cy": 253.5,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "collision",
+            "pending_association": false
+          },
+          {
+            "track_id": 26,
+            "tile": "1条",
+            "seq": 7,
+            "first_t": 67.0,
+            "box": [
+              1058.4,
+              338.1,
+              1174.0,
+              426.5
+            ],
+            "cx": 1116.2,
+            "cy": 382.3,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 27,
+            "tile": "白板",
+            "seq": 8,
+            "first_t": 67.0,
+            "box": [
+              973.2,
+              397.0,
+              1013.4,
+              427.6
+            ],
+            "cx": 993.3,
+            "cy": 412.3,
+            "tentative": false,
+            "occluded": true,
+            "track_state": "occluded",
+            "pending_association": false
+          },
+          {
+            "track_id": 28,
+            "tile": "北风",
+            "seq": 9,
+            "first_t": 67.0,
+            "box": [
+              903.2,
+              353.5,
+              1029.2,
+              419.0
+            ],
+            "cx": 966.2,
+            "cy": 386.2,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          },
+          {
+            "track_id": 31,
+            "tile": "8万",
+            "seq": 12,
+            "first_t": 67.9,
+            "box": [
+              734.1,
+              351.2,
+              828.5,
+              422.4
+            ],
+            "cx": 781.3,
+            "cy": 386.8,
+            "tentative": false,
+            "occluded": false,
+            "track_state": "confirmed",
+            "pending_association": false
+          }
+        ]
+      },
+      "gt_return_shifted": {
+        "gt_total": 123,
+        "matched": 115,
+        "correct": 105,
+        "all": 0.8537,
+        "recall": 0.935
+      }
+    }
+  },
+  "s0_continuous_control": {
+    "S1": {
+      "video_t": 71.1,
+      "n0": 5,
+      "n1": 8,
+      "dup_extra": 2,
+      "dup_extra_same_tile": 0,
+      "order_adj_keep": 1.0,
+      "kendall_tau": 1.0,
+      "gt4_violation_history_rows": 0
+    },
+    "S2": {
+      "video_t": 78.0,
+      "n0": 5,
+      "n1": 13,
+      "dup_extra": 4,
+      "dup_extra_same_tile": 0,
+      "order_adj_keep": 0.75,
+      "kendall_tau": 0.2,
+      "gt4_violation_history_rows": 0
+    },
+    "S3": {
+      "video_t": 78.0,
+      "n0": 5,
+      "n1": 13,
+      "dup_extra": 4,
+      "dup_extra_same_tile": 0,
+      "order_adj_keep": 0.75,
+      "kendall_tau": 0.2,
+      "gt4_violation_history_rows": 0
+    },
+    "S4": {
+      "video_t": 72.0,
+      "n0": 5,
+      "n1": 9,
+      "dup_extra": 4,
+      "dup_extra_same_tile": 0,
+      "order_adj_keep": 1.0,
+      "kendall_tau": 1.0,
+      "gt4_violation_history_rows": 0
+    },
+    "S5": {
+      "video_t": 72.0,
+      "n0": 5,
+      "n1": 9,
+      "dup_extra": 4,
+      "dup_extra_same_tile": 0,
+      "order_adj_keep": 1.0,
+      "kendall_tau": 1.0,
+      "gt4_violation_history_rows": 0
+    },
+    "S6": {
+      "video_t": 72.0,
+      "n0": 5,
+      "n1": 9,
+      "dup_extra": 4,
+      "dup_extra_same_tile": 0,
+      "order_adj_keep": 1.0,
+      "kendall_tau": 1.0,
+      "gt4_violation_history_rows": 0
+    }
+  },
+  "direct_answers": {
+    "summary_3s": "- **离开 3s（视角不变）**：记牌——部分在（有丢失/改名/重建）；顺序——乱（相对顺序改变）。未 reset，但回来后旧牌改名/移位并新建轨迹。连续注视对照 S0 同时刻：N=5→8、相邻保持 1.0/tau 1.0（本场景 track+tile 一致 0.40、pos_ok 0.60、N0→N1=5→9、重复 3/同名 0、相邻保持 0.75/tau 0.4。）",
+    "summary_10s": "- **离开 10s（视角不变）**：记牌——部分在（有丢失/改名/重建）；顺序——乱（相对顺序改变）。未 reset，但 10s 空帧后轨迹大量重建（track_id 保留 0.8、同名仅 0.6）。连续注视对照 S0 同时刻：N=5→13、相邻保持 0.75/tau 0.2（本场景 track+tile 一致 0.60、pos_ok 0.80、N0→N1=5→13、重复 2/同名 0、相邻保持 0.5/tau -0.4。）",
+    "summary_40s": "- **离开 40s（视角不变）**：记牌——不在（reset 清空后重记）；顺序——乱（相对顺序改变）。触发 reset_gap=30 整桌 reset，原 first_t/seq 账本清零，history 5→11 全部 first_t=106.0+。连续注视对照 S0 同时刻：N=5→13、相邻保持 0.75/tau 0.2（本场景 track+tile 一致 0.00、pos_ok 0.00、N0→N1=5→11、重复 1/同名 0、相邻保持 0.25/tau -0.4。）",
+    "summary_shift": "- **离开 4s + 回来平移 0.25 屏宽**：记牌——错位（旧位留幽灵账、新位另建新账）；顺序——乱（相对顺序改变）。旧 track_id 以原坐标幽灵留存、新位置另建 track_id。连续注视对照 S0 同时刻：N=5→9、相邻保持 1.0/tau 1.0（本场景 track+tile 一致 0.60、pos_ok 0.00、N0→N1=5→10、重复 1/同名 0、相邻保持 0.75/tau 0.2。）\n- **S5（离开 4s 后回来平移 (+480,+54)，且离开段喂确定性随机假框）**：账本保留率=0.800（track+tile 一致 0.800），N0→N1=5→12，误新增重复=4，相邻顺序保持率=0.75、tau=0.2，reset 次数=0。\n- **S6（离开期间拖动进度条：回来后首帧 t 比 last_t 小 2s（触发回退 _reset））**：账本保留率=0.000（track+tile 一致 0.000），N0→N1=5→9，误新增重复=1，相邻顺序保持率=0.6667、tau=0.3333，reset 次数=1。"
+  }
+}

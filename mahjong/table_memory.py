@@ -441,6 +441,16 @@ class TableMemory:
         strong_refresh_any_conf: float = 0.97,  # 不要求检测标签同向时的分类置信度门槛（>=1.0 表示必须检测同向）
         label_lock: bool = True,       # R8-P11（阶段A）：已确认牌名保护——确认且看够 label_lock_hits 帧后，单帧强证据只记 label_conflict 不改写；moved 的旧牌不再 refresh
         label_lock_hits: int = 3,      # 看够多少帧算“已确认的稳定牌名”
+        gaze_guard: bool = True,       # R8-P15：眼镜场景守卫——视线离开牌桌时冻结账本（不建轨迹/不老化/不改牌名），回来后先纯几何重配准再关联
+        away_min_frames: int = 2,      # 连续多少帧“看不到牌桌”才判定离开（避免单帧误判）
+        away_table_rows_max: int = 2,  # 桌面检测行数 ≤ 该值算看不到牌桌（只按数量，不看牌名）
+        away_hand_rows_max: int = 2,   # 且本家手牌也看不到，才算视线彻底离开
+        away_min_recent_rows: int = 5, # 本会话桌面曾经达到过的行数峰值门槛：开局/牌很少时不做离开判定（避免误冻结）
+        realign_min_inliers: int = 4,  # 重配准最少内点数
+        realign_shift_fallback: bool = True,  # 相似变换门控过严时回退到“一致性纯平移”估计（真实牌桌牌位会动，0.25 张残差门槛常误拒纯平移）
+        realign_protect_s: float = 6.0,  # 回来后的标签保护窗口（秒）：冻结前账目的牌名不被标签刷新改写（防 track_id 在但牌名变）
+        away_view_match_min: float = 0.3,  # 离开第二判据：旧轨迹位置在当前画面还能对上的比例低于它（且手牌消失）也算离开，兼容离开段有假框
+        ledger_keep_on_gap: bool = True,  # 时间大跳（长时间看别处/暂停很久后继续）只清轨迹、保留弃牌账本，避免整桌重记
         row_box_mode: str = "settled",  # 输出行坐标："settled"=落定时冻结的框（旧行为）；"current"=最近一帧匹配到的检测框
         allow_stable_refresh: bool = False,  # 默认关（静态语义：锁定后不改）；仅在线动态识别链路开启
         quality_weighting: bool = False,     # 默认关；开启后按裁片质量加权、低质量帧不作牌名证据、连续帧去相关
@@ -538,6 +548,16 @@ class TableMemory:
         self.strong_refresh_any_conf = float(strong_refresh_any_conf)
         self.label_lock = bool(label_lock)
         self.label_lock_hits = int(label_lock_hits)
+        self.gaze_guard = bool(gaze_guard)
+        self.away_min_frames = max(1, int(away_min_frames))
+        self.away_table_rows_max = int(away_table_rows_max)
+        self.away_hand_rows_max = int(away_hand_rows_max)
+        self.away_min_recent_rows = max(3, int(away_min_recent_rows))
+        self.realign_min_inliers = max(2, int(realign_min_inliers))
+        self.realign_shift_fallback = bool(realign_shift_fallback)
+        self.realign_protect_s = max(0.0, float(realign_protect_s))
+        self.away_view_match_min = min(1.0, max(0.0, float(away_view_match_min)))
+        self.ledger_keep_on_gap = bool(ledger_keep_on_gap)
         self.label_conflicts: list[dict] = []   # R8-P11：已确认牌名被强单帧证据顶撞的记录（只记不改，供排查）
         self.row_box_mode = str(row_box_mode or "settled")
         self._recheck_last: dict[int, float] = {}
@@ -634,6 +654,15 @@ class TableMemory:
         self._next_meld_id = 1
         self.transfers: list[dict[str, Any]] = []      # 身份转移记录（给 HUD/验证看）
         self.last_change = False   # 最近一次 update 是否出现“轨迹消失/新框/移动/碰撞”（识别线程据此加密采样）
+        # R8-P15：眼镜场景守卫状态（normal / away / realign）
+        self.view_state: str = "normal"
+        self._away_run = 0
+        self._away_since: Optional[float] = None
+        self._pre_away_boxes: dict[int, list[float]] = {}
+        self._rows_peak = 0                       # 本会话桌面检测行数的峰值（离开判定的门槛，避免开局/牌少时误冻结）
+        self._freeze_labels = {}                  # 离开前账本条目的牌名（回来后保护窗口内恢复，防标签刷新改写）
+        self._protect_until = 0.0                 # 标签保护窗口截止时刻（视频时间）
+        self.realign_info: dict[str, Any] = {}   # 最近一次重配准结果（ok/n_inliers/inlier_ratio/mean_resid_tiles）
 
     @property
     def last_t(self) -> Optional[float]:
@@ -725,6 +754,213 @@ class TableMemory:
         self._next_meld_id = 1
         self.transfers.clear()
         self.last_change = False
+        self.view_state = "normal"
+        self._away_run = 0
+        self._away_since = None
+        self._pre_away_boxes = {}
+        self._rows_peak = 0
+        self._freeze_labels = {}
+        self._protect_until = 0.0
+
+    def _reset_keep_ledger(self, t: Optional[float] = None, dets: Optional[Sequence[Mapping[str, Any]]] = None) -> None:
+        """R8-P15：时间大跳（长时间视线离开 / 暂停很久后继续同一局）时**保留账本**：
+        活着的轨迹（账面上的条目本体）、已离开的历史条目 `_gone`、`melds`、`_next_seq`、`_deal_t`、
+        `fixes` 全部保留，也不调用 `_reset()`（避免外部对 `_reset` 的统计/清库钩子把它当成整桌重来）。
+        用户主动往回拖进度条（t < last_t - 0.5）仍走完整 `_reset()`，语义不变。"""
+        keep_fixes = list(self.fixes)
+        keep_used_fix = set(self._used_fix_ids)
+        keep_transfers = list(self.transfers)
+        # 内部控制状态复位，但**不碰** `_tracks` / `_gone` / `_next_seq` / `melds` / `_deal_t` / `_next_id`
+        self._away_run = 0
+        self._away_since = None
+        self._hand_frames = 0
+        self._recover_run = []
+        self._recover_last_t = None
+        self._recover_block_frame = None
+        self._used_fix_ids = keep_used_fix
+        self.fixes = keep_fixes
+        self.transfers = keep_transfers
+        self.last_change = False
+        self._next_meld_id = max([int(m.get("id") or 0) for m in self.melds] + [0]) + 1
+        self._pre_away_boxes = {
+            tr.track_id: list(tr.box) for tr in self._tracks.values() if tr.live and tr.box
+        }
+        self.view_state = "normal"
+        self._away_run = 0
+        self._away_since = None
+        self._freeze_ledger_labels()
+        if t is not None:
+            self._protect_until = float(t) + self.realign_protect_s
+        if t is not None and dets is not None and self.realign_shift_fallback:
+            # 时间大跳（长时间看别处，中间没喂帧）：回来第一帧同样做一次预对齐（不挂起新牌）
+            self._try_realign(t, dets)
+
+    def _freeze_ledger_labels(self) -> None:
+        """记下离开前账本条目的牌名，供回来后的保护窗口恢复（防标签刷新把旧条目改成别的牌）。"""
+        labels: dict[int, str] = {}
+        for tr in self._chain():
+            if tr.label and tr.confirmed and not tr.user_fixed:
+                labels[tr.track_id] = tr.label
+        # 用户手动确认过的也一并保护
+        for tr in self._chain():
+            if tr.label and tr.user_fixed:
+                labels[tr.track_id] = tr.label
+        self._freeze_labels = labels
+
+    def _restore_protected_labels(self) -> None:
+        if not self._freeze_labels or self.view_state == "away":
+            return
+        now = self._last_t
+        if self._protect_until and now is not None and float(now) > self._protect_until:
+            self._freeze_labels = {}
+            self._protect_until = 0.0
+            return
+        for tr in self._tracks.values():
+            lb = self._freeze_labels.get(tr.track_id)
+            if lb and tr.label != lb and tr.live and not tr.retracted:
+                tr.label = lb
+                tr.confirmed = True
+
+    def _translation_fallback(self, old: list[list[float]], new: list[list[float]]):
+        """一致性纯平移估计（只用框中心，不看牌名）。位移直方图投票 + 一对一内点校验，
+        内点数/空间覆盖/残差都达标才返回 3x3 平移矩阵，否则 None。用于相似变换门控过严时的回退。"""
+        if len(old) < 2 or len(new) < 2:
+            return None
+        import numpy as np
+        oc = np.array([_center(b) for b in old], dtype=float)
+        nc = np.array([_center(b) for b in new], dtype=float)
+        ws = sorted(float(b[2]) - float(b[0]) for b in old)
+        tw = max(20.0, ws[len(ws) // 2])
+        # 候选位移：小规模全枚举 (old_i, new_j) 对位移（确定性排序）；过大时用位移直方图桶中心
+        cands: set[tuple[float, float]] = set()
+        if len(oc) * len(nc) <= 2500:
+            for i in range(len(oc)):
+                for j in range(len(nc)):
+                    tx, ty = float(nc[j][0] - oc[i][0]), float(nc[j][1] - oc[i][1])
+                    if math.hypot(tx, ty) >= 0.5 * tw:
+                        cands.add((round(tx, 1), round(ty, 1)))
+        else:
+            cell = 0.5 * tw
+            buckets: dict[tuple[int, int], int] = {}
+            for i in range(len(oc)):
+                for j in range(len(nc)):
+                    k = (int(math.floor((nc[j][0] - oc[i][0]) / cell)),
+                         int(math.floor((nc[j][1] - oc[i][1]) / cell)))
+                    buckets[k] = buckets.get(k, 0) + 1
+            for k in sorted(buckets, key=lambda k: (-buckets[k], k[0], k[1]))[:12]:
+                cands.add(((k[0] + 0.5) * cell, (k[1] + 0.5) * cell))
+        need = max(int(self.realign_min_inliers), int(math.ceil(0.5 * min(len(oc), len(nc)))))
+        best = None
+        for tx, ty in sorted(cands):
+            shift = np.array([tx, ty])
+            pairs: list[tuple[int, int, float]] = []
+            for it in range(2):   # 两轮：先按候选位移粗配，再按内点位移中位数精修
+                pred = oc + shift
+                dist = np.hypot(pred[:, None, 0] - nc[None, :, 0], pred[:, None, 1] - nc[None, :, 1])
+                flat = sorted(((float(dist[a, b]), int(a), int(b))
+                               for a in range(len(oc)) for b in range(len(nc))), key=lambda x: x[0])
+                used_o, used_n, pairs = set(), set(), []
+                for d, a, b in flat:
+                    if d > 0.5 * tw:
+                        break
+                    if a in used_o or b in used_n:
+                        continue
+                    used_o.add(a); used_n.add(b)
+                    pairs.append((a, b, d))
+                if it == 0 and pairs:
+                    shift = np.array([
+                        float(np.median([nc[b][0] - oc[a][0] for a, b, _ in pairs])),
+                        float(np.median([nc[b][1] - oc[a][1] for a, b, _ in pairs])),
+                    ])
+            if len(pairs) < need:
+                continue
+            oin = np.array([oc[a] for a, _, _ in pairs])
+            ow, oh = float(np.ptp(oc[:, 0])), float(np.ptp(oc[:, 1]))
+            if ow > 1e-6 and float(np.ptp(oin[:, 0])) < 0.3 * ow:
+                continue
+            if oh > 1e-6 and float(np.ptp(oin[:, 1])) < 0.3 * oh:
+                continue
+            mres = sum(d for _, _, d in pairs) / len(pairs) / tw
+            if mres > 0.2:
+                continue
+            score = (len(pairs), -mres)
+            if best is None or score > (best[0], -best[1]):
+                best = (len(pairs), mres, float(shift[0]), float(shift[1]))
+        if best is None:
+            return None
+        _, _, tx, ty = best
+        return [[1.0, 0.0, tx], [0.0, 1.0, ty], [0.0, 0.0, 1.0]]
+
+    def _try_realign(self, t: float, dets: Sequence[Mapping[str, Any]]) -> bool:
+        """R8-P15：视野刚回来那一帧，给冻结轨迹做一次“预对齐”（只用框中心，不看牌名）。
+        配准（相似变换，失败再用一致性纯平移回退）成功 → 把冻结轨迹框投到当前坐标系，随后立即走
+        常规关联；**无论成功与否都立刻恢复 normal，绝不挂起新轨迹**——S4 实测回来后的牌桌本身
+        已经变了（可重绑上限只有 ~3 条），挂起只会白白吞掉真新出牌、拉低召回。"""
+        old = [b for b in (self._pre_away_boxes or {}).values() if b and len(b) >= 4]
+        new = [d["box"] for d in dets if d.get("box") and len(d["box"]) >= 4]
+        tried = len(old) >= self.realign_min_inliers and len(new) >= self.realign_min_inliers
+        matrix = None
+        fit: dict[str, Any] = {}
+        if tried:
+            try:
+                from .realign_matrix import estimate_realign_matrix
+                res = estimate_realign_matrix(old, new, min_inliers=self.realign_min_inliers)
+                fit = {"n_inliers": res.get("n_inliers"), "inlier_ratio": res.get("inlier_ratio"),
+                       "mean_resid_tiles": res.get("mean_resid_tiles")}
+                matrix = res.get("matrix") if res.get("ok") else None
+            except Exception as exc:   # 配准模块缺失/数值异常：当成“没配上”，走平移回退/常规关联
+                fit = {"error": str(exc)}
+        if matrix is None and self.realign_shift_fallback and len(old) >= 2 and len(new) >= 2:
+            matrix = self._translation_fallback(old, new)
+            if matrix is not None:
+                fit["via"] = "translation_fallback"
+                fit["n_inliers"] = self._count_shift_inliers(old, new, matrix)
+        self.realign_info = {
+            "t": round(float(t), 3), "ok": matrix is not None,
+            "reason": ("ok" if matrix is not None else ("fit_failed" if tried else "too_few_boxes")),
+            "n_old": len(old), "n_new": len(new), **fit,
+        }
+        n_warped = 0
+        if matrix is not None:
+            byid = self._pre_away_boxes or {}
+            for tr in self._tracks.values():
+                ref = byid.get(tr.track_id)
+                if not ref or len(ref) < 4:
+                    continue
+                wb = warp_box(ref, matrix)
+                if wb and len(wb) >= 4:
+                    tr.box = [float(v) for v in wb]
+                    tr.settled = False
+                    tr.settled_box = None
+                    n_warped += 1
+        self.realign_info["n_warped"] = n_warped
+        self.view_state = "normal"
+        self._pre_away_boxes = {}
+        self._away_since = None
+        return matrix is not None
+
+    def _count_shift_inliers(self, old: list[list[float]], new: list[list[float]], matrix) -> int:
+        try:
+            tx, ty = float(matrix[0][2]), float(matrix[1][2])
+        except Exception:
+            return 0
+        used = set()
+        n = 0
+        ws = sorted(float(b[2]) - float(b[0]) for b in old)
+        tw = max(20.0, ws[len(ws) // 2])
+        for b in old:
+            cx, cy = (b[0] + b[2]) / 2 + tx, (b[1] + b[3]) / 2 + ty
+            best = None
+            for j, nb in enumerate(new):
+                if j in used:
+                    continue
+                d = ((nb[0] + nb[2]) / 2 - cx) ** 2 + ((nb[1] + nb[3]) / 2 - cy) ** 2
+                if best is None or d < best[0]:
+                    best = (d, j)
+            if best and best[0] <= (0.5 * tw) ** 2:
+                used.add(best[1])
+                n += 1
+        return n
 
     def _add_fix(self, t: float, track: TileTrack, old: Optional[str], reason: str) -> None:
         self.fixes.append({
@@ -2650,11 +2886,62 @@ class TableMemory:
                     continue
                 dets.append(det)
             dets.sort(key=lambda d: -d["conf"])
+            # R8-P15：眼镜场景守卫——视线离开牌桌（桌面牌与本家手牌都看不到）时**冻结账本**：
+            # 不建轨迹、不累加 misses（不把旧牌老化成 OCCLUDED/_gone）、不改牌名、不推副露，历史条目原样保留。
+            # 回来后先做纯几何重配准（realign_matrix，只用框中心，不看牌名）：配准成功 → 把冻结轨迹位置
+            # 投到当前坐标系后继续正常关联（旧牌绑回原 track_id/seq/first_t，不会重记成新牌）；
+            # 配准未成功期间新框先挂起（pending_association，不进未归属/不出事件），避免“旧位幽灵 + 新位重复”。
+            # 判定只用数量/几何证据，不看牌名，也不按时间戳写死。
+            if self.gaze_guard and self._deal_t is not None:
+                self._rows_peak = max(self._rows_peak, len(dets))
+                hand_n = len(hand_tiles or ())
+                away_now = False
+                if self._rows_peak >= self.away_min_recent_rows and hand_n <= self.away_hand_rows_max:
+                    if len(dets) <= self.away_table_rows_max:
+                        away_now = True
+                    else:
+                        # 视野挪到房间别处时，检测器也会吐一堆假框（S5）：数量判据会失效。
+                        # 改看“冻结/在跟轨迹的原位置在当前画面还能对上多少”，对不上且本家手牌也不见 → 离开。
+                        olds = [tr.box for tr in self._tracks.values()
+                                if tr.live and tr.box and tr.state != TENTATIVE]
+                        if olds:
+                            hit = sum(
+                                1 for ob in olds
+                                if any(tile_distance(nb, ob) <= 0.5 for nb in (d["box"] for d in dets if d.get("box")))
+                            )
+                            if hit / float(len(olds)) < self.away_view_match_min:
+                                away_now = True
+                if away_now:
+                    # 从第一帧候选起就冻结（不建轨迹/不老化/不改名/不推副露）：S5 那种第一帧就是假框的场景，
+                    # 若等满 away_min_frames 再冻结，假框已经建进账本了。away_min_frames 仅决定 view_state 标记。
+                    self._away_run += 1
+                    if self._away_since is None:
+                        self._away_since = float(t)
+                    if self._away_run >= self.away_min_frames:
+                        self.view_state = "away"
+                    self._freeze_ledger_labels()
+                    self._last_t = float(t)   # 看别处不算“回拖/大跳”，时间照常推进，避免误触发整桌 reset
+                    return self._rows_locked()
+                if self._away_run and self.view_state != "away":
+                    self._away_run = 0
+                    self._away_since = None
+                    self.view_state = "normal"
+                self._away_run = 0
+                if self.view_state == "away":
+                    self._pre_away_boxes = {
+                        tr.track_id: list(tr.box) for tr in self._tracks.values() if tr.live and tr.box
+                    }
+                    self._protect_until = float(t) + self.realign_protect_s
+                    self._try_realign(t, dets)   # 内部无论成败都把 view_state 置回 normal
             # 回拖或大跳：画面换了一段，之前的跟踪位置已无意义，整桌重来
             if self._last_t is not None and (
                 t < self._last_t - 0.5 or t - self._last_t > self.reset_gap
             ):
-                self._reset()
+                if self.gaze_guard and self.ledger_keep_on_gap and t > self._last_t:
+                    # 长时间看别处 / 暂停很久后继续同一局：只清“当前可见轨迹”，弃牌账本（含 seq/first_t）保留
+                    self._reset_keep_ledger(t, dets)
+                else:
+                    self._reset()
             self._last_t = t
             self._frames += 1
             self._weight = self.fast_weight if fast else 1.0
@@ -3699,6 +3986,7 @@ class TableMemory:
             self._mark_collision(t, tr, new_box, matched_ids)
 
     def _rows_locked(self) -> list[dict[str, Any]]:
+        self._restore_protected_labels()
         return [
             self._row(tr) for tr in sorted(self._live(), key=lambda tr: tr.seq)
             if tr.state in (ACTIVE, TENTATIVE)
@@ -3719,6 +4007,7 @@ class TableMemory:
         没来得及改判掉的多余条目（证据最弱、非用户确认的）在这里不再显示——HUD 不会出现“5 张西风”。
         """
         with self._lock:
+            self._restore_protected_labels()
             chain = [tr for tr in self._chain() if not tr.hidden and not tr.claimed]
             by_tile: dict[str, list[TileTrack]] = {}
             for tr in chain:

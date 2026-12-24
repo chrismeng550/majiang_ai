@@ -1299,6 +1299,114 @@ def test_ownership_on_after_off_decides_zones_on_reattribute():
 
 
 # ---------------------------------------------------------------------------
+# R8-P15：眼镜场景守卫——视线离开牌桌冻结账本、回来后纯几何重配准再关联
+# ---------------------------------------------------------------------------
+
+def _gaze_rows():
+    return [_det("1万", 100, conf=0.95), _det("2万", 260, conf=0.95), _det("3万", 420, conf=0.95),
+            _det("4万", 580, conf=0.95), _det("5万", 740, conf=0.95), _det("6万", 900, conf=0.95)]
+
+
+def _gaze_setup(**kw):
+    mem = _mem(live_tracking=True, lock_min_hits=1, **kw)
+    rows = _gaze_rows()
+    for k in range(3):
+        _upd(mem, 1.0 + k * 0.5, rows)
+    return mem, rows
+
+
+def test_gaze_away_freezes_ledger_and_stops_aging():
+    """视线离开（桌面牌与手牌都看不到）：账本原样冻结，轨迹不累加 misses、不老化。"""
+    mem, rows = _gaze_setup()
+    hist0 = [(r["track_id"], r["tile"], r["seq"], r["first_t"]) for r in mem.history_rows()]
+    misses0 = {tid: tr.misses for tid, tr in mem._tracks.items()}
+    _upd(mem, 3.0, [], hand_tiles=[])          # 第 1 帧候选离开就冻结，misses 不变
+    misses_after_first = {tid: tr.misses for tid, tr in mem._tracks.items()}
+    assert misses_after_first == misses0, "候选离开的第一帧起就不能再老化旧牌"
+    _upd(mem, 4.0, [], hand_tiles=[])
+    assert mem.view_state == "away"
+    misses0 = {tid: tr.misses for tid, tr in mem._tracks.items()}
+    for k in range(5):
+        _upd(mem, 5.0 + k * 1.0, [], hand_tiles=[])
+    assert mem.view_state == "away"
+    hist1 = [(r["track_id"], r["tile"], r["seq"], r["first_t"]) for r in mem.history_rows()]
+    assert hist1 == hist0, "离开期间账本必须一字不动（含顺序与 first_t）"
+    assert {tid: tr.misses for tid, tr in mem._tracks.items()} == misses0, "冻结后不能再把旧牌老化成 OCCLUDED"
+
+
+def test_gaze_long_away_keeps_ledger_across_time_gap():
+    """离开 40 秒（超过 reset_gap）再回来：账本仍在（C6 实测原行为是整桌清空重记）。"""
+    mem, rows = _gaze_setup()
+    hist0 = {r["track_id"] for r in mem.history_rows()}
+    for k in range(41):
+        _upd(mem, 3.0 + k * 1.0, [], hand_tiles=[])
+    back = _upd(mem, 44.0, rows)
+    hist1 = {r["track_id"] for r in mem.history_rows()}
+    assert hist0 and hist0.issubset(hist1), "长时间看别处后回来，原弃牌账本要保留"
+    assert mem.view_state in ("normal", "realign")
+
+
+def test_gaze_return_shifted_view_realigns_without_duplicate_entries():
+    """回来后视角平移 0.25 屏宽：重配准把旧轨迹投到新坐标系并绑回原 track_id，不产生第二套条目。"""
+    mem, rows = _gaze_setup()
+    ids0 = {r["track_id"] for r in mem.history_rows()}
+    for k in range(3):
+        _upd(mem, 3.0 + k * 1.0, [], hand_tiles=[])
+    shifted = [_det(r["tile"], r["box"][0] + 300, r["box"][1] + 60, conf=0.95) for r in rows]
+    _upd(mem, 6.0, shifted)
+    hist1 = mem.history_rows()
+    assert {r["track_id"] for r in hist1} == ids0, "旧牌必须绑回原 track_id，不能另建一套"
+    assert len(hist1) == len(ids0), "回来后未归属条数不应翻倍"
+    assert mem.realign_info.get("ok") is True
+
+
+def test_gaze_realign_failure_does_not_block_new_ledger_entries():
+    """配准失败（回来后牌桌本身已变）也立刻恢复正常关联：不挂起新框、不吞真新出牌。"""
+    mem = _mem(live_tracking=True, lock_min_hits=1, realign_min_inliers=4, away_min_recent_rows=3)
+    rows = [_det("1万", 100, conf=0.95), _det("2万", 260, conf=0.95), _det("3万", 420, conf=0.95)]
+    for k in range(3):
+        _upd(mem, 1.0 + k * 0.5, rows)
+    for k in range(3):
+        _upd(mem, 3.0 + k * 1.0, [], hand_tiles=[])
+    assert mem.view_state == "away"
+    shifted = [_det(t, x + 320, 360, conf=0.95) for t, x in (("7万", 100), ("8万", 260), ("9万", 420))]
+    _upd(mem, 6.0, shifted)
+    assert mem.view_state == "normal"
+    assert mem.realign_info.get("ok") is False
+    assert not [tr for tr in mem._tracks.values() if tr.pending_association], "不得挂起新框"
+
+
+def test_gaze_away_with_fake_boxes_still_freezes():
+    """S5 型：离开段检测器出一堆随机假框，只要本家手牌消失且旧位置对不上 → 照样冻结不被污染。"""
+    mem, rows = _gaze_setup()
+    hist0 = [(r["track_id"], r["tile"], r["seq"]) for r in mem.history_rows()]
+    fakes = [_det("白板", 1500 + (k % 3) * 150, 60 + (k // 3) * 220, conf=0.4) for k in range(7)]
+    for k in range(5):
+        _upd(mem, 3.0 + k * 0.5, fakes, hand_tiles=[])
+    assert mem.view_state == "away"
+    hist1 = [(r["track_id"], r["tile"], r["seq"]) for r in mem.history_rows()]
+    assert hist1 == hist0, "假框不能污染冻结账本、不能新建账本条目"
+
+
+def test_backward_seek_still_resets_ledger():
+    """用户主动往回拖进度条仍是完整 reset（语义不变，不与“视线离开”混为一谈）。"""
+    mem, rows = _gaze_setup()
+    assert mem.history_rows()
+    _upd(mem, 0.4, rows)          # t 比 last_t 小 >0.5s → 显式回退
+    assert mem.history_rows() == []
+
+
+def test_gaze_guard_off_keeps_previous_behaviour():
+    """关掉守卫（gaze_guard=False）时行为与改造前一致：离开帧照常老化轨迹。"""
+    mem, rows = _gaze_setup(gaze_guard=False)
+    misses0 = {tid: tr.misses for tid, tr in mem._tracks.items()}
+    for k in range(4):
+        _upd(mem, 3.0 + k * 1.0, [], hand_tiles=[])
+    assert mem.view_state == "normal"
+    assert any(tr.misses > misses0.get(tr.track_id, 0) for tr in mem._tracks.values())
+
+
+# ---------------------------------------------------------------------------
 # R8-P11B（阶段 B）：_revive_gone 旧牌复活放宽（被推走后重现 + 复合证据 + 一对一 + 歧义待确认）
 # ---------------------------------------------------------------------------
 
