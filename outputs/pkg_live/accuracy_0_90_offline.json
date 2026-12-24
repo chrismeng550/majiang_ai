@@ -1,0 +1,736 @@
+{
+  "cache": "cache_dyn_0_90_s3_20261224.pkl",
+  "n_frames": 301,
+  "t_range": [
+    0.0,
+    89.9999999999995
+  ],
+  "gt_first_ms": 52181,
+  "params": "row_box=current, refresh_moved=True, strong_refresh=True, quality_weighting=True, recheck=budget:4, tentative_min=0.30, ownership=False",
+  "caliber_A_v3_overall": {
+    "all_correct_rate": 0.8352,
+    "recall": 0.8791,
+    "top1": 0.95,
+    "correct": 228,
+    "matched": 240,
+    "gt_total": 273,
+    "missed": 33,
+    "fp_rows": 296,
+    "wrong_top": [
+      [
+        "北风->1条",
+        2
+      ],
+      [
+        "9万->北风",
+        2
+      ],
+      [
+        "南风->白板",
+        2
+      ],
+      [
+        "北风->1筒",
+        1
+      ],
+      [
+        "1条->白板",
+        1
+      ],
+      [
+        "北风->发财",
+        1
+      ],
+      [
+        "红中->北风",
+        1
+      ],
+      [
+        "9万->红中",
+        1
+      ]
+    ],
+    "miss_top": [
+      [
+        "白板",
+        7
+      ],
+      [
+        "北风",
+        6
+      ],
+      [
+        "西风",
+        5
+      ],
+      [
+        "发财",
+        3
+      ],
+      [
+        "2万",
+        2
+      ],
+      [
+        "8万",
+        2
+      ],
+      [
+        "4万",
+        1
+      ],
+      [
+        "7万",
+        1
+      ]
+    ]
+  },
+  "caliber_A_v4_overall": {
+    "all_correct_rate": 0.8607,
+    "recall": 0.8955,
+    "top1": 0.9611,
+    "correct": 346,
+    "matched": 360,
+    "gt_total": 402,
+    "missed": 42,
+    "fp_rows": 321,
+    "wrong_top": [
+      [
+        "9万->北风",
+        4
+      ],
+      [
+        "北风->1条",
+        2
+      ],
+      [
+        "南风->白板",
+        2
+      ],
+      [
+        "北风->1筒",
+        1
+      ],
+      [
+        "1条->白板",
+        1
+      ],
+      [
+        "北风->发财",
+        1
+      ],
+      [
+        "红中->北风",
+        1
+      ],
+      [
+        "9万->红中",
+        1
+      ]
+    ],
+    "miss_top": [
+      [
+        "北风",
+        9
+      ],
+      [
+        "白板",
+        8
+      ],
+      [
+        "西风",
+        5
+      ],
+      [
+        "发财",
+        5
+      ],
+      [
+        "2万",
+        2
+      ],
+      [
+        "8万",
+        2
+      ],
+      [
+        "1条",
+        2
+      ],
+      [
+        "9万",
+        2
+      ]
+    ]
+  },
+  "caliber_A_v3_buckets": {
+    "40-50": {
+      "all_correct_rate": 0.0,
+      "recall": 0.0,
+      "top1": 0.0,
+      "correct": 0,
+      "matched": 0,
+      "gt_total": 0,
+      "missed": 0,
+      "fp_rows": 0,
+      "wrong_top": [],
+      "miss_top": []
+    },
+    "50-60": {
+      "all_correct_rate": 0.5625,
+      "recall": 0.5625,
+      "top1": 1.0,
+      "correct": 9,
+      "matched": 9,
+      "gt_total": 16,
+      "missed": 7,
+      "fp_rows": 30,
+      "wrong_top": [],
+      "miss_top": [
+        [
+          "2万",
+          2
+        ],
+        [
+          "8万",
+          2
+        ],
+        [
+          "西风",
+          1
+        ],
+        [
+          "4万",
+          1
+        ],
+        [
+          "7万",
+          1
+        ]
+      ]
+    },
+    "60-70": {
+      "all_correct_rate": 0.8769,
+      "recall": 0.9077,
+      "top1": 0.9661,
+      "correct": 57,
+      "matched": 59,
+      "gt_total": 65,
+      "missed": 6,
+      "fp_rows": 94,
+      "wrong_top": [
+        [
+          "北风->1筒",
+          1
+        ],
+        [
+          "1条->白板",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "北风",
+          4
+        ],
+        [
+          "发财",
+          2
+        ]
+      ]
+    },
+    "70-80": {
+      "all_correct_rate": 0.8539,
+      "recall": 0.9438,
+      "top1": 0.9048,
+      "correct": 76,
+      "matched": 84,
+      "gt_total": 89,
+      "missed": 5,
+      "fp_rows": 110,
+      "wrong_top": [
+        [
+          "北风->1条",
+          2
+        ],
+        [
+          "9万->北风",
+          2
+        ],
+        [
+          "北风->发财",
+          1
+        ],
+        [
+          "红中->北风",
+          1
+        ],
+        [
+          "9万->红中",
+          1
+        ],
+        [
+          "8条->西风",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "西风",
+          3
+        ],
+        [
+          "白板",
+          2
+        ]
+      ]
+    },
+    "80-90": {
+      "all_correct_rate": 0.8381,
+      "recall": 0.8571,
+      "top1": 0.9778,
+      "correct": 88,
+      "matched": 90,
+      "gt_total": 105,
+      "missed": 15,
+      "fp_rows": 65,
+      "wrong_top": [
+        [
+          "南风->白板",
+          2
+        ]
+      ],
+      "miss_top": [
+        [
+          "白板",
+          5
+        ],
+        [
+          "北风",
+          2
+        ],
+        [
+          "8条",
+          1
+        ],
+        [
+          "发财",
+          1
+        ],
+        [
+          "3筒",
+          1
+        ],
+        [
+          "1条",
+          1
+        ],
+        [
+          "红中",
+          1
+        ],
+        [
+          "9万",
+          1
+        ]
+      ]
+    }
+  },
+  "caliber_A_v4_buckets": {
+    "40-50": {
+      "all_correct_rate": 0.0,
+      "recall": 0.0,
+      "top1": 0.0,
+      "correct": 0,
+      "matched": 0,
+      "gt_total": 0,
+      "missed": 0,
+      "fp_rows": 0,
+      "wrong_top": [],
+      "miss_top": []
+    },
+    "50-60": {
+      "all_correct_rate": 0.5625,
+      "recall": 0.5625,
+      "top1": 1.0,
+      "correct": 9,
+      "matched": 9,
+      "gt_total": 16,
+      "missed": 7,
+      "fp_rows": 30,
+      "wrong_top": [],
+      "miss_top": [
+        [
+          "2万",
+          2
+        ],
+        [
+          "8万",
+          2
+        ],
+        [
+          "西风",
+          1
+        ],
+        [
+          "4万",
+          1
+        ],
+        [
+          "7万",
+          1
+        ]
+      ]
+    },
+    "60-70": {
+      "all_correct_rate": 0.8526,
+      "recall": 0.8737,
+      "top1": 0.9759,
+      "correct": 81,
+      "matched": 83,
+      "gt_total": 95,
+      "missed": 12,
+      "fp_rows": 99,
+      "wrong_top": [
+        [
+          "北风->1筒",
+          1
+        ],
+        [
+          "1条->白板",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "北风",
+          7
+        ],
+        [
+          "发财",
+          4
+        ],
+        [
+          "1条",
+          1
+        ]
+      ]
+    },
+    "70-80": {
+      "all_correct_rate": 0.8832,
+      "recall": 0.9562,
+      "top1": 0.9237,
+      "correct": 121,
+      "matched": 131,
+      "gt_total": 137,
+      "missed": 6,
+      "fp_rows": 123,
+      "wrong_top": [
+        [
+          "9万->北风",
+          4
+        ],
+        [
+          "北风->1条",
+          2
+        ],
+        [
+          "北风->发财",
+          1
+        ],
+        [
+          "红中->北风",
+          1
+        ],
+        [
+          "9万->红中",
+          1
+        ],
+        [
+          "8条->西风",
+          1
+        ]
+      ],
+      "miss_top": [
+        [
+          "西风",
+          3
+        ],
+        [
+          "白板",
+          2
+        ],
+        [
+          "9万",
+          1
+        ]
+      ]
+    },
+    "80-90": {
+      "all_correct_rate": 0.8782,
+      "recall": 0.891,
+      "top1": 0.9856,
+      "correct": 137,
+      "matched": 139,
+      "gt_total": 156,
+      "missed": 17,
+      "fp_rows": 72,
+      "wrong_top": [
+        [
+          "南风->白板",
+          2
+        ]
+      ],
+      "miss_top": [
+        [
+          "白板",
+          6
+        ],
+        [
+          "9筒",
+          2
+        ],
+        [
+          "北风",
+          2
+        ],
+        [
+          "8条",
+          1
+        ],
+        [
+          "发财",
+          1
+        ],
+        [
+          "3筒",
+          1
+        ],
+        [
+          "1条",
+          1
+        ],
+        [
+          "红中",
+          1
+        ]
+      ]
+    }
+  },
+  "ledger_v3": {
+    "gt_frames": 61,
+    "precision_pos": 0.4049,
+    "recall_pos": 0.6081,
+    "top1_pos": 0.9222,
+    "precision_name_only": 0.4659,
+    "recall_name_only": 0.6996,
+    "hits": 166,
+    "pred_total": 410,
+    "gt_total": 273,
+    "matched": 180,
+    "dup_same_tile_pos_pairs": 0,
+    "over4_frame_count": 0,
+    "per_bucket": {
+      "50": {
+        "precision_pos": 0.2941,
+        "recall_pos": 0.3571,
+        "hits": 5,
+        "pred": 17,
+        "gt": 14
+      },
+      "60": {
+        "precision_pos": 0.3846,
+        "recall_pos": 0.6154,
+        "hits": 40,
+        "pred": 104,
+        "gt": 65
+      },
+      "70": {
+        "precision_pos": 0.358,
+        "recall_pos": 0.7079,
+        "hits": 63,
+        "pred": 176,
+        "gt": 89
+      },
+      "80": {
+        "precision_pos": 0.49,
+        "recall_pos": 0.5385,
+        "hits": 49,
+        "pred": 100,
+        "gt": 91
+      },
+      "90": {
+        "precision_pos": 0.6923,
+        "recall_pos": 0.6429,
+        "hits": 9,
+        "pred": 13,
+        "gt": 14
+      }
+    }
+  },
+  "ledger_v4": {
+    "gt_frames": 76,
+    "precision_pos": 0.4865,
+    "recall_pos": 0.6294,
+    "top1_pos": 0.9336,
+    "precision_name_only": 0.5385,
+    "recall_name_only": 0.6965,
+    "hits": 253,
+    "pred_total": 520,
+    "gt_total": 402,
+    "matched": 271,
+    "dup_same_tile_pos_pairs": 0,
+    "over4_frame_count": 0,
+    "per_bucket": {
+      "50": {
+        "precision_pos": 0.2941,
+        "recall_pos": 0.3571,
+        "hits": 5,
+        "pred": 17,
+        "gt": 14
+      },
+      "60": {
+        "precision_pos": 0.472,
+        "recall_pos": 0.6211,
+        "hits": 59,
+        "pred": 125,
+        "gt": 95
+      },
+      "70": {
+        "precision_pos": 0.4405,
+        "recall_pos": 0.7299,
+        "hits": 100,
+        "pred": 227,
+        "gt": 137
+      },
+      "80": {
+        "precision_pos": 0.5797,
+        "recall_pos": 0.5634,
+        "hits": 80,
+        "pred": 138,
+        "gt": 142
+      },
+      "90": {
+        "precision_pos": 0.6923,
+        "recall_pos": 0.6429,
+        "hits": 9,
+        "pred": 13,
+        "gt": 14
+      }
+    }
+  },
+  "objective_no_gt": {
+    "jump_relabel_count": 8,
+    "jump_relabels": [
+      {
+        "t": 15.0,
+        "tid": 2,
+        "from": "9筒",
+        "to": "1筒",
+        "jump_tiles": 1.46,
+        "src": "reid"
+      },
+      {
+        "t": 73.5,
+        "tid": 76,
+        "from": "北风",
+        "to": "8万",
+        "jump_tiles": 1.36,
+        "src": "reid"
+      },
+      {
+        "t": 74.7,
+        "tid": 76,
+        "from": "8万",
+        "to": "北风",
+        "jump_tiles": 1.24,
+        "src": "strong_refresh"
+      },
+      {
+        "t": 75.9,
+        "tid": 73,
+        "from": "西风",
+        "to": "白板",
+        "jump_tiles": 2.24,
+        "src": "strong_refresh"
+      },
+      {
+        "t": 76.8,
+        "tid": 100,
+        "from": "白板",
+        "to": "2条",
+        "jump_tiles": 2.44,
+        "src": "rule"
+      },
+      {
+        "t": 78.3,
+        "tid": 52,
+        "from": "西风",
+        "to": "8条",
+        "jump_tiles": 1.42,
+        "src": "reid"
+      },
+      {
+        "t": 78.3,
+        "tid": 118,
+        "from": "9万",
+        "to": "西风",
+        "jump_tiles": 1.05,
+        "src": "reid"
+      },
+      {
+        "t": 87.3,
+        "tid": 118,
+        "from": "西风",
+        "to": "3筒",
+        "jump_tiles": 2.05,
+        "src": "strong_refresh"
+      }
+    ],
+    "pending_stuck": {
+      "lt2s": 10,
+      "still_pending_at_end": 20
+    }
+  },
+  "ledger_count_curve": {
+    "0.0": [
+      0,
+      0,
+      0
+    ],
+    "15.0": [
+      0,
+      0,
+      0
+    ],
+    "30.0": [
+      0,
+      0,
+      0
+    ],
+    "45.0": [
+      0,
+      1,
+      1
+    ],
+    "60.0": [
+      3,
+      6,
+      3
+    ],
+    "75.0": [
+      9,
+      15,
+      6
+    ],
+    "90.0": [
+      13,
+      24,
+      11
+    ]
+  },
+  "coverage_note": {
+    "gt_earliest_s": 52.181,
+    "no_gt_interval": "0 - 52.2s 无人工真值"
+  }
+}
