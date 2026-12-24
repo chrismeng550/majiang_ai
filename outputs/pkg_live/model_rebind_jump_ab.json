@@ -1,0 +1,112 @@
+{
+  "dense_40_100": {
+    "guard_off": {
+      "caliber_a": {
+        "gt_total": 351,
+        "correct": 269,
+        "all_correct_rate": 0.7664,
+        "recall": 0.8746,
+        "top1": 0.8762
+      },
+      "history_raw": {
+        "rec": 0.8561,
+        "prec": 0.4243,
+        "hit": 339,
+        "gt": 396,
+        "pred": 799
+      },
+      "history_clean_stale8": {
+        "rec": 0.8561,
+        "prec": 0.6469,
+        "hit": 339,
+        "pred": 524
+      },
+      "delay_med": -0.1,
+      "jump_blocked": {},
+      "reid_label_changes_total": 2
+    },
+    "guard_on": {
+      "caliber_a": {
+        "gt_total": 351,
+        "correct": 267,
+        "all_correct_rate": 0.7607,
+        "recall": 0.8746,
+        "top1": 0.8697
+      },
+      "history_raw": {
+        "rec": 0.8485,
+        "prec": 0.4205,
+        "hit": 336,
+        "gt": 396,
+        "pred": 799
+      },
+      "history_clean_stale8": {
+        "rec": 0.8485,
+        "prec": 0.6412,
+        "hit": 336,
+        "pred": 524
+      },
+      "delay_med": -0.1,
+      "jump_blocked": {
+        "reid_jump_guard": 6,
+        "strong_jump_guard": 5
+      },
+      "reid_label_changes_total": 1
+    }
+  },
+  "sparse_40_100": {
+    "guard_off": {
+      "caliber_a": {
+        "gt_total": 351,
+        "correct": 233,
+        "all_correct_rate": 0.6638,
+        "recall": 0.7778,
+        "top1": 0.8535
+      },
+      "history_raw": {
+        "rec": 0.649,
+        "prec": 0.3555,
+        "hit": 257,
+        "gt": 396,
+        "pred": 723
+      },
+      "history_clean_stale8": {
+        "rec": 0.6566,
+        "prec": 0.5,
+        "hit": 260,
+        "pred": 520
+      },
+      "delay_med": 0.263,
+      "jump_blocked": {},
+      "reid_label_changes_total": 1
+    },
+    "guard_on": {
+      "caliber_a": {
+        "gt_total": 351,
+        "correct": 227,
+        "all_correct_rate": 0.6467,
+        "recall": 0.7778,
+        "top1": 0.8315
+      },
+      "history_raw": {
+        "rec": 0.601,
+        "prec": 0.341,
+        "hit": 238,
+        "gt": 396,
+        "pred": 698
+      },
+      "history_clean_stale8": {
+        "rec": 0.6086,
+        "prec": 0.481,
+        "hit": 241,
+        "pred": 501
+      },
+      "delay_med": 0.298,
+      "jump_blocked": {
+        "reid_jump_guard": 5,
+        "strong_jump_guard": 2
+      },
+      "reid_label_changes_total": 2
+    }
+  }
+}

@@ -1,0 +1,1697 @@
+{
+ "pre": {
+  "tag": "pre",
+  "by_ordinal": {
+   "1": {
+    "n": 11,
+    "entered": 6,
+    "never_entered": 5,
+    "never_entered_rate": 0.4545,
+    "delay_p50": 4.217,
+    "delay_p90": 6.597,
+    "delay_max": 14.214
+   },
+   "2": {
+    "n": 8,
+    "entered": 4,
+    "never_entered": 4,
+    "never_entered_rate": 0.5,
+    "delay_p50": 5.375,
+    "delay_p90": 5.534,
+    "delay_max": 13.98
+   },
+   "3": {
+    "n": 6,
+    "entered": 3,
+    "never_entered": 3,
+    "never_entered_rate": 0.5,
+    "delay_p50": 4.944,
+    "delay_p90": 4.944,
+    "delay_max": 11.719
+   },
+   "4+": {
+    "n": 4,
+    "entered": 3,
+    "never_entered": 1,
+    "never_entered_rate": 0.25,
+    "delay_p50": 4.484,
+    "delay_p90": 4.484,
+    "delay_max": 7.558
+   }
+  },
+  "west_events": [
+   {
+    "tile": "西风",
+    "ordinal": 1,
+    "t_available": 55.403,
+    "cx": 979.0,
+    "cy": 436.0,
+    "t_ledger": 62.0,
+    "delay": 6.597,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 2,
+    "t_available": 56.466,
+    "cx": 985.0,
+    "cy": 369.0,
+    "t_ledger": 62.0,
+    "delay": 5.534,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 3,
+    "t_available": 60.0,
+    "cx": 975.0,
+    "cy": 368.0,
+    "t_ledger": 62.0,
+    "delay": 2.0,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 4,
+    "t_available": 60.0,
+    "cx": 981.0,
+    "cy": 437.0,
+    "t_ledger": 62.0,
+    "delay": 2.0,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 5,
+    "t_available": 60.984,
+    "cx": 1019.0,
+    "cy": 382.0,
+    "t_ledger": 62.0,
+    "delay": 1.016,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 6,
+    "t_available": 69.768,
+    "cx": 1053.0,
+    "cy": 412.0,
+    "t_ledger": 69.537,
+    "delay": 0.0,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 7,
+    "t_available": 70.996,
+    "cx": 1187.0,
+    "cy": 426.0,
+    "t_ledger": 72.258,
+    "delay": 1.262,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 8,
+    "t_available": 72.0,
+    "cx": 1261.0,
+    "cy": 424.0,
+    "t_ledger": 72.258,
+    "delay": 0.258,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 9,
+    "t_available": 76.0,
+    "cx": 1207.0,
+    "cy": 395.0,
+    "t_ledger": 76.167,
+    "delay": 0.167,
+    "never_entered": false
+   }
+  ],
+  "all": [
+   {
+    "tile": "西风",
+    "ordinal": 1,
+    "t_available": 55.403,
+    "cx": 979.0,
+    "cy": 436.0,
+    "t_ledger": 62.0,
+    "delay": 6.597,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 2,
+    "t_available": 56.466,
+    "cx": 985.0,
+    "cy": 369.0,
+    "t_ledger": 62.0,
+    "delay": 5.534,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 3,
+    "t_available": 60.0,
+    "cx": 975.0,
+    "cy": 368.0,
+    "t_ledger": 62.0,
+    "delay": 2.0,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 4,
+    "t_available": 60.0,
+    "cx": 981.0,
+    "cy": 437.0,
+    "t_ledger": 62.0,
+    "delay": 2.0,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 1,
+    "t_available": 60.75,
+    "cx": 840.0,
+    "cy": 333.0,
+    "t_ledger": 74.964,
+    "delay": 14.214,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 5,
+    "t_available": 60.984,
+    "cx": 1019.0,
+    "cy": 382.0,
+    "t_ledger": 62.0,
+    "delay": 1.016,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 2,
+    "t_available": 60.984,
+    "cx": 920.0,
+    "cy": 383.0,
+    "t_ledger": 74.964,
+    "delay": 13.98,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 3,
+    "t_available": 63.245,
+    "cx": 885.0,
+    "cy": 314.0,
+    "t_ledger": 74.964,
+    "delay": 11.719,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 1,
+    "t_available": 66.814,
+    "cx": 1277.0,
+    "cy": 363.0,
+    "t_ledger": 72.258,
+    "delay": 5.444,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 2,
+    "t_available": 67.041,
+    "cx": 1144.0,
+    "cy": 344.0,
+    "t_ledger": 72.258,
+    "delay": 5.217,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 3,
+    "t_available": 67.314,
+    "cx": 1042.0,
+    "cy": 306.0,
+    "t_ledger": 72.258,
+    "delay": 4.944,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 4,
+    "t_available": 67.406,
+    "cx": 968.0,
+    "cy": 354.0,
+    "t_ledger": 74.964,
+    "delay": 7.558,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 4,
+    "t_available": 67.774,
+    "cx": 1064.0,
+    "cy": 353.0,
+    "t_ledger": 72.258,
+    "delay": 4.484,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 5,
+    "t_available": 69.268,
+    "cx": 1016.0,
+    "cy": 346.0,
+    "t_ledger": 72.258,
+    "delay": 2.99,
+    "never_entered": false
+   },
+   {
+    "tile": "1条",
+    "ordinal": 1,
+    "t_available": 69.268,
+    "cx": 1128.0,
+    "cy": 357.0,
+    "t_ledger": 72.258,
+    "delay": 2.99,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 5,
+    "t_available": 69.268,
+    "cx": 890.0,
+    "cy": 417.0,
+    "t_ledger": 74.964,
+    "delay": 5.696,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 6,
+    "t_available": 69.768,
+    "cx": 1053.0,
+    "cy": 412.0,
+    "t_ledger": 69.537,
+    "delay": 0.0,
+    "never_entered": false
+   },
+   {
+    "tile": "9万",
+    "ordinal": 1,
+    "t_available": 70.843,
+    "cx": 797.0,
+    "cy": 348.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "西风",
+    "ordinal": 7,
+    "t_available": 70.996,
+    "cx": 1187.0,
+    "cy": 426.0,
+    "t_ledger": 72.258,
+    "delay": 1.262,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 6,
+    "t_available": 71.643,
+    "cx": 969.0,
+    "cy": 385.0,
+    "t_ledger": 74.964,
+    "delay": 3.321,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 8,
+    "t_available": 72.0,
+    "cx": 1261.0,
+    "cy": 424.0,
+    "t_ledger": 72.258,
+    "delay": 0.258,
+    "never_entered": false
+   },
+   {
+    "tile": "红中",
+    "ordinal": 1,
+    "t_available": 74.159,
+    "cx": 922.0,
+    "cy": 372.0,
+    "t_ledger": 76.167,
+    "delay": 2.008,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 7,
+    "t_available": 74.326,
+    "cx": 1073.0,
+    "cy": 409.0,
+    "t_ledger": 74.964,
+    "delay": 0.638,
+    "never_entered": false
+   },
+   {
+    "tile": "9万",
+    "ordinal": 2,
+    "t_available": 74.758,
+    "cx": 869.0,
+    "cy": 385.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "红中",
+    "ordinal": 2,
+    "t_available": 74.96,
+    "cx": 983.0,
+    "cy": 379.0,
+    "t_ledger": 76.167,
+    "delay": 1.207,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 8,
+    "t_available": 74.96,
+    "cx": 965.0,
+    "cy": 438.0,
+    "t_ledger": 74.964,
+    "delay": 0.004,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 1,
+    "t_available": 75.811,
+    "cx": 1340.0,
+    "cy": 479.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "白板",
+    "ordinal": 2,
+    "t_available": 76.0,
+    "cx": 1248.0,
+    "cy": 444.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "西风",
+    "ordinal": 9,
+    "t_available": 76.0,
+    "cx": 1207.0,
+    "cy": 395.0,
+    "t_ledger": 76.167,
+    "delay": 0.167,
+    "never_entered": false
+   },
+   {
+    "tile": "8条",
+    "ordinal": 1,
+    "t_available": 77.8,
+    "cx": 937.0,
+    "cy": 328.0,
+    "t_ledger": 79.776,
+    "delay": 1.976,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 6,
+    "t_available": 77.8,
+    "cx": 1064.0,
+    "cy": 356.0,
+    "t_ledger": 78.574,
+    "delay": 0.774,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 3,
+    "t_available": 79.1,
+    "cx": 418.0,
+    "cy": 299.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "白板",
+    "ordinal": 4,
+    "t_available": 79.1,
+    "cx": 472.0,
+    "cy": 347.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "白板",
+    "ordinal": 5,
+    "t_available": 79.1,
+    "cx": 413.0,
+    "cy": 387.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "白板",
+    "ordinal": 6,
+    "t_available": 82.358,
+    "cx": 1324.0,
+    "cy": 500.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "9筒",
+    "ordinal": 1,
+    "t_available": 82.902,
+    "cx": 1169.0,
+    "cy": 428.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "8条",
+    "ordinal": 2,
+    "t_available": 86.08,
+    "cx": 894.0,
+    "cy": 309.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 1,
+    "t_available": 86.08,
+    "cx": 1154.0,
+    "cy": 349.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 2,
+    "t_available": 87.247,
+    "cx": 890.0,
+    "cy": 348.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "发财",
+    "ordinal": 7,
+    "t_available": 88.337,
+    "cx": 1132.0,
+    "cy": 328.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "8条",
+    "ordinal": 3,
+    "t_available": 88.337,
+    "cx": 1033.0,
+    "cy": 349.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 3,
+    "t_available": 88.337,
+    "cx": 1229.0,
+    "cy": 359.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "南风",
+    "ordinal": 1,
+    "t_available": 89.761,
+    "cx": 770.0,
+    "cy": 351.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   }
+  ]
+ },
+ "post": {
+  "tag": "post",
+  "by_ordinal": {
+   "1": {
+    "n": 11,
+    "entered": 7,
+    "never_entered": 4,
+    "never_entered_rate": 0.3636,
+    "delay_p50": 5.417,
+    "delay_p90": 6.597,
+    "delay_max": 8.169
+   },
+   "2": {
+    "n": 8,
+    "entered": 5,
+    "never_entered": 3,
+    "never_entered_rate": 0.375,
+    "delay_p50": 5.251,
+    "delay_p90": 5.534,
+    "delay_max": 7.935
+   },
+   "3": {
+    "n": 6,
+    "entered": 4,
+    "never_entered": 2,
+    "never_entered_rate": 0.3333,
+    "delay_p50": 3.534,
+    "delay_p90": 4.917,
+    "delay_max": 5.674
+   },
+   "4+": {
+    "n": 4,
+    "entered": 4,
+    "never_entered": 0,
+    "never_entered_rate": 0.0,
+    "delay_p50": 2.075,
+    "delay_p90": 2.151,
+    "delay_max": 4.457
+   }
+  },
+  "west_events": [
+   {
+    "tile": "西风",
+    "ordinal": 1,
+    "t_available": 55.403,
+    "cx": 979.0,
+    "cy": 436.0,
+    "t_ledger": 62.0,
+    "delay": 6.597,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 2,
+    "t_available": 56.466,
+    "cx": 985.0,
+    "cy": 369.0,
+    "t_ledger": 62.0,
+    "delay": 5.534,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 3,
+    "t_available": 60.0,
+    "cx": 975.0,
+    "cy": 368.0,
+    "t_ledger": 62.0,
+    "delay": 2.0,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 4,
+    "t_available": 60.0,
+    "cx": 981.0,
+    "cy": 437.0,
+    "t_ledger": 62.0,
+    "delay": 2.0,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 5,
+    "t_available": 60.984,
+    "cx": 1019.0,
+    "cy": 382.0,
+    "t_ledger": 62.0,
+    "delay": 1.016,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 6,
+    "t_available": 69.768,
+    "cx": 1053.0,
+    "cy": 412.0,
+    "t_ledger": 70.427,
+    "delay": 0.659,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 7,
+    "t_available": 70.996,
+    "cx": 1187.0,
+    "cy": 426.0,
+    "t_ledger": 71.028,
+    "delay": 0.032,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 8,
+    "t_available": 72.0,
+    "cx": 1261.0,
+    "cy": 424.0,
+    "t_ledger": 72.231,
+    "delay": 0.231,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 9,
+    "t_available": 76.0,
+    "cx": 1207.0,
+    "cy": 395.0,
+    "t_ledger": 76.442,
+    "delay": 0.442,
+    "never_entered": false
+   }
+  ],
+  "all": [
+   {
+    "tile": "西风",
+    "ordinal": 1,
+    "t_available": 55.403,
+    "cx": 979.0,
+    "cy": 436.0,
+    "t_ledger": 62.0,
+    "delay": 6.597,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 2,
+    "t_available": 56.466,
+    "cx": 985.0,
+    "cy": 369.0,
+    "t_ledger": 62.0,
+    "delay": 5.534,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 3,
+    "t_available": 60.0,
+    "cx": 975.0,
+    "cy": 368.0,
+    "t_ledger": 62.0,
+    "delay": 2.0,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 4,
+    "t_available": 60.0,
+    "cx": 981.0,
+    "cy": 437.0,
+    "t_ledger": 62.0,
+    "delay": 2.0,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 1,
+    "t_available": 60.75,
+    "cx": 840.0,
+    "cy": 333.0,
+    "t_ledger": 68.919,
+    "delay": 8.169,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 5,
+    "t_available": 60.984,
+    "cx": 1019.0,
+    "cy": 382.0,
+    "t_ledger": 62.0,
+    "delay": 1.016,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 2,
+    "t_available": 60.984,
+    "cx": 920.0,
+    "cy": 383.0,
+    "t_ledger": 68.919,
+    "delay": 7.935,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 3,
+    "t_available": 63.245,
+    "cx": 885.0,
+    "cy": 314.0,
+    "t_ledger": 68.919,
+    "delay": 5.674,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 1,
+    "t_available": 66.814,
+    "cx": 1277.0,
+    "cy": 363.0,
+    "t_ledger": 72.231,
+    "delay": 5.417,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 2,
+    "t_available": 67.041,
+    "cx": 1144.0,
+    "cy": 344.0,
+    "t_ledger": 72.231,
+    "delay": 5.19,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 3,
+    "t_available": 67.314,
+    "cx": 1042.0,
+    "cy": 306.0,
+    "t_ledger": 72.231,
+    "delay": 4.917,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 4,
+    "t_available": 67.406,
+    "cx": 968.0,
+    "cy": 354.0,
+    "t_ledger": 68.919,
+    "delay": 1.513,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 4,
+    "t_available": 67.774,
+    "cx": 1064.0,
+    "cy": 353.0,
+    "t_ledger": 72.231,
+    "delay": 4.457,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 5,
+    "t_available": 69.268,
+    "cx": 1016.0,
+    "cy": 346.0,
+    "t_ledger": 72.231,
+    "delay": 2.963,
+    "never_entered": false
+   },
+   {
+    "tile": "1条",
+    "ordinal": 1,
+    "t_available": 69.268,
+    "cx": 1128.0,
+    "cy": 357.0,
+    "t_ledger": 71.028,
+    "delay": 1.76,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 5,
+    "t_available": 69.268,
+    "cx": 890.0,
+    "cy": 417.0,
+    "t_ledger": 73.133,
+    "delay": 3.865,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 6,
+    "t_available": 69.768,
+    "cx": 1053.0,
+    "cy": 412.0,
+    "t_ledger": 70.427,
+    "delay": 0.659,
+    "never_entered": false
+   },
+   {
+    "tile": "9万",
+    "ordinal": 1,
+    "t_available": 70.843,
+    "cx": 797.0,
+    "cy": 348.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "西风",
+    "ordinal": 7,
+    "t_available": 70.996,
+    "cx": 1187.0,
+    "cy": 426.0,
+    "t_ledger": 71.028,
+    "delay": 0.032,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 6,
+    "t_available": 71.643,
+    "cx": 969.0,
+    "cy": 385.0,
+    "t_ledger": 73.133,
+    "delay": 1.49,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 8,
+    "t_available": 72.0,
+    "cx": 1261.0,
+    "cy": 424.0,
+    "t_ledger": 72.231,
+    "delay": 0.231,
+    "never_entered": false
+   },
+   {
+    "tile": "红中",
+    "ordinal": 1,
+    "t_available": 74.159,
+    "cx": 922.0,
+    "cy": 372.0,
+    "t_ledger": 76.442,
+    "delay": 2.283,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 7,
+    "t_available": 74.326,
+    "cx": 1073.0,
+    "cy": 409.0,
+    "t_ledger": 75.539,
+    "delay": 1.213,
+    "never_entered": false
+   },
+   {
+    "tile": "9万",
+    "ordinal": 2,
+    "t_available": 74.758,
+    "cx": 869.0,
+    "cy": 385.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "红中",
+    "ordinal": 2,
+    "t_available": 74.96,
+    "cx": 983.0,
+    "cy": 379.0,
+    "t_ledger": 76.442,
+    "delay": 1.482,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 8,
+    "t_available": 74.96,
+    "cx": 965.0,
+    "cy": 438.0,
+    "t_ledger": 75.539,
+    "delay": 0.579,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 1,
+    "t_available": 75.811,
+    "cx": 1340.0,
+    "cy": 479.0,
+    "t_ledger": 81.251,
+    "delay": 5.44,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 2,
+    "t_available": 76.0,
+    "cx": 1248.0,
+    "cy": 444.0,
+    "t_ledger": 81.251,
+    "delay": 5.251,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 9,
+    "t_available": 76.0,
+    "cx": 1207.0,
+    "cy": 395.0,
+    "t_ledger": 76.442,
+    "delay": 0.442,
+    "never_entered": false
+   },
+   {
+    "tile": "8条",
+    "ordinal": 1,
+    "t_available": 77.8,
+    "cx": 937.0,
+    "cy": 328.0,
+    "t_ledger": 79.748,
+    "delay": 1.948,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 6,
+    "t_available": 77.8,
+    "cx": 1064.0,
+    "cy": 356.0,
+    "t_ledger": 77.945,
+    "delay": 0.145,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 3,
+    "t_available": 79.1,
+    "cx": 418.0,
+    "cy": 299.0,
+    "t_ledger": 81.251,
+    "delay": 2.151,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 4,
+    "t_available": 79.1,
+    "cx": 472.0,
+    "cy": 347.0,
+    "t_ledger": 81.251,
+    "delay": 2.151,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 5,
+    "t_available": 79.1,
+    "cx": 413.0,
+    "cy": 387.0,
+    "t_ledger": 81.251,
+    "delay": 2.151,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 6,
+    "t_available": 82.358,
+    "cx": 1324.0,
+    "cy": 500.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "9筒",
+    "ordinal": 1,
+    "t_available": 82.902,
+    "cx": 1169.0,
+    "cy": 428.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "8条",
+    "ordinal": 2,
+    "t_available": 86.08,
+    "cx": 894.0,
+    "cy": 309.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 1,
+    "t_available": 86.08,
+    "cx": 1154.0,
+    "cy": 349.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 2,
+    "t_available": 87.247,
+    "cx": 890.0,
+    "cy": 348.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "发财",
+    "ordinal": 7,
+    "t_available": 88.337,
+    "cx": 1132.0,
+    "cy": 328.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "8条",
+    "ordinal": 3,
+    "t_available": 88.337,
+    "cx": 1033.0,
+    "cy": 349.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 3,
+    "t_available": 88.337,
+    "cx": 1229.0,
+    "cy": 359.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "南风",
+    "ordinal": 1,
+    "t_available": 89.761,
+    "cx": 770.0,
+    "cy": 351.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   }
+  ]
+ },
+ "gaptrue": {
+  "tag": "gaptrue",
+  "by_ordinal": {
+   "1": {
+    "n": 11,
+    "entered": 8,
+    "never_entered": 3,
+    "never_entered_rate": 0.2727,
+    "delay_p50": 1.272,
+    "delay_p90": 7.498,
+    "delay_max": 7.698
+   },
+   "2": {
+    "n": 8,
+    "entered": 6,
+    "never_entered": 2,
+    "never_entered_rate": 0.25,
+    "delay_p50": 2.378,
+    "delay_p90": 4.624,
+    "delay_max": 6.435
+   },
+   "3": {
+    "n": 6,
+    "entered": 3,
+    "never_entered": 3,
+    "never_entered_rate": 0.5,
+    "delay_p50": 2.363,
+    "delay_p90": 2.363,
+    "delay_max": 2.901
+   },
+   "4+": {
+    "n": 4,
+    "entered": 3,
+    "never_entered": 1,
+    "never_entered_rate": 0.25,
+    "delay_p50": 0.608,
+    "delay_p90": 0.608,
+    "delay_max": 2.901
+   }
+  },
+  "west_events": [
+   {
+    "tile": "西风",
+    "ordinal": 1,
+    "t_available": 55.403,
+    "cx": 979.0,
+    "cy": 436.0,
+    "t_ledger": 62.901,
+    "delay": 7.498,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 2,
+    "t_available": 56.466,
+    "cx": 985.0,
+    "cy": 369.0,
+    "t_ledger": 62.901,
+    "delay": 6.435,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 3,
+    "t_available": 60.0,
+    "cx": 975.0,
+    "cy": 368.0,
+    "t_ledger": 62.901,
+    "delay": 2.901,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 4,
+    "t_available": 60.0,
+    "cx": 981.0,
+    "cy": 437.0,
+    "t_ledger": 62.901,
+    "delay": 2.901,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 5,
+    "t_available": 60.984,
+    "cx": 1019.0,
+    "cy": 382.0,
+    "t_ledger": 62.901,
+    "delay": 1.917,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 6,
+    "t_available": 69.768,
+    "cx": 1053.0,
+    "cy": 412.0,
+    "t_ledger": 69.82,
+    "delay": 0.052,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 7,
+    "t_available": 70.996,
+    "cx": 1187.0,
+    "cy": 426.0,
+    "t_ledger": 71.023,
+    "delay": 0.027,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 8,
+    "t_available": 72.0,
+    "cx": 1261.0,
+    "cy": 424.0,
+    "t_ledger": 71.925,
+    "delay": 0.0,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 9,
+    "t_available": 76.0,
+    "cx": 1207.0,
+    "cy": 395.0,
+    "t_ledger": 76.136,
+    "delay": 0.136,
+    "never_entered": false
+   }
+  ],
+  "all": [
+   {
+    "tile": "西风",
+    "ordinal": 1,
+    "t_available": 55.403,
+    "cx": 979.0,
+    "cy": 436.0,
+    "t_ledger": 62.901,
+    "delay": 7.498,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 2,
+    "t_available": 56.466,
+    "cx": 985.0,
+    "cy": 369.0,
+    "t_ledger": 62.901,
+    "delay": 6.435,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 3,
+    "t_available": 60.0,
+    "cx": 975.0,
+    "cy": 368.0,
+    "t_ledger": 62.901,
+    "delay": 2.901,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 4,
+    "t_available": 60.0,
+    "cx": 981.0,
+    "cy": 437.0,
+    "t_ledger": 62.901,
+    "delay": 2.901,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 1,
+    "t_available": 60.75,
+    "cx": 840.0,
+    "cy": 333.0,
+    "t_ledger": 65.608,
+    "delay": 4.858,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 5,
+    "t_available": 60.984,
+    "cx": 1019.0,
+    "cy": 382.0,
+    "t_ledger": 62.901,
+    "delay": 1.917,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 2,
+    "t_available": 60.984,
+    "cx": 920.0,
+    "cy": 383.0,
+    "t_ledger": 65.608,
+    "delay": 4.624,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 3,
+    "t_available": 63.245,
+    "cx": 885.0,
+    "cy": 314.0,
+    "t_ledger": 65.608,
+    "delay": 2.363,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 1,
+    "t_available": 66.814,
+    "cx": 1277.0,
+    "cy": 363.0,
+    "t_ledger": 68.014,
+    "delay": 1.2,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 2,
+    "t_available": 67.041,
+    "cx": 1144.0,
+    "cy": 344.0,
+    "t_ledger": 68.014,
+    "delay": 0.973,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 3,
+    "t_available": 67.314,
+    "cx": 1042.0,
+    "cy": 306.0,
+    "t_ledger": 68.014,
+    "delay": 0.7,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 4,
+    "t_available": 67.406,
+    "cx": 968.0,
+    "cy": 354.0,
+    "t_ledger": 68.014,
+    "delay": 0.608,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 4,
+    "t_available": 67.774,
+    "cx": 1064.0,
+    "cy": 353.0,
+    "t_ledger": 68.014,
+    "delay": 0.24,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 5,
+    "t_available": 69.268,
+    "cx": 1016.0,
+    "cy": 346.0,
+    "t_ledger": 79.143,
+    "delay": 9.875,
+    "never_entered": false
+   },
+   {
+    "tile": "1条",
+    "ordinal": 1,
+    "t_available": 69.268,
+    "cx": 1128.0,
+    "cy": 357.0,
+    "t_ledger": 70.121,
+    "delay": 0.853,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 5,
+    "t_available": 69.268,
+    "cx": 890.0,
+    "cy": 417.0,
+    "t_ledger": 69.82,
+    "delay": 0.552,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 6,
+    "t_available": 69.768,
+    "cx": 1053.0,
+    "cy": 412.0,
+    "t_ledger": 69.82,
+    "delay": 0.052,
+    "never_entered": false
+   },
+   {
+    "tile": "9万",
+    "ordinal": 1,
+    "t_available": 70.843,
+    "cx": 797.0,
+    "cy": 348.0,
+    "t_ledger": 78.541,
+    "delay": 7.698,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 7,
+    "t_available": 70.996,
+    "cx": 1187.0,
+    "cy": 426.0,
+    "t_ledger": 71.023,
+    "delay": 0.027,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 6,
+    "t_available": 71.643,
+    "cx": 969.0,
+    "cy": 385.0,
+    "t_ledger": 71.925,
+    "delay": 0.282,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 8,
+    "t_available": 72.0,
+    "cx": 1261.0,
+    "cy": 424.0,
+    "t_ledger": 71.925,
+    "delay": 0.0,
+    "never_entered": false
+   },
+   {
+    "tile": "红中",
+    "ordinal": 1,
+    "t_available": 74.159,
+    "cx": 922.0,
+    "cy": 372.0,
+    "t_ledger": 75.235,
+    "delay": 1.076,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 7,
+    "t_available": 74.326,
+    "cx": 1073.0,
+    "cy": 409.0,
+    "t_ledger": 75.235,
+    "delay": 0.909,
+    "never_entered": false
+   },
+   {
+    "tile": "9万",
+    "ordinal": 2,
+    "t_available": 74.758,
+    "cx": 869.0,
+    "cy": 385.0,
+    "t_ledger": 78.541,
+    "delay": 3.783,
+    "never_entered": false
+   },
+   {
+    "tile": "红中",
+    "ordinal": 2,
+    "t_available": 74.96,
+    "cx": 983.0,
+    "cy": 379.0,
+    "t_ledger": 75.235,
+    "delay": 0.275,
+    "never_entered": false
+   },
+   {
+    "tile": "北风",
+    "ordinal": 8,
+    "t_available": 74.96,
+    "cx": 965.0,
+    "cy": 438.0,
+    "t_ledger": 75.235,
+    "delay": 0.275,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 1,
+    "t_available": 75.811,
+    "cx": 1340.0,
+    "cy": 479.0,
+    "t_ledger": 76.136,
+    "delay": 0.325,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 2,
+    "t_available": 76.0,
+    "cx": 1248.0,
+    "cy": 444.0,
+    "t_ledger": 76.136,
+    "delay": 0.136,
+    "never_entered": false
+   },
+   {
+    "tile": "西风",
+    "ordinal": 9,
+    "t_available": 76.0,
+    "cx": 1207.0,
+    "cy": 395.0,
+    "t_ledger": 76.136,
+    "delay": 0.136,
+    "never_entered": false
+   },
+   {
+    "tile": "8条",
+    "ordinal": 1,
+    "t_available": 77.8,
+    "cx": 937.0,
+    "cy": 328.0,
+    "t_ledger": 79.143,
+    "delay": 1.343,
+    "never_entered": false
+   },
+   {
+    "tile": "发财",
+    "ordinal": 6,
+    "t_available": 77.8,
+    "cx": 1064.0,
+    "cy": 356.0,
+    "t_ledger": 79.143,
+    "delay": 1.343,
+    "never_entered": false
+   },
+   {
+    "tile": "白板",
+    "ordinal": 3,
+    "t_available": 79.1,
+    "cx": 418.0,
+    "cy": 299.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "白板",
+    "ordinal": 4,
+    "t_available": 79.1,
+    "cx": 472.0,
+    "cy": 347.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "白板",
+    "ordinal": 5,
+    "t_available": 79.1,
+    "cx": 413.0,
+    "cy": 387.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "白板",
+    "ordinal": 6,
+    "t_available": 82.358,
+    "cx": 1324.0,
+    "cy": 500.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "9筒",
+    "ordinal": 1,
+    "t_available": 82.902,
+    "cx": 1169.0,
+    "cy": 428.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "8条",
+    "ordinal": 2,
+    "t_available": 86.08,
+    "cx": 894.0,
+    "cy": 309.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 1,
+    "t_available": 86.08,
+    "cx": 1154.0,
+    "cy": 349.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 2,
+    "t_available": 87.247,
+    "cx": 890.0,
+    "cy": 348.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "发财",
+    "ordinal": 7,
+    "t_available": 88.337,
+    "cx": 1132.0,
+    "cy": 328.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "8条",
+    "ordinal": 3,
+    "t_available": 88.337,
+    "cx": 1033.0,
+    "cy": 349.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "3筒",
+    "ordinal": 3,
+    "t_available": 88.337,
+    "cx": 1229.0,
+    "cy": 359.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   },
+   {
+    "tile": "南风",
+    "ordinal": 1,
+    "t_available": 89.761,
+    "cx": 770.0,
+    "cy": 351.0,
+    "t_ledger": null,
+    "delay": null,
+    "never_entered": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "variants": {
+  "pre": {
+   "env": {
+    "MAHJONG_HAND_ORDER_STABLE": "0",
+    "MAHJONG_FAST_TABLE_MODE": "default",
+    "MAHJONG_FAST_ROI_GAP": "999",
+    "MAHJONG_KEYFRAME_GATE": "1",
+    "MAHJONG_CHASE_LAG": null
+   },
+   "n_snaps": 17,
+   "n_events": 226,
+   "n_fast": 7,
+   "t_range": [
+    62.0,
+    81.883
+   ],
+   "label_changes": 8,
+   "create_tracks": 32
+  },
+  "post": {
+   "env": {
+    "MAHJONG_HAND_ORDER_STABLE": "1",
+    "MAHJONG_FAST_TABLE_MODE": "wide_once",
+    "MAHJONG_FAST_ROI_GAP": "0.8",
+    "MAHJONG_KEYFRAME_GATE": "1",
+    "MAHJONG_CHASE_LAG": null
+   },
+   "n_snaps": 20,
+   "n_events": 290,
+   "n_fast": 5,
+   "t_range": [
+    62.0,
+    82.154
+   ],
+   "label_changes": 12,
+   "create_tracks": 45
+  },
+  "gaptrue": {
+   "env": {
+    "MAHJONG_HAND_ORDER_STABLE": "1",
+    "MAHJONG_FAST_TABLE_MODE": "wide_once",
+    "MAHJONG_FAST_ROI_GAP": "0.8",
+    "MAHJONG_KEYFRAME_GATE": "1",
+    "MAHJONG_CHASE_LAG": null
+   },
+   "n_snaps": 27,
+   "n_events": 331,
+   "n_fast": 2,
+   "t_range": [
+    62.901,
+    82.15
+   ],
+   "label_changes": 18,
+   "create_tracks": 43
+  }
+ },
+ "gt_full_frames": 36,
+ "gt_all_frames": 77,
+ "creation_validity": {
+  "pre": {
+   "n_create": 32,
+   "n_named_at_create": 3,
+   "gt_match": 2,
+   "gt_other_tile": 1,
+   "no_gt_at_pos": 10,
+   "no_gt_frame": 0,
+   "named_validated_rate": 0.6667
+  },
+  "post": {
+   "n_create": 45,
+   "n_named_at_create": 2,
+   "gt_match": 1,
+   "gt_other_tile": 1,
+   "no_gt_at_pos": 18,
+   "no_gt_frame": 0,
+   "named_validated_rate": 0.5
+  },
+  "gaptrue": {
+   "n_create": 43,
+   "n_named_at_create": 2,
+   "gt_match": 1,
+   "gt_other_tile": 1,
+   "no_gt_at_pos": 22,
+   "no_gt_frame": 0,
+   "named_validated_rate": 0.5
+  }
+ },
+ "common_frame_precision": {
+  "n_common_gt_frames": 22,
+  "variants": {
+   "pre": {
+    "correct": 94,
+    "pred_total": 103,
+    "gt_total": 187,
+    "precision": 0.9126,
+    "recall": 0.5027
+   },
+   "post": {
+    "correct": 104,
+    "pred_total": 131,
+    "gt_total": 187,
+    "precision": 0.7939,
+    "recall": 0.5561
+   },
+   "gaptrue": {
+    "correct": 117,
+    "pred_total": 156,
+    "gt_total": 187,
+    "precision": 0.75,
+    "recall": 0.6257
+   }
+  }
+ }
+}

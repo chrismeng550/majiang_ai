@@ -1,0 +1,1595 @@
+{
+ "pre": {
+  "n_create": 32,
+  "n_named_at_create": 3,
+  "gt_match": 2,
+  "gt_other_tile": 1,
+  "no_gt_at_pos": 10,
+  "no_gt_frame": 0,
+  "cases": [
+   {
+    "t": 62.0,
+    "tid": 1,
+    "tile": "西风",
+    "pos": [
+     923,
+     387
+    ],
+    "gt": "北风",
+    "gt_t": 61.884,
+    "dist": 1.0,
+    "verdict": "WRONG_NAME"
+   },
+   {
+    "t": 62.0,
+    "tid": 2,
+    "tile": "",
+    "pos": [
+     1033,
+     382
+    ],
+    "gt": "西风",
+    "gt_t": 61.884,
+    "dist": 0.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 62.0,
+    "tid": 3,
+    "tile": "西风",
+    "pos": [
+     976,
+     437
+    ],
+    "gt": "西风",
+    "gt_t": 61.884,
+    "dist": 1.1,
+    "verdict": "MATCH"
+   },
+   {
+    "t": 62.6,
+    "tid": 4,
+    "tile": "",
+    "pos": [
+     898,
+     431
+    ],
+    "gt": "",
+    "gt_t": 62.833,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 66.814,
+    "tid": 5,
+    "tile": "",
+    "pos": [
+     1267,
+     372
+    ],
+    "gt": "发财",
+    "gt_t": 66.814,
+    "dist": 13.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 66.814,
+    "tid": 6,
+    "tile": "",
+    "pos": [
+     881,
+     324
+    ],
+    "gt": "",
+    "gt_t": 66.814,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 66.814,
+    "tid": 7,
+    "tile": "",
+    "pos": [
+     852,
+     388
+    ],
+    "gt": "",
+    "gt_t": 66.814,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 67.721,
+    "tid": 8,
+    "tile": "",
+    "pos": [
+     1060,
+     354
+    ],
+    "gt": "发财",
+    "gt_t": 67.774,
+    "dist": 4.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 67.721,
+    "tid": 9,
+    "tile": "",
+    "pos": [
+     959,
+     359
+    ],
+    "gt": "北风",
+    "gt_t": 67.774,
+    "dist": 8.0,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 69.537,
+    "tid": 10,
+    "tile": "",
+    "pos": [
+     1011,
+     360
+    ],
+    "gt": "发财",
+    "gt_t": 69.467,
+    "dist": 23.7,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 69.537,
+    "tid": 11,
+    "tile": "",
+    "pos": [
+     889,
+     418
+    ],
+    "gt": "",
+    "gt_t": 69.467,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 69.537,
+    "tid": 12,
+    "tile": "",
+    "pos": [
+     1120,
+     381
+    ],
+    "gt": "1条",
+    "gt_t": 69.467,
+    "dist": 19.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 70.449,
+    "tid": 13,
+    "tile": "",
+    "pos": [
+     994,
+     412
+    ],
+    "gt": "西风",
+    "gt_t": 70.3,
+    "dist": 35.6,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 70.449,
+    "tid": 14,
+    "tile": "",
+    "pos": [
+     1049,
+     430
+    ],
+    "gt": "西风",
+    "gt_t": 70.3,
+    "dist": 32.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 72.258,
+    "tid": 15,
+    "tile": "",
+    "pos": [
+     966,
+     386
+    ],
+    "gt": "北风",
+    "gt_t": 72.163,
+    "dist": 0.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 72.86,
+    "tid": 16,
+    "tile": "",
+    "pos": [
+     1858,
+     215
+    ],
+    "gt": "",
+    "gt_t": 72.887,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 74.363,
+    "tid": 17,
+    "tile": "",
+    "pos": [
+     924,
+     391
+    ],
+    "gt": "红中",
+    "gt_t": 74.326,
+    "dist": 0.8,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 74.964,
+    "tid": 18,
+    "tile": "",
+    "pos": [
+     886,
+     379
+    ],
+    "gt": "9万",
+    "gt_t": 74.96,
+    "dist": 0.8,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 74.964,
+    "tid": 19,
+    "tile": "",
+    "pos": [
+     1679,
+     372
+    ],
+    "gt": "",
+    "gt_t": 74.96,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 74.964,
+    "tid": 20,
+    "tile": "",
+    "pos": [
+     1859,
+     230
+    ],
+    "gt": "",
+    "gt_t": 74.96,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 74.964,
+    "tid": 21,
+    "tile": "",
+    "pos": [
+     884,
+     351
+    ],
+    "gt": "9万",
+    "gt_t": 74.96,
+    "dist": 29.2,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 76.167,
+    "tid": 22,
+    "tile": "",
+    "pos": [
+     1201,
+     402
+    ],
+    "gt": "西风",
+    "gt_t": 76.187,
+    "dist": 10.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 76.769,
+    "tid": 23,
+    "tile": "",
+    "pos": [
+     882,
+     350
+    ],
+    "gt": "",
+    "gt_t": 77.3,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 76.769,
+    "tid": 24,
+    "tile": "",
+    "pos": [
+     239,
+     375
+    ],
+    "gt": "",
+    "gt_t": 77.3,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 74.363,
+    "tid": 25,
+    "tile": "北风",
+    "pos": [
+     1093,
+     398
+    ],
+    "gt": "北风",
+    "gt_t": 74.326,
+    "dist": 22.3,
+    "verdict": "MATCH"
+   },
+   {
+    "t": 78.574,
+    "tid": 26,
+    "tile": "",
+    "pos": [
+     884,
+     396
+    ],
+    "gt": "",
+    "gt_t": 79.0,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 78.574,
+    "tid": 27,
+    "tile": "",
+    "pos": [
+     934,
+     331
+    ],
+    "gt": "8条",
+    "gt_t": 79.0,
+    "dist": 10.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.776,
+    "tid": 28,
+    "tile": "",
+    "pos": [
+     413,
+     387
+    ],
+    "gt": "白板",
+    "gt_t": 79.612,
+    "dist": 0.2,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.776,
+    "tid": 29,
+    "tile": "",
+    "pos": [
+     471,
+     342
+    ],
+    "gt": "白板",
+    "gt_t": 79.612,
+    "dist": 4.6,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.776,
+    "tid": 30,
+    "tile": "",
+    "pos": [
+     449,
+     299
+    ],
+    "gt": "白板",
+    "gt_t": 79.612,
+    "dist": 32.2,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 81.281,
+    "tid": 31,
+    "tile": "",
+    "pos": [
+     886,
+     386
+    ],
+    "gt": "9万",
+    "gt_t": 81.553,
+    "dist": 4.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 81.883,
+    "tid": 32,
+    "tile": "",
+    "pos": [
+     417,
+     389
+    ],
+    "gt": "白板",
+    "gt_t": 81.553,
+    "dist": 32.0,
+    "verdict": "UNNAMED_AT_CREATE"
+   }
+  ],
+  "named_validated_rate": 0.6667
+ },
+ "post": {
+  "n_create": 45,
+  "n_named_at_create": 2,
+  "gt_match": 1,
+  "gt_other_tile": 1,
+  "no_gt_at_pos": 18,
+  "no_gt_frame": 0,
+  "cases": [
+   {
+    "t": 62.0,
+    "tid": 1,
+    "tile": "西风",
+    "pos": [
+     923,
+     387
+    ],
+    "gt": "北风",
+    "gt_t": 61.884,
+    "dist": 1.0,
+    "verdict": "WRONG_NAME"
+   },
+   {
+    "t": 62.0,
+    "tid": 2,
+    "tile": "",
+    "pos": [
+     1033,
+     382
+    ],
+    "gt": "西风",
+    "gt_t": 61.884,
+    "dist": 0.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 62.0,
+    "tid": 3,
+    "tile": "西风",
+    "pos": [
+     976,
+     437
+    ],
+    "gt": "西风",
+    "gt_t": 61.884,
+    "dist": 1.1,
+    "verdict": "MATCH"
+   },
+   {
+    "t": 62.6,
+    "tid": 4,
+    "tile": "",
+    "pos": [
+     898,
+     431
+    ],
+    "gt": "",
+    "gt_t": 62.833,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 65.909,
+    "tid": 5,
+    "tile": "",
+    "pos": [
+     881,
+     305
+    ],
+    "gt": "北风",
+    "gt_t": 66.182,
+    "dist": 1.2,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 65.909,
+    "tid": 6,
+    "tile": "",
+    "pos": [
+     1030,
+     420
+    ],
+    "gt": "西风",
+    "gt_t": 66.182,
+    "dist": 38.6,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 65.909,
+    "tid": 7,
+    "tile": "",
+    "pos": [
+     883,
+     335
+    ],
+    "gt": "北风",
+    "gt_t": 66.182,
+    "dist": 29.0,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 68.014,
+    "tid": 8,
+    "tile": "",
+    "pos": [
+     959,
+     359
+    ],
+    "gt": "北风",
+    "gt_t": 68.0,
+    "dist": 4.7,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 68.014,
+    "tid": 9,
+    "tile": "",
+    "pos": [
+     842,
+     389
+    ],
+    "gt": "",
+    "gt_t": 68.0,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 68.919,
+    "tid": 10,
+    "tile": "",
+    "pos": [
+     1357,
+     254
+    ],
+    "gt": "",
+    "gt_t": 68.578,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 70.427,
+    "tid": 11,
+    "tile": "",
+    "pos": [
+     888,
+     417
+    ],
+    "gt": "北风",
+    "gt_t": 70.3,
+    "dist": 4.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 70.427,
+    "tid": 12,
+    "tile": "",
+    "pos": [
+     994,
+     413
+    ],
+    "gt": "西风",
+    "gt_t": 70.3,
+    "dist": 35.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 71.028,
+    "tid": 13,
+    "tile": "",
+    "pos": [
+     882,
+     421
+    ],
+    "gt": "",
+    "gt_t": 70.996,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 71.028,
+    "tid": 14,
+    "tile": "",
+    "pos": [
+     860,
+     387
+    ],
+    "gt": "",
+    "gt_t": 70.996,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 71.028,
+    "tid": 15,
+    "tile": "",
+    "pos": [
+     972,
+     393
+    ],
+    "gt": "",
+    "gt_t": 70.996,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 71.028,
+    "tid": 16,
+    "tile": "",
+    "pos": [
+     1182,
+     420
+    ],
+    "gt": "西风",
+    "gt_t": 70.996,
+    "dist": 8.2,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 72.231,
+    "tid": 17,
+    "tile": "",
+    "pos": [
+     880,
+     423
+    ],
+    "gt": "北风",
+    "gt_t": 72.163,
+    "dist": 0.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 72.231,
+    "tid": 18,
+    "tile": "",
+    "pos": [
+     1254,
+     430
+    ],
+    "gt": "西风",
+    "gt_t": 72.163,
+    "dist": 1.3,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 72.231,
+    "tid": 19,
+    "tile": "",
+    "pos": [
+     1015,
+     418
+    ],
+    "gt": "",
+    "gt_t": 72.163,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 73.133,
+    "tid": 20,
+    "tile": "",
+    "pos": [
+     880,
+     421
+    ],
+    "gt": "北风",
+    "gt_t": 72.887,
+    "dist": 1.8,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 73.734,
+    "tid": 21,
+    "tile": "",
+    "pos": [
+     874,
+     415
+    ],
+    "gt": "",
+    "gt_t": 74.159,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 73.734,
+    "tid": 22,
+    "tile": "",
+    "pos": [
+     884,
+     375
+    ],
+    "gt": "红中",
+    "gt_t": 74.159,
+    "dist": 37.9,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 73.734,
+    "tid": 23,
+    "tile": "",
+    "pos": [
+     1292,
+     434
+    ],
+    "gt": "",
+    "gt_t": 74.159,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 75.539,
+    "tid": 24,
+    "tile": "",
+    "pos": [
+     882,
+     351
+    ],
+    "gt": "9万",
+    "gt_t": 75.46,
+    "dist": 32.3,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 75.539,
+    "tid": 25,
+    "tile": "",
+    "pos": [
+     994,
+     454
+    ],
+    "gt": "西风",
+    "gt_t": 75.46,
+    "dist": 0.9,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 75.539,
+    "tid": 26,
+    "tile": "",
+    "pos": [
+     461,
+     668
+    ],
+    "gt": "",
+    "gt_t": 75.46,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 75.539,
+    "tid": 27,
+    "tile": "",
+    "pos": [
+     590,
+     671
+    ],
+    "gt": "",
+    "gt_t": 75.46,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 76.442,
+    "tid": 28,
+    "tile": "",
+    "pos": [
+     1201,
+     401
+    ],
+    "gt": "西风",
+    "gt_t": 76.187,
+    "dist": 9.3,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 77.344,
+    "tid": 29,
+    "tile": "",
+    "pos": [
+     884,
+     351
+    ],
+    "gt": "",
+    "gt_t": 77.3,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 77.945,
+    "tid": 30,
+    "tile": "",
+    "pos": [
+     885,
+     396
+    ],
+    "gt": "9万",
+    "gt_t": 77.8,
+    "dist": 15.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.147,
+    "tid": 31,
+    "tile": "",
+    "pos": [
+     414,
+     365
+    ],
+    "gt": "白板",
+    "gt_t": 79.134,
+    "dist": 8.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.147,
+    "tid": 32,
+    "tile": "",
+    "pos": [
+     467,
+     327
+    ],
+    "gt": "白板",
+    "gt_t": 79.134,
+    "dist": 7.9,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.147,
+    "tid": 33,
+    "tile": "",
+    "pos": [
+     420,
+     299
+    ],
+    "gt": "白板",
+    "gt_t": 79.134,
+    "dist": 2.3,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.147,
+    "tid": 34,
+    "tile": "",
+    "pos": [
+     482,
+     362
+    ],
+    "gt": "白板",
+    "gt_t": 79.134,
+    "dist": 31.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.147,
+    "tid": 35,
+    "tile": "",
+    "pos": [
+     936,
+     331
+    ],
+    "gt": "8条",
+    "gt_t": 79.134,
+    "dist": 9.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.147,
+    "tid": 36,
+    "tile": "",
+    "pos": [
+     994,
+     454
+    ],
+    "gt": "西风",
+    "gt_t": 79.134,
+    "dist": 8.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.147,
+    "tid": 37,
+    "tile": "",
+    "pos": [
+     460,
+     668
+    ],
+    "gt": "",
+    "gt_t": 79.134,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 79.147,
+    "tid": 38,
+    "tile": "",
+    "pos": [
+     589,
+     671
+    ],
+    "gt": "",
+    "gt_t": 79.134,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 79.147,
+    "tid": 39,
+    "tile": "",
+    "pos": [
+     338,
+     666
+    ],
+    "gt": "",
+    "gt_t": 79.134,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 80.349,
+    "tid": 40,
+    "tile": "",
+    "pos": [
+     468,
+     348
+    ],
+    "gt": "白板",
+    "gt_t": 80.572,
+    "dist": 15.6,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 81.251,
+    "tid": 41,
+    "tile": "",
+    "pos": [
+     886,
+     386
+    ],
+    "gt": "9万",
+    "gt_t": 81.553,
+    "dist": 4.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 82.154,
+    "tid": 42,
+    "tile": "",
+    "pos": [
+     1594,
+     432
+    ],
+    "gt": "",
+    "gt_t": 82.358,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 82.154,
+    "tid": 43,
+    "tile": "",
+    "pos": [
+     994,
+     455
+    ],
+    "gt": "西风",
+    "gt_t": 82.358,
+    "dist": 0.8,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 82.756,
+    "tid": 44,
+    "tile": "",
+    "pos": [
+     856,
+     380
+    ],
+    "gt": "",
+    "gt_t": 82.662,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 82.756,
+    "tid": 45,
+    "tile": "",
+    "pos": [
+     1168,
+     429
+    ],
+    "gt": "",
+    "gt_t": 82.662,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   }
+  ],
+  "named_validated_rate": 0.5
+ },
+ "gaptrue": {
+  "n_create": 43,
+  "n_named_at_create": 2,
+  "gt_match": 1,
+  "gt_other_tile": 1,
+  "no_gt_at_pos": 22,
+  "no_gt_frame": 0,
+  "cases": [
+   {
+    "t": 62.901,
+    "tid": 1,
+    "tile": "",
+    "pos": [
+     1033,
+     382
+    ],
+    "gt": "西风",
+    "gt_t": 62.833,
+    "dist": 0.2,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 62.901,
+    "tid": 2,
+    "tile": "西风",
+    "pos": [
+     924,
+     386
+    ],
+    "gt": "北风",
+    "gt_t": 62.833,
+    "dist": 0.3,
+    "verdict": "WRONG_NAME"
+   },
+   {
+    "t": 62.901,
+    "tid": 3,
+    "tile": "西风",
+    "pos": [
+     976,
+     438
+    ],
+    "gt": "西风",
+    "gt_t": 62.833,
+    "dist": 0.7,
+    "verdict": "MATCH"
+   },
+   {
+    "t": 62.901,
+    "tid": 4,
+    "tile": "",
+    "pos": [
+     898,
+     432
+    ],
+    "gt": "",
+    "gt_t": 62.833,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 64.405,
+    "tid": 5,
+    "tile": "",
+    "pos": [
+     881,
+     305
+    ],
+    "gt": "北风",
+    "gt_t": 64.146,
+    "dist": 1.2,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 64.405,
+    "tid": 6,
+    "tile": "",
+    "pos": [
+     969,
+     235
+    ],
+    "gt": "",
+    "gt_t": 64.146,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 64.405,
+    "tid": 7,
+    "tile": "",
+    "pos": [
+     1028,
+     420
+    ],
+    "gt": "西风",
+    "gt_t": 64.146,
+    "dist": 38.9,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 65.608,
+    "tid": 8,
+    "tile": "",
+    "pos": [
+     1790,
+     360
+    ],
+    "gt": "",
+    "gt_t": 65.258,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 67.112,
+    "tid": 9,
+    "tile": "",
+    "pos": [
+     1093,
+     332
+    ],
+    "gt": "",
+    "gt_t": 67.041,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 68.014,
+    "tid": 10,
+    "tile": "",
+    "pos": [
+     891,
+     416
+    ],
+    "gt": "北风",
+    "gt_t": 68.0,
+    "dist": 0.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 69.82,
+    "tid": 11,
+    "tile": "",
+    "pos": [
+     888,
+     416
+    ],
+    "gt": "北风",
+    "gt_t": 69.768,
+    "dist": 0.3,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 69.82,
+    "tid": 12,
+    "tile": "",
+    "pos": [
+     994,
+     414
+    ],
+    "gt": "西风",
+    "gt_t": 69.768,
+    "dist": 33.4,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 70.121,
+    "tid": 13,
+    "tile": "",
+    "pos": [
+     1046,
+     425
+    ],
+    "gt": "西风",
+    "gt_t": 70.3,
+    "dist": 28.9,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 71.023,
+    "tid": 14,
+    "tile": "",
+    "pos": [
+     882,
+     421
+    ],
+    "gt": "",
+    "gt_t": 70.996,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 71.023,
+    "tid": 15,
+    "tile": "",
+    "pos": [
+     860,
+     387
+    ],
+    "gt": "",
+    "gt_t": 70.996,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 71.023,
+    "tid": 16,
+    "tile": "",
+    "pos": [
+     972,
+     393
+    ],
+    "gt": "",
+    "gt_t": 70.996,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 71.925,
+    "tid": 17,
+    "tile": "",
+    "pos": [
+     882,
+     406
+    ],
+    "gt": "",
+    "gt_t": 72.0,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 71.925,
+    "tid": 18,
+    "tile": "",
+    "pos": [
+     825,
+     358
+    ],
+    "gt": "",
+    "gt_t": 72.0,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 72.526,
+    "tid": 19,
+    "tile": "",
+    "pos": [
+     859,
+     386
+    ],
+    "gt": "北风",
+    "gt_t": 72.887,
+    "dist": 43.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 72.526,
+    "tid": 20,
+    "tile": "",
+    "pos": [
+     880,
+     422
+    ],
+    "gt": "北风",
+    "gt_t": 72.887,
+    "dist": 1.0,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 72.526,
+    "tid": 21,
+    "tile": "",
+    "pos": [
+     1014,
+     418
+    ],
+    "gt": "",
+    "gt_t": 72.887,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 73.429,
+    "tid": 22,
+    "tile": "",
+    "pos": [
+     858,
+     387
+    ],
+    "gt": "北风",
+    "gt_t": 72.887,
+    "dist": 42.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 73.429,
+    "tid": 23,
+    "tile": "",
+    "pos": [
+     881,
+     422
+    ],
+    "gt": "北风",
+    "gt_t": 72.887,
+    "dist": 0.7,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 74.03,
+    "tid": 24,
+    "tile": "",
+    "pos": [
+     922,
+     374
+    ],
+    "gt": "红中",
+    "gt_t": 74.159,
+    "dist": 1.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 74.03,
+    "tid": 25,
+    "tile": "",
+    "pos": [
+     865,
+     412
+    ],
+    "gt": "",
+    "gt_t": 74.159,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 74.03,
+    "tid": 26,
+    "tile": "",
+    "pos": [
+     837,
+     379
+    ],
+    "gt": "",
+    "gt_t": 74.159,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 74.03,
+    "tid": 27,
+    "tile": "",
+    "pos": [
+     1806,
+     199
+    ],
+    "gt": "",
+    "gt_t": 74.159,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 74.03,
+    "tid": 28,
+    "tile": "",
+    "pos": [
+     1291,
+     434
+    ],
+    "gt": "",
+    "gt_t": 74.159,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 75.235,
+    "tid": 29,
+    "tile": "",
+    "pos": [
+     886,
+     382
+    ],
+    "gt": "9万",
+    "gt_t": 75.46,
+    "dist": 1.1,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 76.136,
+    "tid": 30,
+    "tile": "",
+    "pos": [
+     1201,
+     402
+    ],
+    "gt": "西风",
+    "gt_t": 76.187,
+    "dist": 10.5,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 76.136,
+    "tid": 31,
+    "tile": "",
+    "pos": [
+     1249,
+     461
+    ],
+    "gt": "白板",
+    "gt_t": 76.187,
+    "dist": 1.7,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 77.038,
+    "tid": 32,
+    "tile": "",
+    "pos": [
+     886,
+     395
+    ],
+    "gt": "",
+    "gt_t": 77.3,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 77.038,
+    "tid": 33,
+    "tile": "",
+    "pos": [
+     883,
+     351
+    ],
+    "gt": "",
+    "gt_t": 77.3,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 77.038,
+    "tid": 34,
+    "tile": "",
+    "pos": [
+     1892,
+     368
+    ],
+    "gt": "",
+    "gt_t": 77.3,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 77.338,
+    "tid": 35,
+    "tile": "",
+    "pos": [
+     886,
+     380
+    ],
+    "gt": "",
+    "gt_t": 77.3,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 77.338,
+    "tid": 36,
+    "tile": "",
+    "pos": [
+     1291,
+     447
+    ],
+    "gt": "",
+    "gt_t": 77.3,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 78.541,
+    "tid": 37,
+    "tile": "",
+    "pos": [
+     1050,
+     354
+    ],
+    "gt": "",
+    "gt_t": 79.0,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 78.541,
+    "tid": 38,
+    "tile": "",
+    "pos": [
+     934,
+     333
+    ],
+    "gt": "8条",
+    "gt_t": 79.0,
+    "dist": 11.7,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.143,
+    "tid": 39,
+    "tile": "",
+    "pos": [
+     472,
+     347
+    ],
+    "gt": "白板",
+    "gt_t": 79.134,
+    "dist": 15.0,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.143,
+    "tid": 40,
+    "tile": "",
+    "pos": [
+     418,
+     299
+    ],
+    "gt": "白板",
+    "gt_t": 79.134,
+    "dist": 2.6,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.143,
+    "tid": 41,
+    "tile": "",
+    "pos": [
+     413,
+     387
+    ],
+    "gt": "白板",
+    "gt_t": 79.134,
+    "dist": 15.2,
+    "verdict": "UNNAMED_AT_CREATE"
+   },
+   {
+    "t": 79.143,
+    "tid": 42,
+    "tile": "",
+    "pos": [
+     242,
+     378
+    ],
+    "gt": "",
+    "gt_t": 79.134,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   },
+   {
+    "t": 82.15,
+    "tid": 43,
+    "tile": "",
+    "pos": [
+     1594,
+     432
+    ],
+    "gt": "",
+    "gt_t": 82.358,
+    "dist": 45.0,
+    "verdict": "NO_GT_AT_POS"
+   }
+  ],
+  "named_validated_rate": 0.5
+ }
+}
