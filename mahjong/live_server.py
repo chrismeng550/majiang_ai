@@ -33,6 +33,12 @@ from pathlib import Path
 from typing import Any, Optional, Sequence
 from urllib.parse import parse_qs, urlparse
 
+from .capabilities import (
+    RuntimeConfig,
+    env_flag_live,
+    env_release_hits,
+    runtime_config_from_env,
+)
 from .diagnostics import DiagnosticsRecorder, diag_log_path, target_from_row
 from .game_io import GameDocument
 from .glasses import (
@@ -280,7 +286,8 @@ class LiveSessionRecord:
     saved_cutoff_ids: tuple[int, int] = (-1, -1)   # 开启回放时的保存数据截止线（事件 max id, 快照 max id）
     legacy_learning: dict = field(default_factory=dict)
     auto_ignore: bool = True   # 自动忽略与用户之前忽略过的误检长得像的检测
-    owner_enabled: bool = False   # 归属（谁打的）功能：默认关，可在 HUD 顶部手动开启；MAHJONG_OWNER_ENABLED=1 可改默认开
+    owner_enabled: bool = False   # 归属（谁打的）功能：默认关；仅中级及以上档位且用户/产品请求开启时才为 True（见 capabilities.py）
+    runtime_config: Any = None    # 阶段 1：本会话的权限/档位快照（mahjong.capabilities.RuntimeConfig）；None 时按当前环境懒解析
     marks: tuple = ()          # 用户标记的出牌 (event_id, 玩家, 牌名, 时间)，牌桌记忆按它对齐轮转
     annotation_learner: Any = None   # “我手动框、系统学”的样本匹配器（annotations 表）
     # ---- 识别诊断模式（默认关；开启后逐帧把中间结果写 JSONL，关闭不影响正常识别/播放）----
@@ -306,6 +313,8 @@ class LiveSessionRecord:
             tile_count, tile_set, tiles = spec.total, spec.set_id, list(spec.tiles)
         except Exception:
             pass
+        cfg = _record_runtime_config(self)
+        owner_on = bool(self.owner_enabled) and cfg.owner_toggle_allowed()
         return {
             "session_id": self.session_id,
             "video_name": self.video_name,
@@ -325,7 +334,10 @@ class LiveSessionRecord:
             "own_hand": list(self.own_hand),
             "auto_enabled": bool(self.auto_enabled),
             "saved_mode": bool(self.saved_mode),
-            "owner_enabled": bool(self.owner_enabled),
+            "owner_enabled": owner_on,
+            "owner_toggle_allowed": cfg.owner_toggle_allowed(),
+            "user_tier": cfg.tier.value,
+            "user_tier_label": cfg.tier.label_cn,
         }
 
 
@@ -1435,9 +1447,11 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     # 高置信稳定帧快速解除假碰撞。默认开，MAHJONG_LIVE_MELD_TURN=0、MAHJONG_LIVE_AMBIGUITY_PASS=0、
     # MAHJONG_LIVE_FLAG_RELEASE_HITS=0 分别一键回退；静态链路（live_tracking=False）全部保持旧语义。
     def _step5b_flag(name: str) -> bool:
-        return str(os.environ.get(name, "1")).strip().lower() not in ("0", "false", "off", "no", "")
-    _rel_raw = str(os.environ.get("MAHJONG_LIVE_FLAG_RELEASE_HITS", "3")).strip()
-    _release_hits = (int(_rel_raw) if _rel_raw.isdigit() else 3) if live_tracking else 0
+        # 阶段 1：Step5B 开关统一走 capabilities.env_flag_live（与 table_memory 共用同一套解析语义）
+        return env_flag_live(name)
+    _rh = env_release_hits(default=3)
+    _release_hits = (_rh if _rh is not None else 3) if live_tracking else 0
+    cfg0 = _record_runtime_config(record)
     memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
                           meld_zone_lookup=_meld_zone, lock_min_hits=2, fast_weight=0.25,
                           allow_stable_refresh=True, quality_weighting=quality_weighting,
@@ -1469,7 +1483,9 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
                           # R8-P8 模块开关：归属（谁打的）独立于“动态识别+记牌”。
                           # 默认关（owner_enabled=False）→ 不跑轮转判定/重推，只认牌名、记牌、副露去重；
                           # HUD 顶部打开归属时再启用（POST owner_mode 会同步此开关并重推）。
-                          ownership=bool(getattr(record, "owner_enabled", False)))
+                          # 阶段 1：权限硬顶——初级版（默认）无论 record.owner_enabled / 环境变量如何都恒为 False。
+                          ownership=bool(cfg0.owner_toggle_allowed() and getattr(record, "owner_enabled", False)),
+                          gaze_guard=bool(cfg0.gaze_guard_enabled()))
     record.table_memory = memory
     return memory
 
@@ -1919,9 +1935,26 @@ def _env_flag(name: str, default: str = "1") -> bool:
     return str(os.environ.get(name, default)).strip().lower() not in ("0", "false", "off", "no", "")
 
 
+def _record_runtime_config(record: Any) -> RuntimeConfig:
+    """取会话的权限/档位快照；旧会话对象没有该字段时按当前环境懒解析（默认档位 BASIC）。"""
+    cfg = getattr(record, "runtime_config", None)
+    if isinstance(cfg, RuntimeConfig):
+        return cfg
+    owner_req = bool(getattr(record, "owner_enabled", False))
+    cfg = runtime_config_from_env(owner_requested=owner_req)
+    with contextlib.suppress(Exception):
+        record.runtime_config = cfg
+    return cfg
+
+
 def _owner_enabled_default() -> bool:
-    """归属（谁打的）功能默认值：默认关；MAHJONG_OWNER_ENABLED=1 可改默认开。"""
-    return _env_flag("MAHJONG_OWNER_ENABLED", "0")
+    """归属（谁打的）功能默认值：受用户等级硬顶约束（默认 BASIC 初级版 → 恒为 False）。
+
+    - 初级版（缺省）：即使设了 ``MAHJONG_OWNER_ENABLED=1`` 也不开归属（未授权功能不越权）；
+    - 中级及以上（``MAHJONG_USER_TIER=intermediate/advanced/admin`` 或 ``MAHJONG_USER_LEVEL>=2``）：
+      仍按 ``MAHJONG_OWNER_ENABLED=1`` 决定出厂默认（缺省关，可在 HUD 手动开）。
+    """
+    return runtime_config_from_env().hud_owner_enabled()
 
 
 def _origin_v2_enabled() -> bool:
@@ -3383,6 +3416,7 @@ class LiveServer:
             mode=mode,
             video_name=name,
         )
+        _cfg_new = runtime_config_from_env()
         record = LiveSessionRecord(
             session_id=session_id,
             video_path=str(video_path),
@@ -3400,7 +3434,8 @@ class LiveServer:
             auto_enabled=bool(auto_enabled),
             auto_status="warming" if auto_enabled else "off",
             target_t=float(start_time),
-            owner_enabled=_owner_enabled_default(),
+            owner_enabled=bool(_cfg_new.hud_owner_enabled()),
+            runtime_config=_cfg_new,
         )
         # 注意：saved_mode 只是用户手动开关（默认关）。会话创建不再因为库里有保存记录就切成回放；
         # 默认始终实时识别并继续保存，用户主动开启后才在“保存记录附近时段”回放。
@@ -3877,14 +3912,19 @@ def _make_handler(server: LiveServer):
             if auto is not None and not auto.get("region") and record.region_lock is not None:
                 with contextlib.suppress(Exception):
                     auto["region"] = record.region_lock.summary()
+            _cfg_v = _record_runtime_config(record)
+            _owner_on = bool(getattr(record, "owner_enabled", False)) and _cfg_v.owner_toggle_allowed()
             view = build_glasses_view(
                 record.doc, rules, analysis, manual_hand, t, record.meta(),
                 auto_result=auto,
-                owner_enabled=bool(getattr(record, "owner_enabled", False)),
+                owner_enabled=_owner_on,
             )
             view["auto_status"] = status
             view["auto_ignore"] = bool(record.auto_ignore)   # 自动忽略开关的状态不依赖识别结果是否新鲜
-            view["owner_enabled"] = bool(getattr(record, "owner_enabled", False))
+            view["owner_enabled"] = _owner_on
+            view["owner_toggle_allowed"] = bool(_cfg_v.owner_toggle_allowed())
+            view["user_tier"] = _cfg_v.tier.value
+            view["user_tier_label"] = _cfg_v.tier.label_cn
             if not view["owner_enabled"] and isinstance(view.get("diagnostics"), dict):
                 # 归属关闭时诊断叠加层也不显示谁打的（底层日志仍按原样记录，仅隐藏界面归属）
                 for _t in (view["diagnostics"].get("targets") or []):
@@ -4535,19 +4575,29 @@ def _make_handler(server: LiveServer):
                     record.auto_ignore = bool(payload.get("on", True))
                     message = "已开启：与忽略过的误检相似的检测会自动忽略" if record.auto_ignore else "已关闭自动忽略"
                 elif action == "owner_mode":
-                    record.owner_enabled = bool(payload.get("on", True))
-                    # R8-P8：归属是独立模块开关——同步给牌桌记忆；打开时把历史轨迹按轮转重推一遍
-                    _mem0 = getattr(record, "table_memory", None)
-                    if _mem0 is not None:
-                        with contextlib.suppress(Exception):
-                            _mem0.ownership = bool(record.owner_enabled)
-                            if record.owner_enabled:
-                                _mem0._reattribute(user=True)
-                    message = (
-                        "已开启归属：按轮转/副露判断每张牌是谁打的，拿不准的进“待确认”"
-                        if record.owner_enabled
-                        else "已关闭归属：桌面牌只显示牌名，统一放在“未归属”"
-                    )
+                    _cfg_o = _record_runtime_config(record)
+                    if not _cfg_o.owner_toggle_allowed():
+                        # 阶段 1 权限硬顶：初级版不开放归属，接口/按钮/环境变量都不能越权打开
+                        record.owner_enabled = False
+                        _mem0 = getattr(record, "table_memory", None)
+                        if _mem0 is not None:
+                            with contextlib.suppress(Exception):
+                                _mem0.ownership = False
+                        message = f"当前版本（{_cfg_o.tier.label_cn}）不开放归属功能，已保持关闭"
+                    else:
+                        record.owner_enabled = bool(payload.get("on", True))
+                        # R8-P8：归属是独立模块开关——同步给牌桌记忆；打开时把历史轨迹按轮转重推一遍
+                        _mem0 = getattr(record, "table_memory", None)
+                        if _mem0 is not None:
+                            with contextlib.suppress(Exception):
+                                _mem0.ownership = bool(record.owner_enabled)
+                                if record.owner_enabled:
+                                    _mem0._reattribute(user=True)
+                        message = (
+                            "已开启归属：按轮转/副露判断每张牌是谁打的，拿不准的进“待确认”"
+                            if record.owner_enabled
+                            else "已关闭归属：桌面牌只显示牌名，统一放在“未归属”"
+                        )
                 elif action == "marks_dedupe":
                     # 删掉“同一人 1 秒内重复记了同一张牌”的标记（重复点击/重复采纳造成的）
                     dup_ids = [i["event_id"] for i in find_mark_issues(record.doc.events) if i["type"] == "duplicate"]

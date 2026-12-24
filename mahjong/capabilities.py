@@ -175,6 +175,76 @@ def env_flag(env: Mapping[str, str], name: str, default: bool = False) -> bool:
     return str(v).strip().lower() in ("1", "true", "yes", "on")
 
 
+# 跨文件重复读取的 Step5B/动态链路开关（阶段 1 统一收口到本文件，语义与旧实现逐一保持一致）。
+DUP_ENV_FLAGS: tuple[str, ...] = (
+    "MAHJONG_LIVE_MELD_TURN",
+    "MAHJONG_LIVE_AMBIGUITY_PASS",
+    "MAHJONG_LIVE_FLAG_RELEASE_HITS",
+    "MAHJONG_ORIGIN_WEAK_MODE",
+    "MAHJONG_LIVE_RECOVERY_REQUIRE_ANCHOR",
+    "MAHJONG_LIVE_DEALER_ANCHOR",
+)
+
+
+def env_flag_live(name: str, env: Optional[Mapping[str, str]] = None, default: bool = True) -> bool:
+    """与旧 ``live_server._step5b_flag`` 完全同语义：缺省取 ``default``（默认 True）；
+    值不在 ``("0", "false", "off", "no", "")`` 中即视为开。"""
+    e: Mapping[str, str] = os.environ if env is None else env
+    v = e.get(name)
+    if v is None:
+        return bool(default)
+    return str(v).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def env_flag_truthy(name: str, env: Optional[Mapping[str, str]] = None, default: bool = False) -> bool:
+    """与旧 ``table_memory._env_on`` 完全同语义：值在 ``("1", "true", "on", "yes")`` 中为开，缺省取 ``default``。"""
+    e: Mapping[str, str] = os.environ if env is None else env
+    v = e.get(name)
+    if v is None:
+        return bool(default)
+    return str(v).strip().lower() in ("1", "true", "on", "yes")
+
+
+def env_release_hits(env: Optional[Mapping[str, str]] = None, default: Optional[int] = None) -> Optional[int]:
+    """读取 ``MAHJONG_LIVE_FLAG_RELEASE_HITS``（live_server / table_memory 共用同一处解析）。"""
+    e: Mapping[str, str] = os.environ if env is None else env
+    raw = str(e.get("MAHJONG_LIVE_FLAG_RELEASE_HITS", "") or "").strip()
+    return int(raw) if raw.isdigit() else default
+
+
+def runtime_config_from_env(
+    env: Optional[Mapping[str, str]] = None,
+    *,
+    owner_requested: Optional[bool] = None,
+    gaze_guard_requested: Optional[bool] = None,
+) -> "RuntimeConfig":
+    """从环境变量解析一次运行的 RuntimeConfig（阶段 1 接线入口，默认档位 = BASIC 初级版）。
+
+    档位来源优先级：``MAHJONG_USER_TIER``（basic/intermediate/advanced/admin）>
+    ``MAHJONG_USER_TAG``（admin）> ``MAHJONG_USER_LEVEL``（1/2/3/99）> 缺省 **BASIC**。
+    非法档位字符串不会抛异常，按最安全的 BASIC 处理（少开放不越权）。
+    """
+    e: Mapping[str, str] = os.environ if env is None else env
+    tier_raw = str(e.get("MAHJONG_USER_TIER", "") or "").strip().lower()
+    tier_obj: Optional[Tier] = None
+    if tier_raw:
+        try:
+            tier_obj = Tier(tier_raw)
+        except ValueError:
+            tier_obj = None
+    lvl_raw = str(e.get("MAHJONG_USER_LEVEL", "") or "").strip()
+    level = int(lvl_raw) if lvl_raw.isdigit() else None
+    tag = str(e.get("MAHJONG_USER_TAG", "") or "").strip() or None
+    return build_runtime_config(
+        tier_obj,
+        user_level=level,
+        user_tag=tag,
+        owner_requested=owner_requested,
+        gaze_guard_requested=gaze_guard_requested,
+        env=e,
+    )
+
+
 @dataclass(frozen=True)
 class RuntimeConfig:
     """一次运行会话的权限与开关快照（纯数据，不可变）。"""

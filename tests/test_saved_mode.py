@@ -20,6 +20,7 @@ def _owner_on_for_saved_mode(monkeypatch):
     """本文件用例断言“按玩家归属后的牌河”；归属开关默认关闭，这里显式打开。
     归属默认关闭的行为由 tests/test_owner_mode.py 单独覆盖。"""
     monkeypatch.setenv("MAHJONG_OWNER_ENABLED", "1")
+    monkeypatch.setenv("MAHJONG_USER_TIER", "intermediate")  # 阶段 1：归属展示属中级及以上权益
 
 
 def _make_tiny_video(path):

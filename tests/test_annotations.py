@@ -176,7 +176,8 @@ def _make_tiny_video(path: Path, frames: int = 60, fps: float = 10.0, size=(320,
     return path
 
 
-def test_annotate_endpoint_applies_to_memory_and_can_be_undone(tmp_path):
+def test_annotate_endpoint_applies_to_memory_and_can_be_undone(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAHJONG_USER_TIER", "intermediate")  # 阶段 1：归属展示属中级及以上权益
     from mahjong.live_server import LiveServer
 
     uploads = tmp_path / "uploads"

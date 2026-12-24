@@ -116,6 +116,8 @@ def _get(base, path):
 
 def test_owner_mode_default_off_and_can_be_toggled_via_api(tmp_path, monkeypatch):
     monkeypatch.delenv("MAHJONG_OWNER_ENABLED", raising=False)
+    # 阶段 1：归属是中级及以上档位功能；本用例验证“有权益时默认关、可在 HUD 开关”
+    monkeypatch.setenv("MAHJONG_USER_TIER", "intermediate")
     uploads = tmp_path / "uploads"
     uploads.mkdir()
     _make_tiny_video(uploads / "tiny.mp4")
@@ -165,6 +167,7 @@ def test_owner_mode_default_off_and_can_be_toggled_via_api(tmp_path, monkeypatch
 
 def test_owner_env_default_can_enable(tmp_path, monkeypatch):
     monkeypatch.setenv("MAHJONG_OWNER_ENABLED", "1")
+    monkeypatch.setenv("MAHJONG_USER_TIER", "intermediate")  # 阶段 1：需中级及以上权益，环境变量才可改默认开
     uploads = tmp_path / "uploads"
     uploads.mkdir()
     _make_tiny_video(uploads / "tiny.mp4")

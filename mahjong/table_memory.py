@@ -42,6 +42,7 @@ from typing import Any, Callable, Mapping, Optional, Sequence
 
 import numpy as np
 
+from .capabilities import env_flag_truthy, env_release_hits
 from .diagnostics import event_status_of, owner_confidence
 
 try:  # 与 video.py 一致：OpenCV 可选
@@ -591,13 +592,14 @@ class TableMemory:
         _live_gate = bool(live_tracking or live_turn_recovery)
 
         def _env_on(name: str) -> bool:
-            return str(os.environ.get(name, "0")).strip().lower() in ("1", "true", "on", "yes")
+            # 阶段 1：与 live_server 共用 capabilities 的同一套环境变量解析（语义与旧实现完全一致）
+            return env_flag_truthy(name, default=False)
 
         self.live_meld_turn = bool(live_meld_turn) or bool(_live_gate and _env_on("MAHJONG_LIVE_MELD_TURN"))
         self.live_ambiguity_pass = bool(live_ambiguity_pass) or bool(_live_gate and _env_on("MAHJONG_LIVE_AMBIGUITY_PASS"))
-        _rel_env = str(os.environ.get("MAHJONG_LIVE_FLAG_RELEASE_HITS", "")).strip()
+        _rel_env = env_release_hits(default=None)
         self.live_flag_release_hits = max(0, int(live_flag_release_hits)
-                                          or (int(_rel_env) if _rel_env.isdigit() and _live_gate else 0))
+                                          or (int(_rel_env) if _rel_env is not None and _live_gate else 0))
         self.origin_weak_mode = bool(origin_weak_mode) or bool(_live_gate and _env_on("MAHJONG_ORIGIN_WEAK_MODE"))
         _hd_default = bool(live_tracking)
         _hd_raw = str(os.environ.get("MAHJONG_HIST_DEDUP", "")).strip().lower()

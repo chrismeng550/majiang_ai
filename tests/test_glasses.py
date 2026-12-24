@@ -376,8 +376,9 @@ def test_glasses_server_flow(tmp_path):
         server.stop()
 
 
-def test_glasses_payload_shows_slightly_stale_auto_result(tmp_path):
+def test_glasses_payload_shows_slightly_stale_auto_result(tmp_path, monkeypatch):
     """播放时识别线程落后几秒仍展示最近一次结果（带滞后标记），而不是整块退回“等待识别”。"""
+    monkeypatch.setenv("MAHJONG_USER_TIER", "intermediate")  # 阶段 1：归属展示属中级及以上权益
     uploads = tmp_path / "uploads"
     uploads.mkdir()
     _make_tiny_video(uploads / "tiny.mp4", frames=120, fps=10.0)
@@ -778,7 +779,8 @@ def test_glasses_page_learn_boxes_separate_tile_and_zone_uncertainty():
     assert "待确认" in html
 
 
-def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
+def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAHJONG_USER_TIER", "intermediate")  # 阶段 1：归属展示属中级及以上权益
     """端到端：“待确认”里点一下是谁打的 → 这张牌绑上标记、成为轮转锚点；之后的牌自动归属；记牌不重复计。"""
     from mahjong.live_server import _sync_auto_from_memory, _sync_marks
     from mahjong.rules import get_tile_spec
@@ -895,7 +897,8 @@ def test_pending_answer_anchors_table_memory_and_merges_counter(tmp_path):
         server.stop()
 
 
-def test_opening_chips_are_ignored_and_a_discard_mark_starts_the_count(tmp_path):
+def test_opening_chips_are_ignored_and_a_discard_mark_starts_the_count(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAHJONG_USER_TIER", "intermediate")  # 阶段 1：归属展示属中级及以上权益
     """端到端：视频刚打开时桌上的筹码（待多久都）不算牌、不进待确认、不推动轮转；手牌一直识别不到时，
     用户记一条出牌 = 已经发牌：之后上桌的牌照常自动归属，之前就在桌上的东西交给用户确认。"""
     from mahjong.live_server import _sync_auto_from_memory, _sync_marks

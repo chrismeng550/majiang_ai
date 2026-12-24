@@ -2730,9 +2730,11 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
   }
 
   // 归属（谁打的）开关：默认关，只显示牌名；用户可在顶部手动开启
-  var ownerBusy = false, ownerEnabled = false;
+  var ownerBusy = false, ownerEnabled = false, ownerToggleAllowed = true;
   function syncOwnerMode(data){
     var on = !!(data && data.owner_enabled);
+    var allowed = !(data && data.owner_toggle_allowed === false);
+    ownerToggleAllowed = allowed;
     if (!ownerBusy) ownerEnabled = on;
     var onNow = ownerBusy ? ownerEnabled : on;
     var ownerTitle = onNow
@@ -2741,12 +2743,14 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     ['btn-owner', 'btn-owner-float'].forEach(function(id){
       var b = $(id);
       if (!b) return;
+      // 按用户等级裁剪界面：初级版（owner_toggle_allowed=false）不显示归属开关按钮
+      b.style.display = allowed ? '' : 'none';
       b.textContent = onNow ? '归属：开' : '归属：关';
       b.classList.toggle('on', onNow);
-      b.title = ownerTitle;
+      b.title = allowed ? ownerTitle : '当前版本不开放归属功能';
     });
     var pb = $('btn-pending');
-    if (pb) pb.style.display = on ? '' : 'none';
+    if (pb) pb.style.display = (allowed && on) ? '' : 'none';
   }
 
   function renderQuickChips(){
@@ -3083,7 +3087,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
   });
   // 归属（谁打的）开关：默认关；点击切换（顶部按钮与沉浸模式右上角浮动按钮共用）
   function toggleOwnerMode(){
-    if (ownerBusy) return;
+    if (ownerBusy || !ownerToggleAllowed) return;
     ownerBusy = true;
     var want = !ownerEnabled;
     postJson('/api/glasses/' + SID + '/owner_mode', {t: tStamp(), on: want}).then(function(res){

@@ -233,7 +233,8 @@ def test_marks_add_list_delete_and_reload_as_events(tmp_path):
 # HTTP 集成：纠正立即生效 + 新会话自动记住
 # ---------------------------------------------------------------------------
 
-def test_http_correction_learning_and_marks_persist_across_sessions(tmp_path):
+def test_http_correction_learning_and_marks_persist_across_sessions(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAHJONG_USER_TIER", "intermediate")  # 阶段 1：归属展示属中级及以上权益
     uploads = tmp_path / "uploads"
     uploads.mkdir()
     _make_tiny_video(uploads / "tiny.mp4")
