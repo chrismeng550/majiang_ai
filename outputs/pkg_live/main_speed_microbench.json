@@ -1,0 +1,85 @@
+{
+  "note": "microbench/probe_backends 采样探针数据（microbench 的 ana_* 系列测于多任务并发期，绝对耗时偏高，正式测速以 main_speed_profile_summary.json 与 main_speed_ab*.json 独占测速为准）；pre/post 为单次预处理/后处理开销。",
+  "microbench": {
+    "detector_call": {
+      "mean": 497.4,
+      "p50": 478.8,
+      "p90": 826.3
+    },
+    "_detect": {
+      "mean": 460.4,
+      "p50": 418.3,
+      "p90": 890.8
+    },
+    "roi_detect": {
+      "mean": 485.7,
+      "p50": 465.5,
+      "p90": 860.8
+    },
+    "sp_pre": {
+      "mean": 4.6,
+      "p50": 4.0,
+      "p90": 5.4
+    },
+    "sp_inf": {
+      "mean": 493.6,
+      "p50": 439.3,
+      "p90": 1058.5
+    },
+    "sp_post": {
+      "mean": 1.7,
+      "p50": 1.5,
+      "p90": 2.9
+    },
+    "ana_full": {
+      "mean": 2242.6,
+      "p50": 2303.7,
+      "p90": 3972.3
+    },
+    "ana_fast": {
+      "mean": 1314.7,
+      "p50": 955.5,
+      "p90": 2416.3
+    },
+    "ana_roifalse": {
+      "mean": 1420.2,
+      "p50": 1314.9,
+      "p90": 2580.2
+    },
+    "full_n_mean": 12.2,
+    "fast_n_mean": 10.7,
+    "roifalse_n_mean": 10.7
+  },
+  "probe_backends": {
+    "cls_batch_ms": {
+      "1": 49.3,
+      "2": 43.2,
+      "4": 56.2,
+      "8": 51.1,
+      "16": 45.3,
+      "32": 43.7,
+      "64": 47.7,
+      "96": 55.2
+    },
+    "gt_exact_full_roi_40_100": {
+      "ok": 306,
+      "wrong": 9,
+      "miss": 12,
+      "total": 327,
+      "all_rate": 0.9358,
+      "recall45": 0.9633,
+      "top1": 0.9714,
+      "wall_mean_ms": 1248.9
+    },
+    "gt_exact_full_noroi_40_100": {
+      "ok": 295,
+      "wrong": 7,
+      "miss": 22,
+      "total": 324,
+      "all_rate": 0.9105,
+      "recall45": 0.9321,
+      "top1": 0.9768,
+      "wall_mean_ms": 755.3
+    }
+  }
+}

@@ -1,0 +1,580 @@
+diff --git a/mahjong/vision_auto.py b/mahjong/vision_auto.py
+index d6fa8d5..ad27ee3 100644
+--- a/mahjong/vision_auto.py
++++ b/mahjong/vision_auto.py
+@@ -76,6 +76,7 @@ TABLE_CLS_ACCEPT = 0.55       # 2/4 方向一致时采用分类器牌名所需
+ TABLE_CLS_MIN = 0.30          # 3/4 及以上方向一致时采用分类器牌名所需的最低最高置信度
+ TABLE_CLS_STRONG = 0.80       # 覆盖高置信度检测标签所需的四方向一致置信度（实测 9万 0.97 可纠正 5万 0.69）
+ TABLE_CLS_ROTATIONS = (0, 90, 180)   # 桌面牌分类复核方向（动态实测 0/90/180 与四方向 Top1 0.948 vs 0.956，耗时省约 25%）
++TABLE_CLS_CASCADE_CONF = 0.85  # 级联早停门槛：非 trusted 行前两方向同牌且高置信时跳过后续方向（默认关，A/B 验证）
+ TABLE_ROI = (0.27, 0.20, 0.80, 0.58)      # 桌面牌局部放大检测区域（画面比例 x1, y1, x2, y2）
+ # ---------------------------------------------------------------- 画面质量评估（Step 2）
+ QUALITY_SHARP_MIN = 40.0      # 裁片拉普拉斯方差低于该值视为模糊：只用于位置追踪，不作为牌名投票证据
+@@ -616,14 +617,32 @@ class GlassesVision:
+ 
+     @staticmethod
+     def _table_crop_tensors(
+-        frame: np.ndarray, row: Mapping[str, Any], rotations: Sequence[int] = TABLE_CLS_ROTATIONS
++        frame: np.ndarray, row: Mapping[str, Any], rotations: Sequence[int] = TABLE_CLS_ROTATIONS,
++        use_perspective: bool = False,
+     ) -> list[np.ndarray]:
+         """桌面牌裁剪：收紧左右 6%、上下不补边，直接拉伸成正方形（stretch），按旋转角度裁多张。
+ 
+         桌面牌框多为横长条（约 2:1）。实测 letterbox（等比缩到 224 后上下补灰边）会让牌面只占
+         中间一条，分类器在真实牌堆上几乎全错（1条→9万、红中→白板）；stretch 后同一批牌框能稳定认对。
++
++        ``use_perspective=True``（默认关）时先尝试透视四点校正后 warp 到正方形；四边形不可信回退原裁剪。
+         """
+         tensors: list[np.ndarray] = []
++        if use_perspective:
++            from .perspective_crop import crop_tensor_perspective
++
++            ts, info = crop_tensor_perspective(
++                frame, row["box"], rotations,
++                fallback_fn=lambda f, b, rots: [
++                    _to_cls_tensor(c, mode="stretch")
++                    for r in rots
++                    if (c := _crop_region(f, b, trim_x=0.06, pad_y=0.0, rot_k=int(r) // 90)) is not None
++                ],
++            )
++            row["_persp_fallback"] = bool(info.get("fallback", True))
++            if info.get("angle_deg") is not None and not info.get("fallback"):
++                row["_persp_angle_deg"] = float(info["angle_deg"])
++            return ts
+         for rot in rotations:
+             crop = _crop_region(frame, row["box"], trim_x=0.06, pad_y=0.0, rot_k=int(rot) // 90)
+             if crop is not None:
+@@ -642,6 +661,11 @@ class GlassesVision:
+         hand_boxes_hint: Optional[Sequence[Sequence[float]]] = None,
+         roi: Optional[bool] = None,
+         cluster_duplicates: bool = False,
++        table_detect_mode: str = "default",
++        cls_cascade: bool = False,
++        strict_readability: bool = False,
++        use_perspective_crop: bool = False,
++        withhold_plain_white: bool = False,
+     ) -> dict[str, Any]:
+         """识别一帧：本家手牌 + 桌面可见牌（按区域）。
+ 
+@@ -660,15 +684,32 @@ class GlassesVision:
+         ``debug=True``：识别诊断模式。对**所有**桌面牌候选都跑一次分类、记录分类 Top3 概率，
+         并返回每个原始检测的 ``det_diag``（含被过滤掉的框及原因）。不改变任何识别结果，
+         只在诊断开启时使用（关闭时不产生额外推理）。
++
++        可选实验开关（默认全部关闭，保持默认行为不变）：
++        - ``table_detect_mode="wide_once"``：桌面候选只用一次覆盖中央与四家副露带的宽 ROI 放大检测；
++          当 ``skip_hand=True`` 且非 ``debug`` 时整帧 ``_detect`` 对手牌无用途，一并跳过（少跑一次 D-FINE）。
++        - ``cls_cascade=True``：桌面分类级联早停（首跑 0/90 两方向，非 trusted 行同牌高置信直过，其余补 180°）。
++        - ``use_perspective_crop=True``：桌面分类裁剪改用透视四点校正（失败回退普通 stretch）。
++        - ``strict_readability=True``：``readable=False`` 的桌面行不放进主 ``table``，移入 ``table_withheld``。
++        - ``withhold_plain_white=True``：判白板但拉普拉斯清晰度 <150（多为无纹理白色侧面）时把该行牌名改为 ``'?'``
++          （位置框保留给跟踪保活，原判名记 ``candidate_tile``，``readable=False``、``vis_state='side'``）。
+         """
+         from .rules import get_tile_spec
+ 
+         spec = get_tile_spec(rules)
+         allowed = set(spec.tiles)
+         h, w = frame.shape[:2]
+-        with self._lock:
+-            dets = self._detect(frame)
+-        dets = [d for d in dets if d["tile"] in allowed]
++        tmode = str(table_detect_mode or "default")
++        wide_once = tmode == "wide_once"
++        roi_only = tmode == "roi_only"
++        # skip_hand=True 时手牌候选/救援均不用整帧 dets；wide_once/roi_only 下桌面也不用整帧 → 整帧检测可跳过
++        skip_full_detect = bool((wide_once or roi_only) and skip_hand and not debug)
++        if skip_full_detect:
++            dets = []
++        else:
++            with self._lock:
++                dets = self._detect(frame)
++            dets = [d for d in dets if d["tile"] in allowed]
+ 
+         # 1) 本家手牌：候选框聚类 → 分类（低置信度追加翻转/多裁剪复核）→ 按从左到右排序
+         #    skip_hand：手牌已锁定，跳过整条手牌分支（连 YOLO 手牌检测也不跑）
+@@ -764,15 +805,33 @@ class GlassesVision:
+         # 两三张一张的大框或直接漏检；把中央区域裁出来放大再检测一次，同样的模型能多检出 1 倍以上
+         # 的单张框。局部检测只在真实模型加载后、且不是 fast 模式时做（fast 模式优先保证画面新鲜）。
+         table_dets: list[dict[str, Any]] = []
+-        for i, d in enumerate(dets):
+-            dd = dict(d)
+-            dd["_det_id"] = i
+-            dd["_roi"] = False
+-            table_dets.append(dd)
++        use_roi = (not fast) if roi is None else bool(roi)
++        if wide_once:
++            # 桌面候选只来自单次宽桌 ROI（覆盖中央 + 上/下/对/我副露带），不再混入整帧桌面小框
++            wroi = _wide_table_roi_box(w, h, hand_band)
++            if wroi is not None and getattr(self, "_detector", None) is not None:
++                rx1, ry1, rx2, ry2 = wroi
++                with self._lock:
++                    w_dets = self._detect(frame[ry1:ry2, rx1:rx2])
++                for i, d in enumerate(w_dets):
++                    if str(d["tile"]) not in allowed:
++                        continue
++                    bx = d["box"]
++                    table_dets.append({
++                        "tile": d["tile"], "raw_name": d.get("raw_name", ""),
++                        "conf": float(d["conf"]),
++                        "box": [bx[0] + rx1, bx[1] + ry1, bx[2] + rx1, bx[3] + ry1],
++                        "_det_id": i, "_roi": True,
++                    })
++        elif not roi_only:
++            for i, d in enumerate(dets):
++                dd = dict(d)
++                dd["_det_id"] = i
++                dd["_roi"] = False
++                table_dets.append(dd)
+         # ``roi=False``：跳过中央牌堆局部放大检测（约 200ms/帧），仍保留桌面牌分类复核；
+         # 在线调度隔帧开启（见 live_server），兼顾召回与帧率。缺省 None = 旧行为（非 fast 才做 ROI）。
+-        use_roi = (not fast) if roi is None else bool(roi)
+-        if use_roi and getattr(self, "_detector", None) is not None:
++        if (not wide_once) and use_roi and getattr(self, "_detector", None) is not None:
+             roi = _table_roi_box(w, h, hand_band)
+             if roi is not None:
+                 rx1, ry1, rx2, ry2 = roi
+@@ -810,9 +869,16 @@ class GlassesVision:
+                                     "_roi": True,
+                                 })
+                                 next_id += 1
++        rescued_boxes = (
++            [dets[k]["box"] for k in range(len(dets)) if k in rescued_ids]
++            if rescued_ids and (wide_once or roi_only) and not skip_hand else []
++        )
+         for d in table_dets:
+             det_i = int(d["_det_id"])
+-            if det_i in rescued_ids:
++            is_rescued = (det_i in rescued_ids) if not (wide_once or roi_only) else any(
++                _iou(d["box"], rb) > 0.5 for rb in rescued_boxes
++            )
++            if is_rescued:
+                 if debug:
+                     debug_dets[det_i] = {"status": "hand", "reject_reason": "oversize_hand_rescued"}
+                 continue
+@@ -875,7 +941,8 @@ class GlassesVision:
+                 if debug:
+                     debug_dets[det_i] = {"status": "rejected", "reject_reason": "edge_sliver"}
+                 continue
+-            if not _looks_like_tile_face(frame, d["box"]):
++            face_s = float(tile_face_fraction(frame, d["box"]))
++            if face_s < TABLE_FACE_MIN:
+                 rejected["face"] += 1
+                 if debug:
+                     debug_dets[det_i] = {"status": "rejected", "reject_reason": "not_tile_face"}
+@@ -893,6 +960,7 @@ class GlassesVision:
+                 "det_conf": round(float(d["conf"]), 3),
+                 "det_tile": str(d["tile"]),
+                 "roi": bool(d.get("_roi")),
++                "face_score": round(face_s, 3),
+                 # 画面质量（清晰度/亮度/对比度/综合分）：供 TableMemory 决定该帧是否作牌名证据
+                 "sharpness": q["sharpness"],
+                 "brightness": q["brightness"],
+@@ -923,6 +991,7 @@ class GlassesVision:
+                 todo = table_rows
+             self._refine_table_rows(
+                 frame, todo, allowed, debug=debug, cluster_duplicates=bool(cluster_duplicates),
++                cls_cascade=cls_cascade, use_perspective=use_perspective_crop,
+             )
+         elif _fast_new_cls_enabled() and table_rows:
+             # fast 追赶帧：已锁定牌跳过分类，但新出现的牌仍做一次单方向分类复核（比检测标签准得多），
+@@ -936,13 +1005,53 @@ class GlassesVision:
+                     cluster_duplicates=bool(cluster_duplicates), rotations=(0,),
+                 )
+         table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
++        # 可见性七态分级与标准输入字段（新增键，不改变原 tile/conf/box 语义）
++        widths = sorted(
++            (float(r["box"][2]) - float(r["box"][0])) for r in table_rows
++            if r.get("box") and len(r["box"]) >= 4 and float(r["box"][2]) > float(r["box"][0])
++        )
++        median_w = widths[len(widths) // 2] if widths else None
++        for r in table_rows:
++            vis = classify_visibility(frame, r, median_w=median_w)
++            r["vis_state"] = vis["vis_state"]
++            r["readable"] = vis["readable"]
++            r["angle_deg"] = vis["angle_deg"]
++            r["angle_kind"] = vis["angle_kind"]
++            r["face_score"] = vis["face_score"]
++            r["cls_top3"] = list(r.get("class_top3") or [])
++            if "_persp_fallback" in r:
++                r.pop("_persp_fallback", None)
++        # 无纹理白块防「白侧面误认白板」：判白板但框内几乎没有边框/刻字纹理（sharpness<150）时，
++        # 输出 '?'（位置观测保留给 TableMemory 保活，不给具体牌名，原判名记 candidate_tile）。
++        # 依据：实测真白板 GT 因边框线 sharpness 多在 392–1462，白侧面误认 sharpness 34–122。
++        if withhold_plain_white:
++            for r in table_rows:
++                if str(r.get("tile") or "") == "白板" and float(r.get("sharpness") or 0.0) < 150.0:
++                    r["candidate_tile"] = "白板"
++                    r["withhold_reason"] = "low_texture_white"
++                    r["tile"] = "?"
++                    r["vis_state"] = "side"
++                    r["readable"] = False
++                    r["cls_top3"] = list(r.get("class_top3") or [])
++            table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
++        table_withheld: list[dict[str, Any]] = []
++        if strict_readability:
++            keep_rows = []
++            for r in table_rows:
++                if r.get("readable"):
++                    keep_rows.append(r)
++                else:
++                    r["candidate_tile"] = r.get("tile")
++                    r["withhold_reason"] = r.get("vis_state")
++                    table_withheld.append(r)
++            table_rows = keep_rows
+         by_zone: dict[str, list[str]] = {}
+         for row in table_rows:
+             by_zone.setdefault(row["zone"], []).append(row["tile"])
+ 
+         det_diag: list[dict[str, Any]] = []
+         if debug:
+-            by_det = {r.get("det_id"): r for r in table_rows}
++            by_det = {r.get("det_id"): r for r in (table_rows + table_withheld)}
+             for d in table_dets:
+                 det_i = int(d["_det_id"])
+                 info = debug_dets.get(det_i) or {"status": "rejected", "reject_reason": "filtered"}
+@@ -980,6 +1089,8 @@ class GlassesVision:
+             "frame_w": int(w),
+             "frame_h": int(h),
+         }
++        if strict_readability:
++            out["table_withheld"] = table_withheld
+         if debug:
+             out["det_diag"] = det_diag
+         return out
+@@ -1187,6 +1298,7 @@ class GlassesVision:
+         self, frame: np.ndarray, rows: list[dict[str, Any]], allowed: set[str],
+         debug: bool = False, classify_only: bool = False, cluster_duplicates: bool = False,
+         rotations: Optional[Sequence[int]] = None,
++        cls_cascade: bool = False, use_perspective: bool = False,
+     ) -> None:
+         """桌面牌牌名复核（原地修改 ``rows``）。
+ 
+@@ -1225,7 +1337,7 @@ class GlassesVision:
+                 reps = [g[0] for g in groups]
+                 self._refine_table_rows(
+                     frame, [rows[i] for i in reps], allowed, debug=debug, classify_only=classify_only,
+-                    rotations=rotations,
++                    rotations=rotations, cls_cascade=cls_cascade, use_perspective=use_perspective,
+                 )
+                 for g in groups:
+                     if len(g) < 2:
+@@ -1233,90 +1345,144 @@ class GlassesVision:
+                     rep = rows[g[0]]
+                     for i in g[1:]:
+                         row = rows[i]
+-                        for key in ("tile", "conf", "class_top3", "cls_conf", "cls_tile", "cls_source"):
++                        for key in ("tile", "conf", "class_top3", "cls_conf", "cls_tile", "cls_source", "_persp_angle_deg"):
+                             if key in rep:
+                                 row[key] = rep[key]
+                 return
++
++        cascade_active = (
++            cls_cascade and not debug and not classify_only and tuple(rotations) == (0, 90, 180)
++        )
++        if cascade_active:
++            first_dir = (rotations[0], rotations[1])
++            t_first: list[np.ndarray] = []
++            s_first: list[tuple[int, int]] = []
++            for row in rows:
++                ts = self._table_crop_tensors(frame, row, rotations=first_dir, use_perspective=use_perspective)
++                s_first.append((len(t_first), len(t_first) + len(ts)))
++                t_first.extend(ts)
++            p_first = self._classify_tensors(t_first)
++            rest_rot = tuple(rotations[2:])
++            t_rest: list[np.ndarray] = []
++            rest_plan: list[tuple[dict[str, Any], list[np.ndarray], int, int]] = []
++            early_done: list[tuple[dict[str, Any], list[np.ndarray]]] = []
++            for row, (s, e) in zip(rows, s_first):
++                chunk12 = list(p_first[s:e])
++                if _can_early_stop_row(row, chunk12, allowed):
++                    early_done.append((row, chunk12))
++                    continue
++                ts = self._table_crop_tensors(frame, row, rotations=rest_rot, use_perspective=use_perspective)
++                s_idx = len(t_rest)
++                t_rest.extend(ts)
++                rest_plan.append((row, chunk12, s_idx, len(t_rest)))
++            p_rest = self._classify_tensors(t_rest)
++            for row, chunk12 in early_done:
++                _apply_cls_vote_row(row, chunk12, allowed, debug=debug, classify_only=classify_only, rotations=rotations)
++            for row, chunk12, s, e in rest_plan:
++                _apply_cls_vote_row(row, chunk12 + list(p_rest[s:e]), allowed, debug=debug, classify_only=classify_only, rotations=rotations)
++            return
++
+         tensors: list[np.ndarray] = []
+         spans: list[tuple[int, int]] = []
+         for row in rows:
+-            ts = self._table_crop_tensors(frame, row, rotations=rotations)
++            ts = self._table_crop_tensors(frame, row, rotations=rotations, use_perspective=use_perspective)
+             spans.append((len(tensors), len(tensors) + len(ts)))
+             tensors.extend(ts)
+         probs = self._classify_tensors(tensors)
+ 
+         for row, (start, end) in zip(rows, spans):
+-            chunk = probs[start:end]
+-            if not chunk:
+-                continue
+-            preds: list[tuple[str, float, np.ndarray]] = []
+-            for p in chunk:
+-                idx = int(np.argmax(p))
+-                tile = class_to_tile(CLS_ORDER[idx])
+-                if tile in allowed:
+-                    preds.append((tile, float(p[idx]), p))
+-            if not preds:
+-                continue
+-            if len(preds) == 1 and len(rotations) == 1 and not classify_only and not debug:
+-                # 单方向快速复核（fast 帧新牌专用）：置信度门槛把关，不够就保留检测标签
+-                det_c = float(row.get('det_conf') if row.get('det_conf') is not None else (row.get('conf') or 0.0))
+-                tr1 = det_c >= TABLE_TRUST_CONF
+-                tile1, conf1, probs1 = preds[0]
+-                if conf1 >= (TABLE_CLS_STRONG if tr1 else TABLE_CLS_ACCEPT):
+-                    cal_t, _ = _calibrate_tile_label(tile1, conf1, probs1, _TILE_CLASSES)
+-                    row['tile'] = cal_t
+-                    row['conf'] = round(float(conf1), 3)
+-                    row['cls_source'] = 'cls_fast1'
+-                continue
+-            counts = Counter(tile for tile, _, _ in preds)
+-            top_tile, votes = counts.most_common(1)[0]
+-            best_conf, best_probs = max(
+-                ((c, p) for t, c, p in preds if t == top_tile), key=lambda x: x[0]
+-            )
+-            if debug or row.get("class_top3") is None:
+-                row["class_top3"] = _top3_probs(best_probs, allowed)
+-                row["cls_conf"] = round(best_conf, 3)
+-                row["cls_tile"] = top_tile
+-            if classify_only:
+-                continue
+-            det_conf = float(
+-                row.get("det_conf") if row.get("det_conf") is not None else (row.get("conf") or 0.0)
++            _apply_cls_vote_row(row, list(probs[start:end]), allowed, debug=debug, classify_only=classify_only, rotations=rotations)
++
++
++def _can_early_stop_row(row: Mapping[str, Any], chunk: list[np.ndarray], allowed: set[str]) -> bool:
++    """级联早停判定（纯概率）：两方向同牌且达高置信，且非高置信检测标签行（trusted 行仍需全方向一致）。"""
++    if len(chunk) != 2:
++        return False
++    det_c = float(row.get("det_conf") if row.get("det_conf") is not None else (row.get("conf") or 0.0))
++    if det_c >= TABLE_TRUST_CONF:
++        return False
++    i1, i2 = int(np.argmax(chunk[0])), int(np.argmax(chunk[1]))
++    if i1 != i2:
++        return False
++    tile = class_to_tile(CLS_ORDER[i1])
++    conf = float(chunk[0][i1])
++    return tile in allowed and conf >= TABLE_CLS_CASCADE_CONF
++
++
++def _apply_cls_vote_row(
++    row: dict[str, Any], chunk: list[np.ndarray], allowed: set[str], *,
++    debug: bool, classify_only: bool, rotations: Sequence[int],
++) -> None:
++    """单行分类投票与校准（从 _refine_table_rows 原投票循环原样提取，逻辑完全不变）。"""
++    if not chunk:
++        return
++    preds: list[tuple[str, float, np.ndarray]] = []
++    for p in chunk:
++        idx = int(np.argmax(p))
++        tile = class_to_tile(CLS_ORDER[idx])
++        if tile in allowed:
++            preds.append((tile, float(p[idx]), p))
++    if not preds:
++        return
++    if len(preds) == 1 and len(rotations) == 1 and not classify_only and not debug:
++        # 单方向快速复核（fast 帧新牌专用）：置信度门槛把关，不够就保留检测标签
++        det_c = float(row.get('det_conf') if row.get('det_conf') is not None else (row.get('conf') or 0.0))
++        tr1 = det_c >= TABLE_TRUST_CONF
++        tile1, conf1, probs1 = preds[0]
++        if conf1 >= (TABLE_CLS_STRONG if tr1 else TABLE_CLS_ACCEPT):
++            cal_t, _ = _calibrate_tile_label(tile1, conf1, probs1, _TILE_CLASSES)
++            row['tile'] = cal_t
++            row['conf'] = round(float(conf1), 3)
++            row['cls_source'] = 'cls_fast1'
++        # 注意：本分支刻意不改 class_top3/cls_conf/cls_tile 原写入条件，保证 TableMemory 默认记忆输入完全不变。
++        return
++    counts = Counter(tile for tile, _, _ in preds)
++    top_tile, votes = counts.most_common(1)[0]
++    best_conf, best_probs = max(
++        ((c, p) for t, c, p in preds if t == top_tile), key=lambda x: x[0]
++    )
++    if debug or row.get("class_top3") is None:
++        row["class_top3"] = _top3_probs(best_probs, allowed)
++        row["cls_conf"] = round(best_conf, 3)
++        row["cls_tile"] = top_tile
++    if classify_only:
++        return
++    det_conf = float(
++        row.get("det_conf") if row.get("det_conf") is not None else (row.get("conf") or 0.0)
++    )
++    trusted = det_conf >= TABLE_TRUST_CONF
++    if trusted:
++        if debug:
++            return
++        accept = votes >= len(chunk) and best_conf >= TABLE_CLS_STRONG
++        if not accept:
++            det_tile0 = str(row.get("det_tile") or row.get("tile") or "")
++            new_tile, new_conf = _remap_trusted_det(
++                det_tile0, det_conf, top_tile, votes, best_conf,
+             )
+-            trusted = det_conf >= TABLE_TRUST_CONF
+-            if trusted:
+-                if debug:
+-                    continue
+-                accept = votes >= len(chunk) and best_conf >= TABLE_CLS_STRONG
+-                if not accept:
+-                    # 可信检测标签保留；但做配置驱动的定向混淆校正（默认规则：南风 + 分类器弱支持 → 西风）
+-                    det_tile0 = str(row.get("det_tile") or row.get("tile") or "")
+-                    new_tile, new_conf = _remap_trusted_det(
+-                        det_tile0, det_conf, top_tile, votes, best_conf,
+-                    )
+-                    if new_tile != str(row.get("tile") or ""):
+-                        row["tile"] = new_tile
+-                        row["conf"] = round(float(new_conf), 3)
+-                        row["cls_source"] = "det_remap"
+-                    continue
+-            else:
+-                accept = (
+-                    (votes >= 3 and best_conf >= TABLE_CLS_MIN)
+-                    or (votes >= 2 and best_conf >= TABLE_CLS_ACCEPT)
+-                )
+-                if not accept:
+-                    continue
+-            # P2：桌面牌牌名的可配置后处理校准（纯函数，enabled=false 时直通；手牌流程不调用）
+-            if best_probs is not None:
+-                cal_tile, cal_conf = _calibrate_tile_label(top_tile, best_conf, best_probs, _TILE_CLASSES)
+-                if cal_tile != top_tile:
+-                    top_tile, best_conf = cal_tile, cal_conf
+-            if top_tile != str(row.get("tile") or ""):
+-                row["tile"] = top_tile
+-                row["conf"] = round(best_conf, 3)
+-                row["cls_source"] = "cls_vote"
+-            else:
+-                row["conf"] = round(max(float(row.get("conf") or 0.0), best_conf), 3)
+-                row["cls_source"] = row.get("cls_source") or "cls_vote"
++            if new_tile != str(row.get("tile") or ""):
++                row["tile"] = new_tile
++                row["conf"] = round(float(new_conf), 3)
++                row["cls_source"] = "det_remap"
++            return
++    else:
++        accept = (
++            (votes >= 3 and best_conf >= TABLE_CLS_MIN)
++            or (votes >= 2 and best_conf >= TABLE_CLS_ACCEPT)
++        )
++        if not accept:
++            return
++    if best_probs is not None:
++        cal_tile, cal_conf = _calibrate_tile_label(top_tile, best_conf, best_probs, _TILE_CLASSES)
++        if cal_tile != top_tile:
++            top_tile, best_conf = cal_tile, cal_conf
++    if top_tile != str(row.get("tile") or ""):
++        row["tile"] = top_tile
++        row["conf"] = round(best_conf, 3)
++        row["cls_source"] = "cls_vote"
++    else:
++        row["conf"] = round(max(float(row.get("conf") or 0.0), best_conf), 3)
++        row["cls_source"] = row.get("cls_source") or "cls_vote"
+ 
+ 
+ def _fast_new_cls_enabled() -> bool:
+@@ -1626,6 +1792,102 @@ def _looks_like_tile_back(frame: np.ndarray, box: Sequence[float]) -> bool:
+     return bool(float(green.mean()) > 0.5)
+ 
+ 
++def _wide_table_roi_box(
++    width: int, height: int, hand_band: Optional[Sequence[float]] = None
++) -> Optional[tuple[int, int, int, int]]:
++    """覆盖中央牌堆与四家副露带外接矩形的单次放大检测 ROI（比例几何，纯规则）。
++
++    解决固定 ``TABLE_ROI`` 只盖住部分副露带、导致还要额外跑整帧/副露 ROI 的问题：
++    单次宽 ROI 替代「整帧桌面候选 + 中央 ROI + 副露 ROI」多次放大检测。
++    """
++    xs_min = [TABLE_ROI[0]]
++    ys_min = [TABLE_ROI[1]]
++    xs_max = [TABLE_ROI[2]]
++    ys_max = [TABLE_ROI[3]]
++    for poly in (MELD_ZONES or {}).values():
++        if not poly:
++            continue
++        xs_min.append(min(float(p[0]) for p in poly))
++        xs_max.append(max(float(p[0]) for p in poly))
++        ys_min.append(min(float(p[1]) for p in poly))
++        ys_max.append(max(float(p[1]) for p in poly))
++    x1 = max(0.0, min(xs_min) - 0.01)
++    y1 = max(0.0, min(ys_min) - 0.01)
++    x2 = min(1.0, max(xs_max) + 0.01)
++    y2 = min(0.635, max(ys_max) + 0.01)
++    # 注意：不按 hand_band[0] 截短 ROI 裁切下沿（手牌举高时会把底部副露/河牌裁出 ROI）；
++    # 手牌仍由后面 _in_hand_band / _hand_band_overlap 按框过滤，不误收手牌。
++    rx1, ry1 = int(round(width * x1)), int(round(height * y1))
++    rx2, ry2 = int(round(width * x2)), int(round(height * y2))
++    if rx2 - rx1 < 160 or ry2 - ry1 < 80:
++        return None
++    return (max(0, rx1), max(0, ry1), min(int(width), rx2), min(int(height), ry2))
++
++
++def classify_visibility(
++    frame: Any, row: Mapping[str, Any], *, median_w: Optional[float] = None
++) -> dict[str, Any]:
++    """牌面可见性七态分级（纯几何与像素统计，不看牌名结果，不读 GT）。
++
++    七态：``front / back / side / tilted / occluded_partial / merged_suspect / unreadable``。
++    ``readable``：牌面信息是否足以支持判名（供 ``strict_readability=True`` 隔离使用）。
++    """
++    box = row.get("box") or []
++    bw = max(1.0, float(box[2]) - float(box[0])) if len(box) >= 4 else 1.0
++    bh = max(1.0, float(box[3]) - float(box[1])) if len(box) >= 4 else 1.0
++    face_s = float(row.get("face_score") if row.get("face_score") is not None else 0.0)
++    if "face_score" not in row and frame is not None and cv2 is not None and len(box) >= 4:
++        try:
++            face_s = float(tile_face_fraction(frame, box))
++        except Exception:
++            face_s = 0.0
++    quality = float(row.get("quality") if row.get("quality") is not None else 0.5)
++    # 角度：优先用透视校正得到的四边形长边角，否则标记为轴对齐粗角
++    angle_deg = row.get("_persp_angle_deg")
++    angle_kind = "perspective_quad_long_edge"
++    if angle_deg is None:
++        angle_deg = 0.0
++        angle_kind = "box_axis_aligned"
++
++    is_back = False
++    if frame is not None and cv2 is not None and len(box) >= 4:
++        try:
++            is_back = bool(_looks_like_tile_back(frame, box))
++        except Exception:
++            is_back = False
++
++    state = "front"
++    if is_back:
++        state = "back"
++    elif face_s < 0.20 and quality < 0.35:
++        state = "unreadable"
++    elif (bw < 0.78 * bh and face_s < 0.45) or (bw / bh < 0.45):
++        # 窄高条且米白牌面占比不高：更像侧立牌的白色侧面/侧面残条
++        state = "side"
++    elif median_w and bw > 1.55 * median_w and face_s >= 0.25:
++        state = "merged_suspect"
++    elif face_s < 0.35 or quality < 0.30:
++        state = "occluded_partial"
++    elif abs(float(angle_deg)) >= 12.0:
++        state = "tilted"
++
++    if state in ("back", "unreadable"):
++        readable = False
++    elif state in ("side", "merged_suspect"):
++        readable = False
++    elif state == "occluded_partial":
++        # 部分遮挡里只有分类置信度较高时才认为可读（概率来自分类器，不涉及 GT）
++        cc = row.get("cls_conf")
++        readable = bool(cc is not None and float(cc) >= 0.85)
++    else:
++        readable = True
++    return {
++        "vis_state": state, "readable": bool(readable),
++        "face_score": round(face_s, 3), "quality": round(quality, 3),
++        "angle_deg": round(float(angle_deg), 2), "angle_kind": angle_kind,
++    }
++
++
+ def _same_tile(a: Sequence[float], b: Sequence[float]) -> bool:
+     """判断两个框是否指向同一张牌：中心距离小于约半张牌宽/高。"""
+     acx, acy = (a[0] + a[2]) / 2, (a[1] + a[3]) / 2

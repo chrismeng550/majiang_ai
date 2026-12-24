@@ -1,0 +1,273 @@
+{
+  "runs": {
+    "r1": {
+      "40-100": {
+        "result_fps": 1.05,
+        "lag_p50": 1.22,
+        "lag_p90": 1.87,
+        "lag_max": 3.33,
+        "frame_ms_mean": 501.0,
+        "frame_ms_fast": 266.0,
+        "frame_ms_full": 534.0,
+        "n_fast": 8,
+        "n_full": 58,
+        "gt_top1": 0.88,
+        "gt_recall": 0.807,
+        "pred_precision": 0.471,
+        "gt_correct": 1400,
+        "gt_matched": 1591,
+        "gt_total": 1972
+      },
+      "280-320": {
+        "result_fps": 1.0,
+        "lag_p50": 1.51,
+        "lag_p90": 2.3,
+        "lag_max": 4.25,
+        "frame_ms_mean": 593.0,
+        "frame_ms_fast": 294.0,
+        "frame_ms_full": 638.0,
+        "n_fast": 6,
+        "n_full": 40,
+        "gt_top1": 0.838,
+        "gt_recall": 0.913,
+        "pred_precision": 0.607,
+        "gt_correct": 423,
+        "gt_matched": 505,
+        "gt_total": 553
+      }
+    },
+    "r2": {
+      "40-100": {
+        "result_fps": 1.05,
+        "lag_p50": 1.2,
+        "lag_p90": 1.83,
+        "lag_max": 4.14,
+        "frame_ms_mean": 488.0,
+        "frame_ms_fast": 258.0,
+        "frame_ms_full": 510.0,
+        "n_fast": 6,
+        "n_full": 64,
+        "gt_top1": 0.934,
+        "gt_recall": 0.782,
+        "pred_precision": 0.404,
+        "gt_correct": 1214,
+        "gt_matched": 1300,
+        "gt_total": 1663
+      },
+      "280-320": {
+        "result_fps": 1.025,
+        "lag_p50": 1.47,
+        "lag_p90": 2.09,
+        "lag_max": 3.73,
+        "frame_ms_mean": 585.0,
+        "frame_ms_fast": 375.0,
+        "frame_ms_full": 611.0,
+        "n_fast": 5,
+        "n_full": 41,
+        "gt_top1": 0.834,
+        "gt_recall": 0.885,
+        "pred_precision": 0.569,
+        "gt_correct": 387,
+        "gt_matched": 464,
+        "gt_total": 524
+      }
+    },
+    "r3": {
+      "40-100": {
+        "result_fps": 1.033,
+        "lag_p50": 1.25,
+        "lag_p90": 1.97,
+        "lag_max": 3.94,
+        "frame_ms_mean": 509.0,
+        "frame_ms_fast": 292.0,
+        "frame_ms_full": 534.0,
+        "n_fast": 7,
+        "n_full": 60,
+        "gt_top1": 0.941,
+        "gt_recall": 0.762,
+        "pred_precision": 0.429,
+        "gt_correct": 1395,
+        "gt_matched": 1482,
+        "gt_total": 1945
+      },
+      "280-320": {
+        "result_fps": 1.0,
+        "lag_p50": 1.28,
+        "lag_p90": 1.81,
+        "lag_max": 4.55,
+        "frame_ms_mean": 601.0,
+        "frame_ms_fast": 305.0,
+        "frame_ms_full": 631.0,
+        "n_fast": 4,
+        "n_full": 39,
+        "gt_top1": 0.894,
+        "gt_recall": 0.86,
+        "pred_precision": 0.601,
+        "gt_correct": 500,
+        "gt_matched": 559,
+        "gt_total": 650
+      }
+    }
+  },
+  "median_range": {
+    "40-100": {
+      "result_fps": {
+        "median": 1.05,
+        "min": 1.033,
+        "max": 1.05
+      },
+      "lag_p50": {
+        "median": 1.22,
+        "min": 1.2,
+        "max": 1.25
+      },
+      "lag_p90": {
+        "median": 1.87,
+        "min": 1.83,
+        "max": 1.97
+      },
+      "lag_max": {
+        "median": 3.94,
+        "min": 3.33,
+        "max": 4.14
+      },
+      "frame_ms_mean": {
+        "median": 501.0,
+        "min": 488.0,
+        "max": 509.0
+      },
+      "frame_ms_fast": {
+        "median": 266.0,
+        "min": 258.0,
+        "max": 292.0
+      },
+      "frame_ms_full": {
+        "median": 534.0,
+        "min": 510.0,
+        "max": 534.0
+      },
+      "n_fast": {
+        "median": 7,
+        "min": 6,
+        "max": 8
+      },
+      "n_full": {
+        "median": 60,
+        "min": 58,
+        "max": 64
+      },
+      "gt_top1": {
+        "median": 0.934,
+        "min": 0.88,
+        "max": 0.941
+      },
+      "gt_recall": {
+        "median": 0.782,
+        "min": 0.762,
+        "max": 0.807
+      },
+      "pred_precision": {
+        "median": 0.429,
+        "min": 0.404,
+        "max": 0.471
+      },
+      "gt_correct": {
+        "median": 1395,
+        "min": 1214,
+        "max": 1400
+      },
+      "gt_matched": {
+        "median": 1482,
+        "min": 1300,
+        "max": 1591
+      },
+      "gt_total": {
+        "median": 1945,
+        "min": 1663,
+        "max": 1972
+      }
+    },
+    "280-320": {
+      "result_fps": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.025
+      },
+      "lag_p50": {
+        "median": 1.47,
+        "min": 1.28,
+        "max": 1.51
+      },
+      "lag_p90": {
+        "median": 2.09,
+        "min": 1.81,
+        "max": 2.3
+      },
+      "lag_max": {
+        "median": 4.25,
+        "min": 3.73,
+        "max": 4.55
+      },
+      "frame_ms_mean": {
+        "median": 593.0,
+        "min": 585.0,
+        "max": 601.0
+      },
+      "frame_ms_fast": {
+        "median": 305.0,
+        "min": 294.0,
+        "max": 375.0
+      },
+      "frame_ms_full": {
+        "median": 631.0,
+        "min": 611.0,
+        "max": 638.0
+      },
+      "n_fast": {
+        "median": 5,
+        "min": 4,
+        "max": 6
+      },
+      "n_full": {
+        "median": 40,
+        "min": 39,
+        "max": 41
+      },
+      "gt_top1": {
+        "median": 0.838,
+        "min": 0.834,
+        "max": 0.894
+      },
+      "gt_recall": {
+        "median": 0.885,
+        "min": 0.86,
+        "max": 0.913
+      },
+      "pred_precision": {
+        "median": 0.601,
+        "min": 0.569,
+        "max": 0.607
+      },
+      "gt_correct": {
+        "median": 423,
+        "min": 387,
+        "max": 500
+      },
+      "gt_matched": {
+        "median": 505,
+        "min": 464,
+        "max": 559
+      },
+      "gt_total": {
+        "median": 553,
+        "min": 524,
+        "max": 650
+      }
+    }
+  },
+  "hashes": [
+    "1bb8b9598f51a56a1d6fce482c79a1dbce361410347bb8ee004388318a47707c *mahjong/table_memory.py",
+    "7622a6b73ae4f6cb9b114a823a7dede6acf8db7c2f5c00f2e6112c06e23145da *mahjong/live_server.py",
+    "bb8d15c6c28abc057ca9e154ceeb755ef7e6ef371daf2c5d93f10e6c2c58a21b *mahjong/vision_auto.py"
+  ]
+}

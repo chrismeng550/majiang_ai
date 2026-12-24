@@ -586,6 +586,56 @@ def _order_tiles_by_box(tiles: Sequence[str], hand_rows: Sequence[Any]) -> list[
     return order if Counter(order) == Counter(tl) else tl
 
 
+def _stabilize_hand_display_order(
+    prev_order: Sequence[str], stable_tiles: Sequence[str], hand_rows: Sequence[Any],
+) -> list[str]:
+    """手牌 HUD 显示的物理顺序稳定器（R8-P15，替代单帧 ``_order_tiles_by_box`` 回退逻辑）。
+
+    旧逻辑问题：只在“当前帧手牌框数量与牌名多重集都和锁定手牌完全一致”时按框排序，
+    一旦遇到 skip_hand 帧（rows=[]）、手指遮挡（少 1~2 张）或摸牌瞬间，就回退成
+    ``hand_lock.tiles``（按花色点数排序）——用户看到手牌顺序忽而物理、忽而按花色排。
+
+    本函数保证：
+      1. 当前框完全匹配时：按框中心 x 从左到右返回真实物理顺序；
+      2. 不完全匹配时：优先保留上一次物理顺序（剔除已不在 ``stable_tiles`` 中的牌），
+         新增牌（摸牌等）尽量按本帧框位置插入对应槽位，找不到对应框时追加在末尾；
+      3. 输出的多重集与 ``stable_tiles`` 恒等，不再跳回花色排序。
+    """
+    tl = [str(x) for x in (stable_tiles or [])]
+    if not tl:
+        return []
+    rows: list[tuple[float, str]] = []
+    for r in (hand_rows or []):
+        if not hasattr(r, "get"):
+            continue
+        b = r.get("box")
+        if isinstance(b, (list, tuple)) and len(b) >= 4:
+            rows.append(((float(b[0]) + float(b[2])) / 2.0, str(r.get("tile") or "")))
+    rows.sort(key=lambda x: x[0])
+    order = [t for _x, t in rows]
+    if len(order) == len(tl) and Counter(order) == Counter(tl):
+        return order
+
+    # 保留上一次物理顺序里仍存在于稳定手牌中的牌（多重集计数保护同名）
+    rem_tl = Counter(tl)
+    kept: list[str] = []
+    for t in (prev_order or []):
+        if rem_tl.get(t, 0) > 0:
+            kept.append(t)
+            rem_tl[t] -= 1
+    # 新增牌（摸牌/遮挡解除新出现的牌）追加在右端（摸牌物理上多在手牌右端），保证多重集与稳定手牌一致
+    leftover: list[str] = []
+    for t in tl:
+        if rem_tl.get(t, 0) > 0:
+            leftover.append(t)
+            rem_tl[t] -= 1
+    result = kept + leftover
+    # 多重集兜底：确保严格等于 tl 的 Counter 与长度
+    if len(result) != len(tl) or Counter(result) != Counter(tl):
+        return tl
+    return result
+
+
 def _filter_hand_band_history(
     history: Sequence[Any], hand_boxes: Sequence[Any], frame_w: float, frame_h: float,
 ) -> list[dict]:
@@ -2435,6 +2485,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     ROI_GAP = 1.0                             # 动态播放时 ROI 局部放大检测的间隔（秒）：既保留召回又省 ~200ms/帧
     resume_reset = False   # 刚从“回放已保存结果”切回实时：下一帧先清空牌桌记忆/手牌，避免拿旧状态续上
     applied_hand_melds: set[int] = set()   # R8-P4：已同步到手牌锁定的本家副露 id（每条只应用一次）
+    hand_disp_order: list[str] = []         # R8-P15：手牌 HUD 物理显示顺序（跨帧保持，避免回退成花色排序）
 
     def _store(res: dict[str, Any], bucket: int, fast: bool, t: Optional[float] = None,
                input_t: Optional[float] = None) -> None:
@@ -2476,8 +2527,12 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             extra["skip_hand"] = True
             if hand_boxes_hint:
                 extra["hand_boxes_hint"] = hand_boxes_hint
-        if not roi:
-            extra["roi"] = False
+        # 显式传递 roi=True/False：旧代码只在 roi=False 时传，roi=True 时省略 → 引擎默认 roi=None 会按 not fast 关掉 fast 帧 ROI
+        extra["roi"] = bool(roi)
+        if fast:
+            _ftm = str(os.environ.get("MAHJONG_FAST_TABLE_MODE", "wide_once") or "wide_once").strip()
+            if _ftm and _ftm != "default":
+                extra["table_detect_mode"] = _ftm
         # 动态链路：同一张牌被整帧/局部放大重复框出多次时，只对代表框做分类复核、其余复制结果
         # （vision_auto._refine_table_rows 的 cluster_duplicates），牌名不变、分类张数下降。
         if _env_flag("MAHJONG_CLUSTER_DUP", "1"):
@@ -2502,7 +2557,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
     def _run(frame: Any, t: float, rules: Any, fast: bool, roi: bool = True) -> dict[str, Any]:
         """单帧识别 + 手牌锁定 + 牌桌记忆（区域锁定 / 手来向 / 轮转归属 / 吃碰杠 / 规则纠错）。"""
-        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset, last_hand_boxes, last_hand_full_t, last_roi_t, applied_hand_melds
+        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset, last_hand_boxes, last_hand_full_t, last_roi_t, applied_hand_melds, hand_disp_order
         if resume_reset:
             # 中间一段是回放、没跑实时识别：牌桌记忆停在回放前，直接续上会把旧轨迹套到新画面
             with contextlib.suppress(Exception):
@@ -2518,6 +2573,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             pending_origins.clear()   # Step 5A：重置后待回填的手来向也作废（框位置已不可信）
             last_hand_boxes = []
             last_hand_full_t = -1e9
+            hand_disp_order = []
             resume_reset = False
         last_t = memory.last_t
         jumped = last_t is not None and (t < last_t - 0.5 or t - last_t > memory.reset_gap)
@@ -2532,6 +2588,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             recent_frames.clear()
             last_hand_boxes = []
             last_hand_full_t = -1e9
+            hand_disp_order = []
         gray = _small_gray(frame, 640)
         motion = None
         if prev_gray is not None and gray is not None:
@@ -2609,7 +2666,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             frame, rules, fast=fast, known_boxes=known, skip_hand=skip_hand,
             hand_boxes_hint=hand_hint or None, roi=roi,
         )
-        if roi and not fast:
+        if roi:
             last_roi_t = float(t)
         if res.get("hand"):
             with contextlib.suppress(Exception):
@@ -2799,8 +2856,13 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 # 证据层还没建立手牌状态（首帧残缺/不足 min_hand）：识别结果只用于显示，
                 # 不进入出牌证据（v2 的 discard 只由完整手牌帧的集合变化产出）
                 stable_tiles = [str(x) for x in (res.get("hand_tiles") or []) if str(x or "").strip()]
-        # R8-P12：输出层按真实物理位置排手牌（从左到右）；内部稳定器/锁定器保持点数排序不动
-        stable_tiles = _order_tiles_by_box(stable_tiles, hand_rows_v2 if hand_v2 else (res.get("hand") or []))
+        # R8-P15：输出层按真实物理位置排手牌并跨帧保持（skip_hand/遮挡时不回退花色排序）
+        if _env_flag("MAHJONG_HAND_ORDER_STABLE", "1"):
+            _hrows_ord = (hand_rows_v2 if hand_rows_v2 else (res.get("hand") or []))
+            hand_disp_order = _stabilize_hand_display_order(hand_disp_order, stable_tiles, _hrows_ord)
+            stable_tiles = list(hand_disp_order)
+        else:
+            stable_tiles = _order_tiles_by_box(stable_tiles, hand_rows_v2 if hand_v2 else (res.get("hand") or []))
         res["hand_tiles"] = stable_tiles
         res["hand_locked"] = bool(hand_lock.locked)
         res["hand_lock"] = hand_lock.summary()
@@ -2840,7 +2902,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                                          from_player=str(_m.get("from_player") or ""))
                     hand_stab.reset(hand_lock.tiles)
                     hand_tracker.reset(hand_lock.tiles)
-                    stable_tiles = _order_tiles_by_box(list(hand_lock.tiles), hand_rows_v2 if hand_v2 else (res.get("hand") or []))
+                    _hrows_ord = (hand_rows_v2 if hand_rows_v2 else (res.get("hand") or []))
+                    hand_disp_order = _stabilize_hand_display_order(hand_disp_order, list(hand_lock.tiles), _hrows_ord)
+                    stable_tiles = list(hand_disp_order)
                     res["hand_tiles"] = stable_tiles
                     res["hand_lock"] = hand_lock.summary()
         if record.marks:
@@ -3050,7 +3114,12 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             ) or (last_bucket is not None and (t - float(last_bucket)) >= _afl)
             # 播放中按 ROI_GAP 隔一段时间做一次 ROI 局部放大检测（保留小牌召回，同时大幅降低平均帧耗时）；
             # 桌面有明显变化（desk_diff >= KEYFRAME_DIFF）时立即做一次；暂停/几乎停住时每次都做。
-            roi_now = (not fast) and (
+            # R8-P15：fast 追赶帧也允许按间隔做中央放大 ROI（否则连续播放几乎全是 fast 帧，小牌永远不做放大检测）
+            try:
+                _fast_roi_gap = float(str(os.environ.get("MAHJONG_FAST_ROI_GAP", "0.8") or "0.8").strip())
+            except ValueError:
+                _fast_roi_gap = 0.8
+            roi_now = ((not fast) or _fast_roi_gap <= 0 or (t - last_roi_t) >= _fast_roi_gap or (t - last_roi_t) < 0) and (
                 (not playing)
                 or (keyframe_gate and desk_diff is not None and desk_diff >= KEYFRAME_DIFF)
                 or (t - last_roi_t) >= ROI_GAP

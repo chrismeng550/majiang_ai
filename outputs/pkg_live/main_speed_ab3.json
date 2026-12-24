@@ -1,0 +1,142 @@
+{
+  "B0_recheck": {
+    "t40_mean": 1274.0,
+    "t40_p50": 1201.8,
+    "t280_mean": 1188.8,
+    "40_raw": {
+      "ok": 305,
+      "wrong": 10,
+      "gt": 345,
+      "pred": 687,
+      "all_rate": 0.8841,
+      "recall45": 0.913,
+      "pair_top1": 0.9683,
+      "precision": 0.4585
+    },
+    "40_den": {
+      "ok": 301,
+      "wrong": 11,
+      "gt": 323,
+      "pred": 687,
+      "all_rate": 0.9319,
+      "recall45": 0.9659,
+      "pair_top1": 0.9647,
+      "precision": 0.4541
+    },
+    "280_raw": {
+      "ok": 87,
+      "wrong": 6,
+      "gt": 97,
+      "pred": 145,
+      "all_rate": 0.8969,
+      "recall45": 0.9588,
+      "pair_top1": 0.9355,
+      "precision": 0.6414
+    }
+  },
+  "wide_noCut_full": {
+    "t40_mean": 646.6,
+    "t40_p50": 618.0,
+    "t280_mean": 982.7,
+    "40_raw": {
+      "ok": 309,
+      "wrong": 7,
+      "gt": 345,
+      "pred": 712,
+      "all_rate": 0.8957,
+      "recall45": 0.9159,
+      "pair_top1": 0.9778,
+      "precision": 0.4438
+    },
+    "40_den": {
+      "ok": 305,
+      "wrong": 8,
+      "gt": 323,
+      "pred": 712,
+      "all_rate": 0.9443,
+      "recall45": 0.969,
+      "pair_top1": 0.9744,
+      "precision": 0.4396
+    },
+    "280_raw": {
+      "ok": 77,
+      "wrong": 11,
+      "gt": 97,
+      "pred": 177,
+      "all_rate": 0.7938,
+      "recall45": 0.9072,
+      "pair_top1": 0.875,
+      "precision": 0.4972
+    }
+  },
+  "wide_noCut_skiphand": {
+    "t40_mean": 365.1,
+    "t40_p50": 343.7,
+    "t280_mean": 621.2,
+    "40_raw": {
+      "ok": 309,
+      "wrong": 7,
+      "gt": 345,
+      "pred": 722,
+      "all_rate": 0.8957,
+      "recall45": 0.9159,
+      "pair_top1": 0.9778,
+      "precision": 0.4377
+    },
+    "40_den": {
+      "ok": 305,
+      "wrong": 8,
+      "gt": 323,
+      "pred": 722,
+      "all_rate": 0.9443,
+      "recall45": 0.969,
+      "pair_top1": 0.9744,
+      "precision": 0.4335
+    },
+    "280_raw": {
+      "ok": 77,
+      "wrong": 11,
+      "gt": 97,
+      "pred": 177,
+      "all_rate": 0.7938,
+      "recall45": 0.9072,
+      "pair_top1": 0.875,
+      "precision": 0.4972
+    }
+  },
+  "wide_noCut_fast": {
+    "t40_mean": 245.9,
+    "t40_p50": 233.8,
+    "t280_mean": 404.0,
+    "40_raw": {
+      "ok": 303,
+      "wrong": 13,
+      "gt": 345,
+      "pred": 722,
+      "all_rate": 0.8783,
+      "recall45": 0.9159,
+      "pair_top1": 0.9589,
+      "precision": 0.4377
+    },
+    "40_den": {
+      "ok": 299,
+      "wrong": 14,
+      "gt": 323,
+      "pred": 722,
+      "all_rate": 0.9257,
+      "recall45": 0.969,
+      "pair_top1": 0.9553,
+      "precision": 0.4335
+    },
+    "280_raw": {
+      "ok": 75,
+      "wrong": 13,
+      "gt": 97,
+      "pred": 177,
+      "all_rate": 0.7732,
+      "recall45": 0.9072,
+      "pair_top1": 0.8523,
+      "precision": 0.4972
+    }
+  }
+}

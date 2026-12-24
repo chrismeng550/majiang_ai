@@ -1,0 +1,25 @@
+--- a/mahjong/live_server.py
++++ b/mahjong/live_server.py
+@@ -2609,7 +2609,7 @@
+             frame, rules, fast=fast, known_boxes=known, skip_hand=skip_hand,
+             hand_boxes_hint=hand_hint or None, roi=roi,
+         )
+-        if roi and not fast:
++        if roi:  # B-main 补丁建议：fast 帧按门控开启 ROI 时也更新计时器，避免下个 fast 帧连开
+             last_roi_t = float(t)
+         if res.get("hand"):
+             with contextlib.suppress(Exception):
+@@ -3050,7 +3050,12 @@
+             ) or (last_bucket is not None and (t - float(last_bucket)) >= _afl)
+             # 播放中按 ROI_GAP 隔一段时间做一次 ROI 局部放大检测（保留小牌召回，同时大幅降低平均帧耗时）；
+             # 桌面有明显变化（desk_diff >= KEYFRAME_DIFF）时立即做一次；暂停/几乎停住时每次都做。
+-            roi_now = (not fast) and (
++            _fast_roi_gap_raw = str(os.environ.get("MAHJONG_FAST_ROI_GAP", "1.2") or "1.2").strip()
++            try:
++                _fast_roi_gap = float(_fast_roi_gap_raw)
++            except ValueError:
++                _fast_roi_gap = 1.2
++            roi_now = ((not fast) or _fast_roi_gap <= 0 or (t - last_roi_t) >= _fast_roi_gap) and (
+                 (not playing)
+                 or (keyframe_gate and desk_diff is not None and desk_diff >= KEYFRAME_DIFF)
+                 or (t - last_roi_t) >= ROI_GAP

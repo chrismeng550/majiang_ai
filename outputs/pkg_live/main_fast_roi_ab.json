@@ -1,0 +1,270 @@
+{
+  "note": "GT exact timestamps, single process serial, cluster_duplicates=True",
+  "variants": {
+    "fast_roi_never": {
+      "t40_mean": 321.0,
+      "t40_p50": 288.4,
+      "t40_p90": 474.2,
+      "t280_mean": 403.1,
+      "t280_p50": 315.8,
+      "t280_p90": 555.1,
+      "roi_frame_share": 0.0,
+      "40": {
+        "raw": {
+          "ok": 285,
+          "wrong": 17,
+          "gt": 345,
+          "pred": 585,
+          "all_rate": 0.8261,
+          "recall45": 0.8754,
+          "pair_top1": 0.9437,
+          "precision": 0.5162
+        },
+        "denoised": {
+          "ok": 284,
+          "wrong": 17,
+          "gt": 323,
+          "pred": 585,
+          "all_rate": 0.8793,
+          "recall45": 0.9319,
+          "pair_top1": 0.9435,
+          "precision": 0.5145
+        }
+      },
+      "280": {
+        "raw": {
+          "ok": 68,
+          "wrong": 20,
+          "gt": 97,
+          "pred": 131,
+          "all_rate": 0.701,
+          "recall45": 0.9072,
+          "pair_top1": 0.7727,
+          "precision": 0.6718
+        },
+        "denoised": {
+          "ok": 68,
+          "wrong": 20,
+          "gt": 97,
+          "pred": 131,
+          "all_rate": 0.701,
+          "recall45": 0.9072,
+          "pair_top1": 0.7727,
+          "precision": 0.6718
+        }
+      }
+    },
+    "fast_roi_always": {
+      "t40_mean": 617.2,
+      "t40_p50": 571.6,
+      "t40_p90": 945.5,
+      "t280_mean": 879.7,
+      "t280_p50": 885.2,
+      "t280_p90": 1164.4,
+      "roi_frame_share": 1.0,
+      "40": {
+        "raw": {
+          "ok": 301,
+          "wrong": 14,
+          "gt": 345,
+          "pred": 687,
+          "all_rate": 0.8725,
+          "recall45": 0.913,
+          "pair_top1": 0.9556,
+          "precision": 0.4585
+        },
+        "denoised": {
+          "ok": 297,
+          "wrong": 15,
+          "gt": 323,
+          "pred": 687,
+          "all_rate": 0.9195,
+          "recall45": 0.9659,
+          "pair_top1": 0.9519,
+          "precision": 0.4541
+        }
+      },
+      "280": {
+        "raw": {
+          "ok": 83,
+          "wrong": 10,
+          "gt": 97,
+          "pred": 145,
+          "all_rate": 0.8557,
+          "recall45": 0.9588,
+          "pair_top1": 0.8925,
+          "precision": 0.6414
+        },
+        "denoised": {
+          "ok": 83,
+          "wrong": 10,
+          "gt": 97,
+          "pred": 145,
+          "all_rate": 0.8557,
+          "recall45": 0.9588,
+          "pair_top1": 0.8925,
+          "precision": 0.6414
+        }
+      }
+    },
+    "fast_roi_gap1.2": {
+      "t40_mean": 476.5,
+      "t40_p50": 412.7,
+      "t40_p90": 781.5,
+      "t280_mean": 672.8,
+      "t280_p50": 578.8,
+      "t280_p90": 1306.0,
+      "roi_frame_share": 0.3896,
+      "40": {
+        "raw": {
+          "ok": 293,
+          "wrong": 14,
+          "gt": 345,
+          "pred": 621,
+          "all_rate": 0.8493,
+          "recall45": 0.8899,
+          "pair_top1": 0.9544,
+          "precision": 0.4944
+        },
+        "denoised": {
+          "ok": 291,
+          "wrong": 14,
+          "gt": 323,
+          "pred": 621,
+          "all_rate": 0.9009,
+          "recall45": 0.9443,
+          "pair_top1": 0.9541,
+          "precision": 0.4911
+        }
+      },
+      "280": {
+        "raw": {
+          "ok": 76,
+          "wrong": 16,
+          "gt": 97,
+          "pred": 139,
+          "all_rate": 0.7835,
+          "recall45": 0.9485,
+          "pair_top1": 0.8261,
+          "precision": 0.6619
+        },
+        "denoised": {
+          "ok": 76,
+          "wrong": 16,
+          "gt": 97,
+          "pred": 139,
+          "all_rate": 0.7835,
+          "recall45": 0.9485,
+          "pair_top1": 0.8261,
+          "precision": 0.6619
+        }
+      }
+    },
+    "fast_roi_gap1.2_sh": {
+      "t40_mean": 304.1,
+      "t40_p50": 236.6,
+      "t40_p90": 633.2,
+      "t280_mean": 402.0,
+      "t280_p50": 397.6,
+      "t280_p90": 679.2,
+      "roi_frame_share": 0.3896,
+      "40": {
+        "raw": {
+          "ok": 294,
+          "wrong": 18,
+          "gt": 345,
+          "pred": 663,
+          "all_rate": 0.8522,
+          "recall45": 0.9043,
+          "pair_top1": 0.9423,
+          "precision": 0.4706
+        },
+        "denoised": {
+          "ok": 291,
+          "wrong": 17,
+          "gt": 323,
+          "pred": 663,
+          "all_rate": 0.9009,
+          "recall45": 0.9536,
+          "pair_top1": 0.9448,
+          "precision": 0.4646
+        }
+      },
+      "280": {
+        "raw": {
+          "ok": 74,
+          "wrong": 16,
+          "gt": 97,
+          "pred": 157,
+          "all_rate": 0.7629,
+          "recall45": 0.9278,
+          "pair_top1": 0.8222,
+          "precision": 0.5732
+        },
+        "denoised": {
+          "ok": 74,
+          "wrong": 16,
+          "gt": 97,
+          "pred": 157,
+          "all_rate": 0.7629,
+          "recall45": 0.9278,
+          "pair_top1": 0.8222,
+          "precision": 0.5732
+        }
+      }
+    },
+    "full_roi_b0": {
+      "t40_mean": 648.2,
+      "t40_p50": 587.4,
+      "t40_p90": 940.0,
+      "t280_mean": 880.8,
+      "t280_p50": 926.6,
+      "t280_p90": 1262.0,
+      "roi_frame_share": 1.0,
+      "40": {
+        "raw": {
+          "ok": 305,
+          "wrong": 10,
+          "gt": 345,
+          "pred": 690,
+          "all_rate": 0.8841,
+          "recall45": 0.913,
+          "pair_top1": 0.9683,
+          "precision": 0.4565
+        },
+        "denoised": {
+          "ok": 302,
+          "wrong": 11,
+          "gt": 323,
+          "pred": 690,
+          "all_rate": 0.935,
+          "recall45": 0.969,
+          "pair_top1": 0.9649,
+          "precision": 0.4536
+        }
+      },
+      "280": {
+        "raw": {
+          "ok": 87,
+          "wrong": 6,
+          "gt": 97,
+          "pred": 145,
+          "all_rate": 0.8969,
+          "recall45": 0.9588,
+          "pair_top1": 0.9355,
+          "precision": 0.6414
+        },
+        "denoised": {
+          "ok": 87,
+          "wrong": 6,
+          "gt": 97,
+          "pred": 145,
+          "all_rate": 0.8969,
+          "recall45": 0.9588,
+          "pair_top1": 0.9355,
+          "precision": 0.6414
+        }
+      }
+    }
+  }
+}

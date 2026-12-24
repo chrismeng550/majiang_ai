@@ -1,0 +1,242 @@
+{
+  "frames_total": 52,
+  "read_ms": {
+    "mean": 151.0,
+    "p50": 114.5,
+    "p90": 388.8
+  },
+  "ov_cls_enabled": true,
+  "det_backend": "openvino",
+  "modes": {
+    "full_roi": {
+      "all": {
+        "n": 52,
+        "wall_pure_ms": {
+          "mean": 1177.7,
+          "p50": 1093.9,
+          "p90": 1716.2
+        },
+        "detect_full_ms_mean": 341.7,
+        "detect_roi_ms_mean": 561.9,
+        "hand_yolo_ms_mean": 33.8,
+        "cls_infer_ms_mean": 477.5,
+        "crop_tensor_ms_mean": 36.0,
+        "face_frac_ms_mean": 9.0,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 1.5,
+        "n_cls_tensors_mean": 47.7,
+        "n_table_mean": 11.4
+      },
+      "40_100": {
+        "n": 45,
+        "wall_pure_ms": {
+          "mean": 1049.6,
+          "p50": 1035.5,
+          "p90": 1302.6
+        },
+        "detect_full_ms_mean": 340.1,
+        "detect_roi_ms_mean": 546.5,
+        "hand_yolo_ms_mean": 23.6,
+        "cls_infer_ms_mean": 438.2,
+        "crop_tensor_ms_mean": 32.1,
+        "face_frac_ms_mean": 8.2,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 1.49,
+        "n_cls_tensors_mean": 43.6,
+        "n_table_mean": 10.0
+      },
+      "280_320": {
+        "n": 7,
+        "wall_pure_ms": {
+          "mean": 2001.1,
+          "p50": 1890.8,
+          "p90": 2849.4
+        },
+        "detect_full_ms_mean": 352.1,
+        "detect_roi_ms_mean": 660.8,
+        "hand_yolo_ms_mean": 99.6,
+        "cls_infer_ms_mean": 730.1,
+        "crop_tensor_ms_mean": 60.9,
+        "face_frac_ms_mean": 13.9,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 1.57,
+        "n_cls_tensors_mean": 74.6,
+        "n_table_mean": 20.7
+      }
+    },
+    "full_noroi": {
+      "all": {
+        "n": 52,
+        "wall_pure_ms": {
+          "mean": 762.4,
+          "p50": 748.8,
+          "p90": 1086.3
+        },
+        "detect_full_ms_mean": 322.4,
+        "detect_roi_ms_mean": 0.0,
+        "hand_yolo_ms_mean": 40.4,
+        "cls_infer_ms_mean": 409.4,
+        "crop_tensor_ms_mean": 30.7,
+        "face_frac_ms_mean": 5.0,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 0,
+        "n_cls_tensors_mean": 43.3,
+        "n_table_mean": 9.9
+      },
+      "40_100": {
+        "n": 45,
+        "wall_pure_ms": {
+          "mean": 694.1,
+          "p50": 680.5,
+          "p90": 983.9
+        },
+        "detect_full_ms_mean": 323.1,
+        "detect_roi_ms_mean": 0.0,
+        "hand_yolo_ms_mean": 25.1,
+        "cls_infer_ms_mean": 369.3,
+        "crop_tensor_ms_mean": 26.5,
+        "face_frac_ms_mean": 4.2,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 0,
+        "n_cls_tensors_mean": 39.4,
+        "n_table_mean": 8.6
+      },
+      "280_320": {
+        "n": 7,
+        "wall_pure_ms": {
+          "mean": 1201.7,
+          "p50": 1165.7,
+          "p90": 1708.3
+        },
+        "detect_full_ms_mean": 318.4,
+        "detect_roi_ms_mean": 0.0,
+        "hand_yolo_ms_mean": 138.9,
+        "cls_infer_ms_mean": 667.2,
+        "crop_tensor_ms_mean": 57.5,
+        "face_frac_ms_mean": 10.3,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 0,
+        "n_cls_tensors_mean": 68.6,
+        "n_table_mean": 18.7
+      }
+    },
+    "fast": {
+      "all": {
+        "n": 52,
+        "wall_pure_ms": {
+          "mean": 628.8,
+          "p50": 568.6,
+          "p90": 876.9
+        },
+        "detect_full_ms_mean": 340.1,
+        "detect_roi_ms_mean": 0.0,
+        "hand_yolo_ms_mean": 34.8,
+        "cls_infer_ms_mean": 439.6,
+        "crop_tensor_ms_mean": 32.4,
+        "face_frac_ms_mean": 4.7,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 0,
+        "n_cls_tensors_mean": 43.3,
+        "n_table_mean": 9.9
+      },
+      "40_100": {
+        "n": 45,
+        "wall_pure_ms": {
+          "mean": 592.2,
+          "p50": 550.6,
+          "p90": 748.6
+        },
+        "detect_full_ms_mean": 343.3,
+        "detect_roi_ms_mean": 0.0,
+        "hand_yolo_ms_mean": 24.6,
+        "cls_infer_ms_mean": 406.7,
+        "crop_tensor_ms_mean": 27.3,
+        "face_frac_ms_mean": 4.1,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 0,
+        "n_cls_tensors_mean": 39.4,
+        "n_table_mean": 8.6
+      },
+      "280_320": {
+        "n": 7,
+        "wall_pure_ms": {
+          "mean": 864.2,
+          "p50": 876.9,
+          "p90": 1033.9
+        },
+        "detect_full_ms_mean": 319.5,
+        "detect_roi_ms_mean": 0.0,
+        "hand_yolo_ms_mean": 100.1,
+        "cls_infer_ms_mean": 651.0,
+        "crop_tensor_ms_mean": 65.4,
+        "face_frac_ms_mean": 8.4,
+        "n_detect_full_mean": 1,
+        "n_detect_roi_mean": 0,
+        "n_cls_tensors_mean": 68.6,
+        "n_table_mean": 18.7
+      }
+    }
+  },
+  "gt_pair_compare": {
+    "full_roi": {
+      "40_100": {
+        "ok": 199,
+        "wrong": 10,
+        "miss": 7,
+        "gt_counted": 216,
+        "all_rate": 0.9213,
+        "recall45": 0.9676,
+        "pair_top1": 0.9522
+      },
+      "280_320": {
+        "ok": 89,
+        "wrong": 4,
+        "miss": 4,
+        "gt_counted": 97,
+        "all_rate": 0.9175,
+        "recall45": 0.9588,
+        "pair_top1": 0.957
+      }
+    },
+    "full_noroi": {
+      "40_100": {
+        "ok": 193,
+        "wrong": 8,
+        "miss": 13,
+        "gt_counted": 214,
+        "all_rate": 0.9019,
+        "recall45": 0.9393,
+        "pair_top1": 0.9602
+      },
+      "280_320": {
+        "ok": 74,
+        "wrong": 14,
+        "miss": 9,
+        "gt_counted": 97,
+        "all_rate": 0.7629,
+        "recall45": 0.9072,
+        "pair_top1": 0.8409
+      }
+    },
+    "fast": {
+      "40_100": {
+        "ok": 188,
+        "wrong": 13,
+        "miss": 13,
+        "gt_counted": 214,
+        "all_rate": 0.8785,
+        "recall45": 0.9393,
+        "pair_top1": 0.9353
+      },
+      "280_320": {
+        "ok": 70,
+        "wrong": 18,
+        "miss": 9,
+        "gt_counted": 97,
+        "all_rate": 0.7216,
+        "recall45": 0.9072,
+        "pair_top1": 0.7955
+      }
+    }
+  }
+}

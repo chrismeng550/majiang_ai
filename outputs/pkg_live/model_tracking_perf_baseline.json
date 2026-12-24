@@ -1,0 +1,275 @@
+{
+  "real": [
+    {
+      "tag": "40-100 dense 0.3s",
+      "n_frames": 201,
+      "wall_s": 0.768,
+      "tracking_fps": 261.7,
+      "update": {
+        "n": 201,
+        "mean_ms": 3.48,
+        "p50_ms": 2.387,
+        "p90_ms": 7.709,
+        "p99_ms": 12.139,
+        "max_ms": 65.301
+      },
+      "n_tracks_end": 31,
+      "n_gone_end": 13,
+      "n_fixes": 20,
+      "n_melds": 2,
+      "n_revivals": 1,
+      "gt": {
+        "all_correct_rate": 0.7664,
+        "recall": 0.8746,
+        "top1": 0.8762,
+        "fp_rows": 396
+      },
+      "methods": {
+        "_revive_gone": {
+          "calls": 95,
+          "calls_per_frame": 0.47,
+          "total_ms": 4.32,
+          "share_of_update_pct": 0.62
+        },
+        "_rebind": {
+          "calls": 0,
+          "calls_per_frame": 0.0,
+          "total_ms": 0.0,
+          "share_of_update_pct": 0.0
+        },
+        "_match_score": {
+          "calls": 60675,
+          "calls_per_frame": 301.87,
+          "total_ms": 211.24,
+          "share_of_update_pct": 30.2
+        },
+        "_adjacent": {
+          "calls": 0,
+          "calls_per_frame": 0.0,
+          "total_ms": 0.0,
+          "share_of_update_pct": 0.0
+        },
+        "update": {
+          "calls": 201,
+          "calls_per_frame": 1.0,
+          "total_ms": 698.76,
+          "share_of_update_pct": 99.9
+        }
+      }
+    },
+    {
+      "tag": "40-100 sparse 0.9s",
+      "n_frames": 67,
+      "wall_s": 0.24,
+      "tracking_fps": 279.71,
+      "update": {
+        "n": 67,
+        "mean_ms": 3.332,
+        "p50_ms": 2.281,
+        "p90_ms": 7.92,
+        "p99_ms": 11.198,
+        "max_ms": 13.238
+      },
+      "n_tracks_end": 33,
+      "n_gone_end": 4,
+      "n_fixes": 20,
+      "n_melds": 3,
+      "n_revivals": 0,
+      "gt": {
+        "all_correct_rate": 0.6638,
+        "recall": 0.7778,
+        "top1": 0.8535,
+        "fp_rows": 422
+      },
+      "methods": {
+        "_revive_gone": {
+          "calls": 12,
+          "calls_per_frame": 0.18,
+          "total_ms": 0.16,
+          "share_of_update_pct": 0.07
+        },
+        "_rebind": {
+          "calls": 0,
+          "calls_per_frame": 0.0,
+          "total_ms": 0.0,
+          "share_of_update_pct": 0.0
+        },
+        "_match_score": {
+          "calls": 20915,
+          "calls_per_frame": 312.16,
+          "total_ms": 79.67,
+          "share_of_update_pct": 35.69
+        },
+        "_adjacent": {
+          "calls": 0,
+          "calls_per_frame": 0.0,
+          "total_ms": 0.0,
+          "share_of_update_pct": 0.0
+        },
+        "update": {
+          "calls": 67,
+          "calls_per_frame": 1.0,
+          "total_ms": 223.0,
+          "share_of_update_pct": 99.89
+        }
+      }
+    },
+    {
+      "tag": "280-320 holdout 0.9s",
+      "n_frames": 45,
+      "wall_s": 0.384,
+      "tracking_fps": 117.17,
+      "update": {
+        "n": 45,
+        "mean_ms": 7.771,
+        "p50_ms": 7.873,
+        "p90_ms": 11.657,
+        "p99_ms": 20.351,
+        "max_ms": 20.351
+      },
+      "n_tracks_end": 34,
+      "n_gone_end": 2,
+      "n_fixes": 20,
+      "n_melds": 1,
+      "n_revivals": 0,
+      "gt": {
+        "all_correct_rate": 0.8557,
+        "recall": 0.9175,
+        "top1": 0.9326,
+        "fp_rows": 58
+      },
+      "methods": {
+        "_revive_gone": {
+          "calls": 27,
+          "calls_per_frame": 0.6,
+          "total_ms": 0.15,
+          "share_of_update_pct": 0.04
+        },
+        "_rebind": {
+          "calls": 0,
+          "calls_per_frame": 0.0,
+          "total_ms": 0.0,
+          "share_of_update_pct": 0.0
+        },
+        "_match_score": {
+          "calls": 37593,
+          "calls_per_frame": 835.4,
+          "total_ms": 130.54,
+          "share_of_update_pct": 37.33
+        },
+        "_adjacent": {
+          "calls": 0,
+          "calls_per_frame": 0.0,
+          "total_ms": 0.0,
+          "share_of_update_pct": 0.0
+        },
+        "update": {
+          "calls": 45,
+          "calls_per_frame": 1.0,
+          "total_ms": 349.47,
+          "share_of_update_pct": 99.94
+        }
+      }
+    }
+  ],
+  "stress": {
+    "n_frames": 600,
+    "update": {
+      "n": 600,
+      "mean_ms": 6.179,
+      "p50_ms": 5.518,
+      "p90_ms": 10.301,
+      "p99_ms": 17.014,
+      "max_ms": 23.935
+    },
+    "stages": [
+      {
+        "frame": 100,
+        "t": 70.0,
+        "n_tracks": 21,
+        "n_gone": 12,
+        "n_fixes": 20,
+        "n_melds": 2,
+        "p50_ms": 2.873,
+        "p90_ms": 5.779
+      },
+      {
+        "frame": 200,
+        "t": 100.0,
+        "n_tracks": 38,
+        "n_gone": 34,
+        "n_fixes": 20,
+        "n_melds": 2,
+        "p50_ms": 5.179,
+        "p90_ms": 10.038
+      },
+      {
+        "frame": 300,
+        "t": 130.0,
+        "n_tracks": 31,
+        "n_gone": 59,
+        "n_fixes": 20,
+        "n_melds": 2,
+        "p50_ms": 6.119,
+        "p90_ms": 11.606
+      },
+      {
+        "frame": 400,
+        "t": 160.0,
+        "n_tracks": 34,
+        "n_gone": 81,
+        "n_fixes": 20,
+        "n_melds": 2,
+        "p50_ms": 6.012,
+        "p90_ms": 10.258
+      },
+      {
+        "frame": 500,
+        "t": 190.0,
+        "n_tracks": 31,
+        "n_gone": 101,
+        "n_fixes": 20,
+        "n_melds": 2,
+        "p50_ms": 5.581,
+        "p90_ms": 9.758
+      },
+      {
+        "frame": 600,
+        "t": 220.0,
+        "n_tracks": 39,
+        "n_gone": 126,
+        "n_fixes": 20,
+        "n_melds": 2,
+        "p50_ms": 6.755,
+        "p90_ms": 11.97
+      }
+    ],
+    "methods": {
+      "_revive_gone": {
+        "calls": 364,
+        "total_ms": 95.22,
+        "share_of_update_pct": 2.57
+      },
+      "_rebind": {
+        "calls": 0,
+        "total_ms": 0.0,
+        "share_of_update_pct": 0.0
+      },
+      "_match_score": {
+        "calls": 268033,
+        "total_ms": 983.17,
+        "share_of_update_pct": 26.52
+      },
+      "_adjacent": {
+        "calls": 0,
+        "total_ms": 0.0,
+        "share_of_update_pct": 0.0
+      },
+      "update": {
+        "calls": 600,
+        "total_ms": 3698.85,
+        "share_of_update_pct": 99.77
+      }
+    }
+  }
+}

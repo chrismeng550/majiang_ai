@@ -396,7 +396,9 @@ def build_rivers(
     pending: list[dict[str, Any]] = []
     for r in auto_rows:
         tile = str(r.get("tile") or "")
-        if not tile or tile == "?" or r.get("tentative"):
+        # table_history（已确认历史）里即使历史行残留 tentative 标记也不应在显示层二次丢弃（防未归属忽隐忽现）；
+        # 未 confirmed 的 tentative 行仍照旧不进入牌河。
+        if not tile or tile == "?" or (r.get("tentative") and not r.get("confirmed")):
             continue
         zone = str(r.get("zone") or "")
         persisted_event = bool(r.get("event_id") or r.get("event_frozen") or r.get("saved_id"))

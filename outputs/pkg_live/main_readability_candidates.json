@@ -1,0 +1,1394 @@
+[
+ {
+  "group": "back_cand",
+  "t": 48.0,
+  "box": [
+   1195.1,
+   342.9,
+   1333.8,
+   436.4
+  ],
+  "det_tile": "红中",
+  "det_conf": 0.432,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c001"
+ },
+ {
+  "group": "back_cand",
+  "t": 51.0,
+  "box": [
+   1267.5,
+   419.6,
+   1391.2,
+   486.0
+  ],
+  "det_tile": "8万",
+  "det_conf": 0.109,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c002"
+ },
+ {
+  "group": "back_cand",
+  "t": 57.0,
+  "box": [
+   1665.6,
+   416.0,
+   1818.1,
+   572.8
+  ],
+  "det_tile": "白板",
+  "det_conf": 0.253,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c003"
+ },
+ {
+  "group": "back_cand",
+  "t": 57.0,
+  "box": [
+   1261.3,
+   215.6,
+   1372.3,
+   340.3
+  ],
+  "det_tile": "8条",
+  "det_conf": 0.237,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c004"
+ },
+ {
+  "group": "back_cand",
+  "t": 57.0,
+  "box": [
+   1333.6,
+   272.6,
+   1419.8,
+   387.5
+  ],
+  "det_tile": "2条",
+  "det_conf": 0.195,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c005"
+ },
+ {
+  "group": "back_cand",
+  "t": 58.0,
+  "box": [
+   1407.3,
+   341.6,
+   1509.9,
+   463.7
+  ],
+  "det_tile": "2条",
+  "det_conf": 0.189,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c006"
+ },
+ {
+  "group": "back_cand",
+  "t": 70.0,
+  "box": [
+   1299.1,
+   485.2,
+   1367.1,
+   530.0
+  ],
+  "det_tile": "9筒",
+  "det_conf": 0.197,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c007"
+ },
+ {
+  "group": "back_cand",
+  "t": 71.0,
+  "box": [
+   533.9,
+   498.6,
+   662.2,
+   532.0
+  ],
+  "det_tile": "9条",
+  "det_conf": 0.109,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c008"
+ },
+ {
+  "group": "back_cand",
+  "t": 87.0,
+  "box": [
+   755.3,
+   466.1,
+   928.5,
+   522.0
+  ],
+  "det_tile": "红中",
+  "det_conf": 0.249,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c009"
+ },
+ {
+  "group": "back_cand",
+  "t": 87.0,
+  "box": [
+   666.4,
+   474.9,
+   813.3,
+   521.9
+  ],
+  "det_tile": "红中",
+  "det_conf": 0.132,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c010"
+ },
+ {
+  "group": "back_cand",
+  "t": 99.0,
+  "box": [
+   1005.4,
+   403.3,
+   1198.8,
+   462.6
+  ],
+  "det_tile": "红中",
+  "det_conf": 0.124,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c011"
+ },
+ {
+  "group": "back_cand",
+  "t": 228.5,
+  "box": [
+   543.6,
+   268.1,
+   695.5,
+   334.0
+  ],
+  "det_tile": "5条",
+  "det_conf": 0.102,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c012"
+ },
+ {
+  "group": "back_cand",
+  "t": 229.5,
+  "box": [
+   1148.2,
+   373.3,
+   1289.4,
+   493.3
+  ],
+  "det_tile": "3筒",
+  "det_conf": 0.246,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c013"
+ },
+ {
+  "group": "back_cand",
+  "t": 230.0,
+  "box": [
+   800.5,
+   372.1,
+   953.4,
+   491.8
+  ],
+  "det_tile": "3筒",
+  "det_conf": 0.309,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c014"
+ },
+ {
+  "group": "back_cand",
+  "t": 230.0,
+  "box": [
+   597.4,
+   215.8,
+   699.6,
+   271.0
+  ],
+  "det_tile": "3筒",
+  "det_conf": 0.171,
+  "status": "rejected",
+  "reject_reason": "tile_back",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c015"
+ },
+ {
+  "group": "side_cand",
+  "t": 44.0,
+  "box": [
+   1874.1,
+   281.5,
+   1920.0,
+   379.6
+  ],
+  "det_tile": "8筒",
+  "det_conf": 0.123,
+  "status": "rejected",
+  "reject_reason": "edge_sliver",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c016"
+ },
+ {
+  "group": "side_cand",
+  "t": 47.0,
+  "box": [
+   1860.1,
+   390.1,
+   1920.0,
+   516.6
+  ],
+  "det_tile": "9筒",
+  "det_conf": 0.14,
+  "status": "rejected",
+  "reject_reason": "edge_sliver",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c017"
+ },
+ {
+  "group": "side_cand",
+  "t": 51.0,
+  "box": [
+   709.5,
+   486.0,
+   850.6,
+   690.4
+  ],
+  "det_tile": "9筒",
+  "det_conf": 0.31,
+  "status": "rejected",
+  "reject_reason": "oversize",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c018"
+ },
+ {
+  "group": "side_cand",
+  "t": 57.0,
+  "box": [
+   1822.1,
+   413.0,
+   1919.9,
+   622.2
+  ],
+  "det_tile": "8万",
+  "det_conf": 0.159,
+  "status": "rejected",
+  "reject_reason": "edge_sliver",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c019"
+ },
+ {
+  "group": "side_cand",
+  "t": 59.0,
+  "box": [
+   1024.8,
+   213.0,
+   1101.6,
+   313.4
+  ],
+  "det_tile": "7筒",
+  "det_conf": 0.201,
+  "status": "rejected",
+  "reject_reason": "not_tile_face",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c020"
+ },
+ {
+  "group": "side_cand",
+  "t": 59.0,
+  "box": [
+   1404.4,
+   338.3,
+   1511.0,
+   466.2
+  ],
+  "det_tile": "2条",
+  "det_conf": 0.586,
+  "status": "rejected",
+  "reject_reason": "not_tile_face",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": "白板",
+  "id": "c021"
+ },
+ {
+  "group": "side_cand",
+  "t": 72.0,
+  "box": [
+   1186.1,
+   403.4,
+   1318.1,
+   597.6
+  ],
+  "det_tile": "6条",
+  "det_conf": 0.108,
+  "status": "rejected",
+  "reject_reason": "oversize",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c022"
+ },
+ {
+  "group": "side_cand",
+  "t": 74.0,
+  "box": [
+   1853.1,
+   159.2,
+   1920.0,
+   289.6
+  ],
+  "det_tile": "4筒",
+  "det_conf": 0.101,
+  "status": "rejected",
+  "reject_reason": "edge_sliver",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c023"
+ },
+ {
+  "group": "side_cand",
+  "t": 77.0,
+  "box": [
+   1872.7,
+   329.9,
+   1919.2,
+   421.6
+  ],
+  "det_tile": "7万",
+  "det_conf": 0.213,
+  "status": "rejected",
+  "reject_reason": "edge_sliver",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c024"
+ },
+ {
+  "group": "side_cand",
+  "t": 79.0,
+  "box": [
+   191.4,
+   311.6,
+   286.2,
+   462.6
+  ],
+  "det_tile": "2条",
+  "det_conf": 0.218,
+  "status": "rejected",
+  "reject_reason": "not_tile_face",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c025"
+ },
+ {
+  "group": "side_cand",
+  "t": 96.0,
+  "box": [
+   1252.9,
+   347.5,
+   1319.6,
+   434.0
+  ],
+  "det_tile": "9筒",
+  "det_conf": 0.111,
+  "status": "rejected",
+  "reject_reason": "not_tile_face",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c026"
+ },
+ {
+  "group": "side_cand",
+  "t": 286.0,
+  "box": [
+   1364.0,
+   638.2,
+   1488.3,
+   807.2
+  ],
+  "det_tile": "3筒",
+  "det_conf": 0.399,
+  "status": "rejected",
+  "reject_reason": "not_tile_face",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c027"
+ },
+ {
+  "group": "side_cand",
+  "t": 314.0,
+  "box": [
+   222.9,
+   244.7,
+   339.6,
+   485.7
+  ],
+  "det_tile": "红中",
+  "det_conf": 0.19,
+  "status": "rejected",
+  "reject_reason": "oversize",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c028"
+ },
+ {
+  "group": "side_cand",
+  "t": 234.0,
+  "box": [
+   1325.9,
+   334.2,
+   1535.7,
+   600.9
+  ],
+  "det_tile": "9条",
+  "det_conf": 0.221,
+  "status": "rejected",
+  "reject_reason": "oversize",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c029"
+ },
+ {
+  "group": "side_cand",
+  "t": 392.0,
+  "box": [
+   518.3,
+   459.8,
+   541.7,
+   504.1
+  ],
+  "det_tile": "9筒",
+  "det_conf": 0.115,
+  "status": "rejected",
+  "reject_reason": "size",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c030"
+ },
+ {
+  "group": "side_cand",
+  "t": 392.5,
+  "box": [
+   501.9,
+   463.9,
+   684.6,
+   704.5
+  ],
+  "det_tile": "1筒",
+  "det_conf": 0.102,
+  "status": "rejected",
+  "reject_reason": "oversize",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c031"
+ },
+ {
+  "group": "side_cand",
+  "t": 393.5,
+  "box": [
+   518.6,
+   337.6,
+   542.6,
+   367.8
+  ],
+  "det_tile": "8万",
+  "det_conf": 0.153,
+  "status": "rejected",
+  "reject_reason": "size",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c032"
+ },
+ {
+  "group": "side_cand",
+  "t": 394.0,
+  "box": [
+   518.4,
+   373.4,
+   542.5,
+   416.9
+  ],
+  "det_tile": "9筒",
+  "det_conf": 0.167,
+  "status": "rejected",
+  "reject_reason": "size",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c033"
+ },
+ {
+  "group": "upright_cand",
+  "t": 54.0,
+  "box": [
+   736.0,
+   635.6,
+   788.4,
+   788.7
+  ],
+  "det_tile": "8筒",
+  "det_conf": 0.321,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "白板",
+  "cls_conf": 0.968,
+  "table_tile": "白板",
+  "id": "c034"
+ },
+ {
+  "group": "upright_cand",
+  "t": 55.0,
+  "box": [
+   1797.2,
+   440.1,
+   1919.9,
+   612.9
+  ],
+  "det_tile": "8万",
+  "det_conf": 0.101,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "白板",
+  "cls_conf": 0.852,
+  "table_tile": "白板",
+  "id": "c035"
+ },
+ {
+  "group": "upright_cand",
+  "t": 61.0,
+  "box": [
+   1639.8,
+   141.6,
+   1702.3,
+   226.2
+  ],
+  "det_tile": "6条",
+  "det_conf": 0.173,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "发财",
+  "cls_conf": 0.834,
+  "table_tile": "发财",
+  "id": "c036"
+ },
+ {
+  "group": "upright_cand",
+  "t": 72.0,
+  "box": [
+   186.3,
+   308.0,
+   274.4,
+   509.6
+  ],
+  "det_tile": "红中",
+  "det_conf": 0.12,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "白板",
+  "cls_conf": 0.587,
+  "table_tile": "白板",
+  "id": "c037"
+ },
+ {
+  "group": "upright_cand",
+  "t": 75.0,
+  "box": [
+   1652.7,
+   334.1,
+   1708.3,
+   415.3
+  ],
+  "det_tile": "8条",
+  "det_conf": 0.111,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "白板",
+  "cls_conf": 0.55,
+  "table_tile": "8条",
+  "id": "c038"
+ },
+ {
+  "group": "upright_cand",
+  "t": 86.0,
+  "box": [
+   430.1,
+   339.1,
+   497.1,
+   440.0
+  ],
+  "det_tile": "白板",
+  "det_conf": 0.18,
+  "status": "duplicate",
+  "reject_reason": "dedupe",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c039"
+ },
+ {
+  "group": "upright_cand",
+  "t": 288.0,
+  "box": [
+   855.0,
+   625.1,
+   979.2,
+   807.3
+  ],
+  "det_tile": "6条",
+  "det_conf": 0.255,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "2万",
+  "cls_conf": 0.42,
+  "table_tile": "6条",
+  "id": "c040"
+ },
+ {
+  "group": "upright_cand",
+  "t": 290.0,
+  "box": [
+   841.0,
+   590.2,
+   939.7,
+   730.7
+  ],
+  "det_tile": "红中",
+  "det_conf": 0.134,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "7万",
+  "cls_conf": 0.957,
+  "table_tile": "7万",
+  "id": "c041"
+ },
+ {
+  "group": "upright_cand",
+  "t": 300.0,
+  "box": [
+   564.2,
+   107.3,
+   644.3,
+   207.9
+  ],
+  "det_tile": "8万",
+  "det_conf": 0.134,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "白板",
+  "cls_conf": 0.993,
+  "table_tile": "白板",
+  "id": "c042"
+ },
+ {
+  "group": "upright_cand",
+  "t": 229.0,
+  "box": [
+   1446.0,
+   281.8,
+   1536.0,
+   402.1
+  ],
+  "det_tile": "9条",
+  "det_conf": 0.124,
+  "status": "duplicate",
+  "reject_reason": "dedupe",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c043"
+ },
+ {
+  "group": "upright_cand",
+  "t": 230.0,
+  "box": [
+   1204.6,
+   350.3,
+   1268.5,
+   433.7
+  ],
+  "det_tile": "3筒",
+  "det_conf": 0.139,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "白板",
+  "cls_conf": 0.792,
+  "table_tile": "白板",
+  "id": "c044"
+ },
+ {
+  "group": "upright_cand",
+  "t": 231.5,
+  "box": [
+   636.1,
+   292.2,
+   735.5,
+   419.6
+  ],
+  "det_tile": "2条",
+  "det_conf": 0.197,
+  "status": "duplicate",
+  "reject_reason": "dedupe",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": null,
+  "id": "c045"
+ },
+ {
+  "group": "upright_cand",
+  "t": 233.5,
+  "box": [
+   1334.9,
+   300.4,
+   1416.1,
+   406.3
+  ],
+  "det_tile": "白板",
+  "det_conf": 0.172,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "白板",
+  "cls_conf": 0.891,
+  "table_tile": "白板",
+  "id": "c046"
+ },
+ {
+  "group": "upright_cand",
+  "t": 389.0,
+  "box": [
+   518.0,
+   271.7,
+   580.6,
+   362.8
+  ],
+  "det_tile": "7条",
+  "det_conf": 0.297,
+  "status": "duplicate",
+  "reject_reason": "dedupe",
+  "cls_tile": "",
+  "cls_conf": null,
+  "table_tile": "红中",
+  "id": "c047"
+ },
+ {
+  "group": "upright_cand",
+  "t": 391.0,
+  "box": [
+   1798.2,
+   617.3,
+   1920.0,
+   770.5
+  ],
+  "det_tile": "9筒",
+  "det_conf": 0.159,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "2万",
+  "cls_conf": 0.532,
+  "table_tile": "9筒",
+  "id": "c048"
+ },
+ {
+  "group": "upright_cand",
+  "t": 391.5,
+  "box": [
+   603.0,
+   285.7,
+   684.9,
+   405.2
+  ],
+  "det_tile": "红中",
+  "det_conf": 0.64,
+  "status": "kept",
+  "reject_reason": "",
+  "cls_tile": "红中",
+  "cls_conf": 0.667,
+  "table_tile": "红中",
+  "id": "c049"
+ },
+ {
+  "group": "control_front",
+  "t": 52.0,
+  "box": [
+   922.0,
+   404.0,
+   1012.0,
+   452.0
+  ],
+  "gt_label_tile": "西风",
+  "gt_label_cx": 967.0,
+  "gt_label_cy": 428.0,
+  "table_tile": "南风",
+  "id": "c050"
+ },
+ {
+  "group": "control_front",
+  "t": 57.0,
+  "box": [
+   925.0,
+   344.0,
+   1015.0,
+   392.0
+  ],
+  "gt_label_tile": "西风",
+  "gt_label_cx": 970.0,
+  "gt_label_cy": 368.0,
+  "table_tile": "北风",
+  "id": "c051"
+ },
+ {
+  "group": "control_front",
+  "t": 61.0,
+  "box": [
+   974.0,
+   358.0,
+   1064.0,
+   406.0
+  ],
+  "gt_label_tile": "西风",
+  "gt_label_cx": 1019.0,
+  "gt_label_cy": 382.0,
+  "table_tile": "南风",
+  "id": "c052"
+ },
+ {
+  "group": "control_front",
+  "t": 61.0,
+  "box": [
+   875.0,
+   359.0,
+   965.0,
+   407.0
+  ],
+  "gt_label_tile": "北风",
+  "gt_label_cx": 920.0,
+  "gt_label_cy": 383.0,
+  "table_tile": "南风",
+  "id": "c053"
+ },
+ {
+  "group": "control_front",
+  "t": 63.0,
+  "box": [
+   788.0,
+   277.0,
+   878.0,
+   325.0
+  ],
+  "gt_label_tile": "北风",
+  "gt_label_cx": 833.0,
+  "gt_label_cy": 301.0,
+  "table_tile": null,
+  "id": "c054"
+ },
+ {
+  "group": "control_front",
+  "t": 64.0,
+  "box": [
+   837.0,
+   282.0,
+   927.0,
+   330.0
+  ],
+  "gt_label_tile": "北风",
+  "gt_label_cx": 882.0,
+  "gt_label_cy": 306.0,
+  "table_tile": "北风",
+  "id": "c055"
+ },
+ {
+  "group": "control_front",
+  "t": 67.0,
+  "box": [
+   1099.0,
+   320.0,
+   1189.0,
+   368.0
+  ],
+  "gt_label_tile": "发财",
+  "gt_label_cx": 1144.0,
+  "gt_label_cy": 344.0,
+  "table_tile": "4条",
+  "id": "c056"
+ },
+ {
+  "group": "control_front",
+  "t": 68.0,
+  "box": [
+   1018.0,
+   332.0,
+   1108.0,
+   380.0
+  ],
+  "gt_label_tile": "发财",
+  "gt_label_cx": 1063.0,
+  "gt_label_cy": 356.0,
+  "table_tile": "发财",
+  "id": "c057"
+ },
+ {
+  "group": "control_front",
+  "t": 68.0,
+  "box": [
+   1009.0,
+   382.0,
+   1099.0,
+   430.0
+  ],
+  "gt_label_tile": "西风",
+  "gt_label_cx": 1054.0,
+  "gt_label_cy": 406.0,
+  "table_tile": "西风",
+  "id": "c058"
+ },
+ {
+  "group": "control_front",
+  "t": 68.0,
+  "box": [
+   846.0,
+   392.0,
+   936.0,
+   440.0
+  ],
+  "gt_label_tile": "北风",
+  "gt_label_cx": 891.0,
+  "gt_label_cy": 416.0,
+  "table_tile": "北风",
+  "id": "c059"
+ },
+ {
+  "group": "control_front",
+  "t": 70.0,
+  "box": [
+   1062.0,
+   340.0,
+   1152.0,
+   388.0
+  ],
+  "gt_label_tile": "1条",
+  "gt_label_cx": 1107.0,
+  "gt_label_cy": 364.0,
+  "table_tile": "8筒",
+  "id": "c060"
+ },
+ {
+  "group": "control_front",
+  "t": 71.0,
+  "box": [
+   1142.0,
+   402.0,
+   1232.0,
+   450.0
+  ],
+  "gt_label_tile": "西风",
+  "gt_label_cx": 1187.0,
+  "gt_label_cy": 426.0,
+  "table_tile": "南风",
+  "id": "c061"
+ },
+ {
+  "group": "control_front",
+  "t": 72.0,
+  "box": [
+   1216.0,
+   400.0,
+   1306.0,
+   448.0
+  ],
+  "gt_label_tile": "西风",
+  "gt_label_cx": 1261.0,
+  "gt_label_cy": 424.0,
+  "table_tile": "西风",
+  "id": "c062"
+ },
+ {
+  "group": "control_front",
+  "t": 76.0,
+  "box": [
+   957.0,
+   430.0,
+   1047.0,
+   478.0
+  ],
+  "gt_label_tile": "西风",
+  "gt_label_cx": 1002.0,
+  "gt_label_cy": 454.0,
+  "table_tile": "北风",
+  "id": "c063"
+ },
+ {
+  "group": "control_front",
+  "t": 78.0,
+  "box": [
+   892.0,
+   304.0,
+   982.0,
+   352.0
+  ],
+  "gt_label_tile": "8条",
+  "gt_label_cx": 937.0,
+  "gt_label_cy": 328.0,
+  "table_tile": "8条",
+  "id": "c064"
+ },
+ {
+  "group": "control_front",
+  "t": 81.0,
+  "box": [
+   374.0,
+   276.0,
+   464.0,
+   324.0
+  ],
+  "gt_label_tile": "白板",
+  "gt_label_cx": 419.0,
+  "gt_label_cy": 300.0,
+  "table_tile": "白板",
+  "id": "c065"
+ },
+ {
+  "group": "control_front",
+  "t": 81.0,
+  "box": [
+   432.0,
+   311.0,
+   522.0,
+   359.0
+  ],
+  "gt_label_tile": "白板",
+  "gt_label_cx": 477.0,
+  "gt_label_cy": 335.0,
+  "table_tile": "白板",
+  "id": "c066"
+ },
+ {
+  "group": "control_front",
+  "t": 81.0,
+  "box": [
+   381.0,
+   348.0,
+   471.0,
+   396.0
+  ],
+  "gt_label_tile": "白板",
+  "gt_label_cx": 426.0,
+  "gt_label_cy": 372.0,
+  "table_tile": null,
+  "id": "c067"
+ },
+ {
+  "group": "control_front",
+  "t": 82.0,
+  "box": [
+   1279.0,
+   476.0,
+   1369.0,
+   524.0
+  ],
+  "gt_label_tile": "白板",
+  "gt_label_cx": 1324.0,
+  "gt_label_cy": 500.0,
+  "table_tile": null,
+  "id": "c068"
+ },
+ {
+  "group": "control_front",
+  "t": 86.0,
+  "box": [
+   820.0,
+   357.0,
+   910.0,
+   405.0
+  ],
+  "gt_label_tile": "9万",
+  "gt_label_cx": 865.0,
+  "gt_label_cy": 381.0,
+  "table_tile": "6万",
+  "id": "c069"
+ },
+ {
+  "group": "control_front",
+  "t": 87.0,
+  "box": [
+   1140.0,
+   331.0,
+   1230.0,
+   379.0
+  ],
+  "gt_label_tile": "3筒",
+  "gt_label_cx": 1185.0,
+  "gt_label_cy": 355.0,
+  "table_tile": null,
+  "id": "c070"
+ },
+ {
+  "group": "control_front",
+  "t": 88.0,
+  "box": [
+   1184.0,
+   335.0,
+   1274.0,
+   383.0
+  ],
+  "gt_label_tile": "3筒",
+  "gt_label_cx": 1229.0,
+  "gt_label_cy": 359.0,
+  "table_tile": null,
+  "id": "c071"
+ },
+ {
+  "group": "control_front",
+  "t": 90.0,
+  "box": [
+   731.0,
+   329.0,
+   821.0,
+   377.0
+  ],
+  "gt_label_tile": "南风",
+  "gt_label_cx": 776.0,
+  "gt_label_cy": 353.0,
+  "table_tile": "南风",
+  "id": "c072"
+ },
+ {
+  "group": "control_front",
+  "t": 92.0,
+  "box": [
+   977.0,
+   316.0,
+   1067.0,
+   364.0
+  ],
+  "gt_label_tile": "8条",
+  "gt_label_cx": 1022.0,
+  "gt_label_cy": 340.0,
+  "table_tile": "8条",
+  "id": "c073"
+ },
+ {
+  "group": "control_front",
+  "t": 94.0,
+  "box": [
+   1606.0,
+   410.0,
+   1696.0,
+   458.0
+  ],
+  "gt_label_tile": "南风",
+  "gt_label_cx": 1651.0,
+  "gt_label_cy": 434.0,
+  "table_tile": "南风",
+  "id": "c074"
+ },
+ {
+  "group": "control_front",
+  "t": 95.0,
+  "box": [
+   775.0,
+   367.0,
+   865.0,
+   415.0
+  ],
+  "gt_label_tile": "8万",
+  "gt_label_cx": 820.0,
+  "gt_label_cy": 391.0,
+  "table_tile": "8万",
+  "id": "c075"
+ },
+ {
+  "group": "control_front",
+  "t": 97.0,
+  "box": [
+   1274.0,
+   336.0,
+   1364.0,
+   384.0
+  ],
+  "gt_label_tile": "南风",
+  "gt_label_cx": 1319.0,
+  "gt_label_cy": 360.0,
+  "table_tile": "南风",
+  "id": "c076"
+ },
+ {
+  "group": "control_front",
+  "t": 97.0,
+  "box": [
+   1349.0,
+   388.0,
+   1439.0,
+   436.0
+  ],
+  "gt_label_tile": "南风",
+  "gt_label_cx": 1394.0,
+  "gt_label_cy": 412.0,
+  "table_tile": "南风",
+  "id": "c077"
+ },
+ {
+  "group": "control_front",
+  "t": 300.0,
+  "box": [
+   1065.0,
+   390.0,
+   1155.0,
+   438.0
+  ],
+  "gt_label_tile": "东风",
+  "gt_label_cx": 1110.0,
+  "gt_label_cy": 414.0,
+  "table_tile": "东风",
+  "id": "c078"
+ },
+ {
+  "group": "control_front",
+  "t": 300.0,
+  "box": [
+   802.0,
+   610.0,
+   892.0,
+   658.0
+  ],
+  "gt_label_tile": "7万",
+  "gt_label_cx": 847.0,
+  "gt_label_cy": 634.0,
+  "table_tile": "5万",
+  "id": "c079"
+ },
+ {
+  "group": "control_front",
+  "t": 308.0,
+  "box": [
+   635.0,
+   310.0,
+   725.0,
+   358.0
+  ],
+  "gt_label_tile": "8万",
+  "gt_label_cx": 680.0,
+  "gt_label_cy": 334.0,
+  "table_tile": "8万",
+  "id": "c080"
+ },
+ {
+  "group": "control_front",
+  "t": 308.0,
+  "box": [
+   753.0,
+   611.0,
+   843.0,
+   659.0
+  ],
+  "gt_label_tile": "7万",
+  "gt_label_cx": 798.0,
+  "gt_label_cy": 635.0,
+  "table_tile": "7万",
+  "id": "c081"
+ },
+ {
+  "group": "control_front",
+  "t": 308.0,
+  "box": [
+   954.0,
+   613.0,
+   1044.0,
+   661.0
+  ],
+  "gt_label_tile": "9万",
+  "gt_label_cx": 999.0,
+  "gt_label_cy": 637.0,
+  "table_tile": "9万",
+  "id": "c082"
+ },
+ {
+  "group": "control_front",
+  "t": 308.0,
+  "box": [
+   859.0,
+   615.0,
+   949.0,
+   663.0
+  ],
+  "gt_label_tile": "8万",
+  "gt_label_cx": 904.0,
+  "gt_label_cy": 639.0,
+  "table_tile": "8万",
+  "id": "c083"
+ }
+]

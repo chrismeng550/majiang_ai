@@ -1,0 +1,83 @@
+{"id": "c001", "group": "back_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c002", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c003", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c004", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c005", "group": "back_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c006", "group": "back_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c007", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c008", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c009", "group": "back_cand", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c010", "group": "back_cand", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c011", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c012", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c013", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c014", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c015", "group": "back_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c016", "group": "side_cand", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c017", "group": "side_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c018", "group": "side_cand", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c019", "group": "side_cand", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c020", "group": "side_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c021", "group": "side_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c022", "group": "side_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c023", "group": "side_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c024", "group": "side_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c025", "group": "side_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c026", "group": "side_cand", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c027", "group": "side_cand", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c028", "group": "side_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c029", "group": "side_cand", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c030", "group": "side_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c031", "group": "side_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c032", "group": "side_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c033", "group": "side_cand", "gt_vis_state": "back", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c034", "group": "upright_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c035", "group": "upright_cand", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c036", "group": "upright_cand", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c037", "group": "upright_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c038", "group": "upright_cand", "gt_vis_state": "front", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c039", "group": "upright_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c040", "group": "upright_cand", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c041", "group": "upright_cand", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c042", "group": "upright_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c043", "group": "upright_cand", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c044", "group": "upright_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c045", "group": "upright_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c046", "group": "upright_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c047", "group": "upright_cand", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c048", "group": "upright_cand", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c049", "group": "upright_cand", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review"}
+{"id": "c050", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "西风", "label_source": "ai_visual_review", "cx": 967.0, "cy": 428.0}
+{"id": "c051", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "西风", "label_source": "ai_visual_review", "cx": 970.0, "cy": 368.0}
+{"id": "c052", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "西风", "label_source": "ai_visual_review", "cx": 1019.0, "cy": 382.0}
+{"id": "c053", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "北风", "label_source": "ai_visual_review", "cx": 920.0, "cy": 383.0}
+{"id": "c054", "group": "control_front", "gt_vis_state": "side", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 833.0, "cy": 301.0}
+{"id": "c055", "group": "control_front", "gt_vis_state": "front", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 882.0, "cy": 306.0}
+{"id": "c056", "group": "control_front", "gt_vis_state": "front", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1144.0, "cy": 344.0}
+{"id": "c057", "group": "control_front", "gt_vis_state": "front", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1063.0, "cy": 356.0}
+{"id": "c058", "group": "control_front", "gt_vis_state": "front", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1054.0, "cy": 406.0}
+{"id": "c059", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "北风", "label_source": "ai_visual_review", "cx": 891.0, "cy": 416.0}
+{"id": "c060", "group": "control_front", "gt_vis_state": "front", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1107.0, "cy": 364.0}
+{"id": "c061", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "西风", "label_source": "ai_visual_review", "cx": 1187.0, "cy": 426.0}
+{"id": "c062", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "西风", "label_source": "ai_visual_review", "cx": 1261.0, "cy": 424.0}
+{"id": "c063", "group": "control_front", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1002.0, "cy": 454.0}
+{"id": "c064", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "8条", "label_source": "ai_visual_review", "cx": 937.0, "cy": 328.0}
+{"id": "c065", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "白板", "label_source": "ai_visual_review", "cx": 419.0, "cy": 300.0}
+{"id": "c066", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "白板", "label_source": "ai_visual_review", "cx": 477.0, "cy": 335.0}
+{"id": "c067", "group": "control_front", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 426.0, "cy": 372.0}
+{"id": "c068", "group": "control_front", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1324.0, "cy": 500.0}
+{"id": "c069", "group": "control_front", "gt_vis_state": "occluded_partial", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 865.0, "cy": 381.0}
+{"id": "c070", "group": "control_front", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1185.0, "cy": 355.0}
+{"id": "c071", "group": "control_front", "gt_vis_state": "unreadable", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1229.0, "cy": 359.0}
+{"id": "c072", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "南风", "label_source": "ai_visual_review", "cx": 776.0, "cy": 353.0}
+{"id": "c073", "group": "control_front", "gt_vis_state": "front", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 1022.0, "cy": 340.0}
+{"id": "c074", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "南风", "label_source": "ai_visual_review", "cx": 1651.0, "cy": 434.0}
+{"id": "c075", "group": "control_front", "gt_vis_state": "front", "gt_readable": false, "gt_tile": "UNKNOWN", "label_source": "ai_visual_review", "cx": 820.0, "cy": 391.0}
+{"id": "c076", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "南风", "label_source": "ai_visual_review", "cx": 1319.0, "cy": 360.0}
+{"id": "c077", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "南风", "label_source": "ai_visual_review", "cx": 1394.0, "cy": 412.0}
+{"id": "c078", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "东风", "label_source": "ai_visual_review", "cx": 1110.0, "cy": 414.0}
+{"id": "c079", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "7万", "label_source": "ai_visual_review", "cx": 847.0, "cy": 634.0}
+{"id": "c080", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "8万", "label_source": "ai_visual_review", "cx": 680.0, "cy": 334.0}
+{"id": "c081", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "7万", "label_source": "ai_visual_review", "cx": 798.0, "cy": 635.0}
+{"id": "c082", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "9万", "label_source": "ai_visual_review", "cx": 999.0, "cy": 637.0}
+{"id": "c083", "group": "control_front", "gt_vis_state": "front", "gt_readable": true, "gt_tile": "8万", "label_source": "ai_visual_review", "cx": 904.0, "cy": 639.0}

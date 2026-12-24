@@ -245,10 +245,11 @@ def test_top3_probs_and_refine_debug_does_not_change_trusted_row():
     assert rows[1]["tile"] == "西风" and rows[1]["conf"] == 0.61
     assert rows[1]["class_top3"][0]["tile"] == "西风"
 
-    # 关闭 debug：行为与原来一致（低置信度行才做分类并改写）
+    # 关闭 debug：高置信检测标签不被分类结果改写（tile/conf 不变）；
+    # 自 R8-P15 起 class_top3 默认输出（供记忆层 Top3 接口），仅作旁路记录。
     rows2 = [dict(trusted), dict(low)]
     engine._refine_table_rows(frame, rows2, ALL_TILES, debug=False)
-    assert rows2[0]["tile"] == "7万" and "class_top3" not in rows2[0]
+    assert rows2[0]["tile"] == "7万" and rows2[0]["conf"] == 0.9
     assert rows2[1]["tile"] == "西风"
 
 

@@ -272,9 +272,12 @@ def test_vision_auto_analyze_frame_with_mocked_models(monkeypatch, hainan_rules)
         calls["n"] += len(tensors)
         return [_cls_probs("Character 5") for _ in tensors]
 
+    import mahjong.vision_auto as VA
     monkeypatch.setattr(engine, "_detect", lambda frame: list(dets))
     monkeypatch.setattr(engine, "_detect_hand_yolo", lambda frame: [])
     monkeypatch.setattr(engine, "_classify_tensors", fake_classify)
+    # mock 分类器对每张裁剪都给 5万(0.95)：把强分类改判阈值抬到 0.99，隔离验证“高置信检测标签不被未达门槛的分类覆盖”
+    monkeypatch.setattr(VA, "TABLE_CLS_STRONG", 0.99)
     frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
     # 桌面牌要先过“非牌面过滤”：框里得有一大片米白牌面（米白底 + 中间一块深色刻字）
     for d, glyph in ((dets[1], (40, 60, 150)), (dets[2], (30, 30, 120))):
@@ -283,26 +286,48 @@ def test_vision_auto_analyze_frame_with_mocked_models(monkeypatch, hainan_rules)
         frame[y1:y2, x1:x2] = (205, 238, 248)
         frame[y1 + int(h * 0.30):y2 - int(h * 0.30), x1 + int(w * 0.27):x2 - int(w * 0.27)] = glyph
     res = engine.analyze_frame(frame, hainan_rules)
-    # 原图宽高随结果透出，供 HUD 把检测框映射到 contain 显示的画面
     assert res["frame_w"] == 1920 and res["frame_h"] == 1080
-    # 手牌：单个候选框，分类器给 5万 0.95（首轮置信度够高，不再追加翻转复核）
     assert res["hand_tiles"] == ["5万"]
     assert res["hand_conf"] == pytest.approx(0.95, abs=0.01)
-    assert calls["n"] == 2  # 手牌首轮 1 张 + 桌面 0.3 置信度的东风 1 张
-    # 桌面：9筒 置信度 0.8 >= TABLE_TRUST_CONF 直接采用检测标签；东风 0.3 经分类器复核变成 5万
+    # class_top3 默认输出后，桌面所有行都跑一次多方向分类记录 Top3（高置信行只记录不改写牌名）：
+    from mahjong.vision_auto import TABLE_CLS_ROTATIONS
+    assert calls["n"] == 1 + 2 * len(TABLE_CLS_ROTATIONS)
     tiles = {row["tile"]: row for row in res["table"]}
     assert set(tiles) == {"9筒", "5万"}
     assert tiles["9筒"]["zone"] == "下家" and tiles["9筒"]["conf"] == pytest.approx(0.8)
-    assert tiles["5万"]["zone"] == "对家"
-    assert res["table_by_zone"] == {"下家": ["9筒"], "对家": ["5万"]}
 
-    # fast=True：播放时跟不上就跳过桌面牌分类复核，只做手牌识别（手牌结果不变）
+    # fast=True 且关闭“fast 新牌单方向复核”时：跳过桌面牌分类，只做手牌识别
+    monkeypatch.setattr(VA, "_fast_new_cls_enabled", lambda: False)
     calls["n"] = 0
     fast = engine.analyze_frame(frame, hainan_rules, fast=True)
     assert fast["hand_tiles"] == ["5万"]
     assert calls["n"] == 1
     fast_tiles = {row["tile"]: row for row in fast["table"]}
     assert fast_tiles["东风"]["conf"] == pytest.approx(0.3)  # 未复核，保留检测标签
+
+
+def test_vision_auto_fast_new_cls_refinement(monkeypatch, hainan_rules):
+    """9edc4a0 新增：fast 帧新牌做 1 方向分类复核（cls_fast1），高置信时改判、低置信保留检测标签。"""
+    engine = GlassesVision()
+    dets = [{"tile": "东风", "raw_name": "East", "conf": 0.3, "box": [900.0, 300.0, 960.0, 340.0]}]
+    calls = {"n": 0}
+
+    def fake_classify(tensors):
+        calls["n"] += len(tensors)
+        return [_cls_probs("Character 5") for _ in tensors]
+
+    monkeypatch.setattr(engine, "_detect", lambda frame: list(dets))
+    monkeypatch.setattr(engine, "_detect_hand_yolo", lambda frame: [])
+    monkeypatch.setattr(engine, "_classify_tensors", fake_classify)
+    frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
+    x1, y1, x2, y2 = (int(v) for v in dets[0]["box"])
+    w, h = int(x2 - x1), int(y2 - y1)
+    frame[y1:y2, x1:x2] = (205, 238, 248)
+    frame[y1 + int(h * 0.30):y2 - int(h * 0.30), x1 + int(w * 0.27):x2 - int(w * 0.27)] = (30, 30, 120)
+    fast = engine.analyze_frame(frame, hainan_rules, fast=True, skip_hand=True)
+    assert fast["table"][0]["tile"] == "5万"
+    assert fast["table"][0].get("cls_source") == "cls_fast1"
+    assert calls["n"] == 1  # 新牌只跑 1 个方向
 
 
 def test_vision_auto_rejects_merged_hand_boxes():

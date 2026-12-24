@@ -446,11 +446,13 @@ class TableMemory:
         away_table_rows_max: int = 2,  # 桌面检测行数 ≤ 该值算看不到牌桌（只按数量，不看牌名）
         away_hand_rows_max: int = 2,   # 且本家手牌也看不到，才算视线彻底离开
         away_min_recent_rows: int = 5, # 本会话桌面曾经达到过的行数峰值门槛：开局/牌很少时不做离开判定（避免误冻结）
+        realign_max_frames: int = 6,   # 回来后允许处于“待重配准”的帧数；期间新框挂起不建正式账本条目
         realign_min_inliers: int = 4,  # 重配准最少内点数
+        realign_keep_ratio: float = 0.5,  # 回来后若 ≥此比例旧轨迹仍能就近对上 → 视为视角未挪：不配准也不挂起新牌
         realign_shift_fallback: bool = True,  # 相似变换门控过严时回退到“一致性纯平移”估计（真实牌桌牌位会动，0.25 张残差门槛常误拒纯平移）
         realign_protect_s: float = 6.0,  # 回来后的标签保护窗口（秒）：冻结前账目的牌名不被标签刷新改写（防 track_id 在但牌名变）
         away_view_match_min: float = 0.3,  # 离开第二判据：旧轨迹位置在当前画面还能对上的比例低于它（且手牌消失）也算离开，兼容离开段有假框
-        ledger_keep_on_gap: bool = True,  # 时间大跳（长时间看别处/暂停很久后继续）只清轨迹、保留弃牌账本，避免整桌重记
+        ledger_keep_on_gap: bool = False,  # 无中间 away 冻结帧的超大时间跳变(>reset_gap)默认视为换段/暂停后重来（全量 reset）；视线离开走 away 冻结保护
         row_box_mode: str = "settled",  # 输出行坐标："settled"=落定时冻结的框（旧行为）；"current"=最近一帧匹配到的检测框
         allow_stable_refresh: bool = False,  # 默认关（静态语义：锁定后不改）；仅在线动态识别链路开启
         quality_weighting: bool = False,     # 默认关；开启后按裁片质量加权、低质量帧不作牌名证据、连续帧去相关
@@ -553,7 +555,9 @@ class TableMemory:
         self.away_table_rows_max = int(away_table_rows_max)
         self.away_hand_rows_max = int(away_hand_rows_max)
         self.away_min_recent_rows = max(3, int(away_min_recent_rows))
+        self.realign_max_frames = max(1, int(realign_max_frames))
         self.realign_min_inliers = max(2, int(realign_min_inliers))
+        self.realign_keep_ratio = min(1.0, max(0.0, float(realign_keep_ratio)))
         self.realign_shift_fallback = bool(realign_shift_fallback)
         self.realign_protect_s = max(0.0, float(realign_protect_s))
         self.away_view_match_min = min(1.0, max(0.0, float(away_view_match_min)))
@@ -658,6 +662,7 @@ class TableMemory:
         self.view_state: str = "normal"
         self._away_run = 0
         self._away_since: Optional[float] = None
+        self._realign_left = 0
         self._pre_away_boxes: dict[int, list[float]] = {}
         self._rows_peak = 0                       # 本会话桌面检测行数的峰值（离开判定的门槛，避免开局/牌少时误冻结）
         self._freeze_labels = {}                  # 离开前账本条目的牌名（回来后保护窗口内恢复，防标签刷新改写）
@@ -694,23 +699,54 @@ class TableMemory:
 
     def _match_score(self, box: Sequence[float], ref: Sequence[float],
                      tr: Optional[TileTrack] = None) -> Optional[float]:
-        """``box`` 能不能算是位于 ``ref`` 的那张牌；能则给出匹配分（越高越好）。"""
-        ratio = _area(box) / _area(ref)
+        """``box`` 能不能算是位于 ``ref`` 的那张牌；能则给出匹配分（越高越好）。
+
+        性能等价重写：与 ``_area`` / ``tile_distance`` / ``box_iou`` 数学上完全一致，
+        只是把每次调用的几何中间量内联并在 ``gate`` 处提前退出（主关联是每帧最热路径）。
+        """
+        ax1, ay1, ax2, ay2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
+        bx1, by1, bx2, by2 = float(ref[0]), float(ref[1]), float(ref[2]), float(ref[3])
+        aw = max(1.0, ax2 - ax1)
+        ah = max(1.0, ay2 - ay1)
+        bw = max(1.0, bx2 - bx1)
+        bh = max(1.0, by2 - by1)
+        ratio = (aw * ah) / (bw * bh)
         if ratio > self.size_ratio or ratio < 1.0 / self.size_ratio:
             return None
         # 只看中心距离，不用重叠度放宽：摞在一起的两张牌（上一张压住下一张）重叠度能到 0.4，
         # 按重叠度匹配会把新落的牌算到被压住的那张头上
-        dist = tile_distance(box, ref)
-        if dist > self.gate:
+        dx = abs((ax1 + ax2) * 0.5 - (bx1 + bx2) * 0.5)
+        dy = abs((ay1 + ay2) * 0.5 - (by1 + by2) * 0.5)
+        mw = aw if aw >= bw else bw
+        mh = ah if ah >= bh else bh
+        if dx > self.gate * mw or dy > self.gate * mh:
             return None
-        score = box_iou(box, ref) - dist
+        dist = dx / mw
+        dyn = dy / mh
+        if dyn > dist:
+            dist = dyn
+        # 内联 box_iou（保持原实现对退化框 max(0.0, w) 的定义）
+        ix1 = ax1 if ax1 > bx1 else bx1
+        iy1 = ay1 if ay1 > by1 else by1
+        ix2 = ax2 if ax2 < bx2 else bx2
+        iy2 = ay2 if ay2 < by2 else by2
+        iw, ih = ix2 - ix1, iy2 - iy1
+        if iw > 0.0 and ih > 0.0:
+            inter = iw * ih
+            area_a = max(0.0, ax2 - ax1) * max(0.0, ay2 - ay1)
+            area_b = max(0.0, bx2 - bx1) * max(0.0, by2 - by1)
+            union = area_a + area_b - inter
+            iou = inter / union if union > 0.0 else 0.0
+        else:
+            iou = 0.0
+        score = iou - dist
         if self.live_tracking:
             # 动态链路：密集牌堆里纯中心距离分不开相邻牌（0.35 张牌位移就断轨/换身份）。
             # 加入框尺寸连续性：同一张牌的框宽高跨帧稳定，相邻牌常因朝向/远近尺寸不同。
-            bw, bh = float(box[2] - box[0]), float(box[3] - box[1])
-            rw, rh = float(ref[2] - ref[0]), float(ref[3] - ref[1])
-            if min(bw, bh, rw, rh) > 0.0:
-                score += 0.30 * (min(bw, rw) / max(bw, rw)) * (min(bh, rh) / max(bh, rh))
+            bw0, bh0 = ax2 - ax1, ay2 - ay1
+            rw, rh = bx2 - bx1, by2 - by1
+            if min(bw0, bh0, rw, rh) > 0.0:
+                score += 0.30 * (min(bw0, rw) / max(bw0, rw)) * (min(bh0, rh) / max(bh0, rh))
             # 运动方向连续性：位移明显时，位移方向与轨迹最近速度一致加分。
             # 只加分不否决：陈旧速度不应把真实回位的牌拒之门外。
             if tr is not None and dist > self.settle_tol:
@@ -718,11 +754,11 @@ class TableMemory:
                 speed = math.hypot(vx, vy)
                 if speed >= self.assoc_min_vel:
                     ref_w = max(1.0, rw)
-                    dx = ((box[0] + box[2]) / 2.0 - (ref[0] + ref[2]) / 2.0) / ref_w
-                    dy = ((box[1] + box[3]) / 2.0 - (ref[1] + ref[3]) / 2.0) / ref_w
-                    norm = math.hypot(dx, dy)
+                    ddx = ((ax1 + ax2) * 0.5 - (bx1 + bx2) * 0.5) / ref_w
+                    ddy = ((ay1 + ay2) * 0.5 - (by1 + by2) * 0.5) / ref_w
+                    norm = math.hypot(ddx, ddy)
                     if norm > 1e-6:
-                        cos = (dx * vx + dy * vy) / (norm * speed)
+                        cos = (ddx * vx + ddy * vy) / (norm * speed)
                         score += 0.25 * max(0.0, cos)
         return score
 
@@ -757,6 +793,7 @@ class TableMemory:
         self.view_state = "normal"
         self._away_run = 0
         self._away_since = None
+        self._realign_left = 0
         self._pre_away_boxes = {}
         self._rows_peak = 0
         self._freeze_labels = {}
@@ -773,6 +810,7 @@ class TableMemory:
         # 内部控制状态复位，但**不碰** `_tracks` / `_gone` / `_next_seq` / `melds` / `_deal_t` / `_next_id`
         self._away_run = 0
         self._away_since = None
+        self._realign_left = self.realign_max_frames
         self._hand_frames = 0
         self._recover_run = []
         self._recover_last_t = None
@@ -936,6 +974,7 @@ class TableMemory:
         self.realign_info["n_warped"] = n_warped
         self.view_state = "normal"
         self._pre_away_boxes = {}
+        self._realign_left = 0
         self._away_since = None
         return matrix is not None
 
@@ -1420,6 +1459,13 @@ class TableMemory:
             track.collision = True
             track.zone_uncertain = True
             track.owner_unknown = True
+        if self.gaze_guard and self.view_state == "realign":
+            # R8-P15：视野刚回来、还没确认可信对齐 → 新框先挂起，不能把旧牌重记成新牌
+            # （等重配准成功或挂起窗口结束后再正常建条目）。
+            d = dict(d)
+            d["pending_association"] = True
+            d["collision"] = True
+            d["assoc_candidates"] = list(d.get("assoc_candidates") or [])
         if d.get("pending_association"):
             # 身份关联有歧义（多个旧目标都可能匹配 / 无法确认）：先建临时轨迹，
             # 归属标问号、不进牌河、不推进轮转，也不自动生成牌局事件。
@@ -1622,19 +1668,42 @@ class TableMemory:
             self._break_turn_recovery()
 
     def _prune_duplicates(self) -> None:
-        """两条轨迹高度重叠说明是同一张牌的重复检测：保留先出现的，合并证据与结论。"""
+        """两条轨迹高度重叠说明是同一张牌的重复检测：保留先出现的，合并证据与结论。
+
+        空间预筛（严格等价、不改变任何合并判定）：先缓存每条轨迹的几何量，再用
+        无相交（IoU=0）与 ``tile_distance>0.30`` 的必要条件跳过绝大多数远距对，
+        避免 O(L^2) 全量调用 ``box_iou`` / ``tile_distance``。
+        """
         tracks = sorted(self._live(), key=lambda tr: tr.seq)
+        geo: dict[int, tuple[float, float, float, float]] = {}
+        for tr in tracks:
+            b = tr.box
+            geo[tr.track_id] = ((float(b[0]) + float(b[2])) * 0.5,
+                                (float(b[1]) + float(b[3])) * 0.5,
+                                max(1.0, float(b[2]) - float(b[0])),
+                                max(1.0, float(b[3]) - float(b[1])))
         for i, a in enumerate(tracks):
+            acx, acy, aw, ah = geo[a.track_id]
             for b in tracks[i + 1:]:
                 if b.removed or a.removed:
                     continue
+                bcx, bcy, bw, bh = geo[b.track_id]
+                mw = aw if aw >= bw else bw
+                mh = ah if ah >= bh else bh
+                # 相交的必要门：不相交则 IoU=0；与 tile_distance 的 0.30 门一起预筛
+                if abs(acx - bcx) >= 0.5 * (aw + bw) or abs(acy - bcy) >= 0.5 * (ah + bh):
+                    continue
                 dup = box_iou(a.box, b.box) >= 0.60
                 if not dup and self.live_tracking:
-                    # 动态视频的合并框/碎框可能 IoU 不高但中心几乎重合：同牌名中心 ≤0.45 张牌，
-                    # 或不同牌名中心 ≤0.28 张牌，按同一张牌的重复检测合并（相邻牌中心约 0.6~1.0 张牌）。
+                    if abs(acx - bcx) > 0.30 * mw or abs(acy - bcy) > 0.30 * mh:
+                        continue
+                    # 动态视频的合并框/碎框可能 IoU 不高但中心几乎重合：同牌名中心 ≤0.30 张牌，
+                    # 或不同牌名中心 ≤0.18 张牌，按同一张牌的重复检测合并（相邻牌中心约 0.6~1.0 张牌）。
                     la = str(a.label or self._top(a)[0] or "")
                     lb = str(b.label or self._top(b)[0] or "")
-                    d = tile_distance(a.box, b.box)
+                    dx = abs(acx - bcx) / mw
+                    dy = abs(acy - bcy) / mh
+                    d = dx if dx >= dy else dy
                     dup = (bool(la and lb and la == lb) and d <= 0.30) or d <= 0.18
                 if not dup:
                     continue
@@ -3761,15 +3830,20 @@ class TableMemory:
                 if not (in_place or displaced):
                     continue    # 原位不够近，或位移没有本帧局部运动同向证据 → 不复活
                 label_same = bool(d_tile and tr.label and d_tile == tr.label)
-                if d_tile and tr.label and not label_same:
-                    if d_conf >= self.revive_gone_conf:
-                        continue    # 异名且置信度不低（>=0.70）：一票否决，当另一张新牌
-                    if in_place and d_conf >= 0.50:
-                        continue    # 原位 + 中置信异名：证据不足
-                if not d_tile:
-                    if not in_place or dist > 0.40:
-                        continue    # 没有牌名：只认几乎重合的原位
-                score = -dist + (0.5 if label_same else 0.0)
+                # 阶段 A：用户手动纠错 / 事件冻结 / 绑定标记的旧轨迹身份最高优先级——
+                # 重现时即使检测模型给出的牌名与用户结论不同，也不能因“异名高置信”被一票否决掉，
+                # 否则会把用户改过的牌误当新牌重建（丢掉 user_fixed / mark_key / seq / first_t）。
+                protected = bool(tr.user_fixed or tr.event_frozen or tr.mark_key is not None)
+                if not protected:
+                    if d_tile and tr.label and not label_same:
+                        if d_conf >= self.revive_gone_conf:
+                            continue    # 异名且置信度不低（>=0.70）：一票否决，当另一张新牌
+                        if in_place and d_conf >= 0.50:
+                            continue    # 原位 + 中置信异名：证据不足
+                    if not d_tile:
+                        if not in_place or dist > 0.40:
+                            continue    # 没有牌名：只认几乎重合的原位
+                score = -dist + (0.5 if (label_same or protected) else 0.0)
                 cand.append((score, i, tr.track_id))
         if not cand:
             return set()
