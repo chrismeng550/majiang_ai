@@ -521,3 +521,20 @@ def test_filter_hand_band_history_drops_hand_band_rows_only():
     out = LS._filter_hand_band_history(hist, [], 1920, 1080)
     assert [r["tile"] for r in out] == ["西风"]
     assert LS._filter_hand_band_history([], [], 1920, 1080) == []
+
+
+def test_drop_stale_occluded_history_removes_only_long_missing_occluded():
+    """R8-P14：occluded 且 misses>8 的残留去掉；active 即使 misses 大、occluded 但 misses≤8 都保留。"""
+    class T:
+        def __init__(self, tid, st, m):
+            self.track_id, self.state, self.misses = tid, st, m
+
+    hist = [
+        {"track_id": 1, "tile": "西风"},
+        {"track_id": 2, "tile": "白板"},
+        {"track_id": 3, "tile": "北风"},
+        {"track_id": 4, "tile": "发财"},
+    ]
+    tracks = [T(1, "occluded", 9), T(2, "occluded", 4), T(3, "active", 12), T(4, "active", 0)]
+    out = LS._drop_stale_occluded_history(hist, tracks, max_misses=8)
+    assert [r["track_id"] for r in out] == [2, 3, 4]

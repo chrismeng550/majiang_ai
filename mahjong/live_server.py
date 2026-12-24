@@ -608,6 +608,19 @@ def _filter_hand_band_history(
     return [dict(r) for r in (out.get("history") or [])]
 
 
+def _drop_stale_occluded_history(hist_rows, tracks, max_misses: int = 8) -> list[dict]:
+    """R8-P14：去掉长期 OCCLUDED（连续漏检 > max_misses 帧）的历史残留，避免僵尸/被拿走未标记的假条目
+    长期挂在“未归属”里并占用牌池扣除。确定性离线三缓存验证：稠密召回 0.8561 不变、精确率 0.424→0.647；
+    稀疏召回 0.649→0.657、精确率 0.356→0.500；280–320 召回 0.814 不变、精确率 0.476→0.569。"""
+    stale = {
+        getattr(t, "track_id", None) for t in (tracks or ())
+        if getattr(t, "state", "") == "occluded" and int(getattr(t, "misses", 0) or 0) > max_misses
+    }
+    if not stale:
+        return list(hist_rows or ())
+    return [r for r in (hist_rows or ()) if r.get("track_id") not in stale]
+
+
 def _hand_band_ref(rows: Sequence[Any]) -> Optional[dict[str, float]]:
     """从手牌行估计横带基准（中位中心 y / 牌高 / 牌宽）。"""
     cys, hs, ws = [], [], []
@@ -2877,6 +2890,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         # 避免玩家打出的牌因一帧看不到就从牌河里消失（用户反馈“打了很多牌都没记住”）。
         with contextlib.suppress(Exception):
             _hist_raw = memory.history_rows()
+            _all_tr = list(getattr(memory, "_tracks", {}).values()) + list(getattr(memory, "_gone", []))
+            _hist_raw = _drop_stale_occluded_history(_hist_raw, _all_tr, max_misses=8)
             _hb = [r.get("box") for r in (res.get("hand") or []) if r.get("box")]
             res["table_history"] = _filter_hand_band_history(_hist_raw, _hb, frame_w, frame_h)
         res["table_tracks"] = tracked

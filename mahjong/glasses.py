@@ -585,8 +585,10 @@ def build_glasses_view(
     # R8-P13（C5 溯源 pool_over 白板+6）：旧实现按 meld["tiles"] 长度计（peng 恒 3 张），
     # 一个只有 2 个 track_ids 的疑似副露会虚增成 3 张；被吃碰拿走的弃牌（from_track_id）已从
     # 牌河/未归属排除，补回 1 张。这里按真实轨迹计可见张数 + 认领张数，虚增归零。
+    _rows_lookup = auto.get("table_tracks") or auto_table_all
     _track_tile_by_id = {
-        r.get("track_id"): str(r.get("tile") or "") for r in auto_table_all if r.get("track_id") is not None
+        r.get("track_id"): str(r.get("tile") or "")
+        for r in _rows_lookup if isinstance(r, Mapping) and r.get("track_id") is not None
     }
     for meld in auto_melds:
         _tids = [t for t in (meld.get("track_ids") or []) if t is not None]

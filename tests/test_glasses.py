@@ -1196,7 +1196,8 @@ def test_pool_counter_meld_counts_actual_tracks_plus_claimed_discard():
         auto = {
             "ok": True, "t": 3.0, "status": "running",
             "hand_tiles": [], "hand": [], "hand_conf": 0.0,
-            "table": [
+            "table": [],   # 生产里 res["table"] 不含副露轨迹
+            "table_tracks": [
                 {"tile": "白板", "box": [100 + i * 120, 600, 180 + i * 120, 680], "track_id": tid, "meld": True}
                 for i, tid in enumerate(track_ids)
             ],
