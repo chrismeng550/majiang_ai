@@ -563,6 +563,29 @@ def _hand_tile_sort_key(tile: str) -> tuple:
     return (9, 0, 0, s)
 
 
+def _order_tiles_by_box(tiles: Sequence[str], hand_rows: Sequence[Any]) -> list[str]:
+    """R8-P12：手牌**显示**顺序按真实物理位置（手牌框中心 x 从左到右），不按花色点数重排。
+
+    用户反馈（1:15 截图）：HUD 手牌栏是 2万 2万 4万 … 按花色排好的，但画面里手牌是混着摆的，看着像排错。
+    内部逻辑（HandLock / HandEvidenceTracker.current / hand_stab）继续用点数排序（顺序无关，方便比集合），
+    只在输出层把 `hand_tiles` 重排成物理顺序：当前手牌框的牌名多重集与锁定手牌**完全一致**时才重排，
+    否则（遮挡/残缺/牌名不一致）保持原顺序，避免重排出错。
+    """
+    tl = [str(x) for x in (tiles or [])]
+    rows: list[tuple[float, str]] = []
+    for r in (hand_rows or []):
+        if not hasattr(r, "get"):
+            continue
+        b = r.get("box")
+        if isinstance(b, (list, tuple)) and len(b) >= 4:
+            rows.append(((float(b[0]) + float(b[2])) / 2.0, str(r.get("tile") or "")))
+    if not tl or len(rows) != len(tl):
+        return tl
+    rows.sort(key=lambda x: x[0])
+    order = [t for _x, t in rows]
+    return order if Counter(order) == Counter(tl) else tl
+
+
 def _hand_band_ref(rows: Sequence[Any]) -> Optional[dict[str, float]]:
     """从手牌行估计横带基准（中位中心 y / 牌高 / 牌宽）。"""
     cys, hs, ws = [], [], []
@@ -2741,6 +2764,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 # 证据层还没建立手牌状态（首帧残缺/不足 min_hand）：识别结果只用于显示，
                 # 不进入出牌证据（v2 的 discard 只由完整手牌帧的集合变化产出）
                 stable_tiles = [str(x) for x in (res.get("hand_tiles") or []) if str(x or "").strip()]
+        # R8-P12：输出层按真实物理位置排手牌（从左到右）；内部稳定器/锁定器保持点数排序不动
+        stable_tiles = _order_tiles_by_box(stable_tiles, hand_rows_v2 if hand_v2 else (res.get("hand") or []))
         res["hand_tiles"] = stable_tiles
         res["hand_locked"] = bool(hand_lock.locked)
         res["hand_lock"] = hand_lock.summary()
@@ -2780,7 +2805,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                                          from_player=str(_m.get("from_player") or ""))
                     hand_stab.reset(hand_lock.tiles)
                     hand_tracker.reset(hand_lock.tiles)
-                    stable_tiles = list(hand_lock.tiles)
+                    stable_tiles = _order_tiles_by_box(list(hand_lock.tiles), hand_rows_v2 if hand_v2 else (res.get("hand") or []))
                     res["hand_tiles"] = stable_tiles
                     res["hand_lock"] = hand_lock.summary()
         if record.marks:

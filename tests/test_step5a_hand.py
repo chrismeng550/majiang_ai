@@ -484,3 +484,29 @@ def test_incompatible_candidate_restarts_pending():
     assert tr._pending_obs == 2
     r = tr.update(2.7, make_rows(y))
     assert r["reason"] == "discard" and r["discard"] == "白板" and r["added"] == ["9万"]
+
+
+# ---------------------------------------------------------------------------
+# R8-P12：手牌显示按真实物理顺序（从左到右），不按花色重排
+# ---------------------------------------------------------------------------
+
+def test_order_tiles_by_box_returns_physical_left_to_right():
+    # 真实摆放（左→右）：1筒 2万 白板 2万 3条 5筒；HandLock 内部点数排序是 2万 2万 1筒 3条 5筒 白板
+    tiles = sorted(["1筒", "2万", "白板", "2万", "3条", "5筒"], key=LS._hand_tile_sort_key)
+    physical = ["1筒", "2万", "白板", "2万", "3条", "5筒"]
+    rows = [{"tile": t, "box": [100.0 + i * 90, 700, 180.0 + i * 90, 860]} for i, t in enumerate(physical)]
+    assert LS._order_tiles_by_box(tiles, rows) == physical
+    assert tiles != physical, "测试前提：点数排序与物理顺序不同"
+
+
+def test_order_tiles_by_box_falls_back_when_multiset_differs():
+    tiles = ["2万", "4万", "5筒"]
+    rows = [{"tile": "2万", "box": [300, 700, 380, 860]}, {"tile": "4万", "box": [100, 700, 180, 860]},
+            {"tile": "白板", "box": [200, 700, 280, 860]}]   # 把 5筒 认成了 白板
+    assert LS._order_tiles_by_box(tiles, rows) == tiles
+
+
+def test_order_tiles_by_box_falls_back_when_occluded_rows_missing():
+    tiles = ["2万", "4万", "5筒"]
+    rows = [{"tile": "5筒", "box": [300, 700, 380, 860]}, {"tile": "2万", "box": [100, 700, 180, 860]}]
+    assert LS._order_tiles_by_box(tiles, rows) == tiles
