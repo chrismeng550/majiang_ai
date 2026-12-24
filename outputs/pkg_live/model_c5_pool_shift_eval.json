@@ -1,0 +1,19 @@
+{
+  "stat": {
+    "frame_pairs": 198,
+    "pred_total": 0,
+    "pred_hit_same_tid": 0,
+    "global_pred_total": 1754,
+    "global_pred_hit_same_tid": 1610,
+    "unmatched_dets_total": 111,
+    "unmatched_is_new_gt": 26,
+    "local_group_events": 0,
+    "global_only_frames": 198,
+    "pending_total": 0,
+    "group_moves_tids": 0,
+    "pred_hit_rate": 0.0,
+    "global_hit_rate": 0.9179
+  },
+  "gt_new_total": 134,
+  "examples": []
+}

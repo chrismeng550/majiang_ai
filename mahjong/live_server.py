@@ -586,6 +586,28 @@ def _order_tiles_by_box(tiles: Sequence[str], hand_rows: Sequence[Any]) -> list[
     return order if Counter(order) == Counter(tl) else tl
 
 
+def _filter_hand_band_history(
+    history: Sequence[Any], hand_boxes: Sequence[Any], frame_w: float, frame_h: float,
+) -> list[dict]:
+    """R8-P13（B5 验证四口径 0 损伤）：从“未归属/记牌历史”里滤掉落在本家手牌带的轨迹。
+
+    手牌带里的轨迹（例如中心 y/h>=0.64 或与当前手牌框重合）不是“打出去的牌”，曾被锁成 `5筒`
+    混进未归属栏（B5 溯源 tid8：中心 cy/h=0.651 手牌带轨迹被锁 5筒 后泄露进历史）。
+    只做展示/记牌层过滤，不改 `TableMemory` 内部轨迹状态。
+    """
+    from .early_lock_v5 import apply_early_lock_v5
+
+    hist = [dict(r) for r in (history or ()) if hasattr(r, "get")]
+    out = apply_early_lock_v5(
+        {
+            "t": 0.0, "history": hist, "hand_boxes": [b for b in (hand_boxes or ()) if b],
+            "frame_w": float(frame_w or 1920.0), "frame_h": float(frame_h or 1080.0),
+        },
+        mode="hand_only",
+    )
+    return [dict(r) for r in (out.get("history") or [])]
+
+
 def _hand_band_ref(rows: Sequence[Any]) -> Optional[dict[str, float]]:
     """从手牌行估计横带基准（中位中心 y / 牌高 / 牌宽）。"""
     cys, hs, ws = [], [], []
@@ -2854,7 +2876,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         # 牌河/记牌用的“上桌确认过的弃牌历史”：含当前被手挡住/已离开画面的轨迹，
         # 避免玩家打出的牌因一帧看不到就从牌河里消失（用户反馈“打了很多牌都没记住”）。
         with contextlib.suppress(Exception):
-            res["table_history"] = memory.history_rows()
+            _hist_raw = memory.history_rows()
+            _hb = [r.get("box") for r in (res.get("hand") or []) if r.get("box")]
+            res["table_history"] = _filter_hand_band_history(_hist_raw, _hb, frame_w, frame_h)
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
         res["turn"] = memory.summary()

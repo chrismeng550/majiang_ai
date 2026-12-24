@@ -1184,3 +1184,33 @@ def test_owner_off_hides_meld_player_and_table_zone():
     assert all(o["discard_count"] == 0 for o in view["opponents"])
     assert view["pending"] == []
     assert not any("副露" in n and "上家" in n for n in view["notes"])
+
+
+def test_pool_counter_meld_counts_actual_tracks_plus_claimed_discard():
+    """R8-P13（C5 溯源 pool_over）：副露只有 2 个可见轨迹且未关联到被碰弃牌（from_track_id=None）时，
+    牌池扣除按 2 张计，不按 action=peng 硬算 3 张；有 from_track_id 时才把被碰的那张补回计 1 张。"""
+    doc, sess = _session_with_rules("hainan_mahjong")
+    meta = _meta("hainan_mahjong", "海南麻将", 136)
+
+    def run(track_ids, from_id):
+        auto = {
+            "ok": True, "t": 3.0, "status": "running",
+            "hand_tiles": [], "hand": [], "hand_conf": 0.0,
+            "table": [
+                {"tile": "白板", "box": [100 + i * 120, 600, 180 + i * 120, 680], "track_id": tid, "meld": True}
+                for i, tid in enumerate(track_ids)
+            ],
+            "table_history": [], "n_dets": 0, "frame_w": 1920, "frame_h": 1080,
+            "melds": [{
+                "id": 1, "action": "peng", "tile": "白板", "tiles": ["白板", "白板", "白板"],
+                "track_ids": track_ids, "from_track_id": from_id,
+            }],
+        }
+        view = build_glasses_view(
+            doc, doc.effective_rules(), sess.analysis_at(3.0), [], 3.0, meta, auto_result=auto, owner_enabled=False,
+        )
+        rem = {c["tile"]: c["remaining"] for c in view["tile_counter"]}
+        return 4 - rem["白板"]
+
+    assert run([10, 11], None) == 2, "2 个可见轨迹的假碰不能虚增成 3 张"
+    assert run([10, 11], 99) == 3, "有关联到被碰弃牌(from_track_id)时才补回那 1 张"

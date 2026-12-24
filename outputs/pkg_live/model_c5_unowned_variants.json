@@ -1,0 +1,878 @@
+{
+  "40-100 dense": {
+    "BASE": {
+      "all": 0.7664,
+      "recall": 0.8746,
+      "top1": 0.8762,
+      "correct": 269,
+      "gt_total": 351,
+      "fp_rows": 396,
+      "fixes": 20,
+      "hist742": {
+        "t": 74.2,
+        "deal_t": 42.1,
+        "n": 12,
+        "tiles": [
+          "北风",
+          "北风",
+          "2筒",
+          "西风",
+          "发财",
+          "北风",
+          "1条",
+          "发财",
+          "白板",
+          "8万",
+          "西风",
+          "3条"
+        ],
+        "detail": [
+          {
+            "tid": 1,
+            "tile": "北风",
+            "first_t": 40.0,
+            "predeal": false
+          },
+          {
+            "tid": 2,
+            "tile": "北风",
+            "first_t": 40.0,
+            "predeal": false
+          },
+          {
+            "tid": 8,
+            "tile": "2筒",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 20,
+            "tile": "西风",
+            "first_t": 51.7,
+            "predeal": false
+          },
+          {
+            "tid": 21,
+            "tile": "发财",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 39,
+            "tile": "北风",
+            "first_t": 61.0,
+            "predeal": false
+          },
+          {
+            "tid": 41,
+            "tile": "1条",
+            "first_t": 61.3,
+            "predeal": false
+          },
+          {
+            "tid": 51,
+            "tile": "发财",
+            "first_t": 67.3,
+            "predeal": false
+          },
+          {
+            "tid": 55,
+            "tile": "白板",
+            "first_t": 70.0,
+            "predeal": false
+          },
+          {
+            "tid": 62,
+            "tile": "8万",
+            "first_t": 71.2,
+            "predeal": false
+          },
+          {
+            "tid": 65,
+            "tile": "西风",
+            "first_t": 72.1,
+            "predeal": false
+          },
+          {
+            "tid": 68,
+            "tile": "3条",
+            "first_t": 72.4,
+            "predeal": false
+          }
+        ]
+      }
+    },
+    "V1": {
+      "all": 0.7721,
+      "recall": 0.8547,
+      "top1": 0.9033,
+      "correct": 271,
+      "gt_total": 351,
+      "fp_rows": 395,
+      "fixes": 20,
+      "hist742": {
+        "t": 74.2,
+        "deal_t": 42.1,
+        "n": 13,
+        "tiles": [
+          "白板",
+          "2筒",
+          "西风",
+          "发财",
+          "北风",
+          "3筒",
+          "发财",
+          "1条",
+          "白板",
+          "北风",
+          "8万",
+          "西风",
+          "3条"
+        ],
+        "detail": [
+          {
+            "tid": 5,
+            "tile": "白板",
+            "first_t": 42.1,
+            "predeal": false
+          },
+          {
+            "tid": 8,
+            "tile": "2筒",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 20,
+            "tile": "西风",
+            "first_t": 51.7,
+            "predeal": false
+          },
+          {
+            "tid": 21,
+            "tile": "发财",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 27,
+            "tile": "北风",
+            "first_t": 56.2,
+            "predeal": false
+          },
+          {
+            "tid": 45,
+            "tile": "3筒",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 49,
+            "tile": "发财",
+            "first_t": 67.3,
+            "predeal": false
+          },
+          {
+            "tid": 52,
+            "tile": "1条",
+            "first_t": 69.1,
+            "predeal": false
+          },
+          {
+            "tid": 55,
+            "tile": "白板",
+            "first_t": 70.0,
+            "predeal": false
+          },
+          {
+            "tid": 61,
+            "tile": "北风",
+            "first_t": 70.9,
+            "predeal": false
+          },
+          {
+            "tid": 62,
+            "tile": "8万",
+            "first_t": 71.2,
+            "predeal": false
+          },
+          {
+            "tid": 65,
+            "tile": "西风",
+            "first_t": 72.1,
+            "predeal": false
+          },
+          {
+            "tid": 68,
+            "tile": "3条",
+            "first_t": 72.4,
+            "predeal": false
+          }
+        ]
+      }
+    },
+    "V2": {
+      "all": 0.5185,
+      "recall": 0.8234,
+      "top1": 0.6298,
+      "correct": 182,
+      "gt_total": 351,
+      "fp_rows": 380,
+      "fixes": 20,
+      "hist742": {
+        "t": 74.2,
+        "deal_t": 42.1,
+        "n": 14,
+        "tiles": [
+          "白板",
+          "5筒",
+          "西风",
+          "发财",
+          "西风",
+          "西风",
+          "北风",
+          "北风",
+          "发财",
+          "1条",
+          "北风",
+          "8万",
+          "西风",
+          "3条"
+        ],
+        "detail": [
+          {
+            "tid": 5,
+            "tile": "白板",
+            "first_t": 42.1,
+            "predeal": false
+          },
+          {
+            "tid": 8,
+            "tile": "5筒",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 20,
+            "tile": "西风",
+            "first_t": 51.7,
+            "predeal": false
+          },
+          {
+            "tid": 21,
+            "tile": "发财",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 27,
+            "tile": "西风",
+            "first_t": 56.2,
+            "predeal": false
+          },
+          {
+            "tid": 31,
+            "tile": "西风",
+            "first_t": 56.8,
+            "predeal": false
+          },
+          {
+            "tid": 40,
+            "tile": "北风",
+            "first_t": 63.1,
+            "predeal": false
+          },
+          {
+            "tid": 44,
+            "tile": "北风",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 48,
+            "tile": "发财",
+            "first_t": 67.3,
+            "predeal": false
+          },
+          {
+            "tid": 51,
+            "tile": "1条",
+            "first_t": 69.1,
+            "predeal": false
+          },
+          {
+            "tid": 60,
+            "tile": "北风",
+            "first_t": 71.2,
+            "predeal": false
+          },
+          {
+            "tid": 61,
+            "tile": "8万",
+            "first_t": 71.2,
+            "predeal": false
+          },
+          {
+            "tid": 64,
+            "tile": "西风",
+            "first_t": 72.1,
+            "predeal": false
+          },
+          {
+            "tid": 67,
+            "tile": "3条",
+            "first_t": 72.4,
+            "predeal": false
+          }
+        ]
+      }
+    },
+    "V3": {
+      "all": 0.5584,
+      "recall": 0.8632,
+      "top1": 0.6469,
+      "correct": 196,
+      "gt_total": 351,
+      "fp_rows": 387,
+      "fixes": 20,
+      "hist742": {
+        "t": 74.2,
+        "deal_t": 42.1,
+        "n": 14,
+        "tiles": [
+          "北风",
+          "1筒",
+          "5筒",
+          "西风",
+          "发财",
+          "西风",
+          "西风",
+          "北风",
+          "1条",
+          "北风",
+          "发财",
+          "8万",
+          "西风",
+          "白板"
+        ],
+        "detail": [
+          {
+            "tid": 1,
+            "tile": "北风",
+            "first_t": 40.0,
+            "predeal": false
+          },
+          {
+            "tid": 2,
+            "tile": "1筒",
+            "first_t": 40.0,
+            "predeal": false
+          },
+          {
+            "tid": 8,
+            "tile": "5筒",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 20,
+            "tile": "西风",
+            "first_t": 51.7,
+            "predeal": false
+          },
+          {
+            "tid": 21,
+            "tile": "发财",
+            "first_t": null,
+            "predeal": null
+          },
+          {
+            "tid": 27,
+            "tile": "西风",
+            "first_t": 56.2,
+            "predeal": false
+          },
+          {
+            "tid": 32,
+            "tile": "西风",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 38,
+            "tile": "北风",
+            "first_t": 61.0,
+            "predeal": false
+          },
+          {
+            "tid": 40,
+            "tile": "1条",
+            "first_t": 61.3,
+            "predeal": false
+          },
+          {
+            "tid": 42,
+            "tile": "北风",
+            "first_t": 63.1,
+            "predeal": false
+          },
+          {
+            "tid": 50,
+            "tile": "发财",
+            "first_t": 67.3,
+            "predeal": false
+          },
+          {
+            "tid": 61,
+            "tile": "8万",
+            "first_t": 71.2,
+            "predeal": false
+          },
+          {
+            "tid": 64,
+            "tile": "西风",
+            "first_t": 72.1,
+            "predeal": false
+          },
+          {
+            "tid": 67,
+            "tile": "白板",
+            "first_t": 72.4,
+            "predeal": false
+          }
+        ]
+      }
+    }
+  },
+  "40-100 sparse": {
+    "BASE": {
+      "all": 0.6638,
+      "recall": 0.7778,
+      "top1": 0.8535,
+      "correct": 233,
+      "gt_total": 351,
+      "fp_rows": 422,
+      "fixes": 20,
+      "hist742": {
+        "t": 74.2,
+        "deal_t": 42.7,
+        "n": 11,
+        "tiles": [
+          "北风",
+          "5筒",
+          "西风",
+          "8万",
+          "西风",
+          "发财",
+          "白板",
+          "白板",
+          "8条",
+          "1条",
+          "北风"
+        ],
+        "detail": [
+          {
+            "tid": 2,
+            "tile": "北风",
+            "first_t": 40.0,
+            "predeal": false
+          },
+          {
+            "tid": 5,
+            "tile": "5筒",
+            "first_t": 46.3,
+            "predeal": false
+          },
+          {
+            "tid": 9,
+            "tile": "西风",
+            "first_t": 51.7,
+            "predeal": false
+          },
+          {
+            "tid": 11,
+            "tile": "8万",
+            "first_t": 53.5,
+            "predeal": false
+          },
+          {
+            "tid": 20,
+            "tile": "西风",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 21,
+            "tile": "发财",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 24,
+            "tile": "白板",
+            "first_t": 59.8,
+            "predeal": false
+          },
+          {
+            "tid": 25,
+            "tile": "白板",
+            "first_t": 60.7,
+            "predeal": false
+          },
+          {
+            "tid": 27,
+            "tile": "8条",
+            "first_t": 61.6,
+            "predeal": false
+          },
+          {
+            "tid": 30,
+            "tile": "1条",
+            "first_t": 65.2,
+            "predeal": false
+          },
+          {
+            "tid": 36,
+            "tile": "北风",
+            "first_t": 71.5,
+            "predeal": false
+          }
+        ]
+      }
+    },
+    "V1": {
+      "all": 0.6581,
+      "recall": 0.7835,
+      "top1": 0.84,
+      "correct": 231,
+      "gt_total": 351,
+      "fp_rows": 426,
+      "fixes": 20,
+      "hist742": {
+        "t": 74.2,
+        "deal_t": 42.7,
+        "n": 11,
+        "tiles": [
+          "5筒",
+          "西风",
+          "8万",
+          "西风",
+          "发财",
+          "白板",
+          "白板",
+          "8条",
+          "北风",
+          "1条",
+          "北风"
+        ],
+        "detail": [
+          {
+            "tid": 5,
+            "tile": "5筒",
+            "first_t": 46.3,
+            "predeal": false
+          },
+          {
+            "tid": 9,
+            "tile": "西风",
+            "first_t": 51.7,
+            "predeal": false
+          },
+          {
+            "tid": 11,
+            "tile": "8万",
+            "first_t": 53.5,
+            "predeal": false
+          },
+          {
+            "tid": 20,
+            "tile": "西风",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 21,
+            "tile": "发财",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 24,
+            "tile": "白板",
+            "first_t": 59.8,
+            "predeal": false
+          },
+          {
+            "tid": 25,
+            "tile": "白板",
+            "first_t": 60.7,
+            "predeal": false
+          },
+          {
+            "tid": 27,
+            "tile": "8条",
+            "first_t": 61.6,
+            "predeal": false
+          },
+          {
+            "tid": 28,
+            "tile": "北风",
+            "first_t": 63.4,
+            "predeal": false
+          },
+          {
+            "tid": 30,
+            "tile": "1条",
+            "first_t": 65.2,
+            "predeal": false
+          },
+          {
+            "tid": 33,
+            "tile": "北风",
+            "first_t": 69.7,
+            "predeal": false
+          }
+        ]
+      }
+    },
+    "V2": {
+      "all": 0.547,
+      "recall": 0.8034,
+      "top1": 0.6809,
+      "correct": 192,
+      "gt_total": 351,
+      "fp_rows": 431,
+      "fixes": 12,
+      "hist742": {
+        "t": 74.2,
+        "deal_t": 42.7,
+        "n": 11,
+        "tiles": [
+          "5筒",
+          "西风",
+          "8万",
+          "西风",
+          "发财",
+          "白板",
+          "白板",
+          "北风",
+          "北风",
+          "发财",
+          "北风"
+        ],
+        "detail": [
+          {
+            "tid": 5,
+            "tile": "5筒",
+            "first_t": 46.3,
+            "predeal": false
+          },
+          {
+            "tid": 9,
+            "tile": "西风",
+            "first_t": 51.7,
+            "predeal": false
+          },
+          {
+            "tid": 11,
+            "tile": "8万",
+            "first_t": 53.5,
+            "predeal": false
+          },
+          {
+            "tid": 20,
+            "tile": "西风",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 21,
+            "tile": "发财",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 24,
+            "tile": "白板",
+            "first_t": 59.8,
+            "predeal": false
+          },
+          {
+            "tid": 25,
+            "tile": "白板",
+            "first_t": 60.7,
+            "predeal": false
+          },
+          {
+            "tid": 27,
+            "tile": "北风",
+            "first_t": 61.6,
+            "predeal": false
+          },
+          {
+            "tid": 28,
+            "tile": "北风",
+            "first_t": 63.4,
+            "predeal": false
+          },
+          {
+            "tid": 30,
+            "tile": "发财",
+            "first_t": 65.2,
+            "predeal": false
+          },
+          {
+            "tid": 33,
+            "tile": "北风",
+            "first_t": 69.7,
+            "predeal": false
+          }
+        ]
+      }
+    },
+    "V3": {
+      "all": 0.5499,
+      "recall": 0.7949,
+      "top1": 0.6918,
+      "correct": 193,
+      "gt_total": 351,
+      "fp_rows": 429,
+      "fixes": 12,
+      "hist742": {
+        "t": 74.2,
+        "deal_t": 42.7,
+        "n": 12,
+        "tiles": [
+          "1筒",
+          "5筒",
+          "西风",
+          "8万",
+          "西风",
+          "发财",
+          "白板",
+          "白板",
+          "北风",
+          "北风",
+          "发财",
+          "北风"
+        ],
+        "detail": [
+          {
+            "tid": 2,
+            "tile": "1筒",
+            "first_t": 40.0,
+            "predeal": false
+          },
+          {
+            "tid": 5,
+            "tile": "5筒",
+            "first_t": 46.3,
+            "predeal": false
+          },
+          {
+            "tid": 9,
+            "tile": "西风",
+            "first_t": 51.7,
+            "predeal": false
+          },
+          {
+            "tid": 11,
+            "tile": "8万",
+            "first_t": 53.5,
+            "predeal": false
+          },
+          {
+            "tid": 20,
+            "tile": "西风",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 21,
+            "tile": "发财",
+            "first_t": 57.1,
+            "predeal": false
+          },
+          {
+            "tid": 24,
+            "tile": "白板",
+            "first_t": 59.8,
+            "predeal": false
+          },
+          {
+            "tid": 25,
+            "tile": "白板",
+            "first_t": 60.7,
+            "predeal": false
+          },
+          {
+            "tid": 27,
+            "tile": "北风",
+            "first_t": 61.6,
+            "predeal": false
+          },
+          {
+            "tid": 28,
+            "tile": "北风",
+            "first_t": 63.4,
+            "predeal": false
+          },
+          {
+            "tid": 30,
+            "tile": "发财",
+            "first_t": 65.2,
+            "predeal": false
+          },
+          {
+            "tid": 33,
+            "tile": "北风",
+            "first_t": 69.7,
+            "predeal": false
+          }
+        ]
+      }
+    }
+  },
+  "280-320 holdout": {
+    "BASE": {
+      "all": 0.8557,
+      "recall": 0.9175,
+      "top1": 0.9326,
+      "correct": 83,
+      "gt_total": 97,
+      "fp_rows": 58,
+      "fixes": 20,
+      "hist742": null
+    },
+    "V1": {
+      "all": 0.8557,
+      "recall": 0.9175,
+      "top1": 0.9326,
+      "correct": 83,
+      "gt_total": 97,
+      "fp_rows": 58,
+      "fixes": 20,
+      "hist742": null
+    },
+    "V2": {
+      "all": 0.6289,
+      "recall": 0.9072,
+      "top1": 0.6932,
+      "correct": 61,
+      "gt_total": 97,
+      "fp_rows": 58,
+      "fixes": 14,
+      "hist742": null
+    },
+    "V3": {
+      "all": 0.6289,
+      "recall": 0.9072,
+      "top1": 0.6932,
+      "correct": 61,
+      "gt_total": 97,
+      "fp_rows": 58,
+      "fixes": 14,
+      "hist742": null
+    }
+  }
+}

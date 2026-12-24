@@ -582,10 +582,29 @@ def build_glasses_view(
     ]
     extra_visible = [str(r.get("tile")) for r in auto_unmarked if str(r.get("tile") or "") in spec.copies]
     # 副露牌也是桌面上可见的牌，计入“未见牌”扣除（不是打出的牌，不进牌河）
+    # R8-P13（C5 溯源 pool_over 白板+6）：旧实现按 meld["tiles"] 长度计（peng 恒 3 张），
+    # 一个只有 2 个 track_ids 的疑似副露会虚增成 3 张；被吃碰拿走的弃牌（from_track_id）已从
+    # 牌河/未归属排除，补回 1 张。这里按真实轨迹计可见张数 + 认领张数，虚增归零。
+    _track_tile_by_id = {
+        r.get("track_id"): str(r.get("tile") or "") for r in auto_table_all if r.get("track_id") is not None
+    }
     for meld in auto_melds:
-        for tile in (meld.get("tiles") or []):
-            if str(tile) in spec.copies:
-                extra_visible.append(str(tile))
+        _tids = [t for t in (meld.get("track_ids") or []) if t is not None]
+        _from_id = meld.get("from_track_id")
+        if not _tids and _from_id is None:
+            for tile in (meld.get("tiles") or []):
+                if str(tile) in spec.copies:
+                    extra_visible.append(str(tile))
+            continue
+        _mtiles = [str(x) for x in (meld.get("tiles") or [])]
+        for _i, _tid in enumerate(_tids):
+            _t = _track_tile_by_id.get(_tid) or (_mtiles[_i] if _i < len(_mtiles) else str(meld.get("tile") or ""))
+            if _t in spec.copies:
+                extra_visible.append(_t)
+        if _from_id is not None:
+            _ct = str(meld.get("tile") or "")
+            if _ct in spec.copies:
+                extra_visible.append(_ct)
     rivers, pending = build_rivers(events, auto_unmarked)
     if not owner_enabled:
         # 归属功能关闭（默认）：不判断“谁打的”，所有自动识别的桌面牌统一放进“未归属”栏，

@@ -510,3 +510,14 @@ def test_order_tiles_by_box_falls_back_when_occluded_rows_missing():
     tiles = ["2万", "4万", "5筒"]
     rows = [{"tile": "5筒", "box": [300, 700, 380, 860]}, {"tile": "2万", "box": [100, 700, 180, 860]}]
     assert LS._order_tiles_by_box(tiles, rows) == tiles
+
+
+def test_filter_hand_band_history_drops_hand_band_rows_only():
+    """R8-P13：中心落在本家手牌带（cy/h>=0.64，如手牌带误锁的 5筒）不进未归属历史；桌面行保留。"""
+    hist = [
+        {"track_id": 8, "tile": "5筒", "box": [480, 672, 580, 752]},    # cy=712 / 1080 = 0.659 手牌带
+        {"track_id": 1, "tile": "西风", "box": [950, 420, 1030, 480]},  # cy=450 / 1080 = 0.417 桌面
+    ]
+    out = LS._filter_hand_band_history(hist, [], 1920, 1080)
+    assert [r["tile"] for r in out] == ["西风"]
+    assert LS._filter_hand_band_history([], [], 1920, 1080) == []
