@@ -1,0 +1,1105 @@
+{
+  "variants": [
+    "base",
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "results": {
+    "40-100 dense": {
+      "base": {
+        "withheld_rows": 0,
+        "rows_raw": {
+          "all_correct_rate": 0.7664,
+          "recall": 0.8746,
+          "top1": 0.8762,
+          "correct": 269,
+          "matched": 307,
+          "gt_total": 351,
+          "fp_rows": 396
+        },
+        "rows_denoised": {
+          "ok": 285,
+          "wrong": 21,
+          "gt": 323,
+          "pred": 703,
+          "all_rate": 0.8824,
+          "recall45": 0.9474,
+          "pair_top1": 0.9314,
+          "precision": 0.4353
+        },
+        "rows_raw_ms": {
+          "ok": 284,
+          "wrong": 23,
+          "gt": 345,
+          "pred": 703,
+          "all_rate": 0.8232,
+          "recall45": 0.8899,
+          "pair_top1": 0.9251,
+          "precision": 0.4367
+        },
+        "ledger_final": {
+          "entries": 24,
+          "matched": 20,
+          "correct": 12,
+          "precision": 0.8333,
+          "recall": 0.058,
+          "all_correct": 0.0348,
+          "top1": 0.6,
+          "gt_total": 345,
+          "ghost_white": 3,
+          "ghost_white_entries": [
+            {
+              "tid": 55,
+              "first_t": 70.0,
+              "seq": 55,
+              "box": [
+                973.6,
+                397.1,
+                1013.2,
+                427.0
+              ]
+            },
+            {
+              "tid": 56,
+              "first_t": 70.3,
+              "seq": 56,
+              "box": [
+                1333.6,
+                390.1,
+                1433.7,
+                437.7
+              ]
+            },
+            {
+              "tid": 125,
+              "first_t": 88.3,
+              "seq": 125,
+              "box": [
+                778.9,
+                350.2,
+                844.9,
+                374.5
+              ]
+            }
+          ]
+        },
+        "white_rows_nongt": 244,
+        "wrong_top": [
+          [
+            "西风->白板",
+            6
+          ],
+          [
+            "9万->北风",
+            4
+          ],
+          [
+            "北风->西风",
+            3
+          ],
+          [
+            "8条->9万",
+            3
+          ],
+          [
+            "北风->白板",
+            2
+          ],
+          [
+            "1条->2条",
+            2
+          ],
+          [
+            "红中->北风",
+            2
+          ],
+          [
+            "西风->3筒",
+            2
+          ]
+        ]
+      },
+      "G1": {
+        "withheld_rows": 49,
+        "rows_raw": {
+          "all_correct_rate": 0.7635,
+          "recall": 0.8718,
+          "top1": 0.8758,
+          "correct": 268,
+          "matched": 306,
+          "gt_total": 351,
+          "fp_rows": 372
+        },
+        "rows_denoised": {
+          "ok": 284,
+          "wrong": 21,
+          "gt": 323,
+          "pred": 678,
+          "all_rate": 0.8793,
+          "recall45": 0.9443,
+          "pair_top1": 0.9311,
+          "precision": 0.4499
+        },
+        "rows_raw_ms": {
+          "ok": 283,
+          "wrong": 23,
+          "gt": 345,
+          "pred": 678,
+          "all_rate": 0.8203,
+          "recall45": 0.887,
+          "pair_top1": 0.9248,
+          "precision": 0.4513
+        },
+        "ledger_final": {
+          "entries": 24,
+          "matched": 21,
+          "correct": 12,
+          "precision": 0.875,
+          "recall": 0.0609,
+          "all_correct": 0.0348,
+          "top1": 0.5714,
+          "gt_total": 345,
+          "ghost_white": 2,
+          "ghost_white_entries": [
+            {
+              "tid": 56,
+              "first_t": 70.0,
+              "seq": 56,
+              "box": [
+                973.6,
+                397.1,
+                1013.2,
+                427.0
+              ]
+            },
+            {
+              "tid": 124,
+              "first_t": 88.3,
+              "seq": 124,
+              "box": [
+                778.9,
+                350.2,
+                844.9,
+                374.5
+              ]
+            }
+          ]
+        },
+        "white_rows_nongt": 211,
+        "wrong_top": [
+          [
+            "西风->白板",
+            6
+          ],
+          [
+            "9万->北风",
+            4
+          ],
+          [
+            "北风->西风",
+            3
+          ],
+          [
+            "8条->9万",
+            3
+          ],
+          [
+            "北风->白板",
+            2
+          ],
+          [
+            "1条->2条",
+            2
+          ],
+          [
+            "红中->北风",
+            2
+          ],
+          [
+            "西风->3筒",
+            2
+          ]
+        ]
+      },
+      "G2": {
+        "withheld_rows": 26,
+        "rows_raw": {
+          "all_correct_rate": 0.7635,
+          "recall": 0.8718,
+          "top1": 0.8758,
+          "correct": 268,
+          "matched": 306,
+          "gt_total": 351,
+          "fp_rows": 375
+        },
+        "rows_denoised": {
+          "ok": 284,
+          "wrong": 21,
+          "gt": 323,
+          "pred": 681,
+          "all_rate": 0.8793,
+          "recall45": 0.9443,
+          "pair_top1": 0.9311,
+          "precision": 0.4479
+        },
+        "rows_raw_ms": {
+          "ok": 283,
+          "wrong": 23,
+          "gt": 345,
+          "pred": 681,
+          "all_rate": 0.8203,
+          "recall45": 0.887,
+          "pair_top1": 0.9248,
+          "precision": 0.4493
+        },
+        "ledger_final": {
+          "entries": 25,
+          "matched": 21,
+          "correct": 12,
+          "precision": 0.84,
+          "recall": 0.0609,
+          "all_correct": 0.0348,
+          "top1": 0.5714,
+          "gt_total": 345,
+          "ghost_white": 2,
+          "ghost_white_entries": [
+            {
+              "tid": 56,
+              "first_t": 70.0,
+              "seq": 56,
+              "box": [
+                973.6,
+                397.1,
+                1013.2,
+                427.0
+              ]
+            },
+            {
+              "tid": 124,
+              "first_t": 88.3,
+              "seq": 124,
+              "box": [
+                778.9,
+                350.2,
+                844.9,
+                374.5
+              ]
+            }
+          ]
+        },
+        "white_rows_nongt": 216,
+        "wrong_top": [
+          [
+            "西风->白板",
+            6
+          ],
+          [
+            "9万->北风",
+            4
+          ],
+          [
+            "北风->西风",
+            3
+          ],
+          [
+            "8条->9万",
+            3
+          ],
+          [
+            "北风->白板",
+            2
+          ],
+          [
+            "1条->2条",
+            2
+          ],
+          [
+            "红中->北风",
+            2
+          ],
+          [
+            "西风->3筒",
+            2
+          ]
+        ]
+      },
+      "G3": {
+        "withheld_rows": 48,
+        "rows_raw": {
+          "all_correct_rate": 0.7664,
+          "recall": 0.8746,
+          "top1": 0.8762,
+          "correct": 269,
+          "matched": 307,
+          "gt_total": 351,
+          "fp_rows": 372
+        },
+        "rows_denoised": {
+          "ok": 285,
+          "wrong": 21,
+          "gt": 323,
+          "pred": 679,
+          "all_rate": 0.8824,
+          "recall45": 0.9474,
+          "pair_top1": 0.9314,
+          "precision": 0.4507
+        },
+        "rows_raw_ms": {
+          "ok": 284,
+          "wrong": 23,
+          "gt": 345,
+          "pred": 679,
+          "all_rate": 0.8232,
+          "recall45": 0.8899,
+          "pair_top1": 0.9251,
+          "precision": 0.4521
+        },
+        "ledger_final": {
+          "entries": 24,
+          "matched": 21,
+          "correct": 12,
+          "precision": 0.875,
+          "recall": 0.0609,
+          "all_correct": 0.0348,
+          "top1": 0.5714,
+          "gt_total": 345,
+          "ghost_white": 2,
+          "ghost_white_entries": [
+            {
+              "tid": 56,
+              "first_t": 70.0,
+              "seq": 56,
+              "box": [
+                973.6,
+                397.1,
+                1013.2,
+                427.0
+              ]
+            },
+            {
+              "tid": 124,
+              "first_t": 88.3,
+              "seq": 124,
+              "box": [
+                778.9,
+                350.2,
+                844.9,
+                374.5
+              ]
+            }
+          ]
+        },
+        "white_rows_nongt": 211,
+        "wrong_top": [
+          [
+            "西风->白板",
+            6
+          ],
+          [
+            "9万->北风",
+            4
+          ],
+          [
+            "北风->西风",
+            3
+          ],
+          [
+            "8条->9万",
+            3
+          ],
+          [
+            "北风->白板",
+            2
+          ],
+          [
+            "1条->2条",
+            2
+          ],
+          [
+            "红中->北风",
+            2
+          ],
+          [
+            "西风->3筒",
+            2
+          ]
+        ]
+      }
+    },
+    "40-100 sparse": {
+      "base": {
+        "withheld_rows": 0,
+        "rows_raw": {
+          "all_correct_rate": 0.6638,
+          "recall": 0.7778,
+          "top1": 0.8535,
+          "correct": 233,
+          "matched": 273,
+          "gt_total": 351,
+          "fp_rows": 422
+        },
+        "rows_denoised": {
+          "ok": 240,
+          "wrong": 32,
+          "gt": 323,
+          "pred": 695,
+          "all_rate": 0.743,
+          "recall45": 0.8421,
+          "pair_top1": 0.8824,
+          "precision": 0.3914
+        },
+        "rows_raw_ms": {
+          "ok": 240,
+          "wrong": 33,
+          "gt": 345,
+          "pred": 695,
+          "all_rate": 0.6957,
+          "recall45": 0.7913,
+          "pair_top1": 0.8791,
+          "precision": 0.3928
+        },
+        "ledger_final": {
+          "entries": 18,
+          "matched": 15,
+          "correct": 11,
+          "precision": 0.8333,
+          "recall": 0.0435,
+          "all_correct": 0.0319,
+          "top1": 0.7333,
+          "gt_total": 345,
+          "ghost_white": 3,
+          "ghost_white_entries": [
+            {
+              "tid": 9,
+              "first_t": 51.7,
+              "seq": 9,
+              "box": [
+                1201.4,
+                348.7,
+                1312.8,
+                430.3
+              ]
+            },
+            {
+              "tid": 24,
+              "first_t": 59.8,
+              "seq": 24,
+              "box": [
+                960.5,
+                203.6,
+                1054.9,
+                273.8
+              ]
+            },
+            {
+              "tid": 25,
+              "first_t": 60.7,
+              "seq": 25,
+              "box": [
+                1407.0,
+                341.8,
+                1511.1,
+                464.0
+              ]
+            }
+          ]
+        },
+        "white_rows_nongt": 77,
+        "wrong_top": [
+          [
+            "北风->白板",
+            4
+          ],
+          [
+            "北风->西风",
+            3
+          ],
+          [
+            "红中->北风",
+            3
+          ],
+          [
+            "西风->4筒",
+            2
+          ],
+          [
+            "发财->2条",
+            2
+          ],
+          [
+            "1条->西风",
+            2
+          ],
+          [
+            "9万->北风",
+            2
+          ],
+          [
+            "北风->1条",
+            2
+          ]
+        ]
+      },
+      "G1": {
+        "withheld_rows": 17,
+        "rows_raw": {
+          "all_correct_rate": 0.661,
+          "recall": 0.7749,
+          "top1": 0.8529,
+          "correct": 232,
+          "matched": 272,
+          "gt_total": 351,
+          "fp_rows": 395
+        },
+        "rows_denoised": {
+          "ok": 239,
+          "wrong": 32,
+          "gt": 323,
+          "pred": 667,
+          "all_rate": 0.7399,
+          "recall45": 0.839,
+          "pair_top1": 0.8819,
+          "precision": 0.4063
+        },
+        "rows_raw_ms": {
+          "ok": 239,
+          "wrong": 33,
+          "gt": 345,
+          "pred": 667,
+          "all_rate": 0.6928,
+          "recall45": 0.7884,
+          "pair_top1": 0.8787,
+          "precision": 0.4078
+        },
+        "ledger_final": {
+          "entries": 18,
+          "matched": 15,
+          "correct": 11,
+          "precision": 0.8333,
+          "recall": 0.0435,
+          "all_correct": 0.0319,
+          "top1": 0.7333,
+          "gt_total": 345,
+          "ghost_white": 1,
+          "ghost_white_entries": [
+            {
+              "tid": 9,
+              "first_t": 51.7,
+              "seq": 9,
+              "box": [
+                1201.4,
+                348.7,
+                1312.8,
+                430.3
+              ]
+            }
+          ]
+        },
+        "white_rows_nongt": 63,
+        "wrong_top": [
+          [
+            "北风->白板",
+            4
+          ],
+          [
+            "北风->西风",
+            3
+          ],
+          [
+            "红中->北风",
+            3
+          ],
+          [
+            "西风->4筒",
+            2
+          ],
+          [
+            "发财->2条",
+            2
+          ],
+          [
+            "1条->西风",
+            2
+          ],
+          [
+            "9万->北风",
+            2
+          ],
+          [
+            "北风->1条",
+            2
+          ]
+        ]
+      },
+      "G2": {
+        "withheld_rows": 11,
+        "rows_raw": {
+          "all_correct_rate": 0.661,
+          "recall": 0.7749,
+          "top1": 0.8529,
+          "correct": 232,
+          "matched": 272,
+          "gt_total": 351,
+          "fp_rows": 403
+        },
+        "rows_denoised": {
+          "ok": 239,
+          "wrong": 32,
+          "gt": 323,
+          "pred": 675,
+          "all_rate": 0.7399,
+          "recall45": 0.839,
+          "pair_top1": 0.8819,
+          "precision": 0.4015
+        },
+        "rows_raw_ms": {
+          "ok": 239,
+          "wrong": 33,
+          "gt": 345,
+          "pred": 675,
+          "all_rate": 0.6928,
+          "recall45": 0.7884,
+          "pair_top1": 0.8787,
+          "precision": 0.403
+        },
+        "ledger_final": {
+          "entries": 18,
+          "matched": 15,
+          "correct": 11,
+          "precision": 0.8333,
+          "recall": 0.0435,
+          "all_correct": 0.0319,
+          "top1": 0.7333,
+          "gt_total": 345,
+          "ghost_white": 1,
+          "ghost_white_entries": [
+            {
+              "tid": 9,
+              "first_t": 51.7,
+              "seq": 9,
+              "box": [
+                1201.4,
+                348.7,
+                1312.8,
+                430.3
+              ]
+            }
+          ]
+        },
+        "white_rows_nongt": 67,
+        "wrong_top": [
+          [
+            "北风->白板",
+            4
+          ],
+          [
+            "北风->西风",
+            3
+          ],
+          [
+            "红中->北风",
+            3
+          ],
+          [
+            "西风->4筒",
+            2
+          ],
+          [
+            "发财->2条",
+            2
+          ],
+          [
+            "1条->西风",
+            2
+          ],
+          [
+            "9万->北风",
+            2
+          ],
+          [
+            "北风->1条",
+            2
+          ]
+        ]
+      },
+      "G3": {
+        "withheld_rows": 16,
+        "rows_raw": {
+          "all_correct_rate": 0.6638,
+          "recall": 0.7778,
+          "top1": 0.8535,
+          "correct": 233,
+          "matched": 273,
+          "gt_total": 351,
+          "fp_rows": 396
+        },
+        "rows_denoised": {
+          "ok": 240,
+          "wrong": 32,
+          "gt": 323,
+          "pred": 669,
+          "all_rate": 0.743,
+          "recall45": 0.8421,
+          "pair_top1": 0.8824,
+          "precision": 0.4066
+        },
+        "rows_raw_ms": {
+          "ok": 240,
+          "wrong": 33,
+          "gt": 345,
+          "pred": 669,
+          "all_rate": 0.6957,
+          "recall45": 0.7913,
+          "pair_top1": 0.8791,
+          "precision": 0.4081
+        },
+        "ledger_final": {
+          "entries": 18,
+          "matched": 15,
+          "correct": 11,
+          "precision": 0.8333,
+          "recall": 0.0435,
+          "all_correct": 0.0319,
+          "top1": 0.7333,
+          "gt_total": 345,
+          "ghost_white": 1,
+          "ghost_white_entries": [
+            {
+              "tid": 9,
+              "first_t": 51.7,
+              "seq": 9,
+              "box": [
+                1201.4,
+                348.7,
+                1312.8,
+                430.3
+              ]
+            }
+          ]
+        },
+        "white_rows_nongt": 63,
+        "wrong_top": [
+          [
+            "北风->白板",
+            4
+          ],
+          [
+            "北风->西风",
+            3
+          ],
+          [
+            "红中->北风",
+            3
+          ],
+          [
+            "西风->4筒",
+            2
+          ],
+          [
+            "发财->2条",
+            2
+          ],
+          [
+            "1条->西风",
+            2
+          ],
+          [
+            "9万->北风",
+            2
+          ],
+          [
+            "北风->1条",
+            2
+          ]
+        ]
+      }
+    },
+    "280-320 holdout": {
+      "base": {
+        "withheld_rows": 0,
+        "rows_raw": {
+          "all_correct_rate": 0.8557,
+          "recall": 0.9175,
+          "top1": 0.9326,
+          "correct": 83,
+          "matched": 89,
+          "gt_total": 97,
+          "fp_rows": 58
+        },
+        "rows_denoised": {
+          "ok": 80,
+          "wrong": 9,
+          "gt": 97,
+          "pred": 147,
+          "all_rate": 0.8247,
+          "recall45": 0.9175,
+          "pair_top1": 0.8989,
+          "precision": 0.6054
+        },
+        "rows_raw_ms": {
+          "ok": 80,
+          "wrong": 9,
+          "gt": 97,
+          "pred": 147,
+          "all_rate": 0.8247,
+          "recall45": 0.9175,
+          "pair_top1": 0.8989,
+          "precision": 0.6054
+        },
+        "ledger_final": {
+          "entries": 26,
+          "matched": 17,
+          "correct": 8,
+          "precision": 0.6538,
+          "recall": 0.1753,
+          "all_correct": 0.0825,
+          "top1": 0.4706,
+          "gt_total": 97,
+          "ghost_white": 0,
+          "ghost_white_entries": []
+        },
+        "white_rows_nongt": 1,
+        "wrong_top": [
+          [
+            "发财->东风",
+            1
+          ],
+          [
+            "3万->西风",
+            1
+          ],
+          [
+            "东风->8条",
+            1
+          ],
+          [
+            "东风->西风",
+            1
+          ],
+          [
+            "发财->西风",
+            1
+          ],
+          [
+            "东风->发财",
+            1
+          ]
+        ]
+      },
+      "G1": {
+        "withheld_rows": 6,
+        "rows_raw": {
+          "all_correct_rate": 0.8557,
+          "recall": 0.9175,
+          "top1": 0.9326,
+          "correct": 83,
+          "matched": 89,
+          "gt_total": 97,
+          "fp_rows": 58
+        },
+        "rows_denoised": {
+          "ok": 80,
+          "wrong": 9,
+          "gt": 97,
+          "pred": 147,
+          "all_rate": 0.8247,
+          "recall45": 0.9175,
+          "pair_top1": 0.8989,
+          "precision": 0.6054
+        },
+        "rows_raw_ms": {
+          "ok": 80,
+          "wrong": 9,
+          "gt": 97,
+          "pred": 147,
+          "all_rate": 0.8247,
+          "recall45": 0.9175,
+          "pair_top1": 0.8989,
+          "precision": 0.6054
+        },
+        "ledger_final": {
+          "entries": 26,
+          "matched": 17,
+          "correct": 8,
+          "precision": 0.6538,
+          "recall": 0.1753,
+          "all_correct": 0.0825,
+          "top1": 0.4706,
+          "gt_total": 97,
+          "ghost_white": 0,
+          "ghost_white_entries": []
+        },
+        "white_rows_nongt": 0,
+        "wrong_top": [
+          [
+            "发财->东风",
+            1
+          ],
+          [
+            "3万->西风",
+            1
+          ],
+          [
+            "东风->8条",
+            1
+          ],
+          [
+            "东风->西风",
+            1
+          ],
+          [
+            "发财->西风",
+            1
+          ],
+          [
+            "东风->发财",
+            1
+          ]
+        ]
+      },
+      "G2": {
+        "withheld_rows": 3,
+        "rows_raw": {
+          "all_correct_rate": 0.8557,
+          "recall": 0.9175,
+          "top1": 0.9326,
+          "correct": 83,
+          "matched": 89,
+          "gt_total": 97,
+          "fp_rows": 58
+        },
+        "rows_denoised": {
+          "ok": 80,
+          "wrong": 9,
+          "gt": 97,
+          "pred": 147,
+          "all_rate": 0.8247,
+          "recall45": 0.9175,
+          "pair_top1": 0.8989,
+          "precision": 0.6054
+        },
+        "rows_raw_ms": {
+          "ok": 80,
+          "wrong": 9,
+          "gt": 97,
+          "pred": 147,
+          "all_rate": 0.8247,
+          "recall45": 0.9175,
+          "pair_top1": 0.8989,
+          "precision": 0.6054
+        },
+        "ledger_final": {
+          "entries": 26,
+          "matched": 17,
+          "correct": 8,
+          "precision": 0.6538,
+          "recall": 0.1753,
+          "all_correct": 0.0825,
+          "top1": 0.4706,
+          "gt_total": 97,
+          "ghost_white": 0,
+          "ghost_white_entries": []
+        },
+        "white_rows_nongt": 0,
+        "wrong_top": [
+          [
+            "发财->东风",
+            1
+          ],
+          [
+            "3万->西风",
+            1
+          ],
+          [
+            "东风->8条",
+            1
+          ],
+          [
+            "东风->西风",
+            1
+          ],
+          [
+            "发财->西风",
+            1
+          ],
+          [
+            "东风->发财",
+            1
+          ]
+        ]
+      },
+      "G3": {
+        "withheld_rows": 6,
+        "rows_raw": {
+          "all_correct_rate": 0.8557,
+          "recall": 0.9175,
+          "top1": 0.9326,
+          "correct": 83,
+          "matched": 89,
+          "gt_total": 97,
+          "fp_rows": 58
+        },
+        "rows_denoised": {
+          "ok": 80,
+          "wrong": 9,
+          "gt": 97,
+          "pred": 147,
+          "all_rate": 0.8247,
+          "recall45": 0.9175,
+          "pair_top1": 0.8989,
+          "precision": 0.6054
+        },
+        "rows_raw_ms": {
+          "ok": 80,
+          "wrong": 9,
+          "gt": 97,
+          "pred": 147,
+          "all_rate": 0.8247,
+          "recall45": 0.9175,
+          "pair_top1": 0.8989,
+          "precision": 0.6054
+        },
+        "ledger_final": {
+          "entries": 26,
+          "matched": 17,
+          "correct": 8,
+          "precision": 0.6538,
+          "recall": 0.1753,
+          "all_correct": 0.0825,
+          "top1": 0.4706,
+          "gt_total": 97,
+          "ghost_white": 0,
+          "ghost_white_entries": []
+        },
+        "white_rows_nongt": 0,
+        "wrong_top": [
+          [
+            "发财->东风",
+            1
+          ],
+          [
+            "3万->西风",
+            1
+          ],
+          [
+            "东风->8条",
+            1
+          ],
+          [
+            "东风->西风",
+            1
+          ],
+          [
+            "发财->西风",
+            1
+          ],
+          [
+            "东风->发财",
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

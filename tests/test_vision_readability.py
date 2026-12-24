@@ -147,3 +147,52 @@ def test_withhold_plain_white_switch(monkeypatch):
     assert row["tile"] == "?" and row["candidate_tile"] == "白板"
     assert row["withhold_reason"] == "low_texture_white" and row["readable"] is False
 
+
+
+def test_ghost_white_guard_rows_helper():
+    from mahjong.vision_auto import is_ghost_white_row, withhold_ghost_white_rows
+    rows = [
+        {"tile": "白板", "det_conf": 0.30, "sharpness": 60.0, "conf": 0.9},
+        {"tile": "白板", "det_conf": 0.45, "sharpness": 60.0},   # 检测置信够高：不动
+        {"tile": "白板", "det_conf": 0.20, "sharpness": 400.0},  # 有边框/刻字纹理：真白板不动
+        {"tile": "9万", "det_conf": 0.20, "sharpness": 40.0},    # 非白板不动
+    ]
+    assert is_ghost_white_row(rows[0]) is True
+    assert is_ghost_white_row(rows[1]) is False
+    assert is_ghost_white_row(rows[2]) is False
+    assert is_ghost_white_row(rows[3]) is False
+    assert withhold_ghost_white_rows(rows) == 1
+    r = rows[0]
+    assert r["tile"] == "?" and r["candidate_tile"] == "白板"
+    assert r["withhold_reason"] == "low_conf_low_texture_white"
+    assert r["vis_state"] == "side" and r["readable"] is False
+    assert rows[1]["tile"] == "白板" and rows[2]["tile"] == "白板" and rows[3]["tile"] == "9万"
+
+
+def test_analyze_frame_withhold_ghost_white_switch(monkeypatch):
+    eng = get_vision_engine()
+    # 低检测置信（0.25）+ 无纹理白色块：幽灵白板典型特征
+    fake_dets = [{"tile": "白板", "raw_name": "White", "conf": 0.25, "box": [200, 300, 320, 360]}]
+    monkeypatch.setattr(eng, "_detect", lambda frame: [dict(d) for d in fake_dets])
+    from mahjong.vision_auto import CLS_ORDER
+    vec = np.zeros(34, dtype=np.float32)
+    vec[CLS_ORDER.index("White")] = 0.99
+    monkeypatch.setattr(eng, "_classify_tensors", lambda ts, batch_size=None: [vec.copy() for _ in ts])
+    img = _canvas()
+    img[300:360, 200:320] = (222, 232, 236)
+
+    r_def = eng.analyze_frame(img, {}, fast=False, skip_hand=True, debug=False)
+    assert len(r_def["table"]) == 1 and r_def["table"][0]["tile"] == "白板"  # 默认行为不变
+
+    r_g = eng.analyze_frame(img, {}, fast=False, skip_hand=True, debug=False, withhold_ghost_white=True)
+    assert len(r_g["table"]) == 1  # 位置框保留
+    row = r_g["table"][0]
+    assert row["tile"] == "?" and row["candidate_tile"] == "白板"
+    assert row["withhold_reason"] == "low_conf_low_texture_white" and row["readable"] is False
+
+
+def test_meld_from_labels_ignores_placeholder_tile():
+    from mahjong.table_memory import TableMemory
+    assert TableMemory._meld_from_labels(["?", "?", "?"]) is None
+    assert TableMemory._meld_from_labels(["?", "5万", "6万", "7万"]) == ("chi", "5万", ["5万", "6万", "7万"])
+    assert TableMemory._meld_from_labels(["?", "9筒", "9筒", "9筒"]) == ("peng", "9筒", ["9筒", "9筒", "9筒"])

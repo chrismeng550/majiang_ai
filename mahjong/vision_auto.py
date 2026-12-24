@@ -71,7 +71,10 @@ HAND_MIN_CONF = 0.10          # 手牌候选框最低检测置信度（与 DETEC
 HAND_TTA_CONF = 0.30          # 手牌首轮分类置信度低于该值时，追加翻转/多裁剪融合
 HAND_CLS_MIN = 0.05           # 手牌分类置信度低于该值时回退到检测模型牌名（兜底）
 TABLE_MIN_CONF = 0.10         # 桌面牌最低检测置信度（0.10；漏检靠非牌面过滤/去重/分类投票兜底，桌面行 8.2→9.8/帧）
-TABLE_TRUST_CONF = 0.65       # 桌面牌检测置信度达到该值视为高置信度检测标签（只在四方向强一致时才改判）
+TABLE_TRUST_CONF = 0.90       # 桌面牌检测置信度达到该值视为高置信度检测标签（只在四方向强一致时才改判）
+                              # R8 阈值 A/B（eval_acc_thresholds.py，单帧精确 GT 时刻）：0.65→0.90 后 40–100
+                              # raw 0.887→0.8899 / 去噪 0.935→0.9412 / Top1 0.9714→0.9777，280–320 留出不变；
+                              # 0.80 同 raw/去噪但 Top1 略低（0.9746），故取 0.90。
 TABLE_CLS_ACCEPT = 0.55       # 2/4 方向一致时采用分类器牌名所需的最低最高置信度
 TABLE_CLS_MIN = 0.30          # 3/4 及以上方向一致时采用分类器牌名所需的最低最高置信度
 TABLE_CLS_STRONG = 0.80       # 覆盖高置信度检测标签所需的四方向一致置信度（实测 9万 0.97 可纠正 5万 0.69）
@@ -88,6 +91,11 @@ TABLE_SAME_LABEL_IOU = 0.30   # 同牌名重复框的 IoU 阈值（不同牌名�
 HAND_BAND_OVERLAP = 0.20      # 手牌横带内与已识别手牌框的 IoU 低于此值 → 视为副露/漏检手牌，保留而不是按手牌丢弃
 TABLE_MAX_AREA_FRAC = 0.012   # 桌面牌检测框面积上限（占整幅画面）：一张牌不可能这么大，超出的是骰子盘/整段牌墙
 TABLE_FACE_MIN = 0.20         # 框内“连通的米白牌面”至少占多少比例：牌面必有大片浅色底，骰子盘/空桌垫/手没有
+# 幽灵白板防护（withhold_ghost_white）：判成白板但检测置信度低且框内几乎无边框/刻字纹理 → 多为无纹理
+# 白色侧壁/筹码/牌背被分类器认成白板。三缓存 A/B 选 det<0.40 & sharp<150：40–100 稠密/稀疏、280–320
+# 的 GT 正确率 0 损失（0.7664/0.6638/0.8557 不变），非 GT 白板行 244→211、fp 396→372、账本幽灵白板 3→2。
+TABLE_GHOST_WHITE_DET_CONF = 0.40
+TABLE_GHOST_WHITE_SHARPNESS = 150.0
 CLS_INPUT_SIZE = 224
 CLS_BATCH_SIZE = 4            # 分类模型批量大小（实测 4 张/批吞吐最好）
 
@@ -315,6 +323,48 @@ def default_classifier_path() -> Path:
     if PROBE_CLASSIFIER_MODEL.exists():
         return PROBE_CLASSIFIER_MODEL
     return CLASSIFIER_MODEL
+
+
+def is_ghost_white_row(
+    row: Mapping[str, Any],
+    *,
+    det_conf_max: float = TABLE_GHOST_WHITE_DET_CONF,
+    sharpness_max: float = TABLE_GHOST_WHITE_SHARPNESS,
+) -> bool:
+    """是否为“幽灵白板”候选行：判白板 + 检测置信度低 + 框内几乎无纹理。
+
+    依据（缓存 40–100 稠密 201 帧）：非 GT 白板行 204 个中命中 48 个（多为白色侧壁/筹码/牌背误认），
+    GT 白板正确项 0 误伤；280–320 非 GT 白板 12 个命中 6 个、GT 白板 0 个。
+    """
+    if str(row.get("tile") or "") != "白板":
+        return False
+    dc = float(row.get("det_conf") if row.get("det_conf") is not None else (row.get("conf") or 0.0))
+    sharp = float(row.get("sharpness") or 0.0)
+    return dc < float(det_conf_max) and sharp < float(sharpness_max)
+
+
+def withhold_ghost_white_rows(
+    rows: list[dict[str, Any]],
+    *,
+    det_conf_max: float = TABLE_GHOST_WHITE_DET_CONF,
+    sharpness_max: float = TABLE_GHOST_WHITE_SHARPNESS,
+    reason: str = "low_conf_low_texture_white",
+) -> int:
+    """原地把幽灵白板行的牌名改成 ``'?'``（位置框保留给跟踪保活，原判名记 ``candidate_tile``）。
+
+    返回改写的行数。调用方需自行重排行顺序（conf 可能不变，但 tile 变了）。
+    """
+    n = 0
+    for r in rows:
+        if is_ghost_white_row(r, det_conf_max=det_conf_max, sharpness_max=sharpness_max):
+            r["candidate_tile"] = "白板"
+            r["withhold_reason"] = reason
+            r["tile"] = "?"
+            r["vis_state"] = "side"
+            r["readable"] = False
+            r["cls_top3"] = list(r.get("class_top3") or [])
+            n += 1
+    return n
 
 
 class GlassesVision:
@@ -666,6 +716,7 @@ class GlassesVision:
         strict_readability: bool = False,
         use_perspective_crop: bool = False,
         withhold_plain_white: bool = False,
+        withhold_ghost_white: bool = False,
     ) -> dict[str, Any]:
         """识别一帧：本家手牌 + 桌面可见牌（按区域）。
 
@@ -693,6 +744,9 @@ class GlassesVision:
         - ``strict_readability=True``：``readable=False`` 的桌面行不放进主 ``table``，移入 ``table_withheld``。
         - ``withhold_plain_white=True``：判白板但拉普拉斯清晰度 <150（多为无纹理白色侧面）时把该行牌名改为 ``'?'``
           （位置框保留给跟踪保活，原判名记 ``candidate_tile``，``readable=False``、``vis_state='side'``）。
+        - ``withhold_ghost_white=True``：幽灵白板防护。判白板且 ``det_conf < 0.40`` 且 ``sharpness < 150``
+          （低检测置信 + 无纹理，典型为白色侧壁/筹码/牌背误认）时把该行牌名改为 ``'?'``
+          （同样保留位置框、原判名记 ``candidate_tile``、``withhold_reason='low_conf_low_texture_white'``）。
         """
         from .rules import get_tile_spec
 
@@ -1034,6 +1088,10 @@ class GlassesVision:
                     r["readable"] = False
                     r["cls_top3"] = list(r.get("class_top3") or [])
             table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
+        # 幽灵白板防护：低检测置信 + 无纹理的“白板”多为白色侧壁/筹码/牌背误认；同样输出 '?' 保位置不给牌名。
+        if withhold_ghost_white:
+            if withhold_ghost_white_rows(table_rows):
+                table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         table_withheld: list[dict[str, Any]] = []
         if strict_readability:
             keep_rows = []

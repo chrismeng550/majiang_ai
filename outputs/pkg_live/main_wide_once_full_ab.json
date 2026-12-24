@@ -1,0 +1,100 @@
+{
+  "default": {
+    "40_ms_mean": 791.8,
+    "40_ms_p50": 649.6,
+    "280_ms_mean": 1583.1,
+    "40": {
+      "raw": {
+        "ok": 299,
+        "wrong": 21,
+        "gt": 345,
+        "pred": 733,
+        "all_rate": 0.8667,
+        "recall45": 0.9275,
+        "pair_top1": 0.9344,
+        "precision": 0.4366
+      },
+      "denoised": {
+        "ok": 295,
+        "wrong": 19,
+        "gt": 323,
+        "pred": 733,
+        "all_rate": 0.9133,
+        "recall45": 0.9721,
+        "pair_top1": 0.9395,
+        "precision": 0.4284
+      }
+    },
+    "280": {
+      "raw": {
+        "ok": 84,
+        "wrong": 7,
+        "gt": 97,
+        "pred": 176,
+        "all_rate": 0.866,
+        "recall45": 0.9381,
+        "pair_top1": 0.9231,
+        "precision": 0.517
+      },
+      "denoised": {
+        "ok": 84,
+        "wrong": 7,
+        "gt": 97,
+        "pred": 176,
+        "all_rate": 0.866,
+        "recall45": 0.9381,
+        "pair_top1": 0.9231,
+        "precision": 0.517
+      }
+    }
+  },
+  "wide_once": {
+    "40_ms_mean": 622.7,
+    "40_ms_p50": 594.6,
+    "280_ms_mean": 833.8,
+    "40": {
+      "raw": {
+        "ok": 309,
+        "wrong": 7,
+        "gt": 345,
+        "pred": 722,
+        "all_rate": 0.8957,
+        "recall45": 0.9159,
+        "pair_top1": 0.9778,
+        "precision": 0.4377
+      },
+      "denoised": {
+        "ok": 305,
+        "wrong": 8,
+        "gt": 323,
+        "pred": 722,
+        "all_rate": 0.9443,
+        "recall45": 0.969,
+        "pair_top1": 0.9744,
+        "precision": 0.4335
+      }
+    },
+    "280": {
+      "raw": {
+        "ok": 77,
+        "wrong": 11,
+        "gt": 97,
+        "pred": 177,
+        "all_rate": 0.7938,
+        "recall45": 0.9072,
+        "pair_top1": 0.875,
+        "precision": 0.4972
+      },
+      "denoised": {
+        "ok": 77,
+        "wrong": 11,
+        "gt": 97,
+        "pred": 177,
+        "all_rate": 0.7938,
+        "recall45": 0.9072,
+        "pair_top1": 0.875,
+        "precision": 0.4972
+      }
+    }
+  }
+}

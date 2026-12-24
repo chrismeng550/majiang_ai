@@ -2377,9 +2377,19 @@ class TableMemory:
     @staticmethod
     def _meld_from_labels(labels: Sequence[str]) -> Optional[tuple[str, str, list[str]]]:
         """一组牌名能否组成碰/杠/吃：返回 ``(action, tile, tiles)``；不能返回 None。"""
-        from .tiles import tile_rank, tile_suit
+        from .tiles import normalize_tile_name, tile_rank, tile_suit
 
-        counts = Counter(str(x) for x in labels if x)
+        # 占位牌名（'?'）等非标准牌名不参与副露判断：白板防护会把疑似幽灵白板的行改成 '?' 保位置，
+        # 若不过滤会让 tile_suit 抛 ValueError。
+        counts: Counter[str] = Counter()
+        for x in labels:
+            if not x:
+                continue
+            try:
+                normalize_tile_name(str(x))
+            except ValueError:
+                continue
+            counts[str(x)] += 1
         for tile, n in counts.items():
             if n >= 4:
                 return "gang", tile, [tile] * 4

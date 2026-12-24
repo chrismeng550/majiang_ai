@@ -277,6 +277,8 @@ def test_vision_auto_analyze_frame_with_mocked_models(monkeypatch, hainan_rules)
     monkeypatch.setattr(engine, "_detect_hand_yolo", lambda frame: [])
     monkeypatch.setattr(engine, "_classify_tensors", fake_classify)
     # mock 分类器对每张裁剪都给 5万(0.95)：把强分类改判阈值抬到 0.99，隔离验证“高置信检测标签不被未达门槛的分类覆盖”
+    # （该用例按设计时的信任阈值 0.65 固定，det 0.8 行才算高置信检测标签；生产默认已调到 0.90）
+    monkeypatch.setattr(VA, "TABLE_TRUST_CONF", 0.65)
     monkeypatch.setattr(VA, "TABLE_CLS_STRONG", 0.99)
     frame = np.zeros((1080, 1920, 3), dtype=np.uint8)
     # 桌面牌要先过“非牌面过滤”：框里得有一大片米白牌面（米白底 + 中间一块深色刻字）

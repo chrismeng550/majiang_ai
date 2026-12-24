@@ -2570,6 +2570,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         # （vision_auto._refine_table_rows 的 cluster_duplicates），牌名不变、分类张数下降。
         if _env_flag("MAHJONG_CLUSTER_DUP", "1"):
             extra["cluster_duplicates"] = True
+        # 幽灵白板防护：低检测置信 + 无纹理的“白板”多为白色侧壁/筹码/牌背误认（用户反馈 t≈75.4s 多出白板）。
+        # 行牌名改 '?' 保位置框不给牌名；离线三缓存 A/B GT 正确率零损失、幽灵白板行 -13%。MAHJONG_WHITE_GUARD=0 回退。
+        if _env_flag("MAHJONG_WHITE_GUARD", "1"):
+            extra["withhold_ghost_white"] = True
         if known_boxes:
             try:
                 return engine.analyze_frame(
