@@ -1,0 +1,461 @@
+[
+  {
+    "tag": "BASE_r1",
+    "cfg": "BASE",
+    "status": "running",
+    "error": null,
+    "n_snaps": 20,
+    "fps": 1.111,
+    "ana_ms_mean": 805.0,
+    "lag_p90": 4.213,
+    "unowned_full_P": 0.7167,
+    "unowned_full_R": 0.4343,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      22,
+      10,
+      6
+    ],
+    "n_melds": 3,
+    "n_member_tentative": 8,
+    "n_from_misses_gt0": 1,
+    "n_peng_gang_lt3": 1,
+    "n_rebuild": 0,
+    "reappear_count": 9,
+    "reappear_bins": {
+      "4_7s": 2,
+      "2_4s": 6,
+      "gt7s": 1
+    },
+    "reappear_max_dur": 11.13
+  },
+  {
+    "tag": "A_W3_r1",
+    "cfg": "A_W3",
+    "status": "running",
+    "error": null,
+    "n_snaps": 20,
+    "fps": 1.111,
+    "ana_ms_mean": 816.2,
+    "lag_p90": 3.308,
+    "unowned_full_P": 0.7143,
+    "unowned_full_R": 0.4245,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      23,
+      8,
+      6
+    ],
+    "n_melds": 3,
+    "n_member_tentative": 6,
+    "n_from_misses_gt0": 1,
+    "n_peng_gang_lt3": 1,
+    "n_rebuild": 0,
+    "reappear_count": 20,
+    "reappear_bins": {
+      "2_4s": 14,
+      "4_7s": 5,
+      "gt7s": 1
+    },
+    "reappear_max_dur": 7.26
+  },
+  {
+    "tag": "B_C1_r1",
+    "cfg": "B_C1",
+    "status": "running",
+    "error": null,
+    "n_snaps": 20,
+    "fps": 1.111,
+    "ana_ms_mean": 849.6,
+    "lag_p90": 3.61,
+    "unowned_full_P": 0.5938,
+    "unowned_full_R": 0.4419,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      30,
+      6,
+      8
+    ],
+    "n_melds": 2,
+    "n_member_tentative": 0,
+    "n_from_misses_gt0": 0,
+    "n_peng_gang_lt3": 0,
+    "n_rebuild": 0,
+    "reappear_count": 22,
+    "reappear_bins": {
+      "2_4s": 17,
+      "4_7s": 5
+    },
+    "reappear_max_dur": 6.95
+  },
+  {
+    "tag": "AB_W3C1_r1",
+    "cfg": "AB_W3C1",
+    "status": "running",
+    "error": null,
+    "n_snaps": 23,
+    "fps": 1.278,
+    "ana_ms_mean": 719.6,
+    "lag_p90": 1.505,
+    "unowned_full_P": 0.6909,
+    "unowned_full_R": 0.4419,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      26,
+      9,
+      3
+    ],
+    "n_melds": 2,
+    "n_member_tentative": 2,
+    "n_from_misses_gt0": 0,
+    "n_peng_gang_lt3": 0,
+    "n_rebuild": 0,
+    "reappear_count": 10,
+    "reappear_bins": {
+      "4_7s": 4,
+      "2_4s": 5,
+      "gt7s": 1
+    },
+    "reappear_max_dur": 16.55
+  },
+  {
+    "tag": "BASE_r2",
+    "cfg": "BASE",
+    "status": "running",
+    "error": null,
+    "n_snaps": 23,
+    "fps": 1.278,
+    "ana_ms_mean": 701.6,
+    "lag_p90": 1.506,
+    "unowned_full_P": 0.7419,
+    "unowned_full_R": 0.434,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      23,
+      15,
+      30
+    ],
+    "n_melds": 3,
+    "n_member_tentative": 5,
+    "n_from_misses_gt0": 1,
+    "n_peng_gang_lt3": 1,
+    "n_rebuild": 0,
+    "reappear_count": 10,
+    "reappear_bins": {
+      "2_4s": 5,
+      "4_7s": 4,
+      "gt7s": 1
+    },
+    "reappear_max_dur": 7.82
+  },
+  {
+    "tag": "A_W3_r2",
+    "cfg": "A_W3",
+    "status": "running",
+    "error": null,
+    "n_snaps": 21,
+    "fps": 1.167,
+    "ana_ms_mean": 784.4,
+    "lag_p90": 2.106,
+    "unowned_full_P": 0.8667,
+    "unowned_full_R": 0.5098,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      17,
+      7,
+      1
+    ],
+    "n_melds": 3,
+    "n_member_tentative": 6,
+    "n_from_misses_gt0": 2,
+    "n_peng_gang_lt3": 2,
+    "n_rebuild": 0,
+    "reappear_count": 16,
+    "reappear_bins": {
+      "2_4s": 15,
+      "4_7s": 1
+    },
+    "reappear_max_dur": 4.51
+  },
+  {
+    "tag": "B_C1_r2",
+    "cfg": "B_C1",
+    "status": "running",
+    "error": null,
+    "n_snaps": 22,
+    "fps": 1.222,
+    "ana_ms_mean": 724.1,
+    "lag_p90": 1.802,
+    "unowned_full_P": 0.8406,
+    "unowned_full_R": 0.5,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      20,
+      6,
+      3
+    ],
+    "n_melds": 2,
+    "n_member_tentative": 1,
+    "n_from_misses_gt0": 0,
+    "n_peng_gang_lt3": 0,
+    "n_rebuild": 0,
+    "reappear_count": 7,
+    "reappear_bins": {
+      "4_7s": 2,
+      "2_4s": 3,
+      "gt7s": 2
+    },
+    "reappear_max_dur": 8.74
+  },
+  {
+    "tag": "AB_W3C1_r2",
+    "cfg": "AB_W3C1",
+    "status": "running",
+    "error": null,
+    "n_snaps": 22,
+    "fps": 1.222,
+    "ana_ms_mean": 766.8,
+    "lag_p90": 1.816,
+    "unowned_full_P": 0.6338,
+    "unowned_full_R": 0.3879,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      30,
+      12,
+      10
+    ],
+    "n_melds": 3,
+    "n_member_tentative": 2,
+    "n_from_misses_gt0": 1,
+    "n_peng_gang_lt3": 1,
+    "n_rebuild": 0,
+    "reappear_count": 10,
+    "reappear_bins": {
+      "2_4s": 6,
+      "gt7s": 1,
+      "4_7s": 3
+    },
+    "reappear_max_dur": 8.14
+  },
+  {
+    "tag": "BASE_r3",
+    "cfg": "BASE",
+    "status": "running",
+    "error": null,
+    "n_snaps": 23,
+    "fps": 1.278,
+    "ana_ms_mean": 732.9,
+    "lag_p90": 1.505,
+    "unowned_full_P": 0.9038,
+    "unowned_full_R": 0.5109,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      19,
+      9,
+      6
+    ],
+    "n_melds": 2,
+    "n_member_tentative": 3,
+    "n_from_misses_gt0": 1,
+    "n_peng_gang_lt3": 1,
+    "n_rebuild": 0,
+    "reappear_count": 8,
+    "reappear_bins": {
+      "4_7s": 2,
+      "2_4s": 3,
+      "gt7s": 3
+    },
+    "reappear_max_dur": 16.85
+  },
+  {
+    "tag": "A_W3_r3",
+    "cfg": "A_W3",
+    "status": "running",
+    "error": null,
+    "n_snaps": 20,
+    "fps": 1.111,
+    "ana_ms_mean": 811.9,
+    "lag_p90": 3.406,
+    "unowned_full_P": 0.7037,
+    "unowned_full_R": 0.3725,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      23,
+      6,
+      7
+    ],
+    "n_melds": 2,
+    "n_member_tentative": 5,
+    "n_from_misses_gt0": 1,
+    "n_peng_gang_lt3": 1,
+    "n_rebuild": 0,
+    "reappear_count": 18,
+    "reappear_bins": {
+      "2_4s": 13,
+      "4_7s": 5
+    },
+    "reappear_max_dur": 6.62
+  },
+  {
+    "tag": "B_C1_r3",
+    "cfg": "B_C1",
+    "status": "running",
+    "error": null,
+    "n_snaps": 20,
+    "fps": 1.111,
+    "ana_ms_mean": 794.0,
+    "lag_p90": 3.613,
+    "unowned_full_P": 0.5526,
+    "unowned_full_R": 0.2838,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      26,
+      8,
+      12
+    ],
+    "n_melds": 1,
+    "n_member_tentative": 0,
+    "n_from_misses_gt0": 0,
+    "n_peng_gang_lt3": 0,
+    "n_rebuild": 0,
+    "reappear_count": 12,
+    "reappear_bins": {
+      "2_4s": 10,
+      "4_7s": 2
+    },
+    "reappear_max_dur": 6.61
+  },
+  {
+    "tag": "AB_W3C1_r3",
+    "cfg": "AB_W3C1",
+    "status": "running",
+    "error": null,
+    "n_snaps": 19,
+    "fps": 1.056,
+    "ana_ms_mean": 915.6,
+    "lag_p90": 3.912,
+    "unowned_full_P": 0.5088,
+    "unowned_full_R": 0.3258,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      32,
+      6,
+      6
+    ],
+    "n_melds": 2,
+    "n_member_tentative": 0,
+    "n_from_misses_gt0": 0,
+    "n_peng_gang_lt3": 0,
+    "n_rebuild": 0,
+    "reappear_count": 24,
+    "reappear_bins": {
+      "4_7s": 5,
+      "2_4s": 18,
+      "gt7s": 1
+    },
+    "reappear_max_dur": 7.84
+  },
+  {
+    "tag": "A_KEEP_r1",
+    "cfg": "A_KEEP",
+    "status": "running",
+    "error": null,
+    "n_snaps": 16,
+    "fps": 0.889,
+    "ana_ms_mean": 998.1,
+    "lag_p90": 4.225,
+    "unowned_full_P": 0.4839,
+    "unowned_full_R": 0.3659,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      22,
+      9,
+      25
+    ],
+    "n_melds": 1,
+    "n_member_tentative": 3,
+    "n_from_misses_gt0": 0,
+    "n_peng_gang_lt3": 0,
+    "n_rebuild": 0,
+    "reappear_count": 17,
+    "reappear_bins": {
+      "4_7s": 6,
+      "2_4s": 10,
+      "gt7s": 1
+    },
+    "reappear_max_dur": 10.25
+  },
+  {
+    "tag": "A_KEEP_r2",
+    "cfg": "A_KEEP",
+    "status": "running",
+    "error": null,
+    "n_snaps": 15,
+    "fps": 0.833,
+    "ana_ms_mean": 1061.8,
+    "lag_p90": 5.136,
+    "unowned_full_P": 0.4681,
+    "unowned_full_R": 0.2619,
+    "hand_P": 1.0,
+    "hand_R": 1.0,
+    "churn": [
+      19,
+      6,
+      3
+    ],
+    "n_melds": 2,
+    "n_member_tentative": 6,
+    "n_from_misses_gt0": 1,
+    "n_peng_gang_lt3": 0,
+    "n_rebuild": 0,
+    "reappear_count": 29,
+    "reappear_bins": {
+      "4_7s": 9,
+      "gt7s": 1,
+      "2_4s": 19
+    },
+    "reappear_max_dur": 8.75
+  },
+  {
+    "tag": "A_KEEP_r3",
+    "cfg": "A_KEEP",
+    "status": "running",
+    "error": null,
+    "n_snaps": 12,
+    "fps": 0.667,
+    "ana_ms_mean": 851.2,
+    "lag_p90": 3.307,
+    "unowned_full_P": 0.95,
+    "unowned_full_R": 0.3958,
+    "hand_P": 1.0,
+    "hand_R": 0.6667,
+    "churn": [
+      19,
+      5,
+      6
+    ],
+    "n_melds": 4,
+    "n_member_tentative": 9,
+    "n_from_misses_gt0": 1,
+    "n_peng_gang_lt3": 0,
+    "n_rebuild": 0,
+    "reappear_count": 16,
+    "reappear_bins": {
+      "2_4s": 16
+    },
+    "reappear_max_dur": 3.91
+  }
+]

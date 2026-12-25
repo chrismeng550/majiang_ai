@@ -1,0 +1,303 @@
+{
+  "cache": "cache_dyn_40_100_s3.pkl",
+  "n_frames": 201,
+  "n_meld_events": 2,
+  "n_chain_reenter": 0,
+  "meld_events": [
+    {
+      "detected_t": 60.7,
+      "id": 1,
+      "player": "下家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "from_track_id": 17,
+      "from_track": {
+        "track_id": 17,
+        "tile": "白板",
+        "misses": 13,
+        "track_state": "collision",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "in_gone": false,
+        "removed": false,
+        "confirmed": true,
+        "hits": 5,
+        "settled": false,
+        "collision": true,
+        "moving": true,
+        "reappeared": true,
+        "pending_association": false,
+        "pending_meld": false,
+        "zone_source": "det",
+        "first_t": 50.8,
+        "last_t": 56.8,
+        "box": [
+          1582.7,
+          655.7,
+          1725.2,
+          730.2
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone_box": "",
+        "meld_zone_settled": ""
+      },
+      "members": [
+        {
+          "track_id": 36,
+          "tile": "白板",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "in_gone": false,
+          "removed": false,
+          "confirmed": true,
+          "hits": 5,
+          "settled": false,
+          "collision": false,
+          "moving": false,
+          "reappeared": false,
+          "pending_association": false,
+          "pending_meld": false,
+          "zone_source": "meld",
+          "first_t": 58.6,
+          "last_t": 60.7,
+          "box": [
+            1293.2,
+            236.8,
+            1378.8,
+            339.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone_box": "下家",
+          "meld_zone_settled": ""
+        },
+        {
+          "track_id": 38,
+          "tile": "白板",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "in_gone": false,
+          "removed": false,
+          "confirmed": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "moving": false,
+          "reappeared": false,
+          "pending_association": false,
+          "pending_meld": false,
+          "zone_source": "meld",
+          "first_t": 60.7,
+          "last_t": 60.7,
+          "box": [
+            1406.9,
+            342.3,
+            1511.1,
+            464.5
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone_box": "下家",
+          "meld_zone_settled": ""
+        }
+      ],
+      "n_track_ids": 2,
+      "boxes": [
+        [
+          1293.2,
+          236.8,
+          1378.8,
+          339.8
+        ],
+        [
+          1406.9,
+          342.3,
+          1511.1,
+          464.5
+        ]
+      ]
+    },
+    {
+      "detected_t": 79.0,
+      "id": 2,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "from_track_id": 83,
+      "from_track": {
+        "track_id": 83,
+        "tile": "白板",
+        "misses": 10,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "in_gone": false,
+        "removed": false,
+        "confirmed": true,
+        "hits": 2,
+        "settled": false,
+        "collision": false,
+        "moving": false,
+        "reappeared": false,
+        "pending_association": false,
+        "pending_meld": false,
+        "zone_source": "det",
+        "first_t": 75.7,
+        "last_t": 76.0,
+        "box": [
+          1642.7,
+          284.9,
+          1729.3,
+          401.5
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone_box": "",
+        "meld_zone_settled": ""
+      },
+      "members": [
+        {
+          "track_id": 90,
+          "tile": "白板",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "in_gone": false,
+          "removed": false,
+          "confirmed": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "moving": false,
+          "reappeared": false,
+          "pending_association": false,
+          "pending_meld": false,
+          "zone_source": "meld",
+          "first_t": 79.0,
+          "last_t": 79.0,
+          "box": [
+            408.5,
+            305.8,
+            535.5,
+            388.5
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone_box": "上家",
+          "meld_zone_settled": ""
+        },
+        {
+          "track_id": 91,
+          "tile": "白板",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "in_gone": false,
+          "removed": false,
+          "confirmed": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "moving": false,
+          "reappeared": false,
+          "pending_association": false,
+          "pending_meld": false,
+          "zone_source": "meld",
+          "first_t": 79.0,
+          "last_t": 79.0,
+          "box": [
+            364.1,
+            337.2,
+            461.2,
+            437.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone_box": "上家",
+          "meld_zone_settled": ""
+        },
+        {
+          "track_id": 92,
+          "tile": "白板",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "in_gone": false,
+          "removed": false,
+          "confirmed": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "moving": false,
+          "reappeared": false,
+          "pending_association": false,
+          "pending_meld": false,
+          "zone_source": "meld",
+          "first_t": 79.0,
+          "last_t": 79.0,
+          "box": [
+            361.1,
+            279.9,
+            477.2,
+            321.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone_box": "上家",
+          "meld_zone_settled": ""
+        }
+      ],
+      "n_track_ids": 3,
+      "boxes": [
+        [
+          408.5,
+          305.8,
+          535.5,
+          388.5
+        ],
+        [
+          364.1,
+          337.2,
+          461.2,
+          437.0
+        ],
+        [
+          361.1,
+          279.9,
+          477.2,
+          321.6
+        ]
+      ]
+    }
+  ],
+  "chain_reenter": []
+}

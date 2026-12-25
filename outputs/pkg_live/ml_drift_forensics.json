@@ -1,0 +1,1281 @@
+{
+  "row_box_mode": "current",
+  "warp_box_motion_none_behavior": "table_memory.py:3047 if motion is not None: warp_box; 3282 无匹配退回 orig_boxes；3373 _observe 观测到时 tr.box=list(d['box'])",
+  "dense": {
+    "drift": {
+      "buckets": {
+        "ema_lag_or_adjacent_tile": 6,
+        "true_displacement_or_wrong_track": 9,
+        "extrapolated_stale_box": 12,
+        "occluded_stale_box": 1
+      },
+      "total": 28,
+      "cases": {
+        "ema_lag_or_adjacent_tile": [
+          {
+            "t": 64.15,
+            "tile": "北风",
+            "track_id": 39,
+            "gt_xy": [
+              882.0,
+              306.0
+            ],
+            "view_box": [
+              871.8,
+              353.3,
+              976.0,
+              417.1
+            ],
+            "settled_box": null,
+            "d_gt_px": 89.6,
+            "box_vs_settled_px": null,
+            "misses": 45,
+            "age_unseen_s": -6.75,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 27
+          },
+          {
+            "t": 66.91,
+            "tile": "北风",
+            "track_id": 39,
+            "gt_xy": [
+              891.0,
+              305.0
+            ],
+            "view_box": [
+              873.0,
+              353.6,
+              974.5,
+              416.3
+            ],
+            "settled_box": null,
+            "d_gt_px": 86.4,
+            "box_vs_settled_px": null,
+            "misses": 45,
+            "age_unseen_s": -3.99,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 27
+          },
+          {
+            "t": 67.41,
+            "tile": "北风",
+            "track_id": 39,
+            "gt_xy": [
+              968.0,
+              354.0
+            ],
+            "view_box": [
+              873.0,
+              353.6,
+              974.5,
+              416.3
+            ],
+            "settled_box": null,
+            "d_gt_px": 54.0,
+            "box_vs_settled_px": null,
+            "misses": 45,
+            "age_unseen_s": -3.49,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 27
+          },
+          {
+            "t": 67.41,
+            "tile": "北风",
+            "track_id": 39,
+            "gt_xy": [
+              959.0,
+              355.0
+            ],
+            "view_box": [
+              873.0,
+              353.6,
+              974.5,
+              416.3
+            ],
+            "settled_box": null,
+            "d_gt_px": 46.3,
+            "box_vs_settled_px": null,
+            "misses": 45,
+            "age_unseen_s": -3.49,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 27
+          },
+          {
+            "t": 92.0,
+            "tile": "3筒",
+            "track_id": 56,
+            "gt_xy": [
+              1144.0,
+              366.0
+            ],
+            "view_box": [
+              1338.2,
+              266.2,
+              1415.2,
+              311.7
+            ],
+            "settled_box": null,
+            "d_gt_px": 245.1,
+            "box_vs_settled_px": null,
+            "misses": 4,
+            "age_unseen_s": -6.8,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 54
+          },
+          {
+            "t": 95.0,
+            "tile": "北风",
+            "track_id": 27,
+            "gt_xy": [
+              954.0,
+              402.0
+            ],
+            "view_box": [
+              808.3,
+              404.8,
+              940.7,
+              442.8
+            ],
+            "settled_box": [
+              889.9,
+              407.7,
+              1040.0,
+              467.9
+            ],
+            "d_gt_px": 82.4,
+            "box_vs_settled_px": 90.7,
+            "misses": 0,
+            "age_unseen_s": -5.0,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 112
+          }
+        ],
+        "true_displacement_or_wrong_track": [
+          {
+            "t": 68.0,
+            "tile": "北风",
+            "track_id": 27,
+            "gt_xy": [
+              891.0,
+              416.0
+            ],
+            "view_box": [
+              898.4,
+              333.5,
+              1016.6,
+              393.8
+            ],
+            "settled_box": [
+              889.9,
+              407.7,
+              1040.0,
+              467.9
+            ],
+            "d_gt_px": 84.6,
+            "box_vs_settled_px": 90.7,
+            "misses": 0,
+            "age_unseen_s": -32.0,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 112
+          },
+          {
+            "t": 69.27,
+            "tile": "北风",
+            "track_id": 27,
+            "gt_xy": [
+              890.0,
+              417.0
+            ],
+            "view_box": [
+              833.2,
+              336.3,
+              949.7,
+              385.9
+            ],
+            "settled_box": [
+              889.9,
+              407.7,
+              1040.0,
+              467.9
+            ],
+            "d_gt_px": 55.9,
+            "box_vs_settled_px": 90.7,
+            "misses": 0,
+            "age_unseen_s": -30.73,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 112
+          },
+          {
+            "t": 69.77,
+            "tile": "北风",
+            "track_id": 27,
+            "gt_xy": [
+              888.0,
+              416.0
+            ],
+            "view_box": [
+              833.4,
+              336.2,
+              952.8,
+              391.6
+            ],
+            "settled_box": [
+              889.9,
+              407.7,
+              1040.0,
+              467.9
+            ],
+            "d_gt_px": 52.3,
+            "box_vs_settled_px": 90.7,
+            "misses": 0,
+            "age_unseen_s": -30.23,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 112
+          },
+          {
+            "t": 70.3,
+            "tile": "北风",
+            "track_id": 27,
+            "gt_xy": [
+              889.0,
+              413.0
+            ],
+            "view_box": [
+              833.5,
+              335.6,
+              952.4,
+              391.2
+            ],
+            "settled_box": [
+              889.9,
+              407.7,
+              1040.0,
+              467.9
+            ],
+            "d_gt_px": 49.8,
+            "box_vs_settled_px": 90.7,
+            "misses": 0,
+            "age_unseen_s": -29.7,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 112
+          },
+          {
+            "t": 74.96,
+            "tile": "北风",
+            "track_id": 27,
+            "gt_xy": [
+              1093.0,
+              402.0
+            ],
+            "view_box": [
+              890.3,
+              407.9,
+              1041.2,
+              468.4
+            ],
+            "settled_box": [
+              889.9,
+              407.7,
+              1040.0,
+              467.9
+            ],
+            "d_gt_px": 132.3,
+            "box_vs_settled_px": 90.7,
+            "misses": 0,
+            "age_unseen_s": -25.04,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 112
+          },
+          {
+            "t": 82.9,
+            "tile": "北风",
+            "track_id": 27,
+            "gt_xy": [
+              1069.0,
+              379.0
+            ],
+            "view_box": [
+              890.3,
+              409.8,
+              1021.2,
+              452.6
+            ],
+            "settled_box": [
+              889.9,
+              407.7,
+              1040.0,
+              467.9
+            ],
+            "d_gt_px": 124.7,
+            "box_vs_settled_px": 90.7,
+            "misses": 0,
+            "age_unseen_s": -17.1,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 112
+          }
+        ],
+        "extrapolated_stale_box": [
+          {
+            "t": 68.58,
+            "tile": "西风",
+            "track_id": 20,
+            "gt_xy": [
+              1055.0,
+              406.0
+            ],
+            "view_box": [
+              905.4,
+              409.0,
+              1036.6,
+              470.1
+            ],
+            "settled_box": [
+              917.2,
+              407.7,
+              1040.2,
+              466.2
+            ],
+            "d_gt_px": 90.5,
+            "box_vs_settled_px": 19.9,
+            "misses": 45,
+            "age_unseen_s": -17.32,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 106
+          },
+          {
+            "t": 68.58,
+            "tile": "北风",
+            "track_id": 2,
+            "gt_xy": [
+              891.0,
+              416.0
+            ],
+            "view_box": [
+              792.5,
+              365.2,
+              883.9,
+              416.8
+            ],
+            "settled_box": [
+              746.2,
+              310.5,
+              872.7,
+              378.0
+            ],
+            "d_gt_px": 58.4,
+            "box_vs_settled_px": 42.8,
+            "misses": 14,
+            "age_unseen_s": -27.22,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 139
+          },
+          {
+            "t": 69.27,
+            "tile": "西风",
+            "track_id": 20,
+            "gt_xy": [
+              1054.0,
+              398.0
+            ],
+            "view_box": [
+              906.1,
+              407.5,
+              1036.3,
+              470.0
+            ],
+            "settled_box": [
+              917.2,
+              407.7,
+              1040.2,
+              466.2
+            ],
+            "d_gt_px": 92.3,
+            "box_vs_settled_px": 19.9,
+            "misses": 45,
+            "age_unseen_s": -16.63,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 106
+          },
+          {
+            "t": 69.77,
+            "tile": "西风",
+            "track_id": 20,
+            "gt_xy": [
+              1053.0,
+              412.0
+            ],
+            "view_box": [
+              906.6,
+              407.8,
+              1036.6,
+              470.0
+            ],
+            "settled_box": [
+              917.2,
+              407.7,
+              1040.2,
+              466.2
+            ],
+            "d_gt_px": 85.7,
+            "box_vs_settled_px": 19.9,
+            "misses": 45,
+            "age_unseen_s": -16.13,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 106
+          },
+          {
+            "t": 70.3,
+            "tile": "西风",
+            "track_id": 20,
+            "gt_xy": [
+              1056.0,
+              398.0
+            ],
+            "view_box": [
+              904.9,
+              407.7,
+              1035.6,
+              469.4
+            ],
+            "settled_box": [
+              917.2,
+              407.7,
+              1040.2,
+              466.2
+            ],
+            "d_gt_px": 94.9,
+            "box_vs_settled_px": 19.9,
+            "misses": 45,
+            "age_unseen_s": -15.6,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 106
+          },
+          {
+            "t": 70.84,
+            "tile": "北风",
+            "track_id": 2,
+            "gt_xy": [
+              894.0,
+              363.0
+            ],
+            "view_box": [
+              900.2,
+              351.1,
+              1028.1,
+              415.0
+            ],
+            "settled_box": [
+              746.2,
+              310.5,
+              872.7,
+              378.0
+            ],
+            "d_gt_px": 73.0,
+            "box_vs_settled_px": 42.8,
+            "misses": 14,
+            "age_unseen_s": -24.96,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 139
+          }
+        ],
+        "occluded_stale_box": [
+          {
+            "t": 98.5,
+            "tile": "9万",
+            "track_id": 163,
+            "gt_xy": [
+              862.0,
+              344.0
+            ],
+            "view_box": [
+              760.7,
+              310.2,
+              842.0,
+              354.3
+            ],
+            "settled_box": null,
+            "d_gt_px": 61.8,
+            "box_vs_settled_px": null,
+            "misses": 6,
+            "age_unseen_s": 0.3,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 9
+          }
+        ]
+      }
+    },
+    "pending_meld_6s": {
+      "n_meld_zone_pending_gt6s": 0,
+      "events": []
+    }
+  },
+  "sparse": {
+    "drift": {
+      "buckets": {
+        "ema_lag_or_adjacent_tile": 26,
+        "extrapolated_stale_box": 15,
+        "true_displacement_or_wrong_track": 8
+      },
+      "total": 49,
+      "cases": {
+        "ema_lag_or_adjacent_tile": [
+          {
+            "t": 64.15,
+            "tile": "北风",
+            "track_id": 28,
+            "gt_xy": [
+              921.0,
+              400.0
+            ],
+            "view_box": [
+              826.9,
+              290.6,
+              936.4,
+              320.6
+            ],
+            "settled_box": null,
+            "d_gt_px": 102.3,
+            "box_vs_settled_px": null,
+            "misses": 0,
+            "age_unseen_s": -35.25,
+            "state": "active",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 14
+          },
+          {
+            "t": 65.26,
+            "tile": "北风",
+            "track_id": 28,
+            "gt_xy": [
+              924.0,
+              385.0
+            ],
+            "view_box": [
+              826.7,
+              290.4,
+              936.6,
+              320.2
+            ],
+            "settled_box": null,
+            "d_gt_px": 90.3,
+            "box_vs_settled_px": null,
+            "misses": 0,
+            "age_unseen_s": -34.14,
+            "state": "active",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 14
+          },
+          {
+            "t": 67.41,
+            "tile": "北风",
+            "track_id": 11,
+            "gt_xy": [
+              968.0,
+              354.0
+            ],
+            "view_box": [
+              873.0,
+              353.6,
+              974.5,
+              416.3
+            ],
+            "settled_box": null,
+            "d_gt_px": 54.0,
+            "box_vs_settled_px": null,
+            "misses": 28,
+            "age_unseen_s": -6.79,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 18
+          },
+          {
+            "t": 67.41,
+            "tile": "北风",
+            "track_id": 11,
+            "gt_xy": [
+              959.0,
+              355.0
+            ],
+            "view_box": [
+              873.0,
+              353.6,
+              974.5,
+              416.3
+            ],
+            "settled_box": null,
+            "d_gt_px": 46.3,
+            "box_vs_settled_px": null,
+            "misses": 28,
+            "age_unseen_s": -6.79,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 18
+          },
+          {
+            "t": 68.0,
+            "tile": "北风",
+            "track_id": 11,
+            "gt_xy": [
+              891.0,
+              416.0
+            ],
+            "view_box": [
+              873.0,
+              353.6,
+              974.5,
+              416.3
+            ],
+            "settled_box": null,
+            "d_gt_px": 45.1,
+            "box_vs_settled_px": null,
+            "misses": 28,
+            "age_unseen_s": -6.2,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 18
+          },
+          {
+            "t": 68.58,
+            "tile": "西风",
+            "track_id": 9,
+            "gt_xy": [
+              1055.0,
+              406.0
+            ],
+            "view_box": [
+              904.9,
+              409.0,
+              1037.1,
+              469.7
+            ],
+            "settled_box": null,
+            "d_gt_px": 90.4,
+            "box_vs_settled_px": null,
+            "misses": 8,
+            "age_unseen_s": -23.62,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 41
+          }
+        ],
+        "extrapolated_stale_box": [
+          {
+            "t": 70.3,
+            "tile": "西风",
+            "track_id": 20,
+            "gt_xy": [
+              1056.0,
+              398.0
+            ],
+            "view_box": [
+              1092.6,
+              372.8,
+              1171.8,
+              426.8
+            ],
+            "settled_box": [
+              1143.2,
+              370.7,
+              1261.8,
+              411.3
+            ],
+            "d_gt_px": 76.2,
+            "box_vs_settled_px": 16.0,
+            "misses": 8,
+            "age_unseen_s": -21.9,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 34
+          },
+          {
+            "t": 70.84,
+            "tile": "西风",
+            "track_id": 20,
+            "gt_xy": [
+              1056.0,
+              396.0
+            ],
+            "view_box": [
+              1092.6,
+              372.8,
+              1171.8,
+              426.8
+            ],
+            "settled_box": [
+              1143.2,
+              370.7,
+              1261.8,
+              411.3
+            ],
+            "d_gt_px": 76.3,
+            "box_vs_settled_px": 16.0,
+            "misses": 8,
+            "age_unseen_s": -21.36,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 34
+          },
+          {
+            "t": 71.64,
+            "tile": "北风",
+            "track_id": 2,
+            "gt_xy": [
+              969.0,
+              385.0
+            ],
+            "view_box": [
+              805.2,
+              365.0,
+              911.6,
+              409.0
+            ],
+            "settled_box": [
+              789.4,
+              364.7,
+              964.1,
+              434.5
+            ],
+            "d_gt_px": 110.6,
+            "box_vs_settled_px": 57.2,
+            "misses": 5,
+            "age_unseen_s": -23.26,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 36
+          },
+          {
+            "t": 72.16,
+            "tile": "北风",
+            "track_id": 2,
+            "gt_xy": [
+              967.0,
+              386.0
+            ],
+            "view_box": [
+              805.5,
+              362.2,
+              912.0,
+              408.9
+            ],
+            "settled_box": [
+              789.4,
+              364.7,
+              964.1,
+              434.5
+            ],
+            "d_gt_px": 108.3,
+            "box_vs_settled_px": 57.2,
+            "misses": 5,
+            "age_unseen_s": -22.74,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 36
+          },
+          {
+            "t": 72.89,
+            "tile": "北风",
+            "track_id": 2,
+            "gt_xy": [
+              881.0,
+              423.0
+            ],
+            "view_box": [
+              805.2,
+              364.1,
+              911.7,
+              395.0
+            ],
+            "settled_box": [
+              789.4,
+              364.7,
+              964.1,
+              434.5
+            ],
+            "d_gt_px": 49.0,
+            "box_vs_settled_px": 57.2,
+            "misses": 5,
+            "age_unseen_s": -22.01,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 36
+          },
+          {
+            "t": 74.33,
+            "tile": "西风",
+            "track_id": 20,
+            "gt_xy": [
+              1242.0,
+              426.0
+            ],
+            "view_box": [
+              1058.7,
+              338.8,
+              1116.7,
+              382.9
+            ],
+            "settled_box": [
+              1143.2,
+              370.7,
+              1261.8,
+              411.3
+            ],
+            "d_gt_px": 167.5,
+            "box_vs_settled_px": 16.0,
+            "misses": 8,
+            "age_unseen_s": -17.87,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 34
+          }
+        ],
+        "true_displacement_or_wrong_track": [
+          {
+            "t": 74.33,
+            "tile": "北风",
+            "track_id": 36,
+            "gt_xy": [
+              1073.0,
+              409.0
+            ],
+            "view_box": [
+              860.1,
+              353.0,
+              988.1,
+              430.0
+            ],
+            "settled_box": [
+              1103.3,
+              347.3,
+              1220.4,
+              396.7
+            ],
+            "d_gt_px": 149.9,
+            "box_vs_settled_px": 17.6,
+            "misses": 0,
+            "age_unseen_s": -25.07,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 23
+          },
+          {
+            "t": 86.08,
+            "tile": "北风",
+            "track_id": 38,
+            "gt_xy": [
+              1061.0,
+              411.0
+            ],
+            "view_box": [
+              1050.1,
+              353.1,
+              1166.6,
+              392.9
+            ],
+            "settled_box": [
+              1067.6,
+              367.5,
+              1165.8,
+              417.3
+            ],
+            "d_gt_px": 60.7,
+            "box_vs_settled_px": 0.4,
+            "misses": 0,
+            "age_unseen_s": -13.32,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 18
+          },
+          {
+            "t": 86.08,
+            "tile": "北风",
+            "track_id": 38,
+            "gt_xy": [
+              1054.0,
+              405.0
+            ],
+            "view_box": [
+              1050.1,
+              353.1,
+              1166.6,
+              392.9
+            ],
+            "settled_box": [
+              1067.6,
+              367.5,
+              1165.8,
+              417.3
+            ],
+            "d_gt_px": 63.1,
+            "box_vs_settled_px": 0.4,
+            "misses": 0,
+            "age_unseen_s": -13.32,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 18
+          },
+          {
+            "t": 87.25,
+            "tile": "北风",
+            "track_id": 45,
+            "gt_xy": [
+              1055.0,
+              409.0
+            ],
+            "view_box": [
+              889.6,
+              409.5,
+              1022.2,
+              454.4
+            ],
+            "settled_box": [
+              887.5,
+              408.9,
+              1023.9,
+              455.5
+            ],
+            "d_gt_px": 101.7,
+            "box_vs_settled_px": 0.0,
+            "misses": 13,
+            "age_unseen_s": -0.45,
+            "state": "occluded",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 10
+          },
+          {
+            "t": 95.0,
+            "tile": "发财",
+            "track_id": 63,
+            "gt_xy": [
+              1016.0,
+              322.0
+            ],
+            "view_box": [
+              1003.0,
+              399.0,
+              1075.8,
+              416.1
+            ],
+            "settled_box": [
+              1003.8,
+              398.6,
+              1074.7,
+              415.7
+            ],
+            "d_gt_px": 88.7,
+            "box_vs_settled_px": 2.3,
+            "misses": 0,
+            "age_unseen_s": -4.4,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 14
+          },
+          {
+            "t": 95.0,
+            "tile": "北风",
+            "track_id": 80,
+            "gt_xy": [
+              954.0,
+              402.0
+            ],
+            "view_box": [
+              808.3,
+              404.8,
+              940.7,
+              442.8
+            ],
+            "settled_box": [
+              811.2,
+              405.9,
+              938.1,
+              444.7
+            ],
+            "d_gt_px": 82.4,
+            "box_vs_settled_px": 0.4,
+            "misses": 0,
+            "age_unseen_s": -4.4,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 11
+          }
+        ]
+      }
+    },
+    "pending_meld_6s": {
+      "n_meld_zone_pending_gt6s": 0,
+      "events": []
+    }
+  },
+  "holdout": {
+    "drift": {
+      "buckets": {
+        "true_displacement_or_wrong_track": 6,
+        "occluded_stale_box": 1
+      },
+      "total": 7,
+      "cases": {
+        "true_displacement_or_wrong_track": [
+          {
+            "t": 300.0,
+            "tile": "东风",
+            "track_id": 34,
+            "gt_xy": [
+              965.0,
+              319.0
+            ],
+            "view_box": [
+              1052.0,
+              392.2,
+              1163.8,
+              433.8
+            ],
+            "settled_box": [
+              1111.1,
+              395.7,
+              1210.1,
+              431.8
+            ],
+            "d_gt_px": 171.0,
+            "box_vs_settled_px": 2.1,
+            "misses": 0,
+            "age_unseen_s": -19.6,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 23
+          },
+          {
+            "t": 300.1,
+            "tile": "东风",
+            "track_id": 34,
+            "gt_xy": [
+              960.0,
+              318.0
+            ],
+            "view_box": [
+              1052.0,
+              392.2,
+              1163.8,
+              433.8
+            ],
+            "settled_box": [
+              1111.1,
+              395.7,
+              1210.1,
+              431.8
+            ],
+            "d_gt_px": 175.8,
+            "box_vs_settled_px": 2.1,
+            "misses": 0,
+            "age_unseen_s": -19.5,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 23
+          },
+          {
+            "t": 300.1,
+            "tile": "9万",
+            "track_id": 44,
+            "gt_xy": [
+              1008.0,
+              417.0
+            ],
+            "view_box": [
+              1046.7,
+              349.3,
+              1164.2,
+              392.6
+            ],
+            "settled_box": [
+              1049.0,
+              346.8,
+              1167.7,
+              396.7
+            ],
+            "d_gt_px": 107.8,
+            "box_vs_settled_px": 8.3,
+            "misses": 0,
+            "age_unseen_s": -19.5,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 23
+          },
+          {
+            "t": 300.3,
+            "tile": "东风",
+            "track_id": 34,
+            "gt_xy": [
+              963.0,
+              317.0
+            ],
+            "view_box": [
+              1052.0,
+              392.2,
+              1163.8,
+              433.8
+            ],
+            "settled_box": [
+              1111.1,
+              395.7,
+              1210.1,
+              431.8
+            ],
+            "d_gt_px": 173.8,
+            "box_vs_settled_px": 2.1,
+            "misses": 0,
+            "age_unseen_s": -19.3,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 23
+          },
+          {
+            "t": 304.0,
+            "tile": "9条",
+            "track_id": 4,
+            "gt_xy": [
+              1056.0,
+              415.0
+            ],
+            "view_box": [
+              830.3,
+              349.7,
+              921.3,
+              404.5
+            ],
+            "settled_box": [
+              688.5,
+              345.4,
+              779.5,
+              387.1
+            ],
+            "d_gt_px": 184.1,
+            "box_vs_settled_px": 79.5,
+            "misses": 0,
+            "age_unseen_s": -15.6,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 32
+          },
+          {
+            "t": 311.95,
+            "tile": "8万",
+            "track_id": 38,
+            "gt_xy": [
+              680.0,
+              333.0
+            ],
+            "view_box": [
+              1106.7,
+              592.0,
+              1245.8,
+              668.9
+            ],
+            "settled_box": [
+              1108.6,
+              592.5,
+              1245.8,
+              671.8
+            ],
+            "d_gt_px": 578.6,
+            "box_vs_settled_px": 1.4,
+            "misses": 0,
+            "age_unseen_s": -7.65,
+            "state": "active",
+            "settled": true,
+            "motion_is_none": false,
+            "hits": 23
+          }
+        ],
+        "occluded_stale_box": [
+          {
+            "t": 300.1,
+            "tile": "2万",
+            "track_id": 30,
+            "gt_xy": [
+              688.0,
+              317.0
+            ],
+            "view_box": [
+              1216.2,
+              600.5,
+              1339.8,
+              675.1
+            ],
+            "settled_box": null,
+            "d_gt_px": 671.6,
+            "box_vs_settled_px": null,
+            "misses": 30,
+            "age_unseen_s": 7.5,
+            "state": "occluded",
+            "settled": false,
+            "motion_is_none": false,
+            "hits": 4
+          }
+        ]
+      }
+    },
+    "pending_meld_6s": {
+      "n_meld_zone_pending_gt6s": 0,
+      "events": []
+    }
+  }
+}

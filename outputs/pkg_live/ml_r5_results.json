@@ -1,0 +1,1358 @@
+{
+  "taskA": {
+    "dense": {
+      "baseline": {
+        "P": 0.8645,
+        "R": 0.8196,
+        "Top1": 0.964,
+        "churn": [
+          70,
+          33,
+          34
+        ],
+        "correct": 268,
+        "pred_rows": 310,
+        "gt_rows": 327
+      },
+      "stale": {
+        "n_cases": 4,
+        "kinds": {
+          "spawned_new_track": 1,
+          "taken_by_other_track": 3
+        },
+        "cases": [
+          {
+            "t": 74.326,
+            "gt": "红中",
+            "pred": "北风",
+            "track_id": 2,
+            "kind": "spawned_new_track",
+            "misses": 2,
+            "state": "active",
+            "hits": 77,
+            "settled": true,
+            "row_vs_settled_tiles": 0.753,
+            "unseen_s": 0.6,
+            "gt_det": {
+              "tile": "红中",
+              "cls_tile": "",
+              "cls_conf": 0.0
+            },
+            "det_owner": null,
+            "new_tids": [
+              76
+            ]
+          },
+          {
+            "t": 86.08,
+            "gt": "9万",
+            "pred": "发财",
+            "track_id": 51,
+            "kind": "taken_by_other_track",
+            "misses": 3,
+            "state": "active",
+            "hits": 51,
+            "settled": false,
+            "row_vs_settled_tiles": null,
+            "unseen_s": 0.9,
+            "gt_det": {
+              "tile": "9万",
+              "cls_tile": "9万",
+              "cls_conf": 0.994
+            },
+            "det_owner": 1,
+            "new_tids": [
+              112,
+              113,
+              114
+            ]
+          },
+          {
+            "t": 86.08,
+            "gt": "北风",
+            "pred": "西风",
+            "track_id": 20,
+            "kind": "taken_by_other_track",
+            "misses": 1,
+            "state": "active",
+            "hits": 106,
+            "settled": true,
+            "row_vs_settled_tiles": 0.175,
+            "unseen_s": 0.3,
+            "gt_det": {
+              "tile": "北风",
+              "cls_tile": "",
+              "cls_conf": 0.0
+            },
+            "det_owner": 27,
+            "new_tids": [
+              112,
+              113,
+              114
+            ]
+          },
+          {
+            "t": 87.247,
+            "gt": "9万",
+            "pred": "发财",
+            "track_id": 51,
+            "kind": "taken_by_other_track",
+            "misses": 6,
+            "state": "occluded",
+            "hits": 51,
+            "settled": false,
+            "row_vs_settled_tiles": null,
+            "unseen_s": 1.8,
+            "gt_det": {
+              "tile": "9万",
+              "cls_tile": "9万",
+              "cls_conf": 0.987
+            },
+            "det_owner": 1,
+            "new_tids": []
+          }
+        ]
+      }
+    },
+    "sparse": {
+      "baseline": {
+        "P": 0.7717,
+        "R": 0.6514,
+        "Top1": 0.895,
+        "churn": [
+          39,
+          22,
+          12
+        ],
+        "correct": 213,
+        "pred_rows": 276,
+        "gt_rows": 327
+      },
+      "stale": {
+        "n_cases": 9,
+        "kinds": {
+          "spawned_new_track": 8,
+          "taken_by_other_track": 1
+        },
+        "cases": [
+          {
+            "t": 74.96,
+            "gt": "北风",
+            "pred": "西风",
+            "track_id": 20,
+            "kind": "spawned_new_track",
+            "misses": 1,
+            "state": "active",
+            "hits": 17,
+            "settled": false,
+            "row_vs_settled_tiles": null,
+            "unseen_s": 0.9,
+            "gt_det": {
+              "tile": "北风",
+              "cls_tile": "",
+              "cls_conf": 0.0
+            },
+            "det_owner": null,
+            "new_tids": [
+              45,
+              46
+            ]
+          },
+          {
+            "t": 74.96,
+            "gt": "北风",
+            "pred": "西风",
+            "track_id": 9,
+            "kind": "spawned_new_track",
+            "misses": 1,
+            "state": "active",
+            "hits": 26,
+            "settled": true,
+            "row_vs_settled_tiles": 0.2,
+            "unseen_s": 0.9,
+            "gt_det": {
+              "tile": "北风",
+              "cls_tile": "北风",
+              "cls_conf": 0.996
+            },
+            "det_owner": null,
+            "new_tids": [
+              45,
+              46
+            ]
+          },
+          {
+            "t": 75.46,
+            "gt": "北风",
+            "pred": "西风",
+            "track_id": 20,
+            "kind": "spawned_new_track",
+            "misses": 1,
+            "state": "active",
+            "hits": 17,
+            "settled": false,
+            "row_vs_settled_tiles": null,
+            "unseen_s": 0.9,
+            "gt_det": {
+              "tile": "北风",
+              "cls_tile": "",
+              "cls_conf": 0.0
+            },
+            "det_owner": null,
+            "new_tids": [
+              45,
+              46
+            ]
+          },
+          {
+            "t": 75.46,
+            "gt": "北风",
+            "pred": "西风",
+            "track_id": 9,
+            "kind": "spawned_new_track",
+            "misses": 1,
+            "state": "active",
+            "hits": 26,
+            "settled": true,
+            "row_vs_settled_tiles": 0.2,
+            "unseen_s": 0.9,
+            "gt_det": {
+              "tile": "北风",
+              "cls_tile": "北风",
+              "cls_conf": 0.996
+            },
+            "det_owner": null,
+            "new_tids": [
+              45,
+              46
+            ]
+          },
+          {
+            "t": 79.0,
+            "gt": "红中",
+            "pred": "发财",
+            "track_id": 21,
+            "kind": "spawned_new_track",
+            "misses": 5,
+            "state": "occluded",
+            "hits": 10,
+            "settled": false,
+            "row_vs_settled_tiles": null,
+            "unseen_s": 4.5,
+            "gt_det": {
+              "tile": "红中",
+              "cls_tile": "红中",
+              "cls_conf": 0.999
+            },
+            "det_owner": null,
+            "new_tids": [
+              52,
+              53,
+              54
+            ]
+          },
+          {
+            "t": 89.221,
+            "gt": "发财",
+            "pred": "3筒",
+            "track_id": 9,
+            "kind": "taken_by_other_track",
+            "misses": 3,
+            "state": "active",
+            "hits": 38,
+            "settled": true,
+            "row_vs_settled_tiles": 0.1,
+            "unseen_s": 2.7,
+            "gt_det": {
+              "tile": "发财",
+              "cls_tile": "发财",
+              "cls_conf": 0.993
+            },
+            "det_owner": 73,
+            "new_tids": [
+              77,
+              78,
+              79
+            ]
+          },
+          {
+            "t": 89.221,
+            "gt": "3筒",
+            "pred": "北风",
+            "track_id": 28,
+            "kind": "spawned_new_track",
+            "misses": 3,
+            "state": "active",
+            "hits": 6,
+            "settled": false,
+            "row_vs_settled_tiles": null,
+            "unseen_s": 2.7,
+            "gt_det": {
+              "tile": "3筒",
+              "cls_tile": "",
+              "cls_conf": 0.0
+            },
+            "det_owner": null,
+            "new_tids": [
+              77,
+              78,
+              79
+            ]
+          },
+          {
+            "t": 95.0,
+            "gt": "1条",
+            "pred": "红中",
+            "track_id": 60,
+            "kind": "spawned_new_track",
+            "misses": 3,
+            "state": "active",
+            "hits": 11,
+            "settled": true,
+            "row_vs_settled_tiles": 0.129,
+            "unseen_s": 2.7,
+            "gt_det": {
+              "tile": "1条",
+              "cls_tile": "",
+              "cls_conf": 0.0
+            },
+            "det_owner": null,
+            "new_tids": [
+              92,
+              93,
+              94,
+              95,
+              96
+            ]
+          },
+          {
+            "t": 96.0,
+            "gt": "1条",
+            "pred": "发财",
+            "track_id": 63,
+            "kind": "spawned_new_track",
+            "misses": 1,
+            "state": "active",
+            "hits": 13,
+            "settled": true,
+            "row_vs_settled_tiles": 0.004,
+            "unseen_s": 0.9,
+            "gt_det": {
+              "tile": "1条",
+              "cls_tile": "1条",
+              "cls_conf": 0.885
+            },
+            "det_owner": null,
+            "new_tids": [
+              97,
+              98,
+              99,
+              100,
+              101
+            ]
+          }
+        ]
+      }
+    },
+    "ab_grid": [
+      {
+        "name": "直通(enabled=False)",
+        "caches": {
+          "dense": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "churn": [
+              70,
+              33,
+              34
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 0,
+            "dP": 0.0,
+            "dR": 0.0
+          },
+          "sparse": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "churn": [
+              39,
+              22,
+              12
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 0,
+            "dP": 0.0,
+            "dR": 0.0
+          }
+        }
+      },
+      {
+        "name": "回退settled 0.25张牌",
+        "caches": {
+          "dense": {
+            "P": 0.8387,
+            "R": 0.7951,
+            "Top1": 0.9286,
+            "churn": [
+              84,
+              52,
+              89
+            ],
+            "fallback_rows": 52,
+            "dropped_rows": 0,
+            "dP": -0.0258,
+            "dR": -0.0245
+          },
+          "sparse": {
+            "P": 0.7464,
+            "R": 0.63,
+            "Top1": 0.8619,
+            "churn": [
+              42,
+              24,
+              20
+            ],
+            "fallback_rows": 10,
+            "dropped_rows": 0,
+            "dP": -0.0253,
+            "dR": -0.0214
+          }
+        }
+      },
+      {
+        "name": "回退settled 0.35",
+        "caches": {
+          "dense": {
+            "P": 0.8613,
+            "R": 0.8165,
+            "Top1": 0.9536,
+            "churn": [
+              84,
+              46,
+              86
+            ],
+            "fallback_rows": 34,
+            "dropped_rows": 0,
+            "dP": -0.0032,
+            "dR": -0.0031
+          },
+          "sparse": {
+            "P": 0.7536,
+            "R": 0.6361,
+            "Top1": 0.8703,
+            "churn": [
+              42,
+              24,
+              20
+            ],
+            "fallback_rows": 9,
+            "dropped_rows": 0,
+            "dP": -0.0181,
+            "dR": -0.0153
+          }
+        }
+      },
+      {
+        "name": "回退settled 0.5",
+        "caches": {
+          "dense": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "churn": [
+              83,
+              43,
+              76
+            ],
+            "fallback_rows": 14,
+            "dropped_rows": 0,
+            "dP": 0.0,
+            "dR": 0.0
+          },
+          "sparse": {
+            "P": 0.7681,
+            "R": 0.6483,
+            "Top1": 0.887,
+            "churn": [
+              42,
+              23,
+              18
+            ],
+            "fallback_rows": 5,
+            "dropped_rows": 0,
+            "dP": -0.0036,
+            "dR": -0.0031
+          }
+        }
+      },
+      {
+        "name": "隐藏 misses>=3",
+        "caches": {
+          "dense": {
+            "P": 0.8904,
+            "R": 0.8196,
+            "Top1": 0.971,
+            "churn": [
+              76,
+              35,
+              36
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 45,
+            "dP": 0.0259,
+            "dR": 0.0
+          },
+          "sparse": {
+            "P": 0.8071,
+            "R": 0.6269,
+            "Top1": 0.9111,
+            "churn": [
+              40,
+              21,
+              11
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 28,
+            "dP": 0.0354,
+            "dR": -0.0245
+          }
+        }
+      },
+      {
+        "name": "隐藏 misses>=4",
+        "caches": {
+          "dense": {
+            "P": 0.8669,
+            "R": 0.8165,
+            "Top1": 0.9639,
+            "churn": [
+              71,
+              33,
+              34
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 12,
+            "dP": 0.0024,
+            "dR": -0.0031
+          },
+          "sparse": {
+            "P": 0.7841,
+            "R": 0.633,
+            "Top1": 0.9,
+            "churn": [
+              39,
+              21,
+              11
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 15,
+            "dP": 0.0124,
+            "dR": -0.0184
+          }
+        }
+      },
+      {
+        "name": "隐藏 misses>=6",
+        "caches": {
+          "dense": {
+            "P": 0.8673,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "churn": [
+              70,
+              33,
+              34
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 6,
+            "dP": 0.0028,
+            "dR": 0.0
+          },
+          "sparse": {
+            "P": 0.7721,
+            "R": 0.6422,
+            "Top1": 0.8936,
+            "churn": [
+              39,
+              21,
+              11
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 8,
+            "dP": 0.0004,
+            "dR": -0.0092
+          }
+        }
+      },
+      {
+        "name": "未观测>2s隐藏",
+        "caches": {
+          "dense": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "churn": [
+              70,
+              33,
+              34
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 4,
+            "dP": 0.0,
+            "dR": 0.0
+          },
+          "sparse": {
+            "P": 0.8071,
+            "R": 0.6269,
+            "Top1": 0.9111,
+            "churn": [
+              40,
+              21,
+              11
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 28,
+            "dP": 0.0354,
+            "dR": -0.0245
+          }
+        }
+      },
+      {
+        "name": "未观测>3s隐藏",
+        "caches": {
+          "dense": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "churn": [
+              70,
+              33,
+              34
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 0,
+            "dP": 0.0,
+            "dR": 0.0
+          },
+          "sparse": {
+            "P": 0.7841,
+            "R": 0.633,
+            "Top1": 0.9,
+            "churn": [
+              39,
+              21,
+              11
+            ],
+            "fallback_rows": 0,
+            "dropped_rows": 15,
+            "dP": 0.0124,
+            "dR": -0.0184
+          }
+        }
+      },
+      {
+        "name": "回退0.35+隐藏m>=6",
+        "caches": {
+          "dense": {
+            "P": 0.8641,
+            "R": 0.8165,
+            "Top1": 0.9536,
+            "churn": [
+              86,
+              42,
+              74
+            ],
+            "fallback_rows": 34,
+            "dropped_rows": 6,
+            "dP": -0.0004,
+            "dR": -0.0031
+          },
+          "sparse": {
+            "P": 0.7537,
+            "R": 0.6269,
+            "Top1": 0.8686,
+            "churn": [
+              42,
+              23,
+              19
+            ],
+            "fallback_rows": 9,
+            "dropped_rows": 8,
+            "dP": -0.018,
+            "dR": -0.0245
+          }
+        }
+      },
+      {
+        "name": "回退0.35+未观测>3s",
+        "caches": {
+          "dense": {
+            "P": 0.8613,
+            "R": 0.8165,
+            "Top1": 0.9536,
+            "churn": [
+              84,
+              46,
+              86
+            ],
+            "fallback_rows": 34,
+            "dropped_rows": 0,
+            "dP": -0.0032,
+            "dR": -0.0031
+          },
+          "sparse": {
+            "P": 0.7652,
+            "R": 0.6177,
+            "Top1": 0.8745,
+            "churn": [
+              42,
+              23,
+              19
+            ],
+            "fallback_rows": 9,
+            "dropped_rows": 15,
+            "dP": -0.0065,
+            "dR": -0.0337
+          }
+        }
+      }
+    ]
+  },
+  "taskB": {
+    "dense": {
+      "baseline": {
+        "P": 0.8645,
+        "R": 0.8196,
+        "Top1": 0.964,
+        "churn": [
+          70,
+          33,
+          34
+        ],
+        "correct": 268,
+        "pred_rows": 310,
+        "gt_rows": 327
+      },
+      "dupbox": {
+        "n_cases": 3,
+        "kinds": {
+          "有重复/碎片框": 3
+        },
+        "cases": [
+          {
+            "t": 87.247,
+            "gt": "红中",
+            "pred": "8条",
+            "track_id": 2,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "红中||conf=0.82|cls=0.0|owner=41",
+              "3筒||conf=0.17|cls=0.0|owner=2"
+            ],
+            "pairs": [
+              {
+                "iou": 0.39,
+                "dist_tiles": 0.201,
+                "a": "红中/@41",
+                "b": "3筒/@2",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 98.5,
+            "gt": "9万",
+            "pred": "红中",
+            "track_id": 1,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "红中||conf=0.75|cls=0.0|owner=1",
+              "9万|9万|conf=0.98|cls=0.98|owner=None"
+            ],
+            "pairs": [
+              {
+                "iou": 0.217,
+                "dist_tiles": 0.333,
+                "a": "红中/@1",
+                "b": "9万/9万@None",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 98.5,
+            "gt": "红中",
+            "pred": "北风",
+            "track_id": 27,
+            "n_near_dets": 3,
+            "dup_pairs": 2,
+            "adjacent_pairs": 1,
+            "all_unowned": false,
+            "names": [
+              "红中||conf=0.75|cls=0.0|owner=1",
+              "9万|9万|conf=0.98|cls=0.98|owner=None",
+              "北风|北风|conf=0.97|cls=0.97|owner=27"
+            ],
+            "pairs": [
+              {
+                "iou": 0.217,
+                "dist_tiles": 0.333,
+                "a": "红中/@1",
+                "b": "9万/9万@None",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.088,
+                "dist_tiles": 0.354,
+                "a": "红中/@1",
+                "b": "北风/北风@27",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.0,
+                "dist_tiles": 0.659,
+                "a": "9万/9万@None",
+                "b": "北风/北风@27",
+                "same_physical_tile": false
+              }
+            ]
+          }
+        ]
+      },
+      "tile_w": 113.20000000000005
+    },
+    "sparse": {
+      "baseline": {
+        "P": 0.7717,
+        "R": 0.6514,
+        "Top1": 0.895,
+        "churn": [
+          39,
+          22,
+          12
+        ],
+        "correct": 213,
+        "pred_rows": 276,
+        "gt_rows": 327
+      },
+      "dupbox": {
+        "n_cases": 11,
+        "kinds": {
+          "有重复/碎片框": 11
+        },
+        "cases": [
+          {
+            "t": 70.3,
+            "gt": "1条",
+            "pred": "西风",
+            "track_id": 20,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "1条|1条|conf=0.97|cls=0.97|owner=30",
+              "白板|白板|conf=0.8|cls=0.8|owner=20"
+            ],
+            "pairs": [
+              {
+                "iou": 0.43,
+                "dist_tiles": 0.2,
+                "a": "1条/1条@30",
+                "b": "白板/白板@20",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 70.843,
+            "gt": "1条",
+            "pred": "西风",
+            "track_id": 20,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "1条|1条|conf=0.97|cls=0.97|owner=30",
+              "白板|白板|conf=0.8|cls=0.8|owner=20"
+            ],
+            "pairs": [
+              {
+                "iou": 0.43,
+                "dist_tiles": 0.2,
+                "a": "1条/1条@30",
+                "b": "白板/白板@20",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 76.0,
+            "gt": "北风",
+            "pred": "西风",
+            "track_id": 9,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "北风|北风|conf=1.0|cls=1.0|owner=45",
+              "西风|西风|conf=0.98|cls=0.98|owner=9"
+            ],
+            "pairs": [
+              {
+                "iou": 0.156,
+                "dist_tiles": 0.378,
+                "a": "北风/北风@45",
+                "b": "西风/西风@9",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 76.187,
+            "gt": "北风",
+            "pred": "西风",
+            "track_id": 9,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "北风|北风|conf=1.0|cls=1.0|owner=45",
+              "西风|西风|conf=0.98|cls=0.98|owner=9"
+            ],
+            "pairs": [
+              {
+                "iou": 0.156,
+                "dist_tiles": 0.378,
+                "a": "北风/北风@45",
+                "b": "西风/西风@9",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 86.08,
+            "gt": "北风",
+            "pred": "西风",
+            "track_id": 51,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "北风||conf=0.87|cls=0.0|owner=45",
+              "西风|西风|conf=0.95|cls=0.95|owner=51"
+            ],
+            "pairs": [
+              {
+                "iou": 0.167,
+                "dist_tiles": 0.356,
+                "a": "北风/@45",
+                "b": "西风/西风@51",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 89.221,
+            "gt": "3筒",
+            "pred": "西风",
+            "track_id": 20,
+            "n_near_dets": 3,
+            "dup_pairs": 2,
+            "adjacent_pairs": 1,
+            "all_unowned": false,
+            "names": [
+              "3筒|3筒|conf=0.99|cls=0.99|owner=74",
+              "西风|西风|conf=0.96|cls=0.96|owner=20",
+              "5筒||conf=0.15|cls=0.0|owner=None"
+            ],
+            "pairs": [
+              {
+                "iou": 0.038,
+                "dist_tiles": 0.336,
+                "a": "3筒/3筒@74",
+                "b": "西风/西风@20",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.266,
+                "dist_tiles": 0.387,
+                "a": "3筒/3筒@74",
+                "b": "5筒/@None",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.07,
+                "dist_tiles": 0.627,
+                "a": "西风/西风@20",
+                "b": "5筒/@None",
+                "same_physical_tile": false
+              }
+            ]
+          },
+          {
+            "t": 90.0,
+            "gt": "3筒",
+            "pred": "西风",
+            "track_id": 20,
+            "n_near_dets": 3,
+            "dup_pairs": 2,
+            "adjacent_pairs": 1,
+            "all_unowned": false,
+            "names": [
+              "3筒|3筒|conf=0.99|cls=0.99|owner=74",
+              "西风|西风|conf=0.98|cls=0.98|owner=20",
+              "3筒|3筒|conf=0.95|cls=0.95|owner=9"
+            ],
+            "pairs": [
+              {
+                "iou": 0.035,
+                "dist_tiles": 0.338,
+                "a": "3筒/3筒@74",
+                "b": "西风/西风@20",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.271,
+                "dist_tiles": 0.384,
+                "a": "3筒/3筒@74",
+                "b": "3筒/3筒@9",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.06,
+                "dist_tiles": 0.631,
+                "a": "西风/西风@20",
+                "b": "3筒/3筒@9",
+                "same_physical_tile": false
+              }
+            ]
+          },
+          {
+            "t": 90.54,
+            "gt": "3筒",
+            "pred": "西风",
+            "track_id": 20,
+            "n_near_dets": 3,
+            "dup_pairs": 2,
+            "adjacent_pairs": 1,
+            "all_unowned": false,
+            "names": [
+              "3筒|3筒|conf=0.99|cls=0.99|owner=74",
+              "西风|西风|conf=0.98|cls=0.98|owner=20",
+              "3筒|3筒|conf=0.95|cls=0.95|owner=9"
+            ],
+            "pairs": [
+              {
+                "iou": 0.035,
+                "dist_tiles": 0.338,
+                "a": "3筒/3筒@74",
+                "b": "西风/西风@20",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.271,
+                "dist_tiles": 0.384,
+                "a": "3筒/3筒@74",
+                "b": "3筒/3筒@9",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.06,
+                "dist_tiles": 0.631,
+                "a": "西风/西风@20",
+                "b": "3筒/3筒@9",
+                "same_physical_tile": false
+              }
+            ]
+          },
+          {
+            "t": 95.0,
+            "gt": "3筒",
+            "pred": "西风",
+            "track_id": 38,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "3筒|3筒|conf=1.0|cls=1.0|owner=None",
+              "西风|西风|conf=1.0|cls=1.0|owner=38"
+            ],
+            "pairs": [
+              {
+                "iou": 0.066,
+                "dist_tiles": 0.389,
+                "a": "3筒/3筒@None",
+                "b": "西风/西风@38",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 98.0,
+            "gt": "红中",
+            "pred": "北风",
+            "track_id": 80,
+            "n_near_dets": 2,
+            "dup_pairs": 1,
+            "adjacent_pairs": 0,
+            "all_unowned": false,
+            "names": [
+              "红中||conf=0.75|cls=0.0|owner=None",
+              "北风|北风|conf=0.95|cls=0.95|owner=80"
+            ],
+            "pairs": [
+              {
+                "iou": 0.087,
+                "dist_tiles": 0.373,
+                "a": "红中/@None",
+                "b": "北风/北风@80",
+                "same_physical_tile": true
+              }
+            ]
+          },
+          {
+            "t": 98.5,
+            "gt": "红中",
+            "pred": "北风",
+            "track_id": 80,
+            "n_near_dets": 3,
+            "dup_pairs": 2,
+            "adjacent_pairs": 1,
+            "all_unowned": false,
+            "names": [
+              "红中|红中|conf=1.0|cls=1.0|owner=None",
+              "9万|9万|conf=0.98|cls=0.98|owner=None",
+              "北风|北风|conf=0.97|cls=0.97|owner=80"
+            ],
+            "pairs": [
+              {
+                "iou": 0.217,
+                "dist_tiles": 0.331,
+                "a": "红中/红中@None",
+                "b": "9万/9万@None",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.088,
+                "dist_tiles": 0.352,
+                "a": "红中/红中@None",
+                "b": "北风/北风@80",
+                "same_physical_tile": true
+              },
+              {
+                "iou": 0.0,
+                "dist_tiles": 0.656,
+                "a": "9万/9万@None",
+                "b": "北风/北风@80",
+                "same_physical_tile": false
+              }
+            ]
+          }
+        ]
+      },
+      "tile_w": 113.79999999999995
+    },
+    "ab_grid": [
+      {
+        "name": "不择一(基线)",
+        "caches": {
+          "dense": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "churn": [
+              70,
+              33,
+              34
+            ],
+            "merged_boxes": 0,
+            "dP": 0.0,
+            "dR": 0.0
+          },
+          "sparse": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "churn": [
+              39,
+              22,
+              12
+            ],
+            "merged_boxes": 0,
+            "dP": 0.0,
+            "dR": 0.0
+          }
+        }
+      },
+      {
+        "name": "IoU0.45/距0.5牌",
+        "caches": {
+          "dense": {
+            "P": 0.8577,
+            "R": 0.7187,
+            "Top1": 0.9592,
+            "churn": [
+              89,
+              23,
+              26
+            ],
+            "merged_boxes": 324,
+            "dP": -0.0068,
+            "dR": -0.1009
+          },
+          "sparse": {
+            "P": 0.8251,
+            "R": 0.6636,
+            "Top1": 0.9518,
+            "churn": [
+              33,
+              14,
+              3
+            ],
+            "merged_boxes": 111,
+            "dP": 0.0534,
+            "dR": 0.0122
+          }
+        }
+      },
+      {
+        "name": "IoU0.35/距0.6牌",
+        "caches": {
+          "dense": {
+            "P": 0.8877,
+            "R": 0.7492,
+            "Top1": 0.9722,
+            "churn": [
+              83,
+              26,
+              20
+            ],
+            "merged_boxes": 483,
+            "dP": 0.0232,
+            "dR": -0.0704
+          },
+          "sparse": {
+            "P": 0.8353,
+            "R": 0.6514,
+            "Top1": 0.9425,
+            "churn": [
+              39,
+              16,
+              4
+            ],
+            "merged_boxes": 162,
+            "dP": 0.0636,
+            "dR": 0.0
+          }
+        }
+      },
+      {
+        "name": "IoU0.55/距0.45牌",
+        "caches": {
+          "dense": {
+            "P": 0.8768,
+            "R": 0.7401,
+            "Top1": 0.968,
+            "churn": [
+              80,
+              24,
+              6
+            ],
+            "merged_boxes": 250,
+            "dP": 0.0123,
+            "dR": -0.0795
+          },
+          "sparse": {
+            "P": 0.8333,
+            "R": 0.6728,
+            "Top1": 0.9402,
+            "churn": [
+              32,
+              16,
+              6
+            ],
+            "merged_boxes": 83,
+            "dP": 0.0616,
+            "dR": 0.0214
+          }
+        }
+      },
+      {
+        "name": "同名才并+IoU0.45",
+        "caches": {
+          "dense": {
+            "P": 0.8819,
+            "R": 0.7768,
+            "Top1": 0.9807,
+            "churn": [
+              69,
+              32,
+              34
+            ],
+            "merged_boxes": 86,
+            "dP": 0.0174,
+            "dR": -0.0428
+          },
+          "sparse": {
+            "P": 0.8074,
+            "R": 0.6024,
+            "Top1": 0.9336,
+            "churn": [
+              36,
+              16,
+              12
+            ],
+            "merged_boxes": 34,
+            "dP": 0.0357,
+            "dR": -0.049
+          }
+        }
+      },
+      {
+        "name": "IoU0.30/距0.7牌",
+        "caches": {
+          "dense": {
+            "P": 0.9088,
+            "R": 0.7615,
+            "Top1": 0.9765,
+            "churn": [
+              85,
+              18,
+              18
+            ],
+            "merged_boxes": 609,
+            "dP": 0.0443,
+            "dR": -0.0581
+          },
+          "sparse": {
+            "P": 0.8512,
+            "R": 0.5596,
+            "Top1": 0.9196,
+            "churn": [
+              31,
+              11,
+              14
+            ],
+            "merged_boxes": 210,
+            "dP": 0.0795,
+            "dR": -0.0918
+          }
+        }
+      }
+    ]
+  }
+}

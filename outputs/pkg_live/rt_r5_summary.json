@@ -1,0 +1,134 @@
+{
+  "clean_rounds_aggregate": {
+    "S55_V0": {
+      "fps": 1.4,
+      "ana_ms_mean": 592.4,
+      "ana_ms_fast_mean": 589.4,
+      "ana_ms_full_mean": 592.5,
+      "lag_mean": 0.836,
+      "lag_p90": 1.205,
+      "fast_ratio": 0.116,
+      "skip_hand_share": 0.2375,
+      "hand_P": 0.8495,
+      "hand_R": 0.978,
+      "unowned_full_P": 0.6694,
+      "unowned_full_R": 0.4738,
+      "unowned_full_top1": 0.7258,
+      "churn": [
+        12,
+        5.5,
+        0
+      ]
+    },
+    "S55_V1": {
+      "fps": 1.66,
+      "ana_ms_mean": 513.0,
+      "ana_ms_fast_mean": 200.0,
+      "ana_ms_full_mean": 545.6,
+      "lag_mean": 0.711,
+      "lag_p90": 1.2025,
+      "fast_ratio": 0.0955,
+      "skip_hand_share": 0.4285,
+      "hand_P": 0.8239,
+      "hand_R": 0.9725,
+      "unowned_full_P": 0.7671,
+      "unowned_full_R": 0.5583,
+      "unowned_full_top1": 0.8837,
+      "churn": [
+        13.5,
+        5.5,
+        1.5
+      ]
+    },
+    "S55_V1G24": {
+      "fps": 1.6,
+      "ana_ms_mean": 537.1,
+      "ana_ms_fast_mean": 191.7,
+      "ana_ms_full_mean": 559.1,
+      "lag_mean": 0.7145,
+      "lag_p90": 1.0525,
+      "fast_ratio": 0.062,
+      "skip_hand_share": 0.415,
+      "hand_P": 0.8175,
+      "hand_R": 0.9697,
+      "unowned_full_P": 0.7617,
+      "unowned_full_R": 0.5795,
+      "unowned_full_top1": 0.8734,
+      "churn": [
+        11.5,
+        2.5,
+        0
+      ]
+    },
+    "S88_V0": {
+      "fps": 1.278,
+      "ana_ms_mean": 738.4,
+      "ana_ms_fast_mean": 617.1,
+      "ana_ms_full_mean": 764.15,
+      "lag_mean": 1.1535,
+      "lag_p90": 1.804,
+      "fast_ratio": 0.1515,
+      "skip_hand_share": 0.416,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "unowned_full_P": 0.7619,
+      "unowned_full_R": 0.478,
+      "unowned_full_top1": 0.8896,
+      "churn": [
+        21,
+        10.5,
+        7
+      ]
+    },
+    "S88_V1": {
+      "fps": 1.3055,
+      "ana_ms_mean": 656.15,
+      "ana_ms_fast_mean": 276.5,
+      "ana_ms_full_mean": 746.15,
+      "lag_mean": 1.045,
+      "lag_p90": 1.804,
+      "fast_ratio": 0.1935,
+      "skip_hand_share": 0.6335,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "unowned_full_P": 0.8415,
+      "unowned_full_R": 0.5306,
+      "unowned_full_top1": 0.9672,
+      "churn": [
+        23,
+        7.5,
+        5.5
+      ]
+    },
+    "S88_V1G24": {
+      "fps": 1.361,
+      "ana_ms_mean": 694.75,
+      "ana_ms_fast_mean": 305.85,
+      "ana_ms_full_mean": 790.65,
+      "lag_mean": 1.08,
+      "lag_p90": 1.8055,
+      "fast_ratio": 0.2045,
+      "skip_hand_share": 0.646,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "unowned_full_P": 0.8362,
+      "unowned_full_R": 0.5674,
+      "unowned_full_top1": 0.9616,
+      "churn": [
+        24.5,
+        10,
+        7
+      ]
+    }
+  },
+  "meld_flags": {
+    "member_tentative": 25,
+    "from_misses>0": 13,
+    "from_occluded": 5,
+    "peng_gang_lt3_track_ids": 7,
+    "member_misses>0": 2
+  },
+  "n_distinct_melds": 26,
+  "n_in_88_106": 14,
+  "verdict": "建议保留默认1（MAHJONG_HAND_PACE_V2=1），不改 MAHJONG_HAND_RECHECK_GAP"
+}

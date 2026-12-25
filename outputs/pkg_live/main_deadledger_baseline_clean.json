@@ -1,0 +1,75 @@
+{
+  "criteria": "GT zone==中间出牌区 (has 我手牌 & >=4 river rows in labels_v4); pred history_rows minus meld/claimed/predeal/? minus boxes in meld zones; 45px one-to-one",
+  "40-100 dense": {
+    "snap_times": 39,
+    "gt_rows": 327,
+    "pred_rows": 358,
+    "pos_matched": 282,
+    "correct": 265,
+    "precision": 0.7402,
+    "recall": 0.8104,
+    "pos_recall": 0.8624,
+    "top1": 0.9397,
+    "removed": 71,
+    "renamed_at_pos": 42,
+    "order_inversions": 86,
+    "order_inv_transitions": 17,
+    "transitions": 200,
+    "raw_input_ceiling": {
+      "gt_rows": 327,
+      "pred_rows": 371,
+      "correct": 287,
+      "precision": 0.7736,
+      "recall": 0.8777,
+      "top1": 0.9599
+    }
+  },
+  "40-100 sparse": {
+    "snap_times": 39,
+    "gt_rows": 327,
+    "pred_rows": 340,
+    "pos_matched": 244,
+    "correct": 212,
+    "precision": 0.6235,
+    "recall": 0.6483,
+    "pos_recall": 0.7462,
+    "top1": 0.8689,
+    "removed": 35,
+    "renamed_at_pos": 27,
+    "order_inversions": 12,
+    "order_inv_transitions": 6,
+    "transitions": 66,
+    "raw_input_ceiling": {
+      "gt_rows": 327,
+      "pred_rows": 387,
+      "correct": 291,
+      "precision": 0.7519,
+      "recall": 0.8899,
+      "top1": 0.9732
+    }
+  },
+  "280-320 holdout": {
+    "snap_times": 7,
+    "gt_rows": 86,
+    "pred_rows": 91,
+    "pos_matched": 75,
+    "correct": 74,
+    "precision": 0.8132,
+    "recall": 0.8605,
+    "pos_recall": 0.8721,
+    "top1": 0.9867,
+    "removed": 31,
+    "renamed_at_pos": 12,
+    "order_inversions": 18,
+    "order_inv_transitions": 4,
+    "transitions": 44,
+    "raw_input_ceiling": {
+      "gt_rows": 86,
+      "pred_rows": 93,
+      "correct": 74,
+      "precision": 0.7957,
+      "recall": 0.8605,
+      "top1": 0.9367
+    }
+  }
+}

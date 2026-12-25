@@ -1,0 +1,5061 @@
+{
+  "n_files": 18,
+  "n_runs_with_melds": 18,
+  "n_distinct_melds": 26,
+  "n_in_88_106": 14,
+  "flags_all": {
+    "member_tentative": 25,
+    "from_misses>0": 13,
+    "from_occluded": 5,
+    "peng_gang_lt3_track_ids": 7,
+    "member_misses>0": 2
+  },
+  "melds_all": [
+    {
+      "t": 78.984,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        27,
+        29,
+        30
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 27,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 78.984,
+          "last_t": 78.984,
+          "box": [
+            441.6,
+            310.3,
+            527.6,
+            343.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 29,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 78.984,
+          "last_t": 78.984,
+          "box": [
+            365.1,
+            314.9,
+            464.5,
+            439.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 30,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 78.984,
+          "last_t": 78.984,
+          "box": [
+            445.3,
+            333.7,
+            537.5,
+            389.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          441.6,
+          310.3,
+          527.6,
+          343.0
+        ],
+        [
+          365.1,
+          314.9,
+          464.5,
+          439.8
+        ],
+        [
+          445.3,
+          333.7,
+          537.5,
+          389.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V1G24_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 79.005,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        16,
+        17,
+        18
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 16,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.005,
+          "last_t": 79.005,
+          "box": [
+            365.0,
+            337.0,
+            461.2,
+            437.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 17,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.005,
+          "last_t": 79.005,
+          "box": [
+            404.5,
+            304.9,
+            534.3,
+            388.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 18,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.005,
+          "last_t": 79.005,
+          "box": [
+            375.6,
+            280.5,
+            477.5,
+            318.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          365.0,
+          337.0,
+          461.2,
+          437.2
+        ],
+        [
+          404.5,
+          304.9,
+          534.3,
+          388.0
+        ],
+        [
+          375.6,
+          280.5,
+          477.5,
+          318.7
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V0_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 79.069,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        56,
+        57,
+        58
+      ],
+      "from_track_id": 19,
+      "members": [
+        {
+          "track_id": 56,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.069,
+          "last_t": 79.069,
+          "box": [
+            408.5,
+            305.8,
+            535.5,
+            388.5
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 57,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.069,
+          "last_t": 79.069,
+          "box": [
+            364.1,
+            337.2,
+            461.2,
+            437.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 58,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.069,
+          "last_t": 79.069,
+          "box": [
+            361.1,
+            279.9,
+            477.2,
+            321.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 19,
+        "tile": "白板",
+        "misses": 3,
+        "track_state": "confirmed",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 17,
+        "settled": false,
+        "collision": false,
+        "first_t": 64.038,
+        "last_t": 76.362,
+        "box": [
+          1182.8,
+          413.4,
+          1316.9,
+          510.4
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          408.5,
+          305.8,
+          535.5,
+          388.5
+        ],
+        [
+          364.1,
+          337.2,
+          461.2,
+          437.0
+        ],
+        [
+          361.1,
+          279.9,
+          477.2,
+          321.6
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V0_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 79.074,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        44,
+        45,
+        46
+      ],
+      "from_track_id": 29,
+      "members": [
+        {
+          "track_id": 44,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.074,
+          "last_t": 79.074,
+          "box": [
+            408.5,
+            305.8,
+            535.5,
+            388.5
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 45,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.074,
+          "last_t": 79.074,
+          "box": [
+            364.1,
+            337.2,
+            461.2,
+            437.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 46,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.074,
+          "last_t": 79.074,
+          "box": [
+            361.1,
+            279.9,
+            477.2,
+            321.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 29,
+        "tile": "白板",
+        "misses": 4,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "hits": 7,
+        "settled": false,
+        "collision": false,
+        "first_t": 73.058,
+        "last_t": 76.368,
+        "box": [
+          1183.0,
+          413.6,
+          1317.0,
+          510.4
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          408.5,
+          305.8,
+          535.5,
+          388.5
+        ],
+        [
+          364.1,
+          337.2,
+          461.2,
+          437.0
+        ],
+        [
+          361.1,
+          279.9,
+          477.2,
+          321.6
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V1_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "from_occluded",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 79.37,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        52,
+        53,
+        54
+      ],
+      "from_track_id": 34,
+      "members": [
+        {
+          "track_id": 52,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.37,
+          "last_t": 79.37,
+          "box": [
+            407.9,
+            306.0,
+            534.9,
+            387.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 53,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.37,
+          "last_t": 79.37,
+          "box": [
+            365.6,
+            337.5,
+            460.9,
+            436.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 54,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.37,
+          "last_t": 79.37,
+          "box": [
+            358.0,
+            280.2,
+            476.1,
+            321.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 34,
+        "tile": "白板",
+        "misses": 3,
+        "track_state": "confirmed",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 6,
+        "settled": false,
+        "collision": false,
+        "first_t": 72.755,
+        "last_t": 77.266,
+        "box": [
+          1180.1,
+          411.1,
+          1319.2,
+          510.5
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          407.9,
+          306.0,
+          534.9,
+          387.8
+        ],
+        [
+          365.6,
+          337.5,
+          460.9,
+          436.7
+        ],
+        [
+          358.0,
+          280.2,
+          476.1,
+          321.0
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V1_r1.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 79.378,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        34,
+        35,
+        36
+      ],
+      "from_track_id": 28,
+      "members": [
+        {
+          "track_id": 34,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.378,
+          "last_t": 79.378,
+          "box": [
+            407.9,
+            306.0,
+            534.9,
+            387.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 35,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.378,
+          "last_t": 79.378,
+          "box": [
+            365.6,
+            337.5,
+            460.9,
+            436.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 36,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.378,
+          "last_t": 79.378,
+          "box": [
+            358.0,
+            280.2,
+            476.1,
+            321.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 28,
+        "tile": "白板",
+        "misses": 4,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "hits": 2,
+        "settled": false,
+        "collision": false,
+        "first_t": 75.167,
+        "last_t": 76.371,
+        "box": [
+          850.4,
+          338.4,
+          914.1,
+          361.3
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          407.9,
+          306.0,
+          534.9,
+          387.8
+        ],
+        [
+          365.6,
+          337.5,
+          460.9,
+          436.7
+        ],
+        [
+          358.0,
+          280.2,
+          476.1,
+          321.0
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V0_r1.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "from_occluded",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 79.665,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        43,
+        44,
+        45
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 43,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.665,
+          "last_t": 79.665,
+          "box": [
+            365.1,
+            337.9,
+            459.9,
+            436.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 44,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.665,
+          "last_t": 79.665,
+          "box": [
+            408.9,
+            305.9,
+            534.4,
+            387.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 45,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.665,
+          "last_t": 79.665,
+          "box": [
+            371.0,
+            280.8,
+            476.7,
+            316.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          365.1,
+          337.9,
+          459.9,
+          436.6
+        ],
+        [
+          408.9,
+          305.9,
+          534.4,
+          387.7
+        ],
+        [
+          371.0,
+          280.8,
+          476.7,
+          316.8
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V1G24_r1.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 79.666,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        51,
+        52,
+        53
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 51,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.666,
+          "last_t": 79.666,
+          "box": [
+            365.1,
+            337.9,
+            459.9,
+            436.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 52,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.666,
+          "last_t": 79.666,
+          "box": [
+            408.9,
+            305.9,
+            534.4,
+            387.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 53,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.666,
+          "last_t": 79.666,
+          "box": [
+            371.0,
+            280.8,
+            476.7,
+            316.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          365.1,
+          337.9,
+          459.9,
+          436.6
+        ],
+        [
+          408.9,
+          305.9,
+          534.4,
+          387.7
+        ],
+        [
+          371.0,
+          280.8,
+          476.7,
+          316.8
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V1G24_r2.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 79.88,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        41,
+        42,
+        43
+      ],
+      "from_track_id": 33,
+      "members": [
+        {
+          "track_id": 41,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.88,
+          "last_t": 79.88,
+          "box": [
+            409.2,
+            309.8,
+            528.8,
+            344.4
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 42,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.88,
+          "last_t": 79.88,
+          "box": [
+            375.0,
+            342.0,
+            461.6,
+            390.3
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 43,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 79.88,
+          "last_t": 79.88,
+          "box": [
+            384.4,
+            281.9,
+            481.2,
+            316.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 33,
+        "tile": "",
+        "misses": 2,
+        "track_state": "collision",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 2,
+        "settled": false,
+        "collision": true,
+        "first_t": 76.871,
+        "last_t": 77.472,
+        "box": [
+          848.9,
+          339.1,
+          917.4,
+          364.8
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          409.2,
+          309.8,
+          528.8,
+          344.4
+        ],
+        [
+          375.0,
+          342.0,
+          461.6,
+          390.3
+        ],
+        [
+          384.4,
+          281.9,
+          481.2,
+          316.1
+        ]
+      ],
+      "src_runs": [
+        "rt5_S55_V1_r3.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 82.0,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        1,
+        5,
+        9
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 1,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.0,
+          "last_t": 82.0,
+          "box": [
+            400.4,
+            305.6,
+            535.3,
+            389.5
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 5,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.0,
+          "last_t": 82.0,
+          "box": [
+            362.7,
+            279.9,
+            476.7,
+            319.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 9,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.0,
+          "last_t": 82.0,
+          "box": [
+            367.8,
+            341.1,
+            463.7,
+            439.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          400.4,
+          305.6,
+          535.3,
+          389.5
+        ],
+        [
+          362.7,
+          279.9,
+          476.7,
+          319.1
+        ],
+        [
+          367.8,
+          341.1,
+          463.7,
+          439.8
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r1.json",
+        "rt5_S88_V0_r2.json",
+        "rt5_S88_V1_r2.json",
+        "rt5_S88_V1_r3.json",
+        "rt5_S88_V1G24_r1.json",
+        "rt5_S88_V1G24_r2.json",
+        "rt5_S88_V1G24_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 82.301,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        1,
+        3,
+        8
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 1,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.301,
+          "last_t": 82.301,
+          "box": [
+            401.1,
+            305.9,
+            535.2,
+            389.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 3,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.301,
+          "last_t": 82.301,
+          "box": [
+            361.5,
+            279.9,
+            476.5,
+            318.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 8,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.301,
+          "last_t": 82.301,
+          "box": [
+            368.7,
+            338.0,
+            463.3,
+            440.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          401.1,
+          305.9,
+          535.2,
+          389.2
+        ],
+        [
+          361.5,
+          279.9,
+          476.5,
+          318.8
+        ],
+        [
+          368.7,
+          338.0,
+          463.3,
+          440.1
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 82.601,
+      "id": 1,
+      "player": "上家",
+      "action": "peng",
+      "tile": "白板",
+      "tiles": [
+        "白板",
+        "白板",
+        "白板"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        1,
+        2,
+        4
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 1,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.601,
+          "last_t": 82.601,
+          "box": [
+            401.2,
+            306.3,
+            535.3,
+            389.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 2,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.601,
+          "last_t": 82.601,
+          "box": [
+            373.7,
+            338.3,
+            463.4,
+            439.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        },
+        {
+          "track_id": 4,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 82.601,
+          "last_t": 82.601,
+          "box": [
+            359.2,
+            280.0,
+            476.9,
+            320.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "上家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          401.2,
+          306.3,
+          535.3,
+          389.1
+        ],
+        [
+          373.7,
+          338.3,
+          463.4,
+          439.0
+        ],
+        [
+          359.2,
+          280.0,
+          476.9,
+          320.2
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r1.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 96.431,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        60,
+        61
+      ],
+      "from_track_id": 27,
+      "members": [
+        {
+          "track_id": 60,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 96.431,
+          "last_t": 96.431,
+          "box": [
+            1267.0,
+            355.5,
+            1464.8,
+            474.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 61,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 96.431,
+          "last_t": 96.431,
+          "box": [
+            1263.0,
+            342.7,
+            1380.2,
+            375.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 27,
+        "tile": "南风",
+        "misses": 6,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "hits": 4,
+        "settled": false,
+        "collision": false,
+        "first_t": 89.517,
+        "last_t": 91.921,
+        "box": [
+          719.4,
+          331.2,
+          787.5,
+          372.5
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1267.0,
+          355.5,
+          1464.8,
+          474.9
+        ],
+        [
+          1263.0,
+          342.7,
+          1380.2,
+          375.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r1.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "from_occluded",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 97.041,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        48,
+        49
+      ],
+      "from_track_id": 34,
+      "members": [
+        {
+          "track_id": 48,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 97.041,
+          "last_t": 97.041,
+          "box": [
+            1290.7,
+            368.9,
+            1450.1,
+            430.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 49,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 97.041,
+          "last_t": 97.041,
+          "box": [
+            1262.2,
+            342.3,
+            1380.2,
+            377.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 34,
+        "tile": "南风",
+        "misses": 2,
+        "track_state": "confirmed",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 4,
+        "settled": false,
+        "collision": false,
+        "first_t": 92.83,
+        "last_t": 95.236,
+        "box": [
+          1579.4,
+          383.4,
+          1695.5,
+          473.3
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1290.7,
+          368.9,
+          1450.1,
+          430.1
+        ],
+        [
+          1262.2,
+          342.3,
+          1380.2,
+          377.1
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1G24_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 98.236,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        67,
+        74
+      ],
+      "from_track_id": 51,
+      "members": [
+        {
+          "track_id": 67,
+          "tile": "南风",
+          "misses": 1,
+          "track_state": "collision",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": true,
+          "first_t": 96.431,
+          "last_t": 97.334,
+          "box": [
+            1298.4,
+            346.1,
+            1453.7,
+            473.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 74,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.236,
+          "last_t": 98.236,
+          "box": [
+            1265.5,
+            348.8,
+            1377.8,
+            383.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 51,
+        "tile": "南风",
+        "misses": 3,
+        "track_state": "confirmed",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 4,
+        "settled": false,
+        "collision": false,
+        "first_t": 93.123,
+        "last_t": 95.227,
+        "box": [
+          1579.4,
+          383.4,
+          1695.5,
+          473.3
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1298.4,
+          346.1,
+          1453.7,
+          473.0
+        ],
+        [
+          1265.5,
+          348.8,
+          1377.8,
+          383.1
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1G24_r1.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_misses>0",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 98.241,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        57,
+        58
+      ],
+      "from_track_id": 38,
+      "members": [
+        {
+          "track_id": 57,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.241,
+          "last_t": 98.241,
+          "box": [
+            1265.5,
+            348.8,
+            1377.8,
+            383.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 58,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.241,
+          "last_t": 98.241,
+          "box": [
+            1328.4,
+            395.6,
+            1455.2,
+            437.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 38,
+        "tile": "南风",
+        "misses": 3,
+        "track_state": "confirmed",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 3,
+        "settled": false,
+        "collision": false,
+        "first_t": 93.129,
+        "last_t": 95.234,
+        "box": [
+          1579.4,
+          383.4,
+          1695.5,
+          473.3
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1265.5,
+          348.8,
+          1377.8,
+          383.1
+        ],
+        [
+          1328.4,
+          395.6,
+          1455.2,
+          437.8
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r1.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 98.548,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        57,
+        60
+      ],
+      "from_track_id": 38,
+      "members": [
+        {
+          "track_id": 57,
+          "tile": "南风",
+          "misses": 0,
+          "track_state": "confirmed",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": false,
+          "first_t": 97.042,
+          "last_t": 98.548,
+          "box": [
+            1265.0,
+            348.8,
+            1379.1,
+            382.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 60,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.548,
+          "last_t": 98.548,
+          "box": [
+            1298.8,
+            373.2,
+            1456.0,
+            437.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 38,
+        "tile": "南风",
+        "misses": 4,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "hits": 3,
+        "settled": false,
+        "collision": false,
+        "first_t": 93.432,
+        "last_t": 94.938,
+        "box": [
+          1578.4,
+          386.9,
+          1695.5,
+          473.1
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1265.0,
+          348.8,
+          1379.1,
+          382.8
+        ],
+        [
+          1298.8,
+          373.2,
+          1456.0,
+          437.2
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "from_occluded",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 98.587,
+      "id": 2,
+      "player": "下家",
+      "action": "ming_gang",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 4,
+      "track_ids": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "from_track_id": 39,
+      "members": [
+        {
+          "track_id": 53,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 98.587,
+          "last_t": 98.587,
+          "box": [
+            1268.9,
+            348.8,
+            1383.0,
+            380.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 54,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 98.587,
+          "last_t": 98.587,
+          "box": [
+            1337.7,
+            371.9,
+            1395.9,
+            400.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 55,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 98.587,
+          "last_t": 98.587,
+          "box": [
+            1325.2,
+            396.5,
+            1459.6,
+            438.5
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 56,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 98.587,
+          "last_t": 98.587,
+          "box": [
+            1319.6,
+            413.8,
+            1460.7,
+            479.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 39,
+        "tile": "",
+        "misses": 3,
+        "track_state": "unknown",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 2,
+        "settled": false,
+        "collision": false,
+        "first_t": 93.773,
+        "last_t": 95.277,
+        "box": [
+          1581.1,
+          378.7,
+          1669.5,
+          435.5
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1268.9,
+          348.8,
+          1383.0,
+          380.6
+        ],
+        [
+          1337.7,
+          371.9,
+          1395.9,
+          400.2
+        ],
+        [
+          1325.2,
+          396.5,
+          1459.6,
+          438.5
+        ],
+        [
+          1319.6,
+          413.8,
+          1460.7,
+          479.6
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r3.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 99.447,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        42,
+        51
+      ],
+      "from_track_id": 31,
+      "members": [
+        {
+          "track_id": 42,
+          "tile": "",
+          "misses": 0,
+          "track_state": "pending_association",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 3,
+          "settled": false,
+          "collision": true,
+          "first_t": 96.44,
+          "last_t": 99.447,
+          "box": [
+            1264.7,
+            348.5,
+            1382.0,
+            383.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 51,
+          "tile": "南风",
+          "misses": 0,
+          "track_state": "collision",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.546,
+          "last_t": 99.447,
+          "box": [
+            1321.1,
+            392.7,
+            1456.8,
+            474.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 31,
+        "tile": "南风",
+        "misses": 4,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "hits": 4,
+        "settled": false,
+        "collision": false,
+        "first_t": 92.832,
+        "last_t": 95.538,
+        "box": [
+          1621.9,
+          331.1,
+          1748.0,
+          446.8
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1264.7,
+          348.5,
+          1382.0,
+          383.9
+        ],
+        [
+          1321.1,
+          392.7,
+          1456.8,
+          474.7
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "from_occluded",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 99.753,
+      "id": 2,
+      "player": "我",
+      "action": "peng",
+      "tile": "9筒",
+      "tiles": [
+        "9筒",
+        "9筒",
+        "9筒"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        29,
+        34,
+        35
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 29,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": false,
+          "first_t": 96.007,
+          "last_t": 99.753,
+          "box": [
+            762.0,
+            661.8,
+            889.2,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 34,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 99.753,
+          "last_t": 99.753,
+          "box": [
+            640.7,
+            661.2,
+            774.1,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 35,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 99.753,
+          "last_t": 99.753,
+          "box": [
+            876.0,
+            661.4,
+            1004.3,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          762.0,
+          661.8,
+          889.2,
+          685.9
+        ],
+        [
+          640.7,
+          661.2,
+          774.1,
+          685.9
+        ],
+        [
+          876.0,
+          661.4,
+          1004.3,
+          685.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 100.392,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "9筒",
+      "tiles": [
+        "9筒",
+        "9筒",
+        "9筒"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        23,
+        60,
+        61
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 23,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 4,
+          "settled": false,
+          "collision": false,
+          "first_t": 88.958,
+          "last_t": 100.392,
+          "box": [
+            761.0,
+            661.9,
+            889.9,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 60,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 100.392,
+          "last_t": 100.392,
+          "box": [
+            875.8,
+            661.6,
+            1003.9,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 61,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 100.392,
+          "last_t": 100.392,
+          "box": [
+            640.9,
+            660.9,
+            774.4,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          761.0,
+          661.9,
+          889.9,
+          685.9
+        ],
+        [
+          875.8,
+          661.6,
+          1003.9,
+          685.9
+        ],
+        [
+          640.9,
+          660.9,
+          774.4,
+          685.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 101.262,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "9筒",
+      "tiles": [
+        "9筒",
+        "9筒",
+        "9筒"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        66,
+        68,
+        69
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 66,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 101.262,
+          "last_t": 101.262,
+          "box": [
+            876.7,
+            661.4,
+            1002.6,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 68,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 101.262,
+          "last_t": 101.262,
+          "box": [
+            761.5,
+            661.5,
+            889.3,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 69,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 101.262,
+          "last_t": 101.262,
+          "box": [
+            640.6,
+            660.3,
+            773.8,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          876.7,
+          661.4,
+          1002.6,
+          685.9
+        ],
+        [
+          761.5,
+          661.5,
+          889.3,
+          685.9
+        ],
+        [
+          640.6,
+          660.3,
+          773.8,
+          685.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r2.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 102.756,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "2万",
+      "tiles": [
+        "2万",
+        "2万",
+        "2万"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        61,
+        62
+      ],
+      "from_track_id": 50,
+      "members": [
+        {
+          "track_id": 61,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 102.756,
+          "last_t": 102.756,
+          "box": [
+            1105.4,
+            601.8,
+            1233.6,
+            686.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 62,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 102.756,
+          "last_t": 102.756,
+          "box": [
+            1031.6,
+            598.5,
+            1143.3,
+            683.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 50,
+        "tile": "",
+        "misses": 2,
+        "track_state": "unknown",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 3,
+        "settled": false,
+        "collision": false,
+        "first_t": 98.546,
+        "last_t": 100.35,
+        "box": [
+          687.4,
+          312.1,
+          792.8,
+          389.9
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1105.4,
+          601.8,
+          1233.6,
+          686.0
+        ],
+        [
+          1031.6,
+          598.5,
+          1143.3,
+          683.1
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 104.583,
+      "id": 3,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        38,
+        39,
+        40
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 38,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 104.583,
+          "last_t": 104.583,
+          "box": [
+            1294.1,
+            373.1,
+            1418.3,
+            410.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 39,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 104.583,
+          "last_t": 104.583,
+          "box": [
+            1325.8,
+            398.5,
+            1455.7,
+            438.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 40,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 104.583,
+          "last_t": 104.583,
+          "box": [
+            1263.1,
+            347.8,
+            1384.7,
+            383.4
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          1294.1,
+          373.1,
+          1418.3,
+          410.7
+        ],
+        [
+          1325.8,
+          398.5,
+          1455.7,
+          438.7
+        ],
+        [
+          1263.1,
+          347.8,
+          1384.7,
+          383.4
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 105.453,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "2万",
+      "tiles": [
+        "2万",
+        "2万",
+        "2万"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        85,
+        94,
+        104
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 85,
+          "tile": "2万",
+          "misses": 0,
+          "track_state": "confirmed",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 3,
+          "settled": false,
+          "collision": false,
+          "first_t": 102.748,
+          "last_t": 105.453,
+          "box": [
+            1125.4,
+            601.6,
+            1247.1,
+            669.3
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 94,
+          "tile": "2万",
+          "misses": 1,
+          "track_state": "confirmed",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": false,
+          "first_t": 103.95,
+          "last_t": 104.551,
+          "box": [
+            895.6,
+            605.9,
+            1057.6,
+            726.4
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 104,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 105.453,
+          "last_t": 105.453,
+          "box": [
+            1025.9,
+            598.5,
+            1137.9,
+            647.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          1125.4,
+          601.6,
+          1247.1,
+          669.3
+        ],
+        [
+          895.6,
+          605.9,
+          1057.6,
+          726.4
+        ],
+        [
+          1025.9,
+          598.5,
+          1137.9,
+          647.2
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r1.json"
+      ],
+      "flags": [
+        "member_misses>0",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 106.053,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "红中",
+      "tiles": [
+        "红中",
+        "红中",
+        "红中"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        105,
+        121,
+        122
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 105,
+          "tile": "红中",
+          "misses": 0,
+          "track_state": "confirmed",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 3,
+          "settled": false,
+          "collision": false,
+          "first_t": 103.647,
+          "last_t": 106.053,
+          "box": [
+            1026.4,
+            597.5,
+            1150.0,
+            679.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 121,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 106.053,
+          "last_t": 106.053,
+          "box": [
+            874.2,
+            639.6,
+            1006.2,
+            692.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 122,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 106.053,
+          "last_t": 106.053,
+          "box": [
+            981.3,
+            639.3,
+            1108.9,
+            689.4
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          1026.4,
+          597.5,
+          1150.0,
+          679.2
+        ],
+        [
+          874.2,
+          639.6,
+          1006.2,
+          692.1
+        ],
+        [
+          981.3,
+          639.3,
+          1108.9,
+          689.4
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1G24_r1.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    }
+  ],
+  "window_88_106": [
+    {
+      "t": 96.431,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        60,
+        61
+      ],
+      "from_track_id": 27,
+      "members": [
+        {
+          "track_id": 60,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 96.431,
+          "last_t": 96.431,
+          "box": [
+            1267.0,
+            355.5,
+            1464.8,
+            474.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 61,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 96.431,
+          "last_t": 96.431,
+          "box": [
+            1263.0,
+            342.7,
+            1380.2,
+            375.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 27,
+        "tile": "南风",
+        "misses": 6,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "hits": 4,
+        "settled": false,
+        "collision": false,
+        "first_t": 89.517,
+        "last_t": 91.921,
+        "box": [
+          719.4,
+          331.2,
+          787.5,
+          372.5
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1267.0,
+          355.5,
+          1464.8,
+          474.9
+        ],
+        [
+          1263.0,
+          342.7,
+          1380.2,
+          375.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r1.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "from_occluded",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 97.041,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        48,
+        49
+      ],
+      "from_track_id": 34,
+      "members": [
+        {
+          "track_id": 48,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 97.041,
+          "last_t": 97.041,
+          "box": [
+            1290.7,
+            368.9,
+            1450.1,
+            430.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 49,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 97.041,
+          "last_t": 97.041,
+          "box": [
+            1262.2,
+            342.3,
+            1380.2,
+            377.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 34,
+        "tile": "南风",
+        "misses": 2,
+        "track_state": "confirmed",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 4,
+        "settled": false,
+        "collision": false,
+        "first_t": 92.83,
+        "last_t": 95.236,
+        "box": [
+          1579.4,
+          383.4,
+          1695.5,
+          473.3
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1290.7,
+          368.9,
+          1450.1,
+          430.1
+        ],
+        [
+          1262.2,
+          342.3,
+          1380.2,
+          377.1
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1G24_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 98.236,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        67,
+        74
+      ],
+      "from_track_id": 51,
+      "members": [
+        {
+          "track_id": 67,
+          "tile": "南风",
+          "misses": 1,
+          "track_state": "collision",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": true,
+          "first_t": 96.431,
+          "last_t": 97.334,
+          "box": [
+            1298.4,
+            346.1,
+            1453.7,
+            473.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 74,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.236,
+          "last_t": 98.236,
+          "box": [
+            1265.5,
+            348.8,
+            1377.8,
+            383.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 51,
+        "tile": "南风",
+        "misses": 3,
+        "track_state": "confirmed",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 4,
+        "settled": false,
+        "collision": false,
+        "first_t": 93.123,
+        "last_t": 95.227,
+        "box": [
+          1579.4,
+          383.4,
+          1695.5,
+          473.3
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1298.4,
+          346.1,
+          1453.7,
+          473.0
+        ],
+        [
+          1265.5,
+          348.8,
+          1377.8,
+          383.1
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1G24_r1.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_misses>0",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 98.241,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        57,
+        58
+      ],
+      "from_track_id": 38,
+      "members": [
+        {
+          "track_id": 57,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.241,
+          "last_t": 98.241,
+          "box": [
+            1265.5,
+            348.8,
+            1377.8,
+            383.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 58,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.241,
+          "last_t": 98.241,
+          "box": [
+            1328.4,
+            395.6,
+            1455.2,
+            437.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 38,
+        "tile": "南风",
+        "misses": 3,
+        "track_state": "confirmed",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 3,
+        "settled": false,
+        "collision": false,
+        "first_t": 93.129,
+        "last_t": 95.234,
+        "box": [
+          1579.4,
+          383.4,
+          1695.5,
+          473.3
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1265.5,
+          348.8,
+          1377.8,
+          383.1
+        ],
+        [
+          1328.4,
+          395.6,
+          1455.2,
+          437.8
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r1.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 98.548,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        57,
+        60
+      ],
+      "from_track_id": 38,
+      "members": [
+        {
+          "track_id": 57,
+          "tile": "南风",
+          "misses": 0,
+          "track_state": "confirmed",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": false,
+          "first_t": 97.042,
+          "last_t": 98.548,
+          "box": [
+            1265.0,
+            348.8,
+            1379.1,
+            382.8
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 60,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.548,
+          "last_t": 98.548,
+          "box": [
+            1298.8,
+            373.2,
+            1456.0,
+            437.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 38,
+        "tile": "南风",
+        "misses": 4,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "hits": 3,
+        "settled": false,
+        "collision": false,
+        "first_t": 93.432,
+        "last_t": 94.938,
+        "box": [
+          1578.4,
+          386.9,
+          1695.5,
+          473.1
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1265.0,
+          348.8,
+          1379.1,
+          382.8
+        ],
+        [
+          1298.8,
+          373.2,
+          1456.0,
+          437.2
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "from_occluded",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 98.587,
+      "id": 2,
+      "player": "下家",
+      "action": "ming_gang",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 4,
+      "track_ids": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "from_track_id": 39,
+      "members": [
+        {
+          "track_id": 53,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 98.587,
+          "last_t": 98.587,
+          "box": [
+            1268.9,
+            348.8,
+            1383.0,
+            380.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 54,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 98.587,
+          "last_t": 98.587,
+          "box": [
+            1337.7,
+            371.9,
+            1395.9,
+            400.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 55,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 98.587,
+          "last_t": 98.587,
+          "box": [
+            1325.2,
+            396.5,
+            1459.6,
+            438.5
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 56,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 98.587,
+          "last_t": 98.587,
+          "box": [
+            1319.6,
+            413.8,
+            1460.7,
+            479.6
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 39,
+        "tile": "",
+        "misses": 3,
+        "track_state": "unknown",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 2,
+        "settled": false,
+        "collision": false,
+        "first_t": 93.773,
+        "last_t": 95.277,
+        "box": [
+          1581.1,
+          378.7,
+          1669.5,
+          435.5
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "下家",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1268.9,
+          348.8,
+          1383.0,
+          380.6
+        ],
+        [
+          1337.7,
+          371.9,
+          1395.9,
+          400.2
+        ],
+        [
+          1325.2,
+          396.5,
+          1459.6,
+          438.5
+        ],
+        [
+          1319.6,
+          413.8,
+          1460.7,
+          479.6
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r3.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 99.447,
+      "id": 2,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        42,
+        51
+      ],
+      "from_track_id": 31,
+      "members": [
+        {
+          "track_id": 42,
+          "tile": "",
+          "misses": 0,
+          "track_state": "pending_association",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 3,
+          "settled": false,
+          "collision": true,
+          "first_t": 96.44,
+          "last_t": 99.447,
+          "box": [
+            1264.7,
+            348.5,
+            1382.0,
+            383.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 51,
+          "tile": "南风",
+          "misses": 0,
+          "track_state": "collision",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": true,
+          "first_t": 98.546,
+          "last_t": 99.447,
+          "box": [
+            1321.1,
+            392.7,
+            1456.8,
+            474.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 31,
+        "tile": "南风",
+        "misses": 4,
+        "track_state": "occluded",
+        "state": "occluded",
+        "occluded": true,
+        "tentative": false,
+        "hits": 4,
+        "settled": false,
+        "collision": false,
+        "first_t": 92.832,
+        "last_t": 95.538,
+        "box": [
+          1621.9,
+          331.1,
+          1748.0,
+          446.8
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1264.7,
+          348.5,
+          1382.0,
+          383.9
+        ],
+        [
+          1321.1,
+          392.7,
+          1456.8,
+          474.7
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "from_occluded",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 99.753,
+      "id": 2,
+      "player": "我",
+      "action": "peng",
+      "tile": "9筒",
+      "tiles": [
+        "9筒",
+        "9筒",
+        "9筒"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        29,
+        34,
+        35
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 29,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": false,
+          "first_t": 96.007,
+          "last_t": 99.753,
+          "box": [
+            762.0,
+            661.8,
+            889.2,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 34,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 99.753,
+          "last_t": 99.753,
+          "box": [
+            640.7,
+            661.2,
+            774.1,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 35,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 99.753,
+          "last_t": 99.753,
+          "box": [
+            876.0,
+            661.4,
+            1004.3,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          762.0,
+          661.8,
+          889.2,
+          685.9
+        ],
+        [
+          640.7,
+          661.2,
+          774.1,
+          685.9
+        ],
+        [
+          876.0,
+          661.4,
+          1004.3,
+          685.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 100.392,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "9筒",
+      "tiles": [
+        "9筒",
+        "9筒",
+        "9筒"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        23,
+        60,
+        61
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 23,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 4,
+          "settled": false,
+          "collision": false,
+          "first_t": 88.958,
+          "last_t": 100.392,
+          "box": [
+            761.0,
+            661.9,
+            889.9,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 60,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 100.392,
+          "last_t": 100.392,
+          "box": [
+            875.8,
+            661.6,
+            1003.9,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 61,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 100.392,
+          "last_t": 100.392,
+          "box": [
+            640.9,
+            660.9,
+            774.4,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          761.0,
+          661.9,
+          889.9,
+          685.9
+        ],
+        [
+          875.8,
+          661.6,
+          1003.9,
+          685.9
+        ],
+        [
+          640.9,
+          660.9,
+          774.4,
+          685.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 101.262,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "9筒",
+      "tiles": [
+        "9筒",
+        "9筒",
+        "9筒"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        66,
+        68,
+        69
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 66,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 101.262,
+          "last_t": 101.262,
+          "box": [
+            876.7,
+            661.4,
+            1002.6,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 68,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 101.262,
+          "last_t": 101.262,
+          "box": [
+            761.5,
+            661.5,
+            889.3,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 69,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 101.262,
+          "last_t": 101.262,
+          "box": [
+            640.6,
+            660.3,
+            773.8,
+            685.9
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          876.7,
+          661.4,
+          1002.6,
+          685.9
+        ],
+        [
+          761.5,
+          661.5,
+          889.3,
+          685.9
+        ],
+        [
+          640.6,
+          660.3,
+          773.8,
+          685.9
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V0_r2.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 102.756,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "2万",
+      "tiles": [
+        "2万",
+        "2万",
+        "2万"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 2,
+      "track_ids": [
+        61,
+        62
+      ],
+      "from_track_id": 50,
+      "members": [
+        {
+          "track_id": 61,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 102.756,
+          "last_t": 102.756,
+          "box": [
+            1105.4,
+            601.8,
+            1233.6,
+            686.0
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 62,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 102.756,
+          "last_t": 102.756,
+          "box": [
+            1031.6,
+            598.5,
+            1143.3,
+            683.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": {
+        "track_id": 50,
+        "tile": "",
+        "misses": 2,
+        "track_state": "unknown",
+        "state": "active",
+        "occluded": false,
+        "tentative": false,
+        "hits": 3,
+        "settled": false,
+        "collision": false,
+        "first_t": 98.546,
+        "last_t": 100.35,
+        "box": [
+          687.4,
+          312.1,
+          792.8,
+          389.9
+        ],
+        "settled_box": null,
+        "box_vs_settled_px": null,
+        "meld_zone": "",
+        "in_gone": false
+      },
+      "boxes": [
+        [
+          1105.4,
+          601.8,
+          1233.6,
+          686.0
+        ],
+        [
+          1031.6,
+          598.5,
+          1143.3,
+          683.1
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r2.json"
+      ],
+      "flags": [
+        "from_misses>0",
+        "member_tentative",
+        "peng_gang_lt3_track_ids"
+      ]
+    },
+    {
+      "t": 104.583,
+      "id": 3,
+      "player": "下家",
+      "action": "peng",
+      "tile": "南风",
+      "tiles": [
+        "南风",
+        "南风",
+        "南风"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        38,
+        39,
+        40
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 38,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 104.583,
+          "last_t": 104.583,
+          "box": [
+            1294.1,
+            373.1,
+            1418.3,
+            410.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 39,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 104.583,
+          "last_t": 104.583,
+          "box": [
+            1325.8,
+            398.5,
+            1455.7,
+            438.7
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        },
+        {
+          "track_id": 40,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 104.583,
+          "last_t": 104.583,
+          "box": [
+            1263.1,
+            347.8,
+            1384.7,
+            383.4
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "下家",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          1294.1,
+          373.1,
+          1418.3,
+          410.7
+        ],
+        [
+          1325.8,
+          398.5,
+          1455.7,
+          438.7
+        ],
+        [
+          1263.1,
+          347.8,
+          1384.7,
+          383.4
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r3.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 105.453,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "2万",
+      "tiles": [
+        "2万",
+        "2万",
+        "2万"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        85,
+        94,
+        104
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 85,
+          "tile": "2万",
+          "misses": 0,
+          "track_state": "confirmed",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 3,
+          "settled": false,
+          "collision": false,
+          "first_t": 102.748,
+          "last_t": 105.453,
+          "box": [
+            1125.4,
+            601.6,
+            1247.1,
+            669.3
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 94,
+          "tile": "2万",
+          "misses": 1,
+          "track_state": "confirmed",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 2,
+          "settled": false,
+          "collision": false,
+          "first_t": 103.95,
+          "last_t": 104.551,
+          "box": [
+            895.6,
+            605.9,
+            1057.6,
+            726.4
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 104,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": true,
+          "first_t": 105.453,
+          "last_t": 105.453,
+          "box": [
+            1025.9,
+            598.5,
+            1137.9,
+            647.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          1125.4,
+          601.6,
+          1247.1,
+          669.3
+        ],
+        [
+          895.6,
+          605.9,
+          1057.6,
+          726.4
+        ],
+        [
+          1025.9,
+          598.5,
+          1137.9,
+          647.2
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1_r1.json"
+      ],
+      "flags": [
+        "member_misses>0",
+        "member_tentative"
+      ]
+    },
+    {
+      "t": 106.053,
+      "id": 3,
+      "player": "我",
+      "action": "peng",
+      "tile": "红中",
+      "tiles": [
+        "红中",
+        "红中",
+        "红中"
+      ],
+      "source": "meld_zone",
+      "uncertain": false,
+      "n_track_ids": 3,
+      "track_ids": [
+        105,
+        121,
+        122
+      ],
+      "from_track_id": null,
+      "members": [
+        {
+          "track_id": 105,
+          "tile": "红中",
+          "misses": 0,
+          "track_state": "confirmed",
+          "state": "active",
+          "occluded": false,
+          "tentative": false,
+          "hits": 3,
+          "settled": false,
+          "collision": false,
+          "first_t": 103.647,
+          "last_t": 106.053,
+          "box": [
+            1026.4,
+            597.5,
+            1150.0,
+            679.2
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 121,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 106.053,
+          "last_t": 106.053,
+          "box": [
+            874.2,
+            639.6,
+            1006.2,
+            692.1
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        },
+        {
+          "track_id": 122,
+          "tile": "",
+          "misses": 0,
+          "track_state": "unknown",
+          "state": "tentative",
+          "occluded": false,
+          "tentative": true,
+          "hits": 1,
+          "settled": false,
+          "collision": false,
+          "first_t": 106.053,
+          "last_t": 106.053,
+          "box": [
+            981.3,
+            639.3,
+            1108.9,
+            689.4
+          ],
+          "settled_box": null,
+          "box_vs_settled_px": null,
+          "meld_zone": "我",
+          "in_gone": false
+        }
+      ],
+      "from_track": null,
+      "boxes": [
+        [
+          1026.4,
+          597.5,
+          1150.0,
+          679.2
+        ],
+        [
+          874.2,
+          639.6,
+          1006.2,
+          692.1
+        ],
+        [
+          981.3,
+          639.3,
+          1108.9,
+          689.4
+        ]
+      ],
+      "src_runs": [
+        "rt5_S88_V1G24_r1.json"
+      ],
+      "flags": [
+        "member_tentative"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1170 @@
+{
+  "per_round": [
+    {
+      "tag": "S55_V0_r1",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "0",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 31,
+      "fps": 1.24,
+      "fast_ratio": 0.129,
+      "skip_hand_share": 0.25,
+      "lag_mean": 0.932,
+      "lag_p50": 0.902,
+      "lag_p90": 1.207,
+      "ana_ms_mean": 642.1,
+      "ana_ms_fast_mean": 653.9,
+      "ana_ms_full_mean": 640.4,
+      "cls_rows_mean": 4.88,
+      "unowned_full_P": 0.6087,
+      "unowned_full_R": 0.4545,
+      "unowned_full_top1": 0.6667,
+      "hand_P": 0.8874,
+      "hand_R": 0.9707,
+      "churn": [
+        12,
+        4,
+        0
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S55_V1_r1",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 40,
+      "fps": 1.6,
+      "fast_ratio": 0.075,
+      "skip_hand_share": 0.415,
+      "lag_mean": 0.737,
+      "lag_p50": 0.602,
+      "lag_p90": 1.203,
+      "ana_ms_mean": 525.6,
+      "ana_ms_fast_mean": 201.4,
+      "ana_ms_full_mean": 551.1,
+      "cls_rows_mean": 4.78,
+      "unowned_full_P": 0.8142,
+      "unowned_full_R": 0.5644,
+      "unowned_full_top1": 0.8762,
+      "hand_P": 0.8203,
+      "hand_R": 0.9666,
+      "churn": [
+        12,
+        7,
+        0
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S55_V1G24_r1",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": "2.4",
+      "n_snaps": 41,
+      "fps": 1.64,
+      "fast_ratio": 0.073,
+      "skip_hand_share": 0.405,
+      "lag_mean": 0.689,
+      "lag_p50": 0.602,
+      "lag_p90": 0.903,
+      "ana_ms_mean": 507.9,
+      "ana_ms_fast_mean": 188.8,
+      "ana_ms_full_mean": 532.4,
+      "cls_rows_mean": 5,
+      "unowned_full_P": 0.7711,
+      "unowned_full_R": 0.5424,
+      "unowned_full_top1": 0.9014,
+      "hand_P": 0.797,
+      "hand_R": 0.9812,
+      "churn": [
+        14,
+        2,
+        0
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S88_V0_r1",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "0",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 21,
+      "fps": 1.167,
+      "fast_ratio": 0.143,
+      "skip_hand_share": 0.409,
+      "lag_mean": 1.26,
+      "lag_p50": 0.903,
+      "lag_p90": 1.504,
+      "ana_ms_mean": 795.8,
+      "ana_ms_fast_mean": 719.2,
+      "ana_ms_full_mean": 807.8,
+      "cls_rows_mean": 12.95,
+      "unowned_full_P": 0.7302,
+      "unowned_full_R": 0.451,
+      "unowned_full_top1": 0.902,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        21,
+        10,
+        12
+      ],
+      "n_meld_dumps": 2
+    },
+    {
+      "tag": "S88_V1_r1",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 25,
+      "fps": 1.389,
+      "fast_ratio": 0.16,
+      "skip_hand_share": 0.615,
+      "lag_mean": 0.914,
+      "lag_p50": 0.902,
+      "lag_p90": 1.503,
+      "ana_ms_mean": 603.8,
+      "ana_ms_fast_mean": 282.2,
+      "ana_ms_full_mean": 662.3,
+      "cls_rows_mean": 12.73,
+      "unowned_full_P": 0.8382,
+      "unowned_full_R": 0.4914,
+      "unowned_full_top1": 0.9344,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        24,
+        5,
+        5
+      ],
+      "n_meld_dumps": 3
+    },
+    {
+      "tag": "S88_V1G24_r1",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": "2.4",
+      "n_snaps": 26,
+      "fps": 1.444,
+      "fast_ratio": 0.192,
+      "skip_hand_share": 0.667,
+      "lag_mean": 0.995,
+      "lag_p50": 0.902,
+      "lag_p90": 1.804,
+      "ana_ms_mean": 648.1,
+      "ana_ms_fast_mean": 288.4,
+      "ana_ms_full_mean": 729.9,
+      "cls_rows_mean": 13.37,
+      "unowned_full_P": 0.7595,
+      "unowned_full_R": 0.5172,
+      "unowned_full_top1": 0.9231,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        22,
+        8,
+        14
+      ],
+      "n_meld_dumps": 3
+    },
+    {
+      "tag": "S55_V0_r2",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "0",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 39,
+      "fps": 1.56,
+      "fast_ratio": 0.103,
+      "skip_hand_share": 0.225,
+      "lag_mean": 0.74,
+      "lag_p50": 0.602,
+      "lag_p90": 1.203,
+      "ana_ms_mean": 542.7,
+      "ana_ms_fast_mean": 524.9,
+      "ana_ms_full_mean": 544.6,
+      "cls_rows_mean": 5.1,
+      "unowned_full_P": 0.73,
+      "unowned_full_R": 0.4932,
+      "unowned_full_top1": 0.7849,
+      "hand_P": 0.8116,
+      "hand_R": 0.9853,
+      "churn": [
+        12,
+        7,
+        0
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S55_V1_r2",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 43,
+      "fps": 1.72,
+      "fast_ratio": 0.116,
+      "skip_hand_share": 0.442,
+      "lag_mean": 0.685,
+      "lag_p50": 0.602,
+      "lag_p90": 1.202,
+      "ana_ms_mean": 500.4,
+      "ana_ms_fast_mean": 198.6,
+      "ana_ms_full_mean": 540.1,
+      "cls_rows_mean": 4.88,
+      "unowned_full_P": 0.72,
+      "unowned_full_R": 0.5521,
+      "unowned_full_top1": 0.8911,
+      "hand_P": 0.8276,
+      "hand_R": 0.9783,
+      "churn": [
+        15,
+        4,
+        3
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S55_V1G24_r2",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": "2.4",
+      "n_snaps": 39,
+      "fps": 1.56,
+      "fast_ratio": 0.051,
+      "skip_hand_share": 0.425,
+      "lag_mean": 0.74,
+      "lag_p50": 0.602,
+      "lag_p90": 1.202,
+      "ana_ms_mean": 566.3,
+      "ana_ms_fast_mean": 194.6,
+      "ana_ms_full_mean": 585.8,
+      "cls_rows_mean": 5.1,
+      "unowned_full_P": 0.7523,
+      "unowned_full_R": 0.6165,
+      "unowned_full_top1": 0.8454,
+      "hand_P": 0.8381,
+      "hand_R": 0.9582,
+      "churn": [
+        9,
+        3,
+        0
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S88_V0_r2",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "0",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 25,
+      "fps": 1.389,
+      "fast_ratio": 0.16,
+      "skip_hand_share": 0.423,
+      "lag_mean": 1.047,
+      "lag_p50": 0.902,
+      "lag_p90": 2.104,
+      "ana_ms_mean": 681.0,
+      "ana_ms_fast_mean": 515.0,
+      "ana_ms_full_mean": 720.5,
+      "cls_rows_mean": 12.31,
+      "unowned_full_P": 0.7937,
+      "unowned_full_R": 0.5051,
+      "unowned_full_top1": 0.8772,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        21,
+        11,
+        2
+      ],
+      "n_meld_dumps": 3
+    },
+    {
+      "tag": "S88_V1_r2",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 22,
+      "fps": 1.222,
+      "fast_ratio": 0.227,
+      "skip_hand_share": 0.652,
+      "lag_mean": 1.176,
+      "lag_p50": 0.903,
+      "lag_p90": 2.105,
+      "ana_ms_mean": 708.5,
+      "ana_ms_fast_mean": 270.8,
+      "ana_ms_full_mean": 830.0,
+      "cls_rows_mean": 12.48,
+      "unowned_full_P": 0.8448,
+      "unowned_full_R": 0.5698,
+      "unowned_full_top1": 1.0,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        22,
+        10,
+        6
+      ],
+      "n_meld_dumps": 3
+    },
+    {
+      "tag": "S88_V1G24_r2",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": "2.4",
+      "n_snaps": 23,
+      "fps": 1.278,
+      "fast_ratio": 0.217,
+      "skip_hand_share": 0.625,
+      "lag_mean": 1.165,
+      "lag_p50": 0.903,
+      "lag_p90": 1.807,
+      "ana_ms_mean": 741.4,
+      "ana_ms_fast_mean": 323.3,
+      "ana_ms_full_mean": 851.4,
+      "cls_rows_mean": 12.42,
+      "unowned_full_P": 0.913,
+      "unowned_full_R": 0.6176,
+      "unowned_full_top1": 1.0,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        27,
+        12,
+        0
+      ],
+      "n_meld_dumps": 2
+    },
+    {
+      "tag": "S55_V0_r3",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "0",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 6,
+      "fps": 0.24,
+      "fast_ratio": 0.667,
+      "skip_hand_share": 0.0,
+      "lag_mean": 5.201,
+      "lag_p50": 3.308,
+      "lag_p90": 12.162,
+      "ana_ms_mean": 2450.6,
+      "ana_ms_fast_mean": 3118.9,
+      "ana_ms_full_mean": 1114.0,
+      "cls_rows_mean": 7,
+      "unowned_full_P": 0.7188,
+      "unowned_full_R": 0.5349,
+      "unowned_full_top1": 0.7931,
+      "hand_P": 0.7077,
+      "hand_R": 0.8846,
+      "churn": [
+        1,
+        1,
+        0
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S55_V1_r3",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 19,
+      "fps": 0.76,
+      "fast_ratio": 0.368,
+      "skip_hand_share": 0.45,
+      "lag_mean": 1.53,
+      "lag_p50": 1.204,
+      "lag_p90": 3.496,
+      "ana_ms_mean": 1014.1,
+      "ana_ms_fast_mean": 554.2,
+      "ana_ms_full_mean": 1320.7,
+      "cls_rows_mean": 6.3,
+      "unowned_full_P": 0.6833,
+      "unowned_full_R": 0.5125,
+      "unowned_full_top1": 0.9111,
+      "hand_P": 0.8392,
+      "hand_R": 0.9027,
+      "churn": [
+        7,
+        3,
+        4
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S55_V1G24_r3",
+      "t0": 55.0,
+      "dur": 25.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": "2.4",
+      "n_snaps": 16,
+      "fps": 0.64,
+      "fast_ratio": 0.312,
+      "skip_hand_share": 0.471,
+      "lag_mean": 1.309,
+      "lag_p50": 1.203,
+      "lag_p90": 2.11,
+      "ana_ms_mean": 859.4,
+      "ana_ms_fast_mean": 862.7,
+      "ana_ms_full_mean": 857.7,
+      "cls_rows_mean": 6.29,
+      "unowned_full_P": 0.4844,
+      "unowned_full_R": 0.3647,
+      "unowned_full_top1": 0.5962,
+      "hand_P": 0.8789,
+      "hand_R": 0.9176,
+      "churn": [
+        6,
+        1,
+        4
+      ],
+      "n_meld_dumps": 1
+    },
+    {
+      "tag": "S88_V0_r3",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "0",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 15,
+      "fps": 0.833,
+      "fast_ratio": 0.4,
+      "skip_hand_share": 0.188,
+      "lag_mean": 1.952,
+      "lag_p50": 1.204,
+      "lag_p90": 5.454,
+      "ana_ms_mean": 1040.9,
+      "ana_ms_fast_mean": 935.0,
+      "ana_ms_full_mean": 1104.4,
+      "cls_rows_mean": 18,
+      "unowned_full_P": 0.6042,
+      "unowned_full_R": 0.4085,
+      "unowned_full_top1": 0.8529,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        24,
+        6,
+        15
+      ],
+      "n_meld_dumps": 3
+    },
+    {
+      "tag": "S88_V1_r3",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": null,
+      "n_snaps": 8,
+      "fps": 0.444,
+      "fast_ratio": 0.5,
+      "skip_hand_share": 0.667,
+      "lag_mean": 5.075,
+      "lag_p50": 4.229,
+      "lag_p90": 12.803,
+      "ana_ms_mean": 1943.6,
+      "ana_ms_fast_mean": 901.6,
+      "ana_ms_full_mean": 3246.0,
+      "cls_rows_mean": 17.78,
+      "unowned_full_P": 0.3125,
+      "unowned_full_R": 0.1923,
+      "unowned_full_top1": 0.5,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        10,
+        2,
+        8
+      ],
+      "n_meld_dumps": 3
+    },
+    {
+      "tag": "S88_V1G24_r3",
+      "t0": 88.0,
+      "dur": 18.0,
+      "status": "running",
+      "env_pace_v2": "1",
+      "env_hfr": null,
+      "env_hrg": "2.4",
+      "n_snaps": 28,
+      "fps": 1.556,
+      "fast_ratio": 0.107,
+      "skip_hand_share": 0.643,
+      "lag_mean": 0.956,
+      "lag_p50": 0.602,
+      "lag_p90": 1.203,
+      "ana_ms_mean": 601.7,
+      "ana_ms_fast_mean": 299.3,
+      "ana_ms_full_mean": 638.0,
+      "cls_rows_mean": 10.68,
+      "unowned_full_P": 0.8,
+      "unowned_full_R": 0.6207,
+      "unowned_full_top1": 0.96,
+      "hand_P": 1.0,
+      "hand_R": 1.0,
+      "churn": [
+        21,
+        13,
+        11
+      ],
+      "n_meld_dumps": 1
+    }
+  ],
+  "aggregate": {
+    "S55_V0": {
+      "fps": {
+        "mean": 1.0133,
+        "std": 0.5622,
+        "rounds": [
+          1.24,
+          1.56,
+          0.24
+        ]
+      },
+      "lag_mean": {
+        "mean": 2.291,
+        "std": 2.0592,
+        "rounds": [
+          0.932,
+          0.74,
+          5.201
+        ]
+      },
+      "lag_p90": {
+        "mean": 4.8573,
+        "std": 5.1652,
+        "rounds": [
+          1.207,
+          1.203,
+          12.162
+        ]
+      },
+      "ana_ms_mean": {
+        "mean": 1211.8,
+        "std": 876.9033,
+        "rounds": [
+          642.1,
+          542.7,
+          2450.6
+        ]
+      },
+      "fast_ratio": {
+        "mean": 0.2997,
+        "std": 0.26,
+        "rounds": [
+          0.129,
+          0.103,
+          0.667
+        ]
+      },
+      "skip_hand_share": {
+        "mean": 0.1583,
+        "std": 0.1124,
+        "rounds": [
+          0.25,
+          0.225,
+          0.0
+        ]
+      },
+      "hand_P": {
+        "mean": 0.8022,
+        "std": 0.0737,
+        "rounds": [
+          0.8874,
+          0.8116,
+          0.7077
+        ]
+      },
+      "hand_R": {
+        "mean": 0.9469,
+        "std": 0.0444,
+        "rounds": [
+          0.9707,
+          0.9853,
+          0.8846
+        ]
+      },
+      "unowned_full_P": {
+        "mean": 0.6858,
+        "std": 0.0547,
+        "rounds": [
+          0.6087,
+          0.73,
+          0.7188
+        ]
+      },
+      "unowned_full_R": {
+        "mean": 0.4942,
+        "std": 0.0328,
+        "rounds": [
+          0.4545,
+          0.4932,
+          0.5349
+        ]
+      },
+      "unowned_full_top1": {
+        "mean": 0.7482,
+        "std": 0.0577,
+        "rounds": [
+          0.6667,
+          0.7849,
+          0.7931
+        ]
+      }
+    },
+    "S55_V1": {
+      "fps": {
+        "mean": 1.36,
+        "std": 0.4271,
+        "rounds": [
+          1.6,
+          1.72,
+          0.76
+        ]
+      },
+      "lag_mean": {
+        "mean": 0.984,
+        "std": 0.3867,
+        "rounds": [
+          0.737,
+          0.685,
+          1.53
+        ]
+      },
+      "lag_p90": {
+        "mean": 1.967,
+        "std": 1.0812,
+        "rounds": [
+          1.203,
+          1.202,
+          3.496
+        ]
+      },
+      "ana_ms_mean": {
+        "mean": 680.0333,
+        "std": 236.4447,
+        "rounds": [
+          525.6,
+          500.4,
+          1014.1
+        ]
+      },
+      "fast_ratio": {
+        "mean": 0.1863,
+        "std": 0.1295,
+        "rounds": [
+          0.075,
+          0.116,
+          0.368
+        ]
+      },
+      "skip_hand_share": {
+        "mean": 0.4357,
+        "std": 0.015,
+        "rounds": [
+          0.415,
+          0.442,
+          0.45
+        ]
+      },
+      "hand_P": {
+        "mean": 0.829,
+        "std": 0.0078,
+        "rounds": [
+          0.8203,
+          0.8276,
+          0.8392
+        ]
+      },
+      "hand_R": {
+        "mean": 0.9492,
+        "std": 0.0332,
+        "rounds": [
+          0.9666,
+          0.9783,
+          0.9027
+        ]
+      },
+      "unowned_full_P": {
+        "mean": 0.7392,
+        "std": 0.0551,
+        "rounds": [
+          0.8142,
+          0.72,
+          0.6833
+        ]
+      },
+      "unowned_full_R": {
+        "mean": 0.543,
+        "std": 0.0221,
+        "rounds": [
+          0.5644,
+          0.5521,
+          0.5125
+        ]
+      },
+      "unowned_full_top1": {
+        "mean": 0.8928,
+        "std": 0.0143,
+        "rounds": [
+          0.8762,
+          0.8911,
+          0.9111
+        ]
+      }
+    },
+    "S55_V1G24": {
+      "fps": {
+        "mean": 1.28,
+        "std": 0.4537,
+        "rounds": [
+          1.64,
+          1.56,
+          0.64
+        ]
+      },
+      "lag_mean": {
+        "mean": 0.9127,
+        "std": 0.281,
+        "rounds": [
+          0.689,
+          0.74,
+          1.309
+        ]
+      },
+      "lag_p90": {
+        "mean": 1.405,
+        "std": 0.5132,
+        "rounds": [
+          0.903,
+          1.202,
+          2.11
+        ]
+      },
+      "ana_ms_mean": {
+        "mean": 644.5333,
+        "std": 153.7929,
+        "rounds": [
+          507.9,
+          566.3,
+          859.4
+        ]
+      },
+      "fast_ratio": {
+        "mean": 0.1453,
+        "std": 0.1182,
+        "rounds": [
+          0.073,
+          0.051,
+          0.312
+        ]
+      },
+      "skip_hand_share": {
+        "mean": 0.4337,
+        "std": 0.0276,
+        "rounds": [
+          0.405,
+          0.425,
+          0.471
+        ]
+      },
+      "hand_P": {
+        "mean": 0.838,
+        "std": 0.0334,
+        "rounds": [
+          0.797,
+          0.8381,
+          0.8789
+        ]
+      },
+      "hand_R": {
+        "mean": 0.9523,
+        "std": 0.0263,
+        "rounds": [
+          0.9812,
+          0.9582,
+          0.9176
+        ]
+      },
+      "unowned_full_P": {
+        "mean": 0.6693,
+        "std": 0.1309,
+        "rounds": [
+          0.7711,
+          0.7523,
+          0.4844
+        ]
+      },
+      "unowned_full_R": {
+        "mean": 0.5079,
+        "std": 0.1057,
+        "rounds": [
+          0.5424,
+          0.6165,
+          0.3647
+        ]
+      },
+      "unowned_full_top1": {
+        "mean": 0.781,
+        "std": 0.1327,
+        "rounds": [
+          0.9014,
+          0.8454,
+          0.5962
+        ]
+      }
+    },
+    "S88_V0": {
+      "fps": {
+        "mean": 1.1297,
+        "std": 0.2285,
+        "rounds": [
+          1.167,
+          1.389,
+          0.833
+        ]
+      },
+      "lag_mean": {
+        "mean": 1.4197,
+        "std": 0.3863,
+        "rounds": [
+          1.26,
+          1.047,
+          1.952
+        ]
+      },
+      "lag_p90": {
+        "mean": 3.0207,
+        "std": 1.738,
+        "rounds": [
+          1.504,
+          2.104,
+          5.454
+        ]
+      },
+      "ana_ms_mean": {
+        "mean": 839.2333,
+        "std": 150.1041,
+        "rounds": [
+          795.8,
+          681.0,
+          1040.9
+        ]
+      },
+      "fast_ratio": {
+        "mean": 0.2343,
+        "std": 0.1173,
+        "rounds": [
+          0.143,
+          0.16,
+          0.4
+        ]
+      },
+      "skip_hand_share": {
+        "mean": 0.34,
+        "std": 0.1076,
+        "rounds": [
+          0.409,
+          0.423,
+          0.188
+        ]
+      },
+      "hand_P": {
+        "mean": 1.0,
+        "std": 0.0,
+        "rounds": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hand_R": {
+        "mean": 1.0,
+        "std": 0.0,
+        "rounds": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "unowned_full_P": {
+        "mean": 0.7094,
+        "std": 0.0788,
+        "rounds": [
+          0.7302,
+          0.7937,
+          0.6042
+        ]
+      },
+      "unowned_full_R": {
+        "mean": 0.4549,
+        "std": 0.0395,
+        "rounds": [
+          0.451,
+          0.5051,
+          0.4085
+        ]
+      },
+      "unowned_full_top1": {
+        "mean": 0.8774,
+        "std": 0.02,
+        "rounds": [
+          0.902,
+          0.8772,
+          0.8529
+        ]
+      }
+    },
+    "S88_V1": {
+      "fps": {
+        "mean": 1.0183,
+        "std": 0.4118,
+        "rounds": [
+          1.389,
+          1.222,
+          0.444
+        ]
+      },
+      "lag_mean": {
+        "mean": 2.3883,
+        "std": 1.9028,
+        "rounds": [
+          0.914,
+          1.176,
+          5.075
+        ]
+      },
+      "lag_p90": {
+        "mean": 5.4703,
+        "std": 5.1908,
+        "rounds": [
+          1.503,
+          2.105,
+          12.803
+        ]
+      },
+      "ana_ms_mean": {
+        "mean": 1085.3,
+        "std": 608.4131,
+        "rounds": [
+          603.8,
+          708.5,
+          1943.6
+        ]
+      },
+      "fast_ratio": {
+        "mean": 0.2957,
+        "std": 0.1471,
+        "rounds": [
+          0.16,
+          0.227,
+          0.5
+        ]
+      },
+      "skip_hand_share": {
+        "mean": 0.6447,
+        "std": 0.0219,
+        "rounds": [
+          0.615,
+          0.652,
+          0.667
+        ]
+      },
+      "hand_P": {
+        "mean": 1.0,
+        "std": 0.0,
+        "rounds": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hand_R": {
+        "mean": 1.0,
+        "std": 0.0,
+        "rounds": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "unowned_full_P": {
+        "mean": 0.6652,
+        "std": 0.2494,
+        "rounds": [
+          0.8382,
+          0.8448,
+          0.3125
+        ]
+      },
+      "unowned_full_R": {
+        "mean": 0.4178,
+        "std": 0.1627,
+        "rounds": [
+          0.4914,
+          0.5698,
+          0.1923
+        ]
+      },
+      "unowned_full_top1": {
+        "mean": 0.8115,
+        "std": 0.2219,
+        "rounds": [
+          0.9344,
+          1.0,
+          0.5
+        ]
+      }
+    },
+    "S88_V1G24": {
+      "fps": {
+        "mean": 1.426,
+        "std": 0.1142,
+        "rounds": [
+          1.444,
+          1.278,
+          1.556
+        ]
+      },
+      "lag_mean": {
+        "mean": 1.0387,
+        "std": 0.0907,
+        "rounds": [
+          0.995,
+          1.165,
+          0.956
+        ]
+      },
+      "lag_p90": {
+        "mean": 1.6047,
+        "std": 0.284,
+        "rounds": [
+          1.804,
+          1.807,
+          1.203
+        ]
+      },
+      "ana_ms_mean": {
+        "mean": 663.7333,
+        "std": 58.0937,
+        "rounds": [
+          648.1,
+          741.4,
+          601.7
+        ]
+      },
+      "fast_ratio": {
+        "mean": 0.172,
+        "std": 0.0471,
+        "rounds": [
+          0.192,
+          0.217,
+          0.107
+        ]
+      },
+      "skip_hand_share": {
+        "mean": 0.645,
+        "std": 0.0172,
+        "rounds": [
+          0.667,
+          0.625,
+          0.643
+        ]
+      },
+      "hand_P": {
+        "mean": 1.0,
+        "std": 0.0,
+        "rounds": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hand_R": {
+        "mean": 1.0,
+        "std": 0.0,
+        "rounds": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "unowned_full_P": {
+        "mean": 0.8242,
+        "std": 0.065,
+        "rounds": [
+          0.7595,
+          0.913,
+          0.8
+        ]
+      },
+      "unowned_full_R": {
+        "mean": 0.5852,
+        "std": 0.0481,
+        "rounds": [
+          0.5172,
+          0.6176,
+          0.6207
+        ]
+      },
+      "unowned_full_top1": {
+        "mean": 0.961,
+        "std": 0.0314,
+        "rounds": [
+          0.9231,
+          1.0,
+          0.96
+        ]
+      }
+    }
+  }
+}

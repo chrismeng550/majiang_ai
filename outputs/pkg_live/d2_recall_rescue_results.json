@@ -1,0 +1,2301 @@
+{
+  "attribution": {
+    "dense": {
+      "gt_frames": 39,
+      "gt_total": 327,
+      "hit_in_view": 291,
+      "recall_view": 0.8899,
+      "miss_by_gate": {
+        "r_rescuable": 15,
+        "z) 位置有轨迹但牌名与真值不符（错名，非漏召回）": 13,
+        "n_named_elsewhere": 8
+      },
+      "miss_counts": {
+        "r_rescuable": 15,
+        "z_wrong_name": 13,
+        "n_named_elsewhere": 8
+      },
+      "rescuable_by_inner_gate": {
+        "f_dedup": 11,
+        "i_view": 4
+      },
+      "blocked_tp_by_gate": {
+        "f_dedup": 28,
+        "g_copies": 1,
+        "i_view": 4
+      },
+      "blocked_fp_kinds": {
+        "wrong_tile_at_pos": 83,
+        "ghost_no_gt": 299
+      },
+      "miss_detail": [
+        {
+          "t": 64.15,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 43,
+          "hits": 4,
+          "share": 1.0
+        },
+        {
+          "t": 66.91,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 43,
+          "hits": 14,
+          "share": 1.0
+        },
+        {
+          "t": 67.41,
+          "tile": "发财",
+          "gate": "z_wrong_name",
+          "track_id": 51,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 67.41,
+          "tile": "发财",
+          "gate": "z_wrong_name",
+          "track_id": 51,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 68.0,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 39,
+          "hits": 22,
+          "share": 1.0
+        },
+        {
+          "t": 68.58,
+          "tile": "西风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 33,
+          "hits": 35,
+          "share": 1.0
+        },
+        {
+          "t": 69.27,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 41,
+          "hits": 7,
+          "share": 0.521,
+          "state": "active",
+          "wrong_label": "2条"
+        },
+        {
+          "t": 69.27,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 41,
+          "hits": 7,
+          "share": 0.521,
+          "state": "active",
+          "wrong_label": "2条"
+        },
+        {
+          "t": 69.27,
+          "tile": "西风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 33,
+          "hits": 37,
+          "share": 1.0
+        },
+        {
+          "t": 69.77,
+          "tile": "西风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 33,
+          "hits": 37,
+          "share": 1.0
+        },
+        {
+          "t": 70.3,
+          "tile": "西风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 33,
+          "hits": 37,
+          "share": 1.0
+        },
+        {
+          "t": 70.84,
+          "tile": "9万",
+          "gate": "z_wrong_name",
+          "track_id": 39,
+          "hits": 27,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "北风"
+        },
+        {
+          "t": 70.84,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 27,
+          "hits": 29,
+          "share": 1.0
+        },
+        {
+          "t": 70.84,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 27,
+          "hits": 29,
+          "share": 1.0
+        },
+        {
+          "t": 72.16,
+          "tile": "9万",
+          "gate": "z_wrong_name",
+          "track_id": 62,
+          "hits": 4,
+          "share": 0.6736,
+          "state": "active",
+          "wrong_label": "8万"
+        },
+        {
+          "t": 74.33,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 2,
+          "hits": 77,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "北风"
+        },
+        {
+          "t": 79.0,
+          "tile": "8条",
+          "gate": "z_wrong_name",
+          "track_id": 2,
+          "hits": 92,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "9万"
+        },
+        {
+          "t": 79.1,
+          "tile": "8条",
+          "gate": "z_wrong_name",
+          "track_id": 2,
+          "hits": 92,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "9万"
+        },
+        {
+          "t": 79.13,
+          "tile": "8条",
+          "gate": "z_wrong_name",
+          "track_id": 2,
+          "hits": 92,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "9万"
+        },
+        {
+          "t": 82.36,
+          "tile": "白板",
+          "gate": "z_wrong_name",
+          "track_id": 97,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 83.46,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 99,
+          "hits": 4,
+          "share": 0.8317
+        },
+        {
+          "t": 87.25,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 2,
+          "hits": 113,
+          "share": 0.714,
+          "state": "active",
+          "wrong_label": "8条"
+        },
+        {
+          "t": 92.0,
+          "tile": "发财",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 68,
+          "hits": 46,
+          "share": 1.0
+        },
+        {
+          "t": 95.0,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 147,
+          "hits": 8,
+          "share": 0.7236
+        },
+        {
+          "t": 98.0,
+          "tile": "3筒",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 2,
+          "hits": 139,
+          "share": 1.0
+        },
+        {
+          "t": 98.5,
+          "tile": "2万",
+          "gate": "z_wrong_name",
+          "track_id": 176,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 98.5,
+          "tile": "9万",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 158,
+          "hits": 4,
+          "share": 1.0
+        },
+        {
+          "t": 98.5,
+          "tile": "3筒",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 2,
+          "hits": 139,
+          "share": 1.0
+        }
+      ]
+    },
+    "sparse": {
+      "gt_frames": 39,
+      "gt_total": 327,
+      "hit_in_view": 240,
+      "recall_view": 0.7339,
+      "miss_by_gate": {
+        "z) 位置有轨迹但牌名与真值不符（错名，非漏召回）": 44,
+        "n_named_elsewhere": 32,
+        "r_rescuable": 9,
+        "a) 无轨迹（检测漏了/没匹配上）": 1,
+        "a2) 有检测行但未建/未匹配成轨迹": 1
+      },
+      "miss_counts": {
+        "r_rescuable": 9,
+        "a_none": 1,
+        "z_wrong_name": 44,
+        "a_row_only": 1,
+        "n_named_elsewhere": 32
+      },
+      "rescuable_by_inner_gate": {
+        "i_view": 4,
+        "f_dedup": 5
+      },
+      "blocked_tp_by_gate": {
+        "i_view": 4,
+        "f_dedup": 16
+      },
+      "blocked_fp_kinds": {
+        "ghost_no_gt": 271,
+        "wrong_tile_at_pos": 54
+      },
+      "miss_detail": [
+        {
+          "t": 64.15,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 27,
+          "hits": 4,
+          "share": 0.9593
+        },
+        {
+          "t": 65.26,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 27,
+          "hits": 4,
+          "share": 0.9593
+        },
+        {
+          "t": 67.41,
+          "tile": "发财",
+          "gate": "z_wrong_name",
+          "track_id": 20,
+          "hits": 12,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "西风"
+        },
+        {
+          "t": 68.0,
+          "tile": "发财",
+          "gate": "z_wrong_name",
+          "track_id": 30,
+          "hits": 4,
+          "share": 0.3557,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 68.58,
+          "tile": "西风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 20,
+          "hits": 14,
+          "share": 1.0
+        },
+        {
+          "t": 69.27,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 30,
+          "hits": 6,
+          "share": 0.4899,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 69.77,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 30,
+          "hits": 6,
+          "share": 0.4899,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 70.3,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 30,
+          "hits": 7,
+          "share": 0.3956,
+          "state": "active",
+          "wrong_label": "发财"
+        },
+        {
+          "t": 70.84,
+          "tile": "9万",
+          "gate": "z_wrong_name",
+          "track_id": 2,
+          "hits": 25,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "北风"
+        },
+        {
+          "t": 70.84,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 30,
+          "hits": 7,
+          "share": 0.3956,
+          "state": "active",
+          "wrong_label": "发财"
+        },
+        {
+          "t": 72.16,
+          "tile": "9万",
+          "gate": "z_wrong_name",
+          "track_id": 11,
+          "hits": 16,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "北风"
+        },
+        {
+          "t": 74.33,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 36,
+          "hits": 4,
+          "share": 0.7492,
+          "state": "active",
+          "wrong_label": "北风"
+        },
+        {
+          "t": 74.96,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 46,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 75.46,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 46,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 76.0,
+          "tile": "白板",
+          "gate": "z_wrong_name",
+          "track_id": 40,
+          "hits": 4,
+          "share": 0.7447,
+          "state": "active",
+          "wrong_label": "西风"
+        },
+        {
+          "t": 76.0,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 27,
+          "hits": 4,
+          "share": 0.9593,
+          "state": "occluded",
+          "wrong_label": "8条"
+        },
+        {
+          "t": 76.0,
+          "tile": "西风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 20,
+          "hits": 18,
+          "share": 1.0
+        },
+        {
+          "t": 76.0,
+          "tile": "白板",
+          "gate": "z_wrong_name",
+          "track_id": 40,
+          "hits": 4,
+          "share": 0.7447,
+          "state": "active",
+          "wrong_label": "西风"
+        },
+        {
+          "t": 76.19,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 27,
+          "hits": 4,
+          "share": 0.9593,
+          "state": "occluded",
+          "wrong_label": "8条"
+        },
+        {
+          "t": 76.19,
+          "tile": "西风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 20,
+          "hits": 18,
+          "share": 1.0
+        },
+        {
+          "t": 76.19,
+          "tile": "白板",
+          "gate": "z_wrong_name",
+          "track_id": 40,
+          "hits": 4,
+          "share": 0.7447,
+          "state": "active",
+          "wrong_label": "西风"
+        },
+        {
+          "t": 79.0,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 52,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 79.1,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 52,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 79.13,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 52,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 79.61,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 21,
+          "hits": 10,
+          "share": 1.0,
+          "state": "occluded",
+          "wrong_label": "发财"
+        },
+        {
+          "t": 80.57,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 58,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 81.55,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 21,
+          "hits": 10,
+          "share": 1.0,
+          "state": "occluded",
+          "wrong_label": "发财"
+        },
+        {
+          "t": 82.36,
+          "tile": "发财",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 21,
+          "hits": 10,
+          "share": 1.0
+        },
+        {
+          "t": 82.36,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 60,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 82.36,
+          "tile": "白板",
+          "gate": "z_wrong_name",
+          "track_id": 61,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 82.9,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 60,
+          "hits": 2,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 82.9,
+          "tile": "9筒",
+          "gate": "z_wrong_name",
+          "track_id": 20,
+          "hits": 26,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "西风"
+        },
+        {
+          "t": 83.46,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 60,
+          "hits": 2,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 83.46,
+          "tile": "9筒",
+          "gate": "z_wrong_name",
+          "track_id": 20,
+          "hits": 26,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "西风"
+        },
+        {
+          "t": 86.08,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 38,
+          "hits": 5,
+          "share": 0.5399,
+          "state": "active",
+          "wrong_label": "北风"
+        },
+        {
+          "t": 86.08,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 38,
+          "hits": 5,
+          "share": 0.5399,
+          "state": "active",
+          "wrong_label": "北风"
+        },
+        {
+          "t": 87.25,
+          "tile": "9筒",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 30,
+          "hits": 22,
+          "share": 1.0
+        },
+        {
+          "t": 89.22,
+          "tile": "发财",
+          "gate": "z_wrong_name",
+          "track_id": 73,
+          "hits": 2,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 90.0,
+          "tile": "南风",
+          "gate": "z_wrong_name",
+          "track_id": 78,
+          "hits": 2,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 90.54,
+          "tile": "南风",
+          "gate": "z_wrong_name",
+          "track_id": 78,
+          "hits": 2,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 92.0,
+          "tile": "2条",
+          "gate": "z_wrong_name",
+          "track_id": 9,
+          "hits": 41,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "白板"
+        },
+        {
+          "t": 95.0,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 94,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 95.0,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 45,
+          "hits": 10,
+          "share": 1.0
+        },
+        {
+          "t": 96.0,
+          "tile": "1条",
+          "gate": "z_wrong_name",
+          "track_id": 63,
+          "hits": 13,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "发财"
+        },
+        {
+          "t": 96.0,
+          "tile": "北风",
+          "gate": "r_rescuable",
+          "inner": "f_dedup",
+          "track_id": 45,
+          "hits": 10,
+          "share": 1.0
+        },
+        {
+          "t": 98.0,
+          "tile": "3筒",
+          "gate": "z_wrong_name",
+          "track_id": 21,
+          "hits": 18,
+          "share": 1.0,
+          "state": "occluded",
+          "wrong_label": "8条"
+        },
+        {
+          "t": 98.0,
+          "tile": "3筒",
+          "gate": "z_wrong_name",
+          "track_id": 109,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 98.0,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 110,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 98.5,
+          "tile": "发财",
+          "gate": "z_wrong_name",
+          "track_id": 114,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 98.5,
+          "tile": "2万",
+          "gate": "z_wrong_name",
+          "track_id": 109,
+          "hits": 2,
+          "share": 0.6697,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 98.5,
+          "tile": "3筒",
+          "gate": "z_wrong_name",
+          "track_id": 113,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 98.5,
+          "tile": "3筒",
+          "gate": "z_wrong_name",
+          "track_id": 109,
+          "hits": 2,
+          "share": 0.6697,
+          "state": "active",
+          "wrong_label": ""
+        },
+        {
+          "t": 98.5,
+          "tile": "红中",
+          "gate": "z_wrong_name",
+          "track_id": 80,
+          "hits": 10,
+          "share": 0.7712,
+          "state": "active",
+          "wrong_label": "北风"
+        }
+      ]
+    },
+    "holdout": {
+      "gt_frames": 7,
+      "gt_total": 86,
+      "hit_in_view": 71,
+      "recall_view": 0.8256,
+      "miss_by_gate": {
+        "r_rescuable": 5,
+        "z) 位置有轨迹但牌名与真值不符（错名，非漏召回）": 4,
+        "n_named_elsewhere": 4,
+        "a) 无轨迹（检测漏了/没匹配上）": 2
+      },
+      "miss_counts": {
+        "z_wrong_name": 4,
+        "r_rescuable": 5,
+        "a_none": 2,
+        "n_named_elsewhere": 4
+      },
+      "rescuable_by_inner_gate": {
+        "i_view": 5
+      },
+      "blocked_tp_by_gate": {
+        "i_view": 3,
+        "f_dedup": 1
+      },
+      "blocked_fp_kinds": {
+        "wrong_tile_at_pos": 3,
+        "ghost_no_gt": 54
+      },
+      "miss_detail": [
+        {
+          "t": 300.0,
+          "tile": "发财",
+          "gate": "z_wrong_name",
+          "track_id": 62,
+          "hits": 4,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "东风"
+        },
+        {
+          "t": 300.0,
+          "tile": "东风",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 62,
+          "hits": 4,
+          "share": 1.0
+        },
+        {
+          "t": 300.0,
+          "tile": "3万",
+          "gate": "z_wrong_name",
+          "track_id": 74,
+          "hits": 1,
+          "share": 1.0,
+          "state": "tentative",
+          "wrong_label": ""
+        },
+        {
+          "t": 300.0,
+          "tile": "1筒",
+          "gate": "z_wrong_name",
+          "track_id": 1,
+          "hits": 22,
+          "share": 1.0,
+          "state": "active",
+          "wrong_label": "9条"
+        },
+        {
+          "t": 300.1,
+          "tile": "东风",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 62,
+          "hits": 4,
+          "share": 1.0
+        },
+        {
+          "t": 304.0,
+          "tile": "东风",
+          "gate": "z_wrong_name",
+          "track_id": 61,
+          "hits": 5,
+          "share": 0.5892,
+          "state": "active",
+          "wrong_label": "西风"
+        },
+        {
+          "t": 304.0,
+          "tile": "东风",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 34,
+          "hits": 10,
+          "share": 0.4756
+        },
+        {
+          "t": 304.0,
+          "tile": "9条",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 1,
+          "hits": 22,
+          "share": 1.0
+        },
+        {
+          "t": 311.95,
+          "tile": "8万",
+          "gate": "r_rescuable",
+          "inner": "i_view",
+          "track_id": 99,
+          "hits": 8,
+          "share": 1.0
+        }
+      ]
+    }
+  },
+  "grid": {
+    "baseline": {
+      "dense": {
+        "P": 0.8645,
+        "R": 0.8196,
+        "Top1": 0.964,
+        "removed": 70,
+        "renamed": 33,
+        "order_inv": 34,
+        "churn_total": 137,
+        "correct": 268,
+        "pred_rows": 310,
+        "gt_rows": 327
+      },
+      "sparse": {
+        "P": 0.7717,
+        "R": 0.6514,
+        "Top1": 0.895,
+        "removed": 39,
+        "renamed": 22,
+        "order_inv": 12,
+        "churn_total": 73,
+        "correct": 213,
+        "pred_rows": 276,
+        "gt_rows": 327
+      }
+    },
+    "combos": 24,
+    "rows": [
+      {
+        "cfg": {
+          "gates": "f",
+          "allow_gates": [
+            "f_dedup"
+          ],
+          "min_hits": 1,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8452,
+              "R": 0.8349,
+              "Top1": 0.9545,
+              "removed": 64,
+              "renamed": 35,
+              "order_inv": 117,
+              "churn_total": 216,
+              "correct": 273,
+              "pred_rows": 323,
+              "gt_rows": 327
+            },
+            "dP": -0.0193,
+            "dR": 0.0153,
+            "dChurn": 79
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7297,
+              "R": 0.6606,
+              "Top1": 0.878,
+              "removed": 34,
+              "renamed": 29,
+              "order_inv": 74,
+              "churn_total": 137,
+              "correct": 216,
+              "pred_rows": 296,
+              "gt_rows": 327
+            },
+            "dP": -0.042,
+            "dR": 0.0092,
+            "dChurn": 64
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f",
+          "allow_gates": [
+            "f_dedup"
+          ],
+          "min_hits": 2,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8452,
+              "R": 0.8349,
+              "Top1": 0.9545,
+              "removed": 64,
+              "renamed": 35,
+              "order_inv": 117,
+              "churn_total": 216,
+              "correct": 273,
+              "pred_rows": 323,
+              "gt_rows": 327
+            },
+            "dP": -0.0193,
+            "dR": 0.0153,
+            "dChurn": 79
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7297,
+              "R": 0.6606,
+              "Top1": 0.878,
+              "removed": 34,
+              "renamed": 29,
+              "order_inv": 74,
+              "churn_total": 137,
+              "correct": 216,
+              "pred_rows": 296,
+              "gt_rows": 327
+            },
+            "dP": -0.042,
+            "dR": 0.0092,
+            "dChurn": 64
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f",
+          "allow_gates": [
+            "f_dedup"
+          ],
+          "min_hits": 3,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8452,
+              "R": 0.8349,
+              "Top1": 0.9545,
+              "removed": 64,
+              "renamed": 35,
+              "order_inv": 117,
+              "churn_total": 216,
+              "correct": 273,
+              "pred_rows": 323,
+              "gt_rows": 327
+            },
+            "dP": -0.0193,
+            "dR": 0.0153,
+            "dChurn": 79
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7297,
+              "R": 0.6606,
+              "Top1": 0.878,
+              "removed": 34,
+              "renamed": 29,
+              "order_inv": 74,
+              "churn_total": 137,
+              "correct": 216,
+              "pred_rows": 296,
+              "gt_rows": 327
+            },
+            "dP": -0.042,
+            "dR": 0.0092,
+            "dChurn": 64
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 1,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 3,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i+g",
+          "allow_gates": [
+            "f_dedup",
+            "i_view",
+            "g_copies"
+          ],
+          "min_hits": 1,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i+g",
+          "allow_gates": [
+            "f_dedup",
+            "i_view",
+            "g_copies"
+          ],
+          "min_hits": 2,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i+g",
+          "allow_gates": [
+            "f_dedup",
+            "i_view",
+            "g_copies"
+          ],
+          "min_hits": 3,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 1,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 3,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7068,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 31,
+              "renamed": 32,
+              "order_inv": 106,
+              "churn_total": 169,
+              "correct": 217,
+              "pred_rows": 307,
+              "gt_rows": 327
+            },
+            "dP": -0.0649,
+            "dR": 0.0122,
+            "dChurn": 96
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.4,
+          "min_conf": 0.3,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8107,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 60,
+              "renamed": 42,
+              "order_inv": 176,
+              "churn_total": 278,
+              "correct": 274,
+              "pred_rows": 338,
+              "gt_rows": 327
+            },
+            "dP": -0.0538,
+            "dR": 0.0183,
+            "dChurn": 141
+          },
+          "sparse": {
+            "got": {
+              "P": 0.6636,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 30,
+              "renamed": 33,
+              "order_inv": 132,
+              "churn_total": 195,
+              "correct": 217,
+              "pred_rows": 327,
+              "gt_rows": 327
+            },
+            "dP": -0.1081,
+            "dR": 0.0122,
+            "dChurn": 122
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.4,
+          "min_conf": 0.7,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8654,
+              "R": 0.8257,
+              "Top1": 0.9643,
+              "removed": 66,
+              "renamed": 35,
+              "order_inv": 124,
+              "churn_total": 225,
+              "correct": 270,
+              "pred_rows": 312,
+              "gt_rows": 327
+            },
+            "dP": 0.0009,
+            "dR": 0.0061,
+            "dChurn": 88
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7439,
+              "R": 0.6575,
+              "Top1": 0.8848,
+              "removed": 35,
+              "renamed": 27,
+              "order_inv": 60,
+              "churn_total": 122,
+              "correct": 215,
+              "pred_rows": 289,
+              "gt_rows": 327
+            },
+            "dP": -0.0278,
+            "dR": 0.0061,
+            "dChurn": 49
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.8,
+          "min_conf": 0.3,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8204,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 63,
+              "renamed": 40,
+              "order_inv": 158,
+              "churn_total": 261,
+              "correct": 274,
+              "pred_rows": 334,
+              "gt_rows": 327
+            },
+            "dP": -0.0441,
+            "dR": 0.0183,
+            "dChurn": 124
+          },
+          "sparse": {
+            "got": {
+              "P": 0.6636,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 30,
+              "renamed": 33,
+              "order_inv": 132,
+              "churn_total": 195,
+              "correct": 217,
+              "pred_rows": 327,
+              "gt_rows": 327
+            },
+            "dP": -0.1081,
+            "dR": 0.0122,
+            "dChurn": 122
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.8,
+          "min_conf": 0.7,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8654,
+              "R": 0.8257,
+              "Top1": 0.9643,
+              "removed": 67,
+              "renamed": 34,
+              "order_inv": 111,
+              "churn_total": 212,
+              "correct": 270,
+              "pred_rows": 312,
+              "gt_rows": 327
+            },
+            "dP": 0.0009,
+            "dR": 0.0061,
+            "dChurn": 75
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7439,
+              "R": 0.6575,
+              "Top1": 0.8848,
+              "removed": 35,
+              "renamed": 27,
+              "order_inv": 60,
+              "churn_total": 122,
+              "correct": 215,
+              "pred_rows": 289,
+              "gt_rows": 327
+            },
+            "dP": -0.0278,
+            "dR": 0.0061,
+            "dChurn": 49
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.4,
+          "min_conf": 0.3,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8107,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 60,
+              "renamed": 42,
+              "order_inv": 176,
+              "churn_total": 278,
+              "correct": 274,
+              "pred_rows": 338,
+              "gt_rows": 327
+            },
+            "dP": -0.0538,
+            "dR": 0.0183,
+            "dChurn": 141
+          },
+          "sparse": {
+            "got": {
+              "P": 0.6636,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 30,
+              "renamed": 33,
+              "order_inv": 132,
+              "churn_total": 195,
+              "correct": 217,
+              "pred_rows": 327,
+              "gt_rows": 327
+            },
+            "dP": -0.1081,
+            "dR": 0.0122,
+            "dChurn": 122
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.4,
+          "min_conf": 0.7,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8654,
+              "R": 0.8257,
+              "Top1": 0.9643,
+              "removed": 66,
+              "renamed": 35,
+              "order_inv": 124,
+              "churn_total": 225,
+              "correct": 270,
+              "pred_rows": 312,
+              "gt_rows": 327
+            },
+            "dP": 0.0009,
+            "dR": 0.0061,
+            "dChurn": 88
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7439,
+              "R": 0.6575,
+              "Top1": 0.8848,
+              "removed": 35,
+              "renamed": 27,
+              "order_inv": 60,
+              "churn_total": 122,
+              "correct": 215,
+              "pred_rows": 289,
+              "gt_rows": 327
+            },
+            "dP": -0.0278,
+            "dR": 0.0061,
+            "dChurn": 49
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.8,
+          "min_conf": 0.3,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8204,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 63,
+              "renamed": 40,
+              "order_inv": 158,
+              "churn_total": 261,
+              "correct": 274,
+              "pred_rows": 334,
+              "gt_rows": 327
+            },
+            "dP": -0.0441,
+            "dR": 0.0183,
+            "dChurn": 124
+          },
+          "sparse": {
+            "got": {
+              "P": 0.6636,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 30,
+              "renamed": 33,
+              "order_inv": 132,
+              "churn_total": 195,
+              "correct": 217,
+              "pred_rows": 327,
+              "gt_rows": 327
+            },
+            "dP": -0.1081,
+            "dR": 0.0122,
+            "dChurn": 122
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.8,
+          "min_conf": 0.7,
+          "max_misses": 8
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8654,
+              "R": 0.8257,
+              "Top1": 0.9643,
+              "removed": 67,
+              "renamed": 34,
+              "order_inv": 111,
+              "churn_total": 212,
+              "correct": 270,
+              "pred_rows": 312,
+              "gt_rows": 327
+            },
+            "dP": 0.0009,
+            "dR": 0.0061,
+            "dChurn": 75
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7439,
+              "R": 0.6575,
+              "Top1": 0.8848,
+              "removed": 35,
+              "renamed": 27,
+              "order_inv": 60,
+              "churn_total": 122,
+              "correct": 215,
+              "pred_rows": 289,
+              "gt_rows": 327
+            },
+            "dP": -0.0278,
+            "dR": 0.0061,
+            "dChurn": 49
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 3
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8478,
+              "R": 0.8349,
+              "Top1": 0.9545,
+              "removed": 61,
+              "renamed": 39,
+              "order_inv": 144,
+              "churn_total": 244,
+              "correct": 273,
+              "pred_rows": 322,
+              "gt_rows": 327
+            },
+            "dP": -0.0167,
+            "dR": 0.0153,
+            "dChurn": 107
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7535,
+              "R": 0.6636,
+              "Top1": 0.8857,
+              "removed": 37,
+              "renamed": 26,
+              "order_inv": 44,
+              "churn_total": 107,
+              "correct": 217,
+              "pred_rows": 288,
+              "gt_rows": 327
+            },
+            "dP": -0.0182,
+            "dR": 0.0122,
+            "dChurn": 34
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "f+i",
+          "allow_gates": [
+            "f_dedup",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 99
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.6919,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 56,
+              "renamed": 48,
+              "order_inv": 190,
+              "churn_total": 294,
+              "correct": 274,
+              "pred_rows": 396,
+              "gt_rows": 327
+            },
+            "dP": -0.1726,
+            "dR": 0.0183,
+            "dChurn": 157
+          },
+          "sparse": {
+            "got": {
+              "P": 0.6677,
+              "R": 0.6636,
+              "Top1": 0.8715,
+              "removed": 30,
+              "renamed": 32,
+              "order_inv": 114,
+              "churn_total": 176,
+              "correct": 217,
+              "pred_rows": 325,
+              "gt_rows": 327
+            },
+            "dP": -0.104,
+            "dR": 0.0122,
+            "dChurn": 103
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 99,
+          "max_age_s": 3.0
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8228,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 333,
+              "gt_rows": 327
+            },
+            "dP": -0.0417,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7535,
+              "R": 0.6636,
+              "Top1": 0.8857,
+              "removed": 37,
+              "renamed": 26,
+              "order_inv": 44,
+              "churn_total": 107,
+              "correct": 217,
+              "pred_rows": 288,
+              "gt_rows": 327
+            },
+            "dP": -0.0182,
+            "dR": 0.0122,
+            "dChurn": 34
+          }
+        }
+      },
+      {
+        "cfg": {
+          "gates": "all",
+          "allow_gates": [
+            "b_unconfirmed",
+            "c_pending",
+            "f_dedup",
+            "g_copies",
+            "i_view"
+          ],
+          "min_hits": 2,
+          "min_share": 0.6,
+          "min_conf": 0.5,
+          "max_misses": 8,
+          "max_age_s": 6.0
+        },
+        "caches": {
+          "dense": {
+            "got": {
+              "P": 0.8278,
+              "R": 0.8379,
+              "Top1": 0.9514,
+              "removed": 58,
+              "renamed": 42,
+              "order_inv": 170,
+              "churn_total": 270,
+              "correct": 274,
+              "pred_rows": 331,
+              "gt_rows": 327
+            },
+            "dP": -0.0367,
+            "dR": 0.0183,
+            "dChurn": 133
+          },
+          "sparse": {
+            "got": {
+              "P": 0.7209,
+              "R": 0.6636,
+              "Top1": 0.875,
+              "removed": 33,
+              "renamed": 31,
+              "order_inv": 94,
+              "churn_total": 158,
+              "correct": 217,
+              "pred_rows": 301,
+              "gt_rows": 327
+            },
+            "dP": -0.0508,
+            "dR": 0.0122,
+            "dChurn": 85
+          }
+        }
+      }
+    ]
+  },
+  "grid_pass": {
+    "feasible_count": 0,
+    "best_by_score": {
+      "cfg": {
+        "gates": "f+i",
+        "allow_gates": [
+          "f_dedup",
+          "i_view"
+        ],
+        "min_hits": 2,
+        "min_share": 0.4,
+        "min_conf": 0.7,
+        "max_misses": 8
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8654,
+            "R": 0.8257,
+            "Top1": 0.9643,
+            "removed": 66,
+            "renamed": 35,
+            "order_inv": 124,
+            "churn_total": 225,
+            "correct": 270,
+            "pred_rows": 312,
+            "gt_rows": 327
+          },
+          "dP": 0.0009,
+          "dR": 0.0061,
+          "dChurn": 88
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7439,
+            "R": 0.6575,
+            "Top1": 0.8848,
+            "removed": 35,
+            "renamed": 27,
+            "order_inv": 60,
+            "churn_total": 122,
+            "correct": 215,
+            "pred_rows": 289,
+            "gt_rows": 327
+          },
+          "dP": -0.0278,
+          "dR": 0.0061,
+          "dChurn": 49
+        }
+      }
+    },
+    "target": "sparse R>=0.72 & P>=0.74, dense R 不降 & P 降幅<1pp"
+  },
+  "holdout_final": {
+    "cfg": {
+      "gates": "f+i",
+      "allow_gates": [
+        "f_dedup",
+        "i_view"
+      ],
+      "min_hits": 2,
+      "min_share": 0.4,
+      "min_conf": 0.7,
+      "max_misses": 8
+    },
+    "baseline": {
+      "P": 0.9231,
+      "R": 0.8372,
+      "Top1": 1.0,
+      "removed": 33,
+      "renamed": 11,
+      "order_inv": 2,
+      "churn_total": 46,
+      "correct": 72,
+      "pred_rows": 78,
+      "gt_rows": 86
+    },
+    "got": {
+      "P": 0.9114,
+      "R": 0.8372,
+      "Top1": 1.0,
+      "removed": 31,
+      "renamed": 12,
+      "order_inv": 37,
+      "churn_total": 80,
+      "correct": 72,
+      "pred_rows": 79,
+      "gt_rows": 86
+    },
+    "baseline_check_ok": true,
+    "dP": -0.0117,
+    "dR": 0.0,
+    "dChurn": 34
+  }
+}

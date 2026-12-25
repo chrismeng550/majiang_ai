@@ -1,0 +1,641 @@
+{
+  "dense": {
+    "baseline": {
+      "P": 0.8645,
+      "R": 0.8196,
+      "top1": 0.964,
+      "churn": [
+        70,
+        33,
+        34
+      ],
+      "n_melds": 2,
+      "n_suspect_melds": 2,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 60.7,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 2,
+          "from_track_id": 17,
+          "suspect": true
+        },
+        {
+          "t": 79.0,
+          "id": 2,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 83,
+          "suspect": true
+        }
+      ]
+    },
+    "recent_m0": {
+      "P": 0.8733,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        80,
+        32,
+        25
+      ],
+      "n_melds": 1,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.0,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 84,
+          "suspect": true
+        }
+      ]
+    },
+    "recent_m1": {
+      "P": 0.8733,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        80,
+        32,
+        25
+      ],
+      "n_melds": 1,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.0,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 84,
+          "suspect": true
+        }
+      ]
+    },
+    "recent_m0_prevnoclu": {
+      "P": 0.8733,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        80,
+        32,
+        25
+      ],
+      "n_melds": 1,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.0,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 84,
+          "suspect": true
+        }
+      ]
+    },
+    "recent_m0_prev_m10": {
+      "P": 0.8733,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        80,
+        32,
+        25
+      ],
+      "n_melds": 1,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.0,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 84,
+          "suspect": true
+        }
+      ]
+    },
+    "recent_m0_prev_m5": {
+      "P": 0.8729,
+      "R": 0.7768,
+      "top1": 0.9621,
+      "churn": [
+        79,
+        31,
+        25
+      ],
+      "n_melds": 1,
+      "n_suspect_melds": 0,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.0,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m0_prev_nogone": {
+      "P": 0.8733,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        80,
+        32,
+        25
+      ],
+      "n_melds": 1,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.0,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 84,
+          "suspect": true
+        }
+      ]
+    },
+    "recent_m1_prev_m10": {
+      "P": 0.8733,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        80,
+        32,
+        25
+      ],
+      "n_melds": 1,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.0,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 84,
+          "suspect": true
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "baseline": {
+      "P": 0.7717,
+      "R": 0.6514,
+      "top1": 0.895,
+      "churn": [
+        39,
+        22,
+        12
+      ],
+      "n_melds": 3,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.6,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 40,
+          "suspect": true
+        },
+        {
+          "t": 96.7,
+          "id": 2,
+          "action": "ming_gang",
+          "tile": "南风",
+          "n_tids": 4,
+          "from_track_id": null,
+          "suspect": false
+        },
+        {
+          "t": 99.4,
+          "id": 3,
+          "action": "peng",
+          "tile": "南风",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m0": {
+      "P": 0.7717,
+      "R": 0.6514,
+      "top1": 0.895,
+      "churn": [
+        39,
+        22,
+        12
+      ],
+      "n_melds": 3,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.6,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 40,
+          "suspect": true
+        },
+        {
+          "t": 96.7,
+          "id": 2,
+          "action": "ming_gang",
+          "tile": "南风",
+          "n_tids": 4,
+          "from_track_id": null,
+          "suspect": false
+        },
+        {
+          "t": 99.4,
+          "id": 3,
+          "action": "peng",
+          "tile": "南风",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m1": {
+      "P": 0.7717,
+      "R": 0.6514,
+      "top1": 0.895,
+      "churn": [
+        39,
+        22,
+        12
+      ],
+      "n_melds": 3,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.6,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 40,
+          "suspect": true
+        },
+        {
+          "t": 96.7,
+          "id": 2,
+          "action": "ming_gang",
+          "tile": "南风",
+          "n_tids": 4,
+          "from_track_id": null,
+          "suspect": false
+        },
+        {
+          "t": 99.4,
+          "id": 3,
+          "action": "peng",
+          "tile": "南风",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m0_prevnoclu": {
+      "P": 0.7717,
+      "R": 0.6514,
+      "top1": 0.895,
+      "churn": [
+        39,
+        22,
+        12
+      ],
+      "n_melds": 3,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.6,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 40,
+          "suspect": true
+        },
+        {
+          "t": 96.7,
+          "id": 2,
+          "action": "ming_gang",
+          "tile": "南风",
+          "n_tids": 4,
+          "from_track_id": null,
+          "suspect": false
+        },
+        {
+          "t": 99.4,
+          "id": 3,
+          "action": "peng",
+          "tile": "南风",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m0_prev_m10": {
+      "P": 0.7717,
+      "R": 0.6514,
+      "top1": 0.895,
+      "churn": [
+        39,
+        22,
+        12
+      ],
+      "n_melds": 3,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.6,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 40,
+          "suspect": true
+        },
+        {
+          "t": 96.7,
+          "id": 2,
+          "action": "ming_gang",
+          "tile": "南风",
+          "n_tids": 4,
+          "from_track_id": null,
+          "suspect": false
+        },
+        {
+          "t": 99.4,
+          "id": 3,
+          "action": "peng",
+          "tile": "南风",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m0_prev_m5": {
+      "P": 0.7717,
+      "R": 0.6514,
+      "top1": 0.895,
+      "churn": [
+        39,
+        22,
+        12
+      ],
+      "n_melds": 3,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.6,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 40,
+          "suspect": true
+        },
+        {
+          "t": 96.7,
+          "id": 2,
+          "action": "ming_gang",
+          "tile": "南风",
+          "n_tids": 4,
+          "from_track_id": null,
+          "suspect": false
+        },
+        {
+          "t": 99.4,
+          "id": 3,
+          "action": "peng",
+          "tile": "南风",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m0_prev_nogone": {
+      "P": 0.7717,
+      "R": 0.6514,
+      "top1": 0.895,
+      "churn": [
+        39,
+        22,
+        12
+      ],
+      "n_melds": 3,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.6,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 40,
+          "suspect": true
+        },
+        {
+          "t": 96.7,
+          "id": 2,
+          "action": "ming_gang",
+          "tile": "南风",
+          "n_tids": 4,
+          "from_track_id": null,
+          "suspect": false
+        },
+        {
+          "t": 99.4,
+          "id": 3,
+          "action": "peng",
+          "tile": "南风",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m1_prev_m10": {
+      "P": 0.7717,
+      "R": 0.6514,
+      "top1": 0.895,
+      "churn": [
+        39,
+        22,
+        12
+      ],
+      "n_melds": 3,
+      "n_suspect_melds": 1,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 79.6,
+          "id": 1,
+          "action": "peng",
+          "tile": "白板",
+          "n_tids": 3,
+          "from_track_id": 40,
+          "suspect": true
+        },
+        {
+          "t": 96.7,
+          "id": 2,
+          "action": "ming_gang",
+          "tile": "南风",
+          "n_tids": 4,
+          "from_track_id": null,
+          "suspect": false
+        },
+        {
+          "t": 99.4,
+          "id": 3,
+          "action": "peng",
+          "tile": "南风",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    }
+  },
+  "holdout_final_verify": {
+    "baseline": {
+      "P": 0.9231,
+      "R": 0.8372,
+      "top1": 1.0,
+      "churn": [
+        33,
+        11,
+        2
+      ],
+      "n_melds": 1,
+      "n_suspect_melds": 0,
+      "n_meld_reappear": 0,
+      "melds": [
+        {
+          "t": 294.4,
+          "id": 1,
+          "action": "chi",
+          "tile": "6万",
+          "n_tids": 3,
+          "from_track_id": null,
+          "suspect": false
+        }
+      ]
+    },
+    "recent_m0": {
+      "P": 0.9231,
+      "R": 0.8372,
+      "top1": 1.0,
+      "churn": [
+        33,
+        11,
+        2
+      ],
+      "n_melds": 0,
+      "n_suspect_melds": 0,
+      "n_meld_reappear": 0,
+      "melds": []
+    },
+    "recent_m0_prev_m5": {
+      "P": 0.9231,
+      "R": 0.8372,
+      "top1": 1.0,
+      "churn": [
+        33,
+        11,
+        2
+      ],
+      "n_melds": 0,
+      "n_suspect_melds": 0,
+      "n_meld_reappear": 0,
+      "melds": []
+    }
+  },
+  "side_effect_isolation_dense": {
+    "note": "挡掉 t=60.7「下家 peng 白板」后单独/组合补回 prev.claimed(17) 与 chosen.meld_id(36,38)",
+    "none": {
+      "P": 0.8733,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        80,
+        32,
+        25
+      ]
+    },
+    "claim": {
+      "P": 0.8615,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        77,
+        34,
+        25
+      ]
+    },
+    "meld": {
+      "P": 0.8733,
+      "R": 0.7798,
+      "top1": 0.9623,
+      "churn": [
+        79,
+        30,
+        23
+      ]
+    },
+    "both": {
+      "P": 0.8645,
+      "R": 0.8196,
+      "top1": 0.964,
+      "churn": [
+        70,
+        33,
+        34
+      ]
+    }
+  },
+  "verdict": "不建议上线"
+}

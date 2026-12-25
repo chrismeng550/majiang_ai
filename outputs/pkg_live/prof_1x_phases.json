@@ -1,0 +1,139 @@
+{
+  "t0": 55.0,
+  "dur": 35.0,
+  "status": "running",
+  "error": null,
+  "wall_s": 41.0,
+  "n_delivered": 30,
+  "updates_per_s": 0.857,
+  "fast_delivered_ratio": 0.267,
+  "interval_mean_s": 1.133,
+  "interval_p90_s": 1.74,
+  "interval_max_s": 2.73,
+  "phases": {
+    "analyze_frame(fast=False, roi=False)": {
+      "n": 2,
+      "mean_ms": 381.3,
+      "p50_ms": 396.0,
+      "p90_ms": 396.0,
+      "max_ms": 396.2,
+      "total_s": 0.76
+    },
+    "analyze_frame(fast=False, roi=True)": {
+      "n": 20,
+      "mean_ms": 838.2,
+      "p50_ms": 865.0,
+      "p90_ms": 1420.0,
+      "max_ms": 1552.1,
+      "total_s": 16.76
+    },
+    "analyze_frame(fast=True, roi=False)": {
+      "n": 1,
+      "mean_ms": 378.8,
+      "p50_ms": 379.0,
+      "p90_ms": 379.0,
+      "max_ms": 378.8,
+      "total_s": 0.38
+    },
+    "analyze_frame(fast=True, roi=True)": {
+      "n": 8,
+      "mean_ms": 818.7,
+      "p50_ms": 684.0,
+      "p90_ms": 1469.0,
+      "max_ms": 1468.5,
+      "total_s": 6.55
+    },
+    "read_at[back_or_far]": {
+      "n": 2,
+      "mean_ms": 597.2,
+      "p50_ms": 598.0,
+      "p90_ms": 598.0,
+      "max_ms": 597.7,
+      "total_s": 1.19
+    },
+    "read_at[seek]": {
+      "n": 16,
+      "mean_ms": 208.6,
+      "p50_ms": 176.0,
+      "p90_ms": 290.0,
+      "max_ms": 608.8,
+      "total_s": 3.34
+    },
+    "read_at[seq]": {
+      "n": 27,
+      "mean_ms": 59.1,
+      "p50_ms": 54.0,
+      "p90_ms": 113.0,
+      "max_ms": 117.3,
+      "total_s": 1.6
+    }
+  },
+  "rows_per_analyze": {
+    "rows_analyze_frame(fast=False, roi=True)": 9.1,
+    "rows_analyze_frame(fast=True, roi=True)": 9.62,
+    "rows_analyze_frame(fast=True, roi=False)": 11,
+    "rows_analyze_frame(fast=False, roi=False)": 10.5
+  },
+  "accuracy": {
+    "rows_river_pos": {
+      "all_correct": 0.6098,
+      "recall": 0.8409,
+      "top1": 0.7252,
+      "precision_pos": 0.4485,
+      "hits": 161,
+      "matched": 222,
+      "pred": 359,
+      "gt": 264
+    },
+    "rows_river_buckets": {
+      "50": {
+        "all_correct": 1.0,
+        "recall": 1.0,
+        "top1": 1.0,
+        "gt": 1
+      },
+      "60": {
+        "all_correct": 0.7031,
+        "recall": 0.8438,
+        "top1": 0.8333,
+        "gt": 64
+      },
+      "70": {
+        "all_correct": 0.5941,
+        "recall": 0.901,
+        "top1": 0.6593,
+        "gt": 101
+      },
+      "80": {
+        "all_correct": 0.5612,
+        "recall": 0.7755,
+        "top1": 0.7237,
+        "gt": 98
+      }
+    },
+    "ledger_pos": {
+      "precision": 0.5297,
+      "recall": 0.4735,
+      "top1": 0.7669,
+      "hits": 125,
+      "pred": 236,
+      "gt": 264
+    },
+    "ledger_name": {
+      "precision": 0.7076,
+      "recall": 0.6326
+    },
+    "hand_name": {
+      "precision": 0.8811,
+      "recall": 0.968,
+      "hits": 363,
+      "pred": 412,
+      "gt": 375
+    },
+    "lag_mean": 1.272,
+    "lag_p90": 1.687,
+    "lag_max": 5.016,
+    "snaps_per_s": 0.857,
+    "fast_ratio": 0.267
+  }
+}

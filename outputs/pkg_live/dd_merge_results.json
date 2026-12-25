@@ -1,0 +1,1495 @@
+{
+ "baseline": {
+  "dense": {
+   "P": 0.8645,
+   "R": 0.8196,
+   "Top1": 0.964,
+   "churn": [
+    70,
+    33,
+    34
+   ],
+   "correct": 268,
+   "pred_rows": 310,
+   "gt_rows": 327,
+   "reappear_3s": 1150
+  },
+  "sparse": {
+   "P": 0.7717,
+   "R": 0.6514,
+   "Top1": 0.895,
+   "churn": [
+    39,
+    22,
+    12
+   ],
+   "correct": 213,
+   "pred_rows": 276,
+   "gt_rows": 327,
+   "reappear_3s": 328
+  }
+ },
+ "attr": {
+  "dense": {
+   "gt_frames": 39,
+   "gt_total": 327,
+   "hit_in_view": 291,
+   "recall_view": 0.8899,
+   "miss_total": 36,
+   "miss_counts": {
+    "f_dedup": 11,
+    "z_wrong_name": 10,
+    "n_named_elsewhere": 7,
+    "c_pending": 6,
+    "b_unconfirmed": 1,
+    "i_view": 1
+   },
+   "miss_share": {
+    "f_dedup": 0.3056
+   },
+   "dedup_kinds": {
+    "both_active": 9,
+    "successor": 2
+   },
+   "dedup_would_be_refused": 11,
+   "detail": [
+    {
+     "t": 64.15,
+     "tile": "北风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 43,
+     "keeper": 39,
+     "dist": 0.679,
+     "iou": 0.034,
+     "misses": 0,
+     "keeper_misses": 0,
+     "hits": 4,
+     "share": 1.0
+    },
+    {
+     "t": 66.91,
+     "tile": "北风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 43,
+     "keeper": 39,
+     "dist": 0.688,
+     "iou": 0.027,
+     "misses": 0,
+     "keeper_misses": 0,
+     "hits": 14,
+     "share": 1.0
+    },
+    {
+     "t": 68.0,
+     "tile": "北风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 39,
+     "keeper": 27,
+     "dist": 0.425,
+     "iou": 0.202,
+     "misses": 1,
+     "keeper_misses": 0,
+     "hits": 22,
+     "share": 1.0
+    },
+    {
+     "t": 68.58,
+     "tile": "西风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 33,
+     "keeper": 20,
+     "dist": 0.715,
+     "iou": 0.105,
+     "misses": 0,
+     "keeper_misses": 0,
+     "hits": 35,
+     "share": 1.0
+    },
+    {
+     "t": 69.27,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 41,
+     "wrong_label": "2条",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 69.27,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 41,
+     "wrong_label": "2条",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 69.27,
+     "tile": "西风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 33,
+     "keeper": 20,
+     "dist": 0.641,
+     "iou": 0.125,
+     "misses": 1,
+     "keeper_misses": 0,
+     "hits": 37,
+     "share": 1.0
+    },
+    {
+     "t": 69.77,
+     "tile": "西风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 33,
+     "keeper": 20,
+     "dist": 0.64,
+     "iou": 0.125,
+     "misses": 2,
+     "keeper_misses": 0,
+     "hits": 37,
+     "share": 1.0
+    },
+    {
+     "t": 70.3,
+     "tile": "西风",
+     "gate": "f_dedup",
+     "kind": "successor",
+     "would_merge": false,
+     "why": "reject_not_successor",
+     "tid": 33,
+     "keeper": 20,
+     "dist": 0.645,
+     "iou": 0.123,
+     "misses": 4,
+     "keeper_misses": 0,
+     "hits": 37,
+     "share": 1.0
+    },
+    {
+     "t": 70.84,
+     "tile": "9万",
+     "gate": "z_wrong_name",
+     "tid": 39,
+     "wrong_label": "北风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 70.84,
+     "tile": "北风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 27,
+     "keeper": 2,
+     "dist": 0.599,
+     "iou": 0.165,
+     "misses": 1,
+     "keeper_misses": 0,
+     "hits": 29,
+     "share": 1.0
+    },
+    {
+     "t": 70.84,
+     "tile": "北风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 27,
+     "keeper": 2,
+     "dist": 0.599,
+     "iou": 0.165,
+     "misses": 1,
+     "keeper_misses": 0,
+     "hits": 29,
+     "share": 1.0
+    },
+    {
+     "t": 72.16,
+     "tile": "9万",
+     "gate": "z_wrong_name",
+     "tid": 62,
+     "wrong_label": "8万",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 74.33,
+     "tile": "红中",
+     "gate": "z_wrong_name",
+     "tid": 2,
+     "wrong_label": "北风",
+     "misses": 2,
+     "state": "active"
+    },
+    {
+     "t": 79.0,
+     "tile": "8条",
+     "gate": "z_wrong_name",
+     "tid": 2,
+     "wrong_label": "9万",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 79.1,
+     "tile": "8条",
+     "gate": "z_wrong_name",
+     "tid": 2,
+     "wrong_label": "9万",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 79.13,
+     "tile": "8条",
+     "gate": "z_wrong_name",
+     "tid": 2,
+     "wrong_label": "9万",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 87.25,
+     "tile": "红中",
+     "gate": "z_wrong_name",
+     "tid": 2,
+     "wrong_label": "8条",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 95.0,
+     "tile": "北风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 147,
+     "keeper": 27,
+     "dist": 0.652,
+     "iou": 0.103,
+     "misses": 0,
+     "keeper_misses": 0,
+     "hits": 8,
+     "share": 0.7236
+    },
+    {
+     "t": 98.5,
+     "tile": "2万",
+     "gate": "z_wrong_name",
+     "tid": 176,
+     "wrong_label": "7万",
+     "misses": 0,
+     "state": "tentative"
+    },
+    {
+     "t": 98.5,
+     "tile": "9万",
+     "gate": "f_dedup",
+     "kind": "successor",
+     "would_merge": false,
+     "why": "reject_not_successor",
+     "tid": 158,
+     "keeper": 163,
+     "dist": 0.498,
+     "iou": 0.081,
+     "misses": 8,
+     "keeper_misses": 1,
+     "hits": 4,
+     "share": 1.0
+    }
+   ],
+   "miss_counts_strict": {
+    "f_dedup": 11,
+    "n_named_elsewhere": 11,
+    "z_wrong_name": 9,
+    "a_row_only": 3,
+    "i_view": 1,
+    "a_none": 1
+   },
+   "dedup_kinds_strict": {
+    "both_active": 9,
+    "successor": 2
+   },
+   "dedup_would_be_refused_strict": 11
+  },
+  "sparse": {
+   "gt_frames": 39,
+   "gt_total": 327,
+   "hit_in_view": 240,
+   "recall_view": 0.7339,
+   "miss_total": 87,
+   "miss_counts": {
+    "c_pending": 34,
+    "z_wrong_name": 25,
+    "n_named_elsewhere": 19,
+    "f_dedup": 5,
+    "i_view": 2,
+    "a_none": 1,
+    "a_row_only": 1
+   },
+   "miss_share": {
+    "f_dedup": 0.0575
+   },
+   "dedup_kinds": {
+    "both_active": 3,
+    "successor": 2
+   },
+   "dedup_would_be_refused": 3,
+   "detail": [
+    {
+     "t": 67.41,
+     "tile": "发财",
+     "gate": "z_wrong_name",
+     "tid": 20,
+     "wrong_label": "西风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 68.0,
+     "tile": "发财",
+     "gate": "z_wrong_name",
+     "tid": 30,
+     "wrong_label": "2条",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 68.58,
+     "tile": "西风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 20,
+     "keeper": 9,
+     "dist": 0.71,
+     "iou": 0.108,
+     "misses": 0,
+     "keeper_misses": 0,
+     "hits": 14,
+     "share": 1.0
+    },
+    {
+     "t": 69.27,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 30,
+     "wrong_label": "发财",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 69.77,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 30,
+     "wrong_label": "发财",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 70.3,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 30,
+     "wrong_label": "发财",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 70.84,
+     "tile": "9万",
+     "gate": "z_wrong_name",
+     "tid": 2,
+     "wrong_label": "北风",
+     "misses": 2,
+     "state": "active"
+    },
+    {
+     "t": 70.84,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 30,
+     "wrong_label": "发财",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 72.16,
+     "tile": "9万",
+     "gate": "z_wrong_name",
+     "tid": 11,
+     "wrong_label": "北风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 74.33,
+     "tile": "红中",
+     "gate": "z_wrong_name",
+     "tid": 36,
+     "wrong_label": "北风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 76.0,
+     "tile": "白板",
+     "gate": "z_wrong_name",
+     "tid": 40,
+     "wrong_label": "西风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 76.0,
+     "tile": "红中",
+     "gate": "z_wrong_name",
+     "tid": 27,
+     "wrong_label": "8条",
+     "misses": 13,
+     "state": "occluded"
+    },
+    {
+     "t": 76.0,
+     "tile": "西风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 20,
+     "keeper": 40,
+     "dist": 0.67,
+     "iou": 0.0,
+     "misses": 0,
+     "keeper_misses": 0,
+     "hits": 18,
+     "share": 1.0
+    },
+    {
+     "t": 76.0,
+     "tile": "白板",
+     "gate": "z_wrong_name",
+     "tid": 40,
+     "wrong_label": "西风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 76.19,
+     "tile": "红中",
+     "gate": "z_wrong_name",
+     "tid": 27,
+     "wrong_label": "8条",
+     "misses": 13,
+     "state": "occluded"
+    },
+    {
+     "t": 76.19,
+     "tile": "西风",
+     "gate": "f_dedup",
+     "kind": "both_active",
+     "would_merge": false,
+     "why": "reject_both_active",
+     "tid": 20,
+     "keeper": 40,
+     "dist": 0.67,
+     "iou": 0.0,
+     "misses": 0,
+     "keeper_misses": 0,
+     "hits": 18,
+     "share": 1.0
+    },
+    {
+     "t": 76.19,
+     "tile": "白板",
+     "gate": "z_wrong_name",
+     "tid": 40,
+     "wrong_label": "西风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 79.61,
+     "tile": "红中",
+     "gate": "z_wrong_name",
+     "tid": 21,
+     "wrong_label": "发财",
+     "misses": 6,
+     "state": "occluded"
+    },
+    {
+     "t": 81.55,
+     "tile": "红中",
+     "gate": "z_wrong_name",
+     "tid": 21,
+     "wrong_label": "发财",
+     "misses": 8,
+     "state": "occluded"
+    },
+    {
+     "t": 82.9,
+     "tile": "9筒",
+     "gate": "z_wrong_name",
+     "tid": 20,
+     "wrong_label": "西风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 83.46,
+     "tile": "9筒",
+     "gate": "z_wrong_name",
+     "tid": 20,
+     "wrong_label": "西风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 86.08,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 38,
+     "wrong_label": "北风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 86.08,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 38,
+     "wrong_label": "北风",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 92.0,
+     "tile": "2条",
+     "gate": "z_wrong_name",
+     "tid": 9,
+     "wrong_label": "白板",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 95.0,
+     "tile": "北风",
+     "gate": "f_dedup",
+     "kind": "successor",
+     "would_merge": true,
+     "why": "ok_successor",
+     "tid": 45,
+     "keeper": 80,
+     "dist": 0.607,
+     "iou": 0.188,
+     "misses": 8,
+     "keeper_misses": 0,
+     "hits": 10,
+     "share": 1.0
+    },
+    {
+     "t": 96.0,
+     "tile": "1条",
+     "gate": "z_wrong_name",
+     "tid": 63,
+     "wrong_label": "发财",
+     "misses": 1,
+     "state": "active"
+    },
+    {
+     "t": 96.0,
+     "tile": "北风",
+     "gate": "f_dedup",
+     "kind": "successor",
+     "would_merge": true,
+     "why": "ok_successor",
+     "tid": 45,
+     "keeper": 80,
+     "dist": 0.614,
+     "iou": 0.19,
+     "misses": 9,
+     "keeper_misses": 0,
+     "hits": 10,
+     "share": 1.0
+    },
+    {
+     "t": 98.0,
+     "tile": "3筒",
+     "gate": "z_wrong_name",
+     "tid": 21,
+     "wrong_label": "8条",
+     "misses": 6,
+     "state": "occluded"
+    },
+    {
+     "t": 98.5,
+     "tile": "2万",
+     "gate": "z_wrong_name",
+     "tid": 109,
+     "wrong_label": "3筒",
+     "misses": 0,
+     "state": "active"
+    },
+    {
+     "t": 98.5,
+     "tile": "红中",
+     "gate": "z_wrong_name",
+     "tid": 80,
+     "wrong_label": "北风",
+     "misses": 0,
+     "state": "active"
+    }
+   ],
+   "miss_counts_strict": {
+    "n_named_elsewhere": 34,
+    "a_row_only": 22,
+    "z_wrong_name": 21,
+    "f_dedup": 5,
+    "a_none": 3,
+    "i_view": 2
+   },
+   "dedup_kinds_strict": {
+    "both_active": 3,
+    "successor": 2
+   },
+   "dedup_would_be_refused_strict": 3
+  }
+ },
+ "ab": {
+  "production(基线)": {
+   "name": "production(基线)",
+   "caches": {
+    "dense": {
+     "P": 0.8645,
+     "R": 0.8196,
+     "Top1": 0.964,
+     "churn": [
+      70,
+      33,
+      34
+     ],
+     "correct": 268,
+     "pred_rows": 310,
+     "gt_rows": 327,
+     "reappear_3s": 1150,
+     "dP": 0.0,
+     "dR": 0.0,
+     "dReappear": 0
+    },
+    "sparse": {
+     "P": 0.7717,
+     "R": 0.6514,
+     "Top1": 0.895,
+     "churn": [
+      39,
+      22,
+      12
+     ],
+     "correct": 213,
+     "pred_rows": 276,
+     "gt_rows": 327,
+     "reappear_3s": 328,
+     "dP": 0.0,
+     "dR": 0.0,
+     "dReappear": 0
+    }
+   }
+  },
+  "P1 默认 接续3帧/双框0.35": {
+   "name": "P1 默认 接续3帧/双框0.35",
+   "caches": {
+    "dense": {
+     "P": 0.8511,
+     "R": 0.8563,
+     "Top1": 0.9589,
+     "churn": [
+      66,
+      37,
+      31
+     ],
+     "correct": 280,
+     "pred_rows": 329,
+     "gt_rows": 327,
+     "reappear_3s": 1231,
+     "merge_reasons": {
+      "ok_successor": 91
+     },
+     "merged_total": 91,
+     "dP": -0.0134,
+     "dR": 0.0367,
+     "dReappear": 81
+    },
+    "sparse": {
+     "P": 0.722,
+     "R": 0.6514,
+     "Top1": 0.895,
+     "churn": [
+      43,
+      22,
+      11
+     ],
+     "correct": 213,
+     "pred_rows": 295,
+     "gt_rows": 327,
+     "reappear_3s": 345,
+     "merge_reasons": {
+      "ok_successor": 28
+     },
+     "merged_total": 28,
+     "dP": -0.0497,
+     "dR": 0.0,
+     "dReappear": 17
+    }
+   }
+  },
+  "P2 接续2帧": {
+   "name": "P2 接续2帧",
+   "caches": {
+    "dense": {
+     "P": 0.8567,
+     "R": 0.8593,
+     "Top1": 0.9623,
+     "churn": [
+      65,
+      37,
+      31
+     ],
+     "correct": 281,
+     "pred_rows": 328,
+     "gt_rows": 327,
+     "reappear_3s": 1227,
+     "merge_reasons": {
+      "ok_successor": 101
+     },
+     "merged_total": 101,
+     "dP": -0.0078,
+     "dR": 0.0397,
+     "dReappear": 77
+    },
+    "sparse": {
+     "P": 0.732,
+     "R": 0.6514,
+     "Top1": 0.895,
+     "churn": [
+      43,
+      22,
+      12
+     ],
+     "correct": 213,
+     "pred_rows": 291,
+     "gt_rows": 327,
+     "reappear_3s": 342,
+     "merge_reasons": {
+      "ok_successor": 33
+     },
+     "merged_total": 33,
+     "dP": -0.0397,
+     "dR": 0.0,
+     "dReappear": 14
+    }
+   }
+  },
+  "P3 接续4帧": {
+   "name": "P3 接续4帧",
+   "caches": {
+    "dense": {
+     "P": 0.8404,
+     "R": 0.8532,
+     "Top1": 0.9555,
+     "churn": [
+      65,
+      36,
+      30
+     ],
+     "correct": 279,
+     "pred_rows": 332,
+     "gt_rows": 327,
+     "reappear_3s": 1236,
+     "merge_reasons": {
+      "ok_successor": 81
+     },
+     "merged_total": 81,
+     "dP": -0.0241,
+     "dR": 0.0336,
+     "dReappear": 86
+    },
+    "sparse": {
+     "P": 0.7205,
+     "R": 0.6544,
+     "Top1": 0.8917,
+     "churn": [
+      43,
+      22,
+      11
+     ],
+     "correct": 214,
+     "pred_rows": 297,
+     "gt_rows": 327,
+     "reappear_3s": 347,
+     "merge_reasons": {
+      "ok_successor": 24
+     },
+     "merged_total": 24,
+     "dP": -0.0512,
+     "dR": 0.003,
+     "dReappear": 19
+    }
+   }
+  },
+  "P4 双框0.50": {
+   "name": "P4 双框0.50",
+   "caches": {
+    "dense": {
+     "P": 0.8563,
+     "R": 0.8563,
+     "Top1": 0.9589,
+     "churn": [
+      67,
+      37,
+      31
+     ],
+     "correct": 280,
+     "pred_rows": 327,
+     "gt_rows": 327,
+     "reappear_3s": 1221,
+     "merge_reasons": {
+      "ok_successor": 87,
+      "ok_double_box": 15
+     },
+     "merged_total": 102,
+     "dP": -0.0082,
+     "dR": 0.0367,
+     "dReappear": 71
+    },
+    "sparse": {
+     "P": 0.722,
+     "R": 0.6514,
+     "Top1": 0.895,
+     "churn": [
+      43,
+      22,
+      11
+     ],
+     "correct": 213,
+     "pred_rows": 295,
+     "gt_rows": 327,
+     "reappear_3s": 345,
+     "merge_reasons": {
+      "ok_successor": 28
+     },
+     "merged_total": 28,
+     "dP": -0.0497,
+     "dR": 0.0,
+     "dReappear": 17
+    }
+   }
+  },
+  "P5 双框0.25": {
+   "name": "P5 双框0.25",
+   "caches": {
+    "dense": {
+     "P": 0.8511,
+     "R": 0.8563,
+     "Top1": 0.9589,
+     "churn": [
+      66,
+      37,
+      31
+     ],
+     "correct": 280,
+     "pred_rows": 329,
+     "gt_rows": 327,
+     "reappear_3s": 1231,
+     "merge_reasons": {
+      "ok_successor": 91
+     },
+     "merged_total": 91,
+     "dP": -0.0134,
+     "dR": 0.0367,
+     "dReappear": 81
+    },
+    "sparse": {
+     "P": 0.722,
+     "R": 0.6514,
+     "Top1": 0.895,
+     "churn": [
+      43,
+      22,
+      11
+     ],
+     "correct": 213,
+     "pred_rows": 295,
+     "gt_rows": 327,
+     "reappear_3s": 345,
+     "merge_reasons": {
+      "ok_successor": 28
+     },
+     "merged_total": 28,
+     "dP": -0.0497,
+     "dR": 0.0,
+     "dReappear": 17
+    }
+   }
+  },
+  "P6 放宽窗0.90": {
+   "name": "P6 放宽窗0.90",
+   "caches": {
+    "dense": {
+     "P": 0.8434,
+     "R": 0.8563,
+     "Top1": 0.9589,
+     "churn": [
+      64,
+      36,
+      30
+     ],
+     "correct": 280,
+     "pred_rows": 332,
+     "gt_rows": 327,
+     "reappear_3s": 1235,
+     "merge_reasons": {
+      "ok_successor": 55
+     },
+     "merged_total": 55,
+     "dP": -0.0211,
+     "dR": 0.0367,
+     "dReappear": 85
+    },
+    "sparse": {
+     "P": 0.7205,
+     "R": 0.6544,
+     "Top1": 0.8954,
+     "churn": [
+      43,
+      22,
+      11
+     ],
+     "correct": 214,
+     "pred_rows": 297,
+     "gt_rows": 327,
+     "reappear_3s": 347,
+     "merge_reasons": {
+      "ok_successor": 26
+     },
+     "merged_total": 26,
+     "dP": -0.0512,
+     "dR": 0.003,
+     "dReappear": 19
+    }
+   }
+  },
+  "P7 不要求后继时序": {
+   "name": "P7 不要求后继时序",
+   "caches": {
+    "dense": {
+     "P": 0.8696,
+     "R": 0.8563,
+     "Top1": 0.9589,
+     "churn": [
+      66,
+      36,
+      29
+     ],
+     "correct": 280,
+     "pred_rows": 322,
+     "gt_rows": 327,
+     "reappear_3s": 1212,
+     "merge_reasons": {
+      "ok_successor": 200
+     },
+     "merged_total": 200,
+     "dP": 0.0051,
+     "dR": 0.0367,
+     "dReappear": 62
+    },
+    "sparse": {
+     "P": 0.75,
+     "R": 0.6514,
+     "Top1": 0.8987,
+     "churn": [
+      43,
+      22,
+      10
+     ],
+     "correct": 213,
+     "pred_rows": 284,
+     "gt_rows": 327,
+     "reappear_3s": 334,
+     "merge_reasons": {
+      "ok_successor": 54
+     },
+     "merged_total": 54,
+     "dP": -0.0217,
+     "dR": 0.0,
+     "dReappear": 6
+    }
+   }
+  },
+  "P8 接续5帧+双框0.40": {
+   "name": "P8 接续5帧+双框0.40",
+   "caches": {
+    "dense": {
+     "P": 0.8404,
+     "R": 0.8532,
+     "Top1": 0.9555,
+     "churn": [
+      66,
+      36,
+      30
+     ],
+     "correct": 279,
+     "pred_rows": 332,
+     "gt_rows": 327,
+     "reappear_3s": 1238,
+     "merge_reasons": {
+      "ok_successor": 74,
+      "ok_double_box": 1
+     },
+     "merged_total": 75,
+     "dP": -0.0241,
+     "dR": 0.0336,
+     "dReappear": 88
+    },
+    "sparse": {
+     "P": 0.7224,
+     "R": 0.6606,
+     "Top1": 0.8926,
+     "churn": [
+      43,
+      22,
+      11
+     ],
+     "correct": 216,
+     "pred_rows": 299,
+     "gt_rows": 327,
+     "reappear_3s": 348,
+     "merge_reasons": {
+      "ok_successor": 21
+     },
+     "merged_total": 21,
+     "dP": -0.0493,
+     "dR": 0.0092,
+     "dReappear": 20
+    }
+   }
+  },
+  "P9 证据门hits>=8": {
+   "name": "P9 证据门hits>=8",
+   "caches": {
+    "dense": {
+     "P": 0.8506,
+     "R": 0.8532,
+     "Top1": 0.9588,
+     "churn": [
+      65,
+      37,
+      41
+     ],
+     "correct": 279,
+     "pred_rows": 328,
+     "gt_rows": 327,
+     "reappear_3s": 1209,
+     "merge_reasons": {
+      "ok_low_evidence": 23,
+      "ok_successor": 91
+     },
+     "merged_total": 114,
+     "dP": -0.0139,
+     "dR": 0.0336,
+     "dReappear": 59
+    },
+    "sparse": {
+     "P": 0.7387,
+     "R": 0.6483,
+     "Top1": 0.9021,
+     "churn": [
+      42,
+      21,
+      11
+     ],
+     "correct": 212,
+     "pred_rows": 287,
+     "gt_rows": 327,
+     "reappear_3s": 337,
+     "merge_reasons": {
+      "ok_low_evidence": 10,
+      "ok_successor": 28
+     },
+     "merged_total": 38,
+     "dP": -0.033,
+     "dR": -0.0031,
+     "dReappear": 9
+    }
+   }
+  },
+  "P10 hits>=8+share>=.6": {
+   "name": "P10 hits>=8+share>=.6",
+   "caches": {
+    "dense": {
+     "P": 0.8506,
+     "R": 0.8532,
+     "Top1": 0.9588,
+     "churn": [
+      65,
+      37,
+      41
+     ],
+     "correct": 279,
+     "pred_rows": 328,
+     "gt_rows": 327,
+     "reappear_3s": 1209,
+     "merge_reasons": {
+      "ok_low_evidence": 23,
+      "ok_successor": 91
+     },
+     "merged_total": 114,
+     "dP": -0.0139,
+     "dR": 0.0336,
+     "dReappear": 59
+    },
+    "sparse": {
+     "P": 0.7387,
+     "R": 0.6483,
+     "Top1": 0.9021,
+     "churn": [
+      42,
+      21,
+      11
+     ],
+     "correct": 212,
+     "pred_rows": 287,
+     "gt_rows": 327,
+     "reappear_3s": 337,
+     "merge_reasons": {
+      "ok_low_evidence": 10,
+      "ok_successor": 28
+     },
+     "merged_total": 38,
+     "dP": -0.033,
+     "dR": -0.0031,
+     "dReappear": 9
+    }
+   }
+  },
+  "P11 hits>=15+share>=.7": {
+   "name": "P11 hits>=15+share>=.7",
+   "caches": {
+    "dense": {
+     "P": 0.8523,
+     "R": 0.8471,
+     "Top1": 0.9585,
+     "churn": [
+      69,
+      37,
+      40
+     ],
+     "correct": 277,
+     "pred_rows": 325,
+     "gt_rows": 327,
+     "reappear_3s": 1196,
+     "merge_reasons": {
+      "ok_low_evidence": 38,
+      "ok_successor": 91
+     },
+     "merged_total": 129,
+     "dP": -0.0122,
+     "dR": 0.0275,
+     "dReappear": 46
+    },
+    "sparse": {
+     "P": 0.7482,
+     "R": 0.6453,
+     "Top1": 0.9017,
+     "churn": [
+      43,
+      21,
+      13
+     ],
+     "correct": 211,
+     "pred_rows": 282,
+     "gt_rows": 327,
+     "reappear_3s": 332,
+     "merge_reasons": {
+      "ok_low_evidence": 16,
+      "ok_successor": 28
+     },
+     "merged_total": 44,
+     "dP": -0.0235,
+     "dR": -0.0061,
+     "dReappear": 4
+    }
+   }
+  },
+  "P12 hits>=8+不要求时序": {
+   "name": "P12 hits>=8+不要求时序",
+   "caches": {
+    "dense": {
+     "P": 0.8692,
+     "R": 0.8532,
+     "Top1": 0.9588,
+     "churn": [
+      64,
+      36,
+      38
+     ],
+     "correct": 279,
+     "pred_rows": 321,
+     "gt_rows": 327,
+     "reappear_3s": 1190,
+     "merge_reasons": {
+      "ok_low_evidence": 23,
+      "ok_successor": 200
+     },
+     "merged_total": 223,
+     "dP": 0.0047,
+     "dR": 0.0336,
+     "dReappear": 40
+    },
+    "sparse": {
+     "P": 0.7681,
+     "R": 0.6483,
+     "Top1": 0.906,
+     "churn": [
+      42,
+      21,
+      10
+     ],
+     "correct": 212,
+     "pred_rows": 276,
+     "gt_rows": 327,
+     "reappear_3s": 326,
+     "merge_reasons": {
+      "ok_low_evidence": 10,
+      "ok_successor": 54
+     },
+     "merged_total": 64,
+     "dP": -0.0036,
+     "dR": -0.0031,
+     "dReappear": -2
+    }
+   }
+  },
+  "P13 hits>=8+share>=.6+不限时序": {
+   "name": "P13 hits>=8+share>=.6+不限时序",
+   "caches": {
+    "dense": {
+     "P": 0.8692,
+     "R": 0.8532,
+     "Top1": 0.9588,
+     "churn": [
+      64,
+      36,
+      38
+     ],
+     "correct": 279,
+     "pred_rows": 321,
+     "gt_rows": 327,
+     "reappear_3s": 1190,
+     "merge_reasons": {
+      "ok_low_evidence": 23,
+      "ok_successor": 200
+     },
+     "merged_total": 223,
+     "dP": 0.0047,
+     "dR": 0.0336,
+     "dReappear": 40
+    },
+    "sparse": {
+     "P": 0.7681,
+     "R": 0.6483,
+     "Top1": 0.906,
+     "churn": [
+      42,
+      21,
+      10
+     ],
+     "correct": 212,
+     "pred_rows": 276,
+     "gt_rows": 327,
+     "reappear_3s": 326,
+     "merge_reasons": {
+      "ok_low_evidence": 10,
+      "ok_successor": 54
+     },
+     "merged_total": 64,
+     "dP": -0.0036,
+     "dR": -0.0031,
+     "dReappear": -2
+    }
+   }
+  },
+  "P14 hits>=20+share>=.6+不限时序": {
+   "name": "P14 hits>=20+share>=.6+不限时序",
+   "caches": {
+    "dense": {
+     "P": 0.8711,
+     "R": 0.8471,
+     "Top1": 0.9585,
+     "churn": [
+      68,
+      36,
+      37
+     ],
+     "correct": 277,
+     "pred_rows": 318,
+     "gt_rows": 327,
+     "reappear_3s": 1173,
+     "merge_reasons": {
+      "ok_low_evidence": 42,
+      "ok_successor": 200
+     },
+     "merged_total": 242,
+     "dP": 0.0066,
+     "dR": 0.0275,
+     "dReappear": 23
+    },
+    "sparse": {
+     "P": 0.7786,
+     "R": 0.6453,
+     "Top1": 0.9056,
+     "churn": [
+      43,
+      21,
+      12
+     ],
+     "correct": 211,
+     "pred_rows": 271,
+     "gt_rows": 327,
+     "reappear_3s": 321,
+     "merge_reasons": {
+      "ok_low_evidence": 16,
+      "ok_successor": 53
+     },
+     "merged_total": 69,
+     "dP": 0.0069,
+     "dR": -0.0061,
+     "dReappear": -7
+    }
+   }
+  }
+ },
+ "final": {
+  "baseline": {
+   "P": 0.9231,
+   "R": 0.8372,
+   "Top1": 1.0,
+   "churn": [
+    33,
+    11,
+    2
+   ],
+   "correct": 72,
+   "pred_rows": 78,
+   "gt_rows": 86,
+   "reappear_3s": 466,
+   "attr": {
+    "gt_frames": 7,
+    "gt_total": 86,
+    "hit_in_view": 71,
+    "recall_view": 0.8256,
+    "miss_total": 15,
+    "miss_counts": {
+     "n_named_elsewhere": 7,
+     "z_wrong_name": 4,
+     "a_none": 2,
+     "c_pending": 2
+    },
+    "miss_share": {},
+    "dedup_kinds": {},
+    "dedup_would_be_refused": 0,
+    "detail": [
+     {
+      "t": 300.0,
+      "tile": "发财",
+      "gate": "z_wrong_name",
+      "tid": 62,
+      "wrong_label": "东风",
+      "misses": 0,
+      "state": "active"
+     },
+     {
+      "t": 300.0,
+      "tile": "3万",
+      "gate": "z_wrong_name",
+      "tid": 74,
+      "wrong_label": "西风",
+      "misses": 0,
+      "state": "tentative"
+     },
+     {
+      "t": 300.0,
+      "tile": "1筒",
+      "gate": "z_wrong_name",
+      "tid": 1,
+      "wrong_label": "9条",
+      "misses": 0,
+      "state": "active"
+     },
+     {
+      "t": 304.0,
+      "tile": "东风",
+      "gate": "z_wrong_name",
+      "tid": 61,
+      "wrong_label": "西风",
+      "misses": 0,
+      "state": "active"
+     }
+    ]
+   }
+  },
+  "candidate": {
+   "P": 0.9114,
+   "R": 0.8372,
+   "Top1": 1.0,
+   "churn": [
+    31,
+    11,
+    2
+   ],
+   "correct": 72,
+   "pred_rows": 79,
+   "gt_rows": 86,
+   "reappear_3s": 469,
+   "merge_reasons": {
+    "ok_low_evidence": 41,
+    "ok_successor": 19,
+    "ok_double_box": 2
+   },
+   "merged_total": 62,
+   "dP": -0.0117,
+   "dR": 0.0,
+   "dReappear": 3
+  },
+  "params": {
+   "active_min_hits": 20,
+   "active_min_share": 0.6,
+   "require_successor_order": false
+  },
+  "all_not_worse": false,
+  "variant": "P14 hits>=20+share>=.6+不限时序"
+ }
+}

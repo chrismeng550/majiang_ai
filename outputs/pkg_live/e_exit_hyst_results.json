@@ -1,0 +1,3494 @@
+{
+  "params_expected": {
+    "dense": {
+      "precision": 0.8645,
+      "recall": 0.8196,
+      "top1": 0.964,
+      "removed": 70,
+      "renamed": 33,
+      "order_inv": 34
+    },
+    "sparse": {
+      "precision": 0.7717,
+      "recall": 0.6514,
+      "top1": 0.895,
+      "removed": 39,
+      "renamed": 22,
+      "order_inv": 12
+    },
+    "holdout": {
+      "precision": 0.9231,
+      "recall": 0.8372,
+      "top1": 1.0,
+      "removed": 33,
+      "renamed": 11,
+      "order_inv": 2
+    }
+  },
+  "baseline_check": {
+    "dense": {
+      "got": {
+        "P": 0.8645,
+        "R": 0.8196,
+        "Top1": 0.964,
+        "removed": 70,
+        "renamed": 33,
+        "order_inv": 34,
+        "churn_total": 137
+      },
+      "expected": {
+        "precision": 0.8645,
+        "recall": 0.8196,
+        "top1": 0.964,
+        "removed": 70,
+        "renamed": 33,
+        "order_inv": 34
+      },
+      "delta_P": 0.0,
+      "delta_R": 0.0,
+      "flicker": {
+        "roundtrips_le_2s": 34,
+        "vanish_events": 70,
+        "roundtrip_gap_median": 0.6,
+        "frames": 201
+      },
+      "n_frames": 201
+    },
+    "sparse": {
+      "got": {
+        "P": 0.7717,
+        "R": 0.6514,
+        "Top1": 0.895,
+        "removed": 39,
+        "renamed": 22,
+        "order_inv": 12,
+        "churn_total": 73
+      },
+      "expected": {
+        "precision": 0.7717,
+        "recall": 0.6514,
+        "top1": 0.895,
+        "removed": 39,
+        "renamed": 22,
+        "order_inv": 12
+      },
+      "delta_P": 0.0,
+      "delta_R": 0.0,
+      "flicker": {
+        "roundtrips_le_2s": 13,
+        "vanish_events": 34,
+        "roundtrip_gap_median": 1.8,
+        "frames": 67
+      },
+      "n_frames": 67
+    },
+    "holdout": {
+      "got": {
+        "P": 0.9231,
+        "R": 0.8372,
+        "Top1": 1.0,
+        "removed": 33,
+        "renamed": 11,
+        "order_inv": 2,
+        "churn_total": 46
+      },
+      "expected": {
+        "precision": 0.9231,
+        "recall": 0.8372,
+        "top1": 1.0,
+        "removed": 33,
+        "renamed": 11,
+        "order_inv": 2
+      },
+      "delta_P": 0.0,
+      "delta_R": 0.0,
+      "flicker": {
+        "roundtrips_le_2s": 15,
+        "vanish_events": 39,
+        "roundtrip_gap_median": 1.8,
+        "frames": 45
+      },
+      "n_frames": 45
+    }
+  },
+  "grid": [
+    {
+      "variant": "grace=0.0,enter=1",
+      "kw": {
+        "exit_grace_s": 0.0,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "removed": 70,
+            "renamed": 33,
+            "order_inv": 34,
+            "churn_total": 137
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 34,
+            "vanish_events": 70,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 81,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 0.0
+    },
+    {
+      "variant": "grace=0.0,enter=2",
+      "kw": {
+        "exit_grace_s": 0.0,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.884,
+            "R": 0.792,
+            "Top1": 0.9774,
+            "removed": 66,
+            "renamed": 26,
+            "order_inv": 20,
+            "churn_total": 112
+          },
+          "delta_P": 0.0195,
+          "delta_R": -0.0276,
+          "d_churn": -25,
+          "flicker": {
+            "roundtrips_le_2s": 29,
+            "vanish_events": 58,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 69,
+            "handover_retired": 0,
+            "enter_delayed": 81,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7951,
+            "R": 0.5933,
+            "Top1": 0.8981,
+            "removed": 30,
+            "renamed": 18,
+            "order_inv": 6,
+            "churn_total": 54
+          },
+          "delta_P": 0.0234,
+          "delta_R": -0.0581,
+          "d_churn": -19,
+          "flicker": {
+            "roundtrips_le_2s": 6,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 35,
+            "handover_retired": 0,
+            "enter_delayed": 42,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 56.0
+    },
+    {
+      "variant": "grace=0.15,enter=1",
+      "kw": {
+        "exit_grace_s": 0.15,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "removed": 70,
+            "renamed": 33,
+            "order_inv": 34,
+            "churn_total": 137
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 34,
+            "vanish_events": 70,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 81,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 0.0
+    },
+    {
+      "variant": "grace=0.15,enter=2",
+      "kw": {
+        "exit_grace_s": 0.15,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.884,
+            "R": 0.792,
+            "Top1": 0.9774,
+            "removed": 66,
+            "renamed": 26,
+            "order_inv": 20,
+            "churn_total": 112
+          },
+          "delta_P": 0.0195,
+          "delta_R": -0.0276,
+          "d_churn": -25,
+          "flicker": {
+            "roundtrips_le_2s": 29,
+            "vanish_events": 58,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 69,
+            "handover_retired": 0,
+            "enter_delayed": 81,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7951,
+            "R": 0.5933,
+            "Top1": 0.8981,
+            "removed": 30,
+            "renamed": 18,
+            "order_inv": 6,
+            "churn_total": 54
+          },
+          "delta_P": 0.0234,
+          "delta_R": -0.0581,
+          "d_churn": -19,
+          "flicker": {
+            "roundtrips_le_2s": 6,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 35,
+            "handover_retired": 0,
+            "enter_delayed": 42,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 56.0
+    },
+    {
+      "variant": "grace=0.3,enter=1",
+      "kw": {
+        "exit_grace_s": 0.3,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8576,
+            "R": 0.8287,
+            "Top1": 0.961,
+            "removed": 58,
+            "renamed": 37,
+            "order_inv": 48,
+            "churn_total": 143
+          },
+          "delta_P": -0.0069,
+          "delta_R": 0.0091,
+          "d_churn": 6,
+          "flicker": {
+            "roundtrips_le_2s": 24,
+            "vanish_events": 59,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 23,
+            "gt_correct": 11,
+            "gt_wrong_tile": 4,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.4783
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 70,
+            "removed_after_grace": 33,
+            "entered": 70,
+            "handover_retired": 26,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 44
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 4.0
+    },
+    {
+      "variant": "grace=0.3,enter=2",
+      "kw": {
+        "exit_grace_s": 0.3,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8804,
+            "R": 0.8104,
+            "Top1": 0.9779,
+            "removed": 54,
+            "renamed": 30,
+            "order_inv": 28,
+            "churn_total": 112
+          },
+          "delta_P": 0.0159,
+          "delta_R": -0.0092,
+          "d_churn": -25,
+          "flicker": {
+            "roundtrips_le_2s": 20,
+            "vanish_events": 49,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 23,
+            "gt_correct": 12,
+            "gt_wrong_tile": 3,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.5217
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 70,
+            "removed_after_grace": 40,
+            "entered": 60,
+            "handover_retired": 18,
+            "enter_delayed": 69,
+            "untracked_rows": 0,
+            "held_rows_total": 41
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7951,
+            "R": 0.5933,
+            "Top1": 0.8981,
+            "removed": 30,
+            "renamed": 18,
+            "order_inv": 6,
+            "churn_total": 54
+          },
+          "delta_P": 0.0234,
+          "delta_R": -0.0581,
+          "d_churn": -19,
+          "flicker": {
+            "roundtrips_le_2s": 6,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 35,
+            "handover_retired": 0,
+            "enter_delayed": 42,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 65.0
+    },
+    {
+      "variant": "grace=0.45,enter=1",
+      "kw": {
+        "exit_grace_s": 0.45,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8576,
+            "R": 0.8287,
+            "Top1": 0.961,
+            "removed": 58,
+            "renamed": 37,
+            "order_inv": 48,
+            "churn_total": 143
+          },
+          "delta_P": -0.0069,
+          "delta_R": 0.0091,
+          "d_churn": 6,
+          "flicker": {
+            "roundtrips_le_2s": 24,
+            "vanish_events": 59,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 23,
+            "gt_correct": 11,
+            "gt_wrong_tile": 4,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.4783
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 70,
+            "removed_after_grace": 33,
+            "entered": 70,
+            "handover_retired": 26,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 44
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 4.0
+    },
+    {
+      "variant": "grace=0.45,enter=2",
+      "kw": {
+        "exit_grace_s": 0.45,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8804,
+            "R": 0.8104,
+            "Top1": 0.9779,
+            "removed": 54,
+            "renamed": 30,
+            "order_inv": 28,
+            "churn_total": 112
+          },
+          "delta_P": 0.0159,
+          "delta_R": -0.0092,
+          "d_churn": -25,
+          "flicker": {
+            "roundtrips_le_2s": 20,
+            "vanish_events": 49,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 23,
+            "gt_correct": 12,
+            "gt_wrong_tile": 3,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.5217
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 70,
+            "removed_after_grace": 40,
+            "entered": 60,
+            "handover_retired": 18,
+            "enter_delayed": 69,
+            "untracked_rows": 0,
+            "held_rows_total": 41
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7951,
+            "R": 0.5933,
+            "Top1": 0.8981,
+            "removed": 30,
+            "renamed": 18,
+            "order_inv": 6,
+            "churn_total": 54
+          },
+          "delta_P": 0.0234,
+          "delta_R": -0.0581,
+          "d_churn": -19,
+          "flicker": {
+            "roundtrips_le_2s": 6,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 35,
+            "handover_retired": 0,
+            "enter_delayed": 42,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 65.0
+    },
+    {
+      "variant": "grace=0.6,enter=1",
+      "kw": {
+        "exit_grace_s": 0.6,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8395,
+            "R": 0.8318,
+            "Top1": 0.951,
+            "removed": 53,
+            "renamed": 38,
+            "order_inv": 52,
+            "churn_total": 143
+          },
+          "delta_P": -0.025,
+          "delta_R": 0.0122,
+          "d_churn": 6,
+          "flicker": {
+            "roundtrips_le_2s": 18,
+            "vanish_events": 52,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 39,
+            "gt_correct": 15,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 17,
+            "correct_rate": 0.3846
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 103,
+            "removed_after_grace": 22,
+            "entered": 63,
+            "handover_retired": 30,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 73
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 10.0
+    },
+    {
+      "variant": "grace=0.6,enter=2",
+      "kw": {
+        "exit_grace_s": 0.6,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8585,
+            "R": 0.8165,
+            "Top1": 0.9639,
+            "removed": 49,
+            "renamed": 32,
+            "order_inv": 28,
+            "churn_total": 109
+          },
+          "delta_P": -0.006,
+          "delta_R": -0.0031,
+          "d_churn": -28,
+          "flicker": {
+            "roundtrips_le_2s": 14,
+            "vanish_events": 43,
+            "roundtrip_gap_median": 1.2,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 39,
+            "gt_correct": 16,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 18,
+            "correct_rate": 0.4103
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 110,
+            "removed_after_grace": 28,
+            "entered": 54,
+            "handover_retired": 23,
+            "enter_delayed": 62,
+            "untracked_rows": 0,
+            "held_rows_total": 69
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7951,
+            "R": 0.5933,
+            "Top1": 0.8981,
+            "removed": 30,
+            "renamed": 18,
+            "order_inv": 6,
+            "churn_total": 54
+          },
+          "delta_P": 0.0234,
+          "delta_R": -0.0581,
+          "d_churn": -19,
+          "flicker": {
+            "roundtrips_le_2s": 6,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 35,
+            "handover_retired": 0,
+            "enter_delayed": 42,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 74.0
+    },
+    {
+      "variant": "grace=0.75,enter=1",
+      "kw": {
+        "exit_grace_s": 0.75,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8395,
+            "R": 0.8318,
+            "Top1": 0.951,
+            "removed": 53,
+            "renamed": 38,
+            "order_inv": 52,
+            "churn_total": 143
+          },
+          "delta_P": -0.025,
+          "delta_R": 0.0122,
+          "d_churn": 6,
+          "flicker": {
+            "roundtrips_le_2s": 18,
+            "vanish_events": 52,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 39,
+            "gt_correct": 15,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 17,
+            "correct_rate": 0.3846
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 103,
+            "removed_after_grace": 22,
+            "entered": 63,
+            "handover_retired": 30,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 73
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 10.0
+    },
+    {
+      "variant": "grace=0.75,enter=2",
+      "kw": {
+        "exit_grace_s": 0.75,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8585,
+            "R": 0.8165,
+            "Top1": 0.9639,
+            "removed": 49,
+            "renamed": 32,
+            "order_inv": 28,
+            "churn_total": 109
+          },
+          "delta_P": -0.006,
+          "delta_R": -0.0031,
+          "d_churn": -28,
+          "flicker": {
+            "roundtrips_le_2s": 14,
+            "vanish_events": 43,
+            "roundtrip_gap_median": 1.2,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 39,
+            "gt_correct": 16,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 18,
+            "correct_rate": 0.4103
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 110,
+            "removed_after_grace": 28,
+            "entered": 54,
+            "handover_retired": 23,
+            "enter_delayed": 62,
+            "untracked_rows": 0,
+            "held_rows_total": 69
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7951,
+            "R": 0.5933,
+            "Top1": 0.8981,
+            "removed": 30,
+            "renamed": 18,
+            "order_inv": 6,
+            "churn_total": 54
+          },
+          "delta_P": 0.0234,
+          "delta_R": -0.0581,
+          "d_churn": -19,
+          "flicker": {
+            "roundtrips_le_2s": 6,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 35,
+            "handover_retired": 0,
+            "enter_delayed": 42,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 74.0
+    },
+    {
+      "variant": "grace=0.9,enter=1",
+      "kw": {
+        "exit_grace_s": 0.9,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8293,
+            "R": 0.8318,
+            "Top1": 0.951,
+            "removed": 51,
+            "renamed": 38,
+            "order_inv": 55,
+            "churn_total": 144
+          },
+          "delta_P": -0.0352,
+          "delta_R": 0.0122,
+          "d_churn": 7,
+          "flicker": {
+            "roundtrips_le_2s": 18,
+            "vanish_events": 49,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 51,
+            "gt_correct": 17,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 27,
+            "correct_rate": 0.3333
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 125,
+            "removed_after_grace": 18,
+            "entered": 62,
+            "handover_retired": 31,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 94
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 38,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 72
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": -1,
+          "flicker": {
+            "roundtrips_le_2s": 12,
+            "vanish_events": 33,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 5,
+            "removed_after_grace": 32,
+            "entered": 41,
+            "handover_retired": 1,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 4
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 11.0
+    },
+    {
+      "variant": "grace=0.9,enter=2",
+      "kw": {
+        "exit_grace_s": 0.9,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8449,
+            "R": 0.8165,
+            "Top1": 0.9604,
+            "removed": 47,
+            "renamed": 32,
+            "order_inv": 36,
+            "churn_total": 115
+          },
+          "delta_P": -0.0196,
+          "delta_R": -0.0031,
+          "d_churn": -22,
+          "flicker": {
+            "roundtrips_le_2s": 14,
+            "vanish_events": 40,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 50,
+            "gt_correct": 18,
+            "gt_wrong_tile": 6,
+            "no_gt_at_pos": 26,
+            "correct_rate": 0.36
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 138,
+            "removed_after_grace": 24,
+            "entered": 53,
+            "handover_retired": 24,
+            "enter_delayed": 61,
+            "untracked_rows": 0,
+            "held_rows_total": 88
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7951,
+            "R": 0.5933,
+            "Top1": 0.8981,
+            "removed": 30,
+            "renamed": 18,
+            "order_inv": 6,
+            "churn_total": 54
+          },
+          "delta_P": 0.0234,
+          "delta_R": -0.0581,
+          "d_churn": -19,
+          "flicker": {
+            "roundtrips_le_2s": 6,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 5,
+            "removed_after_grace": 32,
+            "entered": 35,
+            "handover_retired": 1,
+            "enter_delayed": 41,
+            "untracked_rows": 0,
+            "held_rows_total": 2
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 68.0
+    },
+    {
+      "variant": "grace=1.2,enter=1",
+      "kw": {
+        "exit_grace_s": 1.2,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8218,
+            "R": 0.8318,
+            "Top1": 0.951,
+            "removed": 50,
+            "renamed": 38,
+            "order_inv": 54,
+            "churn_total": 142
+          },
+          "delta_P": -0.0427,
+          "delta_R": 0.0122,
+          "d_churn": 5,
+          "flicker": {
+            "roundtrips_le_2s": 18,
+            "vanish_events": 49,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 61,
+            "gt_correct": 19,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 35,
+            "correct_rate": 0.3115
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 143,
+            "removed_after_grace": 17,
+            "entered": 62,
+            "handover_retired": 32,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 111
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7288,
+            "R": 0.6575,
+            "Top1": 0.874,
+            "removed": 32,
+            "renamed": 25,
+            "order_inv": 13,
+            "churn_total": 70
+          },
+          "delta_P": -0.0429,
+          "delta_R": 0.0061,
+          "d_churn": -3,
+          "flicker": {
+            "roundtrips_le_2s": 7,
+            "vanish_events": 27,
+            "roundtrip_gap_median": 2.7,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 15,
+            "gt_correct": 2,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.1333
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 34,
+            "removed_after_grace": 17,
+            "entered": 35,
+            "handover_retired": 10,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 24
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 20.0
+    },
+    {
+      "variant": "grace=1.2,enter=2",
+      "kw": {
+        "exit_grace_s": 1.2,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8396,
+            "R": 0.8165,
+            "Top1": 0.9604,
+            "removed": 46,
+            "renamed": 32,
+            "order_inv": 36,
+            "churn_total": 114
+          },
+          "delta_P": -0.0249,
+          "delta_R": -0.0031,
+          "d_churn": -23,
+          "flicker": {
+            "roundtrips_le_2s": 14,
+            "vanish_events": 40,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 59,
+            "gt_correct": 20,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 32,
+            "correct_rate": 0.339
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 162,
+            "removed_after_grace": 23,
+            "entered": 53,
+            "handover_retired": 25,
+            "enter_delayed": 61,
+            "untracked_rows": 0,
+            "held_rows_total": 103
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7333,
+            "R": 0.6055,
+            "Top1": 0.8761,
+            "removed": 26,
+            "renamed": 23,
+            "order_inv": 12,
+            "churn_total": 61
+          },
+          "delta_P": -0.0384,
+          "delta_R": -0.0459,
+          "d_churn": -12,
+          "flicker": {
+            "roundtrips_le_2s": 5,
+            "vanish_events": 25,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 15,
+            "gt_correct": 2,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.1333
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 34,
+            "removed_after_grace": 18,
+            "entered": 32,
+            "handover_retired": 9,
+            "enter_delayed": 35,
+            "untracked_rows": 0,
+            "held_rows_total": 22
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 63.0
+    },
+    {
+      "variant": "grace=1.6,enter=1",
+      "kw": {
+        "exit_grace_s": 1.6,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8198,
+            "R": 0.8349,
+            "Top1": 0.9512,
+            "removed": 49,
+            "renamed": 38,
+            "order_inv": 56,
+            "churn_total": 143
+          },
+          "delta_P": -0.0447,
+          "delta_R": 0.0153,
+          "d_churn": 6,
+          "flicker": {
+            "roundtrips_le_2s": 17,
+            "vanish_events": 47,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 70,
+            "gt_correct": 20,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 43,
+            "correct_rate": 0.2857
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 160,
+            "removed_after_grace": 13,
+            "entered": 60,
+            "handover_retired": 34,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 126
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7288,
+            "R": 0.6575,
+            "Top1": 0.874,
+            "removed": 32,
+            "renamed": 25,
+            "order_inv": 13,
+            "churn_total": 70
+          },
+          "delta_P": -0.0429,
+          "delta_R": 0.0061,
+          "d_churn": -3,
+          "flicker": {
+            "roundtrips_le_2s": 7,
+            "vanish_events": 27,
+            "roundtrip_gap_median": 2.7,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 15,
+            "gt_correct": 2,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.1333
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 34,
+            "removed_after_grace": 17,
+            "entered": 35,
+            "handover_retired": 10,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 24
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 20.0
+    },
+    {
+      "variant": "grace=1.6,enter=2",
+      "kw": {
+        "exit_grace_s": 1.6,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8349,
+            "R": 0.8196,
+            "Top1": 0.9606,
+            "removed": 45,
+            "renamed": 32,
+            "order_inv": 37,
+            "churn_total": 114
+          },
+          "delta_P": -0.0296,
+          "delta_R": 0.0,
+          "d_churn": -23,
+          "flicker": {
+            "roundtrips_le_2s": 12,
+            "vanish_events": 38,
+            "roundtrip_gap_median": 1.2,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 67,
+            "gt_correct": 21,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 39,
+            "correct_rate": 0.3134
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 185,
+            "removed_after_grace": 19,
+            "entered": 51,
+            "handover_retired": 27,
+            "enter_delayed": 59,
+            "untracked_rows": 0,
+            "held_rows_total": 116
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7333,
+            "R": 0.6055,
+            "Top1": 0.8761,
+            "removed": 26,
+            "renamed": 23,
+            "order_inv": 12,
+            "churn_total": 61
+          },
+          "delta_P": -0.0384,
+          "delta_R": -0.0459,
+          "d_churn": -12,
+          "flicker": {
+            "roundtrips_le_2s": 5,
+            "vanish_events": 25,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 15,
+            "gt_correct": 2,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.1333
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 34,
+            "removed_after_grace": 18,
+            "entered": 32,
+            "handover_retired": 9,
+            "enter_delayed": 35,
+            "untracked_rows": 0,
+            "held_rows_total": 22
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 65.0
+    },
+    {
+      "variant": "grace=2.0,enter=1",
+      "kw": {
+        "exit_grace_s": 2.0,
+        "enter_min_frames": 1
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8155,
+            "R": 0.8379,
+            "Top1": 0.9514,
+            "removed": 48,
+            "renamed": 38,
+            "order_inv": 57,
+            "churn_total": 143
+          },
+          "delta_P": -0.049,
+          "delta_R": 0.0183,
+          "d_churn": 6,
+          "flicker": {
+            "roundtrips_le_2s": 16,
+            "vanish_events": 46,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 78,
+            "gt_correct": 21,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 50,
+            "correct_rate": 0.2692
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 173,
+            "removed_after_grace": 11,
+            "entered": 59,
+            "handover_retired": 35,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 138
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7082,
+            "R": 0.6606,
+            "Top1": 0.8745,
+            "removed": 30,
+            "renamed": 25,
+            "order_inv": 20,
+            "churn_total": 75
+          },
+          "delta_P": -0.0635,
+          "delta_R": 0.0092,
+          "d_churn": 2,
+          "flicker": {
+            "roundtrips_le_2s": 6,
+            "vanish_events": 24,
+            "roundtrip_gap_median": 2.7,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 23,
+            "gt_correct": 3,
+            "gt_wrong_tile": 6,
+            "no_gt_at_pos": 14,
+            "correct_rate": 0.1304
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 51,
+            "removed_after_grace": 13,
+            "entered": 33,
+            "handover_retired": 11,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 40
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 17.0
+    },
+    {
+      "variant": "grace=2.0,enter=2",
+      "kw": {
+        "exit_grace_s": 2.0,
+        "enter_min_frames": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8277,
+            "R": 0.8226,
+            "Top1": 0.9607,
+            "removed": 45,
+            "renamed": 32,
+            "order_inv": 40,
+            "churn_total": 117
+          },
+          "delta_P": -0.0368,
+          "delta_R": 0.003,
+          "d_churn": -20,
+          "flicker": {
+            "roundtrips_le_2s": 12,
+            "vanish_events": 38,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 75,
+            "gt_correct": 22,
+            "gt_wrong_tile": 7,
+            "no_gt_at_pos": 46,
+            "correct_rate": 0.2933
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 204,
+            "removed_after_grace": 18,
+            "entered": 51,
+            "handover_retired": 27,
+            "enter_delayed": 58,
+            "untracked_rows": 0,
+            "held_rows_total": 127
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7097,
+            "R": 0.6055,
+            "Top1": 0.8761,
+            "removed": 25,
+            "renamed": 24,
+            "order_inv": 11,
+            "churn_total": 60
+          },
+          "delta_P": -0.062,
+          "delta_R": -0.0459,
+          "d_churn": -13,
+          "flicker": {
+            "roundtrips_le_2s": 3,
+            "vanish_events": 22,
+            "roundtrip_gap_median": 3.6,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 21,
+            "gt_correct": 1,
+            "gt_wrong_tile": 6,
+            "no_gt_at_pos": 14,
+            "correct_rate": 0.0476
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 51,
+            "removed_after_grace": 13,
+            "entered": 30,
+            "handover_retired": 11,
+            "enter_delayed": 33,
+            "untracked_rows": 0,
+            "held_rows_total": 35
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 65.0
+    },
+    {
+      "variant": "grace=0.3,enter=1,hits>=2",
+      "kw": {
+        "exit_grace_s": 0.3,
+        "enter_min_frames": 1,
+        "hold_min_hits": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8603,
+            "R": 0.8287,
+            "Top1": 0.9644,
+            "removed": 60,
+            "renamed": 37,
+            "order_inv": 48,
+            "churn_total": 145
+          },
+          "delta_P": -0.0042,
+          "delta_R": 0.0091,
+          "d_churn": 8,
+          "flicker": {
+            "roundtrips_le_2s": 25,
+            "vanish_events": 61,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 20,
+            "gt_correct": 10,
+            "gt_wrong_tile": 3,
+            "no_gt_at_pos": 7,
+            "correct_rate": 0.5
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 59,
+            "removed_after_grace": 40,
+            "entered": 72,
+            "handover_retired": 21,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 38
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 1.0
+    },
+    {
+      "variant": "grace=0.3,enter=1,hits>=3",
+      "kw": {
+        "exit_grace_s": 0.3,
+        "enter_min_frames": 1,
+        "hold_min_hits": 3
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8631,
+            "R": 0.8287,
+            "Top1": 0.9644,
+            "removed": 64,
+            "renamed": 36,
+            "order_inv": 47,
+            "churn_total": 147
+          },
+          "delta_P": -0.0014,
+          "delta_R": 0.0091,
+          "d_churn": 10,
+          "flicker": {
+            "roundtrips_le_2s": 28,
+            "vanish_events": 64,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 14,
+            "gt_correct": 6,
+            "gt_wrong_tile": 3,
+            "no_gt_at_pos": 5,
+            "correct_rate": 0.4286
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 47,
+            "removed_after_grace": 47,
+            "entered": 75,
+            "handover_retired": 17,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 30
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": -4.0
+    },
+    {
+      "variant": "grace=0.45,enter=1,hits>=2",
+      "kw": {
+        "exit_grace_s": 0.45,
+        "enter_min_frames": 1,
+        "hold_min_hits": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8603,
+            "R": 0.8287,
+            "Top1": 0.9644,
+            "removed": 60,
+            "renamed": 37,
+            "order_inv": 48,
+            "churn_total": 145
+          },
+          "delta_P": -0.0042,
+          "delta_R": 0.0091,
+          "d_churn": 8,
+          "flicker": {
+            "roundtrips_le_2s": 25,
+            "vanish_events": 61,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 20,
+            "gt_correct": 10,
+            "gt_wrong_tile": 3,
+            "no_gt_at_pos": 7,
+            "correct_rate": 0.5
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 59,
+            "removed_after_grace": 40,
+            "entered": 72,
+            "handover_retired": 21,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 38
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 1.0
+    },
+    {
+      "variant": "grace=0.45,enter=1,hits>=3",
+      "kw": {
+        "exit_grace_s": 0.45,
+        "enter_min_frames": 1,
+        "hold_min_hits": 3
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8631,
+            "R": 0.8287,
+            "Top1": 0.9644,
+            "removed": 64,
+            "renamed": 36,
+            "order_inv": 47,
+            "churn_total": 147
+          },
+          "delta_P": -0.0014,
+          "delta_R": 0.0091,
+          "d_churn": 10,
+          "flicker": {
+            "roundtrips_le_2s": 28,
+            "vanish_events": 64,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 14,
+            "gt_correct": 6,
+            "gt_wrong_tile": 3,
+            "no_gt_at_pos": 5,
+            "correct_rate": 0.4286
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 47,
+            "removed_after_grace": 47,
+            "entered": 75,
+            "handover_retired": 17,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 30
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": -4.0
+    },
+    {
+      "variant": "grace=0.6,enter=1,hits>=2",
+      "kw": {
+        "exit_grace_s": 0.6,
+        "enter_min_frames": 1,
+        "hold_min_hits": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8421,
+            "R": 0.8318,
+            "Top1": 0.9544,
+            "removed": 55,
+            "renamed": 38,
+            "order_inv": 52,
+            "churn_total": 145
+          },
+          "delta_P": -0.0224,
+          "delta_R": 0.0122,
+          "d_churn": 8,
+          "flicker": {
+            "roundtrips_le_2s": 19,
+            "vanish_events": 54,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 35,
+            "gt_correct": 14,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 16,
+            "correct_rate": 0.4
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 90,
+            "removed_after_grace": 29,
+            "entered": 65,
+            "handover_retired": 25,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 65
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 7.0
+    },
+    {
+      "variant": "grace=0.6,enter=1,hits>=3",
+      "kw": {
+        "exit_grace_s": 0.6,
+        "enter_min_frames": 1,
+        "hold_min_hits": 3
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8447,
+            "R": 0.8318,
+            "Top1": 0.9544,
+            "removed": 61,
+            "renamed": 37,
+            "order_inv": 50,
+            "churn_total": 148
+          },
+          "delta_P": -0.0198,
+          "delta_R": 0.0122,
+          "d_churn": 11,
+          "flicker": {
+            "roundtrips_le_2s": 24,
+            "vanish_events": 59,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 28,
+            "gt_correct": 9,
+            "gt_wrong_tile": 4,
+            "no_gt_at_pos": 15,
+            "correct_rate": 0.3214
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 75,
+            "removed_after_grace": 39,
+            "entered": 70,
+            "handover_retired": 20,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 55
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": -1.0
+    },
+    {
+      "variant": "grace=0.9,enter=1,hits>=2",
+      "kw": {
+        "exit_grace_s": 0.9,
+        "enter_min_frames": 1,
+        "hold_min_hits": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8318,
+            "R": 0.8318,
+            "Top1": 0.9544,
+            "removed": 53,
+            "renamed": 38,
+            "order_inv": 54,
+            "churn_total": 145
+          },
+          "delta_P": -0.0327,
+          "delta_R": 0.0122,
+          "d_churn": 8,
+          "flicker": {
+            "roundtrips_le_2s": 19,
+            "vanish_events": 51,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 45,
+            "gt_correct": 16,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 24,
+            "correct_rate": 0.3556
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 109,
+            "removed_after_grace": 25,
+            "entered": 64,
+            "handover_retired": 26,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 83
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 3,
+            "removed_after_grace": 33,
+            "entered": 42,
+            "handover_retired": 1,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 2
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 7.0
+    },
+    {
+      "variant": "grace=0.9,enter=1,hits>=3",
+      "kw": {
+        "exit_grace_s": 0.9,
+        "enter_min_frames": 1,
+        "hold_min_hits": 3
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8344,
+            "R": 0.8318,
+            "Top1": 0.9544,
+            "removed": 59,
+            "renamed": 37,
+            "order_inv": 53,
+            "churn_total": 149
+          },
+          "delta_P": -0.0301,
+          "delta_R": 0.0122,
+          "d_churn": 12,
+          "flicker": {
+            "roundtrips_le_2s": 24,
+            "vanish_events": 56,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 37,
+            "gt_correct": 11,
+            "gt_wrong_tile": 4,
+            "no_gt_at_pos": 22,
+            "correct_rate": 0.2973
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 93,
+            "removed_after_grace": 35,
+            "entered": 69,
+            "handover_retired": 21,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 72
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 3,
+            "removed_after_grace": 33,
+            "entered": 42,
+            "handover_retired": 1,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 2
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": -2.0
+    },
+    {
+      "variant": "grace=1.2,enter=1,hits>=2",
+      "kw": {
+        "exit_grace_s": 1.2,
+        "enter_min_frames": 1,
+        "hold_min_hits": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8267,
+            "R": 0.8318,
+            "Top1": 0.9544,
+            "removed": 52,
+            "renamed": 38,
+            "order_inv": 54,
+            "churn_total": 144
+          },
+          "delta_P": -0.0378,
+          "delta_R": 0.0122,
+          "d_churn": 7,
+          "flicker": {
+            "roundtrips_le_2s": 19,
+            "vanish_events": 51,
+            "roundtrip_gap_median": 0.9,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 53,
+            "gt_correct": 18,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 30,
+            "correct_rate": 0.3396
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 124,
+            "removed_after_grace": 24,
+            "entered": 64,
+            "handover_retired": 27,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 97
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7279,
+            "R": 0.6544,
+            "Top1": 0.8735,
+            "removed": 33,
+            "renamed": 25,
+            "order_inv": 13,
+            "churn_total": 71
+          },
+          "delta_P": -0.0438,
+          "delta_R": 0.003,
+          "d_churn": -2,
+          "flicker": {
+            "roundtrips_le_2s": 8,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 2.7,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 14,
+            "gt_correct": 1,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.0714
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 31,
+            "removed_after_grace": 18,
+            "entered": 36,
+            "handover_retired": 10,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 21
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 15.0
+    },
+    {
+      "variant": "grace=1.2,enter=1,hits>=3",
+      "kw": {
+        "exit_grace_s": 1.2,
+        "enter_min_frames": 1,
+        "hold_min_hits": 3
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8318,
+            "R": 0.8318,
+            "Top1": 0.9544,
+            "removed": 58,
+            "renamed": 37,
+            "order_inv": 54,
+            "churn_total": 149
+          },
+          "delta_P": -0.0327,
+          "delta_R": 0.0122,
+          "d_churn": 12,
+          "flicker": {
+            "roundtrips_le_2s": 24,
+            "vanish_events": 56,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 44,
+            "gt_correct": 13,
+            "gt_wrong_tile": 4,
+            "no_gt_at_pos": 27,
+            "correct_rate": 0.2955
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 107,
+            "removed_after_grace": 34,
+            "entered": 69,
+            "handover_retired": 22,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 85
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7279,
+            "R": 0.6544,
+            "Top1": 0.8735,
+            "removed": 33,
+            "renamed": 25,
+            "order_inv": 13,
+            "churn_total": 71
+          },
+          "delta_P": -0.0438,
+          "delta_R": 0.003,
+          "d_churn": -2,
+          "flicker": {
+            "roundtrips_le_2s": 8,
+            "vanish_events": 28,
+            "roundtrip_gap_median": 2.7,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 14,
+            "gt_correct": 1,
+            "gt_wrong_tile": 5,
+            "no_gt_at_pos": 8,
+            "correct_rate": 0.0714
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 29,
+            "removed_after_grace": 20,
+            "entered": 36,
+            "handover_retired": 8,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 21
+          }
+        }
+      },
+      "feasible": false,
+      "gain_score": 5.0
+    },
+    {
+      "variant": "grace=0.6,enter=1,states=active",
+      "kw": {
+        "exit_grace_s": 0.6,
+        "enter_min_frames": 1,
+        "hold_states": [
+          "active"
+        ]
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "removed": 70,
+            "renamed": 33,
+            "order_inv": 34,
+            "churn_total": 137
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 34,
+            "vanish_events": 70,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 81,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 0.0
+    },
+    {
+      "variant": "grace=0.6,enter=1,states=active,hits>=2",
+      "kw": {
+        "exit_grace_s": 0.6,
+        "enter_min_frames": 1,
+        "hold_states": [
+          "active"
+        ],
+        "hold_min_hits": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "removed": 70,
+            "renamed": 33,
+            "order_inv": 34,
+            "churn_total": 137
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 34,
+            "vanish_events": 70,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 81,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 0.0
+    },
+    {
+      "variant": "grace=1.2,enter=1,states=active",
+      "kw": {
+        "exit_grace_s": 1.2,
+        "enter_min_frames": 1,
+        "hold_states": [
+          "active"
+        ]
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "removed": 70,
+            "renamed": 33,
+            "order_inv": 34,
+            "churn_total": 137
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 34,
+            "vanish_events": 70,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 81,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 0.0
+    },
+    {
+      "variant": "grace=1.2,enter=1,states=active,hits>=2",
+      "kw": {
+        "exit_grace_s": 1.2,
+        "enter_min_frames": 1,
+        "hold_states": [
+          "active"
+        ],
+        "hold_min_hits": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "removed": 70,
+            "renamed": 33,
+            "order_inv": 34,
+            "churn_total": 137
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 34,
+            "vanish_events": 70,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 81,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 0.0
+    },
+    {
+      "variant": "grace=2.0,enter=1,states=active",
+      "kw": {
+        "exit_grace_s": 2.0,
+        "enter_min_frames": 1,
+        "hold_states": [
+          "active"
+        ]
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "removed": 70,
+            "renamed": 33,
+            "order_inv": 34,
+            "churn_total": 137
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 34,
+            "vanish_events": 70,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 81,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 0.0
+    },
+    {
+      "variant": "grace=2.0,enter=1,states=active,hits>=2",
+      "kw": {
+        "exit_grace_s": 2.0,
+        "enter_min_frames": 1,
+        "hold_states": [
+          "active"
+        ],
+        "hold_min_hits": 2
+      },
+      "caches": {
+        "dense": {
+          "got": {
+            "P": 0.8645,
+            "R": 0.8196,
+            "Top1": 0.964,
+            "removed": 70,
+            "renamed": 33,
+            "order_inv": 34,
+            "churn_total": 137
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 34,
+            "vanish_events": 70,
+            "roundtrip_gap_median": 0.6,
+            "frames": 201
+          },
+          "flicker_base": 34,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 201,
+            "present": 1193,
+            "held": 0,
+            "removed_after_grace": 70,
+            "entered": 81,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        },
+        "sparse": {
+          "got": {
+            "P": 0.7717,
+            "R": 0.6514,
+            "Top1": 0.895,
+            "removed": 39,
+            "renamed": 22,
+            "order_inv": 12,
+            "churn_total": 73
+          },
+          "delta_P": 0.0,
+          "delta_R": 0.0,
+          "d_churn": 0,
+          "flicker": {
+            "roundtrips_le_2s": 13,
+            "vanish_events": 34,
+            "roundtrip_gap_median": 1.8,
+            "frames": 67
+          },
+          "flicker_base": 13,
+          "held_validity": {
+            "held_rows": 0,
+            "gt_correct": 0,
+            "gt_wrong_tile": 0,
+            "no_gt_at_pos": 0,
+            "correct_rate": 0.0
+          },
+          "hyst_stats": {
+            "calls": 67,
+            "present": 357,
+            "held": 0,
+            "removed_after_grace": 34,
+            "entered": 42,
+            "handover_retired": 0,
+            "enter_delayed": 0,
+            "untracked_rows": 0,
+            "held_rows_total": 0
+          }
+        }
+      },
+      "feasible": true,
+      "gain_score": 0.0
+    }
+  ],
+  "chosen": {
+    "variant": "grace=0.3,enter=1,hits>=2",
+    "kw": {
+      "exit_grace_s": 0.3,
+      "enter_min_frames": 1,
+      "hold_min_hits": 2
+    },
+    "gain_score": 1.0,
+    "tuning_caches": {
+      "dense": {
+        "got": {
+          "P": 0.8603,
+          "R": 0.8287,
+          "Top1": 0.9644,
+          "removed": 60,
+          "renamed": 37,
+          "order_inv": 48,
+          "churn_total": 145
+        },
+        "delta_P": -0.0042,
+        "delta_R": 0.0091,
+        "d_churn": 8,
+        "flicker": {
+          "roundtrips_le_2s": 25,
+          "vanish_events": 61,
+          "roundtrip_gap_median": 0.6,
+          "frames": 201
+        },
+        "flicker_base": 34,
+        "held_validity": {
+          "held_rows": 20,
+          "gt_correct": 10,
+          "gt_wrong_tile": 3,
+          "no_gt_at_pos": 7,
+          "correct_rate": 0.5
+        },
+        "hyst_stats": {
+          "calls": 201,
+          "present": 1193,
+          "held": 59,
+          "removed_after_grace": 40,
+          "entered": 72,
+          "handover_retired": 21,
+          "enter_delayed": 0,
+          "untracked_rows": 0,
+          "held_rows_total": 38
+        }
+      },
+      "sparse": {
+        "got": {
+          "P": 0.7717,
+          "R": 0.6514,
+          "Top1": 0.895,
+          "removed": 39,
+          "renamed": 22,
+          "order_inv": 12,
+          "churn_total": 73
+        },
+        "delta_P": 0.0,
+        "delta_R": 0.0,
+        "d_churn": 0,
+        "flicker": {
+          "roundtrips_le_2s": 13,
+          "vanish_events": 34,
+          "roundtrip_gap_median": 1.8,
+          "frames": 67
+        },
+        "flicker_base": 13,
+        "held_validity": {
+          "held_rows": 0,
+          "gt_correct": 0,
+          "gt_wrong_tile": 0,
+          "no_gt_at_pos": 0,
+          "correct_rate": 0.0
+        },
+        "hyst_stats": {
+          "calls": 67,
+          "present": 357,
+          "held": 0,
+          "removed_after_grace": 34,
+          "entered": 42,
+          "handover_retired": 0,
+          "enter_delayed": 0,
+          "untracked_rows": 0,
+          "held_rows_total": 0
+        }
+      }
+    }
+  },
+  "holdout_final": {
+    "got": {
+      "P": 0.9231,
+      "R": 0.8372,
+      "Top1": 1.0,
+      "removed": 33,
+      "renamed": 11,
+      "order_inv": 2,
+      "churn_total": 46
+    },
+    "baseline": {
+      "P": 0.9231,
+      "R": 0.8372,
+      "Top1": 1.0,
+      "removed": 33,
+      "renamed": 11,
+      "order_inv": 2,
+      "churn_total": 46
+    },
+    "flicker": {
+      "roundtrips_le_2s": 15,
+      "vanish_events": 39,
+      "roundtrip_gap_median": 1.8,
+      "frames": 45
+    },
+    "flicker_baseline": {
+      "roundtrips_le_2s": 15,
+      "vanish_events": 39,
+      "roundtrip_gap_median": 1.8,
+      "frames": 45
+    },
+    "held_validity": {
+      "held_rows": 0,
+      "gt_correct": 0,
+      "gt_wrong_tile": 0,
+      "no_gt_at_pos": 0,
+      "correct_rate": 0.0
+    },
+    "hyst_stats": {
+      "calls": 45,
+      "present": 507,
+      "held": 0,
+      "removed_after_grace": 39,
+      "entered": 56,
+      "handover_retired": 0,
+      "enter_delayed": 0,
+      "untracked_rows": 0,
+      "held_rows_total": 0
+    },
+    "delta_P": 0.0,
+    "delta_R": 0.0,
+    "d_churn": 0,
+    "d_flicker": 0
+  }
+}
