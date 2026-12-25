@@ -1,0 +1,176 @@
+{
+  "40-100 dense": {
+    "snap_times": 39,
+    "gt_rows": 327,
+    "pred_rows": 358,
+    "pos_matched": 282,
+    "correct": 265,
+    "precision": 0.7402,
+    "recall": 0.8104,
+    "pos_recall": 0.8624,
+    "top1": 0.9397,
+    "churn": {
+      "transitions": 200,
+      "removed_events": 71,
+      "renamed_at_pos_events": 42,
+      "order_inversions": 86,
+      "order_inv_transitions": 17,
+      "removed_per_100_transitions": 35.5
+    },
+    "input_ceiling_no_memory": {
+      "snap_times": 39,
+      "gt_rows": 327,
+      "pred_rows": 371,
+      "pos_matched": 299,
+      "correct": 287,
+      "precision": 0.7736,
+      "recall": 0.8777,
+      "pos_recall": 0.9144,
+      "top1": 0.9599,
+      "churn": {
+        "transitions": 200,
+        "removed_events": 193,
+        "renamed_at_pos_events": 115,
+        "order_inversions": 801,
+        "order_inv_transitions": 127,
+        "removed_per_100_transitions": 96.5
+      }
+    },
+    "raw_tracks_no_stale_filter": null,
+    "history_rows_only": {
+      "snap_times": 39,
+      "gt_rows": 327,
+      "pred_rows": 518,
+      "pos_matched": 291,
+      "correct": 260,
+      "precision": 0.5019,
+      "recall": 0.7951,
+      "pos_recall": 0.8899,
+      "top1": 0.8935,
+      "churn": {
+        "transitions": 200,
+        "removed_events": 66,
+        "renamed_at_pos_events": 56,
+        "order_inversions": 199,
+        "order_inv_transitions": 24,
+        "removed_per_100_transitions": 33.0
+      }
+    }
+  },
+  "40-100 sparse": {
+    "snap_times": 39,
+    "gt_rows": 327,
+    "pred_rows": 340,
+    "pos_matched": 244,
+    "correct": 212,
+    "precision": 0.6235,
+    "recall": 0.6483,
+    "pos_recall": 0.7462,
+    "top1": 0.8689,
+    "churn": {
+      "transitions": 66,
+      "removed_events": 35,
+      "renamed_at_pos_events": 27,
+      "order_inversions": 12,
+      "order_inv_transitions": 6,
+      "removed_per_100_transitions": 53.0
+    },
+    "input_ceiling_no_memory": {
+      "snap_times": 39,
+      "gt_rows": 327,
+      "pred_rows": 387,
+      "pos_matched": 299,
+      "correct": 291,
+      "precision": 0.7519,
+      "recall": 0.8899,
+      "pos_recall": 0.9144,
+      "top1": 0.9732,
+      "churn": {
+        "transitions": 66,
+        "removed_events": 83,
+        "renamed_at_pos_events": 55,
+        "order_inversions": 319,
+        "order_inv_transitions": 43,
+        "removed_per_100_transitions": 125.8
+      }
+    },
+    "raw_tracks_no_stale_filter": null,
+    "history_rows_only": {
+      "snap_times": 39,
+      "gt_rows": 327,
+      "pred_rows": 427,
+      "pos_matched": 255,
+      "correct": 209,
+      "precision": 0.4895,
+      "recall": 0.6391,
+      "pos_recall": 0.7798,
+      "top1": 0.8196,
+      "churn": {
+        "transitions": 66,
+        "removed_events": 30,
+        "renamed_at_pos_events": 27,
+        "order_inversions": 19,
+        "order_inv_transitions": 6,
+        "removed_per_100_transitions": 45.5
+      }
+    }
+  },
+  "280-320 holdout": {
+    "snap_times": 7,
+    "gt_rows": 86,
+    "pred_rows": 91,
+    "pos_matched": 75,
+    "correct": 74,
+    "precision": 0.8132,
+    "recall": 0.8605,
+    "pos_recall": 0.8721,
+    "top1": 0.9867,
+    "churn": {
+      "transitions": 44,
+      "removed_events": 31,
+      "renamed_at_pos_events": 12,
+      "order_inversions": 18,
+      "order_inv_transitions": 4,
+      "removed_per_100_transitions": 70.5
+    },
+    "input_ceiling_no_memory": {
+      "snap_times": 7,
+      "gt_rows": 86,
+      "pred_rows": 93,
+      "pos_matched": 79,
+      "correct": 74,
+      "precision": 0.7957,
+      "recall": 0.8605,
+      "pos_recall": 0.9186,
+      "top1": 0.9367,
+      "churn": {
+        "transitions": 44,
+        "removed_events": 68,
+        "renamed_at_pos_events": 72,
+        "order_inversions": 354,
+        "order_inv_transitions": 42,
+        "removed_per_100_transitions": 154.5
+      }
+    },
+    "raw_tracks_no_stale_filter": null,
+    "history_rows_only": {
+      "snap_times": 7,
+      "gt_rows": 86,
+      "pred_rows": 101,
+      "pos_matched": 75,
+      "correct": 74,
+      "precision": 0.7327,
+      "recall": 0.8605,
+      "pos_recall": 0.8721,
+      "top1": 0.9867,
+      "churn": {
+        "transitions": 44,
+        "removed_events": 29,
+        "renamed_at_pos_events": 14,
+        "order_inversions": 19,
+        "order_inv_transitions": 4,
+        "removed_per_100_transitions": 65.9
+      }
+    }
+  }
+}
