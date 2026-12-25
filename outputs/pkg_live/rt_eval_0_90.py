@@ -84,7 +84,7 @@ def center(b):
     return ((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)
 
 
-def run_once(t0, dur):
+def run_once(t0, dur, doc_lo: float = 0.0, doc_hi: float = 200.0):
     apply_mode_env("post")
     from mahjong import live_server as LS
     from mahjong.glasses import load_ruleset_config
@@ -93,9 +93,9 @@ def run_once(t0, dur):
 
     video = find_video()
     rules = load_ruleset_config("hainan_mahjong")
-    doc = build_replay_document(build_simulated_document(rules, 0.0, 200.0, seed=3), 0.0, 200.0, mode="sync")[0]
-    t_start = max(0.0, t0 - 6.0)
-    t_end = min(199.0, t0 + dur + 2.0)
+    doc = build_replay_document(build_simulated_document(rules, doc_lo, doc_hi, seed=3), doc_lo, doc_hi, mode="sync")[0]
+    t_start = max(doc_lo, t0 - 6.0)
+    t_end = min(doc_hi - 1.0, t0 + dur + 2.0)
     analysis = LiveAnalysisSession(doc, start_time=t_start, end_time=t_end, mode="sync", video_name=video.name)
     record = LiveSessionRecord(
         session_id=f"rt_{int(time.time())}", video_path=str(video), start_time=t_start, end_time=t_end,
@@ -243,6 +243,8 @@ def main():
     ap.add_argument("--dur", type=float, default=90.0)
     ap.add_argument("--out", default=str(LIVE / "rt_live_r1.json"))
     ap.add_argument("--env", default="", help="逗号分隔 KEY=VAL，在导入 live_server 前设置，用于吞吐参数 A/B")
+    ap.add_argument("--doc-lo", type=float, default=0.0)
+    ap.add_argument("--doc-hi", type=float, default=340.0)
     args = ap.parse_args()
     for pair in [p for p in args.env.split(",") if p.strip()]:
         k, _, v = pair.partition("=")
@@ -254,8 +256,8 @@ def main():
         else:
             os.environ[k] = v
     os.environ.setdefault("MAHJONG_WHITE_GUARD", "1")
-    snaps, status, err = run_once(args.t0, args.dur)
-    river, hand_gt = load_gt_all((0.0, 200.0))
+    snaps, status, err = run_once(args.t0, args.dur, args.doc_lo, args.doc_hi)
+    river, hand_gt = load_gt_all((0.0, args.doc_hi))
     res = score(snaps, river, hand_gt, args.t0, args.dur)
     res.update({"status": status, "error": err, "t0": args.t0, "dur": args.dur,
                 "env": {k: os.environ.get(k) for k in ("MAHJONG_HAND_ORDER_STABLE", "MAHJONG_FAST_TABLE_MODE", "MAHJONG_FAST_ROI_GAP", "MAHJONG_KEYFRAME_GATE")},

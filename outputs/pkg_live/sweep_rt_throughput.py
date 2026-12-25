@@ -70,28 +70,39 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--t0", type=float, default=55.0)
     ap.add_argument("--dur", type=float, default=35.0)
+    ap.add_argument("--only", default="", help="只跑这些配置前缀，逗号分隔，例如 A,E,G")
+    ap.add_argument("--rounds", type=int, default=1, help="重复轮数（交错顺序跑，用于抗机器负载噪声）")
+    ap.add_argument("--tag", default="", help="输出文件名后缀")
     args = ap.parse_args()
+    wanted = [w.strip() for w in args.only.split(",") if w.strip()]
+    configs = [c for c in CONFIGS if not wanted or c[0].split("_")[0] in wanted]
+    plan = []
+    for r in range(max(1, args.rounds)):
+        # 交错顺序：每轮换一个起点，避免固定顺序的系统性负载偏差
+        k = r % max(1, len(configs))
+        plan.extend(configs[k:] + configs[:k])
     results = {}
-    for name, env in CONFIGS:
-        tag = name.split("_")[0]
+    for idx, (name, env) in enumerate(plan):
+        tag = name.split("_")[0] + (f"_r{idx}" if len(plan) > len(configs) else "")
         out = LIVE / f"rt_sweep_{tag}.json"
         if out.exists():
             out.unlink()
         d = run(name, env, args.t0, args.dur, out)
         if not d:
             continue
-        results[name] = {"env": env, "updates_per_s": d.get("snaps_per_s"), "fast_ratio": d.get("fast_ratio"),
-                         "lag_mean": d.get("lag_mean"), "lag_p90": d.get("lag_p90"), "lag_max": d.get("lag_max"),
-                         "n_snaps": d.get("n_snaps"), "rows": d.get("rows_river_pos"),
-                         "ledger": d.get("ledger_pos"), "ledger_name": d.get("ledger_name"), "hand": d.get("hand_name")}
-        rp = results[name]["rows"] or {}
-        lg = results[name]["ledger"] or {}
-        print(f"[{name:22s}] upd/s={results[name]['updates_per_s']} fast={results[name]['fast_ratio']} "
-              f"lag={results[name]['lag_mean']}/{results[name]['lag_p90']} "
+        results[tag] = {"name": name, "env": env, "t0": args.t0, "updates_per_s": d.get("snaps_per_s"),
+                        "fast_ratio": d.get("fast_ratio"), "lag_mean": d.get("lag_mean"), "lag_p90": d.get("lag_p90"),
+                        "n_snaps": d.get("n_snaps"), "rows": d.get("rows_river_pos"),
+                        "ledger": d.get("ledger_pos"), "ledger_name": d.get("ledger_name"), "hand": d.get("hand_name")}
+        rp = results[tag]["rows"] or {}
+        lg = results[tag]["ledger"] or {}
+        print(f"[{tag:12s} {name:20s}] upd/s={results[tag]['updates_per_s']} fast={results[tag]['fast_ratio']} "
+              f"lag={results[tag]['lag_mean']}/{results[tag]['lag_p90']} "
               f"| rows A={rp.get('all_correct')} R={rp.get('recall')} T={rp.get('top1')} "
               f"| ledgP={lg.get('precision')} R={lg.get('recall')} T={lg.get('top1')} | gt={rp.get('gt')}", flush=True)
-    (LIVE / "rt_sweep_throughput.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("wrote rt_sweep_throughput.json")
+    fname = f"rt_sweep_throughput{args.tag}.json"
+    (LIVE / fname).write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("wrote", fname)
 
 
 if __name__ == "__main__":

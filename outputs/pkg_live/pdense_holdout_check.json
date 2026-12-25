@@ -1,0 +1,52 @@
+[
+  {
+    "tag": "NEW_r4",
+    "t0": 55.0,
+    "rows": {
+      "all_correct": 0.6587,
+      "recall": 0.7665,
+      "top1": 0.8594,
+      "precision_pos": 0.5,
+      "hits": 220,
+      "matched": 256,
+      "pred": 440,
+      "gt": 334
+    },
+    "ledger": {
+      "precision": 0.4873,
+      "recall": 0.518,
+      "top1": 0.8122,
+      "hits": 173,
+      "pred": 355,
+      "gt": 334
+    },
+    "upd": 1.829,
+    "lag": 0.596,
+    "fast": 0.031
+  },
+  {
+    "tag": "OLD_r5",
+    "t0": 55.0,
+    "rows": {
+      "all_correct": 0.707,
+      "recall": 0.8408,
+      "top1": 0.8409,
+      "precision_pos": 0.4713,
+      "hits": 222,
+      "matched": 264,
+      "pred": 471,
+      "gt": 314
+    },
+    "ledger": {
+      "precision": 0.5489,
+      "recall": 0.6433,
+      "top1": 0.8938,
+      "hits": 202,
+      "pred": 368,
+      "gt": 314
+    },
+    "upd": 1.686,
+    "lag": 0.594,
+    "fast": 0.034
+  }
+]

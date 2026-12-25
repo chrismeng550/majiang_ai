@@ -1,0 +1,277 @@
+[
+  {
+    "label": "稠密 0.3s（离线上界）",
+    "n_frames": 301,
+    "rate_per_s": 3.34,
+    "tol": 0.45,
+    "rows": {
+      "gt_total": 402,
+      "hits": 350,
+      "matched": 360,
+      "fp_rows": 321,
+      "all_correct": 0.8706,
+      "recall": 0.8955,
+      "top1": 0.9722,
+      "covered_frames": 76,
+      "gt_frames": 76,
+      "coverage": 1.0
+    },
+    "ledger": {
+      "precision_pos": 0.4865,
+      "recall_pos": 0.6294,
+      "top1_pos": 0.9336
+    },
+    "jumps": 8,
+    "ledger_pred": 520
+  },
+  {
+    "label": "均匀抽帧 0.9s",
+    "n_frames": 101,
+    "rate_per_s": 1.12,
+    "tol": 0.5,
+    "rows": {
+      "gt_total": 402,
+      "hits": 326,
+      "matched": 341,
+      "fp_rows": 347,
+      "all_correct": 0.8109,
+      "recall": 0.8483,
+      "top1": 0.956,
+      "covered_frames": 76,
+      "gt_frames": 76,
+      "coverage": 1.0
+    },
+    "ledger": {
+      "precision_pos": 0.4464,
+      "recall_pos": 0.5697,
+      "top1_pos": 0.9087
+    },
+    "jumps": 4,
+    "ledger_pred": 513
+  },
+  {
+    "label": "变化驱动 0.9s",
+    "n_frames": 66,
+    "rate_per_s": 0.74,
+    "tol": 0.5,
+    "rows": {
+      "gt_total": 314,
+      "hits": 231,
+      "matched": 256,
+      "fp_rows": 321,
+      "all_correct": 0.7357,
+      "recall": 0.8153,
+      "top1": 0.9023,
+      "covered_frames": 64,
+      "gt_frames": 76,
+      "coverage": 0.842
+    },
+    "ledger": {
+      "precision_pos": 0.3272,
+      "recall_pos": 0.4496,
+      "top1_pos": 0.8013
+    },
+    "jumps": 1,
+    "ledger_pred": 382
+  },
+  {
+    "label": "均匀抽帧 1.2s",
+    "n_frames": 76,
+    "rate_per_s": 0.84,
+    "tol": 0.65,
+    "rows": {
+      "gt_total": 402,
+      "hits": 316,
+      "matched": 340,
+      "fp_rows": 354,
+      "all_correct": 0.7861,
+      "recall": 0.8458,
+      "top1": 0.9294,
+      "covered_frames": 76,
+      "gt_frames": 76,
+      "coverage": 1.0
+    },
+    "ledger": {
+      "precision_pos": 0.5194,
+      "recall_pos": 0.5225,
+      "top1_pos": 0.8878
+    },
+    "jumps": 0,
+    "ledger_pred": 335
+  },
+  {
+    "label": "变化驱动 1.2s",
+    "n_frames": 52,
+    "rate_per_s": 0.58,
+    "tol": 0.65,
+    "rows": {
+      "gt_total": 354,
+      "hits": 251,
+      "matched": 279,
+      "fp_rows": 283,
+      "all_correct": 0.709,
+      "recall": 0.7881,
+      "top1": 0.8996,
+      "covered_frames": 66,
+      "gt_frames": 76,
+      "coverage": 0.868
+    },
+    "ledger": {
+      "precision_pos": 0.3285,
+      "recall_pos": 0.3808,
+      "top1_pos": 0.7913
+    },
+    "jumps": 3,
+    "ledger_pred": 277
+  },
+  {
+    "label": "均匀抽帧 1.6s",
+    "n_frames": 51,
+    "rate_per_s": 0.57,
+    "tol": 0.85,
+    "rows": {
+      "gt_total": 387,
+      "hits": 298,
+      "matched": 332,
+      "fp_rows": 342,
+      "all_correct": 0.77,
+      "recall": 0.8579,
+      "top1": 0.8976,
+      "covered_frames": 74,
+      "gt_frames": 76,
+      "coverage": 0.974
+    },
+    "ledger": {
+      "precision_pos": 0.4606,
+      "recall_pos": 0.4895,
+      "top1_pos": 0.8731
+    },
+    "jumps": 2,
+    "ledger_pred": 254
+  },
+  {
+    "label": "变化驱动 1.6s",
+    "n_frames": 43,
+    "rate_per_s": 0.48,
+    "tol": 0.85,
+    "rows": {
+      "gt_total": 372,
+      "hits": 266,
+      "matched": 300,
+      "fp_rows": 281,
+      "all_correct": 0.7151,
+      "recall": 0.8065,
+      "top1": 0.8867,
+      "covered_frames": 72,
+      "gt_frames": 76,
+      "coverage": 0.947
+    },
+    "ledger": {
+      "precision_pos": 0.4238,
+      "recall_pos": 0.4064,
+      "top1_pos": 0.7876
+    },
+    "jumps": 2,
+    "ledger_pred": 210
+  },
+  {
+    "label": "均匀抽帧 2.2s",
+    "n_frames": 38,
+    "rate_per_s": 0.43,
+    "tol": 1.15,
+    "rows": {
+      "gt_total": 375,
+      "hits": 242,
+      "matched": 290,
+      "fp_rows": 316,
+      "all_correct": 0.6453,
+      "recall": 0.7733,
+      "top1": 0.8345,
+      "covered_frames": 72,
+      "gt_frames": 76,
+      "coverage": 0.947
+    },
+    "ledger": {
+      "precision_pos": 0.3216,
+      "recall_pos": 0.3842,
+      "top1_pos": 0.7684
+    },
+    "jumps": 0,
+    "ledger_pred": 227
+  },
+  {
+    "label": "变化驱动 2.2s",
+    "n_frames": 33,
+    "rate_per_s": 0.37,
+    "tol": 1.15,
+    "rows": {
+      "gt_total": 377,
+      "hits": 249,
+      "matched": 298,
+      "fp_rows": 347,
+      "all_correct": 0.6605,
+      "recall": 0.7905,
+      "top1": 0.8356,
+      "covered_frames": 72,
+      "gt_frames": 76,
+      "coverage": 0.947
+    },
+    "ledger": {
+      "precision_pos": 0.2969,
+      "recall_pos": 0.3908,
+      "top1_pos": 0.7473
+    },
+    "jumps": 0,
+    "ledger_pred": 229
+  },
+  {
+    "label": "均匀抽帧 3.0s",
+    "n_frames": 31,
+    "rate_per_s": 0.34,
+    "tol": 1.55,
+    "rows": {
+      "gt_total": 402,
+      "hits": 255,
+      "matched": 297,
+      "fp_rows": 332,
+      "all_correct": 0.6343,
+      "recall": 0.7388,
+      "top1": 0.8586,
+      "covered_frames": 76,
+      "gt_frames": 76,
+      "coverage": 1.0
+    },
+    "ledger": {
+      "precision_pos": 0.3611,
+      "recall_pos": 0.4333,
+      "top1_pos": 0.8387
+    },
+    "jumps": 1,
+    "ledger_pred": 144
+  },
+  {
+    "label": "变化驱动 3.0s",
+    "n_frames": 25,
+    "rate_per_s": 0.28,
+    "tol": 1.55,
+    "rows": {
+      "gt_total": 377,
+      "hits": 243,
+      "matched": 294,
+      "fp_rows": 309,
+      "all_correct": 0.6446,
+      "recall": 0.7798,
+      "top1": 0.8265,
+      "covered_frames": 70,
+      "gt_frames": 76,
+      "coverage": 0.921
+    },
+    "ledger": {
+      "precision_pos": 0.322,
+      "recall_pos": 0.3065,
+      "top1_pos": 0.8261
+    },
+    "jumps": 0,
+    "ledger_pred": 59
+  }
+]

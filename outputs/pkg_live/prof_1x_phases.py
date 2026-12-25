@@ -89,7 +89,19 @@ def main():
     ap.add_argument("--t0", type=float, default=55.0)
     ap.add_argument("--dur", type=float, default=35.0)
     ap.add_argument("--out", default=str(LIVE / "prof_1x_phases.json"))
+    ap.add_argument("--env", default="", help="逗号分隔 KEY=VAL，在导入 live_server 前设置")
     args = ap.parse_args()
+    for pair in [p for p in args.env.split(",") if p.strip()]:
+        k, _, v = pair.partition("=")
+        k, v = k.strip(), v.strip()
+        if not k:
+            continue
+        if v == "" or v.lower() == "none":
+            import os
+            os.environ.pop(k, None)
+        else:
+            import os
+            os.environ[k] = v
 
     install_patches()
     import rt_eval_0_90 as RT

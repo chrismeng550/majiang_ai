@@ -1,0 +1,236 @@
+{
+  "A_r0": {
+    "name": "A_当前默认",
+    "env": "",
+    "t0": 55.0,
+    "updates_per_s": 1.371,
+    "fast_ratio": 0.083,
+    "lag_mean": 0.802,
+    "lag_p90": 1.122,
+    "n_snaps": 48,
+    "rows": {
+      "all_correct": 0.6677,
+      "recall": 0.7188,
+      "top1": 0.9289,
+      "precision_pos": 0.4849,
+      "hits": 209,
+      "matched": 225,
+      "pred": 431,
+      "gt": 313
+    },
+    "ledger": {
+      "precision": 0.5321,
+      "recall": 0.5559,
+      "top1": 0.8969,
+      "hits": 174,
+      "pred": 327,
+      "gt": 313
+    },
+    "ledger_name": {
+      "precision": 0.6483,
+      "recall": 0.6773
+    },
+    "hand": {
+      "precision": 0.8742,
+      "recall": 0.9658,
+      "hits": 424,
+      "pred": 485,
+      "gt": 439
+    }
+  },
+  "E_r1": {
+    "name": "E_noDense",
+    "env": "MAHJONG_PLAY_DENSE=0",
+    "t0": 55.0,
+    "updates_per_s": 1.8,
+    "fast_ratio": 0.048,
+    "lag_mean": 0.61,
+    "lag_p90": 0.843,
+    "n_snaps": 63,
+    "rows": {
+      "all_correct": 0.7313,
+      "recall": 0.7612,
+      "top1": 0.9608,
+      "precision_pos": 0.5385,
+      "hits": 245,
+      "matched": 255,
+      "pred": 455,
+      "gt": 335
+    },
+    "ledger": {
+      "precision": 0.5822,
+      "recall": 0.6239,
+      "top1": 0.9457,
+      "hits": 209,
+      "pred": 359,
+      "gt": 335
+    },
+    "ledger_name": {
+      "precision": 0.6657,
+      "recall": 0.7134
+    },
+    "hand": {
+      "precision": 0.9089,
+      "recall": 0.9756,
+      "hits": 479,
+      "pred": 527,
+      "gt": 491
+    }
+  },
+  "G_r2": {
+    "name": "G_ROIgap999_noDense",
+    "env": "MAHJONG_FAST_ROI_GAP=999,MAHJONG_PLAY_DENSE=0",
+    "t0": 55.0,
+    "updates_per_s": 1.743,
+    "fast_ratio": 0.033,
+    "lag_mean": 0.634,
+    "lag_p90": 0.843,
+    "n_snaps": 61,
+    "rows": {
+      "all_correct": 0.7038,
+      "recall": 0.7962,
+      "top1": 0.884,
+      "precision_pos": 0.5104,
+      "hits": 221,
+      "matched": 250,
+      "pred": 433,
+      "gt": 314
+    },
+    "ledger": {
+      "precision": 0.5307,
+      "recall": 0.6051,
+      "top1": 0.8636,
+      "hits": 190,
+      "pred": 358,
+      "gt": 314
+    },
+    "ledger_name": {
+      "precision": 0.65,
+      "recall": 0.7038
+    },
+    "hand": {
+      "precision": 0.8964,
+      "recall": 0.9677,
+      "hits": 450,
+      "pred": 502,
+      "gt": 465
+    }
+  },
+  "E_r3": {
+    "name": "E_noDense",
+    "env": "MAHJONG_PLAY_DENSE=0",
+    "t0": 55.0,
+    "updates_per_s": 1.086,
+    "fast_ratio": 0.132,
+    "lag_mean": 1.048,
+    "lag_p90": 1.405,
+    "n_snaps": 38,
+    "rows": {
+      "all_correct": 0.6898,
+      "recall": 0.8548,
+      "top1": 0.8069,
+      "precision_pos": 0.4553,
+      "hits": 209,
+      "matched": 259,
+      "pred": 459,
+      "gt": 303
+    },
+    "ledger": {
+      "precision": 0.4448,
+      "recall": 0.4785,
+      "top1": 0.7796,
+      "hits": 145,
+      "pred": 326,
+      "gt": 303
+    },
+    "ledger_name": {
+      "precision": 0.6196,
+      "recall": 0.6667
+    },
+    "hand": {
+      "precision": 0.8962,
+      "recall": 0.9614,
+      "hits": 423,
+      "pred": 472,
+      "gt": 440
+    }
+  },
+  "G_r4": {
+    "name": "G_ROIgap999_noDense",
+    "env": "MAHJONG_FAST_ROI_GAP=999,MAHJONG_PLAY_DENSE=0",
+    "t0": 55.0,
+    "updates_per_s": 1.486,
+    "fast_ratio": 0.058,
+    "lag_mean": 0.766,
+    "lag_p90": 1.123,
+    "n_snaps": 52,
+    "rows": {
+      "all_correct": 0.7327,
+      "recall": 0.8018,
+      "top1": 0.9139,
+      "precision_pos": 0.5374,
+      "hits": 244,
+      "matched": 267,
+      "pred": 454,
+      "gt": 333
+    },
+    "ledger": {
+      "precision": 0.5845,
+      "recall": 0.6336,
+      "top1": 0.9095,
+      "hits": 211,
+      "pred": 361,
+      "gt": 333
+    },
+    "ledger_name": {
+      "precision": 0.6704,
+      "recall": 0.7267
+    },
+    "hand": {
+      "precision": 0.9044,
+      "recall": 0.9633,
+      "hits": 473,
+      "pred": 523,
+      "gt": 491
+    }
+  },
+  "A_r5": {
+    "name": "A_当前默认",
+    "env": "",
+    "t0": 55.0,
+    "updates_per_s": 1.629,
+    "fast_ratio": 0.07,
+    "lag_mean": 0.605,
+    "lag_p90": 0.843,
+    "n_snaps": 57,
+    "rows": {
+      "all_correct": 0.578,
+      "recall": 0.7768,
+      "top1": 0.7441,
+      "precision_pos": 0.4109,
+      "hits": 189,
+      "matched": 254,
+      "pred": 460,
+      "gt": 327
+    },
+    "ledger": {
+      "precision": 0.5,
+      "recall": 0.4679,
+      "top1": 0.801,
+      "hits": 153,
+      "pred": 306,
+      "gt": 327
+    },
+    "ledger_name": {
+      "precision": 0.6471,
+      "recall": 0.6055
+    },
+    "hand": {
+      "precision": 0.905,
+      "recall": 0.979,
+      "hits": 467,
+      "pred": 516,
+      "gt": 477
+    }
+  }
+}
