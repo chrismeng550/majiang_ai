@@ -39,6 +39,7 @@ from .capabilities import (
     env_release_hits,
     runtime_config_from_env,
 )
+from .dead_ledger import filter_dead_history_rows
 from .diagnostics import DiagnosticsRecorder, diag_log_path, target_from_row
 from .game_io import GameDocument
 from .glasses import (
@@ -2993,6 +2994,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             _hist_raw = memory.history_rows()
             _all_tr = list(getattr(memory, "_tracks", {}).values()) + list(getattr(memory, "_gone", []))
             _hist_raw = _drop_stale_occluded_history(_hist_raw, _all_tr, max_misses=8)
+            # 死牌视图准入（MAHJONG_DEAD_LEDGER_VIEW=0 可回退）：隐藏 occluded 态预测残留行
+            # （离线三缓存 P +2.86/+5.60/+0.70pp，不动 TableMemory 内部状态，恢复观测即回来）。
+            if _env_flag("MAHJONG_DEAD_LEDGER_VIEW", "1"):
+                _hist_raw = filter_dead_history_rows(_hist_raw, hide_occluded=True)
             _hb = [r.get("box") for r in (res.get("hand") or []) if r.get("box")]
             res["table_history"] = _filter_hand_band_history(_hist_raw, _hb, frame_w, frame_h)
         res["table_tracks"] = tracked
