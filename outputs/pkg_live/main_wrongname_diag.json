@@ -1,0 +1,2113 @@
+{
+  "dense": {
+    "P": 0.8645,
+    "R": 0.8196,
+    "top1": 0.964,
+    "churn": [
+      70,
+      33,
+      34
+    ],
+    "n_wrong_name": 12,
+    "buckets": {
+      "label_lag": 4,
+      "no_det": 4,
+      "classifier_wrong": 1,
+      "wrong_det_gt_nearby": 3
+    },
+    "cases": [
+      {
+        "t": 69.268,
+        "gt": "1条",
+        "pred": "2条",
+        "track_id": 41,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 59,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 457.8,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 71.5,
+          "conflict": false
+        },
+        "det_tile": "1条",
+        "det_conf": 0.8,
+        "cls_tile": "1条",
+        "cls_conf": 0.8,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "1条",
+            "conf": 0.8,
+            "cls_tile": "1条",
+            "cls_conf": 0.8,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 70.843,
+        "gt": "9万",
+        "pred": "北风",
+        "track_id": 39,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 27,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 414.6,
+          "moving": true,
+          "reid_active": true,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "9万",
+        "det_conf": 0.982,
+        "cls_tile": "9万",
+        "cls_conf": 0.982,
+        "label_source": "auto",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "9万",
+            "conf": 0.982,
+            "cls_tile": "9万",
+            "cls_conf": 0.982,
+            "owner": null
+          },
+          {
+            "tile": "9筒",
+            "conf": 0.163,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 74.326,
+        "gt": "红中",
+        "pred": "北风",
+        "track_id": 2,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 139,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 74.8,
+          "conflict": true
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "红中",
+            "conf": 0.622,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 74.96,
+        "gt": "北风",
+        "pred": "白板",
+        "track_id": 56,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 54,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 1018.3,
+          "moving": true,
+          "reid_active": true,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "北风",
+        "det_conf": 0.999,
+        "cls_tile": "北风",
+        "cls_conf": 0.999,
+        "label_source": "reid",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.999,
+            "cls_tile": "北风",
+            "cls_conf": 0.999,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 83.458,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 33,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 92,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 543.3,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 84.1,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.939,
+        "cls_tile": "北风",
+        "cls_conf": 0.939,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "发财",
+            "conf": 0.766,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "北风",
+            "conf": 0.987,
+            "cls_tile": "北风",
+            "cls_conf": 0.987,
+            "owner": null
+          },
+          {
+            "tile": "北风",
+            "conf": 0.939,
+            "cls_tile": "北风",
+            "cls_conf": 0.939,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 86.08,
+        "gt": "9万",
+        "pred": "发财",
+        "track_id": 51,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 51,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": true,
+          "reid_active": true,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "auto",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "9万",
+            "conf": 0.994,
+            "cls_tile": "9万",
+            "cls_conf": 0.994,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 86.08,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 20,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 106,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "auto",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.863,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 87.247,
+        "gt": "3筒",
+        "pred": "9万",
+        "track_id": 1,
+        "bucket": "classifier_wrong",
+        "flags": {
+          "confirmed": true,
+          "hits": 107,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 439.6,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 78.7,
+          "conflict": false
+        },
+        "det_tile": "9万",
+        "det_conf": 0.987,
+        "cls_tile": "9万",
+        "cls_conf": 0.987,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "9万",
+            "conf": 0.987,
+            "cls_tile": "9万",
+            "cls_conf": 0.987,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 87.247,
+        "gt": "红中",
+        "pred": "8条",
+        "track_id": 2,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 139,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 184.7,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 74.8,
+          "conflict": true
+        },
+        "det_tile": "3筒",
+        "det_conf": 0.17,
+        "cls_tile": "",
+        "cls_conf": 0.0,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "红中",
+            "conf": 0.821,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "3筒",
+            "conf": 0.17,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 87.247,
+        "gt": "9万",
+        "pred": "发财",
+        "track_id": 51,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 51,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": true,
+          "reid_active": true,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "auto",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "9万",
+            "conf": 0.987,
+            "cls_tile": "9万",
+            "cls_conf": 0.987,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 98.5,
+        "gt": "9万",
+        "pred": "红中",
+        "track_id": 1,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 107,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 752.0,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 78.7,
+          "conflict": false
+        },
+        "det_tile": "红中",
+        "det_conf": 0.748,
+        "cls_tile": "",
+        "cls_conf": 0.0,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "红中",
+            "conf": 0.748,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "9万",
+            "conf": 0.978,
+            "cls_tile": "9万",
+            "cls_conf": 0.978,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 98.5,
+        "gt": "红中",
+        "pred": "北风",
+        "track_id": 27,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 112,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 1088.1,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 63.1,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.973,
+        "cls_tile": "北风",
+        "cls_conf": 0.973,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "红中",
+            "conf": 0.748,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "9万",
+            "conf": 0.978,
+            "cls_tile": "9万",
+            "cls_conf": 0.978,
+            "owner": null
+          },
+          {
+            "tile": "北风",
+            "conf": 0.973,
+            "cls_tile": "北风",
+            "cls_conf": 0.973,
+            "owner": null
+          }
+        ]
+      }
+    ]
+  },
+  "sparse": {
+    "P": 0.7717,
+    "R": 0.6514,
+    "top1": 0.895,
+    "churn": [
+      39,
+      22,
+      12
+    ],
+    "n_wrong_name": 31,
+    "buckets": {
+      "label_lag": 10,
+      "wrong_det_gt_nearby": 11,
+      "no_det": 9,
+      "classifier_wrong": 1
+    },
+    "cases": [
+      {
+        "t": 68.0,
+        "gt": "发财",
+        "pred": "2条",
+        "track_id": 30,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 23,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 743.8,
+          "moving": false,
+          "reid_active": true,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 71.5,
+          "conflict": false
+        },
+        "det_tile": "发财",
+        "det_conf": 0.998,
+        "cls_tile": "发财",
+        "cls_conf": 0.998,
+        "label_source": "strong_refresh",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "发财",
+            "conf": 0.998,
+            "cls_tile": "发财",
+            "cls_conf": 0.998,
+            "owner": null
+          },
+          {
+            "tile": "西风",
+            "conf": 0.998,
+            "cls_tile": "西风",
+            "cls_conf": 0.998,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 70.3,
+        "gt": "1条",
+        "pred": "西风",
+        "track_id": 20,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 34,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 172.4,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "白板",
+        "det_conf": 0.8,
+        "cls_tile": "白板",
+        "cls_conf": 0.8,
+        "label_source": "auto",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "1条",
+            "conf": 0.971,
+            "cls_tile": "1条",
+            "cls_conf": 0.971,
+            "owner": null
+          },
+          {
+            "tile": "白板",
+            "conf": 0.8,
+            "cls_tile": "白板",
+            "cls_conf": 0.8,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 70.843,
+        "gt": "1条",
+        "pred": "西风",
+        "track_id": 20,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 34,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 172.4,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "白板",
+        "det_conf": 0.8,
+        "cls_tile": "白板",
+        "cls_conf": 0.8,
+        "label_source": "auto",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "1条",
+            "conf": 0.971,
+            "cls_tile": "1条",
+            "cls_conf": 0.971,
+            "owner": null
+          },
+          {
+            "tile": "白板",
+            "conf": 0.8,
+            "cls_tile": "白板",
+            "cls_conf": 0.8,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 74.326,
+        "gt": "红中",
+        "pred": "北风",
+        "track_id": 36,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 23,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 573.4,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "红中",
+        "det_conf": 0.994,
+        "cls_tile": "红中",
+        "cls_conf": 0.994,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "红中",
+            "conf": 0.994,
+            "cls_tile": "红中",
+            "cls_conf": 0.994,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 74.96,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 20,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 34,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "auto",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.804,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 74.96,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 9,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 41,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": true,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "reid",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.996,
+            "cls_tile": "北风",
+            "cls_conf": 0.996,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 75.46,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 20,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 34,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "auto",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.804,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "1条",
+            "conf": 0.786,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 75.46,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 9,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 41,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": true,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "reid",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.996,
+            "cls_tile": "北风",
+            "cls_conf": 0.996,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 76.0,
+        "gt": "白板",
+        "pred": "西风",
+        "track_id": 40,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 5,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 745.3,
+          "moving": false,
+          "reid_active": true,
+          "moved": false,
+          "claimed": true,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "白板",
+        "det_conf": 0.995,
+        "cls_tile": "白板",
+        "cls_conf": 0.995,
+        "label_source": "strong_refresh",
+        "settled": false,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "白板",
+            "conf": 0.995,
+            "cls_tile": "白板",
+            "cls_conf": 0.995,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 76.0,
+        "gt": "北风",
+        "pred": "1条",
+        "track_id": 30,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 23,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 1038.9,
+          "moving": false,
+          "reid_active": true,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 71.5,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.873,
+        "cls_tile": "",
+        "cls_conf": 0.0,
+        "label_source": "strong_refresh",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.873,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "1条",
+            "conf": 0.833,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 76.0,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 9,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 41,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 1395.6,
+          "moving": true,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "西风",
+        "det_conf": 0.98,
+        "cls_tile": "西风",
+        "cls_conf": 0.98,
+        "label_source": "reid",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.998,
+            "cls_tile": "北风",
+            "cls_conf": 0.998,
+            "owner": null
+          },
+          {
+            "tile": "西风",
+            "conf": 0.98,
+            "cls_tile": "西风",
+            "cls_conf": 0.98,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 76.187,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 9,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 41,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 1395.6,
+          "moving": true,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "西风",
+        "det_conf": 0.98,
+        "cls_tile": "西风",
+        "cls_conf": 0.98,
+        "label_source": "reid",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.998,
+            "cls_tile": "北风",
+            "cls_conf": 0.998,
+            "owner": null
+          },
+          {
+            "tile": "西风",
+            "conf": 0.98,
+            "cls_tile": "西风",
+            "cls_conf": 0.98,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 76.187,
+        "gt": "白板",
+        "pred": "西风",
+        "track_id": 40,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 5,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 745.3,
+          "moving": false,
+          "reid_active": true,
+          "moved": false,
+          "claimed": true,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "白板",
+        "det_conf": 0.995,
+        "cls_tile": "白板",
+        "cls_conf": 0.995,
+        "label_source": "strong_refresh",
+        "settled": false,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "白板",
+            "conf": 0.995,
+            "cls_tile": "白板",
+            "cls_conf": 0.995,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 79.0,
+        "gt": "红中",
+        "pred": "发财",
+        "track_id": 21,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 18,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "strong_refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "红中",
+            "conf": 0.999,
+            "cls_tile": "红中",
+            "cls_conf": 0.999,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 82.902,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 38,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 18,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 912.5,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 94.9,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.984,
+        "cls_tile": "北风",
+        "cls_conf": 0.984,
+        "label_source": "refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "发财",
+            "conf": 0.998,
+            "cls_tile": "发财",
+            "cls_conf": 0.998,
+            "owner": null
+          },
+          {
+            "tile": "北风",
+            "conf": 0.984,
+            "cls_tile": "北风",
+            "cls_conf": 0.984,
+            "owner": null
+          },
+          {
+            "tile": "4条",
+            "conf": 0.612,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 83.458,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 38,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 18,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 912.5,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 94.9,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.984,
+        "cls_tile": "北风",
+        "cls_conf": 0.984,
+        "label_source": "refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "发财",
+            "conf": 0.998,
+            "cls_tile": "发财",
+            "cls_conf": 0.998,
+            "owner": null
+          },
+          {
+            "tile": "北风",
+            "conf": 0.984,
+            "cls_tile": "北风",
+            "cls_conf": 0.984,
+            "owner": null
+          },
+          {
+            "tile": "4条",
+            "conf": 0.612,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 86.08,
+        "gt": "1条",
+        "pred": "北风",
+        "track_id": 38,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 18,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 705.7,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 94.9,
+          "conflict": false
+        },
+        "det_tile": "1条",
+        "det_conf": 0.723,
+        "cls_tile": "",
+        "cls_conf": 0.0,
+        "label_source": "refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "1条",
+            "conf": 0.723,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 86.08,
+        "gt": "北风",
+        "pred": "4条",
+        "track_id": 63,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 14,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 880.6,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 94.9,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.994,
+        "cls_tile": "北风",
+        "cls_conf": 0.994,
+        "label_source": "refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.994,
+            "cls_tile": "北风",
+            "cls_conf": 0.994,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 86.08,
+        "gt": "北风",
+        "pred": "西风",
+        "track_id": 51,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 9,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 867.6,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "西风",
+        "det_conf": 0.955,
+        "cls_tile": "西风",
+        "cls_conf": 0.955,
+        "label_source": "auto",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.872,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "西风",
+            "conf": 0.955,
+            "cls_tile": "西风",
+            "cls_conf": 0.955,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 87.247,
+        "gt": "3筒",
+        "pred": "北风",
+        "track_id": 28,
+        "bucket": "classifier_wrong",
+        "flags": {
+          "confirmed": true,
+          "hits": 14,
+          "locked": true,
+          "q": 0.902,
+          "sharp": 108.3,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "2条",
+        "det_conf": 0.676,
+        "cls_tile": "8条",
+        "cls_conf": 0.753,
+        "label_source": "strong_refresh",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "2条",
+            "conf": 0.676,
+            "cls_tile": "8条",
+            "cls_conf": 0.753,
+            "owner": null
+          },
+          {
+            "tile": "9万",
+            "conf": 0.521,
+            "cls_tile": "9万",
+            "cls_conf": 0.521,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 87.247,
+        "gt": "北风",
+        "pred": "4条",
+        "track_id": 63,
+        "bucket": "label_lag",
+        "flags": {
+          "confirmed": true,
+          "hits": 14,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 366.8,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 94.9,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.896,
+        "cls_tile": "北风",
+        "cls_conf": 0.896,
+        "label_source": "refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "北风",
+            "conf": 0.896,
+            "cls_tile": "北风",
+            "cls_conf": 0.896,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 89.221,
+        "gt": "发财",
+        "pred": "3筒",
+        "track_id": 9,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 41,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": true,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": true
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "reid",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "1条",
+            "conf": 0.77,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "发财",
+            "conf": 0.993,
+            "cls_tile": "发财",
+            "cls_conf": 0.993,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 89.221,
+        "gt": "3筒",
+        "pred": "北风",
+        "track_id": 28,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 14,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "strong_refresh",
+        "settled": false,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "3筒",
+            "conf": 0.832,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 89.221,
+        "gt": "3筒",
+        "pred": "西风",
+        "track_id": 20,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 34,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 764.5,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "西风",
+        "det_conf": 0.964,
+        "cls_tile": "西风",
+        "cls_conf": 0.964,
+        "label_source": "auto",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "3筒",
+            "conf": 0.993,
+            "cls_tile": "3筒",
+            "cls_conf": 0.993,
+            "owner": null
+          },
+          {
+            "tile": "西风",
+            "conf": 0.964,
+            "cls_tile": "西风",
+            "cls_conf": 0.964,
+            "owner": null
+          },
+          {
+            "tile": "5筒",
+            "conf": 0.153,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 90.0,
+        "gt": "3筒",
+        "pred": "西风",
+        "track_id": 20,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 34,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 722.5,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "西风",
+        "det_conf": 0.977,
+        "cls_tile": "西风",
+        "cls_conf": 0.977,
+        "label_source": "auto",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "3筒",
+            "conf": 0.993,
+            "cls_tile": "3筒",
+            "cls_conf": 0.993,
+            "owner": null
+          },
+          {
+            "tile": "西风",
+            "conf": 0.977,
+            "cls_tile": "西风",
+            "cls_conf": 0.977,
+            "owner": null
+          },
+          {
+            "tile": "3筒",
+            "conf": 0.949,
+            "cls_tile": "3筒",
+            "cls_conf": 0.949,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 90.54,
+        "gt": "3筒",
+        "pred": "西风",
+        "track_id": 20,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 34,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 722.5,
+          "moving": false,
+          "reid_active": false,
+          "moved": true,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "西风",
+        "det_conf": 0.977,
+        "cls_tile": "西风",
+        "cls_conf": 0.977,
+        "label_source": "auto",
+        "settled": true,
+        "moved": true,
+        "near_gt": [
+          {
+            "tile": "3筒",
+            "conf": 0.993,
+            "cls_tile": "3筒",
+            "cls_conf": 0.993,
+            "owner": null
+          },
+          {
+            "tile": "西风",
+            "conf": 0.977,
+            "cls_tile": "西风",
+            "cls_conf": 0.977,
+            "owner": null
+          },
+          {
+            "tile": "3筒",
+            "conf": 0.949,
+            "cls_tile": "3筒",
+            "cls_conf": 0.949,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 95.0,
+        "gt": "3筒",
+        "pred": "西风",
+        "track_id": 38,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 18,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 1261.7,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 94.9,
+          "conflict": false
+        },
+        "det_tile": "西风",
+        "det_conf": 0.999,
+        "cls_tile": "西风",
+        "cls_conf": 0.999,
+        "label_source": "refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "3筒",
+            "conf": 0.999,
+            "cls_tile": "3筒",
+            "cls_conf": 0.999,
+            "owner": null
+          },
+          {
+            "tile": "西风",
+            "conf": 0.999,
+            "cls_tile": "西风",
+            "cls_conf": 0.999,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 95.0,
+        "gt": "1条",
+        "pred": "红中",
+        "track_id": 60,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 15,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 97.6,
+          "conflict": false
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "1条",
+            "conf": 0.779,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 96.0,
+        "gt": "1条",
+        "pred": "发财",
+        "track_id": 63,
+        "bucket": "no_det",
+        "flags": {
+          "confirmed": true,
+          "hits": 14,
+          "locked": true,
+          "q": 0.0,
+          "sharp": null,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": 94.9,
+          "conflict": false
+        },
+        "det_tile": "",
+        "det_conf": null,
+        "cls_tile": "",
+        "cls_conf": null,
+        "label_source": "refresh",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "1条",
+            "conf": 0.885,
+            "cls_tile": "1条",
+            "cls_conf": 0.885,
+            "owner": null
+          },
+          {
+            "tile": "3筒",
+            "conf": 0.102,
+            "cls_tile": "1条",
+            "cls_conf": 0.514,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 98.0,
+        "gt": "红中",
+        "pred": "北风",
+        "track_id": 80,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 11,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 1040.4,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.947,
+        "cls_tile": "北风",
+        "cls_conf": 0.947,
+        "label_source": "auto",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "红中",
+            "conf": 0.749,
+            "cls_tile": "",
+            "cls_conf": 0.0,
+            "owner": null
+          },
+          {
+            "tile": "北风",
+            "conf": 0.947,
+            "cls_tile": "北风",
+            "cls_conf": 0.947,
+            "owner": null
+          }
+        ]
+      },
+      {
+        "t": 98.5,
+        "gt": "红中",
+        "pred": "北风",
+        "track_id": 80,
+        "bucket": "wrong_det_gt_nearby",
+        "flags": {
+          "confirmed": true,
+          "hits": 11,
+          "locked": true,
+          "q": 1.0,
+          "sharp": 1088.1,
+          "moving": false,
+          "reid_active": false,
+          "moved": false,
+          "claimed": false,
+          "meld_id": null,
+          "user_fixed": false,
+          "event_frozen": false,
+          "mark_key": null,
+          "refresh_tile": "",
+          "refresh_streak": 0,
+          "refresh_weight": 0.0,
+          "refresh_t": -1000000000.0,
+          "conflict": false
+        },
+        "det_tile": "北风",
+        "det_conf": 0.973,
+        "cls_tile": "北风",
+        "cls_conf": 0.973,
+        "label_source": "auto",
+        "settled": true,
+        "moved": false,
+        "near_gt": [
+          {
+            "tile": "红中",
+            "conf": 1.0,
+            "cls_tile": "红中",
+            "cls_conf": 1.0,
+            "owner": null
+          },
+          {
+            "tile": "9万",
+            "conf": 0.978,
+            "cls_tile": "9万",
+            "cls_conf": 0.978,
+            "owner": null
+          },
+          {
+            "tile": "北风",
+            "conf": 0.973,
+            "cls_tile": "北风",
+            "cls_conf": 0.973,
+            "owner": null
+          }
+        ]
+      }
+    ]
+  }
+}
