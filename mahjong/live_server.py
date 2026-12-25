@@ -650,6 +650,40 @@ def _stabilize_hand_display_order(
     return result
 
 
+def _should_run_hand(
+    *, pace_v2: bool, fast: bool, hand_locked: bool, manual_active: bool, t: float,
+    last_hand_full_t: float, hgap: float, skipped_run: int, v2_pending: bool,
+    fast_recheck_allowed: bool, v2_gap_s: float,
+) -> bool:
+    """手牌是否在本帧做完整识别/复核（纯函数，便于精确单测）。
+
+    pace_v2=True（MAHJONG_HAND_PACE_V2 默认）：
+      - 手动纠错时段始终跑；
+      - 手牌未锁定：非 fast 帧立即尝试；fast 追帧至少隔 1 帧再试，避免每帧都跑整条手牌；
+      - 周期复核：fast 帧仅当 fast_recheck_allowed=True（MAHJONG_HAND_FAST_RECHECK=1）才参与，
+        且要求已跳过 ≥2 帧（或距上次 ≥max(hgap,3.0)s），防止追帧间隔 >hgap 时每帧都复核手牌；
+      - v2 待确认提前复核只在非 fast 帧触发且至少隔 1 帧。
+    pace_v2=False 时保持旧逻辑逐字等价。
+    """
+    if not pace_v2:
+        return bool(
+            (not hand_locked)
+            or manual_active
+            or ((not fast or fast_recheck_allowed) and (t - last_hand_full_t) >= hgap)
+            or (v2_pending and (t - last_hand_full_t) >= v2_gap_s)
+        )
+    if manual_active:
+        return True
+    if not hand_locked and (not fast or skipped_run >= 1):
+        return True
+    if (not fast or fast_recheck_allowed) and (t - last_hand_full_t) >= hgap:
+        if skipped_run >= 2 or (t - last_hand_full_t) >= max(hgap, 3.0):
+            return True
+    if v2_pending and not fast and (t - last_hand_full_t) >= v2_gap_s and skipped_run >= 1:
+        return True
+    return False
+
+
 def _filter_hand_band_history(
     history: Sequence[Any], hand_boxes: Sequence[Any], frame_w: float, frame_h: float,
 ) -> list[dict]:
@@ -2516,6 +2550,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     last_hand_save_t: Optional[float] = None
     last_hand_boxes: list[list[float]] = []   # 上一帧识别到的手牌框（快速帧跳过手牌识别时做横带过滤用）
     last_hand_full_t: float = -1e9            # 上一次完整识别手牌的时间（锁定后按 HAND_RECHECK_GAP 复核）
+    hand_skipped_run: int = 0                # 自上次完整手牌帧以来连续跳过手牌的帧数（防低帧率/追帧下每帧都复核手牌自锁）
     last_roi_t: float = -1e9                  # 上一次做中央牌堆局部放大检测（ROI）的时间
     ROI_GAP = 1.0                             # 动态播放时 ROI 局部放大检测的间隔（秒）：既保留召回又省 ~200ms/帧
     resume_reset = False   # 刚从“回放已保存结果”切回实时：下一帧先清空牌桌记忆/手牌，避免拿旧状态续上
@@ -2596,7 +2631,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
     def _run(frame: Any, t: float, rules: Any, fast: bool, roi: bool = True) -> dict[str, Any]:
         """单帧识别 + 手牌锁定 + 牌桌记忆（区域锁定 / 手来向 / 轮转归属 / 吃碰杠 / 规则纠错）。"""
-        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset, last_hand_boxes, last_hand_full_t, last_roi_t, applied_hand_melds, hand_disp_order
+        nonlocal prev_gray, region_lock, last_hand_sig, last_hand_save_t, resume_reset, last_hand_boxes, last_hand_full_t, last_roi_t, applied_hand_melds, hand_disp_order, hand_skipped_run
         if resume_reset:
             # 中间一段是回放、没跑实时识别：牌桌记忆停在回放前，直接续上会把旧轨迹套到新画面
             with contextlib.suppress(Exception):
@@ -2612,6 +2647,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             pending_origins.clear()   # Step 5A：重置后待回填的手来向也作废（框位置已不可信）
             last_hand_boxes = []
             last_hand_full_t = -1e9
+            hand_skipped_run = 0
             hand_disp_order = []
             resume_reset = False
         last_t = memory.last_t
@@ -2627,6 +2663,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             recent_frames.clear()
             last_hand_boxes = []
             last_hand_full_t = -1e9
+            hand_skipped_run = 0
             hand_disp_order = []
         gray = _small_gray(frame, 640)
         motion = None
@@ -2684,16 +2721,19 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             _hgap = float(_hgap_raw) if _hgap_raw else HAND_RECHECK_GAP
         except ValueError:
             _hgap = HAND_RECHECK_GAP
-        # fast 帧是否也复核手牌（默认开：缩短锁定手牌的错误持续时间；=0 回退旧的“仅非 fast 帧复核”）
-        _hfallow = _env_flag("MAHJONG_HAND_FAST_RECHECK", "1")
-        need_hand = (
-            (not hand_lock.locked)
-            or _manual_hand_active(record, t)
-            or ((not fast or _hfallow) and (t - last_hand_full_t) >= _hgap)
-            # Step 5A-R3：v2 证据层在完整手牌帧上看到待确认变化时，提前（最多每 0.6s 一次）复核手牌，
-            # 避免 3.5s 稀疏采样错过“摸牌→打牌”的短暂窗口；MAHJONG_HAND_V2=0 时完全不生效。
-            or (_hand_v2_enabled() and hand_tracker.change_pending()
-                and (t - last_hand_full_t) >= HAND_V2_RECHECK_GAP_S)
+        # 手牌复核防自锁（MAHJONG_HAND_PACE_V2=1 默认，设 0 回退旧逻辑）：
+        # 旧逻辑用播放时间 t-last_hand_full_t>=1.2s 判断，一旦追帧间隔 >1.2s 每帧都满足 → 91%~95% 帧都跑完整手牌分支
+        # （单帧从 ~343ms 涨到 ~750ms，实测 _detect 274→576ms + 手牌分类 ~95ms），牌桌反而越更越慢。
+        # 新逻辑：fast 追帧默认不做周期手牌复核；周期复核至少隔 2 个分析帧；手动纠错时段始终全量跑。
+        _pace_v2 = _env_flag("MAHJONG_HAND_PACE_V2", "1")
+        _hfallow = _env_flag("MAHJONG_HAND_FAST_RECHECK", "0" if _pace_v2 else "1")
+        need_hand = _should_run_hand(
+            pace_v2=_pace_v2, fast=fast, hand_locked=bool(hand_lock.locked),
+            manual_active=_manual_hand_active(record, t), t=float(t),
+            last_hand_full_t=float(last_hand_full_t), hgap=_hgap,
+            skipped_run=int(hand_skipped_run),
+            v2_pending=(_hand_v2_enabled() and hand_tracker.change_pending()),
+            fast_recheck_allowed=_hfallow, v2_gap_s=HAND_V2_RECHECK_GAP_S,
         )
         skip_hand = not need_hand
         hand_hint: list[list[float]] = []
@@ -2712,6 +2752,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 last_hand_boxes = [list(r["box"]) for r in res["hand"] if r.get("box")]
             if not res.get("hand_skipped"):
                 last_hand_full_t = float(t)
+                hand_skipped_run = 0
+            else:
+                hand_skipped_run += 1
+        elif skip_hand:
+            hand_skipped_run += 1
         if res.get("hand_skipped"):
             # 跳过手牌识别时，把手牌状态按锁定手牌回填，保证稳定器/锁定器不会误以为“手牌消失”
             res["hand_tiles"] = list(hand_lock.tiles) if hand_lock.locked else []

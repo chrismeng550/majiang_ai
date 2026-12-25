@@ -1533,11 +1533,38 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
       tilesEl.innerHTML = '<span class="muted">等待识别桌面打出的牌…（识别到后按时间顺序统一显示在这里）</span>';
       return;
     }
-    tilesEl.innerHTML = items.map(function(it){
-      var tile = String(it.tile || '?');
-      return '<span class="tile auto ' + suitClass(tile) + '" title="' +
-        esc((it.t != null ? fmtT(it.t) + ' · ' : '') + '自动识别 · 未归属（归属已关）') + '">' + esc(tile) + '</span>';
-    }).join('');
+    // 键控增量更新：key 序列未变时完全不碰 DOM（避免每次轮询 innerHTML 重建闪动），只增删真变化的牌节点
+    var wantKeys = items.map(function(it, idx){
+      return String(it.track_id != null ? ('t' + it.track_id) : ('i' + idx + '_' + (it.tile || '') + '_' + (it.t || 0)));
+    });
+    var curNodes = Array.prototype.slice.call(tilesEl.querySelectorAll('.tile.auto[data-ukey]'));
+    var same = (curNodes.length === items.length) && wantKeys.every(function(k, i){
+      return curNodes[i].dataset.ukey === k;
+    });
+    if (same) return;
+    var byKey = {}, keep = {};
+    curNodes.forEach(function(n){ if (!(n.dataset.ukey in byKey)) byKey[n.dataset.ukey] = n; });
+    wantKeys.forEach(function(k){ keep[k] = true; });
+    var prevNode = null;
+    wantKeys.forEach(function(k, idx){
+      var it = items[idx], node = null;
+      if (byKey[k] && keep[k] !== 'used') { node = byKey[k]; keep[k] = 'used'; }
+      else {
+        var tile = String(it.tile || '?');
+        node = document.createElement('span');
+        node.className = 'tile auto ' + suitClass(tile);
+        node.dataset.ukey = k;
+        node.textContent = tile;
+        node.title = (it.t != null ? fmtT(it.t) + ' · ' : '') + '自动识别 · 未归属（归属已关）';
+      }
+      var anchor = prevNode ? prevNode.nextSibling : tilesEl.firstChild;
+      if (node !== anchor) tilesEl.insertBefore(node, anchor);
+      prevNode = node;
+    });
+    Array.prototype.slice.call(tilesEl.childNodes).forEach(function(n){
+      var nk = (n.dataset && n.dataset.ukey);
+      if (!nk || !(nk in keep) || keep[nk] !== 'used') tilesEl.removeChild(n);
+    });
   }
 
   // ---------------- 学习模式：画面识别框 + 点击纠正 ----------------
