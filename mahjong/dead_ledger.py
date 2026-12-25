@@ -534,3 +534,63 @@ def filter_dead_history_rows(
             continue
         out.append(dict(r))
     return out
+
+
+def dedup_near_history_rows(
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    dedup_px: float = 25.0,
+) -> list[dict]:
+    """纯视图层极近位置去重：中心距 <= dedup_px（约 1/4 牌宽）的重复框只留优先级更高的一条。
+
+    只作用于 table_history 显示与牌池扣除出口，不改 TableMemory 内部轨迹，也不改行相对顺序
+    （保留原列表相对次序，避免新增乱序闪烁）。优先级：用户行 > 当前在画面无漏检 > 票份额高 > 命中多。
+    默认 dedup_px=25px，远小于相邻牌中心距（约 100–120px），不会把相邻两张真牌合并。
+    离线三缓存（叠加 hide_occluded 视图后）：稠密 P 0.7688→0.7836/R 0.8135→0.8196，
+    稀疏 P 0.6795→0.6928/R 不变，留出 P/R 不变。dedup_px<=0 时原样返回浅拷贝。
+    """
+    base = [dict(r) for r in (rows or ()) if isinstance(r, Mapping)]
+    if dedup_px <= 0.0 or not base:
+        return base
+
+    def _prio(r: Mapping[str, Any]) -> tuple:
+        src = str(r.get("source") or r.get("label_source") or "")
+        user = bool(r.get("user") or r.get("user_fixed") or src == "user")
+        try:
+            misses = float(r.get("misses") or 0.0)
+        except (TypeError, ValueError):
+            misses = 0.0
+        st = str(r.get("track_state") or "")
+        try:
+            share = float(r.get("share") if r.get("share") is not None else (r.get("conf") or 0.0))
+        except (TypeError, ValueError):
+            share = 0.0
+        try:
+            hits = float(r.get("hits") or 0.0)
+        except (TypeError, ValueError):
+            hits = 0.0
+        return (1 if user else 0, 1 if (misses <= 0.0 and st != "occluded") else 0, share, hits)
+
+    order = sorted(range(len(base)), key=lambda i: tuple(-x for x in _prio(base[i])))
+    chosen: list[int] = []
+    dropped: set[int] = set()
+    for i in order:
+        b = base[i].get("box")
+        if not b or len(b) < 4:
+            chosen.append(i)
+            continue
+        cx, cy = (float(b[0]) + float(b[2])) / 2.0, (float(b[1]) + float(b[3])) / 2.0
+        dup = False
+        for j in chosen:
+            rb = base[j].get("box")
+            if not rb or len(rb) < 4:
+                continue
+            rx, ry = (float(rb[0]) + float(rb[2])) / 2.0, (float(rb[1]) + float(rb[3])) / 2.0
+            if math.hypot(cx - rx, cy - ry) <= float(dedup_px):
+                dup = True
+                break
+        if dup:
+            dropped.add(i)
+        else:
+            chosen.append(i)
+    return [base[i] for i in range(len(base)) if i not in dropped]

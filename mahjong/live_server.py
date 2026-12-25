@@ -40,6 +40,7 @@ from .capabilities import (
     runtime_config_from_env,
 )
 from .dead_ledger import filter_dead_history_rows
+from .fp_filter_cand import apply_fp_filter
 from .diagnostics import DiagnosticsRecorder, diag_log_path, target_from_row
 from .game_io import GameDocument
 from .glasses import (
@@ -2999,7 +3000,14 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             if _env_flag("MAHJONG_DEAD_LEDGER_VIEW", "1"):
                 _hist_raw = filter_dead_history_rows(_hist_raw, hide_occluded=True)
             _hb = [r.get("box") for r in (res.get("hand") or []) if r.get("box")]
-            res["table_history"] = _filter_hand_band_history(_hist_raw, _hb, frame_w, frame_h)
+            _hist_out = _filter_hand_band_history(_hist_raw, _hb, frame_w, frame_h)
+            # 残余位置 FP 视图过滤（MAHJONG_FP_FILTER_VIEW=0 可回退）：低置信未静止行、规则冲突且检测/锁定
+            # 牌名不一致行隐藏 + 30px 近距去重（只动 table_history 视图与牌池扣除，不改 TableMemory 内部状态）。
+            # 离线三缓存（叠加 DEAD_LEDGER_VIEW 后）：稠密 P +9.57pp/R +0.61pp、稀疏 P +9.23pp/R +0.31pp、
+            # 留出 P +10.29pp/R -1.16pp（73→72 张），churn 大幅改善。
+            if _env_flag("MAHJONG_FP_FILTER_VIEW", "1"):
+                _hist_out = apply_fp_filter(_hist_out, now_t=float(t), tracks=_all_tr)
+            res["table_history"] = _hist_out
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
         res["turn"] = memory.summary()

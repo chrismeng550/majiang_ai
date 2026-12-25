@@ -1,0 +1,300 @@
+[
+ {
+  "tag": "FP0a",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 38,
+  "fps": 1.52,
+  "fast_share": 0.132,
+  "lag_mean_s": 0.736,
+  "lag_p50_s": 0.602,
+  "lag_p90_s": 0.906,
+  "ana_ms_fast_mean": 671.4,
+  "ana_ms_full_mean": 557.6,
+  "ana_cls_per_frame_mean": 4.95,
+  "full_ledger": {
+   "frames": 22,
+   "gt": 151,
+   "pred": 129,
+   "hits": 83,
+   "matched": 117,
+   "precision": 0.6434,
+   "recall": 0.5497,
+   "top1": 0.7094
+  },
+  "sparse_ledger": {
+   "frames": 52,
+   "gt": 211,
+   "pred": 256,
+   "hits": 106,
+   "matched": 158,
+   "precision": 0.4141,
+   "recall": 0.5024,
+   "top1": 0.6709
+  },
+  "near_75_377": {
+   "t": 75.777,
+   "unowned": [
+    "西风",
+    "西风",
+    "红中",
+    "北风",
+    "9万",
+    "发财",
+    "西风",
+    "北风"
+   ],
+   "n": 8
+  },
+  "hand_name": {
+   "precision": 0.835,
+   "recall": 0.9824,
+   "gt_rows": 340
+  },
+  "fp_filter_view": "0"
+ },
+ {
+  "tag": "FP1a",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 37,
+  "fps": 1.48,
+  "fast_share": 0.243,
+  "lag_mean_s": 0.772,
+  "lag_p50_s": 0.602,
+  "lag_p90_s": 1.503,
+  "ana_ms_fast_mean": 614.7,
+  "ana_ms_full_mean": 614.0,
+  "ana_cls_per_frame_mean": 4.92,
+  "full_ledger": {
+   "frames": 19,
+   "gt": 138,
+   "pred": 109,
+   "hits": 67,
+   "matched": 97,
+   "precision": 0.6147,
+   "recall": 0.4855,
+   "top1": 0.6907
+  },
+  "sparse_ledger": {
+   "frames": 45,
+   "gt": 185,
+   "pred": 198,
+   "hits": 84,
+   "matched": 123,
+   "precision": 0.4242,
+   "recall": 0.4541,
+   "top1": 0.6829
+  },
+  "near_75_377": {
+   "t": 75.468,
+   "unowned": [
+    "西风",
+    "西风",
+    "北风",
+    "北风",
+    "红中",
+    "西风"
+   ],
+   "n": 6
+  },
+  "hand_name": {
+   "precision": 0.8154,
+   "recall": 0.9867,
+   "gt_rows": 300
+  },
+  "fp_filter_view": "1"
+ },
+ {
+  "tag": "FP1b",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 39,
+  "fps": 1.56,
+  "fast_share": 0.051,
+  "lag_mean_s": 0.717,
+  "lag_p50_s": 0.602,
+  "lag_p90_s": 1.203,
+  "ana_ms_fast_mean": 493.4,
+  "ana_ms_full_mean": 554.3,
+  "ana_cls_per_frame_mean": 4.8,
+  "full_ledger": {
+   "frames": 22,
+   "gt": 155,
+   "pred": 123,
+   "hits": 105,
+   "matched": 113,
+   "precision": 0.8537,
+   "recall": 0.6774,
+   "top1": 0.9292
+  },
+  "sparse_ledger": {
+   "frames": 49,
+   "gt": 208,
+   "pred": 218,
+   "hits": 134,
+   "matched": 151,
+   "precision": 0.6147,
+   "recall": 0.6442,
+   "top1": 0.8874
+  },
+  "near_75_377": {
+   "t": 75.786,
+   "unowned": [
+    "西风",
+    "北风",
+    "红中",
+    "北风",
+    "发财",
+    "1条",
+    "西风"
+   ],
+   "n": 7
+  },
+  "hand_name": {
+   "precision": 0.8156,
+   "recall": 0.9773,
+   "gt_rows": 353
+  },
+  "fp_filter_view": "1"
+ },
+ {
+  "tag": "FP0b",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 38,
+  "fps": 1.52,
+  "fast_share": 0.079,
+  "lag_mean_s": 0.746,
+  "lag_p50_s": 0.602,
+  "lag_p90_s": 1.204,
+  "ana_ms_fast_mean": 571.7,
+  "ana_ms_full_mean": 595.6,
+  "ana_cls_per_frame_mean": 4.69,
+  "full_ledger": {
+   "frames": 21,
+   "gt": 142,
+   "pred": 107,
+   "hits": 72,
+   "matched": 91,
+   "precision": 0.6729,
+   "recall": 0.507,
+   "top1": 0.7912
+  },
+  "sparse_ledger": {
+   "frames": 46,
+   "gt": 188,
+   "pred": 201,
+   "hits": 91,
+   "matched": 121,
+   "precision": 0.4527,
+   "recall": 0.484,
+   "top1": 0.7521
+  },
+  "near_75_377": {
+   "t": 75.172,
+   "unowned": [
+    "西风",
+    "西风",
+    "北风",
+    "发财",
+    "1条",
+    "2万",
+    "西风"
+   ],
+   "n": 7
+  },
+  "hand_name": {
+   "precision": 0.8155,
+   "recall": 0.9739,
+   "gt_rows": 345
+  },
+  "fp_filter_view": "0"
+ },
+ {
+  "tag": "FP1_95",
+  "view": 1,
+  "t0": 95.0,
+  "dur": 15.0,
+  "n_snaps": 19,
+  "fps": 1.267,
+  "fast_share": 0.211,
+  "lag_mean_s": 1.299,
+  "lag_p50_s": 0.902,
+  "lag_p90_s": 3.913,
+  "ana_ms_fast_mean": 566.7,
+  "ana_ms_full_mean": 801.8,
+  "ana_cls_per_frame_mean": 14.3,
+  "full_ledger": {
+   "frames": 4,
+   "gt": 61,
+   "pred": 48,
+   "hits": 30,
+   "matched": 35,
+   "precision": 0.625,
+   "recall": 0.4918,
+   "top1": 0.8571
+  },
+  "sparse_ledger": {
+   "frames": 4,
+   "gt": 42,
+   "pred": 48,
+   "hits": 26,
+   "matched": 30,
+   "precision": 0.5417,
+   "recall": 0.619,
+   "top1": 0.8667
+  },
+  "hand_name": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "gt_rows": 52
+  },
+  "fp_filter_view": "1"
+ },
+ {
+  "tag": "FP0_95",
+  "view": 1,
+  "t0": 95.0,
+  "dur": 15.0,
+  "n_snaps": 20,
+  "fps": 1.333,
+  "fast_share": 0.2,
+  "lag_mean_s": 1.157,
+  "lag_p50_s": 0.902,
+  "lag_p90_s": 3.007,
+  "ana_ms_fast_mean": 559.9,
+  "ana_ms_full_mean": 744.1,
+  "ana_cls_per_frame_mean": 14.38,
+  "full_ledger": {
+   "frames": 4,
+   "gt": 61,
+   "pred": 46,
+   "hits": 32,
+   "matched": 39,
+   "precision": 0.6957,
+   "recall": 0.5246,
+   "top1": 0.8205
+  },
+  "sparse_ledger": {
+   "frames": 6,
+   "gt": 45,
+   "pred": 70,
+   "hits": 28,
+   "matched": 36,
+   "precision": 0.4,
+   "recall": 0.6222,
+   "top1": 0.7778
+  },
+  "hand_name": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "gt_rows": 52
+  },
+  "fp_filter_view": "0"
+ }
+]

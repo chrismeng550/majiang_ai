@@ -218,7 +218,15 @@ def test_auto_worker_hand_rows_go_through_tile_voter(tmp_path):
     try:
         worker = threading.Thread(target=_auto_worker, args=(record,), daemon=True)
         worker.start()
-        _time.sleep(1.6)
+        # 轮询等探针完成（内置 0.65s 防抖 + 0.4s 探针间隔 + mp4 seek，慢机固定 sleep(1.6) 会抖动）
+        _deadline = _time.monotonic() + 6.0
+        while _time.monotonic() < _deadline:
+            with record.auto_lock:
+                _r = record.auto_result
+            if (_r is not None and _r.get("input_t") in (0.65, 1.35)
+                    and _r.get("hand_tiles") == ["西风"]):
+                break
+            _time.sleep(0.05)
         record.auto_stop.set()
         worker.join(timeout=3.0)
     finally:

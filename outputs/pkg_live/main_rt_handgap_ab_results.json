@@ -1,0 +1,212 @@
+[
+ {
+  "tag": "HG12a",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 21,
+  "fps": 0.84,
+  "fast_share": 0.619,
+  "lag_mean_s": 1.406,
+  "lag_p50_s": 1.203,
+  "lag_p90_s": 1.806,
+  "ana_ms_fast_mean": 993.8,
+  "ana_ms_full_mean": 1162.8,
+  "ana_cls_per_frame_mean": 6.05,
+  "full_ledger": {
+   "frames": 10,
+   "gt": 55,
+   "pred": 49,
+   "hits": 28,
+   "matched": 35,
+   "precision": 0.5714,
+   "recall": 0.5091,
+   "top1": 0.8
+  },
+  "sparse_ledger": {
+   "frames": 26,
+   "gt": 95,
+   "pred": 106,
+   "hits": 43,
+   "matched": 60,
+   "precision": 0.4057,
+   "recall": 0.4526,
+   "top1": 0.7167
+  },
+  "near_75_377": {
+   "t": 76.705,
+   "unowned": [
+    "西风",
+    "白板",
+    "西风",
+    "北风",
+    "北风",
+    "1条",
+    "西风"
+   ],
+   "n": 7
+  },
+  "hand_name": {
+   "precision": 0.8955,
+   "recall": 1.0,
+   "gt_rows": 180
+  },
+  "hand_recheck_gap": 1.2
+ },
+ {
+  "tag": "HG24a",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 28,
+  "fps": 1.12,
+  "fast_share": 0.393,
+  "lag_mean_s": 1.044,
+  "lag_p50_s": 0.91,
+  "lag_p90_s": 1.804,
+  "ana_ms_fast_mean": 751.1,
+  "ana_ms_full_mean": 792.4,
+  "ana_cls_per_frame_mean": 5.59,
+  "full_ledger": {
+   "frames": 16,
+   "gt": 97,
+   "pred": 72,
+   "hits": 60,
+   "matched": 62,
+   "precision": 0.8333,
+   "recall": 0.6186,
+   "top1": 0.9677
+  },
+  "sparse_ledger": {
+   "frames": 47,
+   "gt": 167,
+   "pred": 184,
+   "hits": 91,
+   "matched": 104,
+   "precision": 0.4946,
+   "recall": 0.5449,
+   "top1": 0.875
+  },
+  "near_75_377": {
+   "t": 75.514,
+   "unowned": [
+    "西风",
+    "发财",
+    "1条",
+    "2万",
+    "北风",
+    "西风"
+   ],
+   "n": 6
+  },
+  "hand_name": {
+   "precision": 0.8738,
+   "recall": 0.9693,
+   "gt_rows": 293
+  },
+  "hand_recheck_gap": 2.4
+ },
+ {
+  "tag": "HG24b",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 27,
+  "fps": 1.08,
+  "fast_share": 0.37,
+  "lag_mean_s": 1.026,
+  "lag_p50_s": 0.903,
+  "lag_p90_s": 1.803,
+  "ana_ms_fast_mean": 614.9,
+  "ana_ms_full_mean": 871.3,
+  "ana_cls_per_frame_mean": 5.64,
+  "full_ledger": {
+   "frames": 14,
+   "gt": 82,
+   "pred": 68,
+   "hits": 43,
+   "matched": 54,
+   "precision": 0.6324,
+   "recall": 0.5244,
+   "top1": 0.7963
+  },
+  "sparse_ledger": {
+   "frames": 40,
+   "gt": 141,
+   "pred": 160,
+   "hits": 59,
+   "matched": 82,
+   "precision": 0.3688,
+   "recall": 0.4184,
+   "top1": 0.7195
+  },
+  "near_75_377": {
+   "t": 75.196,
+   "unowned": [
+    "西风",
+    "西风",
+    "西风",
+    "发财"
+   ],
+   "n": 4
+  },
+  "hand_name": {
+   "precision": 0.919,
+   "recall": 0.9742,
+   "gt_rows": 233
+  },
+  "hand_recheck_gap": 2.4
+ },
+ {
+  "tag": "HG12b",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 28,
+  "fps": 1.12,
+  "fast_share": 0.5,
+  "lag_mean_s": 1.0,
+  "lag_p50_s": 0.902,
+  "lag_p90_s": 1.517,
+  "ana_ms_fast_mean": 737.5,
+  "ana_ms_full_mean": 797.9,
+  "ana_cls_per_frame_mean": 5.45,
+  "full_ledger": {
+   "frames": 16,
+   "gt": 112,
+   "pred": 82,
+   "hits": 29,
+   "matched": 62,
+   "precision": 0.3537,
+   "recall": 0.2589,
+   "top1": 0.4677
+  },
+  "sparse_ledger": {
+   "frames": 38,
+   "gt": 153,
+   "pred": 156,
+   "hits": 47,
+   "matched": 87,
+   "precision": 0.3013,
+   "recall": 0.3072,
+   "top1": 0.5402
+  },
+  "near_75_377": {
+   "t": 74.889,
+   "unowned": [
+    "西风",
+    "发财",
+    "6万",
+    "西风",
+    "北风"
+   ],
+   "n": 5
+  },
+  "hand_name": {
+   "precision": 0.8392,
+   "recall": 0.9812,
+   "gt_rows": 266
+  },
+  "hand_recheck_gap": 1.2
+ }
+]

@@ -1,0 +1,264 @@
+[
+ {
+  "tag": "OFF1",
+  "view": 0,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 36,
+  "fps": 1.44,
+  "fast_share": 0.25,
+  "lag_mean_s": 0.785,
+  "lag_p50_s": 0.901,
+  "lag_p90_s": 1.202,
+  "ana_ms_fast_mean": 562.3,
+  "ana_ms_full_mean": 569.7,
+  "ana_cls_per_frame_mean": 5.19,
+  "full_ledger": {
+   "frames": 19,
+   "gt": 136,
+   "pred": 102,
+   "hits": 58,
+   "matched": 80,
+   "precision": 0.5686,
+   "recall": 0.4265,
+   "top1": 0.725
+  },
+  "sparse_ledger": {
+   "frames": 44,
+   "gt": 182,
+   "pred": 186,
+   "hits": 75,
+   "matched": 109,
+   "precision": 0.4032,
+   "recall": 0.4121,
+   "top1": 0.6881
+  },
+  "near_75_377": {
+   "t": 75.468,
+   "unowned": [
+    "西风",
+    "西风",
+    "西风",
+    "发财",
+    "1条",
+    "北风"
+   ],
+   "n": 6
+  }
+ },
+ {
+  "tag": "ON1",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 36,
+  "fps": 1.44,
+  "fast_share": 0.194,
+  "lag_mean_s": 0.803,
+  "lag_p50_s": 0.602,
+  "lag_p90_s": 1.502,
+  "ana_ms_fast_mean": 755.8,
+  "ana_ms_full_mean": 526.5,
+  "ana_cls_per_frame_mean": 5.27,
+  "full_ledger": {
+   "frames": 22,
+   "gt": 155,
+   "pred": 117,
+   "hits": 85,
+   "matched": 99,
+   "precision": 0.7265,
+   "recall": 0.5484,
+   "top1": 0.8586
+  },
+  "sparse_ledger": {
+   "frames": 50,
+   "gt": 210,
+   "pred": 227,
+   "hits": 106,
+   "matched": 132,
+   "precision": 0.467,
+   "recall": 0.5048,
+   "top1": 0.803
+  },
+  "near_75_377": {
+   "t": 74.918,
+   "unowned": [
+    "西风",
+    "西风",
+    "发财",
+    "北风",
+    "北风",
+    "1条",
+    "西风"
+   ],
+   "n": 7
+  }
+ },
+ {
+  "tag": "ON2",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 34,
+  "fps": 1.36,
+  "fast_share": 0.206,
+  "lag_mean_s": 0.86,
+  "lag_p50_s": 0.901,
+  "lag_p90_s": 1.212,
+  "ana_ms_fast_mean": 659.9,
+  "ana_ms_full_mean": 632.6,
+  "ana_cls_per_frame_mean": 5.23,
+  "full_ledger": {
+   "frames": 20,
+   "gt": 140,
+   "pred": 114,
+   "hits": 75,
+   "matched": 96,
+   "precision": 0.6579,
+   "recall": 0.5357,
+   "top1": 0.7812
+  },
+  "sparse_ledger": {
+   "frames": 51,
+   "gt": 203,
+   "pred": 234,
+   "hits": 100,
+   "matched": 132,
+   "precision": 0.4274,
+   "recall": 0.4926,
+   "top1": 0.7576
+  },
+  "near_75_377": {
+   "t": 75.815,
+   "unowned": [
+    "西风",
+    "北风",
+    "发财",
+    "1条",
+    "北风",
+    "2万",
+    "西风",
+    "南风"
+   ],
+   "n": 8
+  }
+ },
+ {
+  "tag": "OFF2",
+  "view": 0,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 32,
+  "fps": 1.28,
+  "fast_share": 0.156,
+  "lag_mean_s": 0.855,
+  "lag_p50_s": 0.901,
+  "lag_p90_s": 1.207,
+  "ana_ms_fast_mean": 627.8,
+  "ana_ms_full_mean": 697.6,
+  "ana_cls_per_frame_mean": 5.18,
+  "full_ledger": {
+   "frames": 15,
+   "gt": 95,
+   "pred": 92,
+   "hits": 58,
+   "matched": 68,
+   "precision": 0.6304,
+   "recall": 0.6105,
+   "top1": 0.8529
+  },
+  "sparse_ledger": {
+   "frames": 40,
+   "gt": 148,
+   "pred": 205,
+   "hits": 76,
+   "matched": 99,
+   "precision": 0.3707,
+   "recall": 0.5135,
+   "top1": 0.7677
+  },
+  "near_75_377": {
+   "t": 75.162,
+   "unowned": [
+    "西风",
+    "西风",
+    "北风",
+    "北风",
+    "发财",
+    "红中",
+    "西风"
+   ],
+   "n": 7
+  }
+ },
+ {
+  "tag": "OFF_B",
+  "view": 0,
+  "t0": 95.0,
+  "dur": 15.0,
+  "n_snaps": 20,
+  "fps": 1.333,
+  "fast_share": 0.15,
+  "lag_mean_s": 1.203,
+  "lag_p50_s": 0.902,
+  "lag_p90_s": 3.007,
+  "ana_ms_fast_mean": 485.5,
+  "ana_ms_full_mean": 720.7,
+  "ana_cls_per_frame_mean": 14.15,
+  "full_ledger": {
+   "frames": 3,
+   "gt": 51,
+   "pred": 52,
+   "hits": 31,
+   "matched": 37,
+   "precision": 0.5962,
+   "recall": 0.6078,
+   "top1": 0.8378
+  },
+  "sparse_ledger": {
+   "frames": 5,
+   "gt": 38,
+   "pred": 84,
+   "hits": 27,
+   "matched": 32,
+   "precision": 0.3214,
+   "recall": 0.7105,
+   "top1": 0.8438
+  }
+ },
+ {
+  "tag": "ON_B",
+  "view": 1,
+  "t0": 95.0,
+  "dur": 15.0,
+  "n_snaps": 18,
+  "fps": 1.2,
+  "fast_share": 0.333,
+  "lag_mean_s": 1.437,
+  "lag_p50_s": 1.052,
+  "lag_p90_s": 4.212,
+  "ana_ms_fast_mean": 729.0,
+  "ana_ms_full_mean": 791.3,
+  "ana_cls_per_frame_mean": 18.42,
+  "full_ledger": {
+   "frames": 3,
+   "gt": 45,
+   "pred": 44,
+   "hits": 30,
+   "matched": 31,
+   "precision": 0.6818,
+   "recall": 0.6667,
+   "top1": 0.9677
+  },
+  "sparse_ledger": {
+   "frames": 5,
+   "gt": 33,
+   "pred": 74,
+   "hits": 24,
+   "matched": 26,
+   "precision": 0.3243,
+   "recall": 0.7273,
+   "top1": 0.9231
+  }
+ }
+]
