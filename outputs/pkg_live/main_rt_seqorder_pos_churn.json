@@ -1,0 +1,14 @@
+{
+ "legacy_total": {
+  "transitions": 120,
+  "removed": 54,
+  "renamed": 11,
+  "order_inversions": 1
+ },
+ "seq_total": {
+  "transitions": 120,
+  "removed": 54,
+  "renamed": 11,
+  "order_inversions": 1
+ }
+}

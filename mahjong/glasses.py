@@ -14,6 +14,7 @@
 """
 from __future__ import annotations
 
+import os
 from collections import Counter
 from pathlib import Path
 from typing import Any, Mapping, Optional, Sequence
@@ -613,22 +614,44 @@ def build_glasses_view(
     if not owner_enabled:
         # 归属功能关闭（默认）：不判断“谁打的”，所有自动识别的桌面牌统一放进“未归属”栏，
         # 不再生成待确认归属。用户标记（events）仍按玩家保留。
-        unowned: list[dict[str, Any]] = []
-        for _p in PLAYERS:
-            _slot = rivers.get(_p)
-            if not _slot:
-                continue
-            for _it in _slot.get("ordered") or []:
-                if _it.get("source") == "auto":
-                    unowned.append(dict(_it))
-            _slot["auto"] = []
-            _slot["ordered"] = [x for x in (_slot.get("ordered") or []) if x.get("source") != "auto"]
-        for _pd in pending:
-            unowned.append({"t": _pd.get("t"), "tile": _pd.get("tile"), "source": "auto",
-                            "action": "discard", "seq": 0})
-        unowned.sort(key=lambda x: (float(x.get("t") or 0.0), int(x.get("seq") or 0)))
-        rivers[UNOWNED_ZONE] = {"marked": [], "auto": [x["tile"] for x in unowned], "ordered": unowned}
-        pending = []
+        if str(os.environ.get("MAHJONG_UNOWNED_SEQ_ORDER", "1") or "1").strip() != "0":
+            # 未归属顺序：严格按 table_history（账本 seq）原顺序构建，死牌只追加尾部、不因 t 或
+            # pending 的 seq=0 重排到最前。auto_unmarked 经 build_rivers 后原本就全部进入 rivers 或 pending。
+            unowned = []
+            for r in auto_unmarked:
+                tile = str(r.get("tile") or "")
+                if not tile or tile == "?" or (r.get("tentative") and not r.get("confirmed")):
+                    continue
+                unowned.append({
+                    "t": round(float(r.get("event_t") or r.get("first_t") or r.get("t") or 0.0), 3),
+                    "tile": tile, "source": "auto", "action": "discard",
+                    "seq": int(r.get("seq") or r.get("track_id") or 0),
+                    "track_id": r.get("track_id"),
+                })
+            for _p in PLAYERS:
+                _slot = rivers.get(_p)
+                if _slot:
+                    _slot["auto"] = []
+                    _slot["ordered"] = [x for x in (_slot.get("ordered") or []) if x.get("source") != "auto"]
+            rivers[UNOWNED_ZONE] = {"marked": [], "auto": [x["tile"] for x in unowned], "ordered": unowned}
+            pending = []
+        else:
+            unowned = []
+            for _p in PLAYERS:
+                _slot = rivers.get(_p)
+                if not _slot:
+                    continue
+                for _it in _slot.get("ordered") or []:
+                    if _it.get("source") == "auto":
+                        unowned.append(dict(_it))
+                _slot["auto"] = []
+                _slot["ordered"] = [x for x in (_slot.get("ordered") or []) if x.get("source") != "auto"]
+            for _pd in pending:
+                unowned.append({"t": _pd.get("t"), "tile": _pd.get("tile"), "source": "auto",
+                                "action": "discard", "seq": 0})
+            unowned.sort(key=lambda x: (float(x.get("t") or 0.0), int(x.get("seq") or 0)))
+            rivers[UNOWNED_ZONE] = {"marked": [], "auto": [x["tile"] for x in unowned], "ordered": unowned}
+            pending = []
     # 逆时针轮转顺序校验：牌河（标记 + 自动识别归属）按时间排成序列，检查连出/跳人/张数失衡
     _turn_order = tuple(str(x) for x in (rules.get("turn_order") or ("我", "下家", "对家", "上家")))
     _setup = getattr(doc, "setup", None) or {}

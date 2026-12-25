@@ -1,0 +1,239 @@
+[
+ {
+  "tag": "SQ0a",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 26,
+  "fps": 1.04,
+  "fast_share": 0.423,
+  "lag_mean_s": 1.089,
+  "lag_p50_s": 0.903,
+  "lag_p90_s": 1.522,
+  "ana_ms_fast_mean": 709.4,
+  "ana_ms_full_mean": 870.8,
+  "ana_cls_per_frame_mean": 5.63,
+  "full_ledger": {
+   "frames": 13,
+   "gt": 82,
+   "pred": 51,
+   "hits": 40,
+   "matched": 44,
+   "precision": 0.7843,
+   "recall": 0.4878,
+   "top1": 0.9091
+  },
+  "sparse_ledger": {
+   "frames": 40,
+   "gt": 148,
+   "pred": 148,
+   "hits": 70,
+   "matched": 87,
+   "precision": 0.473,
+   "recall": 0.473,
+   "top1": 0.8046
+  },
+  "near_75_377": {
+   "t": 76.136,
+   "unowned": [
+    "西风",
+    "8万",
+    "1条",
+    "西风"
+   ],
+   "n": 4
+  },
+  "hand_name": {
+   "precision": 0.8689,
+   "recall": 0.9707,
+   "gt_rows": 239
+  },
+  "unowned_seq_order": "0",
+  "hud_churn": {
+   "snap_count_in_seg": 22,
+   "transitions": 21,
+   "removed": 5,
+   "renamed": 18,
+   "order_inversions": 0,
+   "order_inv_transitions": 0
+  }
+ },
+ {
+  "tag": "SQ1a",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 39,
+  "fps": 1.56,
+  "fast_share": 0.103,
+  "lag_mean_s": 0.74,
+  "lag_p50_s": 0.602,
+  "lag_p90_s": 1.203,
+  "ana_ms_fast_mean": 444.0,
+  "ana_ms_full_mean": 579.9,
+  "ana_cls_per_frame_mean": 4.45,
+  "full_ledger": {
+   "frames": 23,
+   "gt": 163,
+   "pred": 118,
+   "hits": 79,
+   "matched": 105,
+   "precision": 0.6695,
+   "recall": 0.4847,
+   "top1": 0.7524
+  },
+  "sparse_ledger": {
+   "frames": 54,
+   "gt": 224,
+   "pred": 223,
+   "hits": 105,
+   "matched": 143,
+   "precision": 0.4709,
+   "recall": 0.4688,
+   "top1": 0.7343
+  },
+  "near_75_377": {
+   "t": 75.466,
+   "unowned": [
+    "西风",
+    "西风",
+    "红中",
+    "发财",
+    "1条",
+    "西风"
+   ],
+   "n": 6
+  },
+  "hand_name": {
+   "precision": 0.8326,
+   "recall": 0.9892,
+   "gt_rows": 372
+  },
+  "unowned_seq_order": "1",
+  "hud_churn": {
+   "snap_count_in_seg": 32,
+   "transitions": 31,
+   "removed": 11,
+   "renamed": 4,
+   "order_inversions": 0,
+   "order_inv_transitions": 0
+  }
+ },
+ {
+  "tag": "SQ1b",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 43,
+  "fps": 1.72,
+  "fast_share": 0.047,
+  "lag_mean_s": 0.672,
+  "lag_p50_s": 0.602,
+  "lag_p90_s": 0.906,
+  "ana_ms_fast_mean": 403.8,
+  "ana_ms_full_mean": 527.8,
+  "ana_cls_per_frame_mean": 4.45,
+  "full_ledger": {
+   "frames": 21,
+   "gt": 149,
+   "pred": 102,
+   "hits": 91,
+   "matched": 95,
+   "precision": 0.8922,
+   "recall": 0.6107,
+   "top1": 0.9579
+  },
+  "sparse_ledger": {
+   "frames": 47,
+   "gt": 200,
+   "pred": 179,
+   "hits": 118,
+   "matched": 124,
+   "precision": 0.6592,
+   "recall": 0.59,
+   "top1": 0.9516
+  },
+  "near_75_377": {
+   "t": 75.474,
+   "unowned": [
+    "西风",
+    "发财"
+   ],
+   "n": 2
+  },
+  "hand_name": {
+   "precision": 0.8068,
+   "recall": 0.9596,
+   "gt_rows": 322
+  },
+  "unowned_seq_order": "1",
+  "hud_churn": {
+   "snap_count_in_seg": 36,
+   "transitions": 35,
+   "removed": 14,
+   "renamed": 1,
+   "order_inversions": 0,
+   "order_inv_transitions": 0
+  }
+ },
+ {
+  "tag": "SQ0b",
+  "view": 1,
+  "t0": 55.0,
+  "dur": 25.0,
+  "n_snaps": 38,
+  "fps": 1.52,
+  "fast_share": 0.211,
+  "lag_mean_s": 0.76,
+  "lag_p50_s": 0.602,
+  "lag_p90_s": 1.204,
+  "ana_ms_fast_mean": 594.4,
+  "ana_ms_full_mean": 570.1,
+  "ana_cls_per_frame_mean": 5.18,
+  "full_ledger": {
+   "frames": 16,
+   "gt": 98,
+   "pred": 71,
+   "hits": 57,
+   "matched": 60,
+   "precision": 0.8028,
+   "recall": 0.5816,
+   "top1": 0.95
+  },
+  "sparse_ledger": {
+   "frames": 47,
+   "gt": 163,
+   "pred": 172,
+   "hits": 85,
+   "matched": 91,
+   "precision": 0.4942,
+   "recall": 0.5215,
+   "top1": 0.9341
+  },
+  "near_75_377": {
+   "t": 75.48,
+   "unowned": [
+    "西风",
+    "发财",
+    "1条",
+    "北风",
+    "西风"
+   ],
+   "n": 5
+  },
+  "hand_name": {
+   "precision": 0.8338,
+   "recall": 0.9932,
+   "gt_rows": 293
+  },
+  "unowned_seq_order": "0",
+  "hud_churn": {
+   "snap_count_in_seg": 34,
+   "transitions": 33,
+   "removed": 4,
+   "renamed": 22,
+   "order_inversions": 0,
+   "order_inv_transitions": 0
+  }
+ }
+]

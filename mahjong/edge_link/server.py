@@ -540,3 +540,115 @@ class EdgeBoxHTTPServer:
             self._httpd.server_close()
         except Exception:
             pass
+
+
+class FilteredHistoryLedgerAdapter:
+    """死牌视图增量账本适配器（接生产 `TableMemory`，输出与 DeadLedger 兼容的增量 delta）。
+
+    与 `LedgerHistoryAdapter` 的区别：
+      1. 复用已验证的桌面死牌视图过滤（`filter_dead_history_rows` 隐藏 occluded、`apply_fp_filter`
+         过滤低置信未静止/冲突矛盾行 + 30px 近距去重），不再把原始 `history_rows()` 直接推给眼镜端；
+      2. 自己按 `ledger_id = track_id` 维护「上次推送快照 vs 本次视图快照」差集：
+         只有真正新增/消失/位置或牌名变化才产出 `added`/`removed_ids`/`updated_ids`；
+         死牌不变时返回全空增量，`BoxWorker` 据此发送 `noop` 而不是重复推全量或重排列表；
+      3. 顺序严格按 `seq` 升序，`ledger_id` 用稳定的 `track_id`（重排或重复识别不会改变 ID）。
+    `external_memory=True`（默认）时 `update()` 只读取已更新的 memory，不再重复调用 `memory.update`；
+    `external_memory=False` 时与 `LedgerHistoryAdapter` 一样自己驱动 memory.update，兼容独立回放。
+    """
+
+    def __init__(
+        self,
+        memory: Any,
+        *,
+        external_memory: bool = True,
+        hide_occluded: bool = True,
+        use_fp_filter: bool = True,
+    ) -> None:
+        from ..dead_ledger import filter_dead_history_rows
+
+        self.memory = memory
+        self.external_memory = bool(external_memory)
+        self.hide_occluded = bool(hide_occluded)
+        self.use_fp_filter = bool(use_fp_filter)
+        self._clean = filter_dead_history_rows
+        self._version = 0
+        self._prev_rows: dict[int, dict] = {}
+        self._snap: list[dict] = []
+
+    def _clean_rows(self, now_t: float | None = None) -> list[dict]:
+        from ..dead_ledger import filter_dead_history_rows
+        from ..fp_filter_cand import apply_fp_filter
+
+        raw = list(self.memory.history_rows() or ())
+        all_tr = list(getattr(self.memory, "_tracks", {}).values()) + list(getattr(self.memory, "_gone", []))
+        rows = self._clean(raw, hide_occluded=self.hide_occluded, hide_unnamed=True)
+        if self.use_fp_filter:
+            rows = apply_fp_filter(rows, now_t=now_t, tracks=all_tr)
+        out: list[dict] = []
+        for r in rows:
+            b = r.get("box") or []
+            if len(b) < 4:
+                continue
+            if r.get("meld") or r.get("claimed") or r.get("predeal"):
+                continue
+            tid = int(r.get("track_id") if r.get("track_id") is not None else (r.get("seq") or 0))
+            lid = tid
+            seq = int(r.get("seq") or len(out) + 1)
+            ft = float(r.get("first_t") or r.get("t") or 0.0)
+            ct = float(r.get("confirmed_t") or r.get("t") or ft)
+            d = {
+                "ledger_id": lid,
+                "track_id": tid,
+                "tile": str(r.get("tile") or ""),
+                "box": [float(v) for v in b[:4]],
+                "seq": seq,
+                "first_t": ft,
+                "confirmed_t": ct,
+                "t": ct,
+                "status": "DEAD",
+                "claimed": False,
+                "meld": False,
+                "predeal": False,
+                "marked": bool(r.get("marked", False)),
+                "locked": True,
+                "tentative": False,
+                "user_fixed": bool(r.get("user_fixed") or r.get("user")),
+                "source": "dead_ledger_view",
+                "zone": "未归属",
+            }
+            out.append(normalize_row(d))
+        out.sort(key=lambda x: (int(x["seq"]), int(x["ledger_id"])))
+        return out
+
+    @staticmethod
+    def _sig(r: Mapping[str, Any]) -> tuple:
+        b = r.get("box") or [0, 0, 0, 0]
+        return (str(r.get("tile")), int(r.get("seq")), tuple(round(float(v), 1) for v in b[:4]))
+
+    def update(self, t: float, rows: Sequence[Mapping[str, Any]], motion: Any = None, hand_boxes: Any = None) -> dict:
+        if not self.external_memory:
+            try:
+                self.memory.update(t, list(rows), motion=motion, fast=False, hand_tiles=None, hand_discard=None)
+            except TypeError:
+                self.memory.update(t, list(rows))
+        cur = self._clean_rows(now_t=float(t))
+        self._snap = cur
+        cur_by = {int(r["ledger_id"]): r for r in cur}
+        added = [r for r in cur if int(r["ledger_id"]) not in self._prev_rows]
+        removed_ids = [lid for lid in self._prev_rows if lid not in cur_by]
+        updated_ids = [int(r["ledger_id"]) for r in cur
+                       if int(r["ledger_id"]) in self._prev_rows
+                       and self._sig(self._prev_rows[int(r["ledger_id"])]) != self._sig(r)]
+        if added or removed_ids or updated_ids:
+            self._version += 1
+        self._prev_rows = cur_by
+        return {
+            "version": self._version,
+            "added": added,
+            "claimed": [],
+            "updated_ids": updated_ids,
+            "removed_ids": removed_ids,
+        }
+
+    def snapshot(self) -> list[dict]:
+        return [dict(r) for r in self._snap] if self._snap else self._clean_rows()

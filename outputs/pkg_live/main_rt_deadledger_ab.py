@@ -144,6 +144,8 @@ def run_once(tag: str, view: int, t0: float, dur: float) -> dict:
             v = build_glasses_view(doc, rules, {}, s["hand"], float(s["t"] or 0.0), {},
                                    auto_result=auto, owner_enabled=False)
             s["unowned"] = [str(x.get("tile")) for x in (v["rivers"].get("未归属", {}).get("ordered") or [])]
+            s["unowned_tids"] = [x.get("track_id") for x in (v["rivers"].get("未归属", {}).get("ordered") or [])]
+            s["unowned_first_ts"] = [x.get("t") for x in (v["rivers"].get("未归属", {}).get("ordered") or [])]
             s["pool_unseen"] = (v.get("pool") or v.get("unseen") or {})
         except Exception as exc:
             s["unowned"] = []
