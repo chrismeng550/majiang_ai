@@ -2466,6 +2466,50 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     var db = $('btn-ui-demo'); if (db) db.classList.toggle('active', UI_DEMO);
   }
 
+  // 手牌展示顺序：有框且行数与锁定手牌一致时按画面从左到右对齐；无框/张数不齐时保持上一次显示顺序不跳不乱。
+  // 仅用于展示渲染（#hand-strip / #own-hand），不改写 lastView.own_hand，保持手牌纠错索引与手牌分析语义不变。
+  var lastOwnDispOrder = [];
+  function orderOwnHandForDisplay(own, rows, prevOrder){
+    var tl = (own || []).map(function(x){ return String(x); });
+    if (!tl.length) return [];
+    var prev = (prevOrder || []).map(function(x){ return String(x); });
+    var n = tl.length;
+    var rlist = rows || [];
+    var usable = (rlist.length === n && n > 0);
+    if (usable) {
+      for (var i = 0; i < n; i++) {
+        var b = rlist[i] && rlist[i].box;
+        if (!(b && b.length >= 4)) { usable = false; break; }
+      }
+    }
+    if (usable) {
+      var sorted = rlist.map(function(r, i){
+        return {cx: (Number(r.box[0]) + Number(r.box[2])) / 2.0, x0: Number(r.box[0]), i: i, tile: String(r.tile || '')};
+      });
+      sorted.sort(function(a, b){ return (a.cx - b.cx) || (a.x0 - b.x0) || (a.i - b.i); });
+      var pool = tl.slice();
+      var out = new Array(n);
+      for (var j0 = 0; j0 < n; j0++) out[j0] = null;
+      var defer = [];
+      for (var k = 0; k < n; k++) {
+        var j = pool.indexOf(sorted[k].tile);
+        if (j >= 0) { out[k] = pool[j]; pool.splice(j, 1); }
+        else { defer.push(k); }
+      }
+      for (var d = 0; d < defer.length; d++) {
+        out[defer[d]] = pool.shift();
+      }
+      return out;
+    }
+    var rem = {};
+    tl.forEach(function(t){ rem[t] = (rem[t] || 0) + 1; });
+    var kept = [];
+    prev.forEach(function(t){ if (rem[t] > 0) { kept.push(t); rem[t] -= 1; } });
+    var rest = [];
+    tl.forEach(function(t){ if (rem[t] > 0) { rest.push(t); rem[t] -= 1; } });
+    var res = kept.concat(rest);
+    return res.length === n ? res : tl.slice();
+  }
   function render(data){
     lastView = data;
     var rule = data.rule || {};
@@ -2541,7 +2585,12 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     }
 
     renderCounter(data.tile_groups || []);
-    var own = data.own_hand || [];
+    var ownRaw = data.own_hand || [];
+    var handSrc = (data.recognition && data.recognition.hand_source) || '';
+    var own = !ownRaw.length ? [] : (
+      handSrc === 'manual' ? ownRaw.slice() : orderOwnHandForDisplay(ownRaw, data.own_hand_rows || [], lastOwnDispOrder)
+    );
+    lastOwnDispOrder = own.slice();
     if (own.length) {
       ownHandEl.innerHTML = own.map(function(t){ return tileChip(t, false); }).join('');
       handStripEl.innerHTML = own.map(function(t){ return tileChip(t, true); }).join('');
@@ -3434,6 +3483,8 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
       render: render,
       setLearnMode: setLearnMode,
       isLearn: function(){ return learnMode; },
+      orderOwnHandForDisplay: orderOwnHandForDisplay,
+      resetOwnDispOrder: function(){ lastOwnDispOrder = []; },
       setTableOverlay: function(on){ tableOverlayOn = !!on; syncTableOverlayBtn(); renderTableOverlay(lastView || {}); },
       setTentative: function(on){ tableOverlayTentative = !!on; renderTableOverlay(lastView || {}); },
       overlayOn: function(){ return tableOverlayOn; }

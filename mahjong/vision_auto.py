@@ -482,6 +482,36 @@ def _apply_tile_gate(rows: list[dict]) -> tuple[list[dict], int]:
         return rows, 0
 
 
+def _white_fix_enabled() -> bool:
+    """C_perc_r3 候选A：骰子盘/白色固定物被认成"白板"的抑制门。
+    已通过双口径验收（稠密 P+4.3/R+0.6/Top1+3.4、稀疏 P+7.6/R+9.2/Top1+3.7、复现点白板FP消失且真西风保留），
+    故默认开（MAHJONG_WHITE_FIX=0 可一键回退）。"""
+    return str(os.environ.get("MAHJONG_WHITE_FIX", "1")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _white_fixture_reject(rows: list[dict]) -> tuple[list[dict], int]:
+    """丢弃"检测置信很低 + 牌面米白连通占比也低"的白板行——真白板牌面 face_score 中位数约 0.87，
+    而骰子盘/白侧面误判白板 face_score 常 0.27~0.32、det_conf 0.12~0.19。阈值可用
+    MAHJONG_WHITE_FIX_DET / MAHJONG_WHITE_FIX_FACE 覆盖。只针对白板，不动其它牌名。"""
+    try:
+        dt = float(os.environ.get("MAHJONG_WHITE_FIX_DET", "0.25") or 0.25)
+        ft = float(os.environ.get("MAHJONG_WHITE_FIX_FACE", "0.40") or 0.40)
+    except ValueError:
+        dt, ft = 0.25, 0.40
+    kept: list[dict] = []
+    rej = 0
+    for r in rows:
+        is_white = str(r.get("tile") or "") == "白板" or str(r.get("cls_tile") or "") == "白板"
+        if is_white:
+            dc = float(r.get("det_conf") or 0.0)
+            fs = float(r.get("face_score") or 0.0)
+            if dc < dt and fs < ft:
+                rej += 1
+                continue
+        kept.append(r)
+    return kept, rej
+
+
 class GlassesVision:
     """自动识别引擎：封装 ONNX 检测器与分类器（线程安全，懒加载）。"""
 
@@ -1206,6 +1236,13 @@ class GlassesVision:
         # 幽灵白板防护：低检测置信 + 无纹理的“白板”多为白色侧壁/筹码/牌背误认；同样输出 '?' 保位置不给牌名。
         if withhold_ghost_white:
             if withhold_ghost_white_rows(table_rows):
+                table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
+        # C_perc_r3 候选A：骰子盘/白色固定物被认成"白板"的抑制（默认开 MAHJONG_WHITE_FIX=1，=0 回退）。
+        # 只丢"低 det_conf + 低 face_score"的白板行，真白板有其它高 face 帧支撑，轨迹仍会确认。
+        if _white_fix_enabled():
+            table_rows, _wf_rej = _white_fixture_reject(table_rows)
+            if _wf_rej:
+                rejected["white_fixture"] = rejected.get("white_fixture", 0) + _wf_rej
                 table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         # 开放集"是否牌面"拒绝门（C_perc_r2，默认关 MAHJONG_TILE_GATE=0）：用行字段给每张桌面候选
         # 打 p(是牌面)，低于阈值判为非牌整行丢弃，治"牌墙白侧面/立牌侧边/手/杂物被认成麻将"。

@@ -1,0 +1,490 @@
+{
+  "sources": [
+    {
+      "file": "run1_raw.json",
+      "stats": {
+        "hand_tiles_empty": 4,
+        "frames_with_hand_tiles": 64,
+        "aligned_rows_available": 13,
+        "box_order_sample_n": 0,
+        "order_match": 12,
+        "locked": 59,
+        "no_hand_rows_res_hand_cleared": 51,
+        "order_mismatch": 1,
+        "mismatch_diff_multiset_leftover_appended": 1
+      },
+      "evaluable_frames": 13,
+      "order_mismatch_rate": 0.0769,
+      "first_mismatch_examples": [
+        {
+          "file": "run1_raw.json",
+          "t": 75.859,
+          "hand_locked": true,
+          "output_hand_tiles": [
+            "1筒",
+            "2筒",
+            "5筒",
+            "5筒",
+            "2万",
+            "2万",
+            "4万",
+            "7万",
+            "8万",
+            "8万",
+            "5条",
+            "白板",
+            "7筒"
+          ],
+          "box_x_sorted_rows": [
+            "1筒",
+            "2筒",
+            "5筒",
+            "5筒",
+            "7筒",
+            "2万",
+            "2万",
+            "4万",
+            "7万",
+            "8万",
+            "8万",
+            "5条",
+            "3条"
+          ],
+          "cause": "diff_multiset_leftover_appended(误认/新增牌堆到右端)"
+        }
+      ]
+    },
+    {
+      "file": "run2_raw.json",
+      "stats": {
+        "hand_tiles_empty": 4,
+        "frames_with_hand_tiles": 113,
+        "aligned_rows_available": 32,
+        "box_order_sample_n": 0,
+        "order_match": 27,
+        "order_mismatch": 5,
+        "mismatch_same_multiset_pure_order": 2,
+        "mismatch_diff_multiset_leftover_appended": 3,
+        "no_hand_rows_res_hand_cleared": 81,
+        "locked": 97
+      },
+      "evaluable_frames": 32,
+      "order_mismatch_rate": 0.1562,
+      "first_mismatch_examples": [
+        {
+          "file": "run2_raw.json",
+          "t": 46.719,
+          "hand_locked": false,
+          "output_hand_tiles": [
+            "5筒",
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "1筒",
+            "2万",
+            "8万",
+            "2万"
+          ],
+          "box_x_sorted_rows": [
+            "5筒",
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "2万",
+            "8万",
+            "1筒",
+            "2万"
+          ],
+          "cause": "same_multiset_pure_order(lock/prev_order/append)"
+        },
+        {
+          "file": "run2_raw.json",
+          "t": 47.11,
+          "hand_locked": false,
+          "output_hand_tiles": [
+            "5筒",
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "1筒",
+            "2万",
+            "8万",
+            "2万"
+          ],
+          "box_x_sorted_rows": [
+            "5筒",
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "2万",
+            "8万",
+            "1筒",
+            "2万"
+          ],
+          "cause": "same_multiset_pure_order(lock/prev_order/append)"
+        },
+        {
+          "file": "run2_raw.json",
+          "t": 47.516,
+          "hand_locked": false,
+          "output_hand_tiles": [
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "5条",
+            "白板",
+            "2万",
+            "8万",
+            "1筒",
+            "2万"
+          ],
+          "box_x_sorted_rows": [
+            "5筒",
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "2万",
+            "8万",
+            "1筒",
+            "2万"
+          ],
+          "cause": "diff_multiset_leftover_appended(误认/新增牌堆到右端)"
+        }
+      ]
+    },
+    {
+      "file": "run3_raw.json",
+      "stats": {
+        "hand_tiles_empty": 4,
+        "frames_with_hand_tiles": 126,
+        "aligned_rows_available": 38,
+        "box_order_sample_n": 0,
+        "order_match": 29,
+        "order_mismatch": 9,
+        "mismatch_same_multiset_pure_order": 7,
+        "locked": 112,
+        "no_hand_rows_res_hand_cleared": 88,
+        "mismatch_diff_multiset_leftover_appended": 2
+      },
+      "evaluable_frames": 38,
+      "order_mismatch_rate": 0.2368,
+      "first_mismatch_examples": [
+        {
+          "file": "run3_raw.json",
+          "t": 45.953,
+          "hand_locked": false,
+          "output_hand_tiles": [
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "白板",
+            "8万",
+            "5条",
+            "2万"
+          ],
+          "box_x_sorted_rows": [
+            "5筒",
+            "7万",
+            "西风",
+            "2筒",
+            "8万",
+            "5条",
+            "白板",
+            "2万"
+          ],
+          "cause": "same_multiset_pure_order(lock/prev_order/append)"
+        },
+        {
+          "file": "run3_raw.json",
+          "t": 46.344,
+          "hand_locked": false,
+          "output_hand_tiles": [
+            "5筒",
+            "7万",
+            "2筒",
+            "白板",
+            "8万",
+            "2万",
+            "8万",
+            "8万",
+            "白板",
+            "1筒",
+            "1筒"
+          ],
+          "box_x_sorted_rows": [
+            "5筒",
+            "7万",
+            "2筒",
+            "8万",
+            "8万",
+            "白板",
+            "白板",
+            "8万",
+            "1筒",
+            "1筒",
+            "2万"
+          ],
+          "cause": "same_multiset_pure_order(lock/prev_order/append)"
+        },
+        {
+          "file": "run3_raw.json",
+          "t": 46.735,
+          "hand_locked": false,
+          "output_hand_tiles": [
+            "5筒",
+            "2筒",
+            "白板",
+            "8万",
+            "2万",
+            "8万",
+            "1筒",
+            "西风",
+            "5条",
+            "2万"
+          ],
+          "box_x_sorted_rows": [
+            "5筒",
+            "西风",
+            "2筒",
+            "8万",
+            "5条",
+            "白板",
+            "2万",
+            "8万",
+            "1筒",
+            "2万"
+          ],
+          "cause": "same_multiset_pure_order(lock/prev_order/append)"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "file": "run1_raw.json",
+      "t": 75.859,
+      "hand_locked": true,
+      "output_hand_tiles": [
+        "1筒",
+        "2筒",
+        "5筒",
+        "5筒",
+        "2万",
+        "2万",
+        "4万",
+        "7万",
+        "8万",
+        "8万",
+        "5条",
+        "白板",
+        "7筒"
+      ],
+      "box_x_sorted_rows": [
+        "1筒",
+        "2筒",
+        "5筒",
+        "5筒",
+        "7筒",
+        "2万",
+        "2万",
+        "4万",
+        "7万",
+        "8万",
+        "8万",
+        "5条",
+        "3条"
+      ],
+      "cause": "diff_multiset_leftover_appended(误认/新增牌堆到右端)"
+    },
+    {
+      "file": "run2_raw.json",
+      "t": 46.719,
+      "hand_locked": false,
+      "output_hand_tiles": [
+        "5筒",
+        "5筒",
+        "7万",
+        "西风",
+        "2筒",
+        "8万",
+        "1筒",
+        "2万",
+        "8万",
+        "2万"
+      ],
+      "box_x_sorted_rows": [
+        "5筒",
+        "5筒",
+        "7万",
+        "西风",
+        "2筒",
+        "8万",
+        "2万",
+        "8万",
+        "1筒",
+        "2万"
+      ],
+      "cause": "same_multiset_pure_order(lock/prev_order/append)"
+    },
+    {
+      "file": "run2_raw.json",
+      "t": 47.11,
+      "hand_locked": false,
+      "output_hand_tiles": [
+        "5筒",
+        "5筒",
+        "7万",
+        "西风",
+        "2筒",
+        "8万",
+        "1筒",
+        "2万",
+        "8万",
+        "2万"
+      ],
+      "box_x_sorted_rows": [
+        "5筒",
+        "5筒",
+        "7万",
+        "西风",
+        "2筒",
+        "8万",
+        "2万",
+        "8万",
+        "1筒",
+        "2万"
+      ],
+      "cause": "same_multiset_pure_order(lock/prev_order/append)"
+    },
+    {
+      "file": "run2_raw.json",
+      "t": 47.516,
+      "hand_locked": false,
+      "output_hand_tiles": [
+        "7万",
+        "西风",
+        "2筒",
+        "8万",
+        "5条",
+        "白板",
+        "2万",
+        "8万",
+        "1筒",
+        "2万"
+      ],
+      "box_x_sorted_rows": [
+        "5筒",
+        "5筒",
+        "7万",
+        "西风",
+        "2筒",
+        "8万",
+        "2万",
+        "8万",
+        "1筒",
+        "2万"
+      ],
+      "cause": "diff_multiset_leftover_appended(误认/新增牌堆到右端)"
+    },
+    {
+      "file": "run3_raw.json",
+      "t": 45.953,
+      "hand_locked": false,
+      "output_hand_tiles": [
+        "5筒",
+        "7万",
+        "西风",
+        "2筒",
+        "白板",
+        "8万",
+        "5条",
+        "2万"
+      ],
+      "box_x_sorted_rows": [
+        "5筒",
+        "7万",
+        "西风",
+        "2筒",
+        "8万",
+        "5条",
+        "白板",
+        "2万"
+      ],
+      "cause": "same_multiset_pure_order(lock/prev_order/append)"
+    },
+    {
+      "file": "run3_raw.json",
+      "t": 46.344,
+      "hand_locked": false,
+      "output_hand_tiles": [
+        "5筒",
+        "7万",
+        "2筒",
+        "白板",
+        "8万",
+        "2万",
+        "8万",
+        "8万",
+        "白板",
+        "1筒",
+        "1筒"
+      ],
+      "box_x_sorted_rows": [
+        "5筒",
+        "7万",
+        "2筒",
+        "8万",
+        "8万",
+        "白板",
+        "白板",
+        "8万",
+        "1筒",
+        "1筒",
+        "2万"
+      ],
+      "cause": "same_multiset_pure_order(lock/prev_order/append)"
+    },
+    {
+      "file": "run3_raw.json",
+      "t": 46.735,
+      "hand_locked": false,
+      "output_hand_tiles": [
+        "5筒",
+        "2筒",
+        "白板",
+        "8万",
+        "2万",
+        "8万",
+        "1筒",
+        "西风",
+        "5条",
+        "2万"
+      ],
+      "box_x_sorted_rows": [
+        "5筒",
+        "西风",
+        "2筒",
+        "8万",
+        "5条",
+        "白板",
+        "2万",
+        "8万",
+        "1筒",
+        "2万"
+      ],
+      "cause": "same_multiset_pure_order(lock/prev_order/append)"
+    }
+  ]
+}
