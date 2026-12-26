@@ -611,6 +611,8 @@ class TableMemory:
         # ML R8 s2_prod：陈旧错名行「连续高置信分类冲突替换」（默认关，MAHJONG_ML_R8_STALE_REPLACE=1 开启）
         self.ml_r8_stale_replace = _env_on("MAHJONG_ML_R8_STALE_REPLACE")
         self._stale_replace_state = None
+        # ML R10：冲突感知复核调度（在原有预算内优先复核冲突/疑似错名轨迹，默认关，MAHJONG_RECHECK_CONFLICT=1 开启）
+        self.recheck_conflict = _env_on("MAHJONG_RECHECK_CONFLICT")
         self.origin_strong_samples = max(1, int(origin_strong_samples))
         self.meld_recall_v2 = _live_gate if meld_recall_v2 is None else bool(meld_recall_v2)
         self.meld_pending_pairs = _live_gate if meld_pending_pairs is None else bool(meld_pending_pairs)
@@ -4258,6 +4260,8 @@ class TableMemory:
         if budget <= 0:
             return []
         with self._lock:
+            if getattr(self, "recheck_conflict", False):
+                return self._pick_recheck_ids_conflict(t, int(budget))
             cands: list[tuple[int, float, int]] = []
             for tr in self._tracks.values():
                 if tr.label is None or tr.removed or tr.moving:
@@ -4276,6 +4280,55 @@ class TableMemory:
             for tid in picked:
                 self._recheck_last[tid] = float(t)
             return picked
+
+    def _pick_recheck_ids_conflict(self, t: float, budget: int) -> list[int]:
+        """MAHJONG_RECHECK_CONFLICT=1：原预算、原资格过滤不变，只改候选排序优先级。
+
+        优先级从高到低：
+          rank 0 — ML R8 状态机里已有 1 帧高置信冲突证据、正在等下一帧凑满 streak 的轨迹
+                   （且未超 max_changes / 不在 cooldown 内）——下一轮优先让它拿到连续第 2 次分类；
+          rank 1 — 已有 `label_conflict` 记录、或正处于 `refresh_streak` 稳定刷新连续证据中的轨迹；
+          rank 2 — `conflict` 标记或检测标签与锁定牌名不一致（原 prio=0）的疑似错名轨迹；
+          rank 3 — 其余普通轨迹按上次复核时间轮转。
+        同级内仍按 `_recheck_last` 最久未复核优先（公平轮转），返回数量永不超过 `budget`。
+        """
+        st = self._stale_replace_state
+        window_s, cooldown_s, max_changes = 3.0, 1.5, 2
+        if st is not None:
+            window_s = float(st.cfg.get("window_s", 3.0))
+            cooldown_s = float(st.cfg.get("cooldown_s", 1.5))
+            max_changes = int(st.cfg.get("max_changes", 2))
+        now = float(t)
+        cands: list[tuple[int, float, int]] = []
+        for tr in self._tracks.values():
+            if tr.label is None or tr.removed or tr.moving:
+                continue
+            if tr.user_fixed or tr.event_frozen or tr.mark_key is not None:
+                continue
+            if tr.claimed or tr.meld_id is not None:
+                continue
+            if tr.state != ACTIVE or tr.misses > 1:
+                continue
+            rank = 3
+            ev = st.tracks.get(tr.track_id) if (st is not None and tr.track_id in st.tracks) else None
+            if (
+                ev is not None and ev.tile and ev.streak > 0
+                and (now - float(ev.last_t)) <= window_s
+                and int(ev.changes) < max_changes
+                and (now - float(ev.last_replace_t)) >= cooldown_s
+            ):
+                rank = 0
+            elif tr.label_conflict is not None or (tr.refresh_tile and tr.refresh_streak > 0):
+                rank = 1
+            elif tr.conflict or (tr.det_tile and tr.det_tile != tr.label):
+                rank = 2
+            last = float(self._recheck_last.get(tr.track_id, -1e9))
+            cands.append((rank, last, tr.track_id))
+        cands.sort()
+        picked = [tid for _, _, tid in cands[:int(budget)]]
+        for tid in picked:
+            self._recheck_last[tid] = now
+        return picked
 
     def bind_event(
         self, track_id: int, event_id: int, tile: str, player: str = "", t: float = 0.0

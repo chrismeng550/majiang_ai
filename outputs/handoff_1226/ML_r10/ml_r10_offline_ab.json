@@ -1,0 +1,277 @@
+{
+  "white_fix_default": true,
+  "caches": {
+    "dense": {
+      "off_r8off": {
+        "P": 0.7765,
+        "R": 0.8073,
+        "Top1": 0.9635,
+        "correct": 264,
+        "pred_rows": 340,
+        "gt_rows": 327,
+        "churn": [
+          69,
+          45,
+          55
+        ],
+        "stale_cases": 5,
+        "wrong_label_cases": 10,
+        "r8_replaces_n": 0,
+        "r8_replaces": [],
+        "label_fixes_n": 14,
+        "r_reasons": {},
+        "recheck": {
+          "budget_total": 630,
+          "conflict_target_share": 0.754,
+          "got_cls_rate": 0.8238
+        },
+        "fixed_vs_base": 0,
+        "broken_vs_base": 0,
+        "fixed_vs_r8on_off": null,
+        "broken_vs_r8on_off": null
+      },
+      "on_r8off": {
+        "P": 0.7507,
+        "R": 0.792,
+        "Top1": 0.9453,
+        "correct": 259,
+        "pred_rows": 345,
+        "gt_rows": 327,
+        "churn": [
+          70,
+          48,
+          65
+        ],
+        "stale_cases": 7,
+        "wrong_label_cases": 12,
+        "r8_replaces_n": 0,
+        "r8_replaces": [],
+        "label_fixes_n": 14,
+        "r_reasons": {},
+        "recheck": {
+          "budget_total": 630,
+          "conflict_target_share": 0.8349,
+          "got_cls_rate": 0.8317
+        },
+        "fixed_vs_base": 0,
+        "broken_vs_base": 5,
+        "fixed_vs_r8on_off": null,
+        "broken_vs_r8on_off": null
+      },
+      "off_r8on": {
+        "P": 0.7784,
+        "R": 0.8165,
+        "Top1": 0.9639,
+        "correct": 267,
+        "pred_rows": 343,
+        "gt_rows": 327,
+        "churn": [
+          68,
+          46,
+          55
+        ],
+        "stale_cases": 5,
+        "wrong_label_cases": 10,
+        "r8_replaces_n": 1,
+        "r8_replaces": [
+          {
+            "t": 78.4,
+            "track_id": 1,
+            "zone": "",
+            "from": "9万",
+            "to": "8条",
+            "reason": "R8连续高置信分类冲突替换"
+          }
+        ],
+        "label_fixes_n": 14,
+        "r_reasons": {
+          "SAME_LABEL": 611,
+          "NO_CLS_EVIDENCE": 416,
+          "LOW_CLS_CONF": 34,
+          "BLOCKED_LOCKED_WEAK_EVIDENCE": 5,
+          "WAIT_STREAK": 6,
+          "REPLACE_CONFLICT_STREAK": 1
+        },
+        "recheck": {
+          "budget_total": 630,
+          "conflict_target_share": 0.7429,
+          "got_cls_rate": 0.8238
+        },
+        "fixed_vs_base": 0,
+        "broken_vs_base": 0,
+        "fixed_vs_r8on_off": null,
+        "broken_vs_r8on_off": null
+      },
+      "on_r8on": {
+        "P": 0.7522,
+        "R": 0.7982,
+        "Top1": 0.9457,
+        "correct": 261,
+        "pred_rows": 347,
+        "gt_rows": 327,
+        "churn": [
+          70,
+          49,
+          65
+        ],
+        "stale_cases": 7,
+        "wrong_label_cases": 12,
+        "r8_replaces_n": 1,
+        "r8_replaces": [
+          {
+            "t": 78.4,
+            "track_id": 1,
+            "zone": "",
+            "from": "9万",
+            "to": "8条",
+            "reason": "R8连续高置信分类冲突替换"
+          }
+        ],
+        "label_fixes_n": 14,
+        "r_reasons": {
+          "SAME_LABEL": 613,
+          "NO_CLS_EVIDENCE": 419,
+          "LOW_CLS_CONF": 32,
+          "BLOCKED_LOCKED_WEAK_EVIDENCE": 6,
+          "WAIT_STREAK": 5,
+          "REPLACE_CONFLICT_STREAK": 1
+        },
+        "recheck": {
+          "budget_total": 630,
+          "conflict_target_share": 0.8143,
+          "got_cls_rate": 0.8317
+        },
+        "fixed_vs_base": 0,
+        "broken_vs_base": 5,
+        "fixed_vs_r8on_off": 0,
+        "broken_vs_r8on_off": 5
+      }
+    },
+    "sparse": {
+      "off_r8off": {
+        "P": 0.6307,
+        "R": 0.5902,
+        "Top1": 0.8319,
+        "correct": 193,
+        "pred_rows": 306,
+        "gt_rows": 327,
+        "churn": [
+          34,
+          25,
+          13
+        ],
+        "stale_cases": 16,
+        "wrong_label_cases": 36,
+        "r8_replaces_n": 0,
+        "r8_replaces": [],
+        "label_fixes_n": 16,
+        "r_reasons": {},
+        "recheck": {
+          "budget_total": 200,
+          "conflict_target_share": 0.71,
+          "got_cls_rate": 0.745
+        },
+        "fixed_vs_base": 0,
+        "broken_vs_base": 0,
+        "fixed_vs_r8on_off": null,
+        "broken_vs_r8on_off": null
+      },
+      "on_r8off": {
+        "P": 0.6262,
+        "R": 0.5841,
+        "Top1": 0.8233,
+        "correct": 191,
+        "pred_rows": 305,
+        "gt_rows": 327,
+        "churn": [
+          35,
+          25,
+          13
+        ],
+        "stale_cases": 17,
+        "wrong_label_cases": 37,
+        "r8_replaces_n": 0,
+        "r8_replaces": [],
+        "label_fixes_n": 16,
+        "r_reasons": {},
+        "recheck": {
+          "budget_total": 200,
+          "conflict_target_share": 0.75,
+          "got_cls_rate": 0.755
+        },
+        "fixed_vs_base": 0,
+        "broken_vs_base": 2,
+        "fixed_vs_r8on_off": null,
+        "broken_vs_r8on_off": null
+      },
+      "off_r8on": {
+        "P": 0.6307,
+        "R": 0.5902,
+        "Top1": 0.8319,
+        "correct": 193,
+        "pred_rows": 306,
+        "gt_rows": 327,
+        "churn": [
+          34,
+          25,
+          13
+        ],
+        "stale_cases": 16,
+        "wrong_label_cases": 36,
+        "r8_replaces_n": 0,
+        "r8_replaces": [],
+        "label_fixes_n": 16,
+        "r_reasons": {
+          "SAME_LABEL": 191,
+          "LOW_CLS_CONF": 15,
+          "NO_CLS_EVIDENCE": 63,
+          "WAIT_STREAK": 5,
+          "BLOCKED_LOCKED_WEAK_EVIDENCE": 4
+        },
+        "recheck": {
+          "budget_total": 200,
+          "conflict_target_share": 0.71,
+          "got_cls_rate": 0.745
+        },
+        "fixed_vs_base": 0,
+        "broken_vs_base": 0,
+        "fixed_vs_r8on_off": null,
+        "broken_vs_r8on_off": null
+      },
+      "on_r8on": {
+        "P": 0.6262,
+        "R": 0.5841,
+        "Top1": 0.8233,
+        "correct": 191,
+        "pred_rows": 305,
+        "gt_rows": 327,
+        "churn": [
+          35,
+          25,
+          13
+        ],
+        "stale_cases": 17,
+        "wrong_label_cases": 37,
+        "r8_replaces_n": 0,
+        "r8_replaces": [],
+        "label_fixes_n": 16,
+        "r_reasons": {
+          "SAME_LABEL": 196,
+          "LOW_CLS_CONF": 15,
+          "NO_CLS_EVIDENCE": 57,
+          "WAIT_STREAK": 5,
+          "BLOCKED_LOCKED_WEAK_EVIDENCE": 4
+        },
+        "recheck": {
+          "budget_total": 200,
+          "conflict_target_share": 0.75,
+          "got_cls_rate": 0.755
+        },
+        "fixed_vs_base": 0,
+        "broken_vs_base": 2,
+        "fixed_vs_r8on_off": 0,
+        "broken_vs_r8on_off": 2
+      }
+    }
+  }
+}

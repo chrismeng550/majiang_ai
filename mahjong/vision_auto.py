@@ -531,6 +531,11 @@ def _partition_fast_rows(rows: list[dict], enabled: bool) -> tuple[list[dict], l
     return wind, other
 
 
+def _split_merged_enabled() -> bool:
+    """C_perc_r5 候选：挤牌重叠的合并宽框拆分（默认关，MAHJONG_SPLIT_MERGED=1 开）。"""
+    return str(os.environ.get("MAHJONG_SPLIT_MERGED", "0")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
 class GlassesVision:
     """自动识别引擎：封装 ONNX 检测器与分类器（线程安全，懒加载）。"""
 
@@ -1233,6 +1238,13 @@ class GlassesVision:
                         cluster_duplicates=bool(cluster_duplicates), rotations=TABLE_CLS_ROTATIONS,
                     )
         table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
+        # C_perc_r5 候选：挤牌重叠的合并宽框拆分（默认关 MAHJONG_SPLIT_MERGED=0）。
+        # 只在开启时把"一个宽框盖住两张相邻牌"的框拆成两个并分类，补回被挤掉的漏检；关闭时逐字节不变。
+        if _split_merged_enabled():
+            table_rows, _sp_ev = self._det_box_split(frame, table_rows, allowed)
+            if _sp_ev:
+                rejected["box_split"] = rejected.get("box_split", 0) + len(_sp_ev)
+                table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         # 可见性七态分级与标准输入字段（新增键，不改变原 tile/conf/box 语义）
         widths = sorted(
             (float(r["box"][2]) - float(r["box"][0])) for r in table_rows
@@ -1540,6 +1552,30 @@ class GlassesVision:
                 merged.extend(additions.get(i, []))
             items = merged
         return items, repaired
+
+    def _det_box_split(self, frame: np.ndarray, rows: list[dict], allowed: set[str]) -> tuple[list[dict], list]:
+        """C_perc_r5 候选：把挤在一起的合并宽框拆成两张牌（复用 det_box_split，带子框分类复核）。
+        关闭/异常/无模块 → 原样返回 (rows, [])，与不启用逐字节一致。"""
+        try:
+            from .det_box_split import split_rows
+        except Exception:
+            return rows, []
+
+        def _cls(fr, box):
+            try:
+                res = self._classify_crops(fr, [box])
+                if not res:
+                    return "", 0.0
+                raw, conf = res[0]
+                tile = class_to_tile(raw) or ""
+                return (tile, float(conf)) if tile in allowed else ("", 0.0)
+            except Exception:
+                return "", 0.0
+
+        try:
+            return split_rows(rows, frame=frame, classify=_cls)
+        except Exception:
+            return rows, []
 
     def _refine_table_rows(
         self, frame: np.ndarray, rows: list[dict[str, Any]], allowed: set[str],

@@ -1,0 +1,94 @@
+{
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "seg": [
+    40,
+    100
+  ],
+  "dense": {
+    "split_events": 1,
+    "baseline": {
+      "precision": 0.7339,
+      "recall": 0.8012,
+      "top1": 0.9291,
+      "pred_rows": 357,
+      "correct": 262
+    },
+    "split": {
+      "precision": 0.7339,
+      "recall": 0.8012,
+      "top1": 0.9291,
+      "pred_rows": 357,
+      "correct": 262
+    },
+    "churn_base": [
+      72,
+      44
+    ],
+    "churn_split": [
+      72,
+      44
+    ],
+    "delta": {
+      "P": 0.0,
+      "R": 0.0,
+      "Top1": 0.0
+    },
+    "FP_removed": 0,
+    "broken_lost_correct": 0,
+    "perc_base": {
+      "hit": 831,
+      "miss": 65,
+      "fp": 439
+    },
+    "perc_split": {
+      "hit": 831,
+      "miss": 65,
+      "fp": 439
+    }
+  },
+  "sparse": {
+    "split_events": 1,
+    "baseline": {
+      "precision": 0.5544,
+      "recall": 0.4985,
+      "top1": 0.7951,
+      "pred_rows": 294,
+      "correct": 163
+    },
+    "split": {
+      "precision": 0.5544,
+      "recall": 0.4985,
+      "top1": 0.7951,
+      "pred_rows": 294,
+      "correct": 163
+    },
+    "churn_base": [
+      32,
+      24
+    ],
+    "churn_split": [
+      32,
+      24
+    ],
+    "delta": {
+      "P": 0.0,
+      "R": 0.0,
+      "Top1": 0.0
+    },
+    "FP_removed": 0,
+    "broken_lost_correct": 0,
+    "perc_base": {
+      "hit": 302,
+      "miss": 11,
+      "fp": 145
+    },
+    "perc_split": {
+      "hit": 302,
+      "miss": 11,
+      "fp": 145
+    }
+  }
+}

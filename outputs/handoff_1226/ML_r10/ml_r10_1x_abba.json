@@ -1,0 +1,126 @@
+[
+  {
+    "tag": "A1_00_1",
+    "sched_env": "0",
+    "r8_env": "0",
+    "n_updates": 135,
+    "update_rate_per_s": 3.214,
+    "P": 0.46,
+    "R": 0.3594,
+    "Top1": 0.4964,
+    "correct": 69,
+    "gt_rows": 192,
+    "pred_rows": 150,
+    "churn": [
+      21,
+      8,
+      7
+    ],
+    "reentry": 22,
+    "lag_p50": 0.296,
+    "t78_tiles": [
+      "西风",
+      "西风",
+      "北风",
+      "北风",
+      "北风",
+      "9万",
+      "9筒",
+      "白板"
+    ],
+    "r8_replace_fixes": []
+  },
+  {
+    "tag": "B1_11_2",
+    "sched_env": "1",
+    "r8_env": "1",
+    "n_updates": 157,
+    "update_rate_per_s": 3.738,
+    "P": 0.3862,
+    "R": 0.3077,
+    "Top1": 0.4828,
+    "correct": 56,
+    "gt_rows": 182,
+    "pred_rows": 145,
+    "churn": [
+      42,
+      12,
+      13
+    ],
+    "reentry": 33,
+    "lag_p50": 0.25,
+    "t78_tiles": [
+      "北风",
+      "西风",
+      "9筒",
+      "9万",
+      "红中",
+      "西风"
+    ],
+    "r8_replace_fixes": []
+  },
+  {
+    "tag": "B2_11_3",
+    "sched_env": "1",
+    "r8_env": "1",
+    "n_updates": 152,
+    "update_rate_per_s": 3.619,
+    "P": 0.6779,
+    "R": 0.526,
+    "Top1": 0.7652,
+    "correct": 101,
+    "gt_rows": 192,
+    "pred_rows": 149,
+    "churn": [
+      44,
+      5,
+      2
+    ],
+    "reentry": 32,
+    "lag_p50": 0.25,
+    "t78_tiles": [
+      "西风",
+      "北风",
+      "北风",
+      "发财",
+      "1条",
+      "西风",
+      "9万",
+      "7条"
+    ],
+    "r8_replace_fixes": []
+  },
+  {
+    "tag": "A2_00_4",
+    "sched_env": "0",
+    "r8_env": "0",
+    "n_updates": 178,
+    "update_rate_per_s": 4.238,
+    "P": 0.439,
+    "R": 0.375,
+    "Top1": 0.518,
+    "correct": 72,
+    "gt_rows": 192,
+    "pred_rows": 164,
+    "churn": [
+      32,
+      7,
+      22
+    ],
+    "reentry": 19,
+    "lag_p50": 0.203,
+    "t78_tiles": [
+      "西风",
+      "西风",
+      "西风",
+      "北风",
+      "北风",
+      "发财",
+      "西风",
+      "9万",
+      "9万",
+      "红中"
+    ],
+    "r8_replace_fixes": []
+  }
+]
