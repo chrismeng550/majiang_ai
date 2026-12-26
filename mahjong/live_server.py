@@ -305,7 +305,7 @@ class LiveSessionRecord:
     saved_mode: bool = False   # 用户手动开关（默认关）：仅在已保存记录附近时段回放，其余时段实时识别
     saved_cutoff_ids: tuple[int, int] = (-1, -1)   # 开启回放时的保存数据截止线（事件 max id, 快照 max id）
     legacy_learning: dict = field(default_factory=dict)
-    auto_ignore: bool = True   # 自动忽略与用户之前忽略过的误检长得像的检测
+    auto_ignore: bool = False  # 默认关：不用历史误检外观样本过滤当前识别（MAHJONG_TILE_LEARNER_FILTER=1 + 总闸才可开）
     owner_enabled: bool = False   # 归属（谁打的）功能：默认关；仅中级及以上档位且用户/产品请求开启时才为 True（见 capabilities.py）
     runtime_config: Any = None    # 阶段 1：本会话的权限/档位快照（mahjong.capabilities.RuntimeConfig）；None 时按当前环境懒解析
     marks: tuple = ()          # 用户标记的出牌 (event_id, 玩家, 牌名, 时间)，牌桌记忆按它对齐轮转
@@ -1550,7 +1550,8 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
     _rh = env_release_hits(default=3)
     _release_hits = (_rh if _rh is not None else 3) if live_tracking else 0
     cfg0 = _record_runtime_config(record)
-    memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_lookup,
+    _mem_lookup = _lookup if _history_preload_enabled("MAHJONG_TRACK_FIX_MEMORY") else None
+    memory = TableMemory(copies, turn_order=turn_order, start_player=dealer, memory_lookup=_mem_lookup,
                           meld_zone_lookup=_meld_zone, lock_min_hits=2, fast_weight=0.25,
                           allow_stable_refresh=True, quality_weighting=quality_weighting,
                           live_turn_recovery=live_recovery,
@@ -1675,6 +1676,8 @@ def _saved_effective_at(record: "LiveSessionRecord", t: float) -> bool:
     条件：用户手动开了 saved_mode；当前时间 ±SAVED_NEAR_TOL 内有保存的事件/手牌快照；
     且当前时点之前已经有保存的数据（回放是因果的，避免附近只有未来记录时当前时点空白）。
     """
+    if not _history_preload_enabled("MAHJONG_SAVED_MODE"):
+        return False
     if not bool(getattr(record, "saved_mode", False)):
         return False
     ev_max, hs_max = _saved_cutoff(record)
@@ -2034,6 +2037,18 @@ def _origin_hint_usable(origin: Any) -> bool:
 
 def _env_flag(name: str, default: str = "1") -> bool:
     return str(os.environ.get(name, default)).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _history_preload_enabled(flag: str) -> bool:
+    """历史预存数据注入实时识别的总闸 + 分开关（全部默认关）。
+
+    铁律：实时识别只使用当前视频帧的真实模型输出与本次会话内产生的实时状态，
+    严禁把历史 marks / corrections / 已保存识别回放 / 外观学习样本按时间或位置预写进当前画面。
+    需要离线/专项实验时须显式同时设置 MAHJONG_ALLOW_HISTORY_PRELOAD=1 与对应分开关=1。
+    """
+    if not _env_flag("MAHJONG_ALLOW_HISTORY_PRELOAD", "0"):
+        return False
+    return _env_flag(flag, "0")
 
 
 def _record_runtime_config(record: Any) -> RuntimeConfig:
@@ -2825,23 +2840,24 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         if res.get("hand_skipped"):
             # 跳过手牌识别时，把手牌状态按锁定手牌回填，保证稳定器/锁定器不会误以为“手牌消失”
             res["hand_tiles"] = list(hand_lock.tiles) if hand_lock.locked else []
-        if record.auto_ignore:
-            # 与用户之前忽略过的误检（筹码堆、牌背…）长得像的检测直接标成 non_tile，不进牌桌记忆
+        if record.auto_ignore and _history_preload_enabled("MAHJONG_TILE_LEARNER_FILTER"):
+            # 历史误检外观样本过滤：默认关闭（实时识别不做提前记住的外观过滤）
             with contextlib.suppress(Exception):
                 mark_non_tile_rows(res, frame, record.video_path, learner=learner)
-        # “我手动框、系统学”：对低置信度 / 碰撞区 / 教过的位置附近的桌面行用样本复核（只改牌名，不改归属）
-        with contextlib.suppress(Exception):
-            coll_boxes: list[list[float]] = []
-            if memory is not None:
-                for row in memory.rows():
-                    if not row.get("collision") or not row.get("box"):
-                        continue
-                    box = warp_box(row["box"], motion) if motion is not None else None
-                    coll_boxes.append(box or list(row["box"]))
-            apply_annotation_overrides(
-                res, frame, record.video_path, rules, learner=ann_learner,
-                collision_boxes=coll_boxes,
-            )
+        # “我手动框、系统学”外观样本覆盖：默认关闭，只允许当前帧真实模型输出进入记忆层
+        if _history_preload_enabled("MAHJONG_ANNOTATION_OVERRIDE"):
+            with contextlib.suppress(Exception):
+                coll_boxes: list[list[float]] = []
+                if memory is not None:
+                    for row in memory.rows():
+                        if not row.get("collision") or not row.get("box"):
+                            continue
+                        box = warp_box(row["box"], motion) if motion is not None else None
+                        coll_boxes.append(box or list(row["box"]))
+                apply_annotation_overrides(
+                    res, frame, record.video_path, rules, learner=ann_learner,
+                    collision_boxes=coll_boxes,
+                )
 
         # 2.5) 合并几乎完全重叠的重复框（同一张牌两个检测框），避免实机牌桌记忆把它们当两条轨迹碰撞
         with contextlib.suppress(Exception):
@@ -3572,8 +3588,8 @@ class LiveServer:
     ) -> str:
         session_id = uuid.uuid4().hex[:12]
         name = video_name or Path(video_path).name
-        # 真实同步会话：把学习库里记住的用户动作标记（出牌/吃/碰/杠/胡）回放进牌局文档
-        if mode == SYNC_MODE:
+        # 真实同步会话：历史标记回放默认关闭（严禁把旧标记预写进当前实时牌局，避免“到秒就蹦出某玩家打某牌”）
+        if mode == SYNC_MODE and _history_preload_enabled("MAHJONG_REPLAY_HISTORY_MARKS"):
             with contextlib.suppress(Exception):
                 rules = doc.effective_rules()
                 existing = {
@@ -4049,7 +4065,8 @@ def _make_handler(server: LiveServer):
                         auto["hand_conf"] = float(best.get("hand_conf") or 0.0)
                         auto["hand_from_t"] = best.get("t")
                     # 用户纠正记忆：手牌已锁定后不再用旧的时间窗纠正覆盖；桌面牌由牌桌记忆接管
-                    if not hand_locked:
+                    if not hand_locked and _history_preload_enabled("MAHJONG_LIVE_CORRECTIONS"):
+                        # 历史纠错时间窗覆盖：默认关闭（严禁把过去某秒的整手/单牌真值套到当前帧）
                         with contextlib.suppress(Exception):
                             auto, _corr = apply_corrections_to_auto(
                                 record.video_path, t, auto, rules, learning_dir=record.learning_dir,
@@ -4716,8 +4733,11 @@ def _make_handler(server: LiveServer):
                                     rec_obj.close()
                             message = "识别诊断已关闭（已写入的日志保留）"
                 elif action == "saved_mode":
-                    record.saved_mode = bool(payload.get("on", True))
-                    if record.saved_mode:
+                    _want_saved = bool(payload.get("on", True)) and _history_preload_enabled("MAHJONG_SAVED_MODE")
+                    record.saved_mode = _want_saved
+                    if payload.get("on", True) and not _want_saved:
+                        message = "实时模式禁止回放历史已保存数据（如需离线回放请显式开启 MAHJONG_ALLOW_HISTORY_PRELOAD=1 与 MAHJONG_SAVED_MODE=1）"
+                    elif record.saved_mode:
                         # 以此刻已有的保存数据为截止线：之后实时识别新写入的记录不会反过来切成回放
                         record.saved_cutoff_ids = (-1, -1)
                         _saved_cutoff(record)

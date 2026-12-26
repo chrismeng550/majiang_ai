@@ -1187,7 +1187,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
   var phaseChip = document.getElementById('phase-chip');
 
   var T = START, playing = false, speed = 1.0, lastTs = performance.now(), lastPollTs = 0;
-  var lastToast = '', pollBusy = false, seekDragging = false, lastView = null;
+  var lastToast = '', pollBusy = false, seekDragging = false, lastView = null; var lastToastUnSerial = 0;
   var pollAgain = false;
   // 学习模式：识别到牌自动暂停 + 点击识别框直接纠正（写入学习库）
   var learnMode = false, learnPauseT = null, learnCardSel = null, learnLock = false;
@@ -2258,8 +2258,14 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
       if (mP >= 0 && mP >= unT && mP >= evT && meldLast) {
         var mt0 = hudMeldText(meldLast);
         title = '识别到副露 · ' + esc(mt0.label) + ' <b>' + esc(mt0.tiles) + '</b>';
-      } else if (unLast && unT >= evT) {
-        title = '识别到 <b>' + esc(unLast.tile || '?') + '</b> <span class="alert-sub">· 未归属（已识别 ' + unOrd.length + ' 张）</span>';
+      } else if (unOrd.length) {
+        var ninfo = trackUnownedNew(unOrd);
+        // 只有真正新增的轨迹才说“新增识别”；否则显示“已记 N 张 · 监测中”，不再拿末尾旧牌冒充刚识别
+        if (ninfo) {
+          title = '新增识别 <b>' + esc(ninfo.tile) + '</b> <span class="alert-sub">· 未归属已记 ' + unOrd.length + ' 张</span>';
+        } else {
+          title = '未归属已记 <b>' + unOrd.length + '</b> 张 <span class="alert-sub">· 监测中（无新增）</span>';
+        }
       } else if (latestEv) {
         var evTiles0 = latestEv.tiles && latestEv.tiles.length > 1 ? latestEv.tiles.join(' ') : (latestEv.tile || '');
         // 归属关闭：历史/回放事件不显示“谁打的”（不出现“上家·已打”）
@@ -2321,6 +2327,29 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     }).join('');
     var titleEl = $('hud-alert-title'); if (titleEl) titleEl.innerHTML = title;
     var predEl = $('hud-alert-predict-val'); if (predEl) predEl.innerHTML = renderSlot('alert_predict', '');
+  }
+  var _unOwnedKeysPrev = null;
+  var _unNewestAdded = null;   // 仅在“真的出现上一次集合里没有的 track”时记录的新增项
+  var _unNewSerial = 0;
+  function trackUnownedNew(unOrd){
+    var cur = {};
+    (unOrd || []).forEach(function(it){
+      var k = (it && it.track_id != null) ? ('t' + it.track_id) : ('s' + (it && it.seq != null ? it.seq : '') + '_' + (it && it.t || 0));
+      cur[k] = it;
+    });
+    if (_unOwnedKeysPrev === null) {
+      _unOwnedKeysPrev = cur;   // 首次渲染只记集合，不把存量当新增
+      return null;
+    }
+    var added = [];
+    Object.keys(cur).forEach(function(k){ if (!_unOwnedKeysPrev[k]) added.push(cur[k]); });
+    _unOwnedKeysPrev = cur;
+    if (added.length) {
+      var a = added[added.length - 1];
+      _unNewSerial += 1;
+      _unNewestAdded = {tile: a.tile || '?', count: (unOrd || []).length, serial: _unNewSerial};
+    }
+    return _unNewestAdded;
   }
   var HUD_ZI_SHORT = {'东风': '东', '南风': '南', '西风': '西', '北风': '北', '红中': '中', '发财': '发', '白板': '白'};
   function renderPoolCard(data){
@@ -2622,9 +2651,15 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     var autoLast = (data.turn && data.turn.last_placed) || null;
     var pendLast = (data.pending || []).slice(-1)[0] || null;
     var latest;
-    if (ownerOff && unOrd.length && (!markEv || Number(unOrd[unOrd.length - 1].t || 0) > Number(markEv.timestamp))) {
-      var ul = unOrd[unOrd.length - 1];
-      latest = '识别到 ' + (ul.tile || '?') + '（未归属 · 共识别 ' + unOrd.length + ' 张）';
+    if (ownerOff && unOrd.length) {
+      var ninfo2 = trackUnownedNew(unOrd);
+      // 与顶部横幅共用同一套新增轨迹判定：无新轨迹时明确显示“无新增”，不再反复写“识别到 某牌”
+      if (ninfo2 && lastToastUnSerial !== ninfo2.serial) {
+        latest = '新增识别 ' + ninfo2.tile + '（未归属 · 共识别 ' + unOrd.length + ' 张）';
+        lastToastUnSerial = ninfo2.serial;
+      } else {
+        latest = '未归属已记 ' + unOrd.length + ' 张（无新增 · 持续监测中）';
+      }
     } else if (!ownerOff && autoLast && autoLast.player && (!markEv || Number(autoLast.t) > Number(markEv.timestamp))) {
       var howTxt = {turn: '按逆时针轮转', hand: '本家手牌少了一张', mark: '按你的标记', user: '你确认过',
         origin: '看手从哪一侧伸进来', claim: '上一张被吃碰拿走，按规则猜的', det: '按画面位置猜的'}[autoLast.source] || '自动识别';

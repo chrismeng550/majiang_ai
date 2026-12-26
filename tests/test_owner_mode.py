@@ -223,4 +223,4 @@ def test_owner_off_hides_attribution_in_turn_and_notes_and_page_has_unowned_bar(
     assert 'id="hud-unowned-river"' in html and 'id="hud-unowned-tiles"' in html
     assert 'id="btn-owner-float"' in html and '>归属：关</button>' in html
     assert "归属已关 · 只显示牌名" in html
-    assert "识别到 <b>" in html  # 归属关闭时顶部提示只报牌名
+    assert "新增识别 <b>" in html and "监测中（无新增）" in html  # 归属关闭时只有新增轨迹才报牌名，无新增不冒充

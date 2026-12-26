@@ -453,7 +453,10 @@ def test_opening_glasses_page_enables_auto_for_legacy_session(tmp_path):
         server.stop()
 
 
-def test_learn_mode_correction_loop_applies_to_auto(tmp_path):
+def test_learn_mode_correction_loop_applies_to_auto(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAHJONG_ALLOW_HISTORY_PRELOAD", "1")
+    monkeypatch.setenv("MAHJONG_LIVE_CORRECTIONS", "1")
+    monkeypatch.setenv("MAHJONG_TRACK_FIX_MEMORY", "1")
     """学习模式闭环：点框纠正（POST /hand、/correct）写入学习库后，同视频同帧的自动识别结果自动应用纠正。"""
     uploads = tmp_path / "uploads"
     uploads.mkdir()
@@ -1005,7 +1008,9 @@ def test_opening_chips_are_ignored_and_a_discard_mark_starts_the_count(tmp_path,
         server.stop()
 
 
-def test_event_endpoint_rejects_rule_breaking_marks_and_dedupes(tmp_path):
+def test_event_endpoint_rejects_rule_breaking_marks_and_dedupes(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAHJONG_ALLOW_HISTORY_PRELOAD", "1")
+    monkeypatch.setenv("MAHJONG_REPLAY_HISTORY_MARKS", "1")
     """HTTP：同一个人连出两张/重复标记会被拦下并给出错误码；旧版本留下的重复标记可以一键删除。"""
     uploads = tmp_path / "uploads"
     uploads.mkdir()
@@ -1096,7 +1101,7 @@ def test_auto_ignore_toggle_reports_in_view(tmp_path):
             "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=60.0, auto_enabled=False,
         )
         rec = server.get_session(sid)
-        assert rec.auto_ignore is True
+        assert rec.auto_ignore is False  # 默认关闭历史误检外观过滤
         req = urllib.request.Request(
             f"{base}/api/glasses/{sid}/auto_ignore", data=json.dumps({"t": 1.0, "on": False}).encode("utf-8"),
             headers={"Content-Type": "application/json"}, method="POST",

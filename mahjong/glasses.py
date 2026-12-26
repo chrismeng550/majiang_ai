@@ -643,7 +643,14 @@ def build_glasses_view(
     # 牌河/记牌优先用牌桌记忆的“弃牌历史”（含被手挡住/离开画面的已确认牌），
     # 只有旧版/已保存的识别结果没有该字段时才退回当前可见桌面牌。
     auto_history = [r for r in (auto.get("table_history") or []) if isinstance(r, Mapping)] if auto_available else []
-    auto_river_src = auto_history if auto_history else auto_table
+    # table_history 键存在但本帧为空时，严禁退回 auto_table（当前可见帧）：否则未归属列表会突然换源、
+    # 顺序和最后一项全变，看起来像“死牌重认了一遍”。仅旧版/已保存结果没有该键时才退回 auto_table。
+    # （MAHJONG_RIVER_SRC_NO_EMPTY_FALLBACK=0 可回退旧行为）
+    _no_empty_fb = str(os.environ.get("MAHJONG_RIVER_SRC_NO_EMPTY_FALLBACK", "1") or "1").strip() != "0"
+    if _no_empty_fb:
+        auto_river_src = auto["table_history"] if auto.get("table_history") is not None else auto_table
+    else:
+        auto_river_src = auto_history if auto_history else auto_table
     turn = auto.get("turn") if isinstance(auto.get("turn"), Mapping) else {}
     region = auto.get("region") if isinstance(auto.get("region"), Mapping) else None
     hand_locked = bool(auto.get("hand_locked")) if auto_available else False

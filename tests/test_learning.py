@@ -305,6 +305,10 @@ def test_http_correction_learning_and_marks_persist_across_sessions(tmp_path, mo
         assert any(r["player"] == "上家" and r["action"] == "discard" and r["tile"] == "北风" for r in records)
 
         # 4) 新会话（模拟重新打开同一视频）：纠正与标记自动恢复，无需重新标记
+        monkeypatch.setenv("MAHJONG_ALLOW_HISTORY_PRELOAD", "1")
+        monkeypatch.setenv("MAHJONG_LIVE_CORRECTIONS", "1")
+        monkeypatch.setenv("MAHJONG_REPLAY_HISTORY_MARKS", "1")
+        monkeypatch.setenv("MAHJONG_TRACK_FIX_MEMORY", "1")
         sid2 = server.create_glasses_session(
             "hainan_mahjong", video_name="tiny.mp4", start=0.0, end=4.0, auto_enabled=False,
         )
