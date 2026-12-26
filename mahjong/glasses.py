@@ -579,6 +579,22 @@ def _turn_for_view(turn: Mapping[str, Any], owner_enabled: bool) -> dict[str, An
     return out
 
 
+def _latest_event_for_view(latest: Any, owner_enabled: bool) -> Any:
+    """归属关闭时剥离 latest_event 的玩家字段，避免横幅/toast 显示“上家 已打 …”（历史标记或事件归属）。"""
+    if owner_enabled or not isinstance(latest, Mapping):
+        return latest
+    out = dict(latest)
+    out["player"] = ""
+    out["from_player"] = None
+    try:
+        ts = float(out.get("timestamp") or 0.0)
+    except (TypeError, ValueError):
+        ts = 0.0
+    tile = str(out.get("tile") or "")
+    out["text"] = (f"{ts:.2f}s 出牌 " + tile).strip() if tile else f"{ts:.2f}s"
+    return out
+
+
 def build_glasses_view(
     doc: Any,
     rules: Mapping[str, Any],
@@ -683,8 +699,16 @@ def build_glasses_view(
         if str(os.environ.get("MAHJONG_UNOWNED_SEQ_ORDER", "1") or "1").strip() != "0":
             # 未归属顺序：严格按 table_history（账本 seq）原顺序构建，死牌只追加尾部、不因 t 或
             # pending 的 seq=0 重排到最前。auto_unmarked 经 build_rivers 后原本就全部进入 rivers 或 pending。
+            # 归属关闭时，被标记（mark_key）认领的自动轨迹既不会出现在各家 events 栏（下面已清空/不在未归属），
+            # 也不能再从“未归属”里排除——否则会出现“画面有框、记牌少牌/丢牌”。只排除副露/认领/开局旧物。
+            # （MAHJONG_UNOWNED_INCLUDE_MARKED=0 可回退旧的排除逻辑）
+            _include_marked = str(os.environ.get("MAHJONG_UNOWNED_INCLUDE_MARKED", "1") or "1").strip() != "0"
+            _src_unowned = (
+                [r for r in auto_river_src if not r.get("meld") and not r.get("predeal") and not r.get("claimed")]
+                if _include_marked else auto_unmarked
+            )
             unowned = []
-            for r in auto_unmarked:
+            for r in _src_unowned:
                 tile = str(r.get("tile") or "")
                 if not tile or tile == "?" or (r.get("tentative") and not r.get("confirmed")):
                     continue
@@ -1132,7 +1156,7 @@ def build_glasses_view(
         "records": records,
         "river_source": river_source,
         "marked_rivers": marked_rivers,
-        "latest_event": analysis.get("latest_event"),
+        "latest_event": _latest_event_for_view(analysis.get("latest_event"), owner_enabled),
         "tile_counter": counter,
         "tile_groups": group_tile_counter(counter),
         "own_hand": effective_own,

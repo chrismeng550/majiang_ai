@@ -2262,11 +2262,8 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
         title = '识别到 <b>' + esc(unLast.tile || '?') + '</b> <span class="alert-sub">· 未归属（已识别 ' + unOrd.length + ' 张）</span>';
       } else if (latestEv) {
         var evTiles0 = latestEv.tiles && latestEv.tiles.length > 1 ? latestEv.tiles.join(' ') : (latestEv.tile || '');
-        if (latestEv.action === 'discard' || !latestEv.action) {
-          title = '<b>' + esc(latestEv.player || '?') + '</b> · 已打 <b>' + esc(evTiles0 || '?') + '</b>';
-        } else {
-          title = '<b>' + esc(latestEv.player || '?') + '</b> · ' + esc(latestEv.action_label || '出牌') + ' <b>' + esc(evTiles0 || '') + '</b>';
-        }
+        // 归属关闭：历史/回放事件不显示“谁打的”（不出现“上家·已打”）
+        title = '最近记录 <b>' + esc(evTiles0 || '?') + '</b> <span class="alert-sub">· 未归属</span>';
       }
     } else {
       var top = Math.max(evT, lpP, mP);
@@ -2296,7 +2293,8 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     });
     if (latestEv && latestEv.action && latestEv.action !== 'discard' && !meldLast) {
       var et = latestEv.tiles && latestEv.tiles.length ? latestEv.tiles.join(' ') : (latestEv.tile || '');
-      tags.push({cls: 'meld', html: esc((latestEv.player || '') + ' · ' + (latestEv.action_label || latestEv.action) + ' ' + et)});
+      var whoP = (!ownerOff && latestEv.player) ? (latestEv.player + ' · ') : '';
+      tags.push({cls: 'meld', html: esc(whoP + (latestEv.action_label || latestEv.action) + ' ' + et)});
     }
     if (ownerOff) tags.push({cls: 'meld', html: '归属已关 · 只显示牌名'});
     if (!ownerOff && pending.length) tags.push({cls: 'warn clickable', action: 'show-pending', html: '待确认归属 ' + pending.length + ' 张 · 点击处理'});

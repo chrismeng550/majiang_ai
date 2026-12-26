@@ -1,0 +1,186 @@
+{
+  "A_before": {
+    "n_samples": 134,
+    "marks_in_doc": 11,
+    "early_39_44_5_n": 16,
+    "early_hand_nonempty_frac": 0.8125,
+    "early_example_hand": [
+      [
+        "白板",
+        "白板"
+      ],
+      [
+        "白板",
+        "白板"
+      ],
+      [
+        "白板",
+        "白板"
+      ],
+      [
+        "白板",
+        "白板"
+      ],
+      [
+        "白板",
+        "白板"
+      ]
+    ],
+    "mid_63_69_n": 34,
+    "mid_unowned_nonempty_frac": 1.0,
+    "mid_unowned_lt_marked_count": 34,
+    "latest_player_nonempty_n": 0,
+    "sample_67": {
+      "wall_t": 66.891,
+      "input_t": 66.672,
+      "hand_tiles": [
+        "1筒",
+        "2筒",
+        "5筒",
+        "5筒",
+        "2万",
+        "2万",
+        "4万",
+        "7万",
+        "8万",
+        "8万",
+        "5条",
+        "白板",
+        "发财"
+      ],
+      "hand_rows_n": 0,
+      "own_view": [
+        "1筒",
+        "2筒",
+        "5筒",
+        "5筒",
+        "2万",
+        "2万",
+        "4万",
+        "7万",
+        "8万",
+        "8万",
+        "5条",
+        "白板",
+        "发财"
+      ],
+      "hand_locked": true,
+      "unowned": [
+        "北风"
+      ],
+      "n_hist": 4,
+      "n_marked_hist": 3,
+      "n_table_vis": 4,
+      "latest_player": "",
+      "latest_text": "63.50s 出牌 北风",
+      "table_tiles": [
+        "西风",
+        "西风",
+        "北风",
+        "北风"
+      ]
+    },
+    "sample_40": {
+      "wall_t": 40.375,
+      "input_t": 40.172,
+      "hand_tiles": [
+        "白板",
+        "白板"
+      ],
+      "hand_rows_n": 2,
+      "own_view": [
+        "白板",
+        "白板"
+      ],
+      "hand_locked": false,
+      "unowned": [],
+      "n_hist": 0,
+      "n_marked_hist": 0,
+      "n_table_vis": 0,
+      "latest_player": "",
+      "latest_text": "",
+      "table_tiles": []
+    }
+  },
+  "B_after": {
+    "n_samples": 120,
+    "marks_in_doc": 11,
+    "early_39_44_5_n": 13,
+    "early_hand_nonempty_frac": 0.0,
+    "early_example_hand": [],
+    "mid_63_69_n": 22,
+    "mid_unowned_nonempty_frac": 1.0,
+    "mid_unowned_lt_marked_count": 0,
+    "latest_player_nonempty_n": 0,
+    "sample_67": {
+      "wall_t": 66.937,
+      "input_t": 66.453,
+      "hand_tiles": [
+        "1筒",
+        "2筒",
+        "5筒",
+        "5筒",
+        "2万",
+        "2万",
+        "4万",
+        "7万",
+        "8万",
+        "8万",
+        "5条",
+        "白板",
+        "发财"
+      ],
+      "hand_rows_n": 13,
+      "own_view": [
+        "1筒",
+        "2筒",
+        "5筒",
+        "5筒",
+        "2万",
+        "2万",
+        "4万",
+        "7万",
+        "8万",
+        "8万",
+        "5条",
+        "白板",
+        "发财"
+      ],
+      "hand_locked": true,
+      "unowned": [
+        "西风",
+        "北风",
+        "西风",
+        "北风"
+      ],
+      "n_hist": 4,
+      "n_marked_hist": 2,
+      "n_table_vis": 4,
+      "latest_player": "",
+      "latest_text": "63.50s 出牌 北风",
+      "table_tiles": [
+        "北风",
+        "西风",
+        "北风",
+        "西风"
+      ]
+    },
+    "sample_40": {
+      "wall_t": 40.328,
+      "input_t": 40.14,
+      "hand_tiles": [],
+      "hand_rows_n": 0,
+      "own_view": [],
+      "hand_locked": false,
+      "unowned": [],
+      "n_hist": 0,
+      "n_marked_hist": 0,
+      "n_table_vis": 1,
+      "latest_player": "",
+      "latest_text": "",
+      "table_tiles": [
+        "2万"
+      ]
+    }
+  }
+}

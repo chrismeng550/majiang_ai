@@ -512,6 +512,49 @@ def _white_fixture_reject(rows: list[dict]) -> tuple[list[dict], int]:
     return kept, rej
 
 
+def _hand_back_gate_enabled() -> bool:
+    """手牌绿背门（默认开，MAHJONG_HAND_BACK_GATE=0 回退）：丢弃拍到绿色牌背的手牌行。"""
+    return str(os.environ.get("MAHJONG_HAND_BACK_GATE", "1")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _hand_back_reject(frame: Any, rows: list[dict]) -> tuple[list[dict], int]:
+    """扣着的手牌露出绿色牌背时，闭集分类器会硬判成白板/2条等并给 0.99 置信度。
+
+    实测：绿背手牌框绿色像素占比 0.41+，而真实牌面手牌框绿色占比都 <=0.045（默认阈值 0.2，裕度很大）。
+    用纯 numpy 颜色比判断，不额外跑模型；只作用于手牌行。
+    """
+    if frame is None or not rows:
+        return rows, 0
+    try:
+        thr = float(os.environ.get("MAHJONG_HAND_BACK_GREEN", "0.2") or 0.2)
+    except ValueError:
+        thr = 0.2
+    fh, fw = int(frame.shape[0]), int(frame.shape[1])
+    kept: list[dict] = []
+    rej = 0
+    for r in rows:
+        b = r.get("box")
+        if not b or len(b) < 4:
+            kept.append(r)
+            continue
+        x1, y1 = max(0, int(b[0])), max(0, int(b[1]))
+        x2, y2 = min(fw, int(b[2])), min(fh, int(b[3]))
+        if x2 <= x1 or y2 <= y1:
+            kept.append(r)
+            continue
+        crop = frame[y1:y2, x1:x2]
+        if crop is None or crop.size == 0 or crop.ndim != 3:
+            kept.append(r)
+            continue
+        bch, g, rc = crop[:, :, 0].astype(np.float32), crop[:, :, 1].astype(np.float32), crop[:, :, 2].astype(np.float32)
+        green_ratio = float(((g > rc * 1.25) & (g > bch * 1.15) & (g > 70)).mean())
+        if green_ratio >= thr:
+            rej += 1
+            continue
+        kept.append(r)
+    return kept, rej
+
+
 # C_perc_r4 候选B：风向牌（东南西北）在 fast 单方向复核里易被 0° 误判并首帧锁名 → 走多方向投票。
 _WIND_TILES = frozenset({"东", "南", "西", "北", "东风", "南风", "西风", "北风"})
 
@@ -1031,6 +1074,9 @@ class GlassesVision:
                 "box": [round(xs1, 1), round(ys1, 1), round(xs2, 1), round(ys2, 1)],
             })
         hand_rows.sort(key=lambda r: r["box"][0])
+        # 手牌绿背门（默认开 MAHJONG_HAND_BACK_GATE=1）：扣着的手牌露出绿背被误分类成白板等，直接丢行
+        if _hand_back_gate_enabled():
+            hand_rows, _hb_rej = _hand_back_reject(frame, hand_rows)
         # 按相邻牌等宽间距拆开合并框、检查缺口补漏检（只在高置信度时补，补不到就保持原样）
         hand_rows, repaired = ([], 0) if skip_hand else self._repair_hand_rows(frame, hand_rows, allowed)
         hand_rows.sort(key=lambda r: r["box"][0])
@@ -1042,6 +1088,10 @@ class GlassesVision:
         if late_rows:
             hand_rows = sorted(hand_rows + late_rows, key=lambda r: r["box"][0])
             repaired += len(late_rows)
+        # 绿背门复查（关键）：_repair_hand_rows 的缺口补漏/拆框与 oversize 回收都在前置门之后追加行，
+        # 实测绿背期会在补漏阶段重新补出 2 个绿背框并标成白板（repaired=True，绿占比 0.43）。最终输出前必须再过一遍。
+        if _hand_back_gate_enabled():
+            hand_rows, _hb_rej2 = _hand_back_reject(frame, hand_rows)
         hand_tiles = [r["tile"] for r in hand_rows]
 
         # skip_hand：手牌框用上一帧的提示框（已按运动变换）继续做横带过滤，只用于过滤、不输出

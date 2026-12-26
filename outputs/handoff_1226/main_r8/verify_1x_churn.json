@@ -1,0 +1,47 @@
+{
+  "A_before": {
+    "early_n": 16,
+    "early_nonempty": 13,
+    "early_nonempty_tiles": [
+      [
+        "白板",
+        "白板"
+      ],
+      [
+        "白板",
+        "白板"
+      ],
+      [
+        "白板",
+        "白板"
+      ],
+      [
+        "白板",
+        "白板"
+      ]
+    ],
+    "n_samples": 134,
+    "churn_events_all": 14,
+    "churn_items_all": 15,
+    "mid_60_72_n": 59,
+    "churn_events_60_72": 10,
+    "churn_items_60_72": 11,
+    "mid_unowned_lt_table_tiles_n": 59,
+    "mid_mean_unowned": 1.271,
+    "mid_mean_table_tiles": 4.627
+  },
+  "B_after": {
+    "early_n": 13,
+    "early_nonempty": 0,
+    "early_nonempty_tiles": [],
+    "n_samples": 120,
+    "churn_events_all": 24,
+    "churn_items_all": 26,
+    "mid_60_72_n": 43,
+    "churn_events_60_72": 15,
+    "churn_items_60_72": 16,
+    "mid_unowned_lt_table_tiles_n": 19,
+    "mid_mean_unowned": 4.674,
+    "mid_mean_table_tiles": 4.977
+  }
+}
