@@ -50,3 +50,5 @@ outputs/eval_bench/dump/
 outputs/pkg_step5/batch4/frames/
 outputs/pkg_step5/batch4/frames_v2/
 outputs/pkg_live/cache_dyn_*.pkl
+
+mahjong/*.bak*

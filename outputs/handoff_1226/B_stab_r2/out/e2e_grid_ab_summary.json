@@ -1,0 +1,696 @@
+[
+  {
+    "tag": "base_g0_1",
+    "grid_env": "0",
+    "n_updates": 160,
+    "update_rate_per_s": 3.81,
+    "input_t_interval_min_p50_max": [
+      0.109,
+      0.25,
+      0.765
+    ],
+    "dt_grid_multiple_ratio": 0.0,
+    "n_input_t_not_0p3_mult": 159,
+    "input_t_first_last": [
+      41.11,
+      82.703
+    ],
+    "P": 0.6168,
+    "R": 0.5365,
+    "Top1": 0.6821,
+    "correct": 103,
+    "gt_rows": 192,
+    "pred_rows": 167,
+    "flicker_removed": 33,
+    "renamed": 5,
+    "order_inversions": 7,
+    "reentry": 21,
+    "mz_ledger_hits": 0,
+    "lag_p50": 0.25,
+    "lag_p95": 0.453,
+    "t78": {
+      "snap_input_t": 78.172,
+      "n_all_rows": 10,
+      "n_non_meld_rows": 10,
+      "tiles_all": [
+        "西风",
+        "白板",
+        "西风",
+        "北风",
+        "发财",
+        "9万",
+        "红中",
+        "1条",
+        "7条",
+        "白板"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "白板",
+        "西风",
+        "北风",
+        "发财",
+        "9万",
+        "红中",
+        "1条",
+        "7条",
+        "白板"
+      ]
+    },
+    "t81_7": {
+      "snap_input_t": 81.797,
+      "n_all_rows": 8,
+      "n_non_meld_rows": 8,
+      "tiles_all": [
+        "西风",
+        "西风",
+        "北风",
+        "发财",
+        "9万",
+        "红中",
+        "1条",
+        "8条"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "西风",
+        "北风",
+        "发财",
+        "9万",
+        "红中",
+        "1条",
+        "8条"
+      ]
+    },
+    "md5": {
+      "mahjong/live_server.py": "4fecf3af457e",
+      "mahjong/vision_auto.py": "eba20ea28514",
+      "mahjong/table_memory.py": "a9b0ad2be518"
+    },
+    "wall_clock": "14:01:26"
+  },
+  {
+    "tag": "base_g0_2",
+    "grid_env": "0",
+    "n_updates": 161,
+    "update_rate_per_s": 3.833,
+    "input_t_interval_min_p50_max": [
+      0.109,
+      0.203,
+      0.75
+    ],
+    "dt_grid_multiple_ratio": 0.0,
+    "n_input_t_not_0p3_mult": 159,
+    "input_t_first_last": [
+      41.047,
+      82.015
+    ],
+    "P": 0.4593,
+    "R": 0.4341,
+    "Top1": 0.6172,
+    "correct": 79,
+    "gt_rows": 182,
+    "pred_rows": 172,
+    "flicker_removed": 46,
+    "renamed": 8,
+    "order_inversions": 15,
+    "reentry": 34,
+    "mz_ledger_hits": 2,
+    "lag_p50": 0.204,
+    "lag_p95": 0.406,
+    "t78": {
+      "snap_input_t": 77.875,
+      "n_all_rows": 6,
+      "n_non_meld_rows": 6,
+      "tiles_all": [
+        "西风",
+        "西风",
+        "北风",
+        "北风",
+        "发财",
+        "9万"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "西风",
+        "北风",
+        "北风",
+        "发财",
+        "9万"
+      ]
+    },
+    "t81_7": {
+      "snap_input_t": 81.703,
+      "n_all_rows": 7,
+      "n_non_meld_rows": 7,
+      "tiles_all": [
+        "西风",
+        "西风",
+        "北风",
+        "北风",
+        "发财",
+        "9万",
+        "7条"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "西风",
+        "北风",
+        "北风",
+        "发财",
+        "9万",
+        "7条"
+      ]
+    },
+    "md5": {
+      "mahjong/live_server.py": "4fecf3af457e",
+      "mahjong/vision_auto.py": "eba20ea28514",
+      "mahjong/table_memory.py": "a9b0ad2be518"
+    },
+    "wall_clock": "14:02:13"
+  },
+  {
+    "tag": "base_g0_3",
+    "grid_env": "0",
+    "n_updates": 131,
+    "update_rate_per_s": 3.119,
+    "input_t_interval_min_p50_max": [
+      0.109,
+      0.297,
+      1.094
+    ],
+    "dt_grid_multiple_ratio": 0.0,
+    "n_input_t_not_0p3_mult": 130,
+    "input_t_first_last": [
+      41.094,
+      81.906
+    ],
+    "P": 0.5588,
+    "R": 0.5523,
+    "Top1": 0.7143,
+    "correct": 95,
+    "gt_rows": 172,
+    "pred_rows": 170,
+    "flicker_removed": 38,
+    "renamed": 9,
+    "order_inversions": 28,
+    "reentry": 31,
+    "mz_ledger_hits": 6,
+    "lag_p50": 0.297,
+    "lag_p95": 0.531,
+    "t78": {
+      "snap_input_t": 77.859,
+      "n_all_rows": 9,
+      "n_non_meld_rows": 9,
+      "tiles_all": [
+        "西风",
+        "北风",
+        "北风",
+        "北风",
+        "发财",
+        "西风",
+        "西风",
+        "1条",
+        "1条"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "北风",
+        "北风",
+        "北风",
+        "发财",
+        "西风",
+        "西风",
+        "1条",
+        "1条"
+      ]
+    },
+    "t81_7": {
+      "snap_input_t": 81.656,
+      "n_all_rows": 9,
+      "n_non_meld_rows": 9,
+      "tiles_all": [
+        "北风",
+        "北风",
+        "发财",
+        "西风",
+        "西风",
+        "1条",
+        "1条",
+        "8条",
+        "7条"
+      ],
+      "tiles_non_meld": [
+        "北风",
+        "北风",
+        "发财",
+        "西风",
+        "西风",
+        "1条",
+        "1条",
+        "8条",
+        "7条"
+      ]
+    },
+    "md5": {
+      "mahjong/live_server.py": "4fecf3af457e",
+      "mahjong/vision_auto.py": "eba20ea28514",
+      "mahjong/table_memory.py": "a9b0ad2be518"
+    },
+    "wall_clock": "14:03:00"
+  },
+  {
+    "tag": "base_g0_4",
+    "grid_env": "0",
+    "n_updates": 158,
+    "update_rate_per_s": 3.762,
+    "input_t_interval_min_p50_max": [
+      0.047,
+      0.25,
+      0.812
+    ],
+    "dt_grid_multiple_ratio": 0.0255,
+    "n_input_t_not_0p3_mult": 155,
+    "input_t_first_last": [
+      41.047,
+      82.532
+    ],
+    "P": 0.4773,
+    "R": 0.4375,
+    "Top1": 0.5714,
+    "correct": 84,
+    "gt_rows": 192,
+    "pred_rows": 176,
+    "flicker_removed": 36,
+    "renamed": 11,
+    "order_inversions": 18,
+    "reentry": 29,
+    "mz_ledger_hits": 21,
+    "lag_p50": 0.25,
+    "lag_p95": 0.453,
+    "t78": {
+      "snap_input_t": 77.985,
+      "n_all_rows": 8,
+      "n_non_meld_rows": 8,
+      "tiles_all": [
+        "西风",
+        "北风",
+        "北风",
+        "发财",
+        "9万",
+        "红中",
+        "西风",
+        "白板"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "北风",
+        "北风",
+        "发财",
+        "9万",
+        "红中",
+        "西风",
+        "白板"
+      ]
+    },
+    "t81_7": {
+      "snap_input_t": 81.766,
+      "n_all_rows": 8,
+      "n_non_meld_rows": 8,
+      "tiles_all": [
+        "西风",
+        "北风",
+        "北风",
+        "发财",
+        "1条",
+        "9万",
+        "红中",
+        "西风"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "北风",
+        "北风",
+        "发财",
+        "1条",
+        "9万",
+        "红中",
+        "西风"
+      ]
+    },
+    "md5": {
+      "mahjong/live_server.py": "4fecf3af457e",
+      "mahjong/vision_auto.py": "eba20ea28514",
+      "mahjong/table_memory.py": "a9b0ad2be518"
+    },
+    "wall_clock": "14:03:48"
+  },
+  {
+    "tag": "grid_g03_1",
+    "grid_env": "0.3",
+    "n_updates": 130,
+    "update_rate_per_s": 3.095,
+    "input_t_interval_min_p50_max": [
+      0.3,
+      0.3,
+      0.6
+    ],
+    "dt_grid_multiple_ratio": 1.0,
+    "n_input_t_not_0p3_mult": 0,
+    "input_t_first_last": [
+      41.1,
+      82.5
+    ],
+    "P": 0.479,
+    "R": 0.4167,
+    "Top1": 0.5594,
+    "correct": 80,
+    "gt_rows": 192,
+    "pred_rows": 167,
+    "flicker_removed": 35,
+    "renamed": 9,
+    "order_inversions": 21,
+    "reentry": 22,
+    "mz_ledger_hits": 4,
+    "lag_p50": 0.324,
+    "lag_p95": 0.566,
+    "t78": {
+      "snap_input_t": 78.0,
+      "n_all_rows": 8,
+      "n_non_meld_rows": 8,
+      "tiles_all": [
+        "西风",
+        "白板",
+        "西风",
+        "北风",
+        "1条",
+        "发财",
+        "9万",
+        "9筒"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "白板",
+        "西风",
+        "北风",
+        "1条",
+        "发财",
+        "9万",
+        "9筒"
+      ]
+    },
+    "t81_7": {
+      "snap_input_t": 81.6,
+      "n_all_rows": 8,
+      "n_non_meld_rows": 8,
+      "tiles_all": [
+        "西风",
+        "北风",
+        "1条",
+        "1条",
+        "发财",
+        "9万",
+        "西风",
+        "8条"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "北风",
+        "1条",
+        "1条",
+        "发财",
+        "9万",
+        "西风",
+        "8条"
+      ]
+    },
+    "md5": {
+      "mahjong/live_server.py": "4fecf3af457e",
+      "mahjong/vision_auto.py": "eba20ea28514",
+      "mahjong/table_memory.py": "a9b0ad2be518"
+    },
+    "wall_clock": "14:04:35"
+  },
+  {
+    "tag": "grid_g03_2",
+    "grid_env": "0.3",
+    "n_updates": 127,
+    "update_rate_per_s": 3.024,
+    "input_t_interval_min_p50_max": [
+      0.3,
+      0.3,
+      0.9
+    ],
+    "dt_grid_multiple_ratio": 1.0,
+    "n_input_t_not_0p3_mult": 0,
+    "input_t_first_last": [
+      41.1,
+      82.5
+    ],
+    "P": 0.4808,
+    "R": 0.3906,
+    "Top1": 0.5474,
+    "correct": 75,
+    "gt_rows": 192,
+    "pred_rows": 156,
+    "flicker_removed": 27,
+    "renamed": 10,
+    "order_inversions": 10,
+    "reentry": 25,
+    "mz_ledger_hits": 18,
+    "lag_p50": 0.35,
+    "lag_p95": 0.584,
+    "t78": {
+      "snap_input_t": 78.0,
+      "n_all_rows": 9,
+      "n_non_meld_rows": 9,
+      "tiles_all": [
+        "西风",
+        "西风",
+        "西风",
+        "北风",
+        "1条",
+        "发财",
+        "9万",
+        "9筒",
+        "白板"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "西风",
+        "西风",
+        "北风",
+        "1条",
+        "发财",
+        "9万",
+        "9筒",
+        "白板"
+      ]
+    },
+    "t81_7": {
+      "snap_input_t": 81.6,
+      "n_all_rows": 9,
+      "n_non_meld_rows": 9,
+      "tiles_all": [
+        "西风",
+        "西风",
+        "西风",
+        "北风",
+        "1条",
+        "发财",
+        "9万",
+        "白板",
+        "白板"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "西风",
+        "西风",
+        "北风",
+        "1条",
+        "发财",
+        "9万",
+        "白板",
+        "白板"
+      ]
+    },
+    "md5": {
+      "mahjong/live_server.py": "4fecf3af457e",
+      "mahjong/vision_auto.py": "eba20ea28514",
+      "mahjong/table_memory.py": "a9b0ad2be518"
+    },
+    "wall_clock": "14:05:22"
+  },
+  {
+    "tag": "grid_g03_3",
+    "grid_env": "0.3",
+    "n_updates": 129,
+    "update_rate_per_s": 3.071,
+    "input_t_interval_min_p50_max": [
+      0.3,
+      0.3,
+      0.9
+    ],
+    "dt_grid_multiple_ratio": 1.0,
+    "n_input_t_not_0p3_mult": 0,
+    "input_t_first_last": [
+      41.1,
+      82.5
+    ],
+    "P": 0.4937,
+    "R": 0.4062,
+    "Top1": 0.5612,
+    "correct": 78,
+    "gt_rows": 192,
+    "pred_rows": 158,
+    "flicker_removed": 36,
+    "renamed": 4,
+    "order_inversions": 9,
+    "reentry": 21,
+    "mz_ledger_hits": 12,
+    "lag_p50": 0.328,
+    "lag_p95": 0.556,
+    "t78": {
+      "snap_input_t": 78.0,
+      "n_all_rows": 8,
+      "n_non_meld_rows": 8,
+      "tiles_all": [
+        "西风",
+        "西风",
+        "北风",
+        "北风",
+        "1条",
+        "发财",
+        "9万",
+        "9筒"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "西风",
+        "北风",
+        "北风",
+        "1条",
+        "发财",
+        "9万",
+        "9筒"
+      ]
+    },
+    "t81_7": {
+      "snap_input_t": 81.6,
+      "n_all_rows": 7,
+      "n_non_meld_rows": 7,
+      "tiles_all": [
+        "西风",
+        "北风",
+        "1条",
+        "1条",
+        "发财",
+        "9万",
+        "8条"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "北风",
+        "1条",
+        "1条",
+        "发财",
+        "9万",
+        "8条"
+      ]
+    },
+    "md5": {
+      "mahjong/live_server.py": "4fecf3af457e",
+      "mahjong/vision_auto.py": "eba20ea28514",
+      "mahjong/table_memory.py": "a9b0ad2be518"
+    },
+    "wall_clock": "14:06:09"
+  },
+  {
+    "tag": "grid_g03_4",
+    "grid_env": "0.3",
+    "n_updates": 129,
+    "update_rate_per_s": 3.071,
+    "input_t_interval_min_p50_max": [
+      0.3,
+      0.3,
+      0.9
+    ],
+    "dt_grid_multiple_ratio": 1.0,
+    "n_input_t_not_0p3_mult": 0,
+    "input_t_first_last": [
+      41.1,
+      82.5
+    ],
+    "P": 0.589,
+    "R": 0.5,
+    "Top1": 0.6713,
+    "correct": 96,
+    "gt_rows": 192,
+    "pred_rows": 163,
+    "flicker_removed": 31,
+    "renamed": 6,
+    "order_inversions": 11,
+    "reentry": 22,
+    "mz_ledger_hits": 30,
+    "lag_p50": 0.328,
+    "lag_p95": 0.569,
+    "t78": {
+      "snap_input_t": 78.0,
+      "n_all_rows": 9,
+      "n_non_meld_rows": 9,
+      "tiles_all": [
+        "西风",
+        "北风",
+        "西风",
+        "北风",
+        "9万",
+        "1条",
+        "发财",
+        "9万",
+        "9筒"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "北风",
+        "西风",
+        "北风",
+        "9万",
+        "1条",
+        "发财",
+        "9万",
+        "9筒"
+      ]
+    },
+    "t81_7": {
+      "snap_input_t": 81.6,
+      "n_all_rows": 8,
+      "n_non_meld_rows": 8,
+      "tiles_all": [
+        "西风",
+        "北风",
+        "西风",
+        "9万",
+        "1条",
+        "发财",
+        "9万",
+        "白板"
+      ],
+      "tiles_non_meld": [
+        "西风",
+        "北风",
+        "西风",
+        "9万",
+        "1条",
+        "发财",
+        "9万",
+        "白板"
+      ]
+    },
+    "md5": {
+      "mahjong/live_server.py": "4fecf3af457e",
+      "mahjong/vision_auto.py": "eba20ea28514",
+      "mahjong/table_memory.py": "a9b0ad2be518"
+    },
+    "wall_clock": "14:06:57"
+  }
+]

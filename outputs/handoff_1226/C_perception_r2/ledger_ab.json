@@ -1,0 +1,283 @@
+{
+  "thresholds": [
+    0.12,
+    0.3,
+    0.4
+  ],
+  "seg": [
+    40,
+    100
+  ],
+  "dense": {
+    "baseline": {
+      "precision": 0.7339,
+      "recall": 0.8012,
+      "top1": 0.9291,
+      "pred_rows": 357,
+      "correct": 262
+    },
+    "churn": {
+      "transitions": 200,
+      "removed_events": 72,
+      "renamed_at_pos_events": 44,
+      "order_inversions": 85,
+      "order_inv_transitions": 17,
+      "removed_per_100_transitions": 36.0
+    },
+    "gated": {
+      "0.12": {
+        "precision": [
+          0.7339,
+          0.7143,
+          -0.0196
+        ],
+        "recall": [
+          0.8012,
+          0.7798,
+          -0.0214
+        ],
+        "top1": [
+          0.9291,
+          0.9075,
+          -0.0216
+        ],
+        "pred_rows": [
+          357,
+          357
+        ],
+        "correct": [
+          262,
+          255
+        ],
+        "FP_removed": -7,
+        "broken(lost correct tiles)": 7,
+        "churn_removed": [
+          72,
+          77
+        ],
+        "churn_renamed": [
+          44,
+          51
+        ],
+        "churn_orderinv": [
+          85,
+          96
+        ]
+      },
+      "0.3": {
+        "precision": [
+          0.7339,
+          0.7795,
+          0.0456
+        ],
+        "recall": [
+          0.8012,
+          0.7676,
+          -0.0336
+        ],
+        "top1": [
+          0.9291,
+          0.9194,
+          -0.0097
+        ],
+        "pred_rows": [
+          357,
+          322
+        ],
+        "correct": [
+          262,
+          251
+        ],
+        "FP_removed": 24,
+        "broken(lost correct tiles)": 11,
+        "churn_removed": [
+          72,
+          64
+        ],
+        "churn_renamed": [
+          44,
+          32
+        ],
+        "churn_orderinv": [
+          85,
+          44
+        ]
+      },
+      "0.4": {
+        "precision": [
+          0.7339,
+          0.8247,
+          0.0908
+        ],
+        "recall": [
+          0.8012,
+          0.7339,
+          -0.0673
+        ],
+        "top1": [
+          0.9291,
+          0.9339,
+          0.0048
+        ],
+        "pred_rows": [
+          357,
+          291
+        ],
+        "correct": [
+          262,
+          240
+        ],
+        "FP_removed": 44,
+        "broken(lost correct tiles)": 22,
+        "churn_removed": [
+          72,
+          65
+        ],
+        "churn_renamed": [
+          44,
+          30
+        ],
+        "churn_orderinv": [
+          85,
+          50
+        ]
+      }
+    }
+  },
+  "sparse": {
+    "baseline": {
+      "precision": 0.5544,
+      "recall": 0.4985,
+      "top1": 0.7951,
+      "pred_rows": 294,
+      "correct": 163
+    },
+    "churn": {
+      "transitions": 66,
+      "removed_events": 32,
+      "renamed_at_pos_events": 24,
+      "order_inversions": 4,
+      "order_inv_transitions": 4,
+      "removed_per_100_transitions": 48.5
+    },
+    "gated": {
+      "0.12": {
+        "precision": [
+          0.5544,
+          0.5679,
+          0.0135
+        ],
+        "recall": [
+          0.4985,
+          0.4985,
+          0.0
+        ],
+        "top1": [
+          0.7951,
+          0.8069,
+          0.0118
+        ],
+        "pred_rows": [
+          294,
+          287
+        ],
+        "correct": [
+          163,
+          163
+        ],
+        "FP_removed": 7,
+        "broken(lost correct tiles)": 0,
+        "churn_removed": [
+          32,
+          33
+        ],
+        "churn_renamed": [
+          24,
+          24
+        ],
+        "churn_orderinv": [
+          4,
+          4
+        ]
+      },
+      "0.3": {
+        "precision": [
+          0.5544,
+          0.7338,
+          0.1794
+        ],
+        "recall": [
+          0.4985,
+          0.6911,
+          0.1926
+        ],
+        "top1": [
+          0.7951,
+          0.9076,
+          0.1125
+        ],
+        "pred_rows": [
+          294,
+          308
+        ],
+        "correct": [
+          163,
+          226
+        ],
+        "FP_removed": 49,
+        "broken(lost correct tiles)": -63,
+        "churn_removed": [
+          32,
+          26
+        ],
+        "churn_renamed": [
+          24,
+          19
+        ],
+        "churn_orderinv": [
+          4,
+          4
+        ]
+      },
+      "0.4": {
+        "precision": [
+          0.5544,
+          0.6869,
+          0.1325
+        ],
+        "recall": [
+          0.4985,
+          0.6239,
+          0.1254
+        ],
+        "top1": [
+          0.7951,
+          0.8755,
+          0.0804
+        ],
+        "pred_rows": [
+          294,
+          297
+        ],
+        "correct": [
+          163,
+          204
+        ],
+        "FP_removed": 38,
+        "broken(lost correct tiles)": -41,
+        "churn_removed": [
+          32,
+          29
+        ],
+        "churn_renamed": [
+          24,
+          20
+        ],
+        "churn_orderinv": [
+          4,
+          15
+        ]
+      }
+    }
+  }
+}

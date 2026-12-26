@@ -706,6 +706,50 @@ def _filter_hand_band_history(
     return [dict(r) for r in (out.get("history") or [])]
 
 
+def _exclude_meldzone_ledger_rows(rows, frame_w: float, frame_h: float):
+    """从“打出的牌流水”（table_history）里排除中心落在某家副露带多边形内的非用户确认行。
+
+    副露带是摆碰/吃/杠明牌的位置，不是牌河。上家副露带里没凑成副露识别的牌（如 3 张白板叠放被手部分遮挡、
+    副露检测时成时败）会被当成普通“未归属出牌”塞进账本，并在副露成功/失败与遮挡之间反复进出，造成
+    用户看到的“没人要的牌隔一会儿重新识别一遍”。真正判成副露的牌本来就由副露栏显示（meld=True），
+    用户手动标记/确认过的行不受此过滤影响。
+    """
+    from .table_regions import meld_zone_of_box as _mz
+    out = []
+    for r in rows or ():
+        if r.get("user") or r.get("marked") or str(r.get("label_source") or r.get("source") or "") == "user":
+            out.append(r)
+            continue
+        if r.get("meld"):
+            continue
+        if _mz(r.get("box"), int(frame_w or 1920), int(frame_h or 1080)):
+            continue
+        out.append(r)
+    return out
+
+
+def _exclude_meldzone_ledger_rows(rows, frame_w: float, frame_h: float):
+    """从“打出的牌流水”（table_history）里排除中心落在某家副露带多边形内的非用户确认行。
+
+    副露带是摆碰/吃/杠明牌的位置，不是牌河。上家副露带里没凑成副露识别的牌（如 3 张白板叠放被手部分遮挡、
+    副露检测时成时败）会被当成普通“未归属出牌”塞进账本，并在副露成功/失败与遮挡之间反复进出，造成
+    用户看到的“没人要的牌隔一会儿重新识别一遍”。真正判成副露的牌本来就由副露栏显示（meld=True），
+    用户手动标记/确认过的行不受此过滤影响。
+    """
+    from .table_regions import meld_zone_of_box as _mz
+    out = []
+    for r in rows or ():
+        if r.get("user") or r.get("marked") or str(r.get("label_source") or r.get("source") or "") == "user":
+            out.append(r)
+            continue
+        if r.get("meld"):
+            continue
+        if _mz(r.get("box"), int(frame_w or 1920), int(frame_h or 1080)):
+            continue
+        out.append(r)
+    return out
+
+
 def _drop_stale_occluded_history(hist_rows, tracks, max_misses: int = 8) -> list[dict]:
     """R8-P14：去掉长期 OCCLUDED（连续漏检 > max_misses 帧）的历史残留，避免僵尸/被拿走未标记的假条目
     长期挂在“未归属”里并占用牌池扣除。确定性离线三缓存验证：稠密召回 0.8561 不变、精确率 0.424→0.647；
@@ -1521,6 +1565,9 @@ def _ensure_table_memory(record: "LiveSessionRecord") -> TableMemory:
                           # HUD 顶部打开归属时再启用（POST owner_mode 会同步此开关并重推）。
                           # 阶段 1：权限硬顶——初级版（默认）无论 record.owner_enabled / 环境变量如何都恒为 False。
                           ownership=bool(cfg0.owner_toggle_allowed() and getattr(record, "owner_enabled", False)),
+                          # handover_dist 默认保持原值 0.9（0.5 离线 A/B 双涨但 1x 线上 ABBA 4 轮未稳定优于基线，按纪律不改默认；
+                          # 如需实验可设 MAHJONG_HANDOVER_DIST=0.5）。
+                          handover_dist=float(str(os.environ.get("MAHJONG_HANDOVER_DIST", "0.9") or "0.9")),
                           gaze_guard=bool(cfg0.gaze_guard_enabled()))
     record.table_memory = memory
     return memory
@@ -3052,6 +3099,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             # 留出 P +10.29pp/R -1.16pp（73→72 张），churn 大幅改善。
             if _env_flag("MAHJONG_FP_FILTER_VIEW", "1"):
                 _hist_out = apply_fp_filter(_hist_out, now_t=float(t), tracks=_all_tr)
+            if _env_flag("MAHJONG_EXCLUDE_MELDZONE_LEDGER", "1"):
+                _hist_out = _exclude_meldzone_ledger_rows(_hist_out, frame_w, frame_h)
             res["table_history"] = _hist_out
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
@@ -3069,6 +3118,25 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 if frame_diag is not None:
                     res["diagnostics"] = frame_diag
         return res
+
+    def _time_grid_step() -> float:
+        """固定时间栅格间隔 G（秒）：env MAHJONG_TIME_GRID。默认 "0"（关闭回退旧逻辑）；设 "0.3" 启用。"""
+        raw = str(os.environ.get("MAHJONG_TIME_GRID", "0") or "0").strip()
+        try:
+            g = float(raw)
+        except ValueError:
+            return 0.0
+        return g if math.isfinite(g) and g > 0 else 0.0
+
+    def _grid_floor(ts: float, g: float) -> float:
+        """不超过 ts 的最近网格点（k*G，严格单调语义），消除浮点尾差到 1e-6。"""
+        k = math.floor((float(ts) - 1e-4) / g)
+        return round(k * g, 6)
+
+    grid_step = _time_grid_step()
+    grid_last_t: Optional[float] = None   # 主循环已处理的最新网格点（严格 G 整数倍、单调递增；探针不改它）
+    grid_t_min = (round(math.ceil((float(record.start_time) - 1e-6) / grid_step) * grid_step, 6)
+                  if grid_step > 0 else 0.0)
 
     try:
         reader = VideoFrameReader(record.video_path)
@@ -3094,6 +3162,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     if record.auto_result is not None and float(record.auto_result.get("t", 0.0)) > t + 0.5:
                         record.auto_result = None
                 resume_reset = True
+                grid_last_t = None   # t 回退（拖动进度条）：网格游标重置，重新对齐当前 target 网格
             last_target_t = t
             if getattr(record, "force_reanalyze", False):
                 # 开启诊断时：当前这一秒可能已经识别过并停在“休眠”状态，强制重跑一次完整识别，
@@ -3109,6 +3178,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 if skipped_bucket != bucket:
                     skipped_bucket = bucket
                     resume_reset = True
+                    grid_last_t = None   # 回放切换后重新对齐当前 target 网格
                     last_bucket = None
                     last_fast = False
                     last_t_seen = None
@@ -3119,7 +3189,19 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             # 播放中目标时间持续前进：即使还在同一个整数秒内（前端每 ~0.38s 推一次时间），也要识别新画面；
             # 只有目标时间真的停住（暂停）时，才走下面的“补完整识别 / 回看 t±0.35s”分支。
             playing = last_t_seen is not None and (t - last_t_seen) >= 0.10
-            if bucket == last_bucket and not playing:
+            if grid_step > 0:
+                if resume_reset:
+                    grid_last_t = None   # resume_reset 后下一帧对齐当前 target 网格
+                _g_cand = min(max(_grid_floor(t, grid_step), grid_t_min),
+                              round(math.floor((float(record.end_time) - 0.05) / grid_step) * grid_step, 6))
+                _grid_due = grid_last_t is None or _g_cand > grid_last_t + 1e-6
+                _enter_pause = (
+                    (not _grid_due)
+                    and time.monotonic() - last_target_advance_wall >= 0.65
+                )
+            else:
+                _enter_pause = bucket == last_bucket and not playing
+            if _enter_pause:
                 # 识别比前端推时间还快（或刚启动）：目标时间在 0.65s 内刚前进过，可能只是下一次轮询还没到，
                 # 稍等而不是把当前帧当“暂停”去补拍 t±0.35s（那会白做几帧、拖慢节奏、产出重复时间点）。
                 if time.monotonic() - last_target_advance_wall < 0.65 and last_t_seen is not None:
@@ -3174,19 +3256,33 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             except ValueError:
                 _chase_lag = 1.0
             chase = 0
-            while chase < 3:
-                now_t = float(record.target_t)
-                if now_t - t < _chase_lag:
-                    break
-                t2 = min(max(now_t, record.start_time), max(record.start_time, record.end_time - 0.05))
-                if int(t2) <= bucket:
-                    break
-                t = t2
-                chase += 1
-            if int(t) != bucket:
-                bucket = int(t)
+            run_t = t   # 主帧实际处理/读帧时刻：网格模式为 k*G，非网格或回退模式等于 t（target_t）
+            if grid_step > 0:
+                # 固定时间栅格：只取当前 target 之前最近且未处理过的网格点；卡顿后按整数格向前跳，不逐格补旧帧。
+                _t_prev_grid = grid_last_t
+                run_t = max(_grid_floor(float(record.target_t), grid_step), grid_t_min)
+                run_t = min(run_t, round(math.floor((float(record.end_time) - 0.05) / grid_step) * grid_step, 6))
+                if _t_prev_grid is not None and run_t <= _t_prev_grid + 1e-6:
+                    time.sleep(0.02)
+                    continue
+                if _t_prev_grid is not None and (run_t - _t_prev_grid) > grid_step + 1e-4:
+                    chase = 1   # 跳过中间网格点（等价旧 chase 追帧标记）
+            else:
+                while chase < 3:
+                    now_t = float(record.target_t)
+                    if now_t - t < _chase_lag:
+                        break
+                    t2 = min(max(now_t, record.start_time), max(record.start_time, record.end_time - 0.05))
+                    if int(t2) <= bucket:
+                        break
+                    t = t2
+                    chase += 1
+                run_t = t
+                if int(t) != bucket:
+                    bucket = int(t)
+            run_bucket = int(run_t)
             try:
-                frame = reader.read_at(t)
+                frame = reader.read_at(run_t)
             except Exception:
                 frame = None
             if frame is None:
@@ -3205,8 +3301,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             except ValueError:
                 _afl = AUTO_FAST_LAG
             fast = (chase > 0) or (
-                last_t_seen is not None and (t - last_t_seen) >= _afl
-            ) or (last_bucket is not None and (t - float(last_bucket)) >= _afl)
+                last_t_seen is not None and (run_t - last_t_seen) >= _afl
+            ) or (last_bucket is not None and (run_t - float(last_bucket)) >= _afl)
             # 播放中按 ROI_GAP 隔一段时间做一次 ROI 局部放大检测（保留小牌召回，同时大幅降低平均帧耗时）；
             # 桌面有明显变化（desk_diff >= KEYFRAME_DIFF）时立即做一次；暂停/几乎停住时每次都做。
             # R8-P15：fast 追赶帧也允许按间隔做中央放大 ROI（否则连续播放几乎全是 fast 帧，小牌永远不做放大检测）
@@ -3214,19 +3310,22 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 _fast_roi_gap = float(str(os.environ.get("MAHJONG_FAST_ROI_GAP", "0.8") or "0.8").strip())
             except ValueError:
                 _fast_roi_gap = 0.8
-            roi_now = ((not fast) or _fast_roi_gap <= 0 or (t - last_roi_t) >= _fast_roi_gap or (t - last_roi_t) < 0) and (
+            roi_now = ((not fast) or _fast_roi_gap <= 0 or (run_t - last_roi_t) >= _fast_roi_gap or (run_t - last_roi_t) < 0) and (
                 (not playing)
                 or (keyframe_gate and desk_diff is not None and desk_diff >= KEYFRAME_DIFF)
-                or (t - last_roi_t) >= ROI_GAP
-                or (t - last_roi_t) < 0
+                or (run_t - last_roi_t) >= ROI_GAP
+                or (run_t - last_roi_t) < 0
             )
-            res = _run(frame, t, rules, fast, roi=roi_now)
-            last_bucket = bucket
+            res = _run(frame, run_t, rules, fast, roi=roi_now)
+            last_bucket = run_bucket
             last_fast = fast
-            last_t_seen = t
-            _store(res, bucket, fast, t=t)
+            last_t_seen = run_t
+            if grid_step > 0:
+                grid_last_t = run_t   # 主循环网格游标只在主帧推进
+            _store(res, run_bucket, fast, t=run_t)
             did_dense = False
-            if memory.last_change and not fast and not record.auto_stop.is_set() and not playing:
+            # 网格模式下 0.3s 栅格本身即覆盖 t+0.3/0.6 加密采样，跳过非网格补帧以免重复处理同一格
+            if grid_step <= 0 and memory.last_change and not fast and not record.auto_stop.is_set() and not playing:
                 # 有轨迹消失 / 新框出现 / 被推走 / 碰撞：这一秒内再补 1~2 帧（约 0.3 秒间隔）拍下滑动过程，
                 # 用来验证“身份转移”（同一张牌被推走）而不是把一次出牌拆成“消失 + 新牌”。
                 # 只在暂停/几乎停住时补：播放中补未来时刻的帧只会让结果更滞后。
@@ -3255,11 +3354,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             if (
                 playing and not fast and not record.auto_stop.is_set()
                 and _play_dense_enabled() and cv2 is not None
-                and t - last_play_dense_t >= PLAY_DENSE_MIN_INTERVAL
-                and float(record.target_t) - t <= PLAY_DENSE_MAX_LAG
-                and _has_new_discard_track(res, t)
+                and run_t - last_play_dense_t >= PLAY_DENSE_MIN_INTERVAL
+                and float(record.target_t) - run_t <= PLAY_DENSE_MAX_LAG
+                and _has_new_discard_track(res, run_t)
             ):
-                last_play_dense_t = t
+                last_play_dense_t = run_t
                 fw = float(res.get("frame_w") or 1920) or 1920.0
                 scale640 = 640.0 / fw
                 grabbed = 0

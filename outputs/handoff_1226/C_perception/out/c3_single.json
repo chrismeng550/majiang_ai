@@ -1,0 +1,422 @@
+{
+  "baseline": {
+    "gt": 327,
+    "matched": 309,
+    "correct": 296,
+    "fp": 149,
+    "all_acc": 0.9052,
+    "recall45": 0.945,
+    "pair_top1": 0.9579,
+    "fixed": 0,
+    "broken": 0,
+    "mean_ms": 322.9,
+    "wrong": [
+      {
+        "t": 70.843,
+        "gt": "9万",
+        "pred": "2万",
+        "det": "8万",
+        "src": "cls_vote"
+      },
+      {
+        "t": 71.643,
+        "gt": "发财",
+        "pred": "北风",
+        "det": "2条",
+        "src": "cls_vote"
+      },
+      {
+        "t": 72.163,
+        "gt": "9万",
+        "pred": "8万",
+        "det": "8万",
+        "src": null
+      },
+      {
+        "t": 74.96,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 79.1,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 79.134,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 80.572,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 81.553,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 82.358,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 83.458,
+        "gt": "西风",
+        "pred": "9筒",
+        "det": "南风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 83.458,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 86.08,
+        "gt": "西风",
+        "pred": "9筒",
+        "det": "5筒",
+        "src": "cls_vote"
+      },
+      {
+        "t": 86.08,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "1条",
+        "src": "cls_vote"
+      }
+    ]
+  },
+  "rot4_gate": {
+    "gt": 327,
+    "matched": 309,
+    "correct": 296,
+    "fp": 149,
+    "all_acc": 0.9052,
+    "recall45": 0.945,
+    "pair_top1": 0.9579,
+    "fixed": 0,
+    "broken": 0,
+    "mean_ms": 337.0,
+    "wrong": [
+      {
+        "t": 70.843,
+        "gt": "9万",
+        "pred": "2万",
+        "det": "8万",
+        "src": "cls_vote"
+      },
+      {
+        "t": 71.643,
+        "gt": "发财",
+        "pred": "北风",
+        "det": "2条",
+        "src": "cls_vote"
+      },
+      {
+        "t": 72.163,
+        "gt": "9万",
+        "pred": "9筒",
+        "det": "8万",
+        "src": "cls_vote"
+      },
+      {
+        "t": 74.96,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 79.1,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 79.134,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 80.572,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 81.553,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 82.358,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 83.458,
+        "gt": "西风",
+        "pred": "9筒",
+        "det": "南风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 83.458,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 86.08,
+        "gt": "西风",
+        "pred": "9筒",
+        "det": "5筒",
+        "src": "cls_vote"
+      },
+      {
+        "t": 86.08,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "1条",
+        "src": "cls_vote"
+      }
+    ]
+  },
+  "fast1_gate": {
+    "gt": 327,
+    "matched": 310,
+    "correct": 297,
+    "fp": 151,
+    "all_acc": 0.9083,
+    "recall45": 0.948,
+    "pair_top1": 0.9581,
+    "fixed": 0,
+    "broken": 0,
+    "mean_ms": 312.7,
+    "wrong": [
+      {
+        "t": 70.843,
+        "gt": "9万",
+        "pred": "2万",
+        "det": "8万",
+        "src": "cls_vote"
+      },
+      {
+        "t": 71.643,
+        "gt": "发财",
+        "pred": "北风",
+        "det": "2条",
+        "src": "cls_vote"
+      },
+      {
+        "t": 72.163,
+        "gt": "9万",
+        "pred": "8万",
+        "det": "8万",
+        "src": null
+      },
+      {
+        "t": 74.96,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 79.1,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 79.134,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 80.572,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 81.553,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 82.358,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 83.458,
+        "gt": "西风",
+        "pred": "9筒",
+        "det": "南风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 83.458,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 86.08,
+        "gt": "西风",
+        "pred": "9筒",
+        "det": "5筒",
+        "src": "cls_vote"
+      },
+      {
+        "t": 86.08,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "1条",
+        "src": "cls_vote"
+      }
+    ]
+  },
+  "both": {
+    "gt": 327,
+    "matched": 309,
+    "correct": 296,
+    "fp": 152,
+    "all_acc": 0.9052,
+    "recall45": 0.945,
+    "pair_top1": 0.9579,
+    "fixed": 0,
+    "broken": 0,
+    "mean_ms": 333.8,
+    "wrong": [
+      {
+        "t": 70.843,
+        "gt": "9万",
+        "pred": "2万",
+        "det": "8万",
+        "src": "cls_vote"
+      },
+      {
+        "t": 71.643,
+        "gt": "发财",
+        "pred": "北风",
+        "det": "2条",
+        "src": "cls_vote"
+      },
+      {
+        "t": 72.163,
+        "gt": "9万",
+        "pred": "9筒",
+        "det": "8万",
+        "src": "cls_vote"
+      },
+      {
+        "t": 74.96,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 79.1,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 79.134,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 80.572,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 81.553,
+        "gt": "西风",
+        "pred": "北风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 82.358,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 83.458,
+        "gt": "西风",
+        "pred": "9筒",
+        "det": "南风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 83.458,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "北风",
+        "src": "cls_vote"
+      },
+      {
+        "t": 86.08,
+        "gt": "西风",
+        "pred": "9筒",
+        "det": "5筒",
+        "src": "cls_vote"
+      },
+      {
+        "t": 86.08,
+        "gt": "北风",
+        "pred": "西风",
+        "det": "1条",
+        "src": "cls_vote"
+      }
+    ]
+  }
+}

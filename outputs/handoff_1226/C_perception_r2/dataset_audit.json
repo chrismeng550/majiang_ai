@@ -1,0 +1,24 @@
+{
+  "n_pos": 977,
+  "n_neg_pseudo": 509,
+  "n_neg_learn": 9,
+  "total": 1495,
+  "fold0": 335,
+  "fold1": 1160,
+  "pos_by_fold": [
+    189,
+    788
+  ],
+  "neg_by_fold": [
+    146,
+    372
+  ],
+  "feat_names": [
+    "face_fraction",
+    "aspect",
+    "sharpness",
+    "brightness",
+    "contrast"
+  ],
+  "feat_dim": 5
+}

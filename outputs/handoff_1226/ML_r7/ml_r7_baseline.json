@@ -1,0 +1,536 @@
+{
+ "tag": "baseline",
+ "enabled": false,
+ "cfg": {},
+ "caches": {
+  "dense": {
+   "cache": "cache_dyn_40_100_s3_v5.pkl",
+   "seg": [
+    40,
+    100
+   ],
+   "enabled": false,
+   "cfg": {},
+   "metrics": {
+    "P": 0.8689,
+    "R": 0.8104,
+    "Top1": 0.9636,
+    "churn": [
+     71,
+     34,
+     35
+    ],
+    "correct": 265,
+    "pred_rows": 305,
+    "gt_rows": 327
+   },
+   "stale": {
+    "n_cases": 4,
+    "kinds": {
+     "spawned_new_track": 1,
+     "taken_by_other_track": 3
+    },
+    "cases": [
+     {
+      "t": 74.326,
+      "gt": "红中",
+      "pred": "北风",
+      "track_id": 1,
+      "kind": "spawned_new_track",
+      "misses": 2,
+      "state": "active",
+      "hits": 77,
+      "settled": true,
+      "row_vs_settled_tiles": 0.753,
+      "unseen_s": 0.6,
+      "gt_det": {
+       "tile": "红中",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": null,
+      "new_tids": [
+       77
+      ]
+     },
+     {
+      "t": 86.08,
+      "gt": "9万",
+      "pred": "发财",
+      "track_id": 51,
+      "kind": "taken_by_other_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 51,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "9万",
+       "cls_tile": "9万",
+       "cls_conf": 0.994
+      },
+      "det_owner": 2,
+      "new_tids": [
+       113,
+       114,
+       115
+      ]
+     },
+     {
+      "t": 86.08,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 20,
+      "kind": "taken_by_other_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 106,
+      "settled": true,
+      "row_vs_settled_tiles": 0.175,
+      "unseen_s": 0.3,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": 27,
+      "new_tids": [
+       113,
+       114,
+       115
+      ]
+     },
+     {
+      "t": 87.247,
+      "gt": "9万",
+      "pred": "发财",
+      "track_id": 51,
+      "kind": "taken_by_other_track",
+      "misses": 6,
+      "state": "occluded",
+      "hits": 51,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 1.8,
+      "gt_det": {
+       "tile": "9万",
+       "cls_tile": "9万",
+       "cls_conf": 0.987
+      },
+      "det_owner": 2,
+      "new_tids": []
+     }
+    ]
+   },
+   "dupbox": {
+    "n_cases": 6,
+    "kinds": {
+     "有重复/碎片框": 6
+    }
+   },
+   "extra": {
+    "revive_within_3s": 37,
+    "revive_gaps_sample": [
+     0.6,
+     0.6,
+     0.6,
+     0.9,
+     0.9,
+     0.6,
+     1.8,
+     0.6,
+     1.8,
+     0.9,
+     0.9,
+     0.6,
+     0.6,
+     0.9,
+     3.0,
+     2.7,
+     2.4,
+     0.6,
+     0.9,
+     0.6
+    ],
+    "median_frame_step_s": 0.3,
+    "tile_width": 113.2
+   },
+   "hook_stats": null
+  },
+  "sparse": {
+   "cache": "cache_dyn_40_100_v5.pkl",
+   "seg": [
+    40,
+    100
+   ],
+   "enabled": false,
+   "cfg": {},
+   "metrics": {
+    "P": 0.7387,
+    "R": 0.5015,
+    "Top1": 0.8542,
+    "churn": [
+     37,
+     19,
+     6
+    ],
+    "correct": 164,
+    "pred_rows": 222,
+    "gt_rows": 327
+   },
+   "stale": {
+    "n_cases": 13,
+    "kinds": {
+     "spawned_new_track": 10,
+     "taken_by_other_track": 2,
+     "no_det_at_position": 1
+    },
+    "cases": [
+     {
+      "t": 74.96,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 22,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 16,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": null,
+      "new_tids": [
+       45,
+       46
+      ]
+     },
+     {
+      "t": 74.96,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 8,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 26,
+      "settled": true,
+      "row_vs_settled_tiles": 0.201,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "北风",
+       "cls_conf": 0.996
+      },
+      "det_owner": null,
+      "new_tids": [
+       45,
+       46
+      ]
+     },
+     {
+      "t": 75.46,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 22,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 16,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": null,
+      "new_tids": [
+       45,
+       46
+      ]
+     },
+     {
+      "t": 75.46,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 8,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 26,
+      "settled": true,
+      "row_vs_settled_tiles": 0.201,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "北风",
+       "cls_conf": 0.996
+      },
+      "det_owner": null,
+      "new_tids": [
+       45,
+       46
+      ]
+     },
+     {
+      "t": 86.08,
+      "gt": "1条",
+      "pred": "北风",
+      "track_id": 29,
+      "kind": "taken_by_other_track",
+      "misses": 4,
+      "state": "occluded",
+      "hits": 21,
+      "settled": true,
+      "row_vs_settled_tiles": 0.15,
+      "unseen_s": 3.6,
+      "gt_det": {
+       "tile": "1条",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": 38,
+      "new_tids": [
+       69
+      ]
+     },
+     {
+      "t": 87.247,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 52,
+      "kind": "no_det_at_position",
+      "misses": 1,
+      "state": "active",
+      "hits": 9,
+      "settled": true,
+      "row_vs_settled_tiles": 0.03,
+      "unseen_s": 0.9,
+      "gt_det": null,
+      "det_owner": null,
+      "new_tids": [
+       70
+      ]
+     },
+     {
+      "t": 89.221,
+      "gt": "发财",
+      "pred": "3筒",
+      "track_id": 8,
+      "kind": "taken_by_other_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 38,
+      "settled": true,
+      "row_vs_settled_tiles": 0.101,
+      "unseen_s": 2.7,
+      "gt_det": {
+       "tile": "发财",
+       "cls_tile": "发财",
+       "cls_conf": 0.993
+      },
+      "det_owner": 76,
+      "new_tids": [
+       80,
+       81,
+       82
+      ]
+     },
+     {
+      "t": 95.0,
+      "gt": "3筒",
+      "pred": "1条",
+      "track_id": 38,
+      "kind": "spawned_new_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 11,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 2.7,
+      "gt_det": {
+       "tile": "3筒",
+       "cls_tile": "3筒",
+       "cls_conf": 0.999
+      },
+      "det_owner": null,
+      "new_tids": [
+       94,
+       95,
+       96,
+       97,
+       98
+      ]
+     },
+     {
+      "t": 95.0,
+      "gt": "1条",
+      "pred": "红中",
+      "track_id": 61,
+      "kind": "spawned_new_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 11,
+      "settled": true,
+      "row_vs_settled_tiles": 0.13,
+      "unseen_s": 2.7,
+      "gt_det": {
+       "tile": "1条",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": null,
+      "new_tids": [
+       94,
+       95,
+       96,
+       97,
+       98
+      ]
+     },
+     {
+      "t": 96.0,
+      "gt": "1条",
+      "pred": "发财",
+      "track_id": 64,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 12,
+      "settled": true,
+      "row_vs_settled_tiles": 0.091,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "1条",
+       "cls_tile": "1条",
+       "cls_conf": 0.885
+      },
+      "det_owner": null,
+      "new_tids": [
+       99,
+       100,
+       101,
+       102,
+       103,
+       104
+      ]
+     },
+     {
+      "t": 98.0,
+      "gt": "3筒",
+      "pred": "1条",
+      "track_id": 38,
+      "kind": "spawned_new_track",
+      "misses": 6,
+      "state": "occluded",
+      "hits": 11,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 5.4,
+      "gt_det": {
+       "tile": "3筒",
+       "cls_tile": "3筒",
+       "cls_conf": 0.999
+      },
+      "det_owner": null,
+      "new_tids": [
+       115,
+       116,
+       117
+      ]
+     },
+     {
+      "t": 98.0,
+      "gt": "1条",
+      "pred": "发财",
+      "track_id": 64,
+      "kind": "spawned_new_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 12,
+      "settled": true,
+      "row_vs_settled_tiles": 0.091,
+      "unseen_s": 2.7,
+      "gt_det": {
+       "tile": "1条",
+       "cls_tile": "1条",
+       "cls_conf": 0.949
+      },
+      "det_owner": null,
+      "new_tids": [
+       115,
+       116,
+       117
+      ]
+     },
+     {
+      "t": 98.5,
+      "gt": "3筒",
+      "pred": "1条",
+      "track_id": 38,
+      "kind": "spawned_new_track",
+      "misses": 7,
+      "state": "occluded",
+      "hits": 11,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 6.3,
+      "gt_det": {
+       "tile": "3筒",
+       "cls_tile": "3筒",
+       "cls_conf": 0.999
+      },
+      "det_owner": null,
+      "new_tids": [
+       118,
+       119,
+       120,
+       121,
+       122,
+       123
+      ]
+     }
+    ]
+   },
+   "dupbox": {
+    "n_cases": 21,
+    "kinds": {
+     "有重复/碎片框": 21
+    }
+   },
+   "extra": {
+    "revive_within_3s": 18,
+    "revive_gaps_sample": [
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     2.7,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     2.7,
+     1.8,
+     2.7,
+     1.8,
+     1.8,
+     1.8
+    ],
+    "median_frame_step_s": 0.9,
+    "tile_width": 113.3
+   },
+   "hook_stats": null
+  }
+ }
+}

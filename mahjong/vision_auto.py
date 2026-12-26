@@ -367,6 +367,121 @@ def withhold_ghost_white_rows(
     return n
 
 
+def _register_cuda_dll_dirs() -> None:
+    """把 pip 装的 nvidia-*-cu12 运行库目录注册进 DLL 搜索路径（Windows）。
+
+    onnxruntime-gpu 的 CUDA provider 在创建 session 时才加载 cudnn/cublas DLL，
+    必须在建 session 之前注册，否则报 "cublasLt64_12.dll is missing"。
+    """
+    import os as _os
+    import site as _site
+    from pathlib import Path as _Path
+
+    dirs = []
+    for getter in ("getsitepackages", "getusersitepackages"):
+        fn = getattr(_site, getter, None)
+        if not callable(fn):
+            continue
+        try:
+            bases = fn() if getter == "getsitepackages" else [fn()]
+        except Exception:
+            continue
+        for base in bases:
+            nv = _Path(base) / "nvidia"
+            if not nv.exists():
+                continue
+            for sub in nv.iterdir():
+                b = sub / "bin"
+                if b.exists():
+                    dirs.append(str(b))
+    for d in dirs:
+        try:
+            _os.add_dll_directory(d)
+        except Exception:
+            pass
+        if d not in _os.environ.get("PATH", ""):
+            _os.environ["PATH"] = d + _os.pathsep + _os.environ.get("PATH", "")
+
+
+def _ort_providers() -> list[str]:
+    """ONNX Runtime 执行提供程序：优先 CUDA，否则 CPU。
+
+    说明：
+    - 检测器（D-FINE）必须走 CUDA；DirectML 上 GridSample 数值错误（框宽高符号翻转、分数塌陷），不可用。
+    - 环境变量 MAHJONG_ORT_EP=cpu 可强制回退 CPU（排查/对照用）。
+    """
+    import os as _os
+    if str(_os.environ.get("MAHJONG_ORT_EP", "auto")).strip().lower() == "cpu":
+        return ["CPUExecutionProvider"]
+    try:
+        _register_cuda_dll_dirs()
+        import onnxruntime as _ort
+        if "CUDAExecutionProvider" in _ort.get_available_providers():
+            return ["CUDAExecutionProvider", "CPUExecutionProvider"]
+    except Exception:
+        pass
+    return ["CPUExecutionProvider"]
+
+
+def _perc_fast1_gate() -> bool:
+    """C2 候选：收紧 fast 帧单方向分类复核的覆盖条件（默认关，MAHJONG_PERC_FAST1_GATE=1 开）。"""
+    return str(os.environ.get("MAHJONG_PERC_FAST1_GATE", "0")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _perc_fast1_accept(det_tile: str, cls_tile: str, cls_conf: float) -> bool:
+    """单方向复核只有在「高置信且检测同向」或「极高置信」时才允许覆盖检测标签。"""
+    c = float(cls_conf)
+    if c >= 0.95:
+        return True
+    return c >= 0.85 and str(det_tile or "") == str(cls_tile or "")
+
+
+def _perc_rot4_gate() -> bool:
+    """C2 候选：只对 0/90/180 投票不稳的非 trusted 行补 270 方向（默认关，MAHJONG_PERC_ROT4_GATE=1 开）。"""
+    return str(os.environ.get("MAHJONG_PERC_ROT4_GATE", "0")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _perc_rot4_needed(row: Mapping[str, Any], chunk: Sequence[np.ndarray], allowed: set[str]) -> bool:
+    """三方向投票不稳（不足 3 票一致或最高置信 <0.85）且非高置信检测标签 → 补 270 方向。"""
+    if len(chunk) != 3:
+        return False
+    det_c = float(row.get("det_conf") if row.get("det_conf") is not None else (row.get("conf") or 0.0))
+    if det_c >= TABLE_TRUST_CONF:
+        return False
+    tiles = []
+    for p in chunk:
+        t = class_to_tile(CLS_ORDER[int(np.argmax(p))])
+        if t in allowed:
+            tiles.append(t)
+    if len(tiles) != 3:
+        return True
+    top_tile, votes = Counter(tiles).most_common(1)[0]
+    best_conf = max(float(p[int(np.argmax(p))]) for p in chunk
+                    if class_to_tile(CLS_ORDER[int(np.argmax(p))]) == top_tile)
+    return votes < 3 or best_conf < 0.85
+
+
+def _tile_gate_enabled() -> bool:
+    """开放集"是否牌面"门是否启用（默认关，MAHJONG_TILE_GATE=1 开），且模型可用。"""
+    try:
+        from . import tile_gate
+        return tile_gate.enabled() and tile_gate.load() is not None
+    except Exception:
+        return False
+
+
+def _apply_tile_gate(rows: list[dict]) -> tuple[list[dict], int]:
+    """用 tile_gate 过滤桌面候选行，返回 (保留行, 丢弃数)。模型缺失/异常 → 原样放行。"""
+    try:
+        from . import tile_gate
+        model = tile_gate.load()
+        if not model:
+            return rows, 0
+        return tile_gate.gate_rows(rows, model)
+    except Exception:
+        return rows, 0
+
+
 class GlassesVision:
     """自动识别引擎：封装 ONNX 检测器与分类器（线程安全，懒加载）。"""
 
@@ -408,7 +523,7 @@ class GlassesVision:
 
         self._detector = Detector(str(self.detector_path), verbose=False)
         self._classifier = ort.InferenceSession(
-            str(self.classifier_path), providers=["CPUExecutionProvider"]
+            str(self.classifier_path), providers=_ort_providers()
         )
         # 分类器默认再编译一份 OpenVINO CPU 版本（实测 88 张桌面牌 4 方向裁片 641ms → 344ms，
         # 输出与 ONNX Runtime 逐元素一致 maxdiff<1e-5）；OpenVINO 不可用/编译失败自动只用 ORT。
@@ -429,7 +544,7 @@ class GlassesVision:
                 self._ov_out = None
         if HAND_DETECTOR_MODEL.exists():
             self._hand_detector = ort.InferenceSession(
-                str(HAND_DETECTOR_MODEL), providers=["CPUExecutionProvider"]
+                str(HAND_DETECTOR_MODEL), providers=_ort_providers()
             )
 
     def warmup(self) -> bool:
@@ -1092,6 +1207,14 @@ class GlassesVision:
         if withhold_ghost_white:
             if withhold_ghost_white_rows(table_rows):
                 table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
+        # 开放集"是否牌面"拒绝门（C_perc_r2，默认关 MAHJONG_TILE_GATE=0）：用行字段给每张桌面候选
+        # 打 p(是牌面)，低于阈值判为非牌整行丢弃，治"牌墙白侧面/立牌侧边/手/杂物被认成麻将"。
+        # 只丢整行、不改任何保留行的 tile/conf/box；模型缺失或关闭时行为与原来完全一致。
+        if _tile_gate_enabled():
+            table_rows, _tg_rej = _apply_tile_gate(table_rows)
+            if _tg_rej:
+                rejected["tile_gate"] = rejected.get("tile_gate", 0) + _tg_rej
+                table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         table_withheld: list[dict[str, Any]] = []
         if strict_readability:
             keep_rows = []
@@ -1448,7 +1571,31 @@ class GlassesVision:
             tensors.extend(ts)
         probs = self._classify_tensors(tensors)
 
+        done4: set[int] = set()
+        if (_perc_rot4_gate() and not cascade_active and tuple(rotations) == TABLE_CLS_ROTATIONS
+                and not debug and not classify_only):
+            need4 = []
+            for row, (start, end) in zip(rows, spans):
+                chunk = list(probs[start:end])
+                if _perc_rot4_needed(row, chunk, allowed):
+                    need4.append((row, chunk))
+            if need4:
+                t4: list[np.ndarray] = []
+                s4: list[tuple[int, int]] = []
+                for row, _ in need4:
+                    ts = self._table_crop_tensors(frame, row, rotations=(270,), use_perspective=use_perspective)
+                    s4.append((len(t4), len(t4) + len(ts)))
+                    t4.extend(ts)
+                p4 = self._classify_tensors(t4)
+                for (row, chunk), (a, b) in zip(need4, s4):
+                    _apply_cls_vote_row(row, chunk + list(p4[a:b]), allowed,
+                                        debug=debug, classify_only=classify_only,
+                                        rotations=(0, 90, 180, 270))
+                    done4.add(id(row))
+
         for row, (start, end) in zip(rows, spans):
+            if id(row) in done4:
+                continue
             _apply_cls_vote_row(row, list(probs[start:end]), allowed, debug=debug, classify_only=classify_only, rotations=rotations)
 
 
@@ -1487,7 +1634,10 @@ def _apply_cls_vote_row(
         det_c = float(row.get('det_conf') if row.get('det_conf') is not None else (row.get('conf') or 0.0))
         tr1 = det_c >= TABLE_TRUST_CONF
         tile1, conf1, probs1 = preds[0]
-        if conf1 >= (TABLE_CLS_STRONG if tr1 else TABLE_CLS_ACCEPT):
+        accept1 = conf1 >= (TABLE_CLS_STRONG if tr1 else TABLE_CLS_ACCEPT)
+        if _perc_fast1_gate():
+            accept1 = accept1 and _perc_fast1_accept(str(row.get('det_tile') or row.get('tile') or ''), tile1, conf1)
+        if accept1:
             cal_t, _ = _calibrate_tile_label(tile1, conf1, probs1, _TILE_CLASSES)
             row['tile'] = cal_t
             row['conf'] = round(float(conf1), 3)
@@ -1495,7 +1645,13 @@ def _apply_cls_vote_row(
         # 注意：本分支刻意不改 class_top3/cls_conf/cls_tile 原写入条件，保证 TableMemory 默认记忆输入完全不变。
         return
     counts = Counter(tile for tile, _, _ in preds)
-    top_tile, votes = counts.most_common(1)[0]
+    if len(chunk) == 4 and _perc_rot4_gate():
+        top_n = max(counts.values())
+        tied = [t for t, n in counts.items() if n == top_n]
+        top_tile = max(tied, key=lambda t: max(c for tt, c, _ in preds if tt == t))
+        votes = counts[top_tile]
+    else:
+        top_tile, votes = counts.most_common(1)[0]
     best_conf, best_probs = max(
         ((c, p) for t, c, p in preds if t == top_tile), key=lambda x: x[0]
     )

@@ -1,0 +1,132 @@
+{
+  "edge": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "checks": [
+    {
+      "name": "edge devtools reachable",
+      "ok": true,
+      "detail": "ws://127.0.0.1:50463/devtools/browser/e5694f59-d66f-4c75-add6-7674dea0abbf"
+    },
+    {
+      "name": "page loaded + test hook present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "frame image loaded (naturalWidth>0)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "BUG reproduced: original logic yields 0 chips",
+      "ok": true,
+      "detail": "chips=0"
+    },
+    {
+      "name": "A1 fixed: 8 chips rendered",
+      "ok": true,
+      "detail": "{\"count\": 8, \"order\": [\"1筒\", \"2筒\", \"3条\", \"5万\", \"9万\", \"红中\", \"发财\", \"白板\"], \"vis\": true, \"cnt\": \"8 张\"}"
+    },
+    {
+      "name": "A1 fixed: order matches",
+      "ok": true,
+      "detail": "1筒,2筒,3条,5万,9万,红中,发财,白板"
+    },
+    {
+      "name": "A1: same view reuses nodes (no rebuild)",
+      "ok": true,
+      "detail": "tag=1"
+    },
+    {
+      "name": "A1: same track_id name change syncs text",
+      "ok": true,
+      "detail": "first=9条"
+    },
+    {
+      "name": "A1: shrink to 5 chips",
+      "ok": true,
+      "detail": "{\"count\": 5, \"order\": [\"1筒\", \"2筒\", \"3条\", \"5万\", \"9万\"], \"vis\": true, \"cnt\": \"5 张\"}"
+    },
+    {
+      "name": "A1: 0 items → placeholder, 0 chips",
+      "ok": true,
+      "detail": "{\"chips\": 0, \"placeholder\": true}"
+    },
+    {
+      "name": "A1: regrow to 8 with fallback keys",
+      "ok": true,
+      "detail": "[\"东\", \"南\", \"西\", \"北\", \"中\", \"发\", \"白\", \"1万\"]"
+    },
+    {
+      "name": "A1: owner ON hides unowned card",
+      "ok": true,
+      "detail": "visible=False"
+    },
+    {
+      "name": "A1: duplicate keys don't lose/leak nodes",
+      "ok": true,
+      "detail": "{\"count\": 5, \"order\": [\"1筒\", \"2筒\", \"3条\", \"1筒\", \"1筒\"], \"vis\": true, \"cnt\": \"5 张\"}"
+    },
+    {
+      "name": "A2: overlay draws confirmed visible tiles only (2 normal + 1 meld = 3)",
+      "ok": true,
+      "detail": "{\"count\": 3, \"meld\": 1, \"names\": [\"9万\", \"白板\", \"发财\"], \"pe\": \"none\"}"
+    },
+    {
+      "name": "A2: meld drawn with .meld class",
+      "ok": true,
+      "detail": "meld=1"
+    },
+    {
+      "name": "A2: tentative/predeal/claimed excluded",
+      "ok": true,
+      "detail": "9万,白板,发财"
+    },
+    {
+      "name": "A2: overlay pointer-events none",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "A2: every box has a tile-name label",
+      "ok": true,
+      "detail": "named=True"
+    },
+    {
+      "name": "A2: toggle OFF clears overlay",
+      "ok": true,
+      "detail": "n=0"
+    },
+    {
+      "name": "A2: toggle ON restores overlay",
+      "ok": true,
+      "detail": "n=3"
+    },
+    {
+      "name": "A2: learn mode clears overlay (no double boxes)",
+      "ok": true,
+      "detail": "n=0,learn=True"
+    },
+    {
+      "name": "A2: leaving learn mode redraws overlay",
+      "ok": true,
+      "detail": "n=3"
+    },
+    {
+      "name": "A2: real button click toggles state + persists to localStorage",
+      "ok": true,
+      "detail": "{\"ls\": \"0\", \"on\": false, \"txt\": \"🁢 桌面牌名：关\"}"
+    },
+    {
+      "name": "0 console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "0 external network requests",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console_errors": [],
+  "external_requests": []
+}

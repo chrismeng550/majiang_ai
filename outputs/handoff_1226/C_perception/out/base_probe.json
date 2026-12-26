@@ -1,0 +1,1383 @@
+{
+  "tag": "c_perc_base",
+  "ep": "auto",
+  "segment": [
+    0.0,
+    78.0
+  ],
+  "result_t": 77.95,
+  "n_results": 255,
+  "wall_s": 79.6,
+  "fps": 3.269,
+  "table_history_rows": 7,
+  "hud_visible_rows": 7,
+  "hidden_by_confirm_gate": 0,
+  "table_now_rows": 9,
+  "confirm_delay_s": {
+    "n": 11,
+    "mean": 0.0,
+    "p50": 0.0,
+    "max": 0.0
+  },
+  "table_to_hud_delay_s": {
+    "n": 11,
+    "mean": 8.666,
+    "p50": 0.984,
+    "p90": 4.578,
+    "max": 63.563
+  },
+  "never_shown_in_hud": 17,
+  "never_confirmed": 17,
+  "hist_peak": 7,
+  "hist_final": 7,
+  "hist_dropped_after_shown": 6,
+  "hist_dropped_ids": {
+    "7": 44.61,
+    "39": 63.12,
+    "37": 63.69,
+    "40": 64.42,
+    "32": 68.66,
+    "3": 71.27
+  },
+  "hist_count_series_tail": [
+    [
+      76.89,
+      6
+    ],
+    [
+      77.45,
+      7
+    ],
+    [
+      77.45,
+      7
+    ],
+    [
+      77.73,
+      7
+    ],
+    [
+      77.95,
+      7
+    ],
+    [
+      77.95,
+      7
+    ],
+    [
+      77.95,
+      7
+    ],
+    [
+      77.95,
+      7
+    ],
+    [
+      77.95,
+      7
+    ],
+    [
+      77.95,
+      7
+    ],
+    [
+      77.95,
+      7
+    ],
+    [
+      77.95,
+      7
+    ]
+  ],
+  "track_detail": {
+    "1": {
+      "first_table": 3.531,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "9筒"
+      ],
+      "hist_spans": []
+    },
+    "2": {
+      "first_table": 3.531,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1筒"
+      ],
+      "hist_spans": []
+    },
+    "3": {
+      "first_table": 3.531,
+      "first_hist": 67.094,
+      "confirmed_at": 67.094,
+      "tiles": [
+        "1筒",
+        "1条"
+      ],
+      "hist_spans": [
+        [
+          67.09,
+          67.09
+        ],
+        [
+          68.66,
+          68.66
+        ],
+        [
+          72.38,
+          72.38
+        ]
+      ]
+    },
+    "7": {
+      "first_table": 21.359,
+      "first_hist": 42.516,
+      "confirmed_at": 42.516,
+      "tiles": [
+        "白板",
+        "北风"
+      ],
+      "hist_spans": [
+        [
+          42.52,
+          42.52
+        ],
+        [
+          48.22,
+          48.22
+        ],
+        [
+          51.88,
+          51.88
+        ],
+        [
+          69.17,
+          69.17
+        ],
+        [
+          71.84,
+          71.84
+        ]
+      ]
+    },
+    "10": {
+      "first_table": 33.0,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1筒",
+        "白板",
+        "北风",
+        "9万"
+      ],
+      "hist_spans": []
+    },
+    "14": {
+      "first_table": 38.016,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "8万"
+      ],
+      "hist_spans": []
+    },
+    "18": {
+      "first_table": 42.062,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1筒"
+      ],
+      "hist_spans": []
+    },
+    "21": {
+      "first_table": 46.297,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "5筒"
+      ],
+      "hist_spans": []
+    },
+    "24": {
+      "first_table": 51.875,
+      "first_hist": 52.672,
+      "confirmed_at": 52.672,
+      "tiles": [
+        "西风",
+        "北风"
+      ],
+      "hist_spans": [
+        [
+          52.67,
+          52.67
+        ],
+        [
+          68.66,
+          68.66
+        ]
+      ]
+    },
+    "27": {
+      "first_table": 54.125,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "3筒"
+      ],
+      "hist_spans": []
+    },
+    "29": {
+      "first_table": 55.328,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1万"
+      ],
+      "hist_spans": []
+    },
+    "32": {
+      "first_table": 56.703,
+      "first_hist": 61.281,
+      "confirmed_at": 61.281,
+      "tiles": [
+        "西风",
+        "北风",
+        "红中"
+      ],
+      "hist_spans": [
+        [
+          61.28,
+          61.28
+        ],
+        [
+          69.17,
+          69.17
+        ],
+        [
+          74.3,
+          74.3
+        ]
+      ]
+    },
+    "38": {
+      "first_table": 60.922,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": []
+    },
+    "39": {
+      "first_table": 61.281,
+      "first_hist": 62.922,
+      "confirmed_at": 62.922,
+      "tiles": [
+        "西风",
+        "白板"
+      ],
+      "hist_spans": [
+        [
+          62.92,
+          62.92
+        ],
+        [
+          64.42,
+          64.42
+        ],
+        [
+          66.64,
+          66.64
+        ],
+        [
+          69.17,
+          69.17
+        ],
+        [
+          75.05,
+          75.05
+        ]
+      ]
+    },
+    "40": {
+      "first_table": 61.281,
+      "first_hist": 61.781,
+      "confirmed_at": 61.781,
+      "tiles": [
+        "2条",
+        "白板"
+      ],
+      "hist_spans": [
+        [
+          61.78,
+          61.78
+        ]
+      ]
+    },
+    "37": {
+      "first_table": 62.609,
+      "first_hist": 62.609,
+      "confirmed_at": 62.609,
+      "tiles": [
+        "白板",
+        "北风"
+      ],
+      "hist_spans": [
+        [
+          62.61,
+          62.61
+        ],
+        [
+          64.42,
+          64.42
+        ],
+        [
+          66.64,
+          66.64
+        ],
+        [
+          68.66,
+          68.66
+        ]
+      ]
+    },
+    "41": {
+      "first_table": 64.422,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "8条"
+      ],
+      "hist_spans": []
+    },
+    "43": {
+      "first_table": 67.422,
+      "first_hist": 68.656,
+      "confirmed_at": 68.656,
+      "tiles": [
+        "发财"
+      ],
+      "hist_spans": [
+        [
+          68.66,
+          68.66
+        ]
+      ]
+    },
+    "44": {
+      "first_table": 69.734,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "45": {
+      "first_table": 70.375,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": []
+    },
+    "46": {
+      "first_table": 70.797,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "48": {
+      "first_table": 71.266,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "50": {
+      "first_table": 71.266,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "7万",
+        "2万"
+      ],
+      "hist_spans": []
+    },
+    "52": {
+      "first_table": 72.375,
+      "first_hist": 73.25,
+      "confirmed_at": 73.25,
+      "tiles": [
+        "北风",
+        "红中"
+      ],
+      "hist_spans": [
+        [
+          73.25,
+          73.25
+        ]
+      ]
+    },
+    "59": {
+      "first_table": 75.047,
+      "first_hist": 76.031,
+      "confirmed_at": 76.031,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": [
+        [
+          76.03,
+          76.03
+        ]
+      ]
+    },
+    "63": {
+      "first_table": 76.031,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "西风"
+      ],
+      "hist_spans": []
+    },
+    "66": {
+      "first_table": 77.453,
+      "first_hist": 77.453,
+      "confirmed_at": 77.453,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": [
+        [
+          77.45,
+          77.45
+        ]
+      ]
+    },
+    "69": {
+      "first_table": 77.95,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "西风"
+      ],
+      "hist_spans": []
+    }
+  },
+  "name_flips": 10,
+  "visible_tiles": [
+    "1条",
+    "北风",
+    "白板",
+    "发财",
+    "红中",
+    "北风",
+    "白板"
+  ],
+  "hidden_tiles": [],
+  "stage_attribution": {
+    "1_drop_stale_occluded": {
+      "calls_with_removal": 77,
+      "rows_removed": 308,
+      "unique_ids": 7,
+      "ids": [
+        1,
+        2,
+        3,
+        7,
+        21,
+        40,
+        41
+      ]
+    },
+    "2_dead_ledger_view": {
+      "calls_with_removal": 31,
+      "rows_removed": 46,
+      "unique_ids": 7,
+      "ids": [
+        3,
+        7,
+        21,
+        32,
+        37,
+        50,
+        58
+      ]
+    },
+    "3_hand_band": {
+      "calls_with_removal": 5,
+      "rows_removed": 5,
+      "unique_ids": 1,
+      "ids": [
+        21
+      ]
+    },
+    "4_fp_filter": {
+      "calls_with_removal": 26,
+      "rows_removed": 26,
+      "unique_ids": 4,
+      "ids": [
+        3,
+        41,
+        50,
+        63
+      ]
+    }
+  },
+  "stage_events_tail": [
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4751.08,
+      "t": 74.3,
+      "n_in": 12,
+      "n_out": 7,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4751.08,
+      "t": 74.3,
+      "n_in": 7,
+      "n_out": 6,
+      "removed": [
+        50
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4751.45,
+      "t": 74.72,
+      "n_in": 12,
+      "n_out": 7,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4751.45,
+      "t": 74.72,
+      "n_in": 7,
+      "n_out": 6,
+      "removed": [
+        50
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4752.28,
+      "t": 75.52,
+      "n_in": 11,
+      "n_out": 6,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4752.28,
+      "t": 75.52,
+      "n_in": 6,
+      "n_out": 5,
+      "removed": [
+        50
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4752.78,
+      "t": 76.03,
+      "n_in": 11,
+      "n_out": 6,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4752.78,
+      "t": 76.03,
+      "n_in": 6,
+      "n_out": 5,
+      "removed": [
+        50
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4753.16,
+      "t": 76.41,
+      "n_in": 13,
+      "n_out": 8,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 4753.16,
+      "t": 76.41,
+      "n_in": 8,
+      "n_out": 7,
+      "removed": [
+        58
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4753.16,
+      "t": 76.41,
+      "n_in": 7,
+      "n_out": 6,
+      "removed": [
+        50
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4753.44,
+      "t": 76.67,
+      "n_in": 13,
+      "n_out": 8,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 4753.44,
+      "t": 76.67,
+      "n_in": 8,
+      "n_out": 6,
+      "removed": [
+        50,
+        58
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4754.2,
+      "t": 77.45,
+      "n_in": 14,
+      "n_out": 9,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 4754.2,
+      "t": 77.45,
+      "n_in": 9,
+      "n_out": 7,
+      "removed": [
+        50,
+        58
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4754.2,
+      "t": 77.45,
+      "n_in": 7,
+      "n_out": 6,
+      "removed": [
+        63
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4754.5,
+      "t": 77.73,
+      "n_in": 15,
+      "n_out": 10,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 4754.5,
+      "t": 77.73,
+      "n_in": 10,
+      "n_out": 8,
+      "removed": [
+        50,
+        58
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4754.5,
+      "t": 77.73,
+      "n_in": 8,
+      "n_out": 7,
+      "removed": [
+        63
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4754.81,
+      "t": 78.0,
+      "n_in": 15,
+      "n_out": 10,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 4754.81,
+      "t": 78.0,
+      "n_in": 10,
+      "n_out": 8,
+      "removed": [
+        50,
+        58
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4754.81,
+      "t": 78.0,
+      "n_in": 8,
+      "n_out": 7,
+      "removed": [
+        63
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 4755.03,
+      "t": 78.0,
+      "n_in": 15,
+      "n_out": 10,
+      "removed": [
+        1,
+        2,
+        21,
+        40,
+        41
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 4755.03,
+      "t": 78.0,
+      "n_in": 10,
+      "n_out": 8,
+      "removed": [
+        50,
+        58
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 4755.03,
+      "t": 78.0,
+      "n_in": 8,
+      "n_out": 7,
+      "removed": [
+        63
+      ]
+    }
+  ],
+  "removal_verdict": {
+    "1_drop_stale_occluded": {
+      "real_same_name": 0,
+      "real_wrong_name": 2,
+      "false_positive": 256,
+      "unknown": 50
+    },
+    "2_dead_ledger_view": {
+      "real_same_name": 1,
+      "real_wrong_name": 0,
+      "false_positive": 31,
+      "unknown": 14
+    },
+    "3_hand_band": {
+      "real_same_name": 0,
+      "real_wrong_name": 0,
+      "false_positive": 0,
+      "unknown": 5
+    },
+    "4_fp_filter": {
+      "real_same_name": 4,
+      "real_wrong_name": 0,
+      "false_positive": 18,
+      "unknown": 4
+    }
+  },
+  "removal_samples": [
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 42.52,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 42.52,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 42.52,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 42.52,
+      "track_id": 7,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.112,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 42.88,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 42.88,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 42.88,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.23,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.23,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.23,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.59,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.59,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.59,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.89,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.89,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 43.89,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 44.2,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 44.2,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 44.2,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 44.97,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 44.97,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 44.97,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "t": 44.97,
+      "track_id": 7,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.104,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.28,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.28,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.28,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "t": 45.28,
+      "track_id": 7,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.104,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.69,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.69,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.69,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "t": 45.69,
+      "track_id": 7,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.104,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.98,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.98,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 45.98,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "t": 45.98,
+      "track_id": 7,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.104,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 46.3,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 46.3,
+      "track_id": 2,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.567,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 46.3,
+      "track_id": 3,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.456,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "t": 46.3,
+      "track_id": 7,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "unknown",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.104,
+      "tentative": false,
+      "confirmed": true
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "t": 46.98,
+      "track_id": 1,
+      "pred_tile": "9筒",
+      "gt_tile": null,
+      "verdict": "false_positive",
+      "occluded": true,
+      "misses": null,
+      "det_conf": 0.839,
+      "tentative": false,
+      "confirmed": true
+    }
+  ]
+}

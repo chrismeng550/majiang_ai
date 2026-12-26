@@ -235,6 +235,16 @@ button,select,input{font-family:inherit}
 .hud-layer{position:absolute;inset:0;pointer-events:none;z-index:15}
 /* 学习模式：识别框叠加层 */
 #recog-layer{position:absolute;inset:0;pointer-events:none;z-index:14}
+/* 普通模式桌面牌名叠加层：只框当前画面可见的已确认桌面牌，pointer-events:none 不挡点击；
+   学习模式开启时清空让位给可交互识别框，避免两套框重叠 */
+#table-overlay{position:absolute;inset:0;pointer-events:none;z-index:11}
+.tbox{position:absolute;box-sizing:border-box;border:1.5px solid #5eead4;border-radius:4px;
+  background:rgba(94,234,212,.05);pointer-events:none}
+.tbox .tname{position:absolute;left:50%;transform:translateX(-50%);bottom:-17px;white-space:nowrap;
+  font-size:12px;font-weight:500;padding:0 5px;border-radius:3px;background:rgba(4,35,31,.85);
+  color:#d7f9f1;line-height:1.5;pointer-events:none}
+.tbox.meld{border-style:dashed;border-color:#94a3b8;background:rgba(148,163,184,.05)}
+.tbox.meld .tname{background:rgba(30,41,59,.85);color:#cbd5e1}
 .recog-box{position:absolute;pointer-events:auto;cursor:pointer;border:2px solid var(--accent);
   border-radius:5px;background:rgba(94,234,212,.08);transition:background .15s,border-color .15s}
 .recog-box:hover{background:rgba(94,234,212,.28);border-color:#fff}
@@ -825,6 +835,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
   <button id="btn-rivers" title="显示或隐藏按玩家方位排列的出牌记录">记牌方位</button>
   <button id="btn-hud-detail" title="展开/收起 本家手牌与规则详情">本家手牌/规则详情</button>
   <button id="btn-learn" class="warn" title="识别到牌自动暂停，点画面上的框直接纠正并写入学习库">🎓 学习模式：关</button>
+  <button id="btn-table-overlay" title="在画面上直接标出打出的牌（框+牌名）。被手挡住/已离开画面的牌只计入左侧“未归属”列表，画面中只框当前可见的牌">🁢 桌面牌名：开</button>
   <button id="btn-diag" class="warn" title="识别诊断：显示 det_id/track_id、分类 Top3、运动状态、归属依据与事件编号；只旁路记录，不改识别结果">🔍 识别诊断：关</button>
   <button id="btn-entry" class="warn">✎ 录入 / 纠错</button>
   <button id="btn-quickbar" class="warn" title="显示/隐藏快速记牌条">⌨ 记牌条：关</button>
@@ -840,6 +851,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
 <div class="stage" id="stage">
   <img id="screen" alt="第一视角画面">
   <div id="draw-layer"></div>
+  <div id="table-overlay"></div>
   <div id="recog-layer"></div>
   <div id="diag-layer"></div>
   <div id="diag-panel"></div>
@@ -1180,6 +1192,12 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
   // 学习模式：识别到牌自动暂停 + 点击识别框直接纠正（写入学习库）
   var learnMode = false, learnPauseT = null, learnCardSel = null, learnLock = false;
   var showHandBoxes = false;   // 学习模式默认只画桌面/公共区域的框；手牌已锁定时不再用 13 个框喧宾夺主
+  // 普通模式桌面牌名叠加层：默认开，可关；localStorage 持久化，URL 参数 table_overlay=0/1 覆盖
+  var TABLE_OVERLAY_KEY = 'mahjong_table_overlay';
+  var tableOverlayOn = true;
+  try { if (localStorage.getItem(TABLE_OVERLAY_KEY) === '0') tableOverlayOn = false; } catch (e) {}
+  var _tovParam = /[?&]table_overlay=([01])/.exec(location.search);
+  if (_tovParam) tableOverlayOn = _tovParam[1] === '1';
   // 识别诊断模式：叠加层显示 det_id/track_id/Top3/状态/归属问号/事件编号，点击看完整诊断
   var diagMode = false, diagSel = null, diagBusy = false, diagPanelOpen = false;
   // 眼镜提示面板：可拖拽 / 拉伸 / 调透明度，位置与透明度存 localStorage
@@ -1517,6 +1535,16 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     }).join('');
   }
 
+  // 同步单个未归属 chip 的牌名/花色样式/提示（新建与复用都走这里，杜绝"计数更新但牌名不显示"）
+  function syncUnownedChip(node, it){
+    if (!node) return;
+    var tile = String((it && it.tile) || '?');
+    if (node.textContent !== tile) node.textContent = tile;
+    var cls = 'tile auto ' + suitClass(tile);
+    if (node.className !== cls) node.className = cls;
+    var title = ((it && it.t != null) ? fmtT(it.t) + ' · ' : '') + '自动识别 · 未归属（归属已关）';
+    if (node.getAttribute('title') !== title) node.setAttribute('title', title);
+  }
   // 未归属统一显示栏：归属关闭时所有自动识别到的桌面出牌按时间顺序集中显示（全屏/沉浸也可见）
   function renderUnownedRiver(data){
     var box = $('hud-unowned-river');
@@ -1533,37 +1561,42 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
       tilesEl.innerHTML = '<span class="muted">等待识别桌面打出的牌…（识别到后按时间顺序统一显示在这里）</span>';
       return;
     }
-    // 键控增量更新：key 序列未变时完全不碰 DOM（避免每次轮询 innerHTML 重建闪动），只增删真变化的牌节点
+    // 键控增量更新：key 序列未变时不重建 DOM（避免每次轮询闪动），只增删真变化的牌节点；
+    // 新建与复用的节点都会同步牌名/花色样式/提示，杜绝"只更新计数、chip 不显示"的问题。
+    var seenKey = {};
     var wantKeys = items.map(function(it, idx){
-      return String(it.track_id != null ? ('t' + it.track_id) : ('i' + idx + '_' + (it.tile || '') + '_' + (it.t || 0)));
+      var base = it.track_id != null ? ('t' + it.track_id)
+        : ('i' + idx + '_' + (it.tile || '') + '_' + (it.t || 0));
+      var k = base, occ = 1;
+      while (seenKey[k]) { k = base + '#' + (occ++); }   // 重复 key 去重，避免节点丢失/残留
+      seenKey[k] = true;
+      return k;
     });
     var curNodes = Array.prototype.slice.call(tilesEl.querySelectorAll('.tile.auto[data-ukey]'));
     var same = (curNodes.length === items.length) && wantKeys.every(function(k, i){
       return curNodes[i].dataset.ukey === k;
     });
-    if (same) return;
+    if (same) {
+      // key 序列一致仍可能内容变化（同 track_id 牌名改变）：逐个同步，不重建
+      items.forEach(function(it, i){ syncUnownedChip(curNodes[i], it); });
+      return;
+    }
     var byKey = {}, keep = {};
     curNodes.forEach(function(n){ if (!(n.dataset.ukey in byKey)) byKey[n.dataset.ukey] = n; });
-    wantKeys.forEach(function(k){ keep[k] = true; });
     var prevNode = null;
     wantKeys.forEach(function(k, idx){
-      var it = items[idx], node = null;
-      if (byKey[k] && keep[k] !== 'used') { node = byKey[k]; keep[k] = 'used'; }
-      else {
-        var tile = String(it.tile || '?');
-        node = document.createElement('span');
-        node.className = 'tile auto ' + suitClass(tile);
-        node.dataset.ukey = k;
-        node.textContent = tile;
-        node.title = (it.t != null ? fmtT(it.t) + ' · ' : '') + '自动识别 · 未归属（归属已关）';
-      }
+      var it = items[idx], node;
+      if (byKey[k]) { node = byKey[k]; delete byKey[k]; }
+      else { node = document.createElement('span'); node.dataset.ukey = k; }
+      keep[k] = true;
+      syncUnownedChip(node, it);
       var anchor = prevNode ? prevNode.nextSibling : tilesEl.firstChild;
       if (node !== anchor) tilesEl.insertBefore(node, anchor);
       prevNode = node;
     });
     Array.prototype.slice.call(tilesEl.childNodes).forEach(function(n){
       var nk = (n.dataset && n.dataset.ukey);
-      if (!nk || !(nk in keep) || keep[nk] !== 'used') tilesEl.removeChild(n);
+      if (!nk || !keep[nk]) tilesEl.removeChild(n);   // 清掉旧 key 节点与空态占位文案
     });
   }
 
@@ -1619,6 +1652,33 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     }
     if (showHandBoxes) handRows.forEach(function(row, i){ addBox(row, 'hand', i); });
     tableRows.forEach(function(row, i){ addBox(row, 'table', i); });
+    layer.innerHTML = html;
+  }
+
+  // 普通模式桌面牌名叠加层：默认只画"当前画面可见 + 已确认"的桌面牌（框+牌名）。
+  // 原始检测精确率约 55%，tentative 未确认行全画会满屏假框，故默认不画；meld（副露）用虚线弱化。
+  // 可用 MAHJONG_TABLE_OVERLAY_TENTATIVE 语义在前端没有，这里用 JS 变量 tableOverlayTentative 预留（默认 false）。
+  var tableOverlayTentative = false;
+  function renderTableOverlay(data){
+    var layer = $('table-overlay');
+    if (!layer) return;
+    if (!tableOverlayOn || learnMode){ layer.innerHTML = ''; return; }
+    var rec = (data && data.recognition) || {};
+    var fw = rec.frame_w, fh = rec.frame_h;
+    if (!fw || !fh){ layer.innerHTML = ''; return; }
+    var rows = (data && data.table_tiles) || [];
+    var html = '';
+    rows.forEach(function(row){
+      if (!row || row.predeal || row.claimed) return;
+      var confirmed = !!row.confirmed || !row.tentative;
+      if (!confirmed && !tableOverlayTentative) return;
+      var r = boxToScreen(row.box, fw, fh);
+      if (!r || r.width < 3 || r.height < 3) return;
+      var cls = 'tbox' + (row.meld ? ' meld' : '');
+      html += '<div class="' + cls + '" style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) +
+        'px;width:' + r.width.toFixed(1) + 'px;height:' + r.height.toFixed(1) + 'px"><span class="tname">' +
+        esc(row.tile || '?') + '</span></div>';
+    });
     layer.innerHTML = html;
   }
 
@@ -2008,6 +2068,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     $('learn-tip').classList.toggle('hidden', !learnMode);
     if (!learnMode){ $('recog-layer').innerHTML = ''; closeLearnCard(); learnPauseT = null; }
     else poll();
+    if (lastView) renderTableOverlay(lastView);
   }
 
   // ---------------- 学习模式：拖拽画框标注（框住模型漏掉/框错的牌） ----------------
@@ -2549,6 +2610,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
     }
     setDiagUi(!!data.diag_enabled);
     renderLearnBoxes(data);
+    renderTableOverlay(data);
     renderDiag(data);
     maybeLearnPause(data);
   }
@@ -3354,6 +3416,29 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
 
   // 学习模式开关
   $('btn-learn').addEventListener('click', function(){ setLearnMode(!learnMode); });
+  // 桌面牌名叠加层开关（普通模式，默认开）
+  function syncTableOverlayBtn(){
+    var b = $('btn-table-overlay');
+    if (b) b.textContent = '🁢 桌面牌名：' + (tableOverlayOn ? '开' : '关');
+  }
+  $('btn-table-overlay').addEventListener('click', function(){
+    tableOverlayOn = !tableOverlayOn;
+    try { localStorage.setItem(TABLE_OVERLAY_KEY, tableOverlayOn ? '1' : '0'); } catch (e) {}
+    syncTableOverlayBtn();
+    renderTableOverlay(lastView || {});
+  });
+  syncTableOverlayBtn();
+  // 仅测试钩子：URL 带 hudTestHook=1 时才暴露内部渲染入口，用于浏览器 DOM 断言；正常访问不挂载
+  if (/[?&]hudTestHook=1(?:&|$)/.test(location.search)) {
+    window.__hud = {
+      render: render,
+      setLearnMode: setLearnMode,
+      isLearn: function(){ return learnMode; },
+      setTableOverlay: function(on){ tableOverlayOn = !!on; syncTableOverlayBtn(); renderTableOverlay(lastView || {}); },
+      setTentative: function(on){ tableOverlayTentative = !!on; renderTableOverlay(lastView || {}); },
+      overlayOn: function(){ return tableOverlayOn; }
+    };
+  }
   var learnHandToggle = $('learn-hand-toggle');
   if (learnHandToggle) learnHandToggle.addEventListener('change', function(){
     showHandBoxes = !!learnHandToggle.checked;
@@ -3422,7 +3507,7 @@ body.immersive #btn-owner-float{display:inline-flex;align-items:center;gap:4px}
   $('lc-delete').addEventListener('click', function(){ saveLearnCorrection(true); });
   $('lc-cancel').addEventListener('click', closeLearnCard);
   // 窗口尺寸变化时重画识别框（contain 映射随布局变化）
-  window.addEventListener('resize', function(){ if (lastView) { renderLearnBoxes(lastView); renderDiag(lastView); } });
+  window.addEventListener('resize', function(){ if (lastView) { renderLearnBoxes(lastView); renderTableOverlay(lastView); renderDiag(lastView); } });
   document.addEventListener('click', function(e){
     var card = $('learn-card');
     if (card.classList.contains('hidden')) return;

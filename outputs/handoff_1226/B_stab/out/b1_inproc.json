@@ -1,0 +1,12 @@
+{
+  "mode": "inproc",
+  "n": 12,
+  "all_identical": true,
+  "divergences": [],
+  "final_hashes": [
+    "cfcd18c9fc4d"
+  ],
+  "t78_hashes": [
+    "6932e30b74e2"
+  ]
+}

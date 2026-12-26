@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "ep": "auto",
+    "providers_cls_ort": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "providers_det": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "providers_hand_yolo": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "openvino_classifier_active": false,
+    "classifier_path": "D:\\AI-Projects\\mahjong_ai_v1\\models\\mahjong-cls-ed-s-224-probe.onnx",
+    "detector_path": "D:\\AI-Projects\\mahjong_ai_v1\\models\\mahjong-detect-ed-s-640.onnx",
+    "segment": [
+      0.0,
+      78.0
+    ],
+    "step_s": 0.3,
+    "match_px": 45.0
+  },
+  "single": {
+    "gt": 589,
+    "matched": 191,
+    "correct": 187,
+    "missed": 398,
+    "wrong": 4,
+    "fp_rows": 228,
+    "all_acc": 0.3175,
+    "recall45": 0.3243,
+    "pair_top1": 0.9791,
+    "conf_top": [
+      [
+        [
+          "9万",
+          "2万"
+        ],
+        1
+      ],
+      [
+        [
+          "发财",
+          "北风"
+        ],
+        1
+      ],
+      [
+        [
+          "9万",
+          "8万"
+        ],
+        1
+      ],
+      [
+        [
+          "西风",
+          "北风"
+        ],
+        1
+      ]
+    ],
+    "miss_top": [
+      [
+        "5筒",
+        62
+      ],
+      [
+        "8万",
+        60
+      ],
+      [
+        "2万",
+        54
+      ],
+      [
+        "7万",
+        33
+      ],
+      [
+        "2筒",
+        32
+      ],
+      [
+        "5条",
+        32
+      ],
+      [
+        "1筒",
+        30
+      ],
+      [
+        "白板",
+        28
+      ],
+      [
+        "4万",
+        25
+      ],
+      [
+        "7筒",
+        16
+      ]
+    ],
+    "timing": {
+      "n": 322,
+      "mean_ms": 310.3,
+      "median_ms": 304.2,
+      "p95_ms": 625.4,
+      "max_ms": 1395.0
+    }
+  },
+  "n_error_samples": 4,
+  "error_samples": [
+    {
+      "t": 70.843,
+      "gt_tile": "9万",
+      "gt_box": [
+        797,
+        348
+      ],
+      "dist": 0.6,
+      "gt_zone": "中间出牌区",
+      "gt_orient": "斜",
+      "gt_occluded": "无",
+      "row": {
+        "tile": "2万",
+        "conf": 0.717,
+        "det_tile": "8万",
+        "det_conf": 0.456,
+        "cls_tile": "2万",
+        "cls_conf": 0.717,
+        "class_top3": [
+          {
+            "tile": "2万",
+            "p": 0.717
+          },
+          {
+            "tile": "3筒",
+            "p": 0.041
+          },
+          {
+            "tile": "9条",
+            "p": 0.039
+          }
+        ],
+        "cls_source": "cls_vote",
+        "box": [
+          736.0,
+          300.2,
+          858.4,
+          394.7
+        ],
+        "zone": "对家",
+        "roi": "",
+        "tentative": false,
+        "confirmed": false,
+        "source": "",
+        "track_id": null,
+        "meld": false,
+        "claimed": false,
+        "predeal": false,
+        "quality": 1.0,
+        "sharpness": 135.6,
+        "det_id": 18
+      },
+      "frame_idx": 2123,
+      "rot_top1": [
+        {
+          "angle": 0,
+          "tile": "2万",
+          "conf": 0.717,
+          "top3": [
+            [
+              "2万",
+              0.717
+            ],
+            [
+              "3筒",
+              0.041
+            ],
+            [
+              "9条",
+              0.039
+            ]
+          ]
+        },
+        {
+          "angle": 90,
+          "tile": "3筒",
+          "conf": 0.434,
+          "top3": [
+            [
+              "3筒",
+              0.434
+            ],
+            [
+              "2万",
+              0.213
+            ],
+            [
+              "4万",
+              0.059
+            ]
+          ]
+        },
+        {
+          "angle": 180,
+          "tile": "2万",
+          "conf": 0.535,
+          "top3": [
+            [
+              "2万",
+              0.535
+            ],
+            [
+              "9万",
+              0.236
+            ],
+            [
+              "4万",
+              0.084
+            ]
+          ]
+        },
+        {
+          "angle": 270,
+          "tile": "2万",
+          "conf": 0.325,
+          "top3": [
+            [
+              "2万",
+              0.325
+            ],
+            [
+              "9万",
+              0.223
+            ],
+            [
+              "4万",
+              0.132
+            ]
+          ]
+        }
+      ],
+      "idx": 0,
+      "img_path": "crops/err_000.jpg"
+    },
+    {
+      "t": 71.643,
+      "gt_tile": "发财",
+      "gt_box": [
+        1014,
+        370
+      ],
+      "dist": 0.4,
+      "gt_zone": "中间出牌区",
+      "gt_orient": "横",
+      "gt_occluded": "部分",
+      "row": {
+        "tile": "北风",
+        "conf": 0.538,
+        "det_tile": "2条",
+        "det_conf": 0.665,
+        "cls_tile": "北风",
+        "cls_conf": 0.538,
+        "class_top3": [
+          {
+            "tile": "北风",
+            "p": 0.538
+          },
+          {
+            "tile": "发财",
+            "p": 0.183
+          },
+          {
+            "tile": "南风",
+            "p": 0.077
+          }
+        ],
+        "cls_source": "cls_vote",
+        "box": [
+          955.8,
+          337.2,
+          1071.6,
+          402.2
+        ],
+        "zone": "对家",
+        "roi": "True",
+        "tentative": false,
+        "confirmed": false,
+        "source": "",
+        "track_id": null,
+        "meld": false,
+        "claimed": false,
+        "predeal": false,
+        "quality": 1.0,
+        "sharpness": 784.0,
+        "det_id": 26
+      },
+      "frame_idx": 2147,
+      "rot_top1": [
+        {
+          "angle": 0,
+          "tile": "北风",
+          "conf": 0.538,
+          "top3": [
+            [
+              "北风",
+              0.538
+            ],
+            [
+              "发财",
+              0.183
+            ],
+            [
+              "南风",
+              0.077
+            ]
+          ]
+        },
+        {
+          "angle": 90,
+          "tile": "北风",
+          "conf": 0.428,
+          "top3": [
+            [
+              "北风",
+              0.428
+            ],
+            [
+              "发财",
+              0.203
+            ],
+            [
+              "2条",
+              0.089
+            ]
+          ]
+        },
+        {
+          "angle": 180,
+          "tile": "北风",
+          "conf": 0.419,
+          "top3": [
+            [
+              "北风",
+              0.419
+            ],
+            [
+              "发财",
+              0.183
+            ],
+            [
+              "2条",
+              0.135
+            ]
+          ]
+        },
+        {
+          "angle": 270,
+          "tile": "北风",
+          "conf": 0.827,
+          "top3": [
+            [
+              "北风",
+              0.827
+            ],
+            [
+              "发财",
+              0.117
+            ],
+            [
+              "南风",
+              0.024
+            ]
+          ]
+        }
+      ],
+      "idx": 1,
+      "img_path": "crops/err_001.jpg"
+    },
+    {
+      "t": 72.163,
+      "gt_tile": "9万",
+      "gt_box": [
+        773,
+        379
+      ],
+      "dist": 11.1,
+      "gt_zone": "中间出牌区",
+      "gt_orient": "斜",
+      "gt_occluded": "部分",
+      "row": {
+        "tile": "8万",
+        "conf": 0.487,
+        "det_tile": "8万",
+        "det_conf": 0.487,
+        "cls_tile": "9筒",
+        "cls_conf": 0.5,
+        "class_top3": [
+          {
+            "tile": "9筒",
+            "p": 0.5
+          },
+          {
+            "tile": "2万",
+            "p": 0.123
+          },
+          {
+            "tile": "3筒",
+            "p": 0.063
+          }
+        ],
+        "cls_source": "",
+        "box": [
+          734.3,
+          351.0,
+          828.0,
+          422.1
+        ],
+        "zone": "对家",
+        "roi": "True",
+        "tentative": false,
+        "confirmed": false,
+        "source": "",
+        "track_id": null,
+        "meld": false,
+        "claimed": false,
+        "predeal": false,
+        "quality": 1.0,
+        "sharpness": 688.2,
+        "det_id": 31
+      },
+      "frame_idx": 2163,
+      "rot_top1": [
+        {
+          "angle": 0,
+          "tile": "9筒",
+          "conf": 0.24,
+          "top3": [
+            [
+              "9筒",
+              0.24
+            ],
+            [
+              "2万",
+              0.231
+            ],
+            [
+              "5万",
+              0.078
+            ]
+          ]
+        },
+        {
+          "angle": 90,
+          "tile": "2万",
+          "conf": 0.317,
+          "top3": [
+            [
+              "2万",
+              0.317
+            ],
+            [
+              "8条",
+              0.105
+            ],
+            [
+              "白板",
+              0.092
+            ]
+          ]
+        },
+        {
+          "angle": 180,
+          "tile": "9筒",
+          "conf": 0.5,
+          "top3": [
+            [
+              "9筒",
+              0.5
+            ],
+            [
+              "2万",
+              0.123
+            ],
+            [
+              "3筒",
+              0.063
+            ]
+          ]
+        },
+        {
+          "angle": 270,
+          "tile": "9筒",
+          "conf": 0.418,
+          "top3": [
+            [
+              "9筒",
+              0.418
+            ],
+            [
+              "8万",
+              0.128
+            ],
+            [
+              "2万",
+              0.121
+            ]
+          ]
+        }
+      ],
+      "idx": 2,
+      "img_path": "crops/err_002.jpg"
+    },
+    {
+      "t": 74.96,
+      "gt_tile": "西风",
+      "gt_box": [
+        993,
+        454
+      ],
+      "dist": 0.4,
+      "gt_zone": "中间出牌区",
+      "gt_orient": "横",
+      "gt_occluded": "部分",
+      "row": {
+        "tile": "北风",
+        "conf": 0.997,
+        "det_tile": "北风",
+        "det_conf": 0.655,
+        "cls_tile": "北风",
+        "cls_conf": 0.997,
+        "class_top3": [
+          {
+            "tile": "北风",
+            "p": 0.997
+          },
+          {
+            "tile": "东风",
+            "p": 0.002
+          },
+          {
+            "tile": "西风",
+            "p": 0.001
+          }
+        ],
+        "cls_source": "cls_vote",
+        "box": [
+          934.8,
+          439.1,
+          1051.9,
+          468.9
+        ],
+        "zone": "对家",
+        "roi": "True",
+        "tentative": false,
+        "confirmed": false,
+        "source": "",
+        "track_id": null,
+        "meld": false,
+        "claimed": false,
+        "predeal": false,
+        "quality": 1.0,
+        "sharpness": 1169.7,
+        "det_id": 30
+      },
+      "frame_idx": 2247,
+      "rot_top1": [
+        {
+          "angle": 0,
+          "tile": "西风",
+          "conf": 0.993,
+          "top3": [
+            [
+              "西风",
+              0.993
+            ],
+            [
+              "3条",
+              0.002
+            ],
+            [
+              "北风",
+              0.001
+            ]
+          ]
+        },
+        {
+          "angle": 90,
+          "tile": "西风",
+          "conf": 0.907,
+          "top3": [
+            [
+              "西风",
+              0.907
+            ],
+            [
+              "北风",
+              0.079
+            ],
+            [
+              "东风",
+              0.01
+            ]
+          ]
+        },
+        {
+          "angle": 180,
+          "tile": "西风",
+          "conf": 0.985,
+          "top3": [
+            [
+              "西风",
+              0.985
+            ],
+            [
+              "北风",
+              0.011
+            ],
+            [
+              "东风",
+              0.002
+            ]
+          ]
+        },
+        {
+          "angle": 270,
+          "tile": "西风",
+          "conf": 0.929,
+          "top3": [
+            [
+              "西风",
+              0.929
+            ],
+            [
+              "北风",
+              0.04
+            ],
+            [
+              "东风",
+              0.009
+            ]
+          ]
+        }
+      ],
+      "idx": 3,
+      "img_path": "crops/err_003.jpg"
+    }
+  ],
+  "sheets": [
+    "outputs\\handoff_1226\\C_perception\\crops\\sheet_01.jpg"
+  ]
+}

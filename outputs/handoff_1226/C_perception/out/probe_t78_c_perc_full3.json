@@ -1,0 +1,8812 @@
+{
+  "tag": "c_perc_full3",
+  "ep": "auto",
+  "segment": [
+    0.0,
+    78.0
+  ],
+  "result_t": 77.907,
+  "n_results": 279,
+  "wall_s": 79.7,
+  "fps": 3.577,
+  "table_history_rows": 9,
+  "hud_visible_rows": 9,
+  "hidden_by_confirm_gate": 0,
+  "table_now_rows": 10,
+  "confirm_delay_s": {
+    "n": 16,
+    "mean": 0.0,
+    "p50": 0.0,
+    "max": 0.0
+  },
+  "table_to_hud_delay_s": {
+    "n": 16,
+    "mean": 4.707,
+    "p50": 0.547,
+    "p90": 1.0,
+    "max": 63.687
+  },
+  "never_shown_in_hud": 23,
+  "never_confirmed": 23,
+  "hist_peak": 9,
+  "hist_final": 9,
+  "hist_dropped_after_shown": 10,
+  "hist_dropped_ids": {
+    "49": 62.31,
+    "56": 65.02,
+    "23": 65.78,
+    "10": 68.58,
+    "64": 68.84,
+    "71": 69.16,
+    "65": 70.08,
+    "80": 76.2,
+    "36": 77.5,
+    "86": 77.91
+  },
+  "hist_count_series_tail": [
+    [
+      77.5,
+      8
+    ],
+    [
+      77.5,
+      8
+    ],
+    [
+      77.7,
+      9
+    ],
+    [
+      77.7,
+      9
+    ],
+    [
+      77.91,
+      9
+    ],
+    [
+      77.91,
+      9
+    ],
+    [
+      77.91,
+      9
+    ],
+    [
+      77.91,
+      9
+    ],
+    [
+      77.91,
+      9
+    ],
+    [
+      77.91,
+      9
+    ],
+    [
+      77.91,
+      9
+    ],
+    [
+      77.91,
+      9
+    ]
+  ],
+  "track_detail": {
+    "1": {
+      "first_table": 0.047,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "9筒"
+      ],
+      "hist_spans": []
+    },
+    "2": {
+      "first_table": 0.047,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "9筒"
+      ],
+      "hist_spans": []
+    },
+    "3": {
+      "first_table": 0.047,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1筒"
+      ],
+      "hist_spans": []
+    },
+    "5": {
+      "first_table": 2.25,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1筒"
+      ],
+      "hist_spans": []
+    },
+    "10": {
+      "first_table": 3.407,
+      "first_hist": 67.094,
+      "confirmed_at": 67.094,
+      "tiles": [
+        "1筒",
+        "1条"
+      ],
+      "hist_spans": [
+        [
+          67.09,
+          67.09
+        ]
+      ]
+    },
+    "16": {
+      "first_table": 14.157,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1筒",
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "21": {
+      "first_table": 37.829,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": []
+    },
+    "28": {
+      "first_table": 46.422,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "5筒"
+      ],
+      "hist_spans": []
+    },
+    "36": {
+      "first_table": 51.954,
+      "first_hist": 52.704,
+      "confirmed_at": 52.704,
+      "tiles": [
+        "西风"
+      ],
+      "hist_spans": [
+        [
+          52.7,
+          52.7
+        ]
+      ]
+    },
+    "39": {
+      "first_table": 51.954,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "6万"
+      ],
+      "hist_spans": []
+    },
+    "42": {
+      "first_table": 54.141,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "3筒"
+      ],
+      "hist_spans": []
+    },
+    "44": {
+      "first_table": 55.329,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1万"
+      ],
+      "hist_spans": []
+    },
+    "49": {
+      "first_table": 56.485,
+      "first_hist": 61.688,
+      "confirmed_at": 61.688,
+      "tiles": [
+        "西风"
+      ],
+      "hist_spans": [
+        [
+          61.69,
+          61.69
+        ],
+        [
+          62.73,
+          62.73
+        ],
+        [
+          63.77,
+          63.77
+        ],
+        [
+          67.09,
+          67.09
+        ],
+        [
+          73.64,
+          73.64
+        ]
+      ]
+    },
+    "53": {
+      "first_table": 59.266,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "5筒"
+      ],
+      "hist_spans": []
+    },
+    "55": {
+      "first_table": 59.266,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": []
+    },
+    "58": {
+      "first_table": 61.219,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "59": {
+      "first_table": 61.219,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": []
+    },
+    "56": {
+      "first_table": 61.688,
+      "first_hist": 61.688,
+      "confirmed_at": 61.688,
+      "tiles": [
+        "2万"
+      ],
+      "hist_spans": [
+        [
+          61.69,
+          61.69
+        ],
+        [
+          68.16,
+          68.16
+        ]
+      ]
+    },
+    "23": {
+      "first_table": 62.313,
+      "first_hist": 62.313,
+      "confirmed_at": 62.313,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": [
+        [
+          62.31,
+          62.31
+        ]
+      ]
+    },
+    "63": {
+      "first_table": 63.094,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "64": {
+      "first_table": 63.516,
+      "first_hist": 63.766,
+      "confirmed_at": 63.766,
+      "tiles": [
+        "北风",
+        "9万",
+        "北风"
+      ],
+      "hist_spans": [
+        [
+          63.77,
+          63.77
+        ],
+        [
+          73.64,
+          73.64
+        ]
+      ]
+    },
+    "65": {
+      "first_table": 63.766,
+      "first_hist": 63.766,
+      "confirmed_at": 63.766,
+      "tiles": [
+        "白板",
+        "北风"
+      ],
+      "hist_spans": [
+        [
+          63.77,
+          63.77
+        ],
+        [
+          71.25,
+          71.25
+        ],
+        [
+          73.34,
+          73.34
+        ]
+      ]
+    },
+    "70": {
+      "first_table": 67.438,
+      "first_hist": 67.797,
+      "confirmed_at": 67.797,
+      "tiles": [
+        "发财"
+      ],
+      "hist_spans": [
+        [
+          67.8,
+          67.8
+        ]
+      ]
+    },
+    "71": {
+      "first_table": 68.157,
+      "first_hist": 68.844,
+      "confirmed_at": 68.844,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": [
+        [
+          68.84,
+          68.84
+        ],
+        [
+          71.0,
+          71.0
+        ],
+        [
+          72.33,
+          72.33
+        ]
+      ]
+    },
+    "72": {
+      "first_table": 69.485,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "73": {
+      "first_table": 70.485,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "74": {
+      "first_table": 70.485,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": []
+    },
+    "75": {
+      "first_table": 71.25,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "76": {
+      "first_table": 71.86,
+      "first_hist": 72.735,
+      "confirmed_at": 72.735,
+      "tiles": [
+        "北风",
+        "红中"
+      ],
+      "hist_spans": [
+        [
+          72.73,
+          72.73
+        ]
+      ]
+    },
+    "78": {
+      "first_table": 72.329,
+      "first_hist": 72.735,
+      "confirmed_at": 72.735,
+      "tiles": [
+        "西风",
+        "白板"
+      ],
+      "hist_spans": [
+        [
+          72.73,
+          72.73
+        ]
+      ]
+    },
+    "80": {
+      "first_table": 73.141,
+      "first_hist": 73.344,
+      "confirmed_at": 73.344,
+      "tiles": [
+        "8条"
+      ],
+      "hist_spans": [
+        [
+          73.34,
+          73.34
+        ]
+      ]
+    },
+    "81": {
+      "first_table": 73.844,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": []
+    },
+    "82": {
+      "first_table": 73.844,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "1万"
+      ],
+      "hist_spans": []
+    },
+    "83": {
+      "first_table": 74.047,
+      "first_hist": 75.032,
+      "confirmed_at": 75.032,
+      "tiles": [
+        "北风"
+      ],
+      "hist_spans": [
+        [
+          75.03,
+          75.03
+        ]
+      ]
+    },
+    "86": {
+      "first_table": 75.032,
+      "first_hist": 75.938,
+      "confirmed_at": 75.938,
+      "tiles": [
+        "9万"
+      ],
+      "hist_spans": [
+        [
+          75.94,
+          75.94
+        ]
+      ]
+    },
+    "90": {
+      "first_table": 75.735,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "3筒"
+      ],
+      "hist_spans": []
+    },
+    "93": {
+      "first_table": 76.204,
+      "first_hist": 77.204,
+      "confirmed_at": 77.204,
+      "tiles": [
+        "西风"
+      ],
+      "hist_spans": [
+        [
+          77.2,
+          77.2
+        ]
+      ]
+    },
+    "94": {
+      "first_table": 77.5,
+      "first_hist": null,
+      "confirmed_at": null,
+      "tiles": [
+        "发财"
+      ],
+      "hist_spans": []
+    },
+    "95": {
+      "first_table": 77.704,
+      "first_hist": 77.704,
+      "confirmed_at": 77.704,
+      "tiles": [
+        "白板"
+      ],
+      "hist_spans": [
+        [
+          77.7,
+          77.7
+        ]
+      ]
+    }
+  },
+  "name_flips": 6,
+  "visible_tiles": [
+    "1条",
+    "西风",
+    "北风",
+    "发财",
+    "红中",
+    "白板",
+    "北风",
+    "西风",
+    "白板"
+  ],
+  "hidden_tiles": [],
+  "stage_attribution": {
+    "1_drop_stale_occluded": {
+      "calls_with_removal": 84,
+      "rows_removed": 267,
+      "unique_ids": 6,
+      "ids": [
+        10,
+        23,
+        28,
+        33,
+        56,
+        80
+      ]
+    },
+    "3_hand_band": {
+      "calls_with_removal": 5,
+      "rows_removed": 5,
+      "unique_ids": 1,
+      "ids": [
+        28
+      ]
+    },
+    "4_fp_filter": {
+      "calls_with_removal": 27,
+      "rows_removed": 30,
+      "unique_ids": 8,
+      "ids": [
+        10,
+        36,
+        56,
+        64,
+        80,
+        86,
+        90,
+        93
+      ]
+    },
+    "2_dead_ledger_view": {
+      "calls_with_removal": 39,
+      "rows_removed": 57,
+      "unique_ids": 9,
+      "ids": [
+        10,
+        23,
+        28,
+        33,
+        56,
+        64,
+        65,
+        90,
+        92
+      ]
+    }
+  },
+  "stage_events_tail": [
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5656.52,
+      "t": 74.45,
+      "n_in": 12,
+      "n_out": 8,
+      "removed": [
+        23,
+        28,
+        33,
+        56
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5657.11,
+      "t": 75.03,
+      "n_in": 12,
+      "n_out": 8,
+      "removed": [
+        23,
+        28,
+        33,
+        56
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5657.47,
+      "t": 75.38,
+      "n_in": 13,
+      "n_out": 9,
+      "removed": [
+        23,
+        28,
+        33,
+        56
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5657.8,
+      "t": 75.73,
+      "n_in": 13,
+      "n_out": 9,
+      "removed": [
+        23,
+        28,
+        33,
+        56
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5658.03,
+      "t": 75.94,
+      "n_in": 14,
+      "n_out": 10,
+      "removed": [
+        23,
+        28,
+        33,
+        56
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 5658.03,
+      "t": 75.94,
+      "n_in": 10,
+      "n_out": 9,
+      "removed": [
+        86
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5658.27,
+      "t": 76.2,
+      "n_in": 14,
+      "n_out": 10,
+      "removed": [
+        23,
+        28,
+        33,
+        56
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 5658.27,
+      "t": 76.2,
+      "n_in": 10,
+      "n_out": 9,
+      "removed": [
+        90
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5658.62,
+      "t": 76.55,
+      "n_in": 15,
+      "n_out": 10,
+      "removed": [
+        23,
+        28,
+        33,
+        56,
+        80
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 5658.62,
+      "t": 76.55,
+      "n_in": 10,
+      "n_out": 9,
+      "removed": [
+        92
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 5658.62,
+      "t": 76.55,
+      "n_in": 9,
+      "n_out": 8,
+      "removed": [
+        90
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5659.28,
+      "t": 77.2,
+      "n_in": 16,
+      "n_out": 11,
+      "removed": [
+        23,
+        28,
+        33,
+        56,
+        80
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 5659.28,
+      "t": 77.2,
+      "n_in": 11,
+      "n_out": 10,
+      "removed": [
+        92
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 5659.28,
+      "t": 77.2,
+      "n_in": 10,
+      "n_out": 8,
+      "removed": [
+        90,
+        93
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5659.58,
+      "t": 77.5,
+      "n_in": 16,
+      "n_out": 11,
+      "removed": [
+        23,
+        28,
+        33,
+        56,
+        80
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 5659.58,
+      "t": 77.5,
+      "n_in": 11,
+      "n_out": 10,
+      "removed": [
+        92
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 5659.58,
+      "t": 77.5,
+      "n_in": 10,
+      "n_out": 9,
+      "removed": [
+        90
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5659.8,
+      "t": 77.7,
+      "n_in": 16,
+      "n_out": 11,
+      "removed": [
+        23,
+        28,
+        33,
+        56,
+        80
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 5659.8,
+      "t": 77.7,
+      "n_in": 11,
+      "n_out": 10,
+      "removed": [
+        92
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 5659.8,
+      "t": 77.7,
+      "n_in": 10,
+      "n_out": 8,
+      "removed": [
+        36,
+        90
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5660.0,
+      "t": 77.91,
+      "n_in": 17,
+      "n_out": 12,
+      "removed": [
+        23,
+        28,
+        33,
+        56,
+        80
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 5660.0,
+      "t": 77.91,
+      "n_in": 12,
+      "n_out": 10,
+      "removed": [
+        90,
+        92
+      ]
+    },
+    {
+      "stage": "4_fp_filter",
+      "wall": 5660.0,
+      "t": 77.91,
+      "n_in": 10,
+      "n_out": 9,
+      "removed": [
+        36
+      ]
+    },
+    {
+      "stage": "1_drop_stale_occluded",
+      "wall": 5660.34,
+      "t": 78.0,
+      "n_in": 16,
+      "n_out": 11,
+      "removed": [
+        23,
+        28,
+        33,
+        56,
+        80
+      ]
+    },
+    {
+      "stage": "2_dead_ledger_view",
+      "wall": 5660.34,
+      "t": 78.0,
+      "n_in": 11,
+      "n_out": 9,
+      "removed": [
+        90,
+        92
+      ]
+    }
+  ],
+  "removal_verdict": {
+    "1_drop_stale_occluded": {
+      "real_same_name": 0,
+      "real_wrong_name": 0,
+      "false_positive": 231,
+      "unknown": 36
+    },
+    "3_hand_band": {
+      "real_same_name": 0,
+      "real_wrong_name": 0,
+      "false_positive": 1,
+      "unknown": 4
+    },
+    "4_fp_filter": {
+      "real_same_name": 4,
+      "real_wrong_name": 0,
+      "false_positive": 22,
+      "unknown": 4
+    },
+    "2_dead_ledger_view": {
+      "real_same_name": 0,
+      "real_wrong_name": 1,
+      "false_positive": 35,
+      "unknown": 21
+    }
+  },
+  "removal_samples": [
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 42.59,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 42.59,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 43.53,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 43.53,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 43.83,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 43.83,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 44.25,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 44.25,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 44.56,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 44.56,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 44.88,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 44.88,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 45.23,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 45.23,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 46.06,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 46.06,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 46.42,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 46.42,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 46.91,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 46.91,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1117.3,
+        404.7,
+        1207.7,
+        444.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.442,
+      "stage": "1_drop_stale_occluded",
+      "t": 47.33,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 47.33,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        459.4,
+        627.6,
+        602.1,
+        768.2
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.454,
+      "det_tile": "2筒",
+      "class_top3": [
+        {
+          "tile": "5筒",
+          "p": 0.768
+        },
+        {
+          "tile": "2筒",
+          "p": 0.109
+        },
+        {
+          "tile": "3筒",
+          "p": 0.044
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "3_hand_band",
+      "t": 47.33,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 47.91,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.33,
+      "det_tile": "2筒",
+      "class_top3": [
+        {
+          "tile": "5筒",
+          "p": 0.782
+        },
+        {
+          "tile": "3筒",
+          "p": 0.058
+        },
+        {
+          "tile": "2筒",
+          "p": 0.046
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "3_hand_band",
+      "t": 47.91,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "4_fp_filter",
+      "t": 47.91,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 48.31,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "det_tile": "2筒",
+      "class_top3": [
+        {
+          "tile": "5筒",
+          "p": 0.776
+        },
+        {
+          "tile": "2筒",
+          "p": 0.113
+        },
+        {
+          "tile": "3筒",
+          "p": 0.03
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "3_hand_band",
+      "t": 48.31,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "det_tile": "红中",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.375
+        },
+        {
+          "tile": "白板",
+          "p": 0.312
+        },
+        {
+          "tile": "2万",
+          "p": 0.063
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 48.31,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        947.9,
+        216.7,
+        1067.3,
+        337.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "1_drop_stale_occluded",
+      "t": 48.78,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "det_tile": "2筒",
+      "class_top3": [
+        {
+          "tile": "5筒",
+          "p": 0.776
+        },
+        {
+          "tile": "2筒",
+          "p": 0.113
+        },
+        {
+          "tile": "3筒",
+          "p": 0.03
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "3_hand_band",
+      "t": 48.78,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "det_tile": "红中",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.375
+        },
+        {
+          "tile": "白板",
+          "p": 0.312
+        },
+        {
+          "tile": "2万",
+          "p": 0.063
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 48.78,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 49.19,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "det_tile": "2筒",
+      "class_top3": [
+        {
+          "tile": "5筒",
+          "p": 0.776
+        },
+        {
+          "tile": "2筒",
+          "p": 0.113
+        },
+        {
+          "tile": "3筒",
+          "p": 0.03
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "3_hand_band",
+      "t": 49.19,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "det_tile": "红中",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.375
+        },
+        {
+          "tile": "白板",
+          "p": 0.312
+        },
+        {
+          "tile": "2万",
+          "p": 0.063
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 49.19,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "det_tile": "红中",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.375
+        },
+        {
+          "tile": "白板",
+          "p": 0.312
+        },
+        {
+          "tile": "2万",
+          "p": 0.063
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "2_dead_ledger_view",
+      "t": 49.55,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 49.55,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "det_tile": "2筒",
+      "class_top3": [
+        {
+          "tile": "5筒",
+          "p": 0.776
+        },
+        {
+          "tile": "2筒",
+          "p": 0.113
+        },
+        {
+          "tile": "3筒",
+          "p": 0.03
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "2_dead_ledger_view",
+      "t": 49.55,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "2_dead_ledger_view",
+      "t": 49.86,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 49.86,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "2_dead_ledger_view",
+      "t": 49.86,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "2_dead_ledger_view",
+      "t": 50.25,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 50.25,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "2_dead_ledger_view",
+      "t": 50.25,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "2_dead_ledger_view",
+      "t": 50.8,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 50.8,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "2_dead_ledger_view",
+      "t": 50.8,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "2_dead_ledger_view",
+      "t": 51.14,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 51.14,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "2_dead_ledger_view",
+      "t": 51.14,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 51.55,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 51.55,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 51.55,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 51.55,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 51.95,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 51.95,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 51.95,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 51.95,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 52.47,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 52.47,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "2_dead_ledger_view",
+      "t": 52.47,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 52.47,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.06,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.06,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.06,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 53.06,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.42,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.42,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.42,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 53.42,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.73,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.73,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 53.73,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 53.73,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 54.14,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 54.14,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 54.14,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 54.14,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 54.5,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 54.5,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 54.5,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 54.5,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 55.33,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 55.33,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 55.33,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "2_dead_ledger_view",
+      "t": 55.33,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 55.64,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 55.64,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 55.64,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 55.64,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.11,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.11,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.11,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.11,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.48,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.48,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.48,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.48,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.81,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.81,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.81,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 56.81,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 57.44,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 57.44,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 57.44,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 57.44,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 57.89,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 57.89,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 57.89,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 57.89,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.16,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.16,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.16,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.16,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.59,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.59,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.59,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.59,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.8,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        865.2,
+        187.1,
+        1005.6,
+        311.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.117,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.8,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.8,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 58.8,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 59.27,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 59.27,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 59.27,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        962.8,
+        204.2,
+        1055.2,
+        272.9
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.158,
+      "stage": "2_dead_ledger_view",
+      "t": 59.27,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "unknown"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 59.72,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 59.72,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 59.72,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        958.4,
+        204.0,
+        1055.0,
+        275.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.191,
+      "stage": "2_dead_ledger_view",
+      "t": 59.72,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 60.5,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 60.5,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 60.5,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        959.2,
+        203.2,
+        1055.5,
+        274.2
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.28,
+      "stage": "2_dead_ledger_view",
+      "t": 60.5,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 60.91,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 60.91,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 60.91,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        959.7,
+        203.5,
+        1055.3,
+        274.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.188,
+      "stage": "2_dead_ledger_view",
+      "t": 60.91,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 61.22,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 61.22,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 61.22,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        959.7,
+        203.5,
+        1055.3,
+        274.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.188,
+      "stage": "2_dead_ledger_view",
+      "t": 61.22,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "?",
+      "box": [
+        1292.9,
+        236.4,
+        1378.0,
+        339.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.489,
+      "stage": "2_dead_ledger_view",
+      "t": 61.22,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 61.69,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 61.69,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 61.69,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        959.7,
+        203.5,
+        1055.3,
+        274.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.188,
+      "stage": "2_dead_ledger_view",
+      "t": 61.69,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "?",
+      "box": [
+        1407.6,
+        341.5,
+        1511.5,
+        464.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.26,
+      "stage": "2_dead_ledger_view",
+      "t": 61.69,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 62.03,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 62.03,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 62.03,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "?",
+      "box": [
+        960.7,
+        204.6,
+        1054.0,
+        274.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.234,
+      "stage": "2_dead_ledger_view",
+      "t": 62.03,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 62.73,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 62.73,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 62.73,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.09,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.09,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.09,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.52,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.52,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.52,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.77,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.77,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 63.77,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 64.33,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 64.33,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 64.33,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.02,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.02,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.02,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.53,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.53,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.53,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1343.0,
+        378.1,
+        1433.9,
+        435.7
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.828,
+      "det_tile": "2条",
+      "class_top3": [
+        {
+          "tile": "2万",
+          "p": 0.559
+        },
+        {
+          "tile": "白板",
+          "p": 0.208
+        },
+        {
+          "tile": "西风",
+          "p": 0.07
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 65.53,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.78,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.78,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 65.78,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1343.0,
+        378.1,
+        1433.9,
+        435.7
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.193,
+      "det_tile": "9筒",
+      "class_top3": [
+        {
+          "tile": "白板",
+          "p": 0.351
+        },
+        {
+          "tile": "发财",
+          "p": 0.212
+        },
+        {
+          "tile": "8条",
+          "p": 0.204
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 65.78,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.19,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.19,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.19,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "det_tile": "9筒",
+      "class_top3": [
+        {
+          "tile": "白板",
+          "p": 0.862
+        },
+        {
+          "tile": "8条",
+          "p": 0.094
+        },
+        {
+          "tile": "1筒",
+          "p": 0.013
+        }
+      ],
+      "source": "refresh",
+      "zone": "",
+      "stage": "2_dead_ledger_view",
+      "t": 66.19,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1343.0,
+        378.1,
+        1433.9,
+        435.7
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.193,
+      "det_tile": "9筒",
+      "class_top3": [
+        {
+          "tile": "白板",
+          "p": 0.351
+        },
+        {
+          "tile": "发财",
+          "p": 0.212
+        },
+        {
+          "tile": "8条",
+          "p": 0.204
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 66.19,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.44,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.44,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.44,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "2_dead_ledger_view",
+      "t": 66.44,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1343.0,
+        378.1,
+        1433.9,
+        435.7
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.193,
+      "det_tile": "9筒",
+      "class_top3": [
+        {
+          "tile": "白板",
+          "p": 0.351
+        },
+        {
+          "tile": "发财",
+          "p": 0.212
+        },
+        {
+          "tile": "8条",
+          "p": 0.204
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 66.44,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1138.3,
+        361.6,
+        1221.2,
+        442.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.154,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.81,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.81,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 66.81,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "2_dead_ledger_view",
+      "t": 66.81,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1343.0,
+        378.1,
+        1433.9,
+        435.7
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.193,
+      "det_tile": "9筒",
+      "class_top3": [
+        {
+          "tile": "白板",
+          "p": 0.351
+        },
+        {
+          "tile": "发财",
+          "p": 0.212
+        },
+        {
+          "tile": "8条",
+          "p": 0.204
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 66.81,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 67.44,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 67.44,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "2_dead_ledger_view",
+      "t": 67.44,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1343.0,
+        378.1,
+        1433.9,
+        435.7
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.193,
+      "stage": "4_fp_filter",
+      "t": 67.44,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 67.8,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 67.8,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "2_dead_ledger_view",
+      "t": 67.8,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1343.0,
+        378.1,
+        1433.9,
+        435.7
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.193,
+      "stage": "4_fp_filter",
+      "t": 67.8,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.16,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.16,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.16,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1343.0,
+        378.1,
+        1433.9,
+        435.7
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.193,
+      "stage": "4_fp_filter",
+      "t": 68.16,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.58,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.58,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.58,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.84,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.84,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 68.84,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1093.5,
+        298.2,
+        1189.7,
+        425.9
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.466,
+      "det_tile": "3条",
+      "class_top3": [
+        {
+          "tile": "发财",
+          "p": 0.997
+        },
+        {
+          "tile": "北风",
+          "p": 0.0
+        },
+        {
+          "tile": "3条",
+          "p": 0.0
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "2_dead_ledger_view",
+      "t": 68.84,
+      "pred_tile": "1筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.16,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.16,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.16,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 10,
+      "tile": "1筒",
+      "box": [
+        1093.5,
+        298.2,
+        1189.7,
+        425.9
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.466,
+      "stage": "2_dead_ledger_view",
+      "t": 69.16,
+      "pred_tile": "1筒",
+      "gt_tile": "1条",
+      "verdict": "real_wrong_name"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.48,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.48,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.48,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.69,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.69,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 69.69,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 70.48,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 70.48,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 70.48,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 65,
+      "tile": "白板",
+      "box": [
+        792.1,
+        365.7,
+        884.4,
+        416.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.483,
+      "det_tile": "西风",
+      "class_top3": [
+        {
+          "tile": "发财",
+          "p": 0.353
+        },
+        {
+          "tile": "北风",
+          "p": 0.342
+        },
+        {
+          "tile": "2条",
+          "p": 0.055
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "2_dead_ledger_view",
+      "t": 70.48,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 70.8,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 70.8,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 70.8,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 65,
+      "tile": "白板",
+      "box": [
+        792.1,
+        365.7,
+        884.4,
+        416.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.483,
+      "stage": "2_dead_ledger_view",
+      "t": 70.8,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.0,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.0,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.0,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "北风",
+      "box": [
+        899.0,
+        333.6,
+        1016.1,
+        394.9
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.429,
+      "det_tile": "4条",
+      "class_top3": [
+        {
+          "tile": "北风",
+          "p": 0.95
+        },
+        {
+          "tile": "东风",
+          "p": 0.016
+        },
+        {
+          "tile": "西风",
+          "p": 0.015
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "2_dead_ledger_view",
+      "t": 71.0,
+      "pred_tile": "北风",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 65,
+      "tile": "白板",
+      "box": [
+        792.1,
+        365.7,
+        884.4,
+        416.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.483,
+      "stage": "2_dead_ledger_view",
+      "t": 71.0,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.25,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.25,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.25,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 65,
+      "tile": "白板",
+      "box": [
+        792.1,
+        365.7,
+        884.4,
+        416.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.483,
+      "stage": "2_dead_ledger_view",
+      "t": 71.25,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.5,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.5,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.5,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "det_tile": "3筒",
+      "class_top3": [
+        {
+          "tile": "发财",
+          "p": 0.894
+        },
+        {
+          "tile": "白板",
+          "p": 0.045
+        },
+        {
+          "tile": "8条",
+          "p": 0.022
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "1_drop_stale_occluded",
+      "t": 71.5,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "9万",
+      "box": [
+        735.0,
+        350.9,
+        830.5,
+        425.0
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.548,
+      "det_tile": "9万",
+      "class_top3": [
+        {
+          "tile": "9万",
+          "p": 0.988
+        },
+        {
+          "tile": "8万",
+          "p": 0.005
+        },
+        {
+          "tile": "5万",
+          "p": 0.004
+        }
+      ],
+      "source": "strong_refresh",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 71.5,
+      "pred_tile": "9万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.86,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.86,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.86,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 71.86,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "9万",
+      "box": [
+        735.9,
+        351.0,
+        832.9,
+        426.6
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.553,
+      "det_tile": "8万",
+      "class_top3": [
+        {
+          "tile": "2万",
+          "p": 0.444
+        },
+        {
+          "tile": "8条",
+          "p": 0.076
+        },
+        {
+          "tile": "白板",
+          "p": 0.067
+        }
+      ],
+      "source": "strong_refresh",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 71.86,
+      "pred_tile": "9万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.11,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.11,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.11,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.11,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "9万",
+      "box": [
+        734.7,
+        350.4,
+        829.4,
+        425.6
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.66,
+      "det_tile": "7万",
+      "class_top3": [
+        {
+          "tile": "2万",
+          "p": 0.45
+        },
+        {
+          "tile": "1筒",
+          "p": 0.104
+        },
+        {
+          "tile": "7条",
+          "p": 0.085
+        }
+      ],
+      "source": "strong_refresh",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 72.11,
+      "pred_tile": "9万",
+      "gt_tile": "9万",
+      "verdict": "real_same_name"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.73,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.73,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.73,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.73,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "9万",
+      "box": [
+        734.7,
+        350.4,
+        829.4,
+        425.6
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.779,
+      "det_tile": "8万",
+      "class_top3": [
+        {
+          "tile": "2万",
+          "p": 0.665
+        },
+        {
+          "tile": "1筒",
+          "p": 0.111
+        },
+        {
+          "tile": "7条",
+          "p": 0.031
+        }
+      ],
+      "source": "strong_refresh",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 72.73,
+      "pred_tile": "9万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.94,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.94,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.94,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 72.94,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "9万",
+      "box": [
+        730.2,
+        348.2,
+        825.0,
+        412.4
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.779,
+      "det_tile": "8万",
+      "class_top3": [
+        {
+          "tile": "2万",
+          "p": 0.665
+        },
+        {
+          "tile": "1筒",
+          "p": 0.111
+        },
+        {
+          "tile": "7条",
+          "p": 0.031
+        }
+      ],
+      "source": "strong_refresh",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 72.94,
+      "pred_tile": "9万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.14,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.14,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.14,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.14,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "9万",
+      "box": [
+        730.3,
+        348.1,
+        825.0,
+        412.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.29,
+      "det_tile": "3筒",
+      "class_top3": [
+        {
+          "tile": "2万",
+          "p": 0.408
+        },
+        {
+          "tile": "发财",
+          "p": 0.166
+        },
+        {
+          "tile": "7条",
+          "p": 0.057
+        }
+      ],
+      "source": "strong_refresh",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 73.14,
+      "pred_tile": "9万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.34,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.34,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.34,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.34,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "9万",
+      "box": [
+        729.8,
+        348.1,
+        825.4,
+        412.8
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.305,
+      "det_tile": "3筒",
+      "class_top3": [
+        {
+          "tile": "2万",
+          "p": 0.408
+        },
+        {
+          "tile": "发财",
+          "p": 0.166
+        },
+        {
+          "tile": "7条",
+          "p": 0.057
+        }
+      ],
+      "source": "strong_refresh",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 73.34,
+      "pred_tile": "9万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 80,
+      "tile": "8条",
+      "box": [
+        1798.4,
+        158.8,
+        1919.1,
+        239.9
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.191,
+      "stage": "4_fp_filter",
+      "t": 73.34,
+      "pred_tile": "8条",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.64,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.64,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.64,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.64,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 64,
+      "tile": "9万",
+      "box": [
+        734.9,
+        352.1,
+        828.0,
+        421.8
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.328,
+      "det_tile": "3筒",
+      "class_top3": [
+        {
+          "tile": "2万",
+          "p": 0.396
+        },
+        {
+          "tile": "发财",
+          "p": 0.142
+        },
+        {
+          "tile": "1筒",
+          "p": 0.057
+        }
+      ],
+      "source": "strong_refresh",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 73.64,
+      "pred_tile": "9万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.84,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.84,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.84,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 73.84,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 74.05,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 74.05,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 74.05,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 74.05,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 74.45,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 74.45,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 74.45,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 74.45,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.03,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.03,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.03,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.03,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.38,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.38,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.38,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.38,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.73,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.73,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.73,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.73,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.94,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.94,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.94,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 75.94,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 86,
+      "tile": "9万",
+      "box": [
+        831.0,
+        345.0,
+        942.1,
+        428.8
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.665,
+      "det_tile": "9万",
+      "class_top3": [
+        {
+          "tile": "9万",
+          "p": 0.981
+        },
+        {
+          "tile": "5万",
+          "p": 0.007
+        },
+        {
+          "tile": "8万",
+          "p": 0.003
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 75.94,
+      "pred_tile": "9万",
+      "gt_tile": "9万",
+      "verdict": "real_same_name"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 76.2,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 76.2,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 76.2,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 76.2,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 90,
+      "tile": "3筒",
+      "box": [
+        1778.2,
+        251.1,
+        1908.8,
+        343.1
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.39,
+      "det_tile": "3筒",
+      "class_top3": [
+        {
+          "tile": "3筒",
+          "p": 0.329
+        },
+        {
+          "tile": "2万",
+          "p": 0.119
+        },
+        {
+          "tile": "2条",
+          "p": 0.085
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 76.2,
+      "pred_tile": "3筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 76.55,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 76.55,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 76.55,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 76.55,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 80,
+      "tile": "8条",
+      "box": [
+        1846.4,
+        70.7,
+        1919.4,
+        151.0
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.105,
+      "det_tile": "8筒",
+      "class_top3": [
+        {
+          "tile": "发财",
+          "p": 0.832
+        },
+        {
+          "tile": "8筒",
+          "p": 0.082
+        },
+        {
+          "tile": "白板",
+          "p": 0.025
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "1_drop_stale_occluded",
+      "t": 76.55,
+      "pred_tile": "8条",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 92,
+      "tile": "?",
+      "box": [
+        1642.7,
+        284.9,
+        1729.3,
+        401.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.184,
+      "stage": "2_dead_ledger_view",
+      "t": 76.55,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 90,
+      "tile": "3筒",
+      "box": [
+        1815.0,
+        263.8,
+        1920.0,
+        389.9
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.181,
+      "det_tile": "3筒",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.509
+        },
+        {
+          "tile": "白板",
+          "p": 0.238
+        },
+        {
+          "tile": "3筒",
+          "p": 0.042
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 76.55,
+      "pred_tile": "3筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.2,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.2,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.2,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.2,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 80,
+      "tile": "8条",
+      "box": [
+        1846.4,
+        70.7,
+        1919.4,
+        151.0
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.105,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.2,
+      "pred_tile": "8条",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 92,
+      "tile": "?",
+      "box": [
+        1642.7,
+        284.9,
+        1729.3,
+        401.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.184,
+      "stage": "2_dead_ledger_view",
+      "t": 77.2,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 90,
+      "tile": "3筒",
+      "box": [
+        1815.0,
+        263.8,
+        1920.0,
+        389.9
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "det_tile": "5条",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.289
+        },
+        {
+          "tile": "2条",
+          "p": 0.26
+        },
+        {
+          "tile": "白板",
+          "p": 0.132
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 77.2,
+      "pred_tile": "3筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 93,
+      "tile": "西风",
+      "box": [
+        1134.3,
+        368.4,
+        1219.5,
+        440.3
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.788,
+      "det_tile": "西风",
+      "class_top3": [
+        {
+          "tile": "西风",
+          "p": 0.998
+        },
+        {
+          "tile": "北风",
+          "p": 0.001
+        },
+        {
+          "tile": "3万",
+          "p": 0.0
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 77.2,
+      "pred_tile": "西风",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.5,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.5,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.5,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.5,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 80,
+      "tile": "8条",
+      "box": [
+        1846.4,
+        70.7,
+        1919.4,
+        151.0
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.105,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.5,
+      "pred_tile": "8条",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 92,
+      "tile": "?",
+      "box": [
+        1642.7,
+        284.9,
+        1729.3,
+        401.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.184,
+      "stage": "2_dead_ledger_view",
+      "t": 77.5,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 90,
+      "tile": "3筒",
+      "box": [
+        1815.0,
+        263.8,
+        1920.0,
+        389.9
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "det_tile": "5条",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.289
+        },
+        {
+          "tile": "2条",
+          "p": 0.26
+        },
+        {
+          "tile": "白板",
+          "p": 0.132
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 77.5,
+      "pred_tile": "3筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.7,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.7,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.7,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.7,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 80,
+      "tile": "8条",
+      "box": [
+        1846.4,
+        70.7,
+        1919.4,
+        151.0
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.105,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.7,
+      "pred_tile": "8条",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 92,
+      "tile": "?",
+      "box": [
+        1642.7,
+        284.9,
+        1729.3,
+        401.5
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.184,
+      "stage": "2_dead_ledger_view",
+      "t": 77.7,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 36,
+      "tile": "西风",
+      "box": [
+        935.1,
+        440.0,
+        1052.3,
+        469.7
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.689,
+      "det_tile": "北风",
+      "class_top3": [
+        {
+          "tile": "西风",
+          "p": 0.99
+        },
+        {
+          "tile": "3条",
+          "p": 0.003
+        },
+        {
+          "tile": "北风",
+          "p": 0.002
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 77.7,
+      "pred_tile": "西风",
+      "gt_tile": "西风",
+      "verdict": "real_same_name"
+    },
+    {
+      "track_id": 90,
+      "tile": "3筒",
+      "box": [
+        1815.0,
+        263.8,
+        1920.0,
+        389.9
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "det_tile": "5条",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.289
+        },
+        {
+          "tile": "2条",
+          "p": 0.26
+        },
+        {
+          "tile": "白板",
+          "p": 0.132
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 77.7,
+      "pred_tile": "3筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.91,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.91,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.91,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.91,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 80,
+      "tile": "8条",
+      "box": [
+        1846.4,
+        70.7,
+        1919.4,
+        151.0
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.105,
+      "stage": "1_drop_stale_occluded",
+      "t": 77.91,
+      "pred_tile": "8条",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 90,
+      "tile": "3筒",
+      "box": [
+        1815.0,
+        263.8,
+        1920.0,
+        389.9
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "det_tile": "5条",
+      "class_top3": [
+        {
+          "tile": "8条",
+          "p": 0.289
+        },
+        {
+          "tile": "2条",
+          "p": 0.26
+        },
+        {
+          "tile": "白板",
+          "p": 0.132
+        }
+      ],
+      "source": "",
+      "zone": "",
+      "stage": "2_dead_ledger_view",
+      "t": 77.91,
+      "pred_tile": "3筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 92,
+      "tile": "?",
+      "box": [
+        1642.7,
+        284.9,
+        1729.3,
+        401.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.184,
+      "stage": "2_dead_ledger_view",
+      "t": 77.91,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 36,
+      "tile": "西风",
+      "box": [
+        935.1,
+        440.0,
+        1052.3,
+        469.7
+      ],
+      "occluded": false,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.689,
+      "det_tile": "北风",
+      "class_top3": [
+        {
+          "tile": "西风",
+          "p": 0.99
+        },
+        {
+          "tile": "3条",
+          "p": 0.003
+        },
+        {
+          "tile": "北风",
+          "p": 0.002
+        }
+      ],
+      "source": "auto",
+      "zone": "",
+      "stage": "4_fp_filter",
+      "t": 77.91,
+      "pred_tile": "西风",
+      "gt_tile": "西风",
+      "verdict": "real_same_name"
+    },
+    {
+      "track_id": 23,
+      "tile": "白板",
+      "box": [
+        982.3,
+        201.5,
+        1058.8,
+        272.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.108,
+      "stage": "1_drop_stale_occluded",
+      "t": 78.0,
+      "pred_tile": "白板",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 28,
+      "tile": "5筒",
+      "box": [
+        455.5,
+        626.8,
+        603.7,
+        780.4
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.482,
+      "stage": "1_drop_stale_occluded",
+      "t": 78.0,
+      "pred_tile": "5筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 33,
+      "tile": "?",
+      "box": [
+        1815.2,
+        495.5,
+        1919.3,
+        619.3
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.153,
+      "stage": "1_drop_stale_occluded",
+      "t": 78.0,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 56,
+      "tile": "2万",
+      "box": [
+        1310.6,
+        318.3,
+        1411.7,
+        432.8
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.16,
+      "stage": "1_drop_stale_occluded",
+      "t": 78.0,
+      "pred_tile": "2万",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 80,
+      "tile": "8条",
+      "box": [
+        1846.4,
+        70.7,
+        1919.4,
+        151.0
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.105,
+      "stage": "1_drop_stale_occluded",
+      "t": 78.0,
+      "pred_tile": "8条",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 90,
+      "tile": "3筒",
+      "box": [
+        1815.0,
+        263.8,
+        1920.0,
+        389.9
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.177,
+      "stage": "2_dead_ledger_view",
+      "t": 78.0,
+      "pred_tile": "3筒",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    },
+    {
+      "track_id": 92,
+      "tile": "?",
+      "box": [
+        1642.7,
+        284.9,
+        1729.3,
+        401.5
+      ],
+      "occluded": true,
+      "tentative": false,
+      "confirmed": true,
+      "misses": null,
+      "det_conf": 0.184,
+      "stage": "2_dead_ledger_view",
+      "t": 78.0,
+      "pred_tile": "?",
+      "gt_tile": null,
+      "verdict": "false_positive"
+    }
+  ]
+}

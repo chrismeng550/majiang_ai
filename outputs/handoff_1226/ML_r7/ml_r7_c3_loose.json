@@ -1,0 +1,2118 @@
+{
+ "tag": "c3_loose",
+ "enabled": true,
+ "cfg": {
+  "cover_tiles": 0.45,
+  "cover_current_tiles": 0.65,
+  "release_tiles": 0.65,
+  "min_margin": 0.05
+ },
+ "caches": {
+  "dense": {
+   "cache": "cache_dyn_40_100_s3_v5.pkl",
+   "seg": [
+    40,
+    100
+   ],
+   "enabled": true,
+   "cfg": {
+    "cover_tiles": 0.45,
+    "cover_current_tiles": 0.65,
+    "release_tiles": 0.65,
+    "min_margin": 0.05
+   },
+   "metrics": {
+    "P": 0.8733,
+    "R": 0.8012,
+    "Top1": 0.9632,
+    "churn": [
+     75,
+     31,
+     22
+    ],
+    "correct": 262,
+    "pred_rows": 300,
+    "gt_rows": 327
+   },
+   "stale": {
+    "n_cases": 3,
+    "kinds": {
+     "spawned_new_track": 1,
+     "taken_by_other_track": 2
+    },
+    "cases": [
+     {
+      "t": 74.326,
+      "gt": "红中",
+      "pred": "北风",
+      "track_id": 1,
+      "kind": "spawned_new_track",
+      "misses": 2,
+      "state": "active",
+      "hits": 77,
+      "settled": true,
+      "row_vs_settled_tiles": 0.753,
+      "unseen_s": 0.6,
+      "gt_det": {
+       "tile": "红中",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": null,
+      "new_tids": [
+       77
+      ]
+     },
+     {
+      "t": 86.08,
+      "gt": "9万",
+      "pred": "发财",
+      "track_id": 51,
+      "kind": "taken_by_other_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 51,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "9万",
+       "cls_tile": "9万",
+       "cls_conf": 0.994
+      },
+      "det_owner": 2,
+      "new_tids": [
+       111,
+       112,
+       113
+      ]
+     },
+     {
+      "t": 86.08,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 20,
+      "kind": "taken_by_other_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 106,
+      "settled": true,
+      "row_vs_settled_tiles": 0.175,
+      "unseen_s": 0.3,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": 27,
+      "new_tids": [
+       111,
+       112,
+       113
+      ]
+     }
+    ]
+   },
+   "dupbox": {
+    "n_cases": 6,
+    "kinds": {
+     "有重复/碎片框": 6
+    }
+   },
+   "extra": {
+    "revive_within_3s": 40,
+    "revive_gaps_sample": [
+     0.6,
+     0.9,
+     0.9,
+     0.6,
+     1.8,
+     0.6,
+     0.6,
+     0.6,
+     1.8,
+     0.9,
+     0.9,
+     0.6,
+     0.6,
+     0.9,
+     3.0,
+     2.7,
+     3.0,
+     0.6,
+     0.9,
+     0.6
+    ],
+    "median_frame_step_s": 0.3,
+    "tile_width": 113.2
+   },
+   "hook_stats": {
+    "suppress_events": 78,
+    "release_events": 22,
+    "unique_suppressed_tracks": 69,
+    "suppressed_gt_tiles": 38,
+    "suppressed_gt_unique": 35,
+    "adjacent_gt_misbound": 11,
+    "release_reasons": {
+     "STRONG_MOVED_AWAY_WITH_WEAK_OBS": 20,
+     "STRONG_GONE": 2
+    },
+    "suppress_reasons": {
+     "SUPPRESS_COVERED_WEAK": 78
+    },
+    "suppressed_samples": [
+     {
+      "t": 55.9,
+      "weak_tid": 1,
+      "strong_tid": 2,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.33,
+      "weak_box": [
+       790.6,
+       359.4,
+       942.9,
+       477.8
+      ],
+      "strong_box": [
+       849.8,
+       432.2,
+       920.3,
+       470.2
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 57.1,
+      "weak_tid": 2,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.376,
+      "weak_box": [
+       917.3,
+       375.4,
+       1007.5,
+       419.3
+      ],
+      "strong_box": [
+       916.0,
+       407.6,
+       1039.9,
+       466.4
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 57.7,
+      "weak_tid": 35,
+      "strong_tid": 21,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.191,
+      "weak_box": [
+       962.1,
+       216.3,
+       1057.5,
+       272.4
+      ],
+      "strong_box": [
+       993.6,
+       216.0,
+       1052.5,
+       238.5
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 58.3,
+      "weak_tid": 21,
+      "strong_tid": 35,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.189,
+      "weak_box": [
+       993.6,
+       216.0,
+       1052.5,
+       238.5
+      ],
+      "strong_box": [
+       963.4,
+       216.5,
+       1057.0,
+       272.3
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 59.8,
+      "weak_tid": 1,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.322,
+      "weak_box": [
+       795.7,
+       365.3,
+       930.9,
+       479.4
+      ],
+      "strong_box": [
+       851.1,
+       432.5,
+       918.3,
+       471.1
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 64.3,
+      "weak_tid": 2,
+      "strong_tid": 39,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.34,
+      "weak_box": [
+       853.3,
+       388.1,
+       938.6,
+       472.1
+      ],
+      "strong_box": [
+       862.3,
+       356.8,
+       978.7,
+       444.2
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 64.9,
+      "weak_tid": 27,
+      "strong_tid": 39,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.425,
+      "weak_box": [
+       932.3,
+       341.9,
+       999.2,
+       381.0
+      ],
+      "strong_box": [
+       872.1,
+       353.4,
+       975.6,
+       416.9
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 67.3,
+      "weak_tid": 50,
+      "strong_tid": 27,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.362,
+      "weak_box": [
+       871.5,
+       310.9,
+       991.4,
+       367.0
+      ],
+      "strong_box": [
+       932.3,
+       341.9,
+       999.2,
+       381.0
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 69.1,
+      "weak_tid": 54,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.404,
+      "weak_box": [
+       934.7,
+       368.9,
+       1004.9,
+       418.1
+      ],
+      "strong_box": [
+       906.7,
+       409.2,
+       1036.5,
+       469.1
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 69.7,
+      "weak_tid": 39,
+      "strong_tid": 27,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.285,
+      "weak_box": [
+       838.8,
+       367.6,
+       955.7,
+       424.3
+      ],
+      "strong_box": [
+       833.4,
+       336.2,
+       952.8,
+       391.6
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 70.6,
+      "weak_tid": 58,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.3,
+      "weak_box": [
+       1004.9,
+       403.3,
+       1091.9,
+       456.0
+      ],
+      "strong_box": [
+       1009.7,
+       370.6,
+       1101.2,
+       422.3
+      ],
+      "weak_gt_tile": "西风"
+     },
+     {
+      "t": 70.9,
+      "weak_tid": 59,
+      "strong_tid": 27,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.257,
+      "weak_box": [
+       822.4,
+       361.7,
+       908.8,
+       385.9
+      ],
+      "strong_box": [
+       833.1,
+       335.5,
+       952.4,
+       391.4
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 70.9,
+      "weak_tid": 61,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.365,
+      "weak_box": [
+       956.6,
+       322.3,
+       1073.8,
+       451.6
+      ],
+      "strong_box": [
+       1009.7,
+       370.6,
+       1101.2,
+       422.3
+      ],
+      "weak_gt_tile": "发财"
+     },
+     {
+      "t": 70.9,
+      "weak_tid": 60,
+      "strong_tid": 39,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.411,
+      "weak_box": [
+       726.2,
+       326.9,
+       921.0,
+       395.0
+      ],
+      "strong_box": [
+       727.0,
+       335.3,
+       827.2,
+       388.2
+      ],
+      "weak_gt_tile": "9万"
+     },
+     {
+      "t": 71.2,
+      "weak_tid": 63,
+      "strong_tid": 39,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.249,
+      "weak_box": [
+       734.2,
+       350.1,
+       831.8,
+       428.6
+      ],
+      "strong_box": [
+       727.0,
+       335.3,
+       827.2,
+       388.2
+      ],
+      "weak_gt_tile": "9万"
+     },
+     {
+      "t": 71.2,
+      "weak_tid": 64,
+      "strong_tid": 51,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.157,
+      "weak_box": [
+       958.1,
+       322.1,
+       1067.8,
+       399.3
+      ],
+      "strong_box": [
+       957.7,
+       321.8,
+       1066.1,
+       364.1
+      ],
+      "weak_gt_tile": "发财"
+     },
+     {
+      "t": 71.5,
+      "weak_tid": 2,
+      "strong_tid": 27,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.411,
+      "weak_box": [
+       820.1,
+       368.4,
+       940.9,
+       448.3
+      ],
+      "strong_box": [
+       833.1,
+       335.5,
+       952.4,
+       391.4
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 72.1,
+      "weak_tid": 56,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.369,
+      "weak_box": [
+       973.6,
+       397.1,
+       1013.2,
+       427.0
+      ],
+      "strong_box": [
+       991.8,
+       393.5,
+       1074.7,
+       455.9
+      ],
+      "weak_gt_tile": "西风"
+     },
+     {
+      "t": 72.1,
+      "weak_tid": 68,
+      "strong_tid": 66,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.332,
+      "weak_box": [
+       1267.3,
+       403.2,
+       1315.4,
+       466.4
+      ],
+      "strong_box": [
+       1197.6,
+       402.5,
+       1310.3,
+       460.1
+      ],
+      "weak_gt_tile": "西风"
+     },
+     {
+      "t": 72.4,
+      "weak_tid": 69,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.176,
+      "weak_box": [
+       985.5,
+       391.7,
+       1043.5,
+       444.3
+      ],
+      "strong_box": [
+       991.8,
+       393.5,
+       1074.7,
+       455.9
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 73.0,
+      "weak_tid": 65,
+      "strong_tid": 2,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.37,
+      "weak_box": [
+       805.1,
+       364.2,
+       911.5,
+       409.2
+      ],
+      "strong_box": [
+       821.5,
+       370.1,
+       940.4,
+       473.7
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 73.9,
+      "weak_tid": 75,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.316,
+      "weak_box": [
+       888.1,
+       380.8,
+       985.0,
+       429.0
+      ],
+      "strong_box": [
+       903.5,
+       352.5,
+       1030.0,
+       418.8
+      ],
+      "weak_gt_tile": "红中"
+     },
+     {
+      "t": 73.9,
+      "weak_tid": 76,
+      "strong_tid": 2,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.377,
+      "weak_box": [
+       805.6,
+       366.1,
+       869.2,
+       392.2
+      ],
+      "strong_box": [
+       816.7,
+       379.5,
+       913.0,
+       444.1
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 73.9,
+      "weak_tid": 33,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.429,
+      "weak_box": [
+       991.8,
+       393.5,
+       1074.7,
+       455.9
+      ],
+      "strong_box": [
+       936.3,
+       439.7,
+       1052.2,
+       467.7
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 73.9,
+      "weak_tid": 73,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.356,
+      "weak_box": [
+       1010.8,
+       373.7,
+       1132.1,
+       449.7
+      ],
+      "strong_box": [
+       991.8,
+       393.5,
+       1074.7,
+       455.9
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 73.9,
+      "weak_tid": 39,
+      "strong_tid": 63,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.218,
+      "weak_box": [
+       727.0,
+       335.3,
+       827.2,
+       388.2
+      ],
+      "strong_box": [
+       737.0,
+       351.9,
+       825.3,
+       420.3
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 74.5,
+      "weak_tid": 78,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.359,
+      "weak_box": [
+       1010.3,
+       373.4,
+       1133.0,
+       449.4
+      ],
+      "strong_box": [
+       991.8,
+       393.5,
+       1074.7,
+       455.9
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 77.5,
+      "weak_tid": 88,
+      "strong_tid": 57,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.433,
+      "weak_box": [
+       955.8,
+       322.1,
+       1123.8,
+       422.4
+      ],
+      "strong_box": [
+       1033.9,
+       378.0,
+       1129.0,
+       418.3
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 80.5,
+      "weak_tid": 96,
+      "strong_tid": 91,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.352,
+      "weak_box": [
+       401.6,
+       338.8,
+       462.4,
+       389.4
+      ],
+      "strong_box": [
+       401.6,
+       306.4,
+       535.0,
+       388.8
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 82.6,
+      "weak_tid": 100,
+      "strong_tid": 57,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.265,
+      "weak_box": [
+       1015.8,
+       359.3,
+       1122.4,
+       398.2
+      ],
+      "strong_box": [
+       1035.5,
+       378.5,
+       1149.1,
+       416.8
+      ],
+      "weak_gt_tile": "发财"
+     },
+     {
+      "t": 82.9,
+      "weak_tid": 102,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.381,
+      "weak_box": [
+       1007.2,
+       357.5,
+       1126.4,
+       437.8
+      ],
+      "strong_box": [
+       991.8,
+       393.5,
+       1074.7,
+       455.9
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 82.9,
+      "weak_tid": 103,
+      "strong_tid": 63,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.287,
+      "weak_box": [
+       780.1,
+       351.1,
+       832.3,
+       373.2
+      ],
+      "strong_box": [
+       749.9,
+       355.7,
+       825.7,
+       422.1
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 83.2,
+      "weak_tid": 57,
+      "strong_tid": 86,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.338,
+      "weak_box": [
+       1103.1,
+       411.0,
+       1235.9,
+       452.7
+      ],
+      "strong_box": [
+       1131.4,
+       374.8,
+       1186.7,
+       415.3
+      ],
+      "weak_gt_tile": "9筒"
+     },
+     {
+      "t": 83.2,
+      "weak_tid": 104,
+      "strong_tid": 57,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.393,
+      "weak_box": [
+       1100.7,
+       413.5,
+       1149.5,
+       447.0
+      ],
+      "strong_box": [
+       1103.1,
+       411.0,
+       1235.9,
+       452.7
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 83.2,
+      "weak_tid": 86,
+      "strong_tid": 69,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.366,
+      "weak_box": [
+       1131.4,
+       374.8,
+       1186.7,
+       415.3
+      ],
+      "strong_box": [
+       1101.1,
+       332.7,
+       1184.2,
+       381.2
+      ],
+      "weak_gt_tile": "9筒"
+     },
+     {
+      "t": 85.6,
+      "weak_tid": 109,
+      "strong_tid": 33,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.36,
+      "weak_box": [
+       1050.0,
+       352.8,
+       1137.6,
+       436.3
+      ],
+      "strong_box": [
+       1010.0,
+       377.0,
+       1099.3,
+       434.9
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 85.9,
+      "weak_tid": 110,
+      "strong_tid": 63,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.283,
+      "weak_box": [
+       778.6,
+       350.8,
+       831.8,
+       373.3
+      ],
+      "strong_box": [
+       749.9,
+       355.7,
+       825.7,
+       422.1
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 86.2,
+      "weak_tid": 111,
+      "strong_tid": 91,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.288,
+      "weak_box": [
+       437.9,
+       328.4,
+       515.3,
+       432.5
+      ],
+      "strong_box": [
+       429.7,
+       306.4,
+       536.8,
+       390.6
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 86.2,
+      "weak_tid": 112,
+      "strong_tid": 91,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.297,
+      "weak_box": [
+       382.8,
+       277.9,
+       518.0,
+       433.5
+      ],
+      "strong_box": [
+       429.7,
+       306.4,
+       536.8,
+       390.6
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 86.8,
+      "weak_tid": 51,
+      "strong_tid": 2,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.437,
+      "weak_box": [
+       884.7,
+       371.9,
+       925.0,
+       409.4
+      ],
+      "strong_box": [
+       791.7,
+       349.5,
+       926.0,
+       395.2
+      ],
+      "weak_gt_tile": "9万"
+     }
+    ]
+   }
+  },
+  "sparse": {
+   "cache": "cache_dyn_40_100_v5.pkl",
+   "seg": [
+    40,
+    100
+   ],
+   "enabled": true,
+   "cfg": {
+    "cover_tiles": 0.45,
+    "cover_current_tiles": 0.65,
+    "release_tiles": 0.65,
+    "min_margin": 0.05
+   },
+   "metrics": {
+    "P": 0.7713,
+    "R": 0.526,
+    "Top1": 0.8776,
+    "churn": [
+     38,
+     20,
+     5
+    ],
+    "correct": 172,
+    "pred_rows": 223,
+    "gt_rows": 327
+   },
+   "stale": {
+    "n_cases": 11,
+    "kinds": {
+     "spawned_new_track": 9,
+     "taken_by_other_track": 2
+    },
+    "cases": [
+     {
+      "t": 74.96,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 22,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 16,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": null,
+      "new_tids": [
+       45,
+       46
+      ]
+     },
+     {
+      "t": 74.96,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 8,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 26,
+      "settled": true,
+      "row_vs_settled_tiles": 0.201,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "北风",
+       "cls_conf": 0.996
+      },
+      "det_owner": null,
+      "new_tids": [
+       45,
+       46
+      ]
+     },
+     {
+      "t": 75.46,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 22,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 16,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": null,
+      "new_tids": [
+       45,
+       46
+      ]
+     },
+     {
+      "t": 75.46,
+      "gt": "北风",
+      "pred": "西风",
+      "track_id": 8,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 26,
+      "settled": true,
+      "row_vs_settled_tiles": 0.201,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "北风",
+       "cls_tile": "北风",
+       "cls_conf": 0.996
+      },
+      "det_owner": null,
+      "new_tids": [
+       45,
+       46
+      ]
+     },
+     {
+      "t": 86.08,
+      "gt": "1条",
+      "pred": "北风",
+      "track_id": 29,
+      "kind": "taken_by_other_track",
+      "misses": 4,
+      "state": "occluded",
+      "hits": 21,
+      "settled": true,
+      "row_vs_settled_tiles": 0.15,
+      "unseen_s": 3.6,
+      "gt_det": {
+       "tile": "1条",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": 38,
+      "new_tids": [
+       69
+      ]
+     },
+     {
+      "t": 89.221,
+      "gt": "发财",
+      "pred": "3筒",
+      "track_id": 8,
+      "kind": "taken_by_other_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 38,
+      "settled": true,
+      "row_vs_settled_tiles": 0.101,
+      "unseen_s": 2.7,
+      "gt_det": {
+       "tile": "发财",
+       "cls_tile": "发财",
+       "cls_conf": 0.993
+      },
+      "det_owner": 76,
+      "new_tids": [
+       80,
+       81,
+       82
+      ]
+     },
+     {
+      "t": 95.0,
+      "gt": "1条",
+      "pred": "红中",
+      "track_id": 61,
+      "kind": "spawned_new_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 11,
+      "settled": true,
+      "row_vs_settled_tiles": 0.13,
+      "unseen_s": 2.7,
+      "gt_det": {
+       "tile": "1条",
+       "cls_tile": "",
+       "cls_conf": 0.0
+      },
+      "det_owner": null,
+      "new_tids": [
+       94,
+       95,
+       96,
+       97,
+       98
+      ]
+     },
+     {
+      "t": 96.0,
+      "gt": "1条",
+      "pred": "发财",
+      "track_id": 64,
+      "kind": "spawned_new_track",
+      "misses": 1,
+      "state": "active",
+      "hits": 12,
+      "settled": true,
+      "row_vs_settled_tiles": 0.091,
+      "unseen_s": 0.9,
+      "gt_det": {
+       "tile": "1条",
+       "cls_tile": "1条",
+       "cls_conf": 0.885
+      },
+      "det_owner": null,
+      "new_tids": [
+       99,
+       100,
+       101,
+       102,
+       103,
+       104
+      ]
+     },
+     {
+      "t": 98.0,
+      "gt": "3筒",
+      "pred": "1条",
+      "track_id": 38,
+      "kind": "spawned_new_track",
+      "misses": 6,
+      "state": "occluded",
+      "hits": 11,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 5.4,
+      "gt_det": {
+       "tile": "3筒",
+       "cls_tile": "3筒",
+       "cls_conf": 0.999
+      },
+      "det_owner": null,
+      "new_tids": [
+       115,
+       116,
+       117
+      ]
+     },
+     {
+      "t": 98.0,
+      "gt": "1条",
+      "pred": "发财",
+      "track_id": 64,
+      "kind": "spawned_new_track",
+      "misses": 3,
+      "state": "active",
+      "hits": 12,
+      "settled": true,
+      "row_vs_settled_tiles": 0.091,
+      "unseen_s": 2.7,
+      "gt_det": {
+       "tile": "1条",
+       "cls_tile": "1条",
+       "cls_conf": 0.949
+      },
+      "det_owner": null,
+      "new_tids": [
+       115,
+       116,
+       117
+      ]
+     },
+     {
+      "t": 98.5,
+      "gt": "3筒",
+      "pred": "1条",
+      "track_id": 38,
+      "kind": "spawned_new_track",
+      "misses": 7,
+      "state": "occluded",
+      "hits": 11,
+      "settled": false,
+      "row_vs_settled_tiles": null,
+      "unseen_s": 6.3,
+      "gt_det": {
+       "tile": "3筒",
+       "cls_tile": "3筒",
+       "cls_conf": 0.999
+      },
+      "det_owner": null,
+      "new_tids": [
+       118,
+       119,
+       120,
+       121,
+       122,
+       123
+      ]
+     }
+    ]
+   },
+   "dupbox": {
+    "n_cases": 12,
+    "kinds": {
+     "有重复/碎片框": 12
+    }
+   },
+   "extra": {
+    "revive_within_3s": 19,
+    "revive_gaps_sample": [
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     2.7,
+     2.7,
+     1.8,
+     1.8,
+     1.8,
+     2.7,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.8
+    ],
+    "median_frame_step_s": 0.9,
+    "tile_width": 113.3
+   },
+   "hook_stats": {
+    "suppress_events": 49,
+    "release_events": 11,
+    "unique_suppressed_tracks": 45,
+    "suppressed_gt_tiles": 22,
+    "suppressed_gt_unique": 21,
+    "adjacent_gt_misbound": 4,
+    "release_reasons": {
+     "STRONG_MOVED_AWAY_WITH_WEAK_OBS": 11
+    },
+    "suppress_reasons": {
+     "SUPPRESS_COVERED_WEAK": 49
+    },
+    "suppressed_samples": [
+     {
+      "t": 57.1,
+      "weak_tid": 20,
+      "strong_tid": 8,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.376,
+      "weak_box": [
+       917.3,
+       375.4,
+       1007.5,
+       419.3
+      ],
+      "strong_box": [
+       916.0,
+       407.6,
+       1039.9,
+       466.4
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 59.8,
+      "weak_tid": 11,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.318,
+      "weak_box": [
+       850.7,
+       432.6,
+       918.8,
+       469.9
+      ],
+      "strong_box": [
+       795.7,
+       365.3,
+       930.9,
+       479.4
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 65.2,
+      "weak_tid": 29,
+      "strong_tid": 30,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.169,
+      "weak_box": [
+       823.3,
+       288.8,
+       939.0,
+       360.0
+      ],
+      "strong_box": [
+       826.7,
+       290.4,
+       936.6,
+       320.2
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 67.0,
+      "weak_tid": 28,
+      "strong_tid": 11,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.425,
+      "weak_box": [
+       932.3,
+       341.9,
+       999.2,
+       381.0
+      ],
+      "strong_box": [
+       873.0,
+       353.6,
+       974.5,
+       416.3
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 67.9,
+      "weak_tid": 33,
+      "strong_tid": 11,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.403,
+      "weak_box": [
+       826.8,
+       365.7,
+       954.2,
+       466.7
+      ],
+      "strong_box": [
+       873.0,
+       353.6,
+       974.5,
+       416.3
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 71.5,
+      "weak_tid": 37,
+      "strong_tid": 28,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.306,
+      "weak_box": [
+       904.3,
+       355.8,
+       1041.8,
+       434.9
+      ],
+      "strong_box": [
+       932.3,
+       341.9,
+       999.2,
+       381.0
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 72.4,
+      "weak_tid": 39,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.375,
+      "weak_box": [
+       820.3,
+       368.9,
+       940.7,
+       475.3
+      ],
+      "strong_box": [
+       805.5,
+       362.2,
+       912.0,
+       408.9
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 72.4,
+      "weak_tid": 28,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.418,
+      "weak_box": [
+       932.3,
+       341.9,
+       999.2,
+       381.0
+      ],
+      "strong_box": [
+       957.6,
+       322.9,
+       1068.6,
+       397.5
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 72.4,
+      "weak_tid": 38,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.374,
+      "weak_box": [
+       965.6,
+       347.8,
+       1077.8,
+       455.7
+      ],
+      "strong_box": [
+       957.6,
+       322.9,
+       1068.6,
+       397.5
+      ],
+      "weak_gt_tile": "发财"
+     },
+     {
+      "t": 73.3,
+      "weak_tid": 42,
+      "strong_tid": 38,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.294,
+      "weak_box": [
+       1011.7,
+       393.0,
+       1076.1,
+       454.2
+      ],
+      "strong_box": [
+       964.1,
+       346.0,
+       1076.1,
+       454.7
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 75.1,
+      "weak_tid": 46,
+      "strong_tid": 28,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.217,
+      "weak_box": [
+       926.5,
+       354.7,
+       1039.4,
+       403.3
+      ],
+      "strong_box": [
+       932.3,
+       341.9,
+       999.2,
+       381.0
+      ],
+      "weak_gt_tile": "红中"
+     },
+     {
+      "t": 76.0,
+      "weak_tid": 37,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.443,
+      "weak_box": [
+       833.4,
+       347.0,
+       940.3,
+       412.3
+      ],
+      "strong_box": [
+       804.4,
+       365.9,
+       870.0,
+       407.4
+      ],
+      "weak_gt_tile": "9万"
+     },
+     {
+      "t": 76.9,
+      "weak_tid": 1,
+      "strong_tid": 37,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.44,
+      "weak_box": [
+       804.4,
+       365.9,
+       870.0,
+       407.4
+      ],
+      "strong_box": [
+       831.2,
+       344.7,
+       942.8,
+       431.7
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 76.9,
+      "weak_tid": 49,
+      "strong_tid": 28,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.226,
+      "weak_box": [
+       926.1,
+       353.4,
+       1040.4,
+       406.8
+      ],
+      "strong_box": [
+       932.3,
+       341.9,
+       999.2,
+       381.0
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 77.8,
+      "weak_tid": 52,
+      "strong_tid": 45,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.399,
+      "weak_box": [
+       934.9,
+       440.0,
+       1052.5,
+       469.9
+      ],
+      "strong_box": [
+       887.8,
+       409.5,
+       1022.3,
+       453.4
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 78.7,
+      "weak_tid": 53,
+      "strong_tid": 38,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.38,
+      "weak_box": [
+       927.0,
+       353.9,
+       1038.5,
+       404.0
+      ],
+      "strong_box": [
+       964.1,
+       346.0,
+       1076.1,
+       454.7
+      ],
+      "weak_gt_tile": "红中"
+     },
+     {
+      "t": 80.5,
+      "weak_tid": 59,
+      "strong_tid": 38,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.376,
+      "weak_box": [
+       928.0,
+       354.4,
+       1038.3,
+       403.9
+      ],
+      "strong_box": [
+       964.1,
+       346.0,
+       1076.1,
+       454.7
+      ],
+      "weak_gt_tile": "红中"
+     },
+     {
+      "t": 83.2,
+      "weak_tid": 65,
+      "strong_tid": 22,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.432,
+      "weak_box": [
+       1100.7,
+       413.5,
+       1149.5,
+       447.0
+      ],
+      "strong_box": [
+       1131.4,
+       374.8,
+       1186.7,
+       415.3
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 83.2,
+      "weak_tid": 66,
+      "strong_tid": 22,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.338,
+      "weak_box": [
+       1103.1,
+       411.0,
+       1235.9,
+       452.7
+      ],
+      "strong_box": [
+       1131.4,
+       374.8,
+       1186.7,
+       415.3
+      ],
+      "weak_gt_tile": "9筒"
+     },
+     {
+      "t": 83.2,
+      "weak_tid": 64,
+      "strong_tid": 29,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.237,
+      "weak_box": [
+       1005.0,
+       355.2,
+       1127.0,
+       442.0
+      ],
+      "strong_box": [
+       1036.0,
+       378.7,
+       1149.8,
+       417.0
+      ],
+      "weak_gt_tile": "北风"
+     },
+     {
+      "t": 84.1,
+      "weak_tid": 67,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.222,
+      "weak_box": [
+       798.9,
+       351.9,
+       923.4,
+       406.0
+      ],
+      "strong_box": [
+       804.4,
+       365.9,
+       870.0,
+       407.4
+      ],
+      "weak_gt_tile": "9万"
+     },
+     {
+      "t": 85.9,
+      "weak_tid": 69,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.356,
+      "weak_box": [
+       778.6,
+       350.8,
+       831.8,
+       373.3
+      ],
+      "strong_box": [
+       804.4,
+       365.9,
+       870.0,
+       407.4
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 87.7,
+      "weak_tid": 72,
+      "strong_tid": 29,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.316,
+      "weak_box": [
+       1016.3,
+       384.4,
+       1105.1,
+       442.6
+      ],
+      "strong_box": [
+       1036.0,
+       378.7,
+       1149.8,
+       417.0
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 87.7,
+      "weak_tid": 73,
+      "strong_tid": 56,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.406,
+      "weak_box": [
+       393.7,
+       297.6,
+       502.1,
+       422.8
+      ],
+      "strong_box": [
+       360.0,
+       335.4,
+       463.1,
+       441.2
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 88.6,
+      "weak_tid": 78,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.335,
+      "weak_box": [
+       778.5,
+       351.1,
+       837.0,
+       374.2
+      ],
+      "strong_box": [
+       804.4,
+       365.9,
+       870.0,
+       407.4
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 88.6,
+      "weak_tid": 76,
+      "strong_tid": 8,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.308,
+      "weak_box": [
+       1068.4,
+       305.7,
+       1176.6,
+       363.6
+      ],
+      "strong_box": [
+       1095.0,
+       325.8,
+       1210.3,
+       378.5
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 89.5,
+      "weak_tid": 11,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.385,
+      "weak_box": [
+       735.8,
+       351.1,
+       826.0,
+       423.7
+      ],
+      "strong_box": [
+       769.8,
+       364.6,
+       878.8,
+       418.7
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 89.5,
+      "weak_tid": 81,
+      "strong_tid": 11,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.307,
+      "weak_box": [
+       723.3,
+       329.4,
+       830.9,
+       376.3
+      ],
+      "strong_box": [
+       735.8,
+       351.1,
+       826.0,
+       423.7
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 90.4,
+      "weak_tid": 84,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.387,
+      "weak_box": [
+       975.7,
+       317.0,
+       1157.1,
+       398.3
+      ],
+      "strong_box": [
+       969.4,
+       321.0,
+       1080.9,
+       364.9
+      ],
+      "weak_gt_tile": "8条"
+     },
+     {
+      "t": 91.3,
+      "weak_tid": 29,
+      "strong_tid": 64,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.409,
+      "weak_box": [
+       1036.0,
+       378.7,
+       1149.8,
+       417.0
+      ],
+      "strong_box": [
+       994.2,
+       380.7,
+       1099.1,
+       419.7
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 92.2,
+      "weak_tid": 86,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.32,
+      "weak_box": [
+       778.9,
+       350.2,
+       844.9,
+       374.5
+      ],
+      "strong_box": [
+       773.9,
+       364.4,
+       885.7,
+       423.3
+      ],
+      "weak_gt_tile": "9万"
+     },
+     {
+      "t": 93.1,
+      "weak_tid": 88,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.161,
+      "weak_box": [
+       963.2,
+       298.2,
+       1069.9,
+       346.0
+      ],
+      "strong_box": [
+       961.5,
+       318.2,
+       1075.0,
+       362.3
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 93.1,
+      "weak_tid": 91,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.322,
+      "weak_box": [
+       910.7,
+       303.8,
+       1058.4,
+       404.9
+      ],
+      "strong_box": [
+       961.5,
+       318.2,
+       1075.0,
+       362.3
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 94.9,
+      "weak_tid": 95,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.163,
+      "weak_box": [
+       963.5,
+       298.0,
+       1069.5,
+       345.7
+      ],
+      "strong_box": [
+       961.5,
+       318.2,
+       1075.0,
+       362.3
+      ],
+      "weak_gt_tile": "发财"
+     },
+     {
+      "t": 95.8,
+      "weak_tid": 100,
+      "strong_tid": 1,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.183,
+      "weak_box": [
+       774.8,
+       382.0,
+       858.4,
+       440.9
+      ],
+      "strong_box": [
+       766.2,
+       365.9,
+       874.1,
+       416.1
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 95.8,
+      "weak_tid": 99,
+      "strong_tid": 11,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.224,
+      "weak_box": [
+       725.2,
+       335.5,
+       815.2,
+       393.3
+      ],
+      "strong_box": [
+       735.8,
+       351.1,
+       826.0,
+       423.7
+      ],
+      "weak_gt_tile": "3筒"
+     },
+     {
+      "t": 95.8,
+      "weak_tid": 103,
+      "strong_tid": 101,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.438,
+      "weak_box": [
+       857.6,
+       285.5,
+       918.5,
+       317.6
+      ],
+      "strong_box": [
+       804.4,
+       287.1,
+       872.4,
+       317.4
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 96.7,
+      "weak_tid": 106,
+      "strong_tid": 20,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.175,
+      "weak_box": [
+       968.7,
+       297.5,
+       1072.7,
+       343.6
+      ],
+      "strong_box": [
+       961.5,
+       318.2,
+       1075.0,
+       362.3
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 96.7,
+      "weak_tid": 108,
+      "strong_tid": 38,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.382,
+      "weak_box": [
+       968.3,
+       354.6,
+       1079.7,
+       404.9
+      ],
+      "strong_box": [
+       1006.7,
+       356.5,
+       1127.7,
+       397.1
+      ],
+      "weak_gt_tile": null
+     },
+     {
+      "t": 96.7,
+      "weak_tid": 110,
+      "strong_tid": 109,
+      "reason": "SUPPRESS_COVERED_WEAK",
+      "dist_tiles": 0.33,
+      "weak_box": [
+       1288.4,
+       368.5,
+       1408.1,
+       402.8
+      ],
+      "strong_box": [
+       1263.6,
+       342.6,
+       1379.2,
+       376.6
+      ],
+      "weak_gt_tile": null
+     }
+    ]
+   }
+  }
+ }
+}

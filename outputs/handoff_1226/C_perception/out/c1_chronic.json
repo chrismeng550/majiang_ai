@@ -1,0 +1,107 @@
+[
+  {
+    "name": "tid17_1tong_dice",
+    "t": 61.09,
+    "box": [
+      791.6,
+      360.6,
+      971.2,
+      434.1
+    ],
+    "gt": "GT=北风/9万",
+    "pred": "1筒",
+    "note": "probe_t78 29次删除, det_conf=0.122",
+    "rot_top1": [
+      {
+        "angle": 0,
+        "tile": "北风",
+        "conf": 0.873
+      },
+      {
+        "angle": 90,
+        "tile": "西风",
+        "conf": 0.21
+      },
+      {
+        "angle": 180,
+        "tile": "北风",
+        "conf": 0.887
+      },
+      {
+        "angle": 270,
+        "tile": "北风",
+        "conf": 0.546
+      }
+    ]
+  },
+  {
+    "name": "tid69_baiban_ghost",
+    "t": 74.759,
+    "box": [
+      849.4,
+      339.5,
+      914.0,
+      364.4
+    ],
+    "gt": "GT=9万",
+    "pred": "白板",
+    "note": "probe_t78 3次删除, det_conf=0.108",
+    "rot_top1": [
+      {
+        "angle": 0,
+        "tile": "白板",
+        "conf": 0.722
+      },
+      {
+        "angle": 90,
+        "tile": "白板",
+        "conf": 0.6
+      },
+      {
+        "angle": 180,
+        "tile": "白板",
+        "conf": 0.741
+      },
+      {
+        "angle": 270,
+        "tile": "白板",
+        "conf": 0.782
+      }
+    ]
+  },
+  {
+    "name": "tid10_1tong_ghost",
+    "t": 69.16,
+    "box": [
+      1093.5,
+      298.2,
+      1189.7,
+      425.9
+    ],
+    "gt": "GT=1条",
+    "pred": "1筒",
+    "note": "probe_t78 1次删除, det_conf=0.466",
+    "rot_top1": [
+      {
+        "angle": 0,
+        "tile": "白板",
+        "conf": 0.867
+      },
+      {
+        "angle": 90,
+        "tile": "发财",
+        "conf": 0.329
+      },
+      {
+        "angle": 180,
+        "tile": "发财",
+        "conf": 0.741
+      },
+      {
+        "angle": 270,
+        "tile": "发财",
+        "conf": 0.383
+      }
+    ]
+  }
+]
