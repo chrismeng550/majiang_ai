@@ -512,6 +512,25 @@ def _white_fixture_reject(rows: list[dict]) -> tuple[list[dict], int]:
     return kept, rej
 
 
+# C_perc_r4 候选B：风向牌（东南西北）在 fast 单方向复核里易被 0° 误判并首帧锁名 → 走多方向投票。
+_WIND_TILES = frozenset({"东", "南", "西", "北", "东风", "南风", "西风", "北风"})
+
+
+def _fast_wind_full_enabled() -> bool:
+    """fast 帧风向牌是否走多方向复核（默认关，MAHJONG_FAST_WIND_FULL=1 开）。"""
+    return str(os.environ.get("MAHJONG_FAST_WIND_FULL", "0")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _partition_fast_rows(rows: list[dict], enabled: bool) -> tuple[list[dict], list[dict]]:
+    """关闭时 → (空, 全部)（fast 路径行为与原来完全一致）；开启时按 det_tile 是否风向牌拆分。"""
+    if not enabled:
+        return [], list(rows)
+    wind_ids = {id(r) for r in rows if str(r.get("det_tile") or "") in _WIND_TILES}
+    wind = [r for r in rows if id(r) in wind_ids]
+    other = [r for r in rows if id(r) not in wind_ids]
+    return wind, other
+
+
 class GlassesVision:
     """自动识别引擎：封装 ONNX 检测器与分类器（线程安全，懒加载）。"""
 
@@ -1199,10 +1218,20 @@ class GlassesVision:
             todo_fast = ([r for r in table_rows if not _box_in_known(r['box'], known_fast)]
                          if known_fast else list(table_rows))
             if todo_fast:
-                self._refine_table_rows(
-                    frame, todo_fast, allowed, debug=False,
-                    cluster_duplicates=bool(cluster_duplicates), rotations=(0,),
-                )
+                # 候选B：det 标签是风向牌的行走多方向复核（0/90/180），避免单方向 0° 误判并首帧锁名；
+                # 其余行仍走单方向 fast。默认关（MAHJONG_FAST_WIND_FULL=0）时 _partition 返回 (空, 全部)，
+                # 只走一次单方向 refine，行为与原来完全一致。
+                wind_rows, other_rows = _partition_fast_rows(todo_fast, _fast_wind_full_enabled())
+                if other_rows:
+                    self._refine_table_rows(
+                        frame, other_rows, allowed, debug=False,
+                        cluster_duplicates=bool(cluster_duplicates), rotations=(0,),
+                    )
+                if wind_rows:
+                    self._refine_table_rows(
+                        frame, wind_rows, allowed, debug=False,
+                        cluster_duplicates=bool(cluster_duplicates), rotations=TABLE_CLS_ROTATIONS,
+                    )
         table_rows.sort(key=lambda r: (-r["conf"], r["zone"]))
         # 可见性七态分级与标准输入字段（新增键，不改变原 tile/conf/box 语义）
         widths = sorted(

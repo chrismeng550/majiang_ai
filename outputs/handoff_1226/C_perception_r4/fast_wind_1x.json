@@ -1,0 +1,328 @@
+{
+  "seg": [
+    54.0,
+    64.0
+  ],
+  "runs": [
+    {
+      "fast_wind_full": false,
+      "n_results": 8,
+      "n_fast_results": 2,
+      "west_seen": 11,
+      "北风_count": 3,
+      "西风_count": 8,
+      "seq": [
+        {
+          "t": 58.12,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 58.83,
+          "tile": "西风",
+          "det_tile": "4筒",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 59.69,
+          "tile": "西风",
+          "det_tile": "4筒",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 61.48,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 61.48,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 62.05,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 62.05,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.12,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.12,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.95,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.95,
+          "tile": "西风",
+          "det_tile": "3条",
+          "cls_source": null,
+          "fast": false
+        }
+      ]
+    },
+    {
+      "fast_wind_full": true,
+      "n_results": 5,
+      "n_fast_results": 3,
+      "west_seen": 7,
+      "北风_count": 3,
+      "西风_count": 4,
+      "seq": [
+        {
+          "t": 58.91,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 61.36,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 61.36,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 62.53,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 62.53,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.94,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 63.94,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": true
+        }
+      ]
+    },
+    {
+      "fast_wind_full": true,
+      "n_results": 7,
+      "n_fast_results": 2,
+      "west_seen": 8,
+      "北风_count": 3,
+      "西风_count": 5,
+      "seq": [
+        {
+          "t": 58.55,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 59.27,
+          "tile": "西风",
+          "det_tile": "4筒",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 60.67,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 62.02,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 62.02,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 62.58,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.34,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.34,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": false
+        }
+      ]
+    },
+    {
+      "fast_wind_full": false,
+      "n_results": 7,
+      "n_fast_results": 3,
+      "west_seen": 14,
+      "北风_count": 4,
+      "西风_count": 6,
+      "seq": [
+        {
+          "t": 58.47,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 59.19,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 59.19,
+          "tile": "白板",
+          "det_tile": "2条",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 61.09,
+          "tile": "西风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 61.09,
+          "tile": "白板",
+          "det_tile": "2条",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 61.09,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 61.66,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 61.66,
+          "tile": "白板",
+          "det_tile": "2条",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 61.66,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.75,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 63.75,
+          "tile": "白板",
+          "det_tile": "2条",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 63.75,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": true
+        },
+        {
+          "t": 63.95,
+          "tile": "西风",
+          "det_tile": "西风",
+          "cls_source": null,
+          "fast": false
+        },
+        {
+          "t": 63.95,
+          "tile": "北风",
+          "det_tile": "北风",
+          "cls_source": null,
+          "fast": false
+        }
+      ]
+    }
+  ]
+}

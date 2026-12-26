@@ -1,0 +1,19 @@
+{
+  "reasons": {
+    "SAME_LABEL": 42
+  },
+  "obs_calls": {
+    "total": 42,
+    "has_cls_tile": 42
+  },
+  "state_created": true,
+  "state_tracks_count": 4,
+  "fixes_r8": [],
+  "label_sources": {
+    "memory": 9,
+    "reid": 1,
+    "mark": 3,
+    "auto": 3,
+    "": 1
+  }
+}

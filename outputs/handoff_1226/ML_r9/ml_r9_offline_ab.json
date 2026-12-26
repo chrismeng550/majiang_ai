@@ -1,0 +1,363 @@
+{
+  "head": "e5e6adb",
+  "white_fix_default": true,
+  "caches": {
+    "dense": {
+      "off": {
+        "P": 0.7765,
+        "R": 0.8073,
+        "Top1": 0.9635,
+        "correct": 264,
+        "pred_rows": 340,
+        "gt_rows": 327,
+        "churn": [
+          69,
+          45,
+          55
+        ],
+        "stale_cases": 5,
+        "wrong_label_cases": 10,
+        "wind_pairs": {
+          "西风→北风": 0,
+          "北风→西风": 0
+        },
+        "r8_fixes": [],
+        "stale_list": [
+          {
+            "t": 67.406,
+            "gt": "发财",
+            "label": "北风",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 70.843,
+            "gt": "9万",
+            "label": "北风",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 71.643,
+            "gt": "北风",
+            "label": "白板",
+            "bucket": "强证据本应刷新但未触发(cls_skipped/质量/锁定)"
+          },
+          {
+            "t": 87.247,
+            "gt": "红中",
+            "label": "8条",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 89.221,
+            "gt": "9万",
+            "label": "北风",
+            "bucket": "移动/复核态挡住刷新"
+          }
+        ]
+      },
+      "on": {
+        "P": 0.7784,
+        "R": 0.8165,
+        "Top1": 0.9639,
+        "correct": 267,
+        "pred_rows": 343,
+        "gt_rows": 327,
+        "churn": [
+          68,
+          46,
+          55
+        ],
+        "stale_cases": 5,
+        "wrong_label_cases": 10,
+        "wind_pairs": {
+          "西风→北风": 0,
+          "北风→西风": 0
+        },
+        "r8_fixes": [
+          {
+            "t": 78.4,
+            "track_id": 1,
+            "zone": "",
+            "from": "9万",
+            "to": "8条",
+            "reason": "R8连续高置信分类冲突替换"
+          }
+        ],
+        "stale_list": [
+          {
+            "t": 67.406,
+            "gt": "发财",
+            "label": "北风",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 70.843,
+            "gt": "9万",
+            "label": "北风",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 71.643,
+            "gt": "北风",
+            "label": "白板",
+            "bucket": "强证据本应刷新但未触发(cls_skipped/质量/锁定)"
+          },
+          {
+            "t": 87.247,
+            "gt": "红中",
+            "label": "8条",
+            "bucket": "moved旧牌锁名难刷新"
+          },
+          {
+            "t": 89.221,
+            "gt": "9万",
+            "label": "北风",
+            "bucket": "移动/复核态挡住刷新"
+          }
+        ]
+      },
+      "fixed": 0,
+      "broken": 0
+    },
+    "sparse": {
+      "off": {
+        "P": 0.6307,
+        "R": 0.5902,
+        "Top1": 0.8319,
+        "correct": 193,
+        "pred_rows": 306,
+        "gt_rows": 327,
+        "churn": [
+          34,
+          25,
+          13
+        ],
+        "stale_cases": 16,
+        "wrong_label_cases": 36,
+        "wind_pairs": {
+          "西风→北风": 0,
+          "北风→西风": 3
+        },
+        "r8_fixes": [],
+        "stale_list": [
+          {
+            "t": 74.326,
+            "gt": "红中",
+            "label": "北风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 76.0,
+            "gt": "白板",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 76.0,
+            "gt": "北风",
+            "label": "1条",
+            "bucket": "强证据本应刷新但未触发(cls_skipped/质量/锁定)"
+          },
+          {
+            "t": 76.187,
+            "gt": "白板",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 79.0,
+            "gt": "8条",
+            "label": "发财",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 79.1,
+            "gt": "8条",
+            "label": "发财",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 79.134,
+            "gt": "8条",
+            "label": "发财",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 82.902,
+            "gt": "北风",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 83.458,
+            "gt": "北风",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 86.08,
+            "gt": "1条",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 92.0,
+            "gt": "2条",
+            "label": "白板",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 92.0,
+            "gt": "北风",
+            "label": "南风",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 95.0,
+            "gt": "发财",
+            "label": "8条",
+            "bucket": "强证据本应刷新但未触发(cls_skipped/质量/锁定)"
+          },
+          {
+            "t": 95.0,
+            "gt": "北风",
+            "label": "8条",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 98.0,
+            "gt": "9万",
+            "label": "3筒",
+            "bucket": "强证据本应刷新但未触发(cls_skipped/质量/锁定)"
+          },
+          {
+            "t": 98.5,
+            "gt": "9万",
+            "label": "红中",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          }
+        ]
+      },
+      "on": {
+        "P": 0.6307,
+        "R": 0.5902,
+        "Top1": 0.8319,
+        "correct": 193,
+        "pred_rows": 306,
+        "gt_rows": 327,
+        "churn": [
+          34,
+          25,
+          13
+        ],
+        "stale_cases": 16,
+        "wrong_label_cases": 36,
+        "wind_pairs": {
+          "西风→北风": 0,
+          "北风→西风": 3
+        },
+        "r8_fixes": [],
+        "stale_list": [
+          {
+            "t": 74.326,
+            "gt": "红中",
+            "label": "北风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 76.0,
+            "gt": "白板",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 76.0,
+            "gt": "北风",
+            "label": "1条",
+            "bucket": "强证据本应刷新但未触发(cls_skipped/质量/锁定)"
+          },
+          {
+            "t": 76.187,
+            "gt": "白板",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 79.0,
+            "gt": "8条",
+            "label": "发财",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 79.1,
+            "gt": "8条",
+            "label": "发财",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 79.134,
+            "gt": "8条",
+            "label": "发财",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 82.902,
+            "gt": "北风",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 83.458,
+            "gt": "北风",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 86.08,
+            "gt": "1条",
+            "label": "西风",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 92.0,
+            "gt": "2条",
+            "label": "白板",
+            "bucket": "移动/复核态挡住刷新"
+          },
+          {
+            "t": 92.0,
+            "gt": "北风",
+            "label": "南风",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 95.0,
+            "gt": "发财",
+            "label": "8条",
+            "bucket": "强证据本应刷新但未触发(cls_skipped/质量/锁定)"
+          },
+          {
+            "t": 95.0,
+            "gt": "北风",
+            "label": "8条",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          },
+          {
+            "t": 98.0,
+            "gt": "9万",
+            "label": "3筒",
+            "bucket": "强证据本应刷新但未触发(cls_skipped/质量/锁定)"
+          },
+          {
+            "t": 98.5,
+            "gt": "9万",
+            "label": "红中",
+            "bucket": "冲突记录挡住强刷新(label_lock)"
+          }
+        ]
+      },
+      "fixed": 0,
+      "broken": 0
+    }
+  }
+}

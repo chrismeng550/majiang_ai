@@ -1,0 +1,34 @@
+{
+  "dense": {
+    "guard_counts": {
+      "enter_check": 1241,
+      "prot_pending_association": 54,
+      "blocked_by_protection": 168,
+      "prot_meld_id": 113,
+      "prot_claimed": 1
+    },
+    "state_reasons": {
+      "SAME_LABEL": 611,
+      "NO_CLS_EVIDENCE": 416,
+      "LOW_CLS_CONF": 34,
+      "BLOCKED_LOCKED_WEAK_EVIDENCE": 5,
+      "WAIT_STREAK": 6,
+      "REPLACE_CONFLICT_STREAK": 1
+    }
+  },
+  "sparse": {
+    "guard_counts": {
+      "enter_check": 344,
+      "prot_pending_association": 41,
+      "blocked_by_protection": 66,
+      "prot_meld_id": 25
+    },
+    "state_reasons": {
+      "SAME_LABEL": 191,
+      "LOW_CLS_CONF": 15,
+      "NO_CLS_EVIDENCE": 63,
+      "WAIT_STREAK": 5,
+      "BLOCKED_LOCKED_WEAK_EVIDENCE": 4
+    }
+  }
+}

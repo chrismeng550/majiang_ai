@@ -608,6 +608,9 @@ class TableMemory:
         ) if _hd_raw else (bool(hist_dedup) if hist_dedup is not None else _hd_default)
         self.hist_dup_dist = float(hist_dup_dist)
         self.hist_dup_iou = float(hist_dup_iou)
+        # ML R8 s2_prod：陈旧错名行「连续高置信分类冲突替换」（默认关，MAHJONG_ML_R8_STALE_REPLACE=1 开启）
+        self.ml_r8_stale_replace = _env_on("MAHJONG_ML_R8_STALE_REPLACE")
+        self._stale_replace_state = None
         self.origin_strong_samples = max(1, int(origin_strong_samples))
         self.meld_recall_v2 = _live_gate if meld_recall_v2 is None else bool(meld_recall_v2)
         self.meld_pending_pairs = _live_gate if meld_pending_pairs is None else bool(meld_pending_pairs)
@@ -767,6 +770,8 @@ class TableMemory:
     def _reset(self) -> None:
         self._tracks.clear()
         self._gone.clear()
+        if getattr(self, "_stale_replace_state", None) is not None:
+            self._stale_replace_state.tracks.clear()
         self._next_seq = 1
         self._last_player = None
         self._last_discard_id = None
@@ -3474,6 +3479,35 @@ class TableMemory:
                 tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
         else:
             self._maybe_refresh_label(tr, d, t, delta)
+        # ML R8 接入点：只读生产送入 _observe 的 d（cls_skipped 帧无新分类证据），关闭时不做任何事
+        if getattr(self, "ml_r8_stale_replace", False):
+            self._ml_r8_stale_replace_check(tr, d, t)
+
+    def _ml_r8_stale_replace_check(self, tr: TileTrack, d: Mapping[str, Any], t: float) -> None:
+        """MAHJONG_ML_R8_STALE_REPLACE=1 时调用 ML R8 s2_prod 状态机：连续 2 帧高置信冲突替换陈旧错名。"""
+        # 用户确认 / 事件冻结 / 用户标记 / 已认领 / 副露 / pending_association 绝对不动
+        if (tr.user_fixed or tr.event_frozen or tr.mark_key is not None or tr.claimed
+                or tr.meld_id is not None or tr.pending_association):
+            return
+        from .ml_r8_stale_label_replace_cand import StaleReplaceState
+
+        if self._stale_replace_state is None:
+            self._stale_replace_state = StaleReplaceState()   # DEFAULT_CFG 即 s2_prod（streak=2 / cooldown=1.5s / max=2）
+        cls_skipped = bool(d.get("cls_skipped"))
+        ev = {
+            "cls_tile": "" if cls_skipped else str(d.get("cls_tile") or ""),
+            "cls_conf": 0.0 if cls_skipped else float(d.get("cls_conf") or 0.0),
+            "det_tile": str(d.get("det_tile") or d.get("tile") or ""),
+        }
+        dec = self._stale_replace_state.observe(tr, ev, t)
+        if dec.replace:
+            old = str(tr.label or "")
+            tr.label = dec.new_tile
+            tr.label_source = "ml_r8_replace"
+            tr.votes = {dec.new_tile: dec.conf}
+            tr.conflict = False
+            tr.label_conflict = None
+            self._add_fix(t, tr, old, "R8连续高置信分类冲突替换")
 
     def _split(self, tr: TileTrack, p: Mapping[str, Any], t: float) -> None:
         """嫌疑位置确实是另一张牌：拆成新轨迹（首次看到的时间按嫌疑位置第一次出现算）。"""

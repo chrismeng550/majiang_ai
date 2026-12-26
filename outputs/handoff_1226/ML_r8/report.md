@@ -87,3 +87,7 @@
 - `outputs/handoff_1226/ML_r8/ml_r8_forensics.py`、`ml_r8_forensics.json`（取证脚本与 21/49 条案例表）
 - `outputs/handoff_1226/ML_r8/ml_r8_eval.py`、`ml_r8_ab_*.json`、`ml_r8_summary.json`（A/B 脚本与全部原始数据）
 - `outputs/handoff_1226/ML_r8/report.md`（本报告）
+
+## 收口补记（主线，2026-12-26 r4）
+
+ML_r9 生产接入复测发现：本报告离线评测的 `s2_prod`/`s2_raw` 在 `cls_skipped` 帧上读取了 `mem._r8_raw_rows`（`ml_r8_forensics.py:85` 存入的未剥离分类原始缓存行），即“偷看”了生产 `_observe` 实际拿不到的分类证据。按生产真实输入 `d` 接入后（`MAHJONG_ML_R8_STALE_REPLACE` 默认关）：离线稠密仅触发 1 次替换、稀疏 0 次，1x ABBA 开关开两轮 0 次替换。因此本报告“建议接入 `s2_prod`”的结论作废，**默认保持关**；详见 `outputs/handoff_1226/ML_r9/report.md` 与 `收口验收_20261226_r4.md`。
