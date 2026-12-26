@@ -346,6 +346,9 @@ class TileTrack:
     cls_box: Optional[list[float]] = None   # 最近一次真实分类复核时的牌框（位置漂移后需要重新复核）
     cls_t: float = 0.0               # 最近一次真实分类复核的时间
     label_conflict: Optional[dict] = None   # R8-P11（阶段A）：已确认牌名被强单帧证据顶撞时的冲突记录（只记不改）
+    ghost_stale: bool = False               # ML R11 候选：陈旧错位行已从牌河暂时释放（开关关闭时恒为 False）
+    ghost_hits: int = 0                     # ML R11 候选：ghost 后重新连续匹配到的帧数（满 2 帧复活）
+    srr_cnt: int = 0                        # ML R11 候选：本轨迹作为陈旧行被处理（释放/重绑）的次数（防级联）
     assoc_score: Optional[float] = None   # 最近一次身份关联/匹配分数
     ambiguity_passed: bool = False   # Step5B：单张歧义已降级传递——本身 owner_unknown，但不打断下游轮转链
     pending_meld: bool = False       # Step5B-R2：副露带两张同牌的 pending 锚点成员（不确认、不进牌河）
@@ -608,11 +611,32 @@ class TableMemory:
         ) if _hd_raw else (bool(hist_dedup) if hist_dedup is not None else _hd_default)
         self.hist_dup_dist = float(hist_dup_dist)
         self.hist_dup_iou = float(hist_dup_iou)
+        # 主线 r7：hist_dedup 不合并"两条都在画面且稳定"的同名轨迹（它们更可能是相邻两张真牌，
+        # 而非碰撞/遮挡拆出的重复轨迹）；MAHJONG_HIST_DEDUP_LIVE_GUARD=0 回退旧行为。
+        _hdlg = str(os.environ.get("MAHJONG_HIST_DEDUP_LIVE_GUARD", "1")).strip().lower()
+        self.hist_dedup_live_guard = _hdlg not in ("0", "false", "off", "no", "")
         # ML R8 s2_prod：陈旧错名行「连续高置信分类冲突替换」（默认关，MAHJONG_ML_R8_STALE_REPLACE=1 开启）
         self.ml_r8_stale_replace = _env_on("MAHJONG_ML_R8_STALE_REPLACE")
         self._stale_replace_state = None
         # ML R10：冲突感知复核调度（在原有预算内优先复核冲突/疑似错名轨迹，默认关，MAHJONG_RECHECK_CONFLICT=1 开启）
         self.recheck_conflict = _env_on("MAHJONG_RECHECK_CONFLICT")
+        # ML R11 候选：陈旧行释放/重绑（默认关。MAHJONG_STALE_ROW_RELEASE=0 关 / 1|release 释放 / rebind 重绑）
+        _srr = str(os.environ.get("MAHJONG_STALE_ROW_RELEASE", "0")).strip().lower()
+        self.stale_row_mode = "" if _srr in ("", "0", "false", "off", "no") else ("rebind" if _srr == "rebind" else "release")
+
+        def _srr_num(name: str, default: float, lo: float, hi: float) -> float:
+            try:
+                v = float(str(os.environ.get(name, "")).strip() or default)
+            except ValueError:
+                v = float(default)
+            return min(hi, max(lo, v))
+
+        self.stale_row_min_misses = max(2, int(_srr_num("MAHJONG_STALE_ROW_MISSES", 3.0, 2.0, 10.0)))
+        self.stale_row_dist = _srr_num("MAHJONG_STALE_ROW_DIST", 0.85, 0.4, 2.0)
+        self.stale_row_new_hits = max(1, int(_srr_num("MAHJONG_STALE_ROW_NEW_HITS", 2.0, 1.0, 6.0)))
+        self.stale_row_max_per_frame = max(1, int(_srr_num("MAHJONG_STALE_ROW_MAX_PER_FRAME", 2.0, 1.0, 5.0)))
+        self.stale_row_max_changes = max(1, int(_srr_num("MAHJONG_STALE_ROW_MAX_CHANGES", 1.0, 1.0, 3.0)))
+        self._stale_row_events: list[dict[str, Any]] = []
         self.origin_strong_samples = max(1, int(origin_strong_samples))
         self.meld_recall_v2 = _live_gate if meld_recall_v2 is None else bool(meld_recall_v2)
         self.meld_pending_pairs = _live_gate if meld_pending_pairs is None else bool(meld_pending_pairs)
@@ -1341,6 +1365,8 @@ class TableMemory:
         """进入牌河顺序的牌：已确认、不是“开局就有”的东西、不是副露/副露带待识别牌、不是身份待确认，按上桌顺序。"""
         out = []
         for tr in self._history():
+            if getattr(tr, "ghost_stale", False):   # ML R11：已释放的陈旧错位行不再进牌河链（开关关时恒 False）
+                continue
             if self._is_predeal(tr) or tr.meld_id is not None or tr.pending_association:
                 continue
             if self.live_tracking and tr.zone_source == "meld_zone" and tr.meld_id is None:
@@ -3315,6 +3341,12 @@ class TableMemory:
                 tr.last_t = t
                 tr.hits += 1
                 tr.misses = 0
+                if getattr(tr, "ghost_stale", False):
+                    # ML R11：被释放的旧行若重新连续匹配到检测（2 帧），复活回牌河
+                    tr.ghost_hits += 1
+                    if tr.ghost_hits >= 2:
+                        tr.ghost_stale = False
+                        tr.ghost_hits = 0
                 if tr.state == OCCLUDED:
                     tr.reappeared = True
                 tr.state = ACTIVE
@@ -3365,6 +3397,8 @@ class TableMemory:
             if self._need_reattribute:
                 self._need_reattribute = False
                 self._reattribute(user=False)
+            if getattr(self, "stale_row_mode", ""):
+                self._stale_row_scan(t)   # ML R11 候选扫描（开关关闭时绝不执行）
 
             for tr in list(self._tracks.values()):
                 if tr.removed:
@@ -3374,6 +3408,89 @@ class TableMemory:
                     keep = sorted(tr.votes.items(), key=lambda kv: -kv[1])[:4]
                     tr.votes = dict(keep)
             return self._rows_locked()
+
+    def _stale_row_scan(self, t: float) -> None:
+        """ML R11 候选：陈旧行释放/重绑（仅 MAHJONG_STALE_ROW_RELEASE=1|rebind 时被调用）。
+
+        目标桶：ML_r8 取证「旧行错位」——GT 位置已有正确新检测/新轨迹，但旧错名行仍停在
+        牌河里（已确认轨迹连续 miss、未到期删除）。规则（全通用几何/状态量，无写死牌名）：
+        - 旧行：已确认、有牌名、连续 miss >= stale_row_min_misses、非保护名单（用户确认/事件
+          冻结/用户标记/已认领/副露/待确认关联）、非 hidden/predeal/retracted；
+        - 新行：更新（first_t/seq 更大）、已确认且 hits >= stale_row_new_hits、与旧行中心距
+          （按平均框宽归一）<= stale_row_dist、框宽比合理，且（牌名不同 或 明显位移）；
+        - release：旧行 ghost_stale=True 暂时移出牌河链；若之后连续 2 帧重新匹配到检测会复活；
+        - rebind：旧行继承新行牌名与框位（保持牌河序号连续），新行合并消失；rebind 只消耗
+          非用户保护的 new 轨迹。
+        每帧最多处理 stale_row_max_per_frame 对。
+        """
+        live = [tr for tr in self._tracks.values() if tr.live]
+
+        def _prot_o(tr: TileTrack) -> bool:
+            return (
+                tr.label is None or not tr.confirmed or tr.state == TENTATIVE
+                or tr.user_fixed or tr.event_frozen or tr.mark_key is not None
+                or tr.claimed or tr.meld_id is not None or tr.pending_association
+                or tr.hidden or tr.retracted or self._is_predeal(tr)
+            )
+
+        handled = 0
+        for o in sorted(live, key=lambda x: x.track_id):
+            if o.removed or not o.live:
+                continue   # 本帧已被前面配对释放/合并掉的行，绝不能再当旧行（防连环改名级联）
+            if o.ghost_stale or _prot_o(o) or int(o.misses) < self.stale_row_min_misses:
+                continue
+            if int(getattr(o, "srr_cnt", 0)) >= self.stale_row_max_changes:
+                continue  # 同一条旧行最多处理一次（防“旧行连环改名”级联）
+            ox1, oy1, ox2, oy2 = (float(v) for v in o.box[:4])
+            aw = max(1.0, ox2 - ox1)
+            for n in sorted(live, key=lambda x: x.track_id):
+                if n.track_id == o.track_id or n.removed or not n.confirmed or int(n.hits) < self.stale_row_new_hits:
+                    continue
+                if n.hidden or self._is_predeal(n) or not (n.first_t > o.first_t and n.seq > o.seq):
+                    continue
+                if self.stale_row_mode == "rebind" and (
+                        n.user_fixed or n.event_frozen or n.mark_key is not None
+                        or n.claimed or n.meld_id is not None):
+                    continue
+                nx1, ny1, nx2, ny2 = (float(v) for v in n.box[:4])
+                bw = max(1.0, nx2 - nx1)
+                if not (0.6 <= aw / bw <= 1.7):
+                    continue
+                scale = max(40.0, (aw + bw) / 2.0)
+                dist = math.hypot((ox1 + ox2 - nx1 - nx2) / 2.0, (oy1 + oy2 - ny1 - ny2) / 2.0) / scale
+                if dist > self.stale_row_dist:
+                    continue
+                olabel = str(o.label or "")
+                nlabel = str(n.label or self._top(n)[0] or "")
+                if nlabel == olabel and tile_distance(o.box, n.box) <= 0.55:
+                    continue  # 同名且未明显错位：交给 hist_dedup 既有合并，不越权
+                if self.stale_row_mode == "rebind" and nlabel:
+                    old = o.label
+                    o.label = nlabel
+                    o.label_source = "stale_rebind"
+                    o.box = list(n.box)
+                    o.ghost_stale = False
+                    o.votes = {nlabel: max(float(self._top(n)[1] or 0.0), 0.0)}
+                    o.conflict = False
+                    o.label_conflict = None
+                    n.removed = True
+                    self._add_fix(t, o, old, "R11陈旧行重绑（新行接管位置与牌名）")
+                else:
+                    o.ghost_stale = True
+                    o.ghost_hits = 0
+                    self._add_fix(t, o, o.label, "R11陈旧行释放（错位幽灵，新行已接管该位置）")
+                o.srr_cnt = int(getattr(o, "srr_cnt", 0)) + 1
+                self._stale_row_events.append({
+                    "t": round(float(t), 3), "old": int(o.track_id), "new": int(n.track_id),
+                    "mode": self.stale_row_mode, "from": olabel, "to": nlabel, "dist": round(dist, 3),
+                })
+                if len(self._stale_row_events) > 400:
+                    del self._stale_row_events[:-400]
+                self.last_change = True
+                handled += 1
+                if handled >= self.stale_row_max_per_frame:
+                    return
+                break
 
     def _observe(self, tr: TileTrack, d: Mapping[str, Any], t: float) -> None:
         prev_box = list(tr.box)
@@ -4188,6 +4305,14 @@ class TableMemory:
                 klabel = str(k.label or self._top(k)[0] or "")
                 if label and klabel and label != klabel:
                     continue
+                # 两条都"当前在画面且稳定"（无漏检、非遮挡、非碰撞、非移动）→ 视为两张不同的真牌，不合并。
+                # 只有碰撞/遮挡/移动等不稳定态参与合并，避免把相邻两张同名牌（如两张西风/多张北风）误并成一条
+                # 导致牌河行随帧忽隐忽现。
+                if getattr(self, "hist_dedup_live_guard", True):
+                    live_a = (tr.misses == 0 and tr.state != OCCLUDED and not tr.collision and not tr.moving)
+                    live_b = (k.misses == 0 and k.state != OCCLUDED and not k.collision and not k.moving)
+                    if live_a and live_b:
+                        continue
                 ax1, ay1, ax2, ay2 = (float(v) for v in tr.box[:4])
                 bx1, by1, bx2, by2 = (float(v) for v in k.box[:4])
                 aw, bw = max(1.0, ax2 - ax1), max(1.0, bx2 - bx1)

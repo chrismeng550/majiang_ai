@@ -536,6 +536,42 @@ def _split_merged_enabled() -> bool:
     return str(os.environ.get("MAHJONG_SPLIT_MERGED", "0")).strip().lower() not in ("0", "false", "off", "no", "")
 
 
+def _roi_redetect_enabled() -> bool:
+    """C_perc_r6 候选：桌面牌堆放大二次检测（默认关，MAHJONG_ROI_REDETECT=1 开）。"""
+    return str(os.environ.get("MAHJONG_ROI_REDETECT", "0")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _roi_redetect_cfg() -> tuple[float, float, int, int]:
+    """返回 (放大倍数, 二次检测最低置信, 触发所需候选框数, 横向分块数)。"""
+    try:
+        scale = max(1.0, min(2.5, float(os.environ.get("MAHJONG_ROI_REDETECT_SCALE", "1.5") or 1.5)))
+        conf = max(0.10, min(0.90, float(os.environ.get("MAHJONG_ROI_REDETECT_CONF", "0.25") or 0.25)))
+        min_dets = max(0, int(os.environ.get("MAHJONG_ROI_REDETECT_MIN_DETS", "6") or 6))
+        parts = max(1, min(4, int(os.environ.get("MAHJONG_ROI_REDETECT_PARTS", "2") or 2)))
+    except ValueError:
+        return 1.5, 0.25, 6, 2
+    return scale, conf, min_dets, parts
+
+
+def _roi_redetect_subboxes(
+    roi: tuple[int, int, int, int], parts: int, overlap: float = 0.15
+) -> list[tuple[int, int, int, int]]:
+    """把桌面 ROI 横向切成带重叠的 `parts` 个子区，使检测框在牌堆区域的相对分辨率提高。"""
+    x1, y1, x2, y2 = (int(roi[0]), int(roi[1]), int(roi[2]), int(roi[3]))
+    rw = x2 - x1
+    if parts <= 1 or rw <= 0:
+        return [(x1, y1, x2, y2)]
+    seg = rw / float(parts)
+    pad = seg * overlap
+    out = []
+    for i in range(parts):
+        sx1 = max(x1, int(round(x1 + i * seg - (pad if i > 0 else 0))))
+        sx2 = min(x2, int(round(x1 + (i + 1) * seg + (pad if i < parts - 1 else 0))))
+        if sx2 - sx1 >= 80:
+            out.append((sx1, y1, sx2, y2))
+    return out
+
+
 class GlassesVision:
     """自动识别引擎：封装 ONNX 检测器与分类器（线程安全，懒加载）。"""
 
@@ -1092,6 +1128,37 @@ class GlassesVision:
                                     "_roi": True,
                                 })
                                 next_id += 1
+        # C_perc_r6 候选：挤牌重叠漏检（框偏移/漏框）的检测输入侧补救——对桌面牌堆 ROI 做
+        # 横向分块 + 放大二次检测，提高稠密牌区在检测器 640 输入中的相对分辨率。默认关，
+        # 关闭时零额外调用、零字典键变化；触发需当前帧候选数达到拥挤门限，避免空桌增耗时/增 FP。
+        if _roi_redetect_enabled() and not fast and getattr(self, "_detector", None) is not None:
+            _scale, _conf, _min_dets, _parts = _roi_redetect_cfg()
+            _rroi = _wide_table_roi_box(w, h, hand_band) or _table_roi_box(w, h, hand_band)
+            if _rroi is not None and len(table_dets) >= _min_dets:
+                _next = len(table_dets)
+                for _sx1, _sy1, _sx2, _sy2 in _roi_redetect_subboxes(_rroi, _parts):
+                    _crop = frame[_sy1:_sy2, _sx1:_sx2]
+                    if _crop.size == 0:
+                        continue
+                    if _scale != 1.0:
+                        _crop = cv2.resize(_crop, None, fx=_scale, fy=_scale, interpolation=cv2.INTER_LINEAR)
+                    with self._lock:
+                        _sub_dets = self._detect(_crop)
+                    for d in _sub_dets:
+                        if float(d.get("conf") or 0.0) < _conf:
+                            continue
+                        bx = d["box"]
+                        table_dets.append({
+                            "tile": d["tile"],
+                            "raw_name": d.get("raw_name", ""),
+                            "conf": float(d["conf"]),
+                            "box": [bx[0] / _scale + _sx1, bx[1] / _scale + _sy1,
+                                    bx[2] / _scale + _sx1, bx[3] / _scale + _sy1],
+                            "_det_id": _next,
+                            "_roi": True,
+                            "_roi2": True,
+                        })
+                        _next += 1
         rescued_boxes = (
             [dets[k]["box"] for k in range(len(dets)) if k in rescued_ids]
             if rescued_ids and (wide_once or roi_only) and not skip_hand else []

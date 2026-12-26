@@ -1,0 +1,386 @@
+{
+ "dense": {
+  "base@(64, 83)": {
+   "P": 0.8483,
+   "R": 0.7865,
+   "Top1": 0.9742,
+   "correct": 151,
+   "gt": 192,
+   "pred": 178,
+   "churn": [
+    28,
+    15,
+    16
+   ],
+   "events": {
+    "removed": 28,
+    "added": 31,
+    "renamed": 15,
+    "per_frame": 1.072
+   }
+  },
+  "base@(40, 100)": {
+   "P": 0.866,
+   "R": 0.7706,
+   "Top1": 0.9655,
+   "correct": 252,
+   "gt": 327,
+   "pred": 291,
+   "churn": [
+    71,
+    33,
+    30
+   ],
+   "events": {
+    "removed": 71,
+    "added": 82,
+    "renamed": 33,
+    "per_frame": 0.93
+   }
+  },
+  "v_seq@(64, 83)": {
+   "P": 0.8249,
+   "R": 0.7604,
+   "Top1": 0.9542,
+   "correct": 146,
+   "gt": 192,
+   "pred": 177,
+   "churn": [
+    26,
+    16,
+    16
+   ],
+   "events": {
+    "removed": 26,
+    "added": 29,
+    "renamed": 16,
+    "per_frame": 1.029
+   }
+  },
+  "v_seq@(40, 100)": {
+   "P": 0.8511,
+   "R": 0.7339,
+   "Top1": 0.9562,
+   "correct": 240,
+   "gt": 327,
+   "pred": 282,
+   "churn": [
+    67,
+    30,
+    28
+   ],
+   "events": {
+    "removed": 67,
+    "added": 75,
+    "renamed": 30,
+    "per_frame": 0.86
+   }
+  },
+  "v_set@(64, 83)": {
+   "P": 0.8249,
+   "R": 0.7604,
+   "Top1": 0.9542,
+   "correct": 146,
+   "gt": 192,
+   "pred": 177,
+   "churn": [
+    26,
+    16,
+    16
+   ],
+   "events": {
+    "removed": 26,
+    "added": 29,
+    "renamed": 16,
+    "per_frame": 1.029
+   }
+  },
+  "v_set@(40, 100)": {
+   "P": 0.8511,
+   "R": 0.7339,
+   "Top1": 0.9562,
+   "correct": 240,
+   "gt": 327,
+   "pred": 282,
+   "churn": [
+    67,
+    30,
+    28
+   ],
+   "events": {
+    "removed": 67,
+    "added": 75,
+    "renamed": 30,
+    "per_frame": 0.86
+   }
+  },
+  "v_hyb@(64, 83)": {
+   "P": 0.8483,
+   "R": 0.7865,
+   "Top1": 0.9742,
+   "correct": 151,
+   "gt": 192,
+   "pred": 178,
+   "churn": [
+    28,
+    15,
+    16
+   ],
+   "events": {
+    "removed": 28,
+    "added": 31,
+    "renamed": 15,
+    "per_frame": 1.072
+   }
+  },
+  "v_hyb@(40, 100)": {
+   "P": 0.866,
+   "R": 0.7706,
+   "Top1": 0.9655,
+   "correct": 252,
+   "gt": 327,
+   "pred": 291,
+   "churn": [
+    71,
+    33,
+    30
+   ],
+   "events": {
+    "removed": 71,
+    "added": 82,
+    "renamed": 33,
+    "per_frame": 0.93
+   }
+  },
+  "v_hyb2@(64, 83)": {
+   "P": 0.8483,
+   "R": 0.7865,
+   "Top1": 0.9742,
+   "correct": 151,
+   "gt": 192,
+   "pred": 178,
+   "churn": [
+    28,
+    15,
+    16
+   ],
+   "events": {
+    "removed": 28,
+    "added": 31,
+    "renamed": 15,
+    "per_frame": 1.072
+   }
+  },
+  "v_hyb2@(40, 100)": {
+   "P": 0.866,
+   "R": 0.7706,
+   "Top1": 0.9655,
+   "correct": 252,
+   "gt": 327,
+   "pred": 291,
+   "churn": [
+    71,
+    33,
+    30
+   ],
+   "events": {
+    "removed": 71,
+    "added": 82,
+    "renamed": 33,
+    "per_frame": 0.93
+   }
+  }
+ },
+ "sparse": {
+  "base@(64, 83)": {
+   "P": 0.745,
+   "R": 0.5781,
+   "Top1": 0.8605,
+   "correct": 111,
+   "gt": 192,
+   "pred": 149,
+   "churn": [
+    15,
+    9,
+    3
+   ],
+   "events": {
+    "removed": 15,
+    "added": 20,
+    "renamed": 9,
+    "per_frame": 2.0
+   }
+  },
+  "base@(40, 100)": {
+   "P": 0.754,
+   "R": 0.581,
+   "Top1": 0.8559,
+   "correct": 190,
+   "gt": 327,
+   "pred": 252,
+   "churn": [
+    42,
+    19,
+    9
+   ],
+   "events": {
+    "removed": 42,
+    "added": 49,
+    "renamed": 19,
+    "per_frame": 1.667
+   }
+  },
+  "v_seq@(64, 83)": {
+   "P": 0.7315,
+   "R": 0.5677,
+   "Top1": 0.872,
+   "correct": 109,
+   "gt": 192,
+   "pred": 149,
+   "churn": [
+    15,
+    8,
+    2
+   ],
+   "events": {
+    "removed": 15,
+    "added": 20,
+    "renamed": 8,
+    "per_frame": 1.955
+   }
+  },
+  "v_seq@(40, 100)": {
+   "P": 0.736,
+   "R": 0.5627,
+   "Top1": 0.8558,
+   "correct": 184,
+   "gt": 327,
+   "pred": 250,
+   "churn": [
+    38,
+    16,
+    3
+   ],
+   "events": {
+    "removed": 38,
+    "added": 45,
+    "renamed": 16,
+    "per_frame": 1.5
+   }
+  },
+  "v_set@(64, 83)": {
+   "P": 0.7315,
+   "R": 0.5677,
+   "Top1": 0.872,
+   "correct": 109,
+   "gt": 192,
+   "pred": 149,
+   "churn": [
+    15,
+    8,
+    2
+   ],
+   "events": {
+    "removed": 15,
+    "added": 20,
+    "renamed": 8,
+    "per_frame": 1.955
+   }
+  },
+  "v_set@(40, 100)": {
+   "P": 0.736,
+   "R": 0.5627,
+   "Top1": 0.8558,
+   "correct": 184,
+   "gt": 327,
+   "pred": 250,
+   "churn": [
+    38,
+    16,
+    3
+   ],
+   "events": {
+    "removed": 38,
+    "added": 45,
+    "renamed": 16,
+    "per_frame": 1.5
+   }
+  },
+  "v_hyb@(64, 83)": {
+   "P": 0.745,
+   "R": 0.5781,
+   "Top1": 0.8605,
+   "correct": 111,
+   "gt": 192,
+   "pred": 149,
+   "churn": [
+    15,
+    9,
+    3
+   ],
+   "events": {
+    "removed": 15,
+    "added": 20,
+    "renamed": 9,
+    "per_frame": 2.0
+   }
+  },
+  "v_hyb@(40, 100)": {
+   "P": 0.754,
+   "R": 0.581,
+   "Top1": 0.8559,
+   "correct": 190,
+   "gt": 327,
+   "pred": 252,
+   "churn": [
+    42,
+    19,
+    9
+   ],
+   "events": {
+    "removed": 42,
+    "added": 49,
+    "renamed": 19,
+    "per_frame": 1.667
+   }
+  },
+  "v_hyb2@(64, 83)": {
+   "P": 0.745,
+   "R": 0.5781,
+   "Top1": 0.8605,
+   "correct": 111,
+   "gt": 192,
+   "pred": 149,
+   "churn": [
+    15,
+    9,
+    3
+   ],
+   "events": {
+    "removed": 15,
+    "added": 20,
+    "renamed": 9,
+    "per_frame": 2.0
+   }
+  },
+  "v_hyb2@(40, 100)": {
+   "P": 0.754,
+   "R": 0.581,
+   "Top1": 0.8559,
+   "correct": 190,
+   "gt": 327,
+   "pred": 252,
+   "churn": [
+    42,
+    19,
+    9
+   ],
+   "events": {
+    "removed": 42,
+    "added": 49,
+    "renamed": 19,
+    "per_frame": 1.667
+   }
+  }
+ }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "tag": "A1_off",
+    "guard": "0",
+    "n_updates": 77,
+    "update_rate_per_s": 3.5,
+    "fast_ratio": 0.013,
+    "P": 0.5562,
+    "R": 0.4896,
+    "Top1": 0.6225,
+    "correct": 94,
+    "gt_rows": 192,
+    "pred_rows": 169,
+    "churn": [
+      28,
+      4,
+      9
+    ],
+    "visible_events": {
+      "removed": 29,
+      "added": 34,
+      "renamed": 5,
+      "per_frame": 0.895
+    }
+  },
+  {
+    "tag": "B1_on",
+    "guard": "1",
+    "n_updates": 96,
+    "update_rate_per_s": 4.364,
+    "fast_ratio": 0.0,
+    "P": 0.6402,
+    "R": 0.6302,
+    "Top1": 0.7246,
+    "correct": 121,
+    "gt_rows": 192,
+    "pred_rows": 189,
+    "churn": [
+      31,
+      6,
+      29
+    ],
+    "visible_events": {
+      "removed": 32,
+      "added": 40,
+      "renamed": 6,
+      "per_frame": 0.821
+    }
+  },
+  {
+    "tag": "B2_on",
+    "guard": "1",
+    "n_updates": 101,
+    "update_rate_per_s": 4.591,
+    "fast_ratio": 0.0,
+    "P": 0.5926,
+    "R": 0.5833,
+    "Top1": 0.6588,
+    "correct": 112,
+    "gt_rows": 192,
+    "pred_rows": 189,
+    "churn": [
+      26,
+      4,
+      13
+    ],
+    "visible_events": {
+      "removed": 26,
+      "added": 31,
+      "renamed": 4,
+      "per_frame": 0.61
+    }
+  },
+  {
+    "tag": "A2_off",
+    "guard": "0",
+    "n_updates": 88,
+    "update_rate_per_s": 4.0,
+    "fast_ratio": 0.0,
+    "P": 0.7012,
+    "R": 0.599,
+    "Top1": 0.8099,
+    "correct": 115,
+    "gt_rows": 192,
+    "pred_rows": 164,
+    "churn": [
+      29,
+      4,
+      3
+    ],
+    "visible_events": {
+      "removed": 31,
+      "added": 34,
+      "renamed": 4,
+      "per_frame": 0.793
+    }
+  }
+]

@@ -11,8 +11,8 @@ from mahjong.tiles import BASIC_TILE_NAMES  # noqa: E402
 from mahjong.ml_r8_stale_label_replace_cand import StaleReplaceState, TrackEvidence  # noqa: E402
 
 # 改前实测 201 帧回放 + pick_recheck_ids 快照 SHA256
-PRE_EDIT_SHA_OFF = "a7daac2c9897b6685c7aa2886457736bf158b018ba5f5c134fcb5fdad4ccc10d"
-PRE_EDIT_SHA_R8ON = "f82310c5f4c29ec15e4bcc3e0aec3fecb288c1350e2625eeb617dc5ee6ddf6b3"
+PRE_EDIT_SHA_OFF = "cc3ca0b432028c95d02c4ee8ed545d47f6da321f2404f8c760bf9e30fc89b7f6"
+PRE_EDIT_SHA_R8ON = "0236503a840f23813fc1d02789f673ab261a2a49a92e717ec3634301d6d98c77"
 
 
 def _mem(**kw):

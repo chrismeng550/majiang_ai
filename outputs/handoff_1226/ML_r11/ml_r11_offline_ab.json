@@ -1,0 +1,745 @@
+{
+  "white_fix_default": true,
+  "caches": {
+    "dense": {
+      "off": {
+        "raw_40_100": {
+          "P": 0.7765,
+          "R": 0.8073,
+          "Top1": 0.9635,
+          "correct": 264,
+          "gt": 327,
+          "pred": 340,
+          "churn": [
+            71,
+            45,
+            55
+          ]
+        },
+        "prod_64_83": {
+          "P": 0.8483,
+          "R": 0.7865,
+          "Top1": 0.9742,
+          "correct": 151,
+          "gt": 192,
+          "pred": 178,
+          "churn": [
+            71,
+            33,
+            30
+          ]
+        },
+        "misplace_raw": 4,
+        "wrong_rows_raw": 10,
+        "events_n": 0,
+        "events": [],
+        "ghosts_now": 0,
+        "fixed_broken_raw": [
+          0,
+          0
+        ],
+        "fixed_broken_prod": [
+          0,
+          0
+        ]
+      },
+      "release": {
+        "raw_40_100": {
+          "P": 0.7913,
+          "R": 0.7768,
+          "Top1": 0.9549,
+          "correct": 254,
+          "gt": 327,
+          "pred": 321,
+          "churn": [
+            72,
+            44,
+            53
+          ]
+        },
+        "prod_64_83": {
+          "P": 0.8475,
+          "R": 0.7812,
+          "Top1": 0.974,
+          "correct": 150,
+          "gt": 192,
+          "pred": 177,
+          "churn": [
+            72,
+            33,
+            30
+          ]
+        },
+        "misplace_raw": 6,
+        "wrong_rows_raw": 13,
+        "events_n": 19,
+        "events": [
+          {
+            "t": 58.0,
+            "old": 17,
+            "new": 34,
+            "mode": "release",
+            "from": "发财",
+            "to": "8条",
+            "dist": 0.278
+          },
+          {
+            "t": 61.6,
+            "old": 25,
+            "new": 30,
+            "mode": "release",
+            "from": "西风",
+            "to": "西风",
+            "dist": 0.736
+          },
+          {
+            "t": 70.0,
+            "old": 30,
+            "new": 44,
+            "mode": "release",
+            "from": "西风",
+            "to": "发财",
+            "dist": 0.304
+          },
+          {
+            "t": 70.0,
+            "old": 44,
+            "new": 53,
+            "mode": "release",
+            "from": "发财",
+            "to": "白板",
+            "dist": 0.729
+          },
+          {
+            "t": 71.5,
+            "old": 53,
+            "new": 55,
+            "mode": "release",
+            "from": "2条",
+            "to": "白板",
+            "dist": 0.784
+          },
+          {
+            "t": 71.8,
+            "old": 39,
+            "new": 64,
+            "mode": "release",
+            "from": "北风",
+            "to": "北风",
+            "dist": 0.814
+          },
+          {
+            "t": 78.1,
+            "old": 67,
+            "new": 83,
+            "mode": "release",
+            "from": "白板",
+            "to": "西风",
+            "dist": 0.651
+          },
+          {
+            "t": 83.2,
+            "old": 43,
+            "new": 55,
+            "mode": "release",
+            "from": "9万",
+            "to": "红中",
+            "dist": 0.767
+          },
+          {
+            "t": 85.3,
+            "old": 1,
+            "new": 30,
+            "mode": "release",
+            "from": "8条",
+            "to": "北风",
+            "dist": 0.812
+          },
+          {
+            "t": 85.3,
+            "old": 69,
+            "new": 83,
+            "mode": "release",
+            "from": "1条",
+            "to": "西风",
+            "dist": 0.689
+          },
+          {
+            "t": 85.6,
+            "old": 16,
+            "new": 69,
+            "mode": "release",
+            "from": "9筒",
+            "to": "1条",
+            "dist": 0.768
+          },
+          {
+            "t": 86.8,
+            "old": 80,
+            "new": 95,
+            "mode": "release",
+            "from": "西风",
+            "to": "北风",
+            "dist": 0.713
+          },
+          {
+            "t": 93.1,
+            "old": 83,
+            "new": 101,
+            "mode": "release",
+            "from": "西风",
+            "to": "2条",
+            "dist": 0.819
+          },
+          {
+            "t": 96.1,
+            "old": 122,
+            "new": 159,
+            "mode": "release",
+            "from": "白板",
+            "to": "9万",
+            "dist": 0.831
+          },
+          {
+            "t": 96.7,
+            "old": 141,
+            "new": 150,
+            "mode": "release",
+            "from": "2条",
+            "to": "南风",
+            "dist": 0.76
+          },
+          {
+            "t": 96.7,
+            "old": 149,
+            "new": 159,
+            "mode": "release",
+            "from": "发财",
+            "to": "9万",
+            "dist": 0.811
+          },
+          {
+            "t": 97.0,
+            "old": 101,
+            "new": 103,
+            "mode": "release",
+            "from": "2条",
+            "to": "西风",
+            "dist": 0.285
+          },
+          {
+            "t": 97.0,
+            "old": 159,
+            "new": 163,
+            "mode": "release",
+            "from": "9万",
+            "to": "9万",
+            "dist": 0.497
+          },
+          {
+            "t": 99.4,
+            "old": 150,
+            "new": 169,
+            "mode": "release",
+            "from": "南风",
+            "to": "南风",
+            "dist": 0.814
+          }
+        ],
+        "ghosts_now": 5,
+        "fixed_broken_raw": [
+          0,
+          2
+        ],
+        "fixed_broken_prod": [
+          0,
+          0
+        ]
+      },
+      "rebind": {
+        "raw_40_100": {
+          "P": 0.7805,
+          "R": 0.7829,
+          "Top1": 0.9377,
+          "correct": 256,
+          "gt": 327,
+          "pred": 328,
+          "churn": [
+            74,
+            37,
+            51
+          ]
+        },
+        "prod_64_83": {
+          "P": 0.8793,
+          "R": 0.7969,
+          "Top1": 0.9684,
+          "correct": 153,
+          "gt": 192,
+          "pred": 174,
+          "churn": [
+            73,
+            27,
+            28
+          ]
+        },
+        "misplace_raw": 6,
+        "wrong_rows_raw": 13,
+        "events_n": 13,
+        "events": [
+          {
+            "t": 58.0,
+            "old": 17,
+            "new": 34,
+            "mode": "rebind",
+            "from": "发财",
+            "to": "8条",
+            "dist": 0.278
+          },
+          {
+            "t": 61.6,
+            "old": 25,
+            "new": 30,
+            "mode": "rebind",
+            "from": "西风",
+            "to": "西风",
+            "dist": 0.736
+          },
+          {
+            "t": 68.2,
+            "old": 41,
+            "new": 43,
+            "mode": "rebind",
+            "from": "白板",
+            "to": "北风",
+            "dist": 0.801
+          },
+          {
+            "t": 70.0,
+            "old": 47,
+            "new": 49,
+            "mode": "rebind",
+            "from": "发财",
+            "to": "白板",
+            "dist": 0.729
+          },
+          {
+            "t": 76.9,
+            "old": 38,
+            "new": 51,
+            "mode": "rebind",
+            "from": "西风",
+            "to": "红中",
+            "dist": 0.643
+          },
+          {
+            "t": 78.1,
+            "old": 62,
+            "new": 78,
+            "mode": "rebind",
+            "from": "白板",
+            "to": "西风",
+            "dist": 0.651
+          },
+          {
+            "t": 84.4,
+            "old": 74,
+            "new": 83,
+            "mode": "rebind",
+            "from": "9万",
+            "to": "8条",
+            "dist": 0.69
+          },
+          {
+            "t": 88.6,
+            "old": 92,
+            "new": 99,
+            "mode": "rebind",
+            "from": "9筒",
+            "to": "3筒",
+            "dist": 0.58
+          },
+          {
+            "t": 90.7,
+            "old": 82,
+            "new": 127,
+            "mode": "rebind",
+            "from": "西风",
+            "to": "9筒",
+            "dist": 0.833
+          },
+          {
+            "t": 95.8,
+            "old": 117,
+            "new": 123,
+            "mode": "rebind",
+            "from": "白板",
+            "to": "南风",
+            "dist": 0.535
+          },
+          {
+            "t": 96.7,
+            "old": 129,
+            "new": 160,
+            "mode": "rebind",
+            "from": "2条",
+            "to": "2条",
+            "dist": 0.821
+          },
+          {
+            "t": 97.0,
+            "old": 137,
+            "new": 156,
+            "mode": "rebind",
+            "from": "9万",
+            "to": "9万",
+            "dist": 0.497
+          },
+          {
+            "t": 99.4,
+            "old": 77,
+            "new": 92,
+            "mode": "rebind",
+            "from": "南风",
+            "to": "白板",
+            "dist": 0.277
+          }
+        ],
+        "ghosts_now": 0,
+        "fixed_broken_raw": [
+          3,
+          12
+        ],
+        "fixed_broken_prod": [
+          1,
+          4
+        ]
+      }
+    },
+    "sparse": {
+      "off": {
+        "raw_40_100": {
+          "P": 0.6307,
+          "R": 0.5902,
+          "Top1": 0.8319,
+          "correct": 193,
+          "gt": 327,
+          "pred": 306,
+          "churn": [
+            35,
+            25,
+            13
+          ]
+        },
+        "prod_64_83": {
+          "P": 0.745,
+          "R": 0.5781,
+          "Top1": 0.8605,
+          "correct": 111,
+          "gt": 192,
+          "pred": 149,
+          "churn": [
+            42,
+            19,
+            9
+          ]
+        },
+        "misplace_raw": 17,
+        "wrong_rows_raw": 36,
+        "events_n": 0,
+        "events": [],
+        "ghosts_now": 0,
+        "fixed_broken_raw": [
+          0,
+          0
+        ],
+        "fixed_broken_prod": [
+          0,
+          0
+        ]
+      },
+      "release": {
+        "raw_40_100": {
+          "P": 0.6678,
+          "R": 0.5902,
+          "Top1": 0.8578,
+          "correct": 193,
+          "gt": 327,
+          "pred": 289,
+          "churn": [
+            33,
+            25,
+            15
+          ]
+        },
+        "prod_64_83": {
+          "P": 0.7724,
+          "R": 0.5833,
+          "Top1": 0.896,
+          "correct": 112,
+          "gt": 192,
+          "pred": 145,
+          "churn": [
+            41,
+            20,
+            13
+          ]
+        },
+        "misplace_raw": 17,
+        "wrong_rows_raw": 36,
+        "events_n": 13,
+        "events": [
+          {
+            "t": 65.2,
+            "old": 17,
+            "new": 24,
+            "mode": "release",
+            "from": "白板",
+            "to": "北风",
+            "dist": 0.564
+          },
+          {
+            "t": 66.1,
+            "old": 24,
+            "new": 26,
+            "mode": "release",
+            "from": "北风",
+            "to": "北风",
+            "dist": 0.829
+          },
+          {
+            "t": 73.3,
+            "old": 19,
+            "new": 24,
+            "mode": "release",
+            "from": "西风",
+            "to": "1条",
+            "dist": 0.238
+          },
+          {
+            "t": 76.9,
+            "old": 1,
+            "new": 30,
+            "mode": "release",
+            "from": "北风",
+            "to": "北风",
+            "dist": 0.723
+          },
+          {
+            "t": 76.9,
+            "old": 35,
+            "new": 41,
+            "mode": "release",
+            "from": "北风",
+            "to": "北风",
+            "dist": 0.785
+          },
+          {
+            "t": 85.0,
+            "old": 33,
+            "new": 41,
+            "mode": "release",
+            "from": "9万",
+            "to": "北风",
+            "dist": 0.685
+          },
+          {
+            "t": 89.5,
+            "old": 7,
+            "new": 19,
+            "mode": "release",
+            "from": "3筒",
+            "to": "西风",
+            "dist": 0.772
+          },
+          {
+            "t": 90.4,
+            "old": 30,
+            "new": 69,
+            "mode": "release",
+            "from": "北风",
+            "to": "南风",
+            "dist": 0.362
+          },
+          {
+            "t": 90.4,
+            "old": 40,
+            "new": 52,
+            "mode": "release",
+            "from": "北风",
+            "to": "红中",
+            "dist": 0.469
+          },
+          {
+            "t": 91.3,
+            "old": 41,
+            "new": 71,
+            "mode": "release",
+            "from": "北风",
+            "to": "南风",
+            "dist": 0.838
+          },
+          {
+            "t": 93.1,
+            "old": 56,
+            "new": 72,
+            "mode": "release",
+            "from": "9筒",
+            "to": "3筒",
+            "dist": 0.748
+          },
+          {
+            "t": 94.9,
+            "old": 63,
+            "new": 72,
+            "mode": "release",
+            "from": "发财",
+            "to": "2条",
+            "dist": 0.519
+          },
+          {
+            "t": 97.6,
+            "old": 25,
+            "new": 77,
+            "mode": "release",
+            "from": "发财",
+            "to": "1条",
+            "dist": 0.345
+          }
+        ],
+        "ghosts_now": 6,
+        "fixed_broken_raw": [
+          6,
+          3
+        ],
+        "fixed_broken_prod": [
+          3,
+          1
+        ]
+      },
+      "rebind": {
+        "raw_40_100": {
+          "P": 0.6906,
+          "R": 0.6758,
+          "Top1": 0.884,
+          "correct": 221,
+          "gt": 327,
+          "pred": 320,
+          "churn": [
+            28,
+            24,
+            16
+          ]
+        },
+        "prod_64_83": {
+          "P": 0.8299,
+          "R": 0.6354,
+          "Top1": 0.9242,
+          "correct": 122,
+          "gt": 192,
+          "pred": 147,
+          "churn": [
+            39,
+            17,
+            12
+          ]
+        },
+        "misplace_raw": 18,
+        "wrong_rows_raw": 32,
+        "events_n": 9,
+        "events": [
+          {
+            "t": 65.2,
+            "old": 17,
+            "new": 24,
+            "mode": "rebind",
+            "from": "白板",
+            "to": "北风",
+            "dist": 0.564
+          },
+          {
+            "t": 73.3,
+            "old": 19,
+            "new": 31,
+            "mode": "rebind",
+            "from": "西风",
+            "to": "1条",
+            "dist": 0.238
+          },
+          {
+            "t": 74.2,
+            "old": 26,
+            "new": 34,
+            "mode": "rebind",
+            "from": "北风",
+            "to": "红中",
+            "dist": 0.808
+          },
+          {
+            "t": 76.9,
+            "old": 1,
+            "new": 25,
+            "mode": "rebind",
+            "from": "北风",
+            "to": "北风",
+            "dist": 0.723
+          },
+          {
+            "t": 76.9,
+            "old": 36,
+            "new": 43,
+            "mode": "rebind",
+            "from": "北风",
+            "to": "北风",
+            "dist": 0.828
+          },
+          {
+            "t": 88.6,
+            "old": 7,
+            "new": 35,
+            "mode": "rebind",
+            "from": "西风",
+            "to": "北风",
+            "dist": 0.787
+          },
+          {
+            "t": 94.9,
+            "old": 42,
+            "new": 66,
+            "mode": "rebind",
+            "from": "红中",
+            "to": "8条",
+            "dist": 0.63
+          },
+          {
+            "t": 94.9,
+            "old": 44,
+            "new": 57,
+            "mode": "rebind",
+            "from": "西风",
+            "to": "9筒",
+            "dist": 0.401
+          },
+          {
+            "t": 98.5,
+            "old": 46,
+            "new": 86,
+            "mode": "rebind",
+            "from": "红中",
+            "to": "北风",
+            "dist": 0.573
+          }
+        ],
+        "ghosts_now": 0,
+        "fixed_broken_raw": [
+          11,
+          4
+        ],
+        "fixed_broken_prod": [
+          4,
+          1
+        ]
+      }
+    }
+  }
+}

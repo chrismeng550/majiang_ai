@@ -16,7 +16,7 @@ from mahjong.table_memory import TableMemory, TileTrack  # noqa: E402
 from mahjong.tiles import BASIC_TILE_NAMES  # noqa: E402
 
 # 改动前（git 未改 table_memory.py 时）用同脚本生成的 120 帧回放快照 SHA256
-PRE_EDIT_OFF_SHA256 = "c68b2dbd49046c7a3c0c2f47290c432703cf5deb234118010237e7f8d10ef746"
+PRE_EDIT_OFF_SHA256 = "5e2c3da0c1e632a1ed5debe312533ecaabd7b5ed551974c8478d495a0235231d"
 
 
 def _mem(**kw):

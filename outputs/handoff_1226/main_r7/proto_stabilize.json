@@ -1,0 +1,434 @@
+{
+ "dense": {
+  "(64, 83)": {
+   "base": {
+    "metrics": {
+     "P": 0.8483,
+     "R": 0.7865,
+     "Top1": 0.9742,
+     "correct": 151,
+     "gt": 192,
+     "pred": 178,
+     "churn": [
+      28,
+      15,
+      16
+     ]
+    },
+    "events": {
+     "removed": 28,
+     "added": 31,
+     "renamed": 15,
+     "events_per_frame": 1.072
+    }
+   },
+   "hold2": {
+    "metrics": {
+     "P": 0.8146,
+     "R": 0.7552,
+     "Top1": 0.9355,
+     "correct": 145,
+     "gt": 192,
+     "pred": 178,
+     "churn": [
+      28,
+      14,
+      6
+     ]
+    },
+    "events": {
+     "removed": 28,
+     "added": 31,
+     "renamed": 14,
+     "events_per_frame": 1.058
+    }
+   },
+   "hold3": {
+    "metrics": {
+     "P": 0.7978,
+     "R": 0.7396,
+     "Top1": 0.9161,
+     "correct": 142,
+     "gt": 192,
+     "pred": 178,
+     "churn": [
+      28,
+      11,
+      6
+     ]
+    },
+    "events": {
+     "removed": 28,
+     "added": 31,
+     "renamed": 11,
+     "events_per_frame": 1.014
+    }
+   },
+   "hold2_grace3": {
+    "metrics": {
+     "P": 0.7978,
+     "R": 0.7604,
+     "Top1": 0.9241,
+     "correct": 146,
+     "gt": 192,
+     "pred": 183,
+     "churn": [
+      24,
+      15,
+      7
+     ]
+    },
+    "events": {
+     "removed": 24,
+     "added": 28,
+     "renamed": 15,
+     "events_per_frame": 0.971
+    }
+   },
+   "hold2_grace5": {
+    "metrics": {
+     "P": 0.7935,
+     "R": 0.7604,
+     "Top1": 0.9241,
+     "correct": 146,
+     "gt": 192,
+     "pred": 184,
+     "churn": [
+      23,
+      15,
+      6
+     ]
+    },
+    "events": {
+     "removed": 23,
+     "added": 27,
+     "renamed": 15,
+     "events_per_frame": 0.942
+    }
+   }
+  },
+  "(40, 100)": {
+   "base": {
+    "metrics": {
+     "P": 0.866,
+     "R": 0.7706,
+     "Top1": 0.9655,
+     "correct": 252,
+     "gt": 327,
+     "pred": 291,
+     "churn": [
+      71,
+      33,
+      30
+     ]
+    },
+    "events": {
+     "removed": 71,
+     "added": 82,
+     "renamed": 33,
+     "events_per_frame": 0.93
+    }
+   },
+   "hold2": {
+    "metrics": {
+     "P": 0.8419,
+     "R": 0.7492,
+     "Top1": 0.9387,
+     "correct": 245,
+     "gt": 327,
+     "pred": 291,
+     "churn": [
+      70,
+      35,
+      25
+     ]
+    },
+    "events": {
+     "removed": 70,
+     "added": 81,
+     "renamed": 35,
+     "events_per_frame": 0.93
+    }
+   },
+   "hold3": {
+    "metrics": {
+     "P": 0.8282,
+     "R": 0.737,
+     "Top1": 0.9234,
+     "correct": 241,
+     "gt": 327,
+     "pred": 291,
+     "churn": [
+      70,
+      32,
+      25
+     ]
+    },
+    "events": {
+     "removed": 70,
+     "added": 81,
+     "renamed": 32,
+     "events_per_frame": 0.915
+    }
+   },
+   "hold2_grace3": {
+    "metrics": {
+     "P": 0.817,
+     "R": 0.7645,
+     "Top1": 0.9294,
+     "correct": 250,
+     "gt": 327,
+     "pred": 306,
+     "churn": [
+      60,
+      37,
+      20
+     ]
+    },
+    "events": {
+     "removed": 60,
+     "added": 71,
+     "renamed": 37,
+     "events_per_frame": 0.84
+    }
+   },
+   "hold2_grace5": {
+    "metrics": {
+     "P": 0.8149,
+     "R": 0.7676,
+     "Top1": 0.9296,
+     "correct": 251,
+     "gt": 327,
+     "pred": 308,
+     "churn": [
+      58,
+      38,
+      19
+     ]
+    },
+    "events": {
+     "removed": 58,
+     "added": 69,
+     "renamed": 38,
+     "events_per_frame": 0.825
+    }
+   }
+  }
+ },
+ "sparse": {
+  "(64, 83)": {
+   "base": {
+    "metrics": {
+     "P": 0.745,
+     "R": 0.5781,
+     "Top1": 0.8605,
+     "correct": 111,
+     "gt": 192,
+     "pred": 149,
+     "churn": [
+      15,
+      9,
+      3
+     ]
+    },
+    "events": {
+     "removed": 15,
+     "added": 20,
+     "renamed": 9,
+     "events_per_frame": 2.0
+    }
+   },
+   "hold2": {
+    "metrics": {
+     "P": 0.7047,
+     "R": 0.5469,
+     "Top1": 0.814,
+     "correct": 105,
+     "gt": 192,
+     "pred": 149,
+     "churn": [
+      15,
+      11,
+      8
+     ]
+    },
+    "events": {
+     "removed": 15,
+     "added": 20,
+     "renamed": 11,
+     "events_per_frame": 2.091
+    }
+   },
+   "hold3": {
+    "metrics": {
+     "P": 0.6779,
+     "R": 0.526,
+     "Top1": 0.7829,
+     "correct": 101,
+     "gt": 192,
+     "pred": 149,
+     "churn": [
+      15,
+      10,
+      8
+     ]
+    },
+    "events": {
+     "removed": 15,
+     "added": 20,
+     "renamed": 10,
+     "events_per_frame": 2.045
+    }
+   },
+   "hold2_grace3": {
+    "metrics": {
+     "P": 0.6818,
+     "R": 0.5469,
+     "Top1": 0.8015,
+     "correct": 105,
+     "gt": 192,
+     "pred": 154,
+     "churn": [
+      15,
+      12,
+      11
+     ]
+    },
+    "events": {
+     "removed": 15,
+     "added": 20,
+     "renamed": 12,
+     "events_per_frame": 2.136
+    }
+   },
+   "hold2_grace5": {
+    "metrics": {
+     "P": 0.6731,
+     "R": 0.5469,
+     "Top1": 0.8015,
+     "correct": 105,
+     "gt": 192,
+     "pred": 156,
+     "churn": [
+      15,
+      12,
+      11
+     ]
+    },
+    "events": {
+     "removed": 15,
+     "added": 20,
+     "renamed": 12,
+     "events_per_frame": 2.136
+    }
+   }
+  },
+  "(40, 100)": {
+   "base": {
+    "metrics": {
+     "P": 0.754,
+     "R": 0.581,
+     "Top1": 0.8559,
+     "correct": 190,
+     "gt": 327,
+     "pred": 252,
+     "churn": [
+      42,
+      19,
+      9
+     ]
+    },
+    "events": {
+     "removed": 42,
+     "added": 49,
+     "renamed": 19,
+     "events_per_frame": 1.667
+    }
+   },
+   "hold2": {
+    "metrics": {
+     "P": 0.7024,
+     "R": 0.5413,
+     "Top1": 0.7973,
+     "correct": 177,
+     "gt": 327,
+     "pred": 252,
+     "churn": [
+      42,
+      24,
+      14
+     ]
+    },
+    "events": {
+     "removed": 42,
+     "added": 49,
+     "renamed": 24,
+     "events_per_frame": 1.742
+    }
+   },
+   "hold3": {
+    "metrics": {
+     "P": 0.6706,
+     "R": 0.5168,
+     "Top1": 0.7613,
+     "correct": 169,
+     "gt": 327,
+     "pred": 252,
+     "churn": [
+      42,
+      21,
+      14
+     ]
+    },
+    "events": {
+     "removed": 42,
+     "added": 49,
+     "renamed": 21,
+     "events_per_frame": 1.697
+    }
+   },
+   "hold2_grace3": {
+    "metrics": {
+     "P": 0.6533,
+     "R": 0.5474,
+     "Top1": 0.7783,
+     "correct": 179,
+     "gt": 327,
+     "pred": 274,
+     "churn": [
+      36,
+      28,
+      18
+     ]
+    },
+    "events": {
+     "removed": 36,
+     "added": 44,
+     "renamed": 28,
+     "events_per_frame": 1.636
+    }
+   },
+   "hold2_grace5": {
+    "metrics": {
+     "P": 0.6335,
+     "R": 0.5443,
+     "Top1": 0.7706,
+     "correct": 178,
+     "gt": 327,
+     "pred": 281,
+     "churn": [
+      30,
+      28,
+      16
+     ]
+    },
+    "events": {
+     "removed": 30,
+     "added": 41,
+     "renamed": 28,
+     "events_per_frame": 1.5
+    }
+   }
+  }
+ }
+}

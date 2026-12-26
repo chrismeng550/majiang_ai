@@ -1,0 +1,591 @@
+{
+  "auto_fast_lag_default": 1.8,
+  "grid": [
+    {
+      "afl": 1.1,
+      "step": 0.31,
+      "jitter": 0.0,
+      "avg_fast_off_ratio": 0.2132,
+      "avg_misfire_ratio": 0.2132
+    },
+    {
+      "afl": 1.1,
+      "step": 0.31,
+      "jitter": 0.05,
+      "avg_fast_off_ratio": 0.2049,
+      "avg_misfire_ratio": 0.2049
+    },
+    {
+      "afl": 1.1,
+      "step": 0.38,
+      "jitter": 0.06,
+      "avg_fast_off_ratio": 0.2572,
+      "avg_misfire_ratio": 0.2572
+    },
+    {
+      "afl": 1.1,
+      "step": 0.28,
+      "jitter": 0.04,
+      "avg_fast_off_ratio": 0.173,
+      "avg_misfire_ratio": 0.173
+    },
+    {
+      "afl": 1.8,
+      "step": 0.31,
+      "jitter": 0.0,
+      "avg_fast_off_ratio": 0.0,
+      "avg_misfire_ratio": 0.0
+    },
+    {
+      "afl": 1.8,
+      "step": 0.31,
+      "jitter": 0.05,
+      "avg_fast_off_ratio": 0.0,
+      "avg_misfire_ratio": 0.0
+    },
+    {
+      "afl": 1.8,
+      "step": 0.38,
+      "jitter": 0.06,
+      "avg_fast_off_ratio": 0.0,
+      "avg_misfire_ratio": 0.0
+    },
+    {
+      "afl": 1.8,
+      "step": 0.28,
+      "jitter": 0.04,
+      "avg_fast_off_ratio": 0.0,
+      "avg_misfire_ratio": 0.0
+    }
+  ],
+  "rows": [
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.1,
+      "n": 136,
+      "fast_off": 29,
+      "fast_on": 0,
+      "misfire": 29,
+      "fast_off_ratio": 0.2132,
+      "misfire_ratio": 0.2132
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.1,
+      "n": 136,
+      "fast_off": 29,
+      "fast_on": 0,
+      "misfire": 29,
+      "fast_off_ratio": 0.2132,
+      "misfire_ratio": 0.2132
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.1,
+      "n": 136,
+      "fast_off": 29,
+      "fast_on": 0,
+      "misfire": 29,
+      "fast_off_ratio": 0.2132,
+      "misfire_ratio": 0.2132
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.1,
+      "n": 136,
+      "fast_off": 29,
+      "fast_on": 0,
+      "misfire": 29,
+      "fast_off_ratio": 0.2132,
+      "misfire_ratio": 0.2132
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.1,
+      "n": 136,
+      "fast_off": 29,
+      "fast_on": 0,
+      "misfire": 29,
+      "fast_off_ratio": 0.2132,
+      "misfire_ratio": 0.2132
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.1,
+      "n": 136,
+      "fast_off": 29,
+      "fast_on": 0,
+      "misfire": 29,
+      "fast_off_ratio": 0.2132,
+      "misfire_ratio": 0.2132
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.1,
+      "n": 134,
+      "fast_off": 28,
+      "fast_on": 0,
+      "misfire": 28,
+      "fast_off_ratio": 0.209,
+      "misfire_ratio": 0.209
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.1,
+      "n": 137,
+      "fast_off": 27,
+      "fast_on": 0,
+      "misfire": 27,
+      "fast_off_ratio": 0.1971,
+      "misfire_ratio": 0.1971
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.1,
+      "n": 135,
+      "fast_off": 28,
+      "fast_on": 0,
+      "misfire": 28,
+      "fast_off_ratio": 0.2074,
+      "misfire_ratio": 0.2074
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.1,
+      "n": 135,
+      "fast_off": 26,
+      "fast_on": 0,
+      "misfire": 26,
+      "fast_off_ratio": 0.1926,
+      "misfire_ratio": 0.1926
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.1,
+      "n": 138,
+      "fast_off": 27,
+      "fast_on": 0,
+      "misfire": 27,
+      "fast_off_ratio": 0.1957,
+      "misfire_ratio": 0.1957
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.1,
+      "n": 136,
+      "fast_off": 31,
+      "fast_on": 0,
+      "misfire": 31,
+      "fast_off_ratio": 0.2279,
+      "misfire_ratio": 0.2279
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.1,
+      "n": 108,
+      "fast_off": 26,
+      "fast_on": 0,
+      "misfire": 26,
+      "fast_off_ratio": 0.2407,
+      "misfire_ratio": 0.2407
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.1,
+      "n": 111,
+      "fast_off": 30,
+      "fast_on": 0,
+      "misfire": 30,
+      "fast_off_ratio": 0.2703,
+      "misfire_ratio": 0.2703
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.1,
+      "n": 110,
+      "fast_off": 30,
+      "fast_on": 0,
+      "misfire": 30,
+      "fast_off_ratio": 0.2727,
+      "misfire_ratio": 0.2727
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.1,
+      "n": 109,
+      "fast_off": 29,
+      "fast_on": 0,
+      "misfire": 29,
+      "fast_off_ratio": 0.2661,
+      "misfire_ratio": 0.2661
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.1,
+      "n": 112,
+      "fast_off": 25,
+      "fast_on": 0,
+      "misfire": 25,
+      "fast_off_ratio": 0.2232,
+      "misfire_ratio": 0.2232
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.1,
+      "n": 111,
+      "fast_off": 30,
+      "fast_on": 0,
+      "misfire": 30,
+      "fast_off_ratio": 0.2703,
+      "misfire_ratio": 0.2703
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.1,
+      "n": 149,
+      "fast_off": 30,
+      "fast_on": 0,
+      "misfire": 30,
+      "fast_off_ratio": 0.2013,
+      "misfire_ratio": 0.2013
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.1,
+      "n": 151,
+      "fast_off": 25,
+      "fast_on": 0,
+      "misfire": 25,
+      "fast_off_ratio": 0.1656,
+      "misfire_ratio": 0.1656
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.1,
+      "n": 150,
+      "fast_off": 27,
+      "fast_on": 0,
+      "misfire": 27,
+      "fast_off_ratio": 0.18,
+      "misfire_ratio": 0.18
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.1,
+      "n": 150,
+      "fast_off": 24,
+      "fast_on": 0,
+      "misfire": 24,
+      "fast_off_ratio": 0.16,
+      "misfire_ratio": 0.16
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.1,
+      "n": 152,
+      "fast_off": 24,
+      "fast_on": 0,
+      "misfire": 24,
+      "fast_off_ratio": 0.1579,
+      "misfire_ratio": 0.1579
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.1,
+      "n": 150,
+      "fast_off": 26,
+      "fast_on": 0,
+      "misfire": 26,
+      "fast_off_ratio": 0.1733,
+      "misfire_ratio": 0.1733
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.8,
+      "n": 136,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.8,
+      "n": 136,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.8,
+      "n": 136,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.8,
+      "n": 136,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.8,
+      "n": 136,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.0,
+      "afl": 1.8,
+      "n": 136,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.8,
+      "n": 134,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.8,
+      "n": 137,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.8,
+      "n": 135,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.8,
+      "n": 135,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.8,
+      "n": 138,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.31,
+      "jitter": 0.05,
+      "afl": 1.8,
+      "n": 136,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.8,
+      "n": 108,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.8,
+      "n": 111,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.8,
+      "n": 110,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.8,
+      "n": 109,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.8,
+      "n": 112,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.38,
+      "jitter": 0.06,
+      "afl": 1.8,
+      "n": 111,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.8,
+      "n": 149,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.8,
+      "n": 151,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.8,
+      "n": 150,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.8,
+      "n": 150,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.8,
+      "n": 152,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    },
+    {
+      "step": 0.28,
+      "jitter": 0.04,
+      "afl": 1.8,
+      "n": 150,
+      "fast_off": 0,
+      "fast_on": 0,
+      "misfire": 0,
+      "fast_off_ratio": 0.0,
+      "misfire_ratio": 0.0
+    }
+  ]
+}

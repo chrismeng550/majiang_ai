@@ -1,0 +1,117 @@
+{
+ "tag": "probe",
+ "cache": "sparse",
+ "n_frames": 67,
+ "latency_ms": {
+  "base_mean": 291.4,
+  "cand_mean": 406.6,
+  "base_p90": 393.6,
+  "cand_p90": 542.1,
+  "delta_mean": 115.2
+ },
+ "roi2_rows_total": 0,
+ "perception": {
+  "base": {
+   "hit": 279,
+   "miss": 34,
+   "fp": 142
+  },
+  "cand": {
+   "hit": 292,
+   "miss": 21,
+   "fp": 161
+  },
+  "fixed": 14,
+  "broken": 1
+ },
+ "ledger": {
+  "raw": {
+   "base": {
+    "P": 0.6352,
+    "R": 0.5963,
+    "Top1": 0.8405,
+    "churn": [
+     32,
+     25,
+     13
+    ],
+    "correct": 195,
+    "pred_rows": 307,
+    "gt_rows": 327
+   },
+   "cand": {
+    "P": 0.5842,
+    "R": 0.5413,
+    "Top1": 0.8194,
+    "churn": [
+     31,
+     18,
+     9
+    ],
+    "correct": 177,
+    "pred_rows": 303,
+    "gt_rows": 327
+   },
+   "fixed": 12,
+   "broken": 23
+  },
+  "prod": {
+   "base": {
+    "P": 0.7393,
+    "R": 0.581,
+    "Top1": 0.8559,
+    "churn": [
+     39,
+     20,
+     9
+    ],
+    "correct": 190,
+    "pred_rows": 257,
+    "gt_rows": 327
+   },
+   "cand": {
+    "P": 0.7945,
+    "R": 0.5321,
+    "Top1": 0.9206,
+    "churn": [
+     33,
+     13,
+     14
+    ],
+    "correct": 174,
+    "pred_rows": 219,
+    "gt_rows": 327
+   },
+   "fixed": 9,
+   "broken": 6
+  },
+  "prod_64_83": {
+   "base": {
+    "P": 0.7208,
+    "R": 0.5781,
+    "Top1": 0.8605,
+    "churn": [
+     39,
+     20,
+     9
+    ],
+    "correct": 111,
+    "pred_rows": 154,
+    "gt_rows": 192
+   },
+   "cand": {
+    "P": 0.8203,
+    "R": 0.5469,
+    "Top1": 0.9545,
+    "churn": [
+     33,
+     13,
+     14
+    ],
+    "correct": 105,
+    "pred_rows": 128,
+    "gt_rows": 192
+   }
+  }
+ }
+}

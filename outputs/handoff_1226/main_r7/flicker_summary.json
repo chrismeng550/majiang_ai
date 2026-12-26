@@ -1,0 +1,76 @@
+{
+  "start": 64.0,
+  "dur": 19.0,
+  "n_snaps": 73,
+  "n_filter_frames": 73,
+  "fast_frames": 1,
+  "fast_ratio": 0.0137,
+  "visible_toggles_total": 48,
+  "visible_toggles_per_frame": 0.667,
+  "hide_times_top": [
+    [
+      2,
+      7
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      30,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      36,
+      1
+    ]
+  ],
+  "removed_reasons_top": [
+    [
+      "dead_occluded:occluded",
+      18
+    ],
+    [
+      "fp:9筒",
+      6
+    ],
+    [
+      "fp:白板",
+      4
+    ],
+    [
+      "fp:西风",
+      2
+    ],
+    [
+      "fp:北风",
+      2
+    ],
+    [
+      "fp:发财",
+      1
+    ],
+    [
+      "fp:3筒",
+      1
+    ]
+  ],
+  "raw_rows_avg": 6.4,
+  "final_rows_avg": 5.93
+}

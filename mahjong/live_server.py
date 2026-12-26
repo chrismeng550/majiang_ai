@@ -135,6 +135,24 @@ VIDEO_EXTS = (".mp4", ".mov", ".m4v", ".mkv", ".avi", ".webm")
 AUTO_FRESH_TOL = 3.0
 AUTO_STALE_TOL = 8.0
 AUTO_FAST_LAG = 1.8   # 上一帧处理期间目标时间前进超过该值 → 本帧走快速模式（跳过桌面牌复核）
+
+
+def _fast_bucket_fix_enabled() -> bool:
+    """RT_r6 候选：fast 判定去掉"整秒桶 last_bucket 截断"这一路（默认关，MAHJONG_FAST_BUCKET_FIX=1 开）。
+    该路用 int(run_t) 截断，上一帧小数偏大时下一帧跨整秒会让 run_t-last_bucket 虚高 ~1s，
+    在 worker 并未真正落后（run_t-last_t_seen 很小）时误触发 fast。开启后仅用真实间隔 + chase 判定。"""
+    return str(os.environ.get("MAHJONG_FAST_BUCKET_FIX", "0")).strip().lower() not in ("0", "false", "off", "no", "")
+
+
+def _compute_fast(chase: int, last_t_seen, last_bucket, run_t: float, _afl: float, bucket_fix: bool) -> bool:
+    """fast 判定纯函数。bucket_fix=False 与原逻辑逐字节一致（含 last_bucket 整秒桶那一路）；
+    True 时去掉 last_bucket 路，只保留 chase 与真实间隔 last_t_seen。"""
+    base = (chase > 0) or (last_t_seen is not None and (run_t - last_t_seen) >= _afl)
+    if bucket_fix:
+        return base
+    return base or (last_bucket is not None and (run_t - float(last_bucket)) >= _afl)
+
+
 # 手牌锁定后不再逐帧重认：每隔这么久才完整识别一次手牌（发现出牌/摸牌、允许重锁），
 # 其余帧跳过整条手牌分支（省 ~0.45s/帧，播放时识别更跟得上）；手牌框沿用上一帧做横带过滤。
 HAND_RECHECK_GAP = 1.2   # 手牌锁定后每隔多少秒复核一次（默认由 3.5 缩短到 1.2，见 MAHJONG_HAND_RECHECK_GAP）
@@ -3300,9 +3318,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 _afl = float(_afl_raw) if _afl_raw else AUTO_FAST_LAG
             except ValueError:
                 _afl = AUTO_FAST_LAG
-            fast = (chase > 0) or (
-                last_t_seen is not None and (run_t - last_t_seen) >= _afl
-            ) or (last_bucket is not None and (run_t - float(last_bucket)) >= _afl)
+            fast = _compute_fast(chase, last_t_seen, last_bucket, run_t, _afl, _fast_bucket_fix_enabled())
             # 播放中按 ROI_GAP 隔一段时间做一次 ROI 局部放大检测（保留小牌召回，同时大幅降低平均帧耗时）；
             # 桌面有明显变化（desk_diff >= KEYFRAME_DIFF）时立即做一次；暂停/几乎停住时每次都做。
             # R8-P15：fast 追赶帧也允许按间隔做中央放大 ROI（否则连续播放几乎全是 fast 帧，小牌永远不做放大检测）
