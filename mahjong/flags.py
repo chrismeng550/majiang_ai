@@ -1,0 +1,185 @@
+# -*- coding: utf-8 -*-
+"""MAHJONG_* 环境变量开关的读取原语与清单（从 live_server.py 抽出的基础设施层）。
+
+为什么需要
+----------
+项目用 88 个 ``MAHJONG_*`` 环境变量做 A/B 实验、一键回退与功能灰度，读写散落在
+多个模块、且每处解析语义略有差异（``not in ("0","false",...)``、``!= "0"``、
+``float(... or default)`` 等）。本模块把通用读取原语与默认值清单集中到一处，
+作为单一事实来源，便于排查“某个开关当前是什么值、默认是什么”。
+
+设计原则
+--------
+1. **零行为变化**：``env_flag`` 与旧 ``live_server._env_flag`` 逐字等价；
+   ``live_server.py`` 通过 re-export 保留 ``_env_flag`` / ``_history_preload_enabled``
+   等全部既有名字，测试与外部调用不受影响。
+2. **不擅自统一内联判断**：46 处内联 ``os.environ.get(...)`` 语义各异，本阶段
+   只提供原语与清单，不批量替换调用点；后续可按块逐步迁移。
+3. **铁律相关开关原样保留**：``MAHJONG_ALLOW_HISTORY_PRELOAD`` 及分开关的总闸逻辑
+   仍在 ``live_server._history_preload_enabled``，本清单只记录其默认值，不改判断。
+
+用法
+----
+    from mahjong import flags
+    if flags.env_flag("MAHJONG_DEAD_LEDGER_VIEW", "1"): ...
+    flags.describe_flags()  # 排查当前所有开关的默认值与实时值
+"""
+from __future__ import annotations
+
+import os
+from typing import Any
+
+# ---------------------------------------------------------------------------
+# 读取原语（与 live_server.py 历史实现逐字等价）
+# ---------------------------------------------------------------------------
+
+_FALSE_TOKENS = ("0", "false", "off", "no", "")
+
+
+def env_flag(name: str, default: str = "1") -> bool:
+    """布尔开关：`not in ("0","false","off","no","")`。与旧 _env_flag 完全一致。"""
+    return str(os.environ.get(name, default)).strip().lower() not in _FALSE_TOKENS
+
+
+def env_flag_ne0(name: str, default: str = "1") -> bool:
+    """简化布尔开关：仅排除字符串 `"0"`（对应散落各处的 `!= "0"` 形态）。"""
+    return os.environ.get(name, default) != "0"
+
+
+def env_str(name: str, default: str = "") -> str:
+    """字符串开关，去空白；空值回退到 default。"""
+    return str(os.environ.get(name, default) or default).strip()
+
+
+def env_float(name: str, default: float) -> float:
+    """浮点开关，非法值回退到 default（保守，不抛异常）。"""
+    raw = str(os.environ.get(name, "") or "").strip()
+    if not raw:
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def env_int(name: str, default: int) -> int:
+    """整数开关，非法值回退到 default（保守，不抛异常）。"""
+    raw = str(os.environ.get(name, "") or "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+# ---------------------------------------------------------------------------
+# 开关默认值清单（单一事实来源；来源：全项目 os.environ.get / _env_flag 提取）
+# 注："" 表示读取时不提供默认值或默认取空串；具体解析以各调用点为准。
+# ---------------------------------------------------------------------------
+
+FLAG_DEFAULTS: dict[str, str] = {
+    "MAHJONG_ALLOW_HISTORY_PRELOAD": "0",  # 铁律总闸，默认全关，勿改
+    "MAHJONG_ANNOTATION_OVERRIDE": "0",
+    "MAHJONG_AUTO_FAST_LAG": "",
+    "MAHJONG_AUX_READER": "1",
+    "MAHJONG_CENTER_DUP_DIST": "0",
+    "MAHJONG_CHASE_LAG": "",
+    "MAHJONG_CLS_BACKEND": "auto",
+    "MAHJONG_CLS_MODEL": "",
+    "MAHJONG_CLUSTER_DUP": "1",
+    "MAHJONG_DEAD_LEDGER_VIEW": "1",
+    "MAHJONG_EVAL_PROJECT": "",
+    "MAHJONG_EVAL_VIDEO": "",
+    "MAHJONG_EXCLUDE_MELDZONE_LEDGER": "1",
+    "MAHJONG_FAST_BUCKET_FIX": "0",
+    "MAHJONG_FAST_NEW_CLS": "0",
+    "MAHJONG_FAST_ROI_GAP": "0.8",
+    "MAHJONG_FAST_TABLE_MODE": "wide_once",
+    "MAHJONG_FAST_WIND_FULL": "0",
+    "MAHJONG_FIXTURE_GATE": "0",
+    "MAHJONG_FP_FILTER_VIEW": "1",
+    "MAHJONG_HANDOVER_DIST": "0.9",
+    "MAHJONG_HAND_BACK_GATE": "1",
+    "MAHJONG_HAND_BACK_GREEN": "0.2",
+    "MAHJONG_HAND_FAST_RECHECK": "0",
+    "MAHJONG_HAND_ORDER_STABLE": "1",
+    "MAHJONG_HAND_PACE_V2": "1",
+    "MAHJONG_HAND_RECHECK_GAP": "",
+    "MAHJONG_HAND_V2": "",
+    "MAHJONG_HIST_DEDUP": "",
+    "MAHJONG_HIST_DEDUP_LIVE_GUARD": "1",
+    "MAHJONG_KEYFRAME_GATE": "1",
+    "MAHJONG_LEARNING_DIR": "",
+    "MAHJONG_LIVE_AMBIGUITY_PASS": "",
+    "MAHJONG_LIVE_CORRECTIONS": "0",
+    "MAHJONG_LIVE_FLAG_RELEASE_HITS": "",
+    "MAHJONG_LIVE_MELD_TURN": "",
+    "MAHJONG_LIVE_RECOVERY_REQUIRE_ANCHOR": "",
+    "MAHJONG_LIVE_ROTATION_COUNTING": "",
+    "MAHJONG_LIVE_TRACKING": "1",
+    "MAHJONG_LIVE_TURN_RECOVERY": "1",
+    "MAHJONG_LOCK_RECHECK": "4",
+    "MAHJONG_LOG_LEVEL": "WARNING",
+    "MAHJONG_MELD_ROI": "1",
+    "MAHJONG_ORIGIN_CALIB": "",
+    "MAHJONG_ORIGIN_V2": "",
+    "MAHJONG_ORIGIN_WEAK_MODE": "",
+    "MAHJONG_ORT_EP": "auto",
+    "MAHJONG_OWNER_ENABLED": "0",
+    "MAHJONG_PERC_FAST1_GATE": "0",
+    "MAHJONG_PERC_ROT4_GATE": "0",
+    "MAHJONG_PLAY_DENSE": "",
+    "MAHJONG_QUALITY_WEIGHTING": "1",
+    "MAHJONG_REFRESH_MOVED": "1",
+    "MAHJONG_REPLAY_HISTORY_MARKS": "0",
+    "MAHJONG_RIVER_SRC_NO_EMPTY_FALLBACK": "1",
+    "MAHJONG_ROI_REDETECT": "0",
+    "MAHJONG_ROI_REDETECT_CONF": "0.25",
+    "MAHJONG_ROI_REDETECT_MIN_DETS": "6",
+    "MAHJONG_ROI_REDETECT_PARTS": "2",
+    "MAHJONG_ROI_REDETECT_SCALE": "1.5",
+    "MAHJONG_ROW_BOX": "current",
+    "MAHJONG_SAVED_MODE": "0",
+    "MAHJONG_SPLIT_MERGED": "0",
+    "MAHJONG_STALE_ROW_MAX_CHANGES": "",
+    "MAHJONG_STALE_ROW_RELEASE": "0",
+    "MAHJONG_STRONG_REFRESH": "1",
+    "MAHJONG_TENTATIVE_MIN": "0.30",
+    "MAHJONG_TIME_GRID": "0",
+    "MAHJONG_TILE_GATE": "0",
+    "MAHJONG_TILE_GATE_THR": "",
+    "MAHJONG_TRACK_FIX_MEMORY": "0",
+    "MAHJONG_UNOWNED_INCLUDE_MARKED": "1",
+    "MAHJONG_UNOWNED_SEQ_ORDER": "1",
+    "MAHJONG_USER_LEVEL": "",
+    "MAHJONG_USER_TIER": "",
+    "MAHJONG_WHITE_FIX": "1",
+    "MAHJONG_WHITE_FIX_DET": "0.25",
+    "MAHJONG_WHITE_FIX_FACE": "0.40",
+    "MAHJONG_WHITE_GUARD": "1",
+}
+
+# 铁律相关开关：总闸 + 分开关，排查识别异常时优先看这些是否被误设
+HISTORY_PRELOAD_FLAGS = (
+    "MAHJONG_ALLOW_HISTORY_PRELOAD",
+    "MAHJONG_SAVED_MODE",
+    "MAHJONG_TRACK_FIX_MEMORY",
+    "MAHJONG_TILE_LEARNER_FILTER",
+    "MAHJONG_ANNOTATION_OVERRIDE",
+    "MAHJONG_REPLAY_HISTORY_MARKS",
+    "MAHJONG_LIVE_CORRECTIONS",
+)
+
+
+def describe_flags() -> dict[str, dict[str, Any]]:
+    """返回所有已知开关的默认值与当前生效值，供排查使用（只读，不改环境）。"""
+    result: dict[str, dict[str, Any]] = {}
+    for name, default in sorted(FLAG_DEFAULTS.items()):
+        result[name] = {
+            "default": default,
+            "current": os.environ.get(name),
+            "set": name in os.environ,
+            "history_guard": name in HISTORY_PRELOAD_FLAGS,
+        }
+    return result
