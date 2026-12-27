@@ -15,7 +15,7 @@ mahjong/live_server.py 通过 ``from .live_helpers import ...`` 显式 re-export
 """
 from __future__ import annotations
 
-from typing import Any, Optional, Sequence
+from typing import Any, Mapping, Optional, Sequence
 
 try:  # 与 video.py / live_server.py 一致：OpenCV 延迟/可选导入
     import cv2  # type: ignore
@@ -270,3 +270,32 @@ def _filter_hand_rows(
             out = [r for i, r in enumerate(out) if i not in straddle]
             dropped += len(straddle)
     return out, dropped, cur_ref
+
+
+def pick_hand_history_best(history: Sequence[Mapping[str, Any]], res_t: Any,
+                           window_s: float = 6.0) -> Optional[Mapping[str, Any]]:
+    """从 auto_history 选当前时点之前（因果）最近 window_s 秒内手牌最完整的一帧。
+
+    只允许使用 ``h["t"] <= res_t + 0.05`` 的历史帧：往回拖进度条后 auto_history 可能残留
+    “未来”帧（例如手牌已经摊牌的 42s 帧），旧实现只比 abs(t 差)<=6s 会把未来手牌提前套到
+    未摊牌的当前帧上（用户反馈“手牌没亮就提前识别出手牌”）。没有符合条件的帧返回 None。
+    """
+    try:
+        rt = float(res_t)
+    except (TypeError, ValueError):
+        return None
+    best: Optional[Mapping[str, Any]] = None
+    for h in history or ():
+        if not isinstance(h, Mapping):
+            continue
+        try:
+            ht = float(h.get("t", -99.0))
+        except (TypeError, ValueError):
+            continue
+        if ht > rt + 0.05 or (rt - ht) > float(window_s):
+            continue
+        if best is None or (len(h.get("hand_tiles") or []), float(h.get("hand_conf") or 0.0)) > (
+            len(best.get("hand_tiles") or []), float(best.get("hand_conf") or 0.0)
+        ):
+            best = h
+    return best

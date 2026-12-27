@@ -239,6 +239,7 @@ class LiveSessionRecord:
     auto_stop: threading.Event = field(default_factory=threading.Event)
     auto_thread: Optional[threading.Thread] = None
     table_memory: Any = None
+    dead_slot_ledger: Any = None   # 牌河死牌稳定账本（待判定牌→死牌永久锁定；见 dead_slots.py）
     live_turn_recovery: Optional[bool] = None   # 动态轮转链自洽恢复开关（MAHJONG_LIVE_TURN_RECOVERY，默认开；=0 回退 P0）
     live_tracking: Optional[bool] = None        # 动态抗重复框/自动解除假碰撞/长期副露扫描开关（MAHJONG_LIVE_TRACKING，默认开；=0 回退）
     hand_stabilizer: Any = None

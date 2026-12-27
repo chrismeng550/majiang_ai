@@ -56,6 +56,7 @@ from .live_helpers import (  # noqa: F401
     _drop_stale_occluded_history,
     _hand_band_ref,
     _filter_hand_rows,
+    pick_hand_history_best,
 )
 
 # RT_arch 步骤四：会话记录/手牌证据层已搬至 live_records.py；此处 re-export，
@@ -96,6 +97,7 @@ from .capabilities import (
     runtime_config_from_env,
 )
 from .dead_ledger import filter_dead_history_rows
+from .dead_slots import DeadSlotLedger
 from .fp_filter_cand import apply_fp_filter
 from .diagnostics import DiagnosticsRecorder, diag_log_path, target_from_row
 from .game_io import GameDocument
@@ -717,6 +719,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             last_hand_full_t = -1e9
             hand_skipped_run = 0
             hand_disp_order = []
+            record.dead_slot_ledger = None   # 回拖/回放切回实时：死牌账本随牌桌记忆一起清空重来
             resume_reset = False
         last_t = memory.last_t
         jumped = last_t is not None and (t < last_t - 0.5 or t - last_t > memory.reset_gap)
@@ -1123,6 +1126,15 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 _hist_out = apply_fp_filter(_hist_out, now_t=float(t), tracks=_all_tr)
             if _env_flag("MAHJONG_EXCLUDE_MELDZONE_LEDGER", "1"):
                 _hist_out = _exclude_meldzone_ledger_rows(_hist_out, frame_w, frame_h)
+            # 牌河死牌稳定账本（MAHJONG_DEAD_SLOT_LEDGER=0 可回退）：待判定牌逐帧识别；确认无人要的
+            # 死牌永久锁定牌名/顺序/存在（遮挡/漏检/碰撞/重新分类都不改名不消失，仅吃碰杠认领移除）。
+            if _env_flag("MAHJONG_DEAD_SLOT_LEDGER", "1"):
+                if record.dead_slot_ledger is None:
+                    record.dead_slot_ledger = DeadSlotLedger()
+                _hist_out = record.dead_slot_ledger.update(
+                    _hist_out, float(t), turn=memory.summary(),
+                    melds=[dict(m) for m in memory.melds[-6:]],
+                )
             res["table_history"] = _hist_out
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
@@ -1180,6 +1192,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 # 回拖（往回拖进度条）：更晚时点的旧结果已在阶段函数内清掉，这里重置识别状态与网格游标
                 resume_reset = True
                 grid_last_t = None   # t 回退（拖动进度条）：网格游标重置，重新对齐当前 target 网格
+                with record.auto_lock:
+                    record.auto_history.clear()   # 未来帧手牌不得留给回拖后的时点使用
             if getattr(record, "force_reanalyze", False):
                 # 开启诊断时：当前这一秒可能已经识别过并停在“休眠”状态，强制重跑一次完整识别，
                 # 否则暂停时打开诊断面板会一直停在“尚未产生诊断帧”
@@ -1838,13 +1852,7 @@ def _make_handler(server: LiveServer):
                 rows = list(res.get("hand") or [])
                 conf = float(res.get("hand_conf") or 0.0)
                 from_t = res.get("t")
-                best = None
-                for h in history:
-                    if abs(float(h.get("t", -99.0)) - float(res.get("t", 0.0))) <= 6.0:
-                        if best is None or (len(h.get("hand_tiles") or []), h.get("hand_conf", 0.0)) > (
-                            len(best.get("hand_tiles") or []), best.get("hand_conf", 0.0)
-                        ):
-                            best = h
+                best = pick_hand_history_best(history, res.get("t", 0.0))
                 if best and len(best.get("hand_tiles") or []) > len(tiles):
                     tiles = list(best.get("hand_tiles") or [])
                     rows = list(best.get("hand") or [])
@@ -1898,17 +1906,11 @@ def _make_handler(server: LiveServer):
             elif record.auto_enabled or isinstance(res, dict):
                 stale_s = abs(float(t) - float(res.get("t", -99.0))) if res is not None else 99.0
                 if res is not None and stale_s <= AUTO_STALE_TOL:
-                    auto = res
+                    auto = dict(res)
                     auto["stale_s"] = round(stale_s, 2)
                     auto["fresh"] = stale_s <= AUTO_FRESH_TOL
-                    # 当前帧手牌被遮挡时，沿用最近 6 秒内更完整的一次手牌识别
-                    best = None
-                    for h in history:
-                        if abs(float(h.get("t", -99.0)) - float(res.get("t", 0.0))) <= 6.0:
-                            if best is None or (len(h.get("hand_tiles") or []), h.get("hand_conf", 0.0)) > (
-                                len(best.get("hand_tiles") or []), best.get("hand_conf", 0.0)
-                            ):
-                                best = h
+                    # 当前帧手牌被遮挡时，沿用最近 6 秒内更完整的一次手牌识别（仅限当前时点之前的因果帧）
+                    best = pick_hand_history_best(history, res.get("t", 0.0))
                     hl = getattr(record, "hand_lock", None)
                     hand_locked = bool(hl is not None and getattr(hl, "locked", False))
                     if (not hand_locked) and best and len(best.get("hand_tiles") or []) > len(auto.get("hand_tiles") or []):
