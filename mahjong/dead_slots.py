@@ -23,6 +23,25 @@ _EMPTY_TILES = ("", "?", None)
 _MELD_ACTIONS = ("chi", "peng", "ming_gang", "an_gang", "bu_gang", "gang")
 
 
+def _box_iou(a: Any, b: Any) -> float:
+    """两个 [x1,y1,x2,y2] 框的 IoU（无效框返回 0）。用于识别“死牌旧位置又被重新检测到”。"""
+    if not (isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)) and len(a) >= 4 and len(b) >= 4):
+        return 0.0
+    try:
+        ax1, ay1, ax2, ay2 = (float(a[0]), float(a[1]), float(a[2]), float(a[3]))
+        bx1, by1, bx2, by2 = (float(b[0]), float(b[1]), float(b[2]), float(b[3]))
+    except (TypeError, ValueError):
+        return 0.0
+    ix1, iy1 = max(ax1, bx1), max(ay1, by1)
+    ix2, iy2 = min(ax2, bx2), min(ay2, by2)
+    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
+    if inter <= 0.0:
+        return 0.0
+    aa = max(1e-6, (ax2 - ax1) * (ay2 - ay1))
+    bb = max(1e-6, (bx2 - bx1) * (by2 - by1))
+    return inter / (aa + bb - inter)
+
+
 @dataclass
 class DeadSlotConfig:
     """死牌转正参数（非写死坐标/时间→牌名，仅通用规则）。"""
@@ -77,6 +96,9 @@ class DeadSlotLedger:
 
     lock_delay_s: float = 2.0
     later_discard_gap_s: float = 0.25
+    # 死牌旧位置又被重新检测到（碰撞/重绑成新轨迹）时视为同一张死牌，不再追加新牌：
+    merge_iou_same_tile: float = 0.25     # 同牌名且与死牌旧位置 IoU≥此值 → 判为旧死牌重识别
+    merge_iou_any_tile: float = 0.60      # 不同牌名但与死牌旧位置高度重合（IoU≥此值）→ 优先信死牌，不追加
     _dead: list[_DeadEntry] = field(default_factory=list)
     _by_tid: dict[int, _DeadEntry] = field(default_factory=dict)
     _by_seq: dict[int, _DeadEntry] = field(default_factory=dict)
@@ -144,8 +166,15 @@ class DeadSlotLedger:
         turn: Optional[Mapping[str, Any]] = None,
         melds: Optional[Sequence[Mapping[str, Any]]] = None,
         removed_track_ids: Optional[Sequence[int]] = None,
+        copies: Optional[Mapping[str, int]] = None,
+        own_hand: Sequence[str] = (),
     ) -> list[dict[str, Any]]:
-        """增量更新并返回稳定牌河列表（死牌 + 待判定牌）。"""
+        """增量更新并返回稳定牌河列表（死牌 + 待判定牌）。
+
+        ``copies``：当前玩法每种牌总张数（默认每种 4 张）；``own_hand``：已锁定的本家手牌。
+        河里的同名牌数量绝不超过 ``copies[tile] - own_hand 里该牌张数``，避免碰撞重识别导致
+        “西风出现 7 次”这类超过一副牌上限的重复。
+        """
         now = float(t or 0.0)
         # 1) 吃碰杠认领：被副露拿走的牌从死牌账本移除（唯一自动删除通道）
         claimed: set[int] = set()
@@ -183,9 +212,44 @@ class DeadSlotLedger:
         except (TypeError, ValueError):
             turn_last_t = -1e9
 
+        # 牌数上限：总张数（默认 4）− 本家已锁定手牌占用张数
+        _own_counts: dict[str, int] = {}
+        for _t in own_hand or ():
+            _ts = str(_t or "")
+            if _ts:
+                _own_counts[_ts] = _own_counts.get(_ts, 0) + 1
+
+        def _limit(tile: str) -> int:
+            total = 4
+            if isinstance(copies, Mapping):
+                try:
+                    total = int(copies.get(tile, 4))
+                except (TypeError, ValueError):
+                    total = 4
+            return max(0, total - int(_own_counts.get(tile, 0)))
+
         out: list[dict[str, Any]] = []
         seen_dead: set[int] = set()
         pending: list[dict[str, Any]] = []
+        counts: dict[str, int] = {}
+        for _e in self._dead:
+            counts[_e.tile] = counts.get(_e.tile, 0) + 1
+
+        def _overlaps_dead(box: Any, tile: str) -> bool:
+            """新候选与已锁定死牌旧位置重合：同牌名 IoU≥0.25 或任意牌名 IoU≥0.60 都判为旧死牌重现。"""
+            if not box:
+                return False
+            for e in self._dead:
+                if not e.last_box:
+                    continue
+                iou = _box_iou(box, e.last_box)
+                if iou <= 0.0:
+                    continue
+                if e.tile == tile and iou >= self.merge_iou_same_tile:
+                    return True
+                if iou >= self.merge_iou_any_tile:
+                    return True
+            return False
 
         for r in row_list:
             tile = str(r.get("tile") or "")
@@ -215,6 +279,13 @@ class DeadSlotLedger:
                 pending.append(dict(r))
                 continue
 
+            # 碰撞/重识别合并：死牌旧位置再次被检测到（可能是新轨迹/改判）→ 视为同一张死牌，不追加新牌
+            if _overlaps_dead(r.get("box"), tile):
+                continue
+            # 张数上限：该牌在河里的数量已达 总张数−手牌占用 → 多出来的是重复/误识别，不追加
+            if counts.get(tile, 0) >= _limit(tile):
+                continue
+
             # 新候选：是否已确认无人要 → 转正为死牌
             tentative = bool(r.get("tentative")) or (r.get("confirmed") is False)
             later_discard = (max_first_t > ft + self.later_discard_gap_s)
@@ -242,11 +313,13 @@ class DeadSlotLedger:
                 if seq:
                     self._by_seq[seq] = ent
                 seen_dead.add(id(ent))
+                counts[tile] = counts.get(tile, 0) + 1
                 out.append(dict(frozen))
             else:
                 # 待判定牌：保持当前帧实时识别结果（牌名/位置可随帧更新）
                 pend = dict(r)
                 pend["dead"] = False
+                counts[tile] = counts.get(tile, 0) + 1
                 pending.append(pend)
 
         # 3) 本帧未出现的死牌（被遮挡/漏检/离开画面/被视图过滤掉）：仍必须保留在牌河账本里

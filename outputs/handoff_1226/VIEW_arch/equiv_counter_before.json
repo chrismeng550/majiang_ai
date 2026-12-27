@@ -1,0 +1,111 @@
+{
+  "ast_audit": {
+    "targets": {
+      "_suit_group": {
+        "lineno": 130,
+        "end_lineno": 136,
+        "source_sha256": "6989dd769cdf28f8fef7c029cc39fae2a6e8200b0efde9c95ed5e08a526270f3",
+        "unmoved_glasses_free_names": []
+      },
+      "compute_tile_counter": {
+        "lineno": 139,
+        "end_lineno": 182,
+        "source_sha256": "2742d84c30f302919f06044c785ab04ee7cadb4b55a58f31f753a17808bea0d3",
+        "unmoved_glasses_free_names": [
+          "_suit_group"
+        ]
+      },
+      "group_tile_counter": {
+        "lineno": 185,
+        "end_lineno": 194,
+        "source_sha256": "2552aa98206c38f3b5bb5d641e3d168b6a2fa82eaa299fb8c450a71ba259f27a",
+        "unmoved_glasses_free_names": []
+      },
+      "_hand_counts": {
+        "lineno": 201,
+        "end_lineno": 202,
+        "source_sha256": "cd308244d523655222633e3f7a8e65fb8980fba6008720bddfee5e28daf26782",
+        "unmoved_glasses_free_names": []
+      },
+      "hainan_hand_facts": {
+        "lineno": 205,
+        "end_lineno": 222,
+        "source_sha256": "b566fc61026aa0a6ec05320b877808244125df12eeeefafdb847dac419b6829a",
+        "unmoved_glasses_free_names": [
+          "_hand_counts"
+        ]
+      },
+      "qiqihar_ting_checks": {
+        "lineno": 225,
+        "end_lineno": 283,
+        "source_sha256": "94051325700372a5fd47fae003e040d4876d12d289684449173062e4d8b93bd6",
+        "unmoved_glasses_free_names": [
+          "_hand_counts"
+        ]
+      },
+      "find_mark_issues": {
+        "lineno": 309,
+        "end_lineno": 355,
+        "source_sha256": "78460d1c5ca5a4d8d1379e91c57677e8aed104af58f93eebffaf513e9fd43599",
+        "unmoved_glasses_free_names": []
+      },
+      "marks_before_deal": {
+        "lineno": 358,
+        "end_lineno": 376,
+        "source_sha256": "272c06e7faba6b9ef8bc1d8f961491fe2667e69651f552fc041fda93370f39d8",
+        "unmoved_glasses_free_names": []
+      }
+    },
+    "external_refs": {
+      "mahjong\\events.py": [
+        "MELD_ACTIONS"
+      ],
+      "mahjong\\glasses.py": [
+        "compute_tile_counter",
+        "group_tile_counter",
+        "_suit_group",
+        "_hand_counts",
+        "hainan_hand_facts",
+        "qiqihar_ting_checks",
+        "find_mark_issues",
+        "marks_before_deal",
+        "GROUP_ORDER",
+        "VISIBLE_ACTIONS",
+        "MELD_ACTIONS"
+      ],
+      "mahjong\\live.py": [
+        "MELD_ACTIONS"
+      ],
+      "mahjong\\live_server.py": [
+        "find_mark_issues",
+        "MELD_ACTIONS"
+      ],
+      "mahjong\\rules.py": [
+        "MELD_ACTIONS"
+      ],
+      "mahjong\\vision.py": [
+        "MELD_ACTIONS"
+      ],
+      "tests\\test_glasses.py": [
+        "compute_tile_counter",
+        "hainan_hand_facts",
+        "qiqihar_ting_checks",
+        "find_mark_issues",
+        "marks_before_deal"
+      ]
+    }
+  },
+  "sha256": {
+    "A_owner_off": "7fd6c3f697da5203a5569dc3e7bd335700dd185097479909a19cbc37f8f54914",
+    "B_owner_on": "8d0c3e4dd7baab147e80bfe772c402e40acaece535a720e8b622e95ec0810c3c",
+    "C_waiting": "605832746aeb16f50c1d71f113e57955d823638a50422b47536d76df6937a318",
+    "compute_tile_counter": "e5edefd4dd365eb1ef10cf45c03391ce4aeab606c9ac28d12e4f2fbbb60f7f3e",
+    "group_tile_counter": "3a924069cfb688f7d668394b57e89d842af4e00ca5af18d0b3b8a6c6d71e7919",
+    "_suit_group": "6995b97ce9cf5fcd74513ab5d101ac903fc8211bfe9111bf1b2a22a8459df864",
+    "_hand_counts": "6acf5aca2688530e0d7e4648cbf8fafc0dffcef401de7bac9856e08b50a7c087",
+    "hainan_hand_facts": "7b4a9755da2200cb040305f150e6819d9587a45b98127f016622993ad8c191ad",
+    "qiqihar_ting_checks": "2b6d913fbab70a03995fc6baef2d3831d109f0b795ac108dca8b8d9a8be1b700",
+    "find_mark_issues": "0f0c1ffbf683a1c2e68a92676f2e61416ab67376f90bbfb7ad373a799b82be22",
+    "marks_before_deal": "5b4c12d699e282d748165fd54163c0f10c741499184c10ebc23c40967c2f96cb"
+  }
+}

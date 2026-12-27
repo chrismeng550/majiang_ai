@@ -1,0 +1,12 @@
+{
+  "S1_waiting_owner_on": "2993b7a61f59b75144f3c766bea61fcb3c80485bfe9d385b8bc549b706f81931",
+  "S2_auto_owner_off": "20816e31cf41e178126945900abfc1ad267935ee08dcbee8b62b555bb1ef1cdc",
+  "S3_auto_owner_on": "f3c264467440a405f91cb8b3d62acedcb3b78c9920f3d479b7749bca935d05a5",
+  "S4_manual_owner_on": "0c39f069657eeda8f07272175d98be6f5652a99f5aa1eeeab46720804af0806c",
+  "S5_no_table_history": "420d9a0aadb0afea5217922b50412763ff9bc5f0d96bcefc14a60b638abdc7b7",
+  "S6_empty_history_key": "fd6fbb72663a3c44e9152f3dd72260a80d0c076662885674e023472b58a0af9c",
+  "S7_qiqihar": "868b5c7afc5c1174820a2ac582f75143de7f9bb5fd9a76f98c6288687b96e282",
+  "S8_unowned_seq0": "fe19da84fe42b430da878403e2f41219a632bd3dd46c5291678668c35b618cfd",
+  "S9_no_empty_fb0": "20816e31cf41e178126945900abfc1ad267935ee08dcbee8b62b555bb1ef1cdc",
+  "S10_exclude_marked0": "3b471ebbfd1bd14be4d754f58b801245a4704bee61ed841b2b0c0b96d195d757"
+}

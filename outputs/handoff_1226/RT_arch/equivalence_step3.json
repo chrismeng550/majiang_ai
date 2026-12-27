@@ -1,0 +1,73 @@
+{
+  "identity": {
+    "KEYFRAME_ROI": true,
+    "HAND_V2_MIN_CONF": true,
+    "HAND_V2_BAND_Y_FRAC": true,
+    "HAND_V2_BAND_CY_TOL": true,
+    "HAND_V2_BAND_H_RANGE": true,
+    "HAND_V2_BAND_W_RANGE": true,
+    "_compute_fast": true,
+    "_desk_small_gray": true,
+    "_desk_diff": true,
+    "_parse_box_safe": true,
+    "_q_float": true,
+    "_filter_hand_band_history": true,
+    "_drop_stale_occluded_history": true,
+    "_hand_band_ref": true,
+    "_filter_hand_rows": true
+  },
+  "code_same": {
+    "KEYFRAME_ROI": true,
+    "HAND_V2_MIN_CONF": true,
+    "HAND_V2_BAND_Y_FRAC": true,
+    "HAND_V2_BAND_CY_TOL": true,
+    "HAND_V2_BAND_H_RANGE": true,
+    "HAND_V2_BAND_W_RANGE": true,
+    "_compute_fast": true,
+    "_desk_small_gray": true,
+    "_desk_diff": true,
+    "_parse_box_safe": true,
+    "_q_float": true,
+    "_filter_hand_band_history": true,
+    "_drop_stale_occluded_history": true,
+    "_hand_band_ref": true,
+    "_filter_hand_rows": true
+  },
+  "grid": {
+    "_compute_fast_cases": 81000,
+    "_parse_box_safe_plus_q_float_cases": 27,
+    "desk_small_gray_not_none": true,
+    "desk_cases": 4,
+    "hand_cases": 24,
+    "band_hist_cases": 6,
+    "drop_stale_cases": 6
+  },
+  "chain": {
+    "patterns": [
+      "_drop_stale_occluded_history(",
+      "filter_dead_history_rows(",
+      "_filter_hand_band_history(",
+      "apply_fp_filter(",
+      "_exclude_meldzone_ledger_rows(",
+      "res[\"table_history\"] ="
+    ],
+    "positions": [
+      163,
+      458,
+      620,
+      1072,
+      1225,
+      1296
+    ],
+    "note": "history_rows → drop_stale → dead → hand_band → fp → meldzone → table_history",
+    "order_ok": true
+  },
+  "errors": [],
+  "summary": {
+    "identity_all_true": true,
+    "code_same_all_true": true,
+    "grid_total_cases": 81068,
+    "grid_mismatches": 0,
+    "chain_ok": true
+  }
+}

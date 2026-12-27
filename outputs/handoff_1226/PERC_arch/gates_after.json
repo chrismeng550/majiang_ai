@@ -1,0 +1,642 @@
+{
+  "analyze_frame_gate_call_order": [
+    "_hand_back_gate_enabled",
+    "_hand_back_gate_enabled",
+    "_split_merged_enabled",
+    "_white_fix_enabled",
+    "_tile_gate_enabled",
+    "_hand_back_reject",
+    "_hand_back_reject",
+    "_roi_redetect_enabled",
+    "_roi_redetect_cfg",
+    "withhold_ghost_white_rows",
+    "_white_fixture_reject",
+    "_apply_tile_gate",
+    "_meld_roi_enabled",
+    "_roi_redetect_subboxes",
+    "_fast_new_cls_enabled",
+    "_partition_fast_rows",
+    "_fast_wind_full_enabled"
+  ],
+  "cases": [
+    {
+      "_apply_tile_gate": [
+        [
+          {
+            "conf": 0.4,
+            "det_tile": "东风",
+            "tile": "东风",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.5,
+            "det_tile": "西风",
+            "tile": "西风",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.6,
+            "det_tile": "5万",
+            "tile": "5万",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.7,
+            "tile": "北风",
+            "tile_gate_p": null
+          }
+        ],
+        0
+      ],
+      "_fast_new_cls_enabled": true,
+      "_fast_wind_full_enabled": false,
+      "_hand_back_gate_enabled": true,
+      "_hand_back_reject": [
+        1,
+        [
+          {
+            "box": [
+              80,
+              80,
+              140,
+              110
+            ],
+            "tile": "5万"
+          }
+        ]
+      ],
+      "_meld_roi_enabled": true,
+      "_partition_fast_rows": [
+        [
+          "东风",
+          "西风"
+        ],
+        [
+          "5万",
+          "北风"
+        ],
+        [],
+        [
+          "东风",
+          "西风",
+          "5万",
+          "北风"
+        ]
+      ],
+      "_perc_fast1_accept": [
+        false,
+        true,
+        true
+      ],
+      "_perc_fast1_gate": false,
+      "_perc_rot4_gate": false,
+      "_perc_rot4_needed": false,
+      "_roi_redetect_cfg": [
+        1.5,
+        0.25,
+        6,
+        2
+      ],
+      "_roi_redetect_enabled": false,
+      "_roi_redetect_subboxes": [
+        [
+          100,
+          200,
+          407,
+          600
+        ],
+        [
+          327,
+          200,
+          673,
+          600
+        ],
+        [
+          593,
+          200,
+          900,
+          600
+        ]
+      ],
+      "_split_merged_enabled": false,
+      "_tile_gate_enabled": false,
+      "_white_fix_enabled": true,
+      "_white_fixture_reject": [
+        2,
+        [
+          {
+            "det_conf": 0.18,
+            "face_score": 0.88,
+            "tile": "白板"
+          },
+          {
+            "det_conf": 0.7,
+            "face_score": 0.3,
+            "tile": "白板"
+          },
+          {
+            "det_conf": 0.18,
+            "face_score": 0.3,
+            "tile": "5万"
+          }
+        ]
+      ],
+      "case": 0,
+      "env": {},
+      "is_ghost_white_row": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "withhold_ghost_white_rows": [
+        1,
+        [
+          {
+            "box": [
+              10,
+              10,
+              60,
+              60
+            ],
+            "candidate_tile": "白板",
+            "class_top3": [
+              {
+                "p": 0.9,
+                "tile": "白板"
+              }
+            ],
+            "cls_top3": [
+              {
+                "p": 0.9,
+                "tile": "白板"
+              }
+            ],
+            "det_conf": 0.31,
+            "readable": false,
+            "sharpness": 140.0,
+            "tile": "?",
+            "vis_state": "side",
+            "withhold_reason": "low_conf_low_texture_white"
+          },
+          {
+            "box": [
+              20,
+              20,
+              70,
+              70
+            ],
+            "det_conf": 0.55,
+            "sharpness": 140.0,
+            "tile": "白板"
+          },
+          {
+            "box": [
+              30,
+              30,
+              80,
+              80
+            ],
+            "det_conf": 0.31,
+            "sharpness": 210.0,
+            "tile": "白板"
+          },
+          {
+            "box": [
+              40,
+              40,
+              90,
+              90
+            ],
+            "det_conf": 0.2,
+            "sharpness": 20.0,
+            "tile": "5万"
+          }
+        ]
+      ]
+    },
+    {
+      "_apply_tile_gate": [
+        [
+          {
+            "conf": 0.4,
+            "det_tile": "东风",
+            "tile": "东风",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.5,
+            "det_tile": "西风",
+            "tile": "西风",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.6,
+            "det_tile": "5万",
+            "tile": "5万",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.7,
+            "tile": "北风",
+            "tile_gate_p": null
+          }
+        ],
+        0
+      ],
+      "_fast_new_cls_enabled": false,
+      "_fast_wind_full_enabled": true,
+      "_hand_back_gate_enabled": false,
+      "_hand_back_reject": [
+        1,
+        [
+          {
+            "box": [
+              80,
+              80,
+              140,
+              110
+            ],
+            "tile": "5万"
+          }
+        ]
+      ],
+      "_meld_roi_enabled": false,
+      "_partition_fast_rows": [
+        [
+          "东风",
+          "西风"
+        ],
+        [
+          "5万",
+          "北风"
+        ],
+        [],
+        [
+          "东风",
+          "西风",
+          "5万",
+          "北风"
+        ]
+      ],
+      "_perc_fast1_accept": [
+        false,
+        true,
+        true
+      ],
+      "_perc_fast1_gate": true,
+      "_perc_rot4_gate": true,
+      "_perc_rot4_needed": false,
+      "_roi_redetect_cfg": [
+        2.0,
+        0.45,
+        4,
+        3
+      ],
+      "_roi_redetect_enabled": true,
+      "_roi_redetect_subboxes": [
+        [
+          100,
+          200,
+          407,
+          600
+        ],
+        [
+          327,
+          200,
+          673,
+          600
+        ],
+        [
+          593,
+          200,
+          900,
+          600
+        ]
+      ],
+      "_split_merged_enabled": true,
+      "_tile_gate_enabled": true,
+      "_white_fix_enabled": false,
+      "_white_fixture_reject": [
+        2,
+        [
+          {
+            "det_conf": 0.18,
+            "face_score": 0.88,
+            "tile": "白板"
+          },
+          {
+            "det_conf": 0.7,
+            "face_score": 0.3,
+            "tile": "白板"
+          },
+          {
+            "det_conf": 0.18,
+            "face_score": 0.3,
+            "tile": "5万"
+          }
+        ]
+      ],
+      "case": 1,
+      "env": {
+        "MAHJONG_FAST_NEW_CLS": "0",
+        "MAHJONG_FAST_WIND_FULL": "1",
+        "MAHJONG_HAND_BACK_GATE": "0",
+        "MAHJONG_HAND_BACK_GREEN": "0.3",
+        "MAHJONG_MELD_ROI": "0",
+        "MAHJONG_PERC_FAST1_GATE": "1",
+        "MAHJONG_PERC_ROT4_GATE": "1",
+        "MAHJONG_ROI_REDETECT": "1",
+        "MAHJONG_ROI_REDETECT_CONF": "0.45",
+        "MAHJONG_ROI_REDETECT_MIN_DETS": "4",
+        "MAHJONG_ROI_REDETECT_PARTS": "3",
+        "MAHJONG_ROI_REDETECT_SCALE": "2.0",
+        "MAHJONG_SPLIT_MERGED": "1",
+        "MAHJONG_TILE_GATE": "1",
+        "MAHJONG_WHITE_FIX": "0",
+        "MAHJONG_WHITE_FIX_DET": "0.35",
+        "MAHJONG_WHITE_FIX_FACE": "0.55"
+      },
+      "is_ghost_white_row": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "withhold_ghost_white_rows": [
+        1,
+        [
+          {
+            "box": [
+              10,
+              10,
+              60,
+              60
+            ],
+            "candidate_tile": "白板",
+            "class_top3": [
+              {
+                "p": 0.9,
+                "tile": "白板"
+              }
+            ],
+            "cls_top3": [
+              {
+                "p": 0.9,
+                "tile": "白板"
+              }
+            ],
+            "det_conf": 0.31,
+            "readable": false,
+            "sharpness": 140.0,
+            "tile": "?",
+            "vis_state": "side",
+            "withhold_reason": "low_conf_low_texture_white"
+          },
+          {
+            "box": [
+              20,
+              20,
+              70,
+              70
+            ],
+            "det_conf": 0.55,
+            "sharpness": 140.0,
+            "tile": "白板"
+          },
+          {
+            "box": [
+              30,
+              30,
+              80,
+              80
+            ],
+            "det_conf": 0.31,
+            "sharpness": 210.0,
+            "tile": "白板"
+          },
+          {
+            "box": [
+              40,
+              40,
+              90,
+              90
+            ],
+            "det_conf": 0.2,
+            "sharpness": 20.0,
+            "tile": "5万"
+          }
+        ]
+      ]
+    },
+    {
+      "_apply_tile_gate": [
+        [
+          {
+            "conf": 0.4,
+            "det_tile": "东风",
+            "tile": "东风",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.5,
+            "det_tile": "西风",
+            "tile": "西风",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.6,
+            "det_tile": "5万",
+            "tile": "5万",
+            "tile_gate_p": null
+          },
+          {
+            "conf": 0.7,
+            "tile": "北风",
+            "tile_gate_p": null
+          }
+        ],
+        0
+      ],
+      "_fast_new_cls_enabled": true,
+      "_fast_wind_full_enabled": false,
+      "_hand_back_gate_enabled": true,
+      "_hand_back_reject": [
+        1,
+        [
+          {
+            "box": [
+              80,
+              80,
+              140,
+              110
+            ],
+            "tile": "5万"
+          }
+        ]
+      ],
+      "_meld_roi_enabled": true,
+      "_partition_fast_rows": [
+        [
+          "东风",
+          "西风"
+        ],
+        [
+          "5万",
+          "北风"
+        ],
+        [],
+        [
+          "东风",
+          "西风",
+          "5万",
+          "北风"
+        ]
+      ],
+      "_perc_fast1_accept": [
+        false,
+        true,
+        true
+      ],
+      "_perc_fast1_gate": false,
+      "_perc_rot4_gate": false,
+      "_perc_rot4_needed": false,
+      "_roi_redetect_cfg": [
+        1.5,
+        0.25,
+        6,
+        2
+      ],
+      "_roi_redetect_enabled": false,
+      "_roi_redetect_subboxes": [
+        [
+          100,
+          200,
+          407,
+          600
+        ],
+        [
+          327,
+          200,
+          673,
+          600
+        ],
+        [
+          593,
+          200,
+          900,
+          600
+        ]
+      ],
+      "_split_merged_enabled": false,
+      "_tile_gate_enabled": false,
+      "_white_fix_enabled": true,
+      "_white_fixture_reject": [
+        2,
+        [
+          {
+            "det_conf": 0.18,
+            "face_score": 0.88,
+            "tile": "白板"
+          },
+          {
+            "det_conf": 0.7,
+            "face_score": 0.3,
+            "tile": "白板"
+          },
+          {
+            "det_conf": 0.18,
+            "face_score": 0.3,
+            "tile": "5万"
+          }
+        ]
+      ],
+      "case": 2,
+      "env": {
+        "MAHJONG_HAND_BACK_GREEN": "bad",
+        "MAHJONG_ROI_REDETECT_SCALE": "bad",
+        "MAHJONG_WHITE_FIX_DET": "bad"
+      },
+      "is_ghost_white_row": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "withhold_ghost_white_rows": [
+        1,
+        [
+          {
+            "box": [
+              10,
+              10,
+              60,
+              60
+            ],
+            "candidate_tile": "白板",
+            "class_top3": [
+              {
+                "p": 0.9,
+                "tile": "白板"
+              }
+            ],
+            "cls_top3": [
+              {
+                "p": 0.9,
+                "tile": "白板"
+              }
+            ],
+            "det_conf": 0.31,
+            "readable": false,
+            "sharpness": 140.0,
+            "tile": "?",
+            "vis_state": "side",
+            "withhold_reason": "low_conf_low_texture_white"
+          },
+          {
+            "box": [
+              20,
+              20,
+              70,
+              70
+            ],
+            "det_conf": 0.55,
+            "sharpness": 140.0,
+            "tile": "白板"
+          },
+          {
+            "box": [
+              30,
+              30,
+              80,
+              80
+            ],
+            "det_conf": 0.31,
+            "sharpness": 210.0,
+            "tile": "白板"
+          },
+          {
+            "box": [
+              40,
+              40,
+              90,
+              90
+            ],
+            "det_conf": 0.2,
+            "sharpness": 20.0,
+            "tile": "5万"
+          }
+        ]
+      ]
+    }
+  ],
+  "consts": {
+    "TABLE_GHOST_WHITE_DET_CONF": 0.4,
+    "TABLE_GHOST_WHITE_SHARPNESS": 150.0,
+    "_WIND_TILES": "frozenset({'西', '北风', '南风', '西风', '南', '东', '北', '东风'})"
+  },
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ]
+}

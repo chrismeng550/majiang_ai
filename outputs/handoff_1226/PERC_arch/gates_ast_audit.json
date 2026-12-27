@@ -1,0 +1,257 @@
+{
+  "is_ghost_white_row": {
+    "lines": [
+      309,
+      324
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "Any",
+      "Mapping",
+      "TABLE_GHOST_WHITE_DET_CONF",
+      "TABLE_GHOST_WHITE_SHARPNESS"
+    ],
+    "inner_imports": []
+  },
+  "withhold_ghost_white_rows": {
+    "lines": [
+      327,
+      348
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "Any",
+      "TABLE_GHOST_WHITE_DET_CONF",
+      "TABLE_GHOST_WHITE_SHARPNESS",
+      "is_ghost_white_row"
+    ],
+    "inner_imports": []
+  },
+  "_tile_gate_enabled": {
+    "lines": [
+      445,
+      451
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "tile_gate"
+    ],
+    "inner_imports": [
+      "from . import tile_gate"
+    ]
+  },
+  "_apply_tile_gate": {
+    "lines": [
+      454,
+      463
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "tile_gate"
+    ],
+    "inner_imports": [
+      "from . import tile_gate"
+    ]
+  },
+  "_white_fix_enabled": {
+    "lines": [
+      466,
+      470
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_white_fixture_reject": {
+    "lines": [
+      473,
+      493
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_hand_back_gate_enabled": {
+    "lines": [
+      496,
+      498
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_hand_back_reject": {
+    "lines": [
+      501,
+      536
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "Any",
+      "np",
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_fast_wind_full_enabled": {
+    "lines": [
+      543,
+      545
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_partition_fast_rows": {
+    "lines": [
+      548,
+      555
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "_WIND_TILES"
+    ],
+    "inner_imports": []
+  },
+  "_split_merged_enabled": {
+    "lines": [
+      558,
+      560
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_roi_redetect_enabled": {
+    "lines": [
+      563,
+      565
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_roi_redetect_cfg": {
+    "lines": [
+      568,
+      577
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_roi_redetect_subboxes": {
+    "lines": [
+      580,
+      596
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [],
+    "inner_imports": []
+  },
+  "_perc_fast1_gate": {
+    "lines": [
+      407,
+      409
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_perc_fast1_accept": {
+    "lines": [
+      412,
+      417
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [],
+    "inner_imports": []
+  },
+  "_perc_rot4_gate": {
+    "lines": [
+      420,
+      422
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_perc_rot4_needed": {
+    "lines": [
+      425,
+      442
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "Any",
+      "CLS_ORDER",
+      "Counter",
+      "Mapping",
+      "Sequence",
+      "TABLE_TRUST_CONF",
+      "class_to_tile",
+      "np"
+    ],
+    "inner_imports": []
+  },
+  "_fast_new_cls_enabled": {
+    "lines": [
+      1902,
+      1903
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  },
+  "_meld_roi_enabled": {
+    "lines": [
+      1906,
+      1908
+    ],
+    "global_stmts": 0,
+    "nonlocal_stmts": 0,
+    "free_globals": [
+      "os"
+    ],
+    "inner_imports": []
+  }
+}

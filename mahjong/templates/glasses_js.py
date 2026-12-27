@@ -89,8 +89,33 @@ hud_js_core = r"""<script>
     if (tile.slice(-1) === '条') return 'tiao';
     return 'zi';
   }
+  var MJ_DOT_LAYOUT = {1:[[50,50]],2:[[50,30],[50,70]],3:[[28,24],[50,50],[72,76]],4:[[30,30],[70,30],[30,70],[70,70]],
+    5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[30,22],[70,22],[30,50],[70,50],[30,78],[70,78]],
+    7:[[28,18],[50,24],[72,30],[30,62],[70,62],[30,84],[70,84]],8:[[30,20],[70,20],[30,44],[70,44],[30,68],[70,68],[30,88],[70,88]],
+    9:[[26,22],[50,22],[74,22],[26,50],[50,50],[74,50],[26,78],[50,78],[74,78]]};
+  // 麻将牌面图形（纯 CSS 绘制，无外链图片）：牌名文字只放在 .mj-sr（无障碍/DOM 测试可读），视觉是牌面图案
+  function mjFaceHtml(tile){
+    var t = String(tile || '?');
+    var face = '';
+    var zmap = {'东风':'e','南风':'s','西风':'w','北风':'n','红中':'z','发财':'f','白板':'b'};
+    if (zmap[t]) {
+      face = '<span class="mj-zi mj-zi-' + zmap[t] + '"></span>';
+    } else if (t.length >= 2 && t.slice(-1) === '万' && Number(t.slice(0, -1)) >= 1 && Number(t.slice(0, -1)) <= 9) {
+      var wn = Number(t.slice(0, -1));
+      face = '<span class="mj-wan"><span class="mj-ch mj-wn n' + wn + '"></span><span class="mj-ch mj-ww"></span></span>';
+    } else if (t.length >= 2 && (t.slice(-1) === '筒' || t.slice(-1) === '条') && Number(t.slice(0, -1)) >= 1 && Number(t.slice(0, -1)) <= 9) {
+      var nn = Number(t.slice(0, -1)), isDot = t.slice(-1) === '筒';
+      var lay = MJ_DOT_LAYOUT[nn] || MJ_DOT_LAYOUT[1];
+      face = '<span class="mj-pips ' + (isDot ? 'dots' : 'bars') + ' c' + nn + '">' + lay.map(function(p){
+        return '<i class="mj-pip" style="left:' + p[0] + '%;top:' + p[1] + '%"></i>';
+      }).join('') + '</span>';
+    } else {
+      face = '<span class="mj-ch mj-other" data-c="' + esc(t.slice(0, 1)) + '"></span>';
+    }
+    return '<span class="mj-face">' + face + '</span><span class="mj-sr">' + esc(t) + '</span>';
+  }
   function tileChip(tile, big){
-    return '<span class="tile ' + suitClass(tile) + (big ? ' big' : '') + '">' + esc(tile) + '</span>';
+    return '<span class="tile ' + suitClass(tile) + (big ? ' big' : '') + '">' + mjFaceHtml(tile) + '</span>';
   }
   function streamUrl(t){ return '/stream/' + SID + '?start=' + t.toFixed(3) + '&speed=' + speed + '&_=' + Date.now(); }
   function frameUrl(t){ return '/frame/' + SID + '?t=' + t.toFixed(3) + '&_=' + Date.now(); }
@@ -160,7 +185,7 @@ hud_js_core = r"""<script>
         else if (c.remaining <= 1) cls += ' rem-low';
         else if (c.remaining === c.total) cls += ' rem-full';
         return '<div class="' + cls + '" title="' + esc(c.tile) + '：共 ' + c.total + ' 张，已见 ' + c.seen + ' 张，剩余 ' + c.remaining + ' 张">' +
-          '<span class="tl">' + esc(c.tile) + '</span><span class="rn">' + c.remaining + '</span></div>';
+          '<span class="tl">' + mjFaceHtml(c.tile) + '</span><span class="rn">' + c.remaining + '</span></div>';
       }).join('');
       return '<div class="cgroup"><div class="cgroup-title">' + esc(g.group) + '</div><div class="cgrid">' + cells + '</div></div>';
     }).join('') || '<div class="muted">暂无牌池信息</div>';
@@ -245,7 +270,7 @@ hud_js_core = r"""<script>
         // 前 marked_count 张是用户标记的，其余是自动识别按轮转判定的（虚线框）
         var isAuto = i >= nMarked;
         return '<span class="tile ' + suitClass(t) + (isAuto ? ' auto' : '') + '"' +
-          (isAuto ? ' title="自动识别，按轮转规则判定是这家打的"' : '') + '>' + esc(t) + '</span>';
+          (isAuto ? ' title="自动识别，按轮转规则判定是这家打的"' : '') + '>' + mjFaceHtml(t) + '</span>';
       }).join('');
       return '<div class="opp"><b>' + esc(p.name) + '</b>：已出 ' + (p.discard_count || 0) + ' 张' + src +
         (p.last_discard ? '，最近 ' + esc(p.last_discard) : '') +
@@ -341,13 +366,13 @@ hud_js_core = r"""<script>
         var rec = discRecs[i];
         var issue = rec && rec.issue;
         return '<span class="tile ' + suitClass(t) + (issue ? ' issue' : '') + '"' +
-          (rec ? ' title="' + esc('t=' + fmtT(rec.timestamp) + (issue ? ' · ' + rec.issue_text : '')) + '"' : '') + '>' + esc(t) + '</span>';
+          (rec ? ' title="' + esc('t=' + fmtT(rec.timestamp) + (issue ? ' · ' + rec.issue_text : '')) + '"' : '') + '>' + mjFaceHtml(t) + '</span>';
       }).join('');
       var autoTitle = isUnowned
         ? '自动识别 · 归属显示已关闭，只显示牌名'
         : '自动识别，按轮转规则判定是这家打的';
       var autoHtml = autoTiles.map(function(t){
-        return '<span class="tile auto ' + suitClass(t) + '" title="' + esc(autoTitle) + '">' + esc(t) + '</span>';
+        return '<span class="tile auto ' + suitClass(t) + '" title="' + esc(autoTitle) + '">' + mjFaceHtml(t) + '</span>';
       }).join('');
       var meldHtml = melds.map(function(x){
         return '<span class="meld-chip">' + esc(x.action_label || x.action) +
@@ -381,7 +406,7 @@ hud_js_core = r"""<script>
       var chips = items.map(function(item){
         var tile = String(item.tile || '?'), auto = item.source === 'auto';
         return '<span class="tile ' + suitClass(tile) + (auto ? ' auto' : '') + '" title="' +
-          esc(fmtT(item.t || 0) + (auto ? ' · 自动识别' : ' · 手动记录')) + '">' + esc(tile) + '</span>';
+          esc(fmtT(item.t || 0) + (auto ? ' · 自动识别' : ' · 手动记录')) + '">' + mjFaceHtml(tile) + '</span>';
       }).join('');
       return '<div class="player-river ' + positions[i] + '"><div class="pr-head">' + esc(name) +
         ' · ' + items.length + '张</div><div class="pr-tiles">' + chips + '</div></div>';
@@ -395,7 +420,7 @@ hud_js_unowned = r"""  // 同步单个未归属 chip 的牌名/花色样式/提�
   function syncUnownedChip(node, it){
     if (!node) return;
     var tile = String((it && it.tile) || '?');
-    if (node.textContent !== tile) node.textContent = tile;
+    if (node.dataset.mjTile !== tile) { node.innerHTML = mjFaceHtml(tile); node.dataset.mjTile = tile; }
     var cls = 'tile auto ' + suitClass(tile);
     if (node.className !== cls) node.className = cls;
     var title = ((it && it.t != null) ? fmtT(it.t) + ' · ' : '') + '自动识别 · 未归属（归属已关）';
@@ -1263,7 +1288,7 @@ hud_js_diag = r"""  // ---------------- 识别诊断模式：检测/轨迹叠加
         var tile = String(item.tile || '?');
         var auto = item.source === 'auto';
         return '<span class="river-chip ' + suitClass(tile) + (auto ? ' auto' : '') + '" title="' +
-          esc(fmtT(item.t || 0) + (auto ? ' · 自动识别' : ' · 手动标记')) + '">' + esc(tile) + '</span>';
+          esc(fmtT(item.t || 0) + (auto ? ' · 自动识别' : ' · 手动标记')) + '">' + mjFaceHtml(tile) + '</span>';
       }).join('');
     }
     var melds = [];

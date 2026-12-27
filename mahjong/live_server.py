@@ -635,6 +635,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         return reader_aux.read_at(ts)
 
     rules0 = record.doc.effective_rules()
+    _copies_map: dict[str, int] = {}
+    with contextlib.suppress(Exception):
+        _copies_map = {str(k): int(v) for k, v in (get_tile_spec(rules0).copies or {}).items()}
     turn_order = tuple(rules0.get("turn_order") or ("我", "下家", "对家", "上家"))
     setup = getattr(record.doc, "setup", None) or {}
     dealer = str(setup.get("dealer") or turn_order[0])
@@ -1134,6 +1137,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 _hist_out = record.dead_slot_ledger.update(
                     _hist_out, float(t), turn=memory.summary(),
                     melds=[dict(m) for m in memory.melds[-6:]],
+                    copies=_copies_map,
+                    own_hand=list(stable_tiles) if hand_lock.locked else (),
                 )
             res["table_history"] = _hist_out
         res["table_tracks"] = tracked

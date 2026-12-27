@@ -26,14 +26,14 @@ def test_submodule_symbols_are_same_objects():
 def test_concatenation_and_hashes_unchanged():
     assert "".join([GH._HUD_HTML_HEAD, GC.hud_css, GH._HUD_HTML_BODY,
                     *(getattr(GJ, n) for n in JS_NAMES), GH._HUD_HTML_TAIL]) == GH._GLASSES
-    assert _sha(GH._GLASSES) == "f832fb9062f6f12bf432950a1e4c49ea4a870ad7269dafa8d6657c9bdef1c819"
+    assert _sha(GH._GLASSES) == "4afebe4dc95a80ebac2781d22ef7e349a27572667dcb08d0d8a199bc61ceeb0b"
     assert _sha(GH._LANDING) == "6547e061fac00b1df4582d433423edff96bafbc5f5b3cfba8f12689356dea024"
     assert _sha(render_glasses_page("view_arch_fixed_sid_001", {
         "start_time": 38.0, "end_time": 72.0,
         "players": ["我", "下家", "对家", "上家"],
         "rule": {"id": "hainan_mahjong", "name": "海南麻将", "tiles": []},
         "video_name": "麻将素材1.mp4", "session_id": "view_arch_fixed_sid_001", "mode": "sync",
-    })) == "2f39437597f42d335c6ec7d0742cde4296d903bec63f5604155adda0189ce35d"
+    })) == "3ee1b45ebfdc26d7bef25da0c2a15ea1d27d15ea59b631f2d1b24286b5f625b3"
 
 
 def test_no_external_resources():

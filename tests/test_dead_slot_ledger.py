@@ -8,7 +8,7 @@ from mahjong.dead_slots import DeadSlotConfig, DeadSlotLedger
 def _row(tile, seq, t, tid=None, **kw):
     r = {"tile": tile, "seq": seq, "first_t": t, "track_id": tid if tid is not None else seq,
          "confirmed": True, "tentative": False, "meld": False, "claimed": False, "predeal": False,
-         "box": [100 + 10 * seq, 300, 150 + 10 * seq, 360]}
+         "box": [100 + 80 * seq, 300, 150 + 80 * seq, 360]}
     r.update(kw)
     return r
 
@@ -61,7 +61,7 @@ def test_collision_prefers_locked_dead_and_appends_new():
     # 新牌 9条 与死牌旧位置重叠（视觉碰撞）：死牌 5万 不改名，9条作为新待判定追加
     out = dl.update([
         _row("5万", 1, 10.0, box=[100, 300, 150, 360]),
-        _row("9条", 2, 12.0, box=[102, 300, 152, 360]),
+        _row("9条", 2, 12.0, box=[150, 300, 200, 360]),
     ], 12.1)
     assert [r["tile"] for r in out] == ["5万", "9条"]
     assert out[0]["dead"] is True and out[1]["dead"] is False
@@ -81,3 +81,30 @@ def test_reset_clears_ledger():
     assert dl.dead_count() == 1
     dl.reset()
     assert dl.dead_count() == 0 and dl.dead_tiles() == []
+
+
+def test_copies_cap_blocks_fifth_same_tile_and_collision_reid():
+    dl = DeadSlotLedger(lock_delay_s=1.0)
+    # 连续打出 4 张西风（不同轨迹、不同位置）→ 全部入账（最多 4 张）
+    rows = [_row("西风", i, 10.0 + i * 1.5, tid=100 + i, box=[100 + 80 * i, 300, 150 + 80 * i, 360])
+            for i in range(1, 5)]
+    out = dl.update(rows, 18.0)
+    assert [r["tile"] for r in out].count("西风") == 4 and dl.dead_tiles().count("西风") == 4
+    # 第 5 张“西风”（碰撞后把死牌重新识别成新轨迹）：超过一副牌 4 张上限 → 不追加
+    rows5 = rows + [_row("西风", 5, 18.5, tid=105, box=[500, 300, 550, 360])]
+    out = dl.update(rows5, 19.0)
+    assert [r["tile"] for r in out].count("西风") == 4
+    # 死牌旧位置又被新轨迹重新识别成另一个牌名（IoU 高）：优先信死牌，不追加新牌
+    rows6 = rows + [_row("北风", 6, 20.0, tid=106, box=[180, 300, 230, 360])]
+    out = dl.update(rows6, 20.5)
+    assert all(r["tile"] != "北风" for r in out)
+    assert [r["tile"] for r in out].count("西风") == 4
+
+
+def test_copies_cap_respects_locked_own_hand():
+    dl = DeadSlotLedger(lock_delay_s=0.5)
+    # 本家手牌锁定有 2 张西风 → 河里最多再记 2 张西风
+    rows = [_row("西风", i, 10.0 + i, tid=200 + i, box=[100 + 80 * i, 300, 150 + 80 * i, 360])
+            for i in range(1, 4)]
+    out = dl.update(rows, 14.0, own_hand=["西风", "西风"], copies={"西风": 4})
+    assert [r["tile"] for r in out].count("西风") == 2

@@ -1,0 +1,6592 @@
+[
+ {
+  "input_t": 38.48,
+  "t": 38.48,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 38.78,
+  "t": 38.48,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 39.95,
+  "t": 39.95,
+  "fast": true,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 40.11,
+  "t": 40.11,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 40.25,
+  "t": 40.25,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 40.5,
+  "t": 40.5,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 40.66,
+  "t": 40.66,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 40.86,
+  "t": 40.86,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 40.97,
+  "t": 40.97,
+  "fast": false,
+  "hand_tiles": [
+   "白板"
+  ],
+  "hand_rows_n": 1,
+  "hand_rows": [
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 41.17,
+  "t": 41.17,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 41.31,
+  "t": 41.31,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 41.42,
+  "t": 41.42,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 41.58,
+  "t": 41.58,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 41.72,
+  "t": 41.72,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 41.88,
+  "t": 41.88,
+  "fast": false,
+  "hand_tiles": [],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 42.03,
+  "t": 42.03,
+  "fast": false,
+  "hand_tiles": [
+   "7筒",
+   "7万",
+   "白板",
+   "2筒",
+   "8万",
+   "5条"
+  ],
+  "hand_rows_n": 6,
+  "hand_rows": [
+   "7筒",
+   "7万",
+   "白板",
+   "2筒",
+   "8万",
+   "5条"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "7筒",
+   "7万",
+   "白板",
+   "2筒",
+   "8万",
+   "5条"
+  ],
+  "unowned": [],
+  "table_visible": [
+   "1筒"
+  ],
+  "history": []
+ },
+ {
+  "input_t": 42.69,
+  "t": 42.69,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 42.98,
+  "t": 42.98,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 43.2,
+  "t": 43.2,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 43.52,
+  "t": 43.52,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 43.81,
+  "t": 43.81,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "3条"
+  ],
+  "hand_rows_n": 9,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "3条"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "3条"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 44.02,
+  "t": 44.02,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 44.22,
+  "t": 44.22,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 44.38,
+  "t": 44.38,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 44.61,
+  "t": 44.61,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万"
+  ],
+  "hand_rows_n": 6,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 44.77,
+  "t": 44.77,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_rows_n": 9,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 44.95,
+  "t": 44.95,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 45.16,
+  "t": 45.16,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万"
+  ],
+  "hand_rows_n": 6,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 45.42,
+  "t": 45.42,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_rows_n": 7,
+  "hand_rows": [
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板"
+  ],
+  "unowned": [],
+  "table_visible": [
+   "5筒"
+  ],
+  "history": []
+ },
+ {
+  "input_t": 45.97,
+  "t": 45.97,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "8万",
+   "2万"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "8万",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "8万",
+   "2万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 46.28,
+  "t": 46.28,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "7万",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "8万",
+   "白板",
+   "1筒"
+  ],
+  "hand_rows_n": 11,
+  "hand_rows": [
+   "白板",
+   "5筒",
+   "7万",
+   "2筒",
+   "8万",
+   "8万",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "7万",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "8万",
+   "白板",
+   "1筒"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 46.64,
+  "t": 46.64,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条"
+  ],
+  "hand_rows_n": 10,
+  "hand_rows": [
+   "5筒",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条"
+  ],
+  "unowned": [],
+  "table_visible": [
+   "2条"
+  ],
+  "history": []
+ },
+ {
+  "input_t": 47.0,
+  "t": 47.0,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条"
+  ],
+  "hand_rows_n": 10,
+  "hand_rows": [
+   "5筒",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 47.31,
+  "t": 47.31,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条"
+  ],
+  "hand_rows_n": 10,
+  "hand_rows": [
+   "5筒",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 47.61,
+  "t": 47.61,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 12,
+  "hand_rows": [
+   "5筒",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "白板"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 48.06,
+  "t": 48.06,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "5筒"
+  ],
+  "hand_rows_n": 11,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "5筒"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 48.31,
+  "t": 48.31,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "5筒",
+   "2万",
+   "发财"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "5筒",
+   "2万",
+   "发财"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 48.62,
+  "t": 48.62,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "5筒"
+  ],
+  "hand_rows_n": 11,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "5筒"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 48.88,
+  "t": 48.88,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "9筒"
+  ],
+  "hand_rows_n": 11,
+  "hand_rows": [
+   "9筒",
+   "5筒",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "2万",
+   "白板",
+   "8万",
+   "1筒",
+   "西风",
+   "5条",
+   "9筒"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 49.22,
+  "t": 49.22,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "白板",
+   "8万",
+   "5条",
+   "6筒"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "6筒",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "白板",
+   "8万",
+   "5条",
+   "6筒"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 49.48,
+  "t": 49.48,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "白板",
+   "8万",
+   "5条",
+   "白板",
+   "2万"
+  ],
+  "hand_rows_n": 9,
+  "hand_rows": [
+   "5筒",
+   "白板",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "2万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "2筒",
+   "8万",
+   "8万",
+   "白板",
+   "8万",
+   "5条",
+   "白板",
+   "2万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 49.73,
+  "t": 49.73,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "8万",
+   "8万",
+   "白板",
+   "8万",
+   "5条",
+   "5筒",
+   "1筒"
+  ],
+  "hand_rows_n": 8,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "8万",
+   "5条",
+   "白板",
+   "8万",
+   "8万",
+   "1筒"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "8万",
+   "8万",
+   "白板",
+   "8万",
+   "5条",
+   "5筒",
+   "1筒"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 50.05,
+  "t": 50.05,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 14,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_locked": false,
+  "own_locked_view": false,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 50.52,
+  "t": 50.52,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 14,
+  "hand_rows": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 50.7,
+  "t": 50.7,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 50.86,
+  "t": 50.86,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 51.08,
+  "t": 51.08,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 51.28,
+  "t": 51.28,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 51.5,
+  "t": 51.5,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [],
+  "table_visible": [],
+  "history": []
+ },
+ {
+  "input_t": 51.67,
+  "t": 51.67,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 51.92,
+  "t": 51.92,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 52.36,
+  "t": 52.36,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 52.52,
+  "t": 52.52,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 52.73,
+  "t": 52.73,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 52.97,
+  "t": 52.97,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 53.08,
+  "t": 53.08,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 53.23,
+  "t": 53.23,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 53.59,
+  "t": 53.59,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 53.75,
+  "t": 53.75,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 54.06,
+  "t": 54.06,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 54.58,
+  "t": 54.58,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 54.88,
+  "t": 54.88,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 55.08,
+  "t": 55.08,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 55.28,
+  "t": 55.28,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 55.39,
+  "t": 55.39,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 55.55,
+  "t": 55.55,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 55.75,
+  "t": 55.75,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 55.88,
+  "t": 55.88,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "5条"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 56.3,
+  "t": 56.3,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 56.75,
+  "t": 56.75,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "白板",
+   "5条"
+  ],
+  "history": [
+   "西风"
+  ]
+ },
+ {
+  "input_t": 57.0,
+  "t": 57.0,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 57.22,
+  "t": 57.22,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 57.58,
+  "t": 57.58,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 57.88,
+  "t": 57.88,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 58.14,
+  "t": 58.14,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 58.28,
+  "t": 58.28,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 58.44,
+  "t": 58.44,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 58.66,
+  "t": 58.66,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 58.86,
+  "t": 58.86,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 59.31,
+  "t": 59.31,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "5筒"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 59.58,
+  "t": 59.58,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 59.69,
+  "t": 59.69,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 59.95,
+  "t": 59.95,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 60.16,
+  "t": 60.16,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 60.39,
+  "t": 60.39,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 60.64,
+  "t": 60.64,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 60.78,
+  "t": 60.78,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 61.11,
+  "t": 61.11,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 61.73,
+  "t": 61.73,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 61.98,
+  "t": 61.98,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 62.3,
+  "t": 62.3,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 62.5,
+  "t": 62.5,
+  "fast": false,
+  "hand_tiles": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "5筒",
+   "5筒",
+   "7万",
+   "西风",
+   "2筒",
+   "8万",
+   "5条",
+   "白板",
+   "2万",
+   "8万",
+   "1筒",
+   "2万",
+   "发财",
+   "4万"
+  ],
+  "unowned": [
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 62.7,
+  "t": 62.7,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 63.0,
+  "t": 63.0,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 63.27,
+  "t": 63.27,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 63.47,
+  "t": 63.47,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 63.61,
+  "t": 63.61,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 63.72,
+  "t": 63.72,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 63.88,
+  "t": 63.88,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 64.02,
+  "t": 64.02,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 64.42,
+  "t": 64.42,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 64.62,
+  "t": 64.62,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 64.78,
+  "t": 64.78,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 64.94,
+  "t": 64.94,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 65.08,
+  "t": 65.08,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 65.23,
+  "t": 65.23,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 65.48,
+  "t": 65.48,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 65.69,
+  "t": 65.69,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 65.84,
+  "t": 65.84,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 66.0,
+  "t": 66.0,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 66.36,
+  "t": 66.36,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 66.56,
+  "t": 66.56,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 66.81,
+  "t": 66.81,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "发财"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 67.06,
+  "t": 67.06,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "1条"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "1条"
+  ]
+ },
+ {
+  "input_t": 67.27,
+  "t": 67.27,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "7筒",
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "history": [
+   "7筒",
+   "西风",
+   "西风",
+   "北风",
+   "1条"
+  ]
+ },
+ {
+  "input_t": 67.58,
+  "t": 67.58,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "7筒",
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条"
+  ]
+ },
+ {
+  "input_t": 67.78,
+  "t": 67.78,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "发财"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "7筒",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "7筒",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条"
+  ]
+ },
+ {
+  "input_t": 68.03,
+  "t": 68.03,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "7筒",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "history": [
+   "7筒",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条"
+  ]
+ },
+ {
+  "input_t": 68.28,
+  "t": 68.28,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "9万"
+  ],
+  "history": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ]
+ },
+ {
+  "input_t": 68.55,
+  "t": 68.55,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ],
+  "history": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ]
+ },
+ {
+  "input_t": 68.69,
+  "t": 68.69,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ],
+  "history": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万"
+  ]
+ },
+ {
+  "input_t": 68.8,
+  "t": 68.8,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风"
+  ],
+  "table_visible": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ],
+  "history": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万"
+  ]
+ },
+ {
+  "input_t": 68.95,
+  "t": 68.95,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ]
+ },
+ {
+  "input_t": 69.05,
+  "t": 69.05,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ],
+  "history": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ]
+ },
+ {
+  "input_t": 69.25,
+  "t": 69.25,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 69.7,
+  "t": 69.7,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "9万",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 69.86,
+  "t": 69.86,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风",
+   "9万"
+  ],
+  "table_visible": [
+   "北风",
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万",
+   "9万"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "北风",
+   "9万"
+  ]
+ },
+ {
+  "input_t": 70.06,
+  "t": 70.06,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "1条"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 70.2,
+  "t": 70.2,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 70.36,
+  "t": 70.36,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "1条"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 70.56,
+  "t": 70.56,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 13,
+  "hand_rows": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "北风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "北风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "1条",
+   "北风"
+  ]
+ },
+ {
+  "input_t": 70.81,
+  "t": 70.81,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万",
+   "北风",
+   "白板"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万",
+   "北风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 71.12,
+  "t": 71.12,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万",
+   "8万",
+   "北风",
+   "8条",
+   "西风"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万",
+   "北风",
+   "西风"
+  ]
+ },
+ {
+  "input_t": 71.33,
+  "t": 71.33,
+  "fast": false,
+  "hand_tiles": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "hand_rows_n": 0,
+  "hand_rows": [],
+  "hand_locked": true,
+  "own_locked_view": true,
+  "own_view": [
+   "1筒",
+   "2筒",
+   "5筒",
+   "5筒",
+   "2万",
+   "2万",
+   "4万",
+   "7万",
+   "8万",
+   "8万",
+   "5条",
+   "白板",
+   "7筒"
+  ],
+  "unowned": [
+   "西风",
+   "西风",
+   "北风",
+   "北风",
+   "西风"
+  ],
+  "table_visible": [
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万",
+   "8万"
+  ],
+  "history": [
+   "西风",
+   "西风",
+   "北风",
+   "1条",
+   "9万",
+   "北风",
+   "西风"
+  ]
+ }
+]

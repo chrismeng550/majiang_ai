@@ -1,0 +1,43 @@
+{
+  "ast_audit": {
+    "targets": {},
+    "external_refs": {
+      "mahjong\\glasses.py": [
+        "build_rivers",
+        "_turn_notes",
+        "_turn_for_view",
+        "_latest_event_for_view"
+      ],
+      "mahjong\\live.py": [
+        "build_rivers"
+      ],
+      "mahjong\\view_rivers.py": [
+        "build_rivers",
+        "_turn_notes",
+        "_turn_for_view",
+        "_latest_event_for_view"
+      ],
+      "tests\\test_diagnostics.py": [
+        "build_rivers"
+      ],
+      "tests\\test_glasses.py": [
+        "_turn_notes"
+      ],
+      "tests\\test_live_dynamic_fixes.py": [
+        "build_rivers"
+      ],
+      "tests\\test_transfer_collision.py": [
+        "build_rivers"
+      ]
+    }
+  },
+  "sha256": {
+    "A_owner_off": "7fd6c3f697da5203a5569dc3e7bd335700dd185097479909a19cbc37f8f54914",
+    "B_owner_on": "8d0c3e4dd7baab147e80bfe772c402e40acaece535a720e8b622e95ec0810c3c",
+    "C_waiting": "605832746aeb16f50c1d71f113e57955d823638a50422b47536d76df6937a318",
+    "build_rivers_smoke": "8c47ae90da23936812360c74e32623db90d574261dedb8e118afd12020213612",
+    "_turn_notes_smoke": "dabf00f1928d29f8d8e17df30f5b3230f1cf2a67adf373c7a6f2309310477b05",
+    "_turn_for_view_smoke": "8c1e0716f7a6fc610684ccef1c2160851a67d4b5d6981cf12a007182c1c4523c",
+    "_latest_event_for_view_smoke": "62b53d0bd70b557fe4451622b0b71970cbb9275f3beea04bc3fdee26952b3177"
+  }
+}

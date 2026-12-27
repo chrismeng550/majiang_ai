@@ -1,0 +1,16 @@
+{
+  "ast_audit": {
+    "targets": {},
+    "external_refs": {
+      "mahjong\\glasses.py": 1,
+      "mahjong\\view_hand.py": 2,
+      "tests\\test_hand_order_ui.py": 19
+    }
+  },
+  "sha256": {
+    "A_owner_off_own_hand": "7fd6c3f697da5203a5569dc3e7bd335700dd185097479909a19cbc37f8f54914",
+    "B_owner_on_own_hand": "8d0c3e4dd7baab147e80bfe772c402e40acaece535a720e8b622e95ec0810c3c",
+    "C_waiting": "605832746aeb16f50c1d71f113e57955d823638a50422b47536d76df6937a318",
+    "order_own_hand_for_display_smoke": "70f512e6fa3ab81eb1e343ae5df5e294c4495ba90b3028681875a0f346f3c6fd"
+  }
+}

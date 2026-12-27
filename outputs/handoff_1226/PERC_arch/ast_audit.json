@@ -1,0 +1,216 @@
+{
+  "baseline_head": "e92e3dd",
+  "backup_sha256": "3ab5d0df2eff58f4ad13d9a369f21814b4da142f7548847303cad74cd0a6a2e3",
+  "moved_functions": {
+    "_crop_region": {
+      "lines": [
+        214,
+        236
+      ],
+      "globals_deps": [
+        "Optional",
+        "Sequence",
+        "np"
+      ]
+    },
+    "_to_cls_tensor": {
+      "lines": [
+        239,
+        254
+      ],
+      "globals_deps": [
+        "CLS_INPUT_SIZE",
+        "cv2",
+        "np"
+      ]
+    },
+    "_crop_quality": {
+      "lines": [
+        2013,
+        2048
+      ],
+      "globals_deps": [
+        "Any",
+        "QUALITY_BRIGHT_MAX",
+        "QUALITY_BRIGHT_MIN",
+        "QUALITY_SHARP_MIN",
+        "Sequence",
+        "cv2"
+      ]
+    },
+    "tile_face_fraction": {
+      "lines": [
+        2166,
+        2195
+      ],
+      "globals_deps": [
+        "Sequence",
+        "cv2",
+        "np"
+      ]
+    },
+    "_looks_like_tile_face": {
+      "lines": [
+        2198,
+        2202
+      ],
+      "globals_deps": [
+        "Sequence",
+        "TABLE_FACE_MIN",
+        "cv2",
+        "np",
+        "tile_face_fraction"
+      ]
+    },
+    "_looks_like_tile_back": {
+      "lines": [
+        2205,
+        2225
+      ],
+      "globals_deps": [
+        "Sequence",
+        "cv2",
+        "np"
+      ]
+    },
+    "classify_visibility": {
+      "lines": [
+        2260,
+        2321
+      ],
+      "globals_deps": [
+        "Any",
+        "Mapping",
+        "Optional",
+        "_looks_like_tile_back",
+        "cv2",
+        "tile_face_fraction"
+      ]
+    },
+    "_iou": {
+      "lines": [
+        2335,
+        2344
+      ],
+      "globals_deps": [
+        "Sequence"
+      ]
+    },
+    "_same_tile": {
+      "lines": [
+        2324,
+        2332
+      ],
+      "globals_deps": [
+        "Sequence",
+        "_iou"
+      ]
+    },
+    "_nms_rows": {
+      "lines": [
+        2083,
+        2090
+      ],
+      "globals_deps": [
+        "Any",
+        "Sequence",
+        "_iou",
+        "r"
+      ]
+    },
+    "_dedupe_rows": {
+      "lines": [
+        2093,
+        2163
+      ],
+      "globals_deps": [
+        "Any",
+        "Sequence",
+        "_iou",
+        "r"
+      ]
+    },
+    "_table_roi_box": {
+      "lines": [
+        1954,
+        1970
+      ],
+      "globals_deps": [
+        "Optional",
+        "TABLE_ROI"
+      ]
+    },
+    "_hand_band": {
+      "lines": [
+        1973,
+        1988
+      ],
+      "globals_deps": [
+        "Any",
+        "Mapping",
+        "Optional",
+        "Sequence"
+      ]
+    },
+    "_in_hand_band": {
+      "lines": [
+        1991,
+        1999
+      ],
+      "globals_deps": [
+        "Optional",
+        "Sequence"
+      ]
+    },
+    "_hand_band_overlap": {
+      "lines": [
+        2002,
+        2010
+      ],
+      "globals_deps": [
+        "Any",
+        "Mapping",
+        "Sequence",
+        "_iou"
+      ]
+    },
+    "_box_in_known": {
+      "lines": [
+        2051,
+        2080
+      ],
+      "globals_deps": [
+        "Sequence",
+        "_iou"
+      ]
+    },
+    "_wide_table_roi_box": {
+      "lines": [
+        2228,
+        2257
+      ],
+      "globals_deps": [
+        "MELD_ZONES",
+        "Optional",
+        "Sequence",
+        "TABLE_ROI"
+      ]
+    }
+  },
+  "moved_constants": [
+    "TABLE_ROI",
+    "QUALITY_SHARP_MIN",
+    "QUALITY_BRIGHT_MIN",
+    "QUALITY_BRIGHT_MAX",
+    "TABLE_FACE_MIN",
+    "CLS_INPUT_SIZE"
+  ],
+  "untouched": [
+    "GlassesVision",
+    "all *_gate/*_enabled candidate switches",
+    "_ort_providers",
+    "_register_cuda_dll_dirs",
+    "_can_early_stop_row",
+    "_apply_cls_vote_row"
+  ]
+}
