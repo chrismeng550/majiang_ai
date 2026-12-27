@@ -43,8 +43,10 @@ def test_pick_hand_history_best_is_strictly_causal():
 
 def test_glasses_payload_uses_causal_picker_and_copies_result():
     # _glasses_payload 在 _make_handler 闭包内：检查 live_server 源码已改用因果选择器，且不再原地改写共享 auto_result
+    # 2026-12-27 进一步加强：参考时刻取 min(当前画面 t, res_t)，连 res_t 轻微超前 t 的缝隙也堵死
     full = inspect.getsource(LS)
-    assert "pick_hand_history_best(history, res.get(\"t\", 0.0))" in full
+    assert "pick_hand_history_best(history, min(float(t), res_t))" in full
+    assert "pick_hand_history_best(history, res.get(\"t\", 0.0))" not in full
     assert "auto = dict(res)" in full
     assert "auto = res\n" not in full
 

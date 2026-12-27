@@ -12,6 +12,21 @@
 - 碰撞/重叠：优先相信已锁定的死牌记录；新牌只作为新增候选追加，不会覆盖旧死牌。
 
 本模块是纯 Python 逻辑（不调用视觉模型、不读写数据库、不依赖时间→牌名写死规则）。
+
+⚠️ 生产状态（2026-12-27 晚验收）：`MAHJONG_DEAD_SLOT_LEDGER` 默认已改为 **0（关闭）**。
+原因（官方 L.eval_frames 三缓存 + 真实 130s 画面叠加核查）：
+1. 独立冻结行一旦进入 `_dead` 就每帧回填输出，架空上游 `apply_fp_filter` / `hide_occluded` /
+   陈旧行与副露带过滤（实测大量冻结框落在袖子、手掌、外套、空牌墙上）；
+2. `later_discard`（`max_first_t > ft + 0.25s`）几乎对非最新行首帧即触发瞬锁，且不看上游 `locked`
+   （`track.label` 是否已锁定），把未稳定牌名永久冻错（稠密 Top1 0.964→0.245）；
+3. `last_box` 锁定后不随镜头运动/活轨迹更新，位置去重失效并误杀落在新镜头坐标处的真牌；
+4. `_removed_tids` 只写不读、`remove_track()` 无外部调用方，用户删除/轨迹 `claimed/hidden/removed`
+   不会从账本移除，仍被复活；
+5. 初版（无 4 张上限）实测在 40–145s 出现 228/351 帧同牌 >4、西风最高 8 张——即用户 2:10 看到的
+   “西风 7 次”主要由本账本层自身跨帧攒轨迹造成，而非上游 `TableMemory.history_rows()`（其本有 ≤4 裁剪）。
+
+同类“锁名+只增不删 / sticky”路径在 2026-12-25 `dead_exit_hysteresis.py` 与 `report_e_exit_hyst.md`
+已被证伪过一次。保留本类供离线实验（显式 `MAHJONG_DEAD_SLOT_LEDGER=1` 才接入实时链路）。
 """
 
 from __future__ import annotations

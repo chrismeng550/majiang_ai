@@ -20,14 +20,14 @@ def _sha(s: str) -> str:
 
 
 def test_glasses_template_sha256_unchanged():
-    assert _sha(T._GLASSES) == "4afebe4dc95a80ebac2781d22ef7e349a27572667dcb08d0d8a199bc61ceeb0b"
+    assert _sha(T._GLASSES) == "f5a4823860bcd56a4be1d76c6f843c4850c2db6bb5951f74cb839c9f42badc19"
     assert _sha(T._LANDING) == "6547e061fac00b1df4582d433423edff96bafbc5f5b3cfba8f12689356dea024"
     assert _sha(render_glasses_page("view_arch_fixed_sid_001", {
         "start_time": 38.0, "end_time": 72.0,
         "players": ["我", "下家", "对家", "上家"],
         "rule": {"id": "hainan_mahjong", "name": "海南麻将", "tiles": []},
         "video_name": "麻将素材1.mp4", "session_id": "view_arch_fixed_sid_001", "mode": "sync",
-    })) == "3ee1b45ebfdc26d7bef25da0c2a15ea1d27d15ea59b631f2d1b24286b5f625b3"
+    })) == "8796b1704017b0609f18fb53bb46ac204d4b794972fcf5068d3d5349b74298e5"
 
 
 def test_chunks_concatenate_exactly_and_at_comment_boundaries():

@@ -1149,7 +1149,7 @@ hud_js_diag = r"""  // ---------------- 识别诊断模式：检测/轨迹叠加
         var mt0 = hudMeldText(meldLast);
         title = '识别到副露 · ' + esc(mt0.label) + ' <b>' + esc(mt0.tiles) + '</b>';
       } else if (unOrd.length) {
-        var ninfo = trackUnownedNew(unOrd);
+        var ninfo = trackUnownedNew(unOrd, data.river_epoch);
         // 只有真正新增的轨迹才说“新增识别”；否则显示“已记 N 张 · 监测中”，不再拿末尾旧牌冒充刚识别
         if (ninfo) {
           title = '新增识别 <b>' + esc(ninfo.tile) + '</b> <span class="alert-sub">· 未归属已记 ' + unOrd.length + ' 张</span>';
@@ -1221,19 +1221,27 @@ hud_js_diag = r"""  // ---------------- 识别诊断模式：检测/轨迹叠加
   var _unOwnedKeysPrev = null;
   var _unNewestAdded = null;   // 仅在“真的出现上一次集合里没有的 track”时记录的新增项
   var _unNewSerial = 0;
-  function trackUnownedNew(unOrd){
-    var cur = {};
-    (unOrd || []).forEach(function(it){
-      var k = (it && it.track_id != null) ? ('t' + it.track_id) : ('s' + (it && it.seq != null ? it.seq : '') + '_' + (it && it.t || 0));
-      cur[k] = it;
-    });
-    if (_unOwnedKeysPrev === null) {
-      _unOwnedKeysPrev = cur;   // 首次渲染只记集合，不把存量当新增
-      return null;
+  var _unOwnedEverSeen = {};
+  var _unOwnedEverEpoch = null;
+  // 只在 key 本会话（同一 river_epoch）从未出现过时才计为“新增识别”：
+  // 短暂遮挡/过滤导致的旧牌掉出后又回来，key 已在 everSeen 里 → 不重复播报“新增”。
+  // epoch 变化（后端稳定器重置/换局/跳段）或首次渲染时，把当前存量记为已见基线，不把存量当新增。
+  function trackUnownedNew(unOrd, riverEpoch){
+    var ep = (riverEpoch == null) ? 0 : riverEpoch;
+    if (_unOwnedEverEpoch !== ep) {
+      _unOwnedEverSeen = {};
+      _unOwnedEverEpoch = ep;
+      (unOrd || []).forEach(function(it){
+        var k0 = (it && it.track_id != null) ? ('t' + it.track_id) : ('s' + (it && it.seq != null ? it.seq : '') + '_' + (it && it.t || 0));
+        _unOwnedEverSeen[k0] = true;
+      });
+      return _unNewestAdded;
     }
     var added = [];
-    Object.keys(cur).forEach(function(k){ if (!_unOwnedKeysPrev[k]) added.push(cur[k]); });
-    _unOwnedKeysPrev = cur;
+    (unOrd || []).forEach(function(it){
+      var k = (it && it.track_id != null) ? ('t' + it.track_id) : ('s' + (it && it.seq != null ? it.seq : '') + '_' + (it && it.t || 0));
+      if (!_unOwnedEverSeen[k]) { _unOwnedEverSeen[k] = true; added.push(it); }
+    });
     if (added.length) {
       var a = added[added.length - 1];
       _unNewSerial += 1;
@@ -1542,7 +1550,7 @@ hud_js_diag = r"""  // ---------------- 识别诊断模式：检测/轨迹叠加
     var pendLast = (data.pending || []).slice(-1)[0] || null;
     var latest;
     if (ownerOff && unOrd.length) {
-      var ninfo2 = trackUnownedNew(unOrd);
+      var ninfo2 = trackUnownedNew(unOrd, data.river_epoch);
       // 与顶部横幅共用同一套新增轨迹判定：无新轨迹时明确显示“无新增”，不再反复写“识别到 某牌”
       if (ninfo2 && lastToastUnSerial !== ninfo2.serial) {
         latest = '新增识别 ' + ninfo2.tile + '（未归属 · 共识别 ' + unOrd.length + ' 张）';

@@ -98,6 +98,7 @@ from .capabilities import (
 )
 from .dead_ledger import filter_dead_history_rows
 from .dead_slots import DeadSlotLedger
+from .river_ledger import BowlViewGate, RiverHistoryStabilizer, apply_strict_lock_policy
 from .fp_filter_cand import apply_fp_filter
 from .diagnostics import DiagnosticsRecorder, diag_log_path, target_from_row
 from .game_io import GameDocument
@@ -395,9 +396,9 @@ def _live_tracking_enabled() -> bool:
 
 
 def _lock_recheck_budget() -> int:
-    """动态链路每帧对已锁定牌做分类复核的预算（张数）：0=关闭（旧行为，已锁定牌永远跳过分类）。
-    间歇复核给“稳定错名刷新”提供分类证据，修首帧锁错后永远改不回来的问题。"""
-    raw = str(os.environ.get("MAHJONG_LOCK_RECHECK", "4")).strip()
+    """动态链路每帧对已锁定牌做分类复核的预算（张数）：0=关闭（默认，已锁定死牌不再重新识别）。
+    2026-12-27 用户指令：打过的牌锁名后不再每次实时识别改牌名；实验需要间歇复核可显式设 MAHJONG_LOCK_RECHECK>0。"""
+    raw = str(os.environ.get("MAHJONG_LOCK_RECHECK", "0")).strip()
     try:
         return max(0, int(raw))
     except ValueError:
@@ -589,6 +590,39 @@ def _has_new_discard_track(res: Any, t: float) -> bool:
 # （RT_arch R5：`_estimate_origin_calibrated` 及其上方注释逐字搬至 live_origin.py，live_server re-export 原名）
 
 
+def _apply_river_tail_view(
+    record: "LiveSessionRecord",
+    hist_out: Sequence[Mapping[str, Any]],
+    *,
+    t: float,
+    motion: Any = None,
+    copies: Optional[Mapping[str, int]] = None,
+    all_tr: Sequence[Any] = (),
+    bowl_box: Any = None,
+) -> list[dict[str, Any]]:
+    """`table_history` 过滤链末端的纯视图治理：骰盅内碗过滤 + 牌河顺序/墓碑稳定器（可独立开关回退）。
+
+    不改变 `history_rows → _drop_stale_occluded_history → filter_dead_history_rows →
+    _filter_hand_band_history → apply_fp_filter → _exclude_meldzone_ledger_rows` 的固定链顺序。
+    """
+    out = [dict(r) for r in (hist_out or ())]
+    _excl: Any = None
+    if bowl_box and _env_flag("MAHJONG_BOWL_VIEW_GATE", "1"):
+        _bvg = getattr(record, "_bowl_view_gate", None)
+        if _bvg is not None:
+            out = _bvg.filter_rows(out, bowl_box)
+            _excl = _bvg.exclude_circle(bowl_box)
+    if _env_flag("MAHJONG_RIVER_STABILIZER", "1") and not _env_flag("MAHJONG_DEAD_SLOT_LEDGER", "0"):
+        _rstable = getattr(record, "_river_stabilizer", None)
+        if _rstable is None:
+            _rstable = RiverHistoryStabilizer()
+            record._river_stabilizer = _rstable
+            # 每次新建稳定器递增 epoch，通知前端同步清空“本会话已播报 key”集合
+            record._river_epoch = int(getattr(record, "_river_epoch", 0) or 0) + 1
+        out = _rstable.update(out, float(t), motion=motion, copies=copies, tracks=all_tr, exclude_circle=_excl)
+    return out
+
+
 def _auto_worker(record: "LiveSessionRecord") -> None:
     """持续识别 ``record.target_t`` 指向的画面，把结果写入 record.auto_result。
 
@@ -644,7 +678,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
     memory = _ensure_table_memory(record)
     record.table_memory = memory
-    _sync_marks(record)   # 开会话时回放进来的历史标记：能对上桌上已有的牌就绑上
+    # 死牌锁名策略（实例级，不改类定义）：已锁定牌名不再被 refresh/reid/4张规则改写；配合 MAHJONG_LOCK_RECHECK=0 不再重认
+    apply_strict_lock_policy(memory)
+    _sync_marks(record)   # 当前会话内的标记（历史回放默认已由铁律开关关闭）：能对上桌上已有的牌就绑上
     hand_stab = HandStabilizer()
     record.hand_stabilizer = hand_stab
     hand_tracker = HandEvidenceTracker()   # Step 5A-R3：手牌出牌证据 v2（MAHJONG_HAND_V2=0 时不用）
@@ -723,6 +759,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             hand_skipped_run = 0
             hand_disp_order = []
             record.dead_slot_ledger = None   # 回拖/回放切回实时：死牌账本随牌桌记忆一起清空重来
+            record._river_stabilizer = None  # 牌河顺序稳定器同步清空，避免跨时间段残留槽位
             resume_reset = False
         last_t = memory.last_t
         jumped = last_t is not None and (t < last_t - 0.5 or t - last_t > memory.reset_gap)
@@ -739,6 +776,9 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             last_hand_full_t = -1e9
             hand_skipped_run = 0
             hand_disp_order = []
+            # 跳段（向前/向后大幅移动时点）：桌面记忆由 memory.update 自行 _reset，牌河稳定器也必须同步清空，
+            # 否则旧时段的死牌槽位会被挂到新时段画面上（看起来像提前知道/残留旧牌）。
+            record._river_stabilizer = None
         gray = _small_gray(frame, 640)
         motion = None
         if prev_gray is not None and gray is not None:
@@ -1039,10 +1079,17 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             res["hand"] = []
 
         # 6) 牌桌记忆：跟踪 + 轮转/手来向归属 + 吃碰杠 + 规则纠错
-        tracked = memory.update(
-            t, res.get("table") or [], motion=motion, fast=fast,
-            hand_tiles=stable_tiles, hand_discard=hs.get("discard"),
-        )
+        # 严禁把“手牌少了哪张（hs['discard']）”当牌名提示传给桌面轨迹：那会在牌还没落桌翻亮、未经分类时
+        # 提前给轨迹写上牌名（用户实测“我还没打就提前知道我要打什么”）。默认 MAHJONG_HAND_DISCARD_LABEL_HINT=0。
+        if memory.last_t is not None and float(t) < float(memory.last_t) - 1e-6 and not jumped:
+            # 防御：非单调旧时间戳绝不喂进 TableMemory（防轨迹位置/牌名回退与误重置）
+            tracked = memory.rows()
+        else:
+            tracked = memory.update(
+                t, res.get("table") or [], motion=motion, fast=fast,
+                hand_tiles=stable_tiles,
+                hand_discard=(hs.get("discard") if _env_flag("MAHJONG_HAND_DISCARD_LABEL_HINT", "0") else None),
+            )
         # 6.1) 本家副露同步到手牌锁定：牌桌记忆识别出的本家吃/碰/杠（非待确认）→ 从锁定手牌移走
         #      相应张数（碰/吃 2 张、明杠 3 张…）。否则碰后手牌 13→11→10 张，HandLock 仍拿着
         #      旧 13 张，后续按事件减牌全部错位（实拍 100s 碰 2万 后 HUD 到 118s 仍显示旧 13 张）。
@@ -1107,6 +1154,23 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             if r.get("meld") or r.get("claimed"):
                 continue
             by_zone.setdefault(str(r.get("zone") or UNKNOWN_ZONE), []).append(str(r.get("tile") or ""))
+        # 骰盅内碗视图误检门（MAHJONG_BOWL_VIEW_GATE=0 可回退）：仅在 NCC 模板确认骰盅裸露出时，
+        # 过滤中心落在内碗框内的候选行；骰盅被真牌/手盖住时 NCC 自动跌破阈值不生效，不误伤压在骰盅上的真牌。
+        _bowl_box: Optional[list[float]] = None
+        if _env_flag("MAHJONG_BOWL_VIEW_GATE", "1") and frame is not None:
+            with contextlib.suppress(Exception):
+                _bvg = getattr(record, "_bowl_view_gate", None)
+                if _bvg is None:
+                    _bvg = BowlViewGate()
+                    record._bowl_view_gate = _bvg
+                _bowl_box = _bvg.locate(frame)
+                if _bowl_box:
+                    visible = _bvg.filter_rows(visible, _bowl_box)
+                    by_zone = {}
+                    for r in visible:
+                        if r.get("meld") or r.get("claimed"):
+                            continue
+                        by_zone.setdefault(str(r.get("zone") or UNKNOWN_ZONE), []).append(str(r.get("tile") or ""))
         res["table"] = visible
         res["table_by_zone"] = by_zone
         # 牌河/记牌用的“上桌确认过的弃牌历史”：含当前被手挡住/已离开画面的轨迹，
@@ -1129,9 +1193,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 _hist_out = apply_fp_filter(_hist_out, now_t=float(t), tracks=_all_tr)
             if _env_flag("MAHJONG_EXCLUDE_MELDZONE_LEDGER", "1"):
                 _hist_out = _exclude_meldzone_ledger_rows(_hist_out, frame_w, frame_h)
-            # 牌河死牌稳定账本（MAHJONG_DEAD_SLOT_LEDGER=0 可回退）：待判定牌逐帧识别；确认无人要的
-            # 死牌永久锁定牌名/顺序/存在（遮挡/漏检/碰撞/重新分类都不改名不消失，仅吃碰杠认领移除）。
-            if _env_flag("MAHJONG_DEAD_SLOT_LEDGER", "1"):
+            # 死牌稳定账本（MAHJONG_DEAD_SLOT_LEDGER，默认 0 关闭，1 仅实验；见 dead_slots.py docstring）
+            if _env_flag("MAHJONG_DEAD_SLOT_LEDGER", "0"):
                 if record.dead_slot_ledger is None:
                     record.dead_slot_ledger = DeadSlotLedger()
                 _hist_out = record.dead_slot_ledger.update(
@@ -1140,6 +1203,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     copies=_copies_map,
                     own_hand=list(stable_tiles) if hand_lock.locked else (),
                 )
+            # 末端视图治理：骰盅内碗裸露出过滤 + 牌河顺序/墓碑回原槽稳定器（只动 table_history）
+            _hist_out = _apply_river_tail_view(
+                record, _hist_out, t=float(t), motion=motion,
+                copies=_copies_map, all_tr=_all_tr, bowl_box=_bowl_box,
+            )
             res["table_history"] = _hist_out
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
@@ -1238,49 +1306,35 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 _enter_pause = bucket == last_bucket and not playing
             if _enter_pause:
                 # 识别比前端推时间还快（或刚启动）：目标时间在 0.65s 内刚前进过，可能只是下一次轮询还没到，
-                # 稍等而不是把当前帧当“暂停”去补拍 t±0.35s（那会白做几帧、拖慢节奏、产出重复时间点）。
+                # 稍等而不是把当前帧当“暂停”去补拍（若后续画面没动则只保持当前时点结果，不重写记忆）
                 if time.monotonic() - last_target_advance_wall < 0.65 and last_t_seen is not None:
                     time.sleep(0.03)
                     continue
-                if last_fast:
-                    # 画面停在当前秒：把刚才的快速结果补成完整识别（含桌面牌分类复核）
-                    time.sleep(0.2)
-                    if int(float(record.target_t)) != bucket:
-                        continue
-                    try:
-                        frame = reader.read_at(t)
-                    except Exception:
-                        frame = None
-                    if frame is None:
-                        time.sleep(0.1)
-                        continue
-                    res = _run(frame, t, record.doc.effective_rules(), False)
-                    last_fast = False
-                    _store(res, bucket, False, t=t)
-                    probes_left = 2
-                elif probes_left > 0:
-                    # 一张牌要连续看到两帧才算数。画面停住时同一帧不会重复出结果，刚落地不到 1 秒的牌
-                    # 就一直是“待定”、不提示。所以停住时再看这一秒里前后各差 0.35 秒的画面：
-                    # 用户一暂停，刚上桌的牌就能凑够两帧、马上出现“待确认”，不用先播放一下再回来。
-                    time.sleep(0.4)
-                    if int(float(record.target_t)) != bucket:
-                        continue
-                    alt = round(t - 0.35, 3) if probes_left == 2 else round(t + 0.35, 3)
-                    if alt < record.start_time or int(alt) != bucket:
-                        probes_left -= 1
-                        continue
-                    try:
-                        frame = _aux_read(alt)
-                    except Exception:
-                        frame = None
-                    if frame is None:
-                        probes_left = 0
-                        continue
-                    res = _run(frame, alt, record.doc.effective_rules(), False)
-                    probes_left -= 1
-                    _store(res, bucket, False, t=t, input_t=alt)   # t=画面显示时刻；input_t=真实输入帧
-                else:
+                # 铁律（2026-12-27 用户指令）：禁止读 t+0.35 未来帧来“补证据”再冒充当前画面 t 的结果，
+                # 也禁止往回喂 t-0.35 旧帧让 TableMemory 时间倒退、轨迹框/牌名被旧帧改写。
+                # 暂停时只对“当前显示时点 t 这一帧本身”做完整识别（input_t == t），且绝不倒退 memory.last_t。
+                last_mem_t = getattr(memory, "last_t", None)
+                if last_fast or last_mem_t is None or float(t) >= float(last_mem_t) - 1e-6:
                     time.sleep(0.05)
+                    if abs(float(record.target_t) - float(t)) > 0.5:
+                        continue
+                    if last_mem_t is None or float(t) >= float(last_mem_t) - 1e-6:
+                        try:
+                            frame = reader.read_at(t)
+                        except Exception:
+                            frame = None
+                        if frame is None:
+                            time.sleep(0.1)
+                            continue
+                        res = _run(frame, t, record.doc.effective_rules(), False)
+                        last_fast = False
+                        _store(res, bucket, False, t=t, input_t=t)
+                    else:
+                        last_fast = False
+                        time.sleep(0.1)
+                else:
+                    time.sleep(0.1)
+                probes_left = 0
                 continue
             rules = record.doc.effective_rules()
             # 播放中目标时间持续前进：每帧推理约 1 秒，等推理完客户端已把目标推过好几个整数秒。
@@ -1357,27 +1411,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 grid_last_t = run_t   # 主循环网格游标只在主帧推进
             _store(res, run_bucket, fast, t=run_t)
             did_dense = False
-            # 网格模式下 0.3s 栅格本身即覆盖 t+0.3/0.6 加密采样，跳过非网格补帧以免重复处理同一格
-            if grid_step <= 0 and memory.last_change and not fast and not record.auto_stop.is_set() and not playing:
-                # 有轨迹消失 / 新框出现 / 被推走 / 碰撞：这一秒内再补 1~2 帧（约 0.3 秒间隔）拍下滑动过程，
-                # 用来验证“身份转移”（同一张牌被推走）而不是把一次出牌拆成“消失 + 新牌”。
-                # 只在暂停/几乎停住时补：播放中补未来时刻的帧只会让结果更滞后。
-                extra = 0
-                for k in (0.3, 0.6):
-                    tt = round(t + k, 3)
-                    if extra >= 2 or int(tt) != bucket or tt >= record.end_time:
-                        continue
-                    try:
-                        f2 = _aux_read(tt)
-                    except Exception:
-                        f2 = None
-                    if f2 is None:
-                        break
-                    r2 = _run(f2, tt, rules, False)
-                    last_t_seen = tt
-                    extra += 1
-                    did_dense = True
-                    _store(r2, bucket, False, t=t, input_t=tt)
+            # 2026-12-27 删除原 t+0.3 / t+0.6 “未来补帧”：旧逻辑先读未来帧喂进记忆、再把结果的时间戳改写成当前 t 显示，
+            # 导致牌还没亮出来识别框和牌名就提前出现在当前画面上。
             # 4.6) Step 5A：播放中出牌时刻追拍（轻量抓拍，不跑检测/分类模型）
             #      新出牌轨迹出现的瞬间，手→桌面的过程只有 0.3~0.6s，~1fps 主帧拍不到 →
             #      手来向证据在播放态几乎恒为 0（Step 5A 诊断：sparse_play 可用率 0%）。
@@ -1397,9 +1432,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 grabbed = 0
                 for k in PLAY_DENSE_GAPS:
                     tt = round(t + k, 3)
-                    if grabbed >= PLAY_DENSE_MAX_FRAMES or tt >= record.end_time:
+                    # 严禁读当前主帧 run_t 之后的未来画面用于归属/证据判断
+                    if grabbed >= PLAY_DENSE_MAX_FRAMES or tt >= record.end_time or tt > run_t + 1e-6:
                         continue
-                    if tt > float(record.target_t) + 0.45 or float(record.target_t) - t > PLAY_DENSE_MAX_LAG + 0.8:
+                    if tt > float(record.target_t) + 1e-6 or float(record.target_t) - t > PLAY_DENSE_MAX_LAG + 0.8:
                         break
                     try:
                         f2 = _aux_read(tt)
@@ -1847,17 +1883,19 @@ def _make_handler(server: LiveServer):
                 saved_summary = recognition_summary(record.video_path, learning_dir=record.learning_dir)
                 legacy = legacy_summary(record.video_path, learning_dir=record.learning_dir)
             def _realtime_hand() -> dict[str, Any]:
-                """从最近一次实时识别结果里取手牌（回放没有手牌快照时的兜底）。"""
+                """从最近一次实时识别结果里取手牌（只允许 input_t/res_t <= 当前画面 t，绝不拿未来帧手牌）。"""
                 if not isinstance(res, dict):
                     return {}
-                stale = abs(float(t) - float(res.get("t", -99.0)))
-                if stale > AUTO_STALE_TOL:
+                res_t = float(res.get("t", -99.0))
+                res_in_t = float(res.get("input_t", res_t))
+                if (res_t - float(t)) > 0.15 or (res_in_t - float(t)) > 0.15 or (float(t) - res_t) > AUTO_STALE_TOL:
                     return {}
+                stale = abs(float(t) - res_t)
                 tiles = list(res.get("hand_tiles") or [])
                 rows = list(res.get("hand") or [])
                 conf = float(res.get("hand_conf") or 0.0)
                 from_t = res.get("t")
-                best = pick_hand_history_best(history, res.get("t", 0.0))
+                best = pick_hand_history_best(history, min(float(t), res_t))
                 if best and len(best.get("hand_tiles") or []) > len(tiles):
                     tiles = list(best.get("hand_tiles") or [])
                     rows = list(best.get("hand") or [])
@@ -1909,13 +1947,24 @@ def _make_handler(server: LiveServer):
                         auto["hand_from_realtime"] = True
                 status = "saved"
             elif record.auto_enabled or isinstance(res, dict):
-                stale_s = abs(float(t) - float(res.get("t", -99.0))) if res is not None else 99.0
-                if res is not None and stale_s <= AUTO_STALE_TOL:
+                res_t = float(res.get("t", -99.0)) if res is not None else -99.0
+                res_in_t = float(res.get("input_t", res_t)) if res is not None else -99.0
+                # 因果对齐铁律：展示在视频时刻 t 画面上的识别框/牌名/手牌，必须来自 <= t 的输入帧（不允许 abs() 把 t 之后的结果提前贴上来）。
+                # 允许多 0.15s 轮询时间差容差，且结果不得陈旧超过 AUTO_STALE_TOL。
+                causal_ok = (
+                    res is not None
+                    and (res_t - float(t)) <= 0.15
+                    and (res_in_t - float(t)) <= 0.15
+                    and (float(t) - res_t) <= AUTO_STALE_TOL
+                )
+                stale_s = abs(float(t) - res_t) if res is not None else 99.0
+                if causal_ok:
                     auto = dict(res)
                     auto["stale_s"] = round(stale_s, 2)
-                    auto["fresh"] = stale_s <= AUTO_FRESH_TOL
-                    # 当前帧手牌被遮挡时，沿用最近 6 秒内更完整的一次手牌识别（仅限当前时点之前的因果帧）
-                    best = pick_hand_history_best(history, res.get("t", 0.0))
+                    auto["fresh"] = (float(t) - res_t) <= AUTO_FRESH_TOL
+                    auto["source_input_t"] = res_in_t
+                    # 当前帧手牌被遮挡时，沿用最近 6 秒内更完整的一次手牌识别（严格限定 h['t'] <= 当前画面 t）
+                    best = pick_hand_history_best(history, min(float(t), res_t))
                     hl = getattr(record, "hand_lock", None)
                     hand_locked = bool(hl is not None and getattr(hl, "locked", False))
                     if (not hand_locked) and best and len(best.get("hand_tiles") or []) > len(auto.get("hand_tiles") or []):
@@ -1973,6 +2022,7 @@ def _make_handler(server: LiveServer):
                 owner_enabled=_owner_on,
             )
             view["auto_status"] = status
+            view["river_epoch"] = int(getattr(record, "_river_epoch", 0) or 0)
             view["auto_ignore"] = bool(record.auto_ignore)   # 自动忽略开关的状态不依赖识别结果是否新鲜
             view["owner_enabled"] = _owner_on
             view["owner_toggle_allowed"] = bool(_cfg_v.owner_toggle_allowed())

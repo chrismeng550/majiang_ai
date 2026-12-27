@@ -218,12 +218,23 @@ def test_auto_worker_hand_rows_go_through_tile_voter(tmp_path):
     try:
         worker = threading.Thread(target=_auto_worker, args=(record,), daemon=True)
         worker.start()
-        # 轮询等探针完成（内置 0.65s 防抖 + 0.4s 探针间隔 + mp4 seek，慢机固定 sleep(1.6) 会抖动）
-        _deadline = _time.monotonic() + 6.0
-        while _time.monotonic() < _deadline:
+        # 2026-12-27 新铁律（禁读未来探针帧、禁 input_t≠t）：按真实播放顺序推进 target_t，
+        # 依次处理过去帧 0.65(idx 6→西风)、当前帧 1.0(idx 10→南风)、过去帧 1.2(idx 12→西风)，
+        # 三张都是 <= 当前播放时刻的因果帧，由 TileVoter 跨帧多数票压掉单帧“南风”。
+        _deadline = _time.monotonic() + 12.0
+        for step_t in (0.65, 1.0, 1.2):
+            record.target_t = step_t
+            while _time.monotonic() < _deadline:
+                with record.auto_lock:
+                    _r = record.auto_result
+                if _r is not None and float(_r.get("t", -1.0)) >= step_t - 1e-3 and not _r.get("fast"):
+                    break
+                _time.sleep(0.05)
+        _deadline2 = _time.monotonic() + 4.0
+        while _time.monotonic() < _deadline2:
             with record.auto_lock:
                 _r = record.auto_result
-            if (_r is not None and _r.get("input_t") in (0.65, 1.35)
+            if (_r is not None and _r.get("input_t") == 1.2
                     and _r.get("hand_tiles") == ["西风"]):
                 break
             _time.sleep(0.05)
@@ -233,9 +244,9 @@ def test_auto_worker_hand_rows_go_through_tile_voter(tmp_path):
         vision_auto.get_vision_engine = orig_get_engine  # type: ignore[assignment]
 
     assert record.auto_result is not None
-    # 多数票（西风 2 : 南风 1）进入手牌稳定器 → 锁定手牌为西风；单帧 t=1.0 的原始识别是南风
+    # 因果帧多数票（西风 2 : 南风 1）进入手牌稳定器 → 锁定手牌为西风
     assert record.auto_result["hand_tiles"] == ["西风"], record.auto_result.get("hand_tiles")
-    # Step 4 时间对齐：探针结果 t=画面显示时刻，input_t=真实输入帧（t±0.35s），评测按 input_t 对齐
-    assert record.auto_result["t"] == 1.0
-    assert record.auto_result.get("input_t") in (0.65, 1.35), record.auto_result.get("input_t")
+    # 严禁未来帧冒充当前画面：t 与 input_t 必须一致且等于当前显示帧时刻
+    assert record.auto_result["t"] == 1.2
+    assert record.auto_result.get("input_t") == 1.2, record.auto_result.get("input_t")
     assert record.tile_voter is not None and record.tile_voter.slot_count() >= 1

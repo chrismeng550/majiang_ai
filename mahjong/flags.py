@@ -89,7 +89,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_CLS_MODEL": "",
     "MAHJONG_CLUSTER_DUP": "1",
     "MAHJONG_DEAD_LEDGER_VIEW": "1",
-    "MAHJONG_DEAD_SLOT_LEDGER": "1",
+    "MAHJONG_DEAD_SLOT_LEDGER": "0",  # 2026-12-27 实测默认关：独立锁名+只增回填导致误检永久复活，P/Top1 崩落
     "MAHJONG_EVAL_PROJECT": "",
     "MAHJONG_EVAL_VIDEO": "",
     "MAHJONG_EXCLUDE_MELDZONE_LEDGER": "1",
@@ -120,7 +120,8 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_LIVE_ROTATION_COUNTING": "",
     "MAHJONG_LIVE_TRACKING": "1",
     "MAHJONG_LIVE_TURN_RECOVERY": "1",
-    "MAHJONG_LOCK_RECHECK": "4",
+    "MAHJONG_LOCK_RECHECK": "0",       # 2026-12-27 默认关间歇复核：打过的牌锁名后不再每次重新识别改牌名
+    "MAHJONG_HAND_DISCARD_LABEL_HINT": "0",  # 2026-12-27 默认禁用手牌减少猜牌名直接写到桌面轨迹（防未翻亮先锁名）
     "MAHJONG_LOG_LEVEL": "WARNING",
     "MAHJONG_MELD_ROI": "1",
     "MAHJONG_ORIGIN_CALIB": "",
@@ -135,6 +136,8 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_REFRESH_MOVED": "1",
     "MAHJONG_REPLAY_HISTORY_MARKS": "0",
     "MAHJONG_RIVER_SRC_NO_EMPTY_FALLBACK": "1",
+    "MAHJONG_RIVER_STABILIZER": "1",   # 2026-12-27 新增：牌河顺序/新增提示稳定器（只动 table_history 视图出口）
+    "MAHJONG_BOWL_VIEW_GATE": "1",    # 2026-12-27 新增：骰盅裸露出时 NCC 内碗视图过滤（被真牌压住自动失效）
     "MAHJONG_ROI_REDETECT": "0",
     "MAHJONG_ROI_REDETECT_CONF": "0.25",
     "MAHJONG_ROI_REDETECT_MIN_DETS": "6",

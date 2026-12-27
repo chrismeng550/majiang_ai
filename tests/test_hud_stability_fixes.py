@@ -45,7 +45,7 @@ def test_empty_fallback_can_be_restored_by_env(monkeypatch):
 
 def test_banner_and_toast_only_claim_new_track(monkeypatch):
     src = GP.render_glasses_page("sid_test", {})
-    assert "function trackUnownedNew(unOrd)" in src
+    assert "function trackUnownedNew(unOrd, riverEpoch)" in src
     assert "无新增" in src
     # 旧的“每帧取末尾牌写识别到”模板已移除
     assert "latest = '识别到 ' + (ul.tile || '?')" not in src
