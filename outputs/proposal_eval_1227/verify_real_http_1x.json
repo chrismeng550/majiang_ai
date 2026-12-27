@@ -1,0 +1,66 @@
+{
+  "bare_bowl_40_70s": {
+    "window": [
+      40.0,
+      70.0
+    ],
+    "n_polls": 77,
+    "has_auto_polls": 70,
+    "river_unique_slots": 6,
+    "river_label_flip_tids": 0,
+    "order_violation_polls": 0,
+    "over4_frames": 0,
+    "max_same_tile": 3,
+    "river_len_mean": 1.5,
+    "river_len_max": 5,
+    "everSeen_banner_new_items_total": 6,
+    "table_tracks_total": 15,
+    "table_tracks_label_changed_tids": 0,
+    "final_river_tiles": [
+      "西风",
+      "西风",
+      "西风",
+      "1筒",
+      "发财"
+    ],
+    "learning_dir_tmp": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\mj_http_verify__cjv74jp"
+  },
+  "2_10_window_110_145s": {
+    "window": [
+      110.0,
+      145.0
+    ],
+    "n_polls": 89,
+    "has_auto_polls": 85,
+    "river_unique_slots": 37,
+    "river_label_flip_tids": 0,
+    "order_violation_polls": 0,
+    "over4_frames": 0,
+    "max_same_tile": 3,
+    "river_len_mean": 12.5,
+    "river_len_max": 19,
+    "everSeen_banner_new_items_total": 37,
+    "table_tracks_total": 124,
+    "table_tracks_label_changed_tids": 10,
+    "final_river_tiles": [
+      "3筒",
+      "2条",
+      "9万",
+      "8条",
+      "7条",
+      "东风",
+      "东风",
+      "7筒",
+      "2万",
+      "1条",
+      "7筒",
+      "1条",
+      "发财",
+      "2万",
+      "西风",
+      "白板",
+      "7条"
+    ],
+    "learning_dir_tmp": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\mj_http_verify_a3uai6tu"
+  }
+}

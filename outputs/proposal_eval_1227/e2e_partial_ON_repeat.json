@@ -1,0 +1,43 @@
+{
+  "tag": "ON_repeat",
+  "dsl_env": "1",
+  "samples": 138,
+  "over4_frames": 0,
+  "max_same_tile": 4,
+  "max_counts_top8": {
+    "西风": 4,
+    "2条": 4,
+    "3筒": 3,
+    "北风": 3,
+    "9万": 3,
+    "东风": 3,
+    "2万": 3,
+    "1万": 3
+  },
+  "peak_hist_total": 42,
+  "near_130s": {
+    "t": 130.03,
+    "n": 25,
+    "tiles": {
+      "西风": 2,
+      "3筒": 2,
+      "北风": 2,
+      "2条": 2,
+      "9万": 2,
+      "2万": 2
+    }
+  },
+  "near_135s": {
+    "t": 135.05,
+    "n": 29,
+    "tiles": {
+      "北风": 3,
+      "2条": 3,
+      "2万": 3,
+      "西风": 2,
+      "3筒": 2,
+      "9万": 2
+    }
+  },
+  "learning_dir_used": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\mj_eval_ON_repeat_d1b2ief4"
+}

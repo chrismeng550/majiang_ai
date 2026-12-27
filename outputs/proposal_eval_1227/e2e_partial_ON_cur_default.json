@@ -1,0 +1,43 @@
+{
+  "tag": "ON_cur_default",
+  "dsl_env": "1",
+  "samples": 138,
+  "over4_frames": 0,
+  "max_same_tile": 4,
+  "max_counts_top8": {
+    "2条": 4,
+    "3筒": 3,
+    "北风": 3,
+    "7筒": 3,
+    "1万": 3,
+    "红中": 2,
+    "西风": 2,
+    "发财": 2
+  },
+  "peak_hist_total": 43,
+  "near_130s": {
+    "t": 129.89,
+    "n": 24,
+    "tiles": {
+      "3筒": 2,
+      "北风": 2,
+      "2条": 2,
+      "2万": 2,
+      "东风": 2,
+      "7筒": 2
+    }
+  },
+  "near_135s": {
+    "t": 135.12,
+    "n": 29,
+    "tiles": {
+      "2条": 4,
+      "红中": 2,
+      "3筒": 2,
+      "北风": 2,
+      "2万": 2,
+      "东风": 2
+    }
+  },
+  "learning_dir_used": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\mj_eval_ON_cur_default_fsck047c"
+}
