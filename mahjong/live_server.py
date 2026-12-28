@@ -186,6 +186,43 @@ from .table_regions import (
 )
 from .video import read_frame_at_time, video_info
 
+# SERVER_arch：MJPEG 推流/OpenCV 预热与本地开关辅助已拆至单一职责模块；此处 re-export
+# 保证 `from mahjong.live_server import ...` 全部既有路径与符号身份不变。
+from .live_mjpeg import (  # noqa: E402,F401
+    cv2, _require_cv2, _iter_mjpeg, _VIDEO_SIZE_CACHE, _VIDEO_SIZE_LOCK, _video_size_cached,
+)
+
+# 视觉预热带进程内可变全局状态（_vision_warmup_started），保留在 live_server.py 避免门面 re-export 值分歧
+_vision_warmup_lock = threading.Lock()
+_vision_warmup_started = False
+
+
+def _ensure_vision_warmup() -> None:
+    """进程内只预热一次自动识别模型（首次推理 ONNX 需要数秒）。"""
+    global _vision_warmup_started
+    with _vision_warmup_lock:
+        if _vision_warmup_started:
+            return
+        _vision_warmup_started = True
+
+    def _run() -> None:
+        try:
+            from .vision_auto import get_vision_engine
+
+            get_vision_engine().warmup()
+        except Exception:
+            return
+
+    threading.Thread(target=_run, daemon=True, name="glasses-vision-warmup").start()
+
+from .live_server_flags import (  # noqa: E402,F401
+    _fast_bucket_fix_enabled, _live_turn_recovery_enabled, _live_tracking_enabled,
+    _lock_recheck_budget, _row_box_current, _refresh_moved_enabled,
+    _strong_refresh_enabled, _tentative_min_conf, _env_flag,
+    _history_preload_enabled, _owner_enabled_default, _play_dense_enabled,
+    _is_new_discard_row, _has_new_discard_track, _ov_flag_tail,
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_UPLOADS_DIR = PROJECT_ROOT / "data" / "uploads"
 DEFAULT_GAMES_DIR = PROJECT_ROOT / "data" / "games"
@@ -201,12 +238,6 @@ AUTO_STALE_TOL = 8.0
 AUTO_FAST_LAG = 1.8   # 上一帧处理期间目标时间前进超过该值 → 本帧走快速模式（跳过桌面牌复核）
 
 
-def _fast_bucket_fix_enabled() -> bool:
-    """RT_r6 候选：fast 判定去掉"整秒桶 last_bucket 截断"这一路（默认关，MAHJONG_FAST_BUCKET_FIX=1 开）。
-    该路用 int(run_t) 截断，上一帧小数偏大时下一帧跨整秒会让 run_t-last_bucket 虚高 ~1s，
-    在 worker 并未真正落后（run_t-last_t_seen 很小）时误触发 fast。开启后仅用真实间隔 + chase 判定。"""
-    from .river_live_preset import tls_ov_get as _tls_ov
-    return str(_tls_ov("MAHJONG_FAST_BUCKET_FIX") or "0").strip().lower() not in ("0", "false", "off", "no", "")
 
 
 # 手牌锁定后不再逐帧重认：每隔这么久才完整识别一次手牌（发现出牌/摸牌、允许重锁），
@@ -240,11 +271,6 @@ SAVED_NEAR_TOL = 5.0
 # 手动手牌纠正只作用于保存时前后这么多秒：不能一次保存就把整段视频的手牌都锁成同一组
 MANUAL_HAND_WINDOW = 3.0
 
-try:  # 与 video.py 一致：OpenCV 延迟/可选导入
-    import cv2  # type: ignore
-except Exception:  # pragma: no cover - 取决于本机环境
-    cv2 = None  # type: ignore
-
 
 class ApiError(ValueError):
     """接口拒绝请求时附带机器可读的 ``code``（前端据此决定是提示还是二次确认）。"""
@@ -254,115 +280,10 @@ class ApiError(ValueError):
         self.code = code
 
 
-def _require_cv2() -> Any:
-    if cv2 is None:
-        raise RuntimeError(
-            "未安装 OpenCV。请执行：pip install opencv-python-headless "
-            "（或 opencv-python），然后重新运行。"
-        )
-    return cv2
-
-
-# ---------------------------------------------------------------------------
-# MJPEG 推流（顺序解码 + 按倍速节流/跳帧）
-# ---------------------------------------------------------------------------
-
-def _iter_mjpeg(
-    video_path: str,
-    start_time: float,
-    end_time: float,
-    speed: float = 1.0,
-    max_width: int = 960,
-    quality: int = 78,
-    max_output_fps: float = 25.0,
-):
-    """顺序解码视频并按实时节奏产出 JPEG 字节；客户端断开时由调用方关闭生成器。"""
-    cv = _require_cv2()
-    cap = cv.VideoCapture(str(video_path))
-    if not cap.isOpened():
-        cap.release()
-        return
-    try:
-        fps = float(cap.get(cv.CAP_PROP_FPS) or 0.0)
-        if not (1.0 <= fps <= 240.0):
-            fps = 25.0
-        cap.set(cv.CAP_PROP_POS_MSEC, max(0.0, float(start_time)) * 1000.0)
-        ok, frame = cap.read()
-        if not ok or frame is None:
-            return
-        speed = min(max(float(speed), 0.25), 8.0)
-        frame_dt = 1.0 / fps
-        wall_start = time.monotonic()
-        content_t = float(start_time)
-        last_out_wall = -1e9
-        out_min_gap = 1.0 / max(1.0, float(max_output_fps))
-        height, width = frame.shape[:2]
-        scale = (float(max_width) / float(width)) if width > int(max_width) else 1.0
-        target_size = (int(width * scale), int(height * scale)) if scale < 1.0 else None
-
-        while True:
-            if content_t > end_time + 1e-6:
-                break
-            target_wall = (content_t - start_time) / speed
-            now_rel = time.monotonic() - wall_start
-            if target_wall > now_rel:
-                wait = target_wall - now_rel
-                if wait > 0.002:
-                    time.sleep(min(wait, 0.5))
-                now_rel = time.monotonic() - wall_start
-            behind = now_rel - target_wall
-            # 高倍速或系统卡顿时跳帧，保证画面跟得上虚拟时间
-            skip_for_pace = behind > max(0.08, frame_dt * 2.5)
-            skip_for_rate = speed > 1.01 and (now_rel - last_out_wall) < out_min_gap * 0.75
-            if skip_for_pace or skip_for_rate:
-                ok, frame = cap.read()
-                if not ok or frame is None:
-                    break
-                content_t += frame_dt
-                continue
-
-            img = frame
-            if target_size is not None:
-                img = cv.resize(frame, target_size, interpolation=cv.INTER_AREA)
-            ok_enc, buffer = cv.imencode(
-                ".jpg", img, [int(cv.IMWRITE_JPEG_QUALITY), int(quality)],
-            )
-            if ok_enc:
-                last_out_wall = time.monotonic() - wall_start
-                yield buffer.tobytes()
-            ok, frame = cap.read()
-            if not ok or frame is None:
-                break
-            content_t += frame_dt
-    finally:
-        cap.release()
-
-
 # ---------------------------------------------------------------------------
 # 自动识别后台线程（每个眼镜会话一个）
 # ---------------------------------------------------------------------------
 
-_vision_warmup_lock = threading.Lock()
-_vision_warmup_started = False
-
-
-def _ensure_vision_warmup() -> None:
-    """进程内只预热一次自动识别模型（首次推理 ONNX 需要数秒）。"""
-    global _vision_warmup_started
-    with _vision_warmup_lock:
-        if _vision_warmup_started:
-            return
-        _vision_warmup_started = True
-
-    def _run() -> None:
-        try:
-            from .vision_auto import get_vision_engine
-
-            get_vision_engine().warmup()
-        except Exception:
-            return
-
-    threading.Thread(target=_run, daemon=True, name="glasses-vision-warmup").start()
 
 
 # （RT_arch R7：`_boxes_near` 已逐字搬至 live_correct.py，原名由 live_correct 尾部回填到本模块 globals）
@@ -389,56 +310,6 @@ def _ensure_vision_warmup() -> None:
 # （RT_arch R7：`table_marks` 已逐字搬至 live_correct.py，原名由 live_correct 尾部回填到本模块 globals）
 
 
-def _live_turn_recovery_enabled() -> bool:
-    """动态/实时链路是否启用轮转链自洽恢复（默认开；MAHJONG_LIVE_TURN_RECOVERY=0 一键回退 P0 语义）。"""
-    raw = str(os.environ.get("MAHJONG_LIVE_TURN_RECOVERY", "1")).strip().lower()
-    return raw not in ("0", "false", "off", "no", "")
-
-
-def _live_tracking_enabled() -> bool:
-    """动态/实时链路是否启用抗重复框 / 自动解除假碰撞 / 长期副露扫描（默认开；MAHJONG_LIVE_TRACKING=0 回退）。"""
-    raw = str(os.environ.get("MAHJONG_LIVE_TRACKING", "1")).strip().lower()
-    return raw not in ("0", "false", "off", "no", "")
-
-
-def _lock_recheck_budget() -> int:
-    """动态链路每帧对已锁定牌做分类复核的预算（张数）：0=关闭（默认，已锁定死牌不再重新识别）。
-    2026-12-27 用户指令：打过的牌锁名后不再每次实时识别改牌名；实验需要间歇复核可显式设 MAHJONG_LOCK_RECHECK>0。"""
-    raw = str(os.environ.get("MAHJONG_LOCK_RECHECK", "0")).strip()
-    try:
-        return max(0, int(raw))
-    except ValueError:
-        return 4
-
-
-def _row_box_current() -> bool:
-    """输出行坐标用最近一帧匹配到的检测框（默认开），而不是落定时冻结的旧框；
-    MAHJONG_ROW_BOX=settled 一键回退旧行为。"""
-    raw = str(os.environ.get("MAHJONG_ROW_BOX", "current")).strip().lower()
-    return raw not in ("settled", "0", "false", "off", "no")
-
-
-def _refresh_moved_enabled() -> bool:
-    """稳定错名刷新是否也作用于“曾经被推动过(moved)”的轨迹（默认开）；MAHJONG_REFRESH_MOVED=0 回退。"""
-    raw = str(os.environ.get("MAHJONG_REFRESH_MOVED", "1")).strip().lower()
-    return raw not in ("0", "false", "off", "no")
-
-
-def _strong_refresh_enabled() -> bool:
-    """R8-P1b：分类强证据（cls_conf>=0.90 且检测标签同向）单帧即可刷新锁定牌名（默认开）；
-    MAHJONG_STRONG_REFRESH=0 回退为“连续两帧才刷新”。"""
-    raw = str(os.environ.get("MAHJONG_STRONG_REFRESH", "1")).strip().lower()
-    return raw not in ("0", "false", "off", "no")
-
-
-def _tentative_min_conf() -> float:
-    """R8-P1b：只看到一帧的新牌（tentative）在检测置信度达到该值时也输出到可见行（默认 0.30）。
-    旧行为把它们整帧隐藏（=1.0 等效关闭），导致每张新打出的牌要等下一帧（~1s）才出现。"""
-    raw = str(os.environ.get("MAHJONG_TENTATIVE_MIN", "0.30")).strip()
-    try:
-        return max(0.0, float(raw))
-    except ValueError:
-        return 0.30
 
 
 # （RT_arch R8：`_ensure_table_memory` 已逐字搬至 live_sync.py，原名由 live_sync 尾部回填到本模块 globals）
@@ -450,32 +321,6 @@ def _tentative_min_conf() -> float:
 # （RT_arch R8：`_sync_auto_from_memory` 已逐字搬至 live_sync.py，原名由 live_sync 尾部回填到本模块 globals）
 
 
-_VIDEO_SIZE_CACHE: dict[str, tuple[int, int]] = {}
-_VIDEO_SIZE_LOCK = threading.Lock()
-
-
-def _video_size_cached(video_path: str) -> tuple[int, int]:
-    """读视频原始宽高（带缓存；仅当保存事件里没有 frame_w/frame_h 时兜底）。"""
-    key = str(video_path)
-    try:
-        st = Path(video_path).stat()
-        key = f"{video_path}|{st.st_mtime_ns}|{st.st_size}"
-    except Exception:
-        pass
-    with _VIDEO_SIZE_LOCK:
-        hit = _VIDEO_SIZE_CACHE.get(key)
-    if hit is not None:
-        return hit
-    try:
-        info = video_info(video_path)
-        size = (int(info.get("width") or 0), int(info.get("height") or 0))
-    except Exception:
-        size = (0, 0)
-    with _VIDEO_SIZE_LOCK:
-        if len(_VIDEO_SIZE_CACHE) > 64:
-            _VIDEO_SIZE_CACHE.clear()
-        _VIDEO_SIZE_CACHE[key] = size
-    return size
 
 
 # （RT_arch R6：`_saved_cutoff` 已逐字搬至 live_saved.py，原名由 live_saved 尾部回填到本模块 globals）
@@ -500,38 +345,6 @@ def _video_size_cached(video_path: str) -> tuple[int, int]:
 # Step 5A：手来向 v2（放牌后回收窗口也能判来向）+ 播放中出牌追拍
 # ---------------------------------------------------------------------------
 
-def _env_flag(name: str, default: str = "1") -> bool:
-    return env_flag(name, default)
-
-
-def _history_preload_enabled(flag: str) -> bool:
-    """历史预存数据注入实时识别的总闸 + 分开关（全部默认关）。
-
-    铁律：实时识别只使用当前视频帧的真实模型输出与本次会话内产生的实时状态，
-    严禁把历史 marks / corrections / 已保存识别回放 / 外观学习样本按时间或位置预写进当前画面。
-    需要离线/专项实验时须显式同时设置 MAHJONG_ALLOW_HISTORY_PRELOAD=1 与对应分开关=1。
-    """
-    if not _env_flag("MAHJONG_ALLOW_HISTORY_PRELOAD", "0"):
-        return False
-    return _env_flag(flag, "0")
-
-
-def _owner_enabled_default() -> bool:
-    """归属（谁打的）功能默认值：受用户等级硬顶约束（默认 BASIC 初级版 → 恒为 False）。
-
-    - 初级版（缺省）：即使设了 ``MAHJONG_OWNER_ENABLED=1`` 也不开归属（未授权功能不越权）；
-    - 中级及以上（``MAHJONG_USER_TIER=intermediate/advanced/admin`` 或 ``MAHJONG_USER_LEVEL>=2``）：
-      仍按 ``MAHJONG_OWNER_ENABLED=1`` 决定出厂默认（缺省关，可在 HUD 手动开）。
-    """
-    return runtime_config_from_env().hud_owner_enabled()
-
-
-# （RT_arch R5：`_origin_v2_enabled` 及其上方注释逐字搬至 live_origin.py，live_server re-export 原名）
-
-
-def _play_dense_enabled() -> bool:
-    """播放态是否在出牌瞬间追拍 1~2 帧（默认开；MAHJONG_PLAY_DENSE=0 回退“只在暂停补帧”）。"""
-    return _env_flag("MAHJONG_PLAY_DENSE")
 
 
 # （RT_arch R5：`_origin_calib_enabled` 及其上方注释逐字搬至 live_origin.py，live_server re-export 原名）
@@ -555,24 +368,6 @@ _ORIGIN_SIDE_TO_PLAYER = {"bottom": "我", "left": "上家", "top": "对家", "r
 # （RT_arch R5：`_estimate_origin_enhanced` 及其上方注释逐字搬至 live_origin.py，live_server re-export 原名）
 
 
-def _is_new_discard_row(row: Any, t: float) -> bool:
-    """本帧新出现在桌面的出牌轨迹（非副露/未被拿走/非副露带）：追拍与 origin 回填的候选。"""
-    try:
-        if not isinstance(row, dict) or row.get("meld") or row.get("claimed"):
-            return False
-        if str(row.get("zone_source") or "") == "meld_zone":
-            return False
-        return abs(float(row.get("first_t") or -1e9) - float(t)) <= 0.06
-    except (TypeError, ValueError):
-        return False
-
-
-def _has_new_discard_track(res: Any, t: float) -> bool:
-    """本帧结果里是否有“刚出现的新出牌轨迹”（追拍触发条件，与 _is_new_discard_row 同判定）。"""
-    try:
-        return any(_is_new_discard_row(r, t) for r in ((res or {}).get("table_tracks") or []))
-    except Exception:
-        return False
 
 
 # （RT_arch R8：`_dense_frames_tail` 已逐字搬至 live_sync.py，原名由 live_sync 尾部回填到本模块 globals）
@@ -596,9 +391,6 @@ def _has_new_discard_track(res: Any, t: float) -> bool:
 # （RT_arch R5：`_estimate_origin_calibrated` 及其上方注释逐字搬至 live_origin.py，live_server re-export 原名）
 
 
-def _ov_flag_tail(record: Any, name: str, default: str = "0") -> bool:
-    from .river_live_preset import ov_flag
-    return ov_flag(record, name, default)
 
 
 def _apply_river_tail_view(

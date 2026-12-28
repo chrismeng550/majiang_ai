@@ -1,0 +1,184 @@
+# -*- coding: utf-8 -*-
+"""主线 G（TABLE_arch）拆分护栏：STAY/搬移方法逐字等价、Mixin 归属、MRO、跨模块符号身份与冒烟。"""
+from __future__ import annotations
+
+import ast
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+BASE_COMMIT = "01beb4a912049ce15b4aada227742c7432bff83f"
+
+STAY = ["update", "_decide", "_observe", "_chain", "_new_track", "_prune_duplicates"]
+INIT_MOVED = ["__init__", "_reset", "_reset_keep_ledger", "_call_lookup",
+              "_apply_saved", "_restore", "_restore_by_tile"]
+LIVE_MOVED = ["_lock_ready", "_is_duplicate_detection", "_resolve_live_flags"]
+MOVED = INIT_MOVED + LIVE_MOVED
+HAND_CLASSES = ["HandStabilizer", "HandLock"]
+ORIGINAL_MIXINS = [
+    "TableMemoryStateMixin", "TableMemoryTurnMixin", "TableMemoryMeldsMixin",
+    "TableMemoryHistoryMixin", "TableMemoryUserMixin", "TableMemoryLabelsMixin",
+    "TableMemoryTransferMixin", "TableMemoryStaleMixin",
+]
+
+
+def _normalize(node):
+    """归一化 AST：剔除行/列属性与类型注释，只比较语义结构。"""
+    for n in ast.walk(node):
+        for attr in ("lineno", "col_offset", "end_lineno", "end_col_offset", "type_comment"):
+            if hasattr(n, attr):
+                setattr(n, attr, None)
+    return ast.dump(node, include_attributes=False)
+
+
+def _before_tree():
+    src = subprocess.check_output(
+        ["git", "show", f"{BASE_COMMIT}:mahjong/table_memory.py"],
+        cwd=str(ROOT), encoding="utf-8",
+    )
+    return ast.parse(src)
+
+
+def _cls(tree, name):
+    return [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == name][0]
+
+
+def _funcs(tree, cls_name, wanted):
+    cls = _cls(tree, cls_name)
+    return {m.name: _normalize(m) for m in cls.body
+            if isinstance(m, ast.FunctionDef) and m.name in wanted}
+
+
+def _before_funcs():
+    return _funcs(_before_tree(), "TableMemory", set(STAY + MOVED))
+
+
+def _before_top_level_names():
+    names = set()
+    for n in _before_tree().body:
+        if isinstance(n, (ast.Import, ast.ImportFrom)):
+            for a in n.names:
+                names.add(a.asname or a.name.split(".")[0])
+        elif isinstance(n, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            names.add(n.name)
+        elif isinstance(n, ast.Assign):
+            for t in n.targets:
+                if isinstance(t, ast.Name):
+                    names.add(t.id)
+    return names
+
+
+def test_stay_methods_verbatim_in_main_class():
+    import mahjong.table_memory as TM
+    before = _before_funcs()
+    after = _funcs(ast.parse(Path(TM.__file__).read_text(encoding="utf-8")),
+                   "TableMemory", set(STAY))
+    assert set(after) == set(STAY) == set(before) & set(STAY)
+    for name in STAY:
+        assert name in TM.TableMemory.__dict__, f"{name} 不可搬出 TableMemory.__dict__"
+        assert after[name] == before[name], f"STAY {name} AST 不一致"
+
+
+def test_moved_methods_verbatim_and_mixin_ownership():
+    import mahjong.table_memory as TM
+    import mahjong.tm_init as TI
+    import mahjong.tm_live_flags as TL
+    before = _before_funcs()
+    after_init = _funcs(ast.parse(Path(TI.__file__).read_text(encoding="utf-8")),
+                        "TableMemoryInitMixin", set(INIT_MOVED))
+    after_live = _funcs(ast.parse(Path(TL.__file__).read_text(encoding="utf-8")),
+                        "TableMemoryLiveFlagsMixin", set(LIVE_MOVED))
+    assert set(after_init) == set(INIT_MOVED)
+    assert set(after_live) == set(LIVE_MOVED)
+    for name, expected_cls, after in (
+        [(n, TI.TableMemoryInitMixin, after_init) for n in INIT_MOVED]
+        + [(n, TL.TableMemoryLiveFlagsMixin, after_live) for n in LIVE_MOVED]
+    ):
+        assert after[name] == before[name], f"搬移方法 {name} AST 不一致"
+        assert name not in TM.TableMemory.__dict__, f"{name} 不应留在主类"
+        assert expected_cls.__dict__[name] is getattr(TM.TableMemory, name), (
+            f"{name} MRO 解析归属不是 {expected_cls.__name__}"
+        )
+        assert getattr(TM.TableMemory, name).__qualname__.startswith(expected_cls.__name__ + ".")
+
+
+def test_mro_order_and_no_duplicate_definitions():
+    import mahjong.table_memory as TM
+    import mahjong.tm_init as TI
+    import mahjong.tm_live_flags as TL
+    mro = [c.__name__ for c in TM.TableMemory.__mro__]
+    assert mro[:1 + len(ORIGINAL_MIXINS)] == ["TableMemory"] + ORIGINAL_MIXINS
+    assert mro[1 + len(ORIGINAL_MIXINS):-1] == ["TableMemoryInitMixin", "TableMemoryLiveFlagsMixin"]
+    assert TI.TableMemoryInitMixin in TM.TableMemory.__mro__
+    assert TL.TableMemoryLiveFlagsMixin in TM.TableMemory.__mro__
+    # 每个方法名在整条 MRO 中只定义一次（主类无重复定义，Mixin 间无交集）
+    seen = {}
+    for cls in TM.TableMemory.__mro__:
+        if cls is object:
+            continue
+        for name in cls.__dict__:
+            if name.startswith("__") and name != "__init__":
+                continue
+            assert name not in seen, f"重复定义 {name}: {seen[name]} 与 {cls.__name__}"
+            seen[name] = cls.__name__
+    for name in STAY + MOVED:
+        assert seen.get(name) == ("TableMemory" if name in STAY else
+                                  ("TableMemoryInitMixin" if name in INIT_MOVED
+                                   else "TableMemoryLiveFlagsMixin"))
+
+
+def test_hand_classes_verbatim_and_identity():
+    import mahjong.table_memory as TM
+    import mahjong.tm_hand_lock as TH
+    before = _before_tree()
+    after = ast.parse(Path(TH.__file__).read_text(encoding="utf-8"))
+    for name in HAND_CLASSES:
+        assert _normalize(_cls(before, name)) == _normalize(_cls(after, name)), (
+            f"{name} 类 AST 不一致"
+        )
+        assert getattr(TM, name) is getattr(TH, name), f"{name} 跨模块身份不一致"
+
+
+def test_all_top_level_symbols_reexported():
+    import mahjong.table_memory as TM
+    import mahjong.tm_hand_lock as TH
+    import mahjong.tm_init as TI
+    import mahjong.tm_live_flags as TL
+    names = _before_top_level_names()
+    assert names <= set(vars(TM)), f"缺失顶层符号: {sorted(names - set(vars(TM)))}"
+    identity_sources = {
+        "TableMemoryInitMixin": TI,
+        "TableMemoryLiveFlagsMixin": TL,
+        "HandStabilizer": TH,
+        "HandLock": TH,
+    }
+    for name, src_mod in identity_sources.items():
+        assert getattr(TM, name) is getattr(src_mod, name), f"{name} 身份不一致"
+
+
+def test_behavior_smoke():
+    import mahjong.table_memory as TM
+    mem = TM.TableMemory()
+    det = {"tile": "二筒", "box": [100, 100, 160, 180], "conf": 0.95, "det_conf": 0.95,
+           "det_tile": "二筒", "zone": "上家", "face_score": 0.9, "sharpness": 800.0,
+           "brightness": 120.0, "contrast": 40.0}
+    for i in range(4):
+        mem.update(1.0 + i, [dict(det)], fast=False)
+    assert mem._tracks and callable(mem._lock_ready)
+    assert callable(mem._is_duplicate_detection) and callable(mem._resolve_live_flags)
+    hs = TM.HandStabilizer()
+    hl = TM.HandLock()
+    hs.update(1.0, ["一万"] * 13)
+    hl.update(1.0, [{"tile": "一万", "conf": 0.95}] * 10)
+    assert isinstance(hl.summary(), dict)
+    hs.reset()
+    hl.reset()
+    assert hs.current == [] and hl.tiles == []
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(pytest.main([__file__, "-q"]))
