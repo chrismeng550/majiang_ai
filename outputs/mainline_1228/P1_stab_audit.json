@@ -1,0 +1,38 @@
+[
+  {
+    "tag": "dense0.3 prod_v1 (stab on)",
+    "n_out_rows": 1260,
+    "n_tr_found": 1236,
+    "slot_tile_ne_valid_tr_label": 293,
+    "pos_matched_slots": 612,
+    "slot_label_correct_at_matched": 298,
+    "under_tr_label_correct_at_matched": 351,
+    "slot_right_but_tr_wrong(slot救对)": 4,
+    "slot_wrong_but_tr_right(slot害错)": 51,
+    "tr_label_None_or_q_at_gt_matched": 21
+  },
+  {
+    "tag": "step1.2 prod_v1 fastmix (stab on)",
+    "n_out_rows": 270,
+    "n_tr_found": 269,
+    "slot_tile_ne_valid_tr_label": 14,
+    "pos_matched_slots": 134,
+    "slot_label_correct_at_matched": 45,
+    "under_tr_label_correct_at_matched": 43,
+    "slot_right_but_tr_wrong(slot救对)": 6,
+    "slot_wrong_but_tr_right(slot害错)": 6,
+    "tr_label_None_or_q_at_gt_matched": 11
+  },
+  {
+    "tag": "dense0.3 strict0 (stab on)",
+    "n_out_rows": 1245,
+    "n_tr_found": 1228,
+    "slot_tile_ne_valid_tr_label": 377,
+    "pos_matched_slots": 626,
+    "slot_label_correct_at_matched": 373,
+    "under_tr_label_correct_at_matched": 522,
+    "slot_right_but_tr_wrong(slot救对)": 14,
+    "slot_wrong_but_tr_right(slot害错)": 163,
+    "tr_label_None_or_q_at_gt_matched": 12
+  }
+]

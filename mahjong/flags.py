@@ -153,6 +153,14 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_TIME_GRID": "0",
     "MAHJONG_TILE_GATE": "0",
     "MAHJONG_TILE_GATE_THR": "",
+    "MAHJONG_STRICT_LOCK_V2": "0",  # 2026-12-28 候选：先认熟再冻名；默认 0 保持严格锁名 v1
+    # 2026-12-28 协调者 CPU 1x 预设候选（全部默认关，开启方式见 river_live_preset.cpu_river_preset_env）：
+    "MAHJONG_RIVER_DISPLAY_HOLD": "0",   # 非冻名短时桥接 + 同位同名显示身份复用（治重复识别/重报）
+    "MAHJONG_CPU_SPEEDUP": "0",          # 无 CUDA 时 D-FINE OpenVINO 显式 device=CPU（小幅收益 ~16ms/次）
+    "MAHJONG_CLEAN_COPIES_FIXES": "0",   # 清理 _apply_copies_rule 的 fixes 假自动纠正 notes 泄漏
+    "MAHJONG_SURGICAL_REFRESH": "0",     # 位置未漂移轨迹的多帧高置信 cls_tile 原地精修（禁单帧强刷）
+    "MAHJONG_HAND_V2_GAP_S": "0.6",      # 手牌 v2_pending 提前复核间隔秒数覆盖（默认 0.6 与旧常量一致）
+    "MAHJONG_ROI_GAP": "1.0",            # 中央 ROI 间隔秒数覆盖（默认 1.0 与原局部常量一致）
     "MAHJONG_TRACK_FIX_MEMORY": "0",
     "MAHJONG_UNOWNED_INCLUDE_MARKED": "1",
     "MAHJONG_UNOWNED_SEQ_ORDER": "1",

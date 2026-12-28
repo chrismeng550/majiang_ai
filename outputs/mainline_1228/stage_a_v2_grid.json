@@ -1,0 +1,346 @@
+{
+ "当前生产 v1(严格锁名+recheck0)": {
+  "kw": {
+   "mode": "prod_v1"
+  },
+  "dense": {
+   "P": 0.3982,
+   "R": 0.4128,
+   "Top1": 0.4982,
+   "pos_R": 0.8287,
+   "snaps": 39,
+   "correct": 135,
+   "pred_rows": 339,
+   "gt_rows": 327,
+   "churn": [
+    57,
+    25,
+    97
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 42,
+   "reentry": 14
+  },
+  "sparse": {
+   "P": 0.3244,
+   "R": 0.2599,
+   "Top1": 0.4359,
+   "pos_R": 0.5963,
+   "snaps": 39,
+   "correct": 85,
+   "pred_rows": 262,
+   "gt_rows": 327,
+   "churn": [
+    35,
+    9,
+    19
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 33,
+   "reentry": 14
+  }
+ },
+ "生产构造·不严格锁·recheck0": {
+  "kw": {
+   "mode": "prod_no_strict",
+   "recheck_n": 0
+  },
+  "dense": {
+   "P": 0.4942,
+   "R": 0.5229,
+   "Top1": 0.6173,
+   "pos_R": 0.8471,
+   "snaps": 39,
+   "correct": 171,
+   "pred_rows": 346,
+   "gt_rows": 327,
+   "churn": [
+    56,
+    36,
+    136
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 39,
+   "reentry": 12
+  },
+  "sparse": {
+   "P": 0.3085,
+   "R": 0.2783,
+   "Top1": 0.4118,
+   "pos_R": 0.6758,
+   "snaps": 39,
+   "correct": 91,
+   "pred_rows": 295,
+   "gt_rows": 327,
+   "churn": [
+    38,
+    7,
+    23
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 35,
+   "reentry": 15
+  }
+ },
+ "生产构造·不严格锁·recheck4": {
+  "kw": {
+   "mode": "prod_no_strict",
+   "recheck_n": 4
+  },
+  "dense": {
+   "P": 0.3902,
+   "R": 0.4404,
+   "Top1": 0.4865,
+   "pos_R": 0.9052,
+   "snaps": 39,
+   "correct": 144,
+   "pred_rows": 369,
+   "gt_rows": 327,
+   "churn": [
+    54,
+    28,
+    30
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 39,
+   "reentry": 10
+  },
+  "sparse": {
+   "P": 0.36,
+   "R": 0.3303,
+   "Top1": 0.4408,
+   "pos_R": 0.7492,
+   "snaps": 39,
+   "correct": 108,
+   "pred_rows": 300,
+   "gt_rows": 327,
+   "churn": [
+    33,
+    6,
+    12
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 28,
+   "reentry": 9
+  }
+ },
+ "v2 默认(6帧/2s/0.55/预算4)": {
+  "kw": {
+   "mode": "v2",
+   "v2_kw": {}
+  },
+  "dense": {
+   "P": 0.386,
+   "R": 0.3884,
+   "Top1": 0.4885,
+   "pos_R": 0.7951,
+   "snaps": 39,
+   "correct": 127,
+   "pred_rows": 329,
+   "gt_rows": 327,
+   "churn": [
+    54,
+    29,
+    111
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 41,
+   "reentry": 10
+  },
+  "sparse": {
+   "P": 0.3244,
+   "R": 0.2599,
+   "Top1": 0.4359,
+   "pos_R": 0.5963,
+   "snaps": 39,
+   "correct": 85,
+   "pred_rows": 262,
+   "gt_rows": 327,
+   "churn": [
+    35,
+    9,
+    19
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 33,
+   "reentry": 14
+  }
+ },
+ "v2 严(8帧/3s/预算4)": {
+  "kw": {
+   "mode": "v2",
+   "v2_kw": {
+    "min_hits": 8,
+    "min_age_s": 3.0
+   }
+  },
+  "dense": {
+   "P": 0.386,
+   "R": 0.3884,
+   "Top1": 0.4885,
+   "pos_R": 0.7951,
+   "snaps": 39,
+   "correct": 127,
+   "pred_rows": 329,
+   "gt_rows": 327,
+   "churn": [
+    54,
+    29,
+    111
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 41,
+   "reentry": 10
+  },
+  "sparse": {
+   "P": 0.3069,
+   "R": 0.2844,
+   "Top1": 0.4043,
+   "pos_R": 0.7034,
+   "snaps": 39,
+   "correct": 93,
+   "pred_rows": 303,
+   "gt_rows": 327,
+   "churn": [
+    31,
+    6,
+    22
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 32,
+   "reentry": 12
+  }
+ },
+ "v2 松(5帧/1.5s/预算6)": {
+  "kw": {
+   "mode": "v2",
+   "v2_kw": {
+    "min_hits": 5,
+    "min_age_s": 1.5,
+    "recheck_budget": 6
+   }
+  },
+  "dense": {
+   "P": 0.3814,
+   "R": 0.3884,
+   "Top1": 0.4866,
+   "pos_R": 0.7982,
+   "snaps": 39,
+   "correct": 127,
+   "pred_rows": 333,
+   "gt_rows": 327,
+   "churn": [
+    55,
+    30,
+    114
+   ],
+   "over4": 0,
+   "max_tile": 3,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 41,
+   "reentry": 11
+  },
+  "sparse": {
+   "P": 0.3244,
+   "R": 0.2599,
+   "Top1": 0.4359,
+   "pos_R": 0.5963,
+   "snaps": 39,
+   "correct": 85,
+   "pred_rows": 262,
+   "gt_rows": 327,
+   "churn": [
+    35,
+    9,
+    19
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 33,
+   "reentry": 14
+  }
+ },
+ "v2 宽限但复核预算0(机理对照)": {
+  "kw": {
+   "mode": "v2",
+   "v2_kw": {
+    "recheck_budget": 0
+   }
+  },
+  "dense": {
+   "P": 0.3982,
+   "R": 0.4128,
+   "Top1": 0.4982,
+   "pos_R": 0.8287,
+   "snaps": 39,
+   "correct": 135,
+   "pred_rows": 339,
+   "gt_rows": 327,
+   "churn": [
+    57,
+    25,
+    97
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 42,
+   "reentry": 14
+  },
+  "sparse": {
+   "P": 0.3244,
+   "R": 0.2599,
+   "Top1": 0.4359,
+   "pos_R": 0.5963,
+   "snaps": 39,
+   "correct": 85,
+   "pred_rows": 262,
+   "gt_rows": 327,
+   "churn": [
+    35,
+    9,
+    19
+   ],
+   "over4": 0,
+   "max_tile": 4,
+   "ord_viol": 0,
+   "lblChg": 0,
+   "newTot": 33,
+   "reentry": 14
+  }
+ }
+}

@@ -98,7 +98,12 @@ from .capabilities import (
 )
 from .dead_ledger import filter_dead_history_rows
 from .dead_slots import DeadSlotLedger
-from .river_ledger import BowlViewGate, RiverHistoryStabilizer, apply_strict_lock_policy
+from .river_ledger import (
+    BowlViewGate,
+    RiverHistoryStabilizer,
+    apply_strict_lock_policy,
+    apply_strict_lock_policy_v2,
+)
 from .fp_filter_cand import apply_fp_filter
 from .diagnostics import DiagnosticsRecorder, diag_log_path, target_from_row
 from .game_io import GameDocument
@@ -200,7 +205,8 @@ def _fast_bucket_fix_enabled() -> bool:
     """RT_r6 候选：fast 判定去掉"整秒桶 last_bucket 截断"这一路（默认关，MAHJONG_FAST_BUCKET_FIX=1 开）。
     该路用 int(run_t) 截断，上一帧小数偏大时下一帧跨整秒会让 run_t-last_bucket 虚高 ~1s，
     在 worker 并未真正落后（run_t-last_t_seen 很小）时误触发 fast。开启后仅用真实间隔 + chase 判定。"""
-    return str(os.environ.get("MAHJONG_FAST_BUCKET_FIX", "0")).strip().lower() not in ("0", "false", "off", "no", "")
+    from .river_live_preset import tls_ov_get as _tls_ov
+    return str(_tls_ov("MAHJONG_FAST_BUCKET_FIX") or "0").strip().lower() not in ("0", "false", "off", "no", "")
 
 
 # 手牌锁定后不再逐帧重认：每隔这么久才完整识别一次手牌（发现出牌/摸牌、允许重锁），
@@ -590,6 +596,11 @@ def _has_new_discard_track(res: Any, t: float) -> bool:
 # （RT_arch R5：`_estimate_origin_calibrated` 及其上方注释逐字搬至 live_origin.py，live_server re-export 原名）
 
 
+def _ov_flag_tail(record: Any, name: str, default: str = "0") -> bool:
+    from .river_live_preset import ov_flag
+    return ov_flag(record, name, default)
+
+
 def _apply_river_tail_view(
     record: "LiveSessionRecord",
     hist_out: Sequence[Mapping[str, Any]],
@@ -612,7 +623,7 @@ def _apply_river_tail_view(
         if _bvg is not None:
             out = _bvg.filter_rows(out, bowl_box)
             _excl = _bvg.exclude_circle(bowl_box)
-    if _env_flag("MAHJONG_RIVER_STABILIZER", "1") and not _env_flag("MAHJONG_DEAD_SLOT_LEDGER", "0"):
+    if _ov_flag_tail(record, "MAHJONG_RIVER_STABILIZER", "1") and not _env_flag("MAHJONG_DEAD_SLOT_LEDGER", "0"):
         _rstable = getattr(record, "_river_stabilizer", None)
         if _rstable is None:
             _rstable = RiverHistoryStabilizer()
@@ -620,6 +631,23 @@ def _apply_river_tail_view(
             # 每次新建稳定器递增 epoch，通知前端同步清空“本会话已播报 key”集合
             record._river_epoch = int(getattr(record, "_river_epoch", 0) or 0) + 1
         out = _rstable.update(out, float(t), motion=motion, copies=copies, tracks=all_tr, exclude_circle=_excl)
+    # 非冻名短时保持 + 显示身份复用候选（MAHJONG_RIVER_DISPLAY_HOLD 默认 0 关，支持 record.flag_overrides）
+    if _ov_flag_tail(record, "MAHJONG_RIVER_DISPLAY_HOLD", "0"):
+        from .river_live_preset import RiverDisplayHold, ov_float as _rlf
+        _hold = getattr(record, "_river_display_hold", None)
+        if _hold is None:
+            _hold = RiverDisplayHold(
+                hold_s=_rlf(record, "MAHJONG_RIVER_HOLD_S", 1.2),
+                match_px=_rlf(record, "MAHJONG_RIVER_HOLD_MATCH_PX", 26.0),
+                relink_px=_rlf(record, "MAHJONG_RIVER_RELINK_PX", 26.0),
+                relink_s=_rlf(record, "MAHJONG_RIVER_RELINK_S", 12.0),
+            )
+            record._river_display_hold = _hold
+            record._river_epoch = int(getattr(record, "_river_epoch", 0) or 0) + 1
+        _ep0 = _hold.epoch
+        out = _hold.update(out, float(t), motion=motion, copies=copies, all_tr=all_tr, exclude_circle=_excl)
+        if _hold.epoch != _ep0:
+            record._river_epoch = int(getattr(record, "_river_epoch", 0) or 0) + 1
     return out
 
 
@@ -646,6 +674,14 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         record.auto_status = "unavailable"
         record.auto_error = "自动识别模型文件缺失（models/ 下需要 3 个 ONNX 模型，见 models/README.md）"
         return
+    # 会话级参数快照写入 worker 线程局部（供 engine 实例包装器与 fast 开关隔离读取）
+    from .river_live_preset import set_worker_flag_overrides as _set_wfov
+    _set_wfov(getattr(record, "flag_overrides", None))
+    # CPU 检测提速与非 fast 检测模式覆盖候选（均默认关，不修改类 AST）
+    with contextlib.suppress(Exception):
+        from .river_live_preset import maybe_install_cpu_speedup, install_normal_table_mode_hook, ov_flag as _ovf_init
+        install_normal_table_mode_hook(engine)
+        maybe_install_cpu_speedup(engine, enabled=_ovf_init(record, "MAHJONG_CPU_SPEEDUP", "0"))
     record.auto_status = "warming"
     if not engine.warmup():
         record.auto_status = "unavailable"
@@ -679,7 +715,31 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     memory = _ensure_table_memory(record)
     record.table_memory = memory
     # 死牌锁名策略（实例级，不改类定义）：已锁定牌名不再被 refresh/reid/4张规则改写；配合 MAHJONG_LOCK_RECHECK=0 不再重认
-    apply_strict_lock_policy(memory)
+    # v2 候选（MAHJONG_STRICT_LOCK_V2=1，默认 0）：未成熟轨迹允许小额定向复核改错，认熟后永久冻名
+    if _env_flag("MAHJONG_STRICT_LOCK_V2", "0"):
+        apply_strict_lock_policy_v2(
+            memory,
+            min_hits=int(float(os.environ.get("MAHJONG_STRICT_LOCK_V2_MIN_HITS", "6") or "6")),
+            min_age_s=float(os.environ.get("MAHJONG_STRICT_LOCK_V2_AGE_S", "2.0") or "2.0"),
+            min_share=float(os.environ.get("MAHJONG_STRICT_LOCK_V2_SHARE", "0.55") or "0.55"),
+            recheck_budget=int(float(os.environ.get("MAHJONG_STRICT_LOCK_V2_BUDGET", "4") or "4")),
+        )
+    else:
+        apply_strict_lock_policy(memory)
+    # 视图/锁名质量默认关候选（仅显式开启或会话 flag_overrides 开启时安装到本实例，默认 0 行为不变）
+    from .river_live_preset import ov_float as _rl_env_float, ov_flag as _rl_env_flag, ov_get as _rl_ov_get
+    if _rl_env_flag(record, "MAHJONG_CLEAN_COPIES_FIXES", "0"):
+        with contextlib.suppress(Exception):
+            from .river_live_preset import install_clean_copies_fixes
+            install_clean_copies_fixes(memory)
+    if _rl_env_flag(record, "MAHJONG_SURGICAL_REFRESH", "0"):
+        with contextlib.suppress(Exception):
+            from .river_live_preset import install_surgical_label_refresh
+            install_surgical_label_refresh(
+                memory, enabled=True,
+                min_cls_conf=_rl_env_float(record, "MAHJONG_SURGICAL_MIN_CLS_CONF", 0.85),
+                max_anchor_shift_px=_rl_env_float(record, "MAHJONG_SURGICAL_ANCHOR_PX", 25.0),
+            )
     _sync_marks(record)   # 当前会话内的标记（历史回放默认已由铁律开关关闭）：能对上桌上已有的牌就绑上
     hand_stab = HandStabilizer()
     record.hand_stabilizer = hand_stab
@@ -719,7 +779,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     last_hand_full_t: float = -1e9            # 上一次完整识别手牌的时间（锁定后按 HAND_RECHECK_GAP 复核）
     hand_skipped_run: int = 0                # 自上次完整手牌帧以来连续跳过手牌的帧数（防低帧率/追帧下每帧都复核手牌自锁）
     last_roi_t: float = -1e9                  # 上一次做中央牌堆局部放大检测（ROI）的时间
-    ROI_GAP = 1.0                             # 动态播放时 ROI 局部放大检测的间隔（秒）：既保留召回又省 ~200ms/帧
+    ROI_GAP = _rl_env_float(record, "MAHJONG_ROI_GAP", 1.0)  # 动态播放时 ROI 局部放大检测的间隔（秒），默认 1.0 不变，支持会话覆盖
     resume_reset = False   # 刚从“回放已保存结果”切回实时：下一帧先清空牌桌记忆/手牌，避免拿旧状态续上
     applied_hand_melds: set[int] = set()   # R8-P4：已同步到手牌锁定的本家副露 id（每条只应用一次）
     hand_disp_order: list[str] = []         # R8-P15：手牌 HUD 物理显示顺序（跨帧保持，避免回退成花色排序）
@@ -760,6 +820,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             hand_disp_order = []
             record.dead_slot_ledger = None   # 回拖/回放切回实时：死牌账本随牌桌记忆一起清空重来
             record._river_stabilizer = None  # 牌河顺序稳定器同步清空，避免跨时间段残留槽位
+            record._river_display_hold = None
             resume_reset = False
         last_t = memory.last_t
         jumped = last_t is not None and (t < last_t - 0.5 or t - last_t > memory.reset_gap)
@@ -779,6 +840,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             # 跳段（向前/向后大幅移动时点）：桌面记忆由 memory.update 自行 _reset，牌河稳定器也必须同步清空，
             # 否则旧时段的死牌槽位会被挂到新时段画面上（看起来像提前知道/残留旧牌）。
             record._river_stabilizer = None
+            record._river_display_hold = None
         gray = _small_gray(frame, 640)
         motion = None
         if prev_gray is not None and gray is not None:
@@ -819,7 +881,10 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
 
         known: list[list[float]] = []
         with contextlib.suppress(Exception):
-            if not fast:
+            if _env_flag("MAHJONG_STRICT_LOCK_V2", "0") and memory is not None and hasattr(memory, "v2_pick_immature_recheck_ids"):
+                recheck_ids = list(memory.v2_pick_immature_recheck_ids(t))
+                known = memory.locked_boxes(motion, exclude_ids=recheck_ids)
+            elif not fast:
                 recheck_ids = []
                 budget = _lock_recheck_budget()
                 if memory is not None and budget > 0:
@@ -830,7 +895,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 known = memory.locked_boxes(motion)
         # 手牌已经锁定、且不是手动纠正时段：除了每隔 HAND_RECHECK_GAP 秒（或 fast 帧之外）的复核帧，
         # 其余帧跳过整条手牌分支（省 ~0.45s/帧，播放时更跟得上）；完整识别帧仍会更新手牌、发现出牌/摸牌。
-        _hgap_raw = str(os.environ.get("MAHJONG_HAND_RECHECK_GAP", "")).strip()
+        _hgap_raw = str(_rl_ov_get(record, "MAHJONG_HAND_RECHECK_GAP") or "").strip()
         try:
             _hgap = float(_hgap_raw) if _hgap_raw else HAND_RECHECK_GAP
         except ValueError:
@@ -847,7 +912,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             last_hand_full_t=float(last_hand_full_t), hgap=_hgap,
             skipped_run=int(hand_skipped_run),
             v2_pending=(_hand_v2_enabled() and hand_tracker.change_pending()),
-            fast_recheck_allowed=_hfallow, v2_gap_s=HAND_V2_RECHECK_GAP_S,
+            fast_recheck_allowed=_hfallow, v2_gap_s=_rl_env_float(record, "MAHJONG_HAND_V2_GAP_S", HAND_V2_RECHECK_GAP_S),
         )
         skip_hand = not need_hand
         hand_hint: list[list[float]] = []
@@ -1586,6 +1651,7 @@ class LiveServer:
         own_hand: Optional[Sequence[str]] = None,
         doc_path: Optional[str] = None,
         auto_enabled: bool = True,
+        flag_overrides: Optional[Mapping[str, Any]] = None,
     ) -> str:
         session_id = uuid.uuid4().hex[:12]
         name = video_name or Path(video_path).name
@@ -1638,6 +1704,8 @@ class LiveServer:
             record.region_lock = load_region_lock(video_path, self.learning_dir)
             if record.region_lock is not None:
                 record.region_locked_t = float(record.region_lock.reference_t)
+        if flag_overrides:
+            record.flag_overrides = {str(k): v for k, v in flag_overrides.items()}
         with self._lock:
             self.sessions[session_id] = record
         if auto_enabled:
@@ -1690,6 +1758,7 @@ class LiveServer:
         start: float = 0.0,
         end: float = 300.0,
         auto_enabled: bool = True,
+        flag_overrides: Optional[Mapping[str, Any]] = None,
     ) -> str:
         """为“智能眼镜模拟”创建真实事件同步会话（不生成任何模拟牌面）。"""
         cfg = load_ruleset_config(rule_set_id)
@@ -1734,6 +1803,7 @@ class LiveServer:
             video_path, doc, start_t, end_t, mode=SYNC_MODE,
             video_name=video_path.name, rule_set_id=rule_set_id,
             rule_name=short_name, own_hand=[], auto_enabled=bool(auto_enabled),
+            flag_overrides=flag_overrides,
         )
         record = self.get_session(session_id)
         if record is not None:

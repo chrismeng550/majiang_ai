@@ -1,0 +1,96 @@
+{
+  "profiles": {
+    "lowfps_occl3_default_off_exp": {
+      "occlude_after": 3
+    },
+    "lowfps_occl2_default_off_exp": {
+      "occlude_after": 2
+    }
+  },
+  "note": "occlude_after 4->3 (或 4->2)，assoc_margin 保持 0.20 不变；仅作为默认关纯函数实验参数，不满足“稠密与低帧率/稀疏显著同时提升 P 和 R”的上线标准（主要提升 P，R 基本持平且有相位性回落），严禁直接改生产默认值。",
+  "deploy_recommended": false,
+  "evidence_multiphase_prod_v1_white_guard": [
+    {
+      "white_guard": true,
+      "strict_lock": true,
+      "occlude_after": 2,
+      "groups": {
+        "dense_0.3": {
+          "dP_mean": 0.0408,
+          "dR_mean": 0.0275,
+          "dP_min": 0.0408,
+          "dR_min": 0.0275,
+          "n_both_pos": 1,
+          "n": 1
+        },
+        "lowfps_known_09_12": {
+          "dP_mean": 0.0152,
+          "dR_mean": -0.0066,
+          "dP_min": -0.0086,
+          "dR_min": -0.0409,
+          "n_both_pos": 2,
+          "n": 7
+        },
+        "lowfps_fast_trk": {
+          "dP_mean": -0.0026,
+          "dR_mean": -0.0098,
+          "dP_min": -0.0617,
+          "dR_min": -0.0492,
+          "n_both_pos": 0,
+          "n": 8
+        },
+        "native_sparse": {
+          "dP_mean": 0.0242,
+          "dR_mean": 0.0,
+          "dP_min": 0.0242,
+          "dR_min": 0.0,
+          "n_both_pos": 0,
+          "n": 1
+        }
+      },
+      "all4_mean_nonneg": false,
+      "n_sig_gain": 3
+    },
+    {
+      "white_guard": true,
+      "strict_lock": true,
+      "occlude_after": 3,
+      "groups": {
+        "dense_0.3": {
+          "dP_mean": 0.0038,
+          "dR_mean": 0.0,
+          "dP_min": 0.0038,
+          "dR_min": 0.0,
+          "n_both_pos": 0,
+          "n": 1
+        },
+        "lowfps_known_09_12": {
+          "dP_mean": 0.011,
+          "dR_mean": -0.0005,
+          "dP_min": -0.0178,
+          "dR_min": -0.0327,
+          "n_both_pos": 3,
+          "n": 7
+        },
+        "lowfps_fast_trk": {
+          "dP_mean": 0.0053,
+          "dR_mean": -0.0008,
+          "dP_min": -0.0037,
+          "dR_min": -0.0036,
+          "n_both_pos": 0,
+          "n": 8
+        },
+        "native_sparse": {
+          "dP_mean": 0.0099,
+          "dR_mean": 0.0,
+          "dP_min": 0.0099,
+          "dR_min": 0.0,
+          "n_both_pos": 0,
+          "n": 1
+        }
+      },
+      "all4_mean_nonneg": false,
+      "n_sig_gain": 3
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "fixed": [
+    {
+      "kind": "fixed",
+      "t": 64.15,
+      "gt": "北风",
+      "gt_xy": [
+        882,
+        306
+      ],
+      "base_pred": null,
+      "base_tid": null,
+      "cand_pred": "北风",
+      "cand_tid": 43,
+      "d_correct": 1
+    },
+    {
+      "kind": "fixed",
+      "t": 66.91,
+      "gt": "北风",
+      "gt_xy": [
+        891,
+        305
+      ],
+      "base_pred": null,
+      "base_tid": null,
+      "cand_pred": "北风",
+      "cand_tid": 43,
+      "d_correct": 1
+    },
+    {
+      "kind": "fixed",
+      "t": 74.96,
+      "gt": "红中",
+      "gt_xy": [
+        983,
+        379
+      ],
+      "base_pred": "发财",
+      "base_tid": 58,
+      "cand_pred": "红中",
+      "cand_tid": 80,
+      "d_correct": 1
+    },
+    {
+      "kind": "fixed",
+      "t": 79.0,
+      "gt": "8条",
+      "gt_xy": [
+        942,
+        324
+      ],
+      "base_pred": "发财",
+      "base_tid": 50,
+      "cand_pred": "8条",
+      "cand_tid": 90,
+      "d_correct": 1
+    },
+    {
+      "kind": "fixed",
+      "t": 79.1,
+      "gt": "8条",
+      "gt_xy": [
+        934,
+        333
+      ],
+      "base_pred": "发财",
+      "base_tid": 50,
+      "cand_pred": "8条",
+      "cand_tid": 90,
+      "d_correct": 1
+    },
+    {
+      "kind": "fixed",
+      "t": 79.13,
+      "gt": "8条",
+      "gt_xy": [
+        938,
+        322
+      ],
+      "base_pred": "发财",
+      "base_tid": 50,
+      "cand_pred": "8条",
+      "cand_tid": 90,
+      "d_correct": 1
+    },
+    {
+      "kind": "fixed",
+      "t": 79.61,
+      "gt": "8条",
+      "gt_xy": [
+        934,
+        334
+      ],
+      "base_pred": "发财",
+      "base_tid": 50,
+      "cand_pred": "8条",
+      "cand_tid": 90,
+      "d_correct": 1
+    },
+    {
+      "kind": "fixed",
+      "t": 80.57,
+      "gt": "8条",
+      "gt_xy": [
+        934,
+        335
+      ],
+      "base_pred": "发财",
+      "base_tid": 50,
+      "cand_pred": "8条",
+      "cand_tid": 90,
+      "d_correct": 1
+    }
+  ],
+  "regressed": [],
+  "residual": [
+    {
+      "t": 64.15,
+      "gt": "西风",
+      "pred": "白板",
+      "dist": 0.39,
+      "tid": 1,
+      "det_tile": "北风",
+      "state": "stable",
+      "hits": 37
+    },
+    {
+      "t": 65.26,
+      "gt": "西风",
+      "pred": "白板",
+      "dist": 0.47,
+      "tid": 1,
+      "det_tile": "西风",
+      "state": "stable",
+      "hits": 41
+    },
+    {
+      "t": 66.18,
+      "gt": "西风",
+      "pred": "白板",
+      "dist": 0.46,
+      "tid": 1,
+      "det_tile": "北风",
+      "state": "stable",
+      "hits": 44
+    },
+    {
+      "t": 67.41,
+      "gt": "西风",
+      "pred": "白板",
+      "dist": 17.8,
+      "tid": 1,
+      "det_tile": "北风",
+      "state": "stable",
+      "hits": 48
+    },
+    {
+      "t": 68.0,
+      "gt": "西风",
+      "pred": "白板",
+      "dist": 2.65,
+      "tid": 1,
+      "det_tile": "西风",
+      "state": "stable",
+      "hits": 49
+    },
+    {
+      "t": 69.27,
+      "gt": "西风",
+      "pred": "白板",
+      "dist": 17.29,
+      "tid": 1,
+      "det_tile": "北风",
+      "state": "stable",
+      "hits": 52
+    },
+    {
+      "t": 70.3,
+      "gt": "北风",
+      "pred": "西风",
+      "dist": 0.4,
+      "tid": 27,
+      "det_tile": "北风",
+      "state": "reappeared",
+      "hits": 27
+    },
+    {
+      "t": 71.64,
+      "gt": "北风",
+      "pred": "西风",
+      "dist": 42.92,
+      "tid": 27,
+      "det_tile": "北风",
+      "state": "reappeared",
+      "hits": 28
+    }
+  ]
+}

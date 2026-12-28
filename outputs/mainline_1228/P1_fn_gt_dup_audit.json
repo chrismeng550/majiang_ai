@@ -1,0 +1,35 @@
+{
+  "gt_neighbor_distances": {
+    "total_gt_points_40_100": 327,
+    "nearest_gt_within_px_counts": {
+      "10": 22,
+      "20": 32,
+      "25": 32,
+      "30": 34,
+      "45": 102
+    }
+  },
+  "fn_dup_audit": {
+    "case1_step1.2_prod_v1": {
+      "unmatched_gt_points_total": 78,
+      "within_20px_of_a_matched_GT_point": 2,
+      "within_30px_of_a_matched_GT_point": 2,
+      "within_45px_of_a_matched_GT_point": 20,
+      "fn_not_near_any_matched_gt_30px(real cluster miss)": 76
+    },
+    "trace_strict1_stab1": {
+      "unmatched_gt_points_total": 67,
+      "within_20px_of_a_matched_GT_point": 12,
+      "within_30px_of_a_matched_GT_point": 12,
+      "within_45px_of_a_matched_GT_point": 18,
+      "fn_not_near_any_matched_gt_30px(real cluster miss)": 55
+    },
+    "trace_strict0_stab0": {
+      "unmatched_gt_points_total": 96,
+      "within_20px_of_a_matched_GT_point": 9,
+      "within_30px_of_a_matched_GT_point": 10,
+      "within_45px_of_a_matched_GT_point": 30,
+      "fn_not_near_any_matched_gt_30px(real cluster miss)": 86
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "dense_0.3": {
+    "n_locked_box_updates": 1081,
+    "cls_conflict_updates": 48,
+    "cls_conflict_by_channel": {
+      "prim": 35,
+      "pair_transfers": 12,
+      "pend": 1
+    },
+    "disp_gt_025_tile": 76,
+    "disp_gt_035_tile": 55,
+    "disp_gt_50px": 35,
+    "by_channel": {
+      "prim": 1052,
+      "pair_transfers": 21,
+      "rebind_occluded": 6,
+      "pend": 1,
+      "revive_gone": 1
+    },
+    "disp_by_channel": {
+      "prim": {
+        "n": 1052,
+        "mean": 4.45,
+        "p50": 0.9,
+        "p90": 15.62,
+        "max": 74.14
+      },
+      "pair_transfers": {
+        "n": 21,
+        "mean": 167.38,
+        "p50": 160.67,
+        "p90": 287.31,
+        "max": 323.28
+      },
+      "rebind_occluded": {
+        "n": 6,
+        "mean": 92.43,
+        "p50": 95.08,
+        "p90": 131.92,
+        "max": 131.92
+      },
+      "pend": {
+        "n": 1,
+        "mean": 66.43,
+        "p50": 66.43,
+        "p90": 66.43,
+        "max": 66.43
+      }
+    },
+    "match_score_calls_locked": 55328,
+    "match_score_via_orig_locked": 26731,
+    "channel_fn_lines": {
+      "prim": "table_memory.py:1425-1492 (_match_score + greedy prim)",
+      "pend": "table_memory.py:1494-1506 / 1698-1707 (_handover → _observe)",
+      "rebind_occluded": "tm_transfer.py:201-294 (_rebind_occluded, called table_memory.py:1533)",
+      "revive_gone": "tm_transfer.py:296-380 (_revive_gone, called table_memory.py:1539)",
+      "pair_transfers": "tm_transfer.py (_pair_transfers, called table_memory.py:1526)",
+      "split": "table_memory.py:1690-1692 (_split)"
+    },
+    "cls_conflict_ratio": 0.0444,
+    "disp_gt_025_tile_ratio": 0.0703,
+    "disp_gt_035_tile_ratio": 0.0509,
+    "disp_gt_50px_ratio": 0.0324
+  },
+  "step_0.9": {
+    "n_locked_box_updates": 278,
+    "cls_conflict_updates": 30,
+    "cls_conflict_by_channel": {
+      "pair_transfers": 5,
+      "prim": 23,
+      "pend": 1,
+      "rebind_occluded": 1
+    },
+    "disp_gt_025_tile": 32,
+    "disp_gt_035_tile": 23,
+    "disp_gt_50px": 16,
+    "by_channel": {
+      "prim": 266,
+      "pend": 3,
+      "pair_transfers": 7,
+      "rebind_occluded": 2
+    },
+    "disp_by_channel": {
+      "prim": {
+        "n": 266,
+        "mean": 7.45,
+        "p50": 2.08,
+        "p90": 22.45,
+        "max": 54.41
+      },
+      "pend": {
+        "n": 3,
+        "mean": 62.19,
+        "p50": 62.0,
+        "p90": 63.79,
+        "max": 63.79
+      },
+      "pair_transfers": {
+        "n": 7,
+        "mean": 118.24,
+        "p50": 118.96,
+        "p90": 184.8,
+        "max": 184.8
+      },
+      "rebind_occluded": {
+        "n": 2,
+        "mean": 86.2,
+        "p50": 113.67,
+        "p90": 113.67,
+        "max": 113.67
+      }
+    },
+    "match_score_calls_locked": 17738,
+    "match_score_via_orig_locked": 8598,
+    "channel_fn_lines": {
+      "prim": "table_memory.py:1425-1492 (_match_score + greedy prim)",
+      "pend": "table_memory.py:1494-1506 / 1698-1707 (_handover → _observe)",
+      "rebind_occluded": "tm_transfer.py:201-294 (_rebind_occluded, called table_memory.py:1533)",
+      "revive_gone": "tm_transfer.py:296-380 (_revive_gone, called table_memory.py:1539)",
+      "pair_transfers": "tm_transfer.py (_pair_transfers, called table_memory.py:1526)",
+      "split": "table_memory.py:1690-1692 (_split)"
+    },
+    "cls_conflict_ratio": 0.1079,
+    "disp_gt_025_tile_ratio": 0.1151,
+    "disp_gt_035_tile_ratio": 0.0827,
+    "disp_gt_50px_ratio": 0.0576
+  },
+  "step_1.2": {
+    "n_locked_box_updates": 212,
+    "cls_conflict_updates": 16,
+    "cls_conflict_by_channel": {
+      "pend": 2,
+      "pair_transfers": 3,
+      "prim": 11
+    },
+    "disp_gt_025_tile": 18,
+    "disp_gt_035_tile": 13,
+    "disp_gt_50px": 10,
+    "by_channel": {
+      "prim": 203,
+      "pend": 6,
+      "pair_transfers": 3
+    },
+    "disp_by_channel": {
+      "prim": {
+        "n": 203,
+        "mean": 7.3,
+        "p50": 2.35,
+        "p90": 18.93,
+        "max": 73.35
+      },
+      "pend": {
+        "n": 6,
+        "mean": 75.26,
+        "p50": 68.27,
+        "p90": 102.2,
+        "max": 102.2
+      },
+      "pair_transfers": {
+        "n": 3,
+        "mean": 108.77,
+        "p50": 113.31,
+        "p90": 157.74,
+        "max": 157.74
+      }
+    },
+    "match_score_calls_locked": 11409,
+    "match_score_via_orig_locked": 5501,
+    "channel_fn_lines": {
+      "prim": "table_memory.py:1425-1492 (_match_score + greedy prim)",
+      "pend": "table_memory.py:1494-1506 / 1698-1707 (_handover → _observe)",
+      "rebind_occluded": "tm_transfer.py:201-294 (_rebind_occluded, called table_memory.py:1533)",
+      "revive_gone": "tm_transfer.py:296-380 (_revive_gone, called table_memory.py:1539)",
+      "pair_transfers": "tm_transfer.py (_pair_transfers, called table_memory.py:1526)",
+      "split": "table_memory.py:1690-1692 (_split)"
+    },
+    "cls_conflict_ratio": 0.0755,
+    "disp_gt_025_tile_ratio": 0.0849,
+    "disp_gt_035_tile_ratio": 0.0613,
+    "disp_gt_50px_ratio": 0.0472
+  }
+}

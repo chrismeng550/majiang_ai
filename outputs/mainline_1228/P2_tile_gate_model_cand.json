@@ -1,0 +1,56 @@
+{
+ "version": "P2_candidate_v1",
+ "candidate_only": true,
+ "default_enabled": false,
+ "feat_names": [
+  "face_fraction",
+  "aspect",
+  "sharpness",
+  "brightness",
+  "contrast"
+ ],
+ "mu": [
+  0.8173071104387287,
+  2.1699827439399693,
+  0.8157880484114974,
+  0.6239868292248815,
+  0.1970573403340155
+ ],
+ "sd": [
+  0.18339427305585015,
+  0.719929094218853,
+  0.3285849086185096,
+  0.08104463384710725,
+  0.02679451369439984
+ ],
+ "w": [
+  0.7052739839619,
+  0.375287313855138,
+  0.7097912612314491,
+  0.39937676615544915,
+  0.11156124635122813,
+  1.127303391472987
+ ],
+ "threshold": 0.3562,
+ "feature_source": "recovered face_score from tile_face_fraction",
+ "oof_summary_for_N2": {
+  "auc_oof": 0.8986,
+  "fold_aucs": [
+   0.9219,
+   0.9888,
+   0.9208,
+   0.7897,
+   0.8728
+  ],
+  "skipped_folds": [],
+  "thr_at_pos_retain_95": 0.3562,
+  "neg_reject_at_pos95": 0.7647,
+  "at_thr_0.30_neg_reject": 0.6912,
+  "at_thr_0.30_pos_retain": 0.9637,
+  "n_pos": 578,
+  "n_neg": 68,
+  "n_pos_scored": 578,
+  "n_neg_scored": 68
+ },
+ "note": "纯候选实验文件；未验证端到端账本 A/B 与 GPU 1x，绝不接入生产"
+}

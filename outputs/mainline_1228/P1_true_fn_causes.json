@@ -1,0 +1,2554 @@
+{
+ "case1_step1.2_prod_v1": {
+  "unmatched_total_check": 78,
+  "A_within_30px_of_matched_GT": 2,
+  "B_true_cluster_unmatched": 76,
+  "B_cause_counts": {
+   "U_ROW_NEARBY_TAKEN_BY_OTHER_GT": 20,
+   "FP_FILTER": 13,
+   "NOT_CONFIRMED": 12,
+   "NO_TRACK_WITHIN_45PX": 9,
+   "OCCLUDED_HIDDEN": 9,
+   "PENDING_ASSOC": 7,
+   "FILTERED_IN_HISTORY_ROWS": 5,
+   "NO_LOCKED_LABEL": 1
+  },
+  "B_examples": [
+   {
+    "t_gt": 64.146,
+    "t_ft": 64.0,
+    "gt_tile": "北风",
+    "gt_center": [
+     882.0,
+     306.0
+    ],
+    "track_id": 21,
+    "track_box": [
+     826.9,
+     290.0,
+     937.0,
+     321.8
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 0.1,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.6,
+    "gt_tile": "发财",
+    "gt_center": [
+     1036.0,
+     306.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.6,
+    "gt_tile": "北风",
+    "gt_center": [
+     968.0,
+     354.0
+    ],
+    "track_id": 14,
+    "track_box": [
+     918.1,
+     376.0,
+     1005.5,
+     417.9
+    ],
+    "track_label": "白板",
+    "hits": 4,
+    "misses": 6,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 43.4,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=6，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.6,
+    "gt_tile": "发财",
+    "gt_center": [
+     1034.0,
+     324.0
+    ],
+    "track_id": 25,
+    "track_box": [
+     991.3,
+     323.4,
+     1104.3,
+     376.7
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 29.5,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.6,
+    "gt_tile": "北风",
+    "gt_center": [
+     959.0,
+     355.0
+    ],
+    "track_id": 14,
+    "track_box": [
+     918.1,
+     376.0,
+     1005.5,
+     417.9
+    ],
+    "track_label": "白板",
+    "hits": 4,
+    "misses": 6,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 42.0,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=6，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 68.0,
+    "t_ft": 67.6,
+    "gt_tile": "发财",
+    "gt_center": [
+     1063.0,
+     356.0
+    ],
+    "track_id": 25,
+    "track_box": [
+     991.3,
+     323.4,
+     1104.3,
+     376.7
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 16.3,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 68.0,
+    "t_ft": 67.6,
+    "gt_tile": "北风",
+    "gt_center": [
+     958.0,
+     364.0
+    ],
+    "track_id": 14,
+    "track_box": [
+     918.1,
+     376.0,
+     1005.5,
+     417.9
+    ],
+    "track_label": "白板",
+    "hits": 4,
+    "misses": 6,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 33.2,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=6，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 68.578,
+    "t_ft": 68.8,
+    "gt_tile": "北风",
+    "gt_center": [
+     891.0,
+     416.0
+    ],
+    "track_id": 9,
+    "track_box": [
+     859.3,
+     388.9,
+     935.6,
+     473.8
+    ],
+    "track_label": "白板",
+    "hits": 9,
+    "misses": 5,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 16.7,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=5，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 69.768,
+    "t_ft": 70.0,
+    "gt_tile": "发财",
+    "gt_center": [
+     1011.0,
+     360.0
+    ],
+    "track_id": 26,
+    "track_box": [
+     954.8,
+     321.6,
+     1068.3,
+     399.3
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 0.7,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 69.768,
+    "t_ft": 70.0,
+    "gt_tile": "北风",
+    "gt_center": [
+     893.0,
+     364.0
+    ],
+    "track_id": 19,
+    "track_box": [
+     839.0,
+     367.3,
+     954.5,
+     423.8
+    ],
+    "track_label": "北风",
+    "hits": 7,
+    "misses": 1,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 31.8,
+    "root_cause": "FILTERED_IN_HISTORY_ROWS",
+    "detail": "history_rows 4 张副本上限 / hist_dedup 位置去重 / predeal/meld/claimed 排除"
+   },
+   {
+    "t_gt": 69.768,
+    "t_ft": 70.0,
+    "gt_tile": "1条",
+    "gt_center": [
+     1107.0,
+     364.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 69.768,
+    "t_ft": 70.0,
+    "gt_tile": "北风",
+    "gt_center": [
+     888.0,
+     416.0
+    ],
+    "track_id": 9,
+    "track_box": [
+     859.3,
+     388.9,
+     935.6,
+     473.8
+    ],
+    "track_label": "白板",
+    "hits": 9,
+    "misses": 6,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 18.0,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=6，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 70.3,
+    "t_ft": 70.0,
+    "gt_tile": "发财",
+    "gt_center": [
+     1013.0,
+     361.0
+    ],
+    "track_id": 26,
+    "track_box": [
+     954.8,
+     321.6,
+     1068.3,
+     399.3
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 1.6,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 70.3,
+    "t_ft": 70.0,
+    "gt_tile": "北风",
+    "gt_center": [
+     893.0,
+     363.0
+    ],
+    "track_id": 19,
+    "track_box": [
+     839.0,
+     367.3,
+     954.5,
+     423.8
+    ],
+    "track_label": "北风",
+    "hits": 7,
+    "misses": 1,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 32.8,
+    "root_cause": "FILTERED_IN_HISTORY_ROWS",
+    "detail": "history_rows 4 张副本上限 / hist_dedup 位置去重 / predeal/meld/claimed 排除"
+   },
+   {
+    "t_gt": 70.3,
+    "t_ft": 70.0,
+    "gt_tile": "1条",
+    "gt_center": [
+     1118.0,
+     382.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 70.3,
+    "t_ft": 70.0,
+    "gt_tile": "北风",
+    "gt_center": [
+     889.0,
+     413.0
+    ],
+    "track_id": 19,
+    "track_box": [
+     839.0,
+     367.3,
+     954.5,
+     423.8
+    ],
+    "track_label": "北风",
+    "hits": 7,
+    "misses": 1,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 19.1,
+    "root_cause": "FILTERED_IN_HISTORY_ROWS",
+    "detail": "history_rows 4 张副本上限 / hist_dedup 位置去重 / predeal/meld/claimed 排除"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 71.2,
+    "gt_tile": "9万",
+    "gt_center": [
+     797.0,
+     348.0
+    ],
+    "track_id": 28,
+    "track_box": [
+     734.2,
+     350.1,
+     831.8,
+     428.6
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 43.7,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 71.2,
+    "gt_tile": "发财",
+    "gt_center": [
+     1012.0,
+     360.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 71.2,
+    "gt_tile": "北风",
+    "gt_center": [
+     894.0,
+     363.0
+    ],
+    "track_id": 19,
+    "track_box": [
+     839.0,
+     367.3,
+     954.5,
+     423.8
+    ],
+    "track_label": "北风",
+    "hits": 7,
+    "misses": 2,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 32.7,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=北风（距 43.2px，table_tid=21），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 71.643,
+    "t_ft": 71.2,
+    "gt_tile": "发财",
+    "gt_center": [
+     1014.0,
+     370.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 72.163,
+    "t_ft": 72.4,
+    "gt_tile": "9万",
+    "gt_center": [
+     773.0,
+     379.0
+    ],
+    "track_id": 28,
+    "track_box": [
+     734.5,
+     351.7,
+     828.7,
+     421.8
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 11.6,
+    "root_cause": "PENDING_ASSOC",
+    "detail": "pending_association=True, collision=True，关联歧义被排除出链"
+   },
+   {
+    "t_gt": 72.163,
+    "t_ft": 72.4,
+    "gt_tile": "北风",
+    "gt_center": [
+     879.0,
+     423.0
+    ],
+    "track_id": 9,
+    "track_box": [
+     859.3,
+     388.9,
+     935.6,
+     473.8
+    ],
+    "track_label": "白板",
+    "hits": 9,
+    "misses": 8,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 20.3,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=8，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 72.163,
+    "t_ft": 72.4,
+    "gt_tile": "西风",
+    "gt_center": [
+     1254.0,
+     431.0
+    ],
+    "track_id": 31,
+    "track_box": [
+     1196.4,
+     402.7,
+     1310.5,
+     459.5
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 0.6,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 74.96,
+    "t_ft": 74.8,
+    "gt_tile": "西风",
+    "gt_center": [
+     993.0,
+     454.0
+    ],
+    "track_id": 39,
+    "track_box": [
+     936.6,
+     439.1,
+     1051.7,
+     468.3
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 1.2,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 42.0px，table_tid=8），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 76.0,
+    "t_ft": 76.0,
+    "gt_tile": "1条",
+    "gt_center": [
+     1113.0,
+     357.0
+    ],
+    "track_id": 36,
+    "track_box": [
+     1056.0,
+     333.5,
+     1167.4,
+     389.0
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 4.4,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=发财（距 25.7px，table_tid=25），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 76.0,
+    "t_ft": 76.0,
+    "gt_tile": "西风",
+    "gt_center": [
+     1207.0,
+     395.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 76.0,
+    "t_ft": 76.0,
+    "gt_tile": "西风",
+    "gt_center": [
+     1002.0,
+     454.0
+    ],
+    "track_id": 39,
+    "track_box": [
+     933.5,
+     439.4,
+     1051.8,
+     469.2
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 9.4,
+    "root_cause": "PENDING_ASSOC",
+    "detail": "pending_association=True, collision=True，关联歧义被排除出链"
+   },
+   {
+    "t_gt": 76.187,
+    "t_ft": 76.0,
+    "gt_tile": "西风",
+    "gt_center": [
+     1203.0,
+     392.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 76.187,
+    "t_ft": 76.0,
+    "gt_tile": "北风",
+    "gt_center": [
+     1092.0,
+     415.0
+    ],
+    "track_id": 35,
+    "track_box": [
+     1035.3,
+     379.1,
+     1149.5,
+     417.4
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 16.8,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=发财（距 40.6px，table_tid=25），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 76.187,
+    "t_ft": 76.0,
+    "gt_tile": "西风",
+    "gt_center": [
+     994.0,
+     455.0
+    ],
+    "track_id": 39,
+    "track_box": [
+     933.5,
+     439.4,
+     1051.8,
+     469.2
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 1.5,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 44.6px，table_tid=8），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   }
+  ],
+  "A_examples": [
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.6,
+    "gt_tile": "北风",
+    "gt_center": [
+     922.0,
+     386.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     923.0,
+     394.0
+    ],
+    "dist_between_gts_px": 8.1
+   },
+   {
+    "t_gt": 76.0,
+    "t_ft": 76.0,
+    "gt_tile": "白板",
+    "gt_center": [
+     1262.0,
+     448.0
+    ],
+    "matched_neighbor_gt": [
+     "白板",
+     1248.0,
+     444.0
+    ],
+    "dist_between_gts_px": 14.6
+   }
+  ]
+ },
+ "trace_strict1_stab1": {
+  "unmatched_total_check": 67,
+  "A_within_30px_of_matched_GT": 12,
+  "B_true_cluster_unmatched": 55,
+  "B_cause_counts": {
+   "NOT_CONFIRMED": 12,
+   "PENDING_ASSOC": 10,
+   "FILTERED_IN_HISTORY_ROWS": 9,
+   "NO_TRACK_WITHIN_45PX": 7,
+   "U_ROW_NEARBY_TAKEN_BY_OTHER_GT": 7,
+   "FP_FILTER": 6,
+   "OCCLUDED_HIDDEN": 2,
+   "NO_LOCKED_LABEL": 2
+  },
+  "B_examples": [
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "发财",
+    "gt_center": [
+     1036.0,
+     306.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "北风",
+    "gt_center": [
+     968.0,
+     354.0
+    ],
+    "track_id": 1,
+    "track_box": [
+     899.5,
+     335.3,
+     991.0,
+     375.8
+    ],
+    "track_label": "西风",
+    "hits": 5,
+    "misses": 4,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 22.8,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=4，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "发财",
+    "gt_center": [
+     1034.0,
+     324.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "北风",
+    "gt_center": [
+     959.0,
+     355.0
+    ],
+    "track_id": 1,
+    "track_box": [
+     899.5,
+     335.3,
+     991.0,
+     375.8
+    ],
+    "track_label": "西风",
+    "hits": 5,
+    "misses": 4,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 13.8,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=4，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 68.0,
+    "t_ft": 68.232,
+    "gt_tile": "北风",
+    "gt_center": [
+     891.0,
+     416.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 68.578,
+    "t_ft": 68.232,
+    "gt_tile": "北风",
+    "gt_center": [
+     891.0,
+     416.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "1条",
+    "gt_center": [
+     1128.0,
+     357.0
+    ],
+    "track_id": 15,
+    "track_box": [
+     1072.2,
+     326.4,
+     1186.6,
+     416.2
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 14.4,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "1条",
+    "gt_center": [
+     1120.0,
+     382.0
+    ],
+    "track_id": 15,
+    "track_box": [
+     1072.2,
+     326.4,
+     1186.6,
+     416.2
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 14.2,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "北风",
+    "gt_center": [
+     890.0,
+     417.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 69.768,
+    "t_ft": 69.8,
+    "gt_tile": "北风",
+    "gt_center": [
+     893.0,
+     364.0
+    ],
+    "track_id": 18,
+    "track_box": [
+     833.4,
+     336.2,
+     952.8,
+     391.6
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 0.1,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 69.768,
+    "t_ft": 69.8,
+    "gt_tile": "北风",
+    "gt_center": [
+     888.0,
+     416.0
+    ],
+    "track_id": 16,
+    "track_box": [
+     825.7,
+     367.4,
+     951.9,
+     469.4
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 2.5,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 70.976,
+    "gt_tile": "9万",
+    "gt_center": [
+     797.0,
+     348.0
+    ],
+    "track_id": 23,
+    "track_box": [
+     727.0,
+     335.3,
+     827.2,
+     388.2
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 24.2,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 70.976,
+    "gt_tile": "北风",
+    "gt_center": [
+     894.0,
+     363.0
+    ],
+    "track_id": 20,
+    "track_box": [
+     822.4,
+     361.7,
+     908.8,
+     385.9
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 30.4,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 70.976,
+    "gt_tile": "北风",
+    "gt_center": [
+     892.0,
+     398.0
+    ],
+    "track_id": 20,
+    "track_box": [
+     822.4,
+     361.7,
+     908.8,
+     385.9
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 35.8,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 71.643,
+    "t_ft": 71.368,
+    "gt_tile": "北风",
+    "gt_center": [
+     969.0,
+     385.0
+    ],
+    "track_id": 19,
+    "track_box": [
+     904.3,
+     355.8,
+     1041.8,
+     434.9
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 11.1,
+    "root_cause": "PENDING_ASSOC",
+    "detail": "pending_association=True, collision=True，关联歧义被排除出链"
+   },
+   {
+    "t_gt": 72.163,
+    "t_ft": 72.152,
+    "gt_tile": "9万",
+    "gt_center": [
+     773.0,
+     379.0
+    ],
+    "track_id": 24,
+    "track_box": [
+     736.0,
+     351.4,
+     828.4,
+     422.3
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 12.1,
+    "root_cause": "PENDING_ASSOC",
+    "detail": "pending_association=True, collision=True，关联歧义被排除出链"
+   },
+   {
+    "t_gt": 72.163,
+    "t_ft": 72.152,
+    "gt_tile": "西风",
+    "gt_center": [
+     1254.0,
+     431.0
+    ],
+    "track_id": 28,
+    "track_box": [
+     1197.6,
+     402.5,
+     1310.3,
+     460.1
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 0.3,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 74.326,
+    "t_ft": 74.504,
+    "gt_tile": "北风",
+    "gt_center": [
+     1073.0,
+     409.0
+    ],
+    "track_id": 33,
+    "track_box": [
+     1010.3,
+     373.4,
+     1133.0,
+     449.4
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 2.8,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 74.96,
+    "t_ft": 75.288,
+    "gt_tile": "北风",
+    "gt_center": [
+     1093.0,
+     402.0
+    ],
+    "track_id": 33,
+    "track_box": [
+     1035.3,
+     379.2,
+     1150.0,
+     418.4
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 3.2,
+    "root_cause": "PENDING_ASSOC",
+    "detail": "pending_association=True, collision=True，关联歧义被排除出链"
+   },
+   {
+    "t_gt": 74.96,
+    "t_ft": 75.288,
+    "gt_tile": "北风",
+    "gt_center": [
+     965.0,
+     438.0
+    ],
+    "track_id": 36,
+    "track_box": [
+     890.0,
+     408.0,
+     1040.5,
+     468.2
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 0.3,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 33.4px，table_tid=2），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 75.46,
+    "t_ft": 75.288,
+    "gt_tile": "北风",
+    "gt_center": [
+     1093.0,
+     399.0
+    ],
+    "track_id": 33,
+    "track_box": [
+     1035.3,
+     379.2,
+     1150.0,
+     418.4
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 0.4,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=1条（距 43.6px，table_tid=15），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 75.46,
+    "t_ft": 75.288,
+    "gt_tile": "北风",
+    "gt_center": [
+     957.0,
+     432.0
+    ],
+    "track_id": 36,
+    "track_box": [
+     890.0,
+     408.0,
+     1040.5,
+     468.2
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 10.3,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 43.3px，table_tid=2），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 76.0,
+    "t_ft": 76.072,
+    "gt_tile": "北风",
+    "gt_center": [
+     956.0,
+     431.0
+    ],
+    "track_id": 36,
+    "track_box": [
+     887.4,
+     409.5,
+     1024.8,
+     453.6
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 0.6,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 43.4px，table_tid=2），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 76.187,
+    "t_ft": 76.072,
+    "gt_tile": "北风",
+    "gt_center": [
+     956.0,
+     432.0
+    ],
+    "track_id": 36,
+    "track_box": [
+     887.4,
+     409.5,
+     1024.8,
+     453.6
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 0.5,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 42.9px，table_tid=2），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 79.612,
+    "t_ft": 79.6,
+    "gt_tile": "发财",
+    "gt_center": [
+     1049.0,
+     355.0
+    ],
+    "track_id": 25,
+    "track_box": [
+     993.5,
+     326.3,
+     1106.0,
+     384.6
+    ],
+    "track_label": "发财",
+    "hits": 8,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 0.9,
+    "root_cause": "FP_FILTER",
+    "detail": "apply_fp_filter 隐藏（低置信未静止/冲突/30px 去重）"
+   },
+   {
+    "t_gt": 80.572,
+    "t_ft": 80.384,
+    "gt_tile": "发财",
+    "gt_center": [
+     1050.0,
+     356.0
+    ],
+    "track_id": 25,
+    "track_box": [
+     993.8,
+     327.4,
+     1105.6,
+     383.0
+    ],
+    "track_label": "发财",
+    "hits": 9,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 0.9,
+    "root_cause": "FP_FILTER",
+    "detail": "apply_fp_filter 隐藏（低置信未静止/冲突/30px 去重）"
+   },
+   {
+    "t_gt": 81.553,
+    "t_ft": 81.56,
+    "gt_tile": "发财",
+    "gt_center": [
+     1050.0,
+     356.0
+    ],
+    "track_id": 25,
+    "track_box": [
+     993.9,
+     326.8,
+     1106.0,
+     384.7
+    ],
+    "track_label": "发财",
+    "hits": 10,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 0.3,
+    "root_cause": "FP_FILTER",
+    "detail": "apply_fp_filter 隐藏（低置信未静止/冲突/30px 去重）"
+   },
+   {
+    "t_gt": 82.358,
+    "t_ft": 82.344,
+    "gt_tile": "发财",
+    "gt_center": [
+     1050.0,
+     356.0
+    ],
+    "track_id": 25,
+    "track_box": [
+     993.6,
+     327.1,
+     1106.2,
+     384.1
+    ],
+    "track_label": "发财",
+    "hits": 11,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 0.4,
+    "root_cause": "FP_FILTER",
+    "detail": "apply_fp_filter 隐藏（低置信未静止/冲突/30px 去重）"
+   },
+   {
+    "t_gt": 82.358,
+    "t_ft": 82.344,
+    "gt_tile": "白板",
+    "gt_center": [
+     1324.0,
+     500.0
+    ],
+    "track_id": 45,
+    "track_box": [
+     1249.3,
+     471.3,
+     1398.5,
+     528.5
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 0.1,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 82.902,
+    "t_ft": 83.128,
+    "gt_tile": "西风",
+    "gt_center": [
+     1201.0,
+     392.0
+    ],
+    "track_id": 9,
+    "track_box": [
+     1131.4,
+     374.8,
+     1186.7,
+     415.3
+    ],
+    "track_label": "北风",
+    "hits": 19,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 42.1,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=北风（距 42.1px，table_tid=9），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   }
+  ],
+  "A_examples": [
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "北风",
+    "gt_center": [
+     923.0,
+     394.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     922.0,
+     386.0
+    ],
+    "dist_between_gts_px": 8.1
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "发财",
+    "gt_center": [
+     1016.0,
+     346.0
+    ],
+    "matched_neighbor_gt": [
+     "发财",
+     1012.0,
+     360.0
+    ],
+    "dist_between_gts_px": 14.6
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "北风",
+    "gt_center": [
+     898.0,
+     364.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     901.0,
+     362.0
+    ],
+    "dist_between_gts_px": 3.6
+   },
+   {
+    "t_gt": 76.0,
+    "t_ft": 76.072,
+    "gt_tile": "白板",
+    "gt_center": [
+     1262.0,
+     448.0
+    ],
+    "matched_neighbor_gt": [
+     "白板",
+     1248.0,
+     444.0
+    ],
+    "dist_between_gts_px": 14.6
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "发财",
+    "gt_center": [
+     1035.0,
+     334.0
+    ],
+    "matched_neighbor_gt": [
+     "发财",
+     1035.0,
+     336.0
+    ],
+    "dist_between_gts_px": 2.0
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "3筒",
+    "gt_center": [
+     1154.0,
+     349.0
+    ],
+    "matched_neighbor_gt": [
+     "3筒",
+     1153.0,
+     353.0
+    ],
+    "dist_between_gts_px": 4.1
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "1条",
+    "gt_center": [
+     1110.0,
+     370.0
+    ],
+    "matched_neighbor_gt": [
+     "1条",
+     1108.0,
+     372.0
+    ],
+    "dist_between_gts_px": 2.8
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "红中",
+    "gt_center": [
+     972.0,
+     373.0
+    ],
+    "matched_neighbor_gt": [
+     "红中",
+     963.0,
+     367.0
+    ],
+    "dist_between_gts_px": 10.8
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "9万",
+    "gt_center": [
+     865.0,
+     381.0
+    ],
+    "matched_neighbor_gt": [
+     "9万",
+     862.0,
+     379.0
+    ],
+    "dist_between_gts_px": 3.6
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "西风",
+    "gt_center": [
+     1209.0,
+     394.0
+    ],
+    "matched_neighbor_gt": [
+     "西风",
+     1205.0,
+     393.0
+    ],
+    "dist_between_gts_px": 4.1
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "北风",
+    "gt_center": [
+     1061.0,
+     411.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     1054.0,
+     405.0
+    ],
+    "dist_between_gts_px": 9.2
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "北风",
+    "gt_center": [
+     961.0,
+     427.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     956.0,
+     432.0
+    ],
+    "dist_between_gts_px": 7.1
+   }
+  ]
+ },
+ "trace_strict0_stab0": {
+  "unmatched_total_check": 96,
+  "A_within_30px_of_matched_GT": 10,
+  "B_true_cluster_unmatched": 86,
+  "B_cause_counts": {
+   "U_ROW_NEARBY_TAKEN_BY_OTHER_GT": 23,
+   "NO_TRACK_WITHIN_45PX": 18,
+   "NOT_CONFIRMED": 16,
+   "FP_FILTER": 13,
+   "FILTERED_IN_HISTORY_ROWS": 8,
+   "OCCLUDED_HIDDEN": 5,
+   "PENDING_ASSOC": 2,
+   "NO_LOCKED_LABEL": 1
+  },
+  "B_examples": [
+   {
+    "t_gt": 66.906,
+    "t_ft": 67.056,
+    "gt_tile": "西风",
+    "gt_center": [
+     973.0,
+     438.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "发财",
+    "gt_center": [
+     1036.0,
+     306.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "北风",
+    "gt_center": [
+     968.0,
+     354.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "发财",
+    "gt_center": [
+     1034.0,
+     324.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "北风",
+    "gt_center": [
+     959.0,
+     355.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "西风",
+    "gt_center": [
+     974.0,
+     437.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 68.0,
+    "t_ft": 68.232,
+    "gt_tile": "北风",
+    "gt_center": [
+     891.0,
+     416.0
+    ],
+    "track_id": 11,
+    "track_box": [
+     853.3,
+     388.1,
+     938.6,
+     472.1
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 6,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 14.9,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=6，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 68.0,
+    "t_ft": 68.232,
+    "gt_tile": "西风",
+    "gt_center": [
+     971.0,
+     439.0
+    ],
+    "track_id": 8,
+    "track_box": [
+     904.8,
+     408.8,
+     1036.7,
+     470.5
+    ],
+    "track_label": "西风",
+    "hits": 7,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 0.7,
+    "root_cause": "FILTERED_IN_HISTORY_ROWS",
+    "detail": "history_rows 4 张副本上限 / hist_dedup 位置去重 / predeal/meld/claimed 排除"
+   },
+   {
+    "t_gt": 68.578,
+    "t_ft": 68.232,
+    "gt_tile": "北风",
+    "gt_center": [
+     891.0,
+     416.0
+    ],
+    "track_id": 11,
+    "track_box": [
+     853.3,
+     388.1,
+     938.6,
+     472.1
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 6,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 14.9,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=6，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 68.578,
+    "t_ft": 68.232,
+    "gt_tile": "西风",
+    "gt_center": [
+     972.0,
+     439.0
+    ],
+    "track_id": 8,
+    "track_box": [
+     904.8,
+     408.8,
+     1036.7,
+     470.5
+    ],
+    "track_label": "西风",
+    "hits": 7,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 1.4,
+    "root_cause": "FILTERED_IN_HISTORY_ROWS",
+    "detail": "history_rows 4 张副本上限 / hist_dedup 位置去重 / predeal/meld/claimed 排除"
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "发财",
+    "gt_center": [
+     1016.0,
+     346.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "发财",
+    "gt_center": [
+     1012.0,
+     360.0
+    ],
+    "track_id": 6,
+    "track_box": [
+     975.7,
+     335.1,
+     1100.1,
+     448.3
+    ],
+    "track_label": "西风",
+    "hits": 7,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 40.9,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 40.9px，table_tid=None），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "北风",
+    "gt_center": [
+     890.0,
+     417.0
+    ],
+    "track_id": 11,
+    "track_box": [
+     853.3,
+     388.1,
+     938.6,
+     472.1
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 7,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 14.4,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=7，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "西风",
+    "gt_center": [
+     971.0,
+     439.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 69.768,
+    "t_ft": 69.8,
+    "gt_tile": "发财",
+    "gt_center": [
+     1011.0,
+     360.0
+    ],
+    "track_id": 18,
+    "track_box": [
+     955.3,
+     321.8,
+     1066.9,
+     398.4
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 0.1,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 41.6px，table_tid=None），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 69.768,
+    "t_ft": 69.8,
+    "gt_tile": "北风",
+    "gt_center": [
+     893.0,
+     364.0
+    ],
+    "track_id": 7,
+    "track_box": [
+     833.4,
+     336.2,
+     952.8,
+     391.6
+    ],
+    "track_label": "北风",
+    "hits": 8,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 0.1,
+    "root_cause": "FILTERED_IN_HISTORY_ROWS",
+    "detail": "history_rows 4 张副本上限 / hist_dedup 位置去重 / predeal/meld/claimed 排除"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 70.976,
+    "gt_tile": "9万",
+    "gt_center": [
+     797.0,
+     348.0
+    ],
+    "track_id": 20,
+    "track_box": [
+     727.0,
+     335.3,
+     827.2,
+     388.2
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 24.2,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 70.976,
+    "gt_tile": "发财",
+    "gt_center": [
+     1012.0,
+     360.0
+    ],
+    "track_id": 18,
+    "track_box": [
+     957.7,
+     321.8,
+     1066.1,
+     364.1
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 17.1,
+    "root_cause": "U_ROW_NEARBY_TAKEN_BY_OTHER_GT",
+    "detail": "45px 内有 u 原始行 tile=西风（距 41.3px，table_tid=None），但该点未被 1对1 选中（该行配给了其它 GT，或两邻 GT 共享一行位置精度不足）"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 70.976,
+    "gt_tile": "北风",
+    "gt_center": [
+     894.0,
+     363.0
+    ],
+    "track_id": 21,
+    "track_box": [
+     822.4,
+     361.7,
+     908.8,
+     385.9
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 30.4,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 70.843,
+    "t_ft": 70.976,
+    "gt_tile": "西风",
+    "gt_center": [
+     970.0,
+     438.0
+    ],
+    "track_id": 12,
+    "track_box": [
+     910.3,
+     409.2,
+     1037.7,
+     467.4
+    ],
+    "track_label": "西风",
+    "hits": 8,
+    "misses": 0,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "active",
+    "dist_px": 4.0,
+    "root_cause": "FILTERED_IN_HISTORY_ROWS",
+    "detail": "history_rows 4 张副本上限 / hist_dedup 位置去重 / predeal/meld/claimed 排除"
+   },
+   {
+    "t_gt": 71.643,
+    "t_ft": 71.368,
+    "gt_tile": "发财",
+    "gt_center": [
+     1014.0,
+     370.0
+    ],
+    "track_id": 18,
+    "track_box": [
+     957.7,
+     321.8,
+     1066.1,
+     364.1
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 1,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 27.1,
+    "root_cause": "PENDING_ASSOC",
+    "detail": "pending_association=True, collision=True，关联歧义被排除出链"
+   },
+   {
+    "t_gt": 72.163,
+    "t_ft": 72.152,
+    "gt_tile": "发财",
+    "gt_center": [
+     1013.0,
+     361.0
+    ],
+    "track_id": 18,
+    "track_box": [
+     957.7,
+     321.8,
+     1066.1,
+     364.1
+    ],
+    "track_label": null,
+    "hits": 2,
+    "misses": 2,
+    "confirmed": true,
+    "pending_assoc": true,
+    "track_state": "active",
+    "dist_px": 18.1,
+    "root_cause": "PENDING_ASSOC",
+    "detail": "pending_association=True, collision=True，关联歧义被排除出链"
+   },
+   {
+    "t_gt": 72.163,
+    "t_ft": 72.152,
+    "gt_tile": "9万",
+    "gt_center": [
+     773.0,
+     379.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 72.163,
+    "t_ft": 72.152,
+    "gt_tile": "西风",
+    "gt_center": [
+     1254.0,
+     431.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   },
+   {
+    "t_gt": 72.887,
+    "t_ft": 72.936,
+    "gt_tile": "西风",
+    "gt_center": [
+     1252.0,
+     432.0
+    ],
+    "track_id": 26,
+    "track_box": [
+     1184.4,
+     402.1,
+     1310.9,
+     464.2
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": false,
+    "track_state": "tentative",
+    "dist_px": 4.5,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 74.326,
+    "t_ft": 74.504,
+    "gt_tile": "红中",
+    "gt_center": [
+     924.0,
+     392.0
+    ],
+    "track_id": 30,
+    "track_box": [
+     859.8,
+     353.2,
+     988.1,
+     429.6
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 0.6,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 74.326,
+    "t_ft": 74.504,
+    "gt_tile": "北风",
+    "gt_center": [
+     1073.0,
+     409.0
+    ],
+    "track_id": 29,
+    "track_box": [
+     1010.3,
+     373.4,
+     1133.0,
+     449.4
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 2.8,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 74.326,
+    "t_ft": 74.504,
+    "gt_tile": "西风",
+    "gt_center": [
+     1242.0,
+     426.0
+    ],
+    "track_id": 31,
+    "track_box": [
+     1200.7,
+     402.8,
+     1293.2,
+     453.3
+    ],
+    "track_label": null,
+    "hits": 1,
+    "misses": 0,
+    "confirmed": false,
+    "pending_assoc": true,
+    "track_state": "tentative",
+    "dist_px": 5.4,
+    "root_cause": "NOT_CONFIRMED",
+    "detail": "confirmed=False, hits=1, state=tentative，未达 min_hits=2"
+   },
+   {
+    "t_gt": 74.96,
+    "t_ft": 75.288,
+    "gt_tile": "北风",
+    "gt_center": [
+     1093.0,
+     402.0
+    ],
+    "track_id": 14,
+    "track_box": [
+     1076.6,
+     376.0,
+     1168.6,
+     445.0
+    ],
+    "track_label": "发财",
+    "hits": 8,
+    "misses": 6,
+    "confirmed": true,
+    "pending_assoc": false,
+    "track_state": "occluded",
+    "dist_px": 30.8,
+    "root_cause": "OCCLUDED_HIDDEN",
+    "detail": "state=occluded, misses=6，被 hide_occluded 视图隐藏"
+   },
+   {
+    "t_gt": 74.96,
+    "t_ft": 75.288,
+    "gt_tile": "西风",
+    "gt_center": [
+     1255.0,
+     429.0
+    ],
+    "track_id": null,
+    "track_box": null,
+    "track_label": null,
+    "hits": null,
+    "misses": null,
+    "confirmed": null,
+    "pending_assoc": null,
+    "track_state": null,
+    "dist_px": null,
+    "root_cause": "NO_TRACK_WITHIN_45PX",
+    "detail": "45px 内无任何轨迹覆盖，纯采样/检测漏框或轨迹已消失"
+   }
+  ],
+  "A_examples": [
+   {
+    "t_gt": 67.406,
+    "t_ft": 67.056,
+    "gt_tile": "北风",
+    "gt_center": [
+     923.0,
+     394.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     922.0,
+     386.0
+    ],
+    "dist_between_gts_px": 8.1
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "1条",
+    "gt_center": [
+     1128.0,
+     357.0
+    ],
+    "matched_neighbor_gt": [
+     "1条",
+     1120.0,
+     382.0
+    ],
+    "dist_between_gts_px": 26.2
+   },
+   {
+    "t_gt": 69.268,
+    "t_ft": 69.016,
+    "gt_tile": "北风",
+    "gt_center": [
+     898.0,
+     364.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     901.0,
+     362.0
+    ],
+    "dist_between_gts_px": 3.6
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "发财",
+    "gt_center": [
+     1035.0,
+     334.0
+    ],
+    "matched_neighbor_gt": [
+     "发财",
+     1035.0,
+     336.0
+    ],
+    "dist_between_gts_px": 2.0
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "3筒",
+    "gt_center": [
+     1154.0,
+     349.0
+    ],
+    "matched_neighbor_gt": [
+     "3筒",
+     1153.0,
+     353.0
+    ],
+    "dist_between_gts_px": 4.1
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "红中",
+    "gt_center": [
+     972.0,
+     373.0
+    ],
+    "matched_neighbor_gt": [
+     "红中",
+     963.0,
+     367.0
+    ],
+    "dist_between_gts_px": 10.8
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "9万",
+    "gt_center": [
+     865.0,
+     381.0
+    ],
+    "matched_neighbor_gt": [
+     "9万",
+     862.0,
+     379.0
+    ],
+    "dist_between_gts_px": 3.6
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "北风",
+    "gt_center": [
+     1061.0,
+     411.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     1054.0,
+     405.0
+    ],
+    "dist_between_gts_px": 9.2
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "9筒",
+    "gt_center": [
+     1160.0,
+     426.0
+    ],
+    "matched_neighbor_gt": [
+     "9筒",
+     1167.0,
+     425.0
+    ],
+    "dist_between_gts_px": 7.1
+   },
+   {
+    "t_gt": 86.08,
+    "t_ft": 85.872,
+    "gt_tile": "北风",
+    "gt_center": [
+     961.0,
+     427.0
+    ],
+    "matched_neighbor_gt": [
+     "北风",
+     956.0,
+     432.0
+    ],
+    "dist_between_gts_px": 7.1
+   }
+  ]
+ }
+}

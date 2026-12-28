@@ -537,3 +537,139 @@ class RiverHistoryStabilizer:
         self._entries = all_entries
 
         return self.dead_rows(copies)
+
+
+# ---------------------------------------------------------------------------
+# 严格锁名 v2：先认熟、再冻名（2026-12-28 阶段 A 候选；MAHJONG_STRICT_LOCK_V2 默认 0 关闭）
+# ---------------------------------------------------------------------------
+
+
+def _v2_share_of_votes(tr: Any) -> float:
+    votes = dict(getattr(tr, "votes", {}) or {})
+    tot = float(sum(float(v) for v in votes.values()))
+    lbl = str(getattr(tr, "label", "") or "")
+    if tot <= 0.0 or not lbl:
+        return 0.0
+    return float(votes.get(lbl, 0.0) or 0.0) / tot
+
+
+def v2_is_mature_track(tr: Any, t: float, cfg: Mapping[str, Any]) -> bool:
+    """一条轨迹是否已经「认熟」、可以彻底冻名。纯函数判定，不写死任何牌名/坐标/时刻。"""
+    if (getattr(tr, "user_fixed", False) or getattr(tr, "mark_key", None) is not None
+            or getattr(tr, "event_frozen", False) or getattr(tr, "claimed", False)
+            or getattr(tr, "meld_id", None) is not None):
+        return True
+    label = str(getattr(tr, "label", "") or "")
+    if not label or label == "?":
+        return False
+    age_t = getattr(tr, "confirm_t", None)
+    base_t = float(age_t if age_t is not None else float(getattr(tr, "first_t", 0.0) or 0.0))
+    age = float(t) - base_t
+    if int(getattr(tr, "hits", 0) or 0) < int(cfg["min_hits"]):
+        return False
+    if age < float(cfg["min_age_s"]):
+        return False
+    if _v2_share_of_votes(tr) < float(cfg["min_share"]):
+        return False
+    rt = str(getattr(tr, "refresh_tile", "") or "")
+    rs = int(getattr(tr, "refresh_streak", 0) or 0)
+    if rt and rt != label and rs >= int(cfg["conflict_streak"]):
+        return False
+    return True
+
+
+def _v2_mature_for(self: Any, tr: Any, t: float) -> bool:
+    return v2_is_mature_track(tr, t, self._v2_cfg)
+
+
+def _v2_pick_immature_recheck_ids(self: Any, t: float, budget: Optional[int] = None) -> list[int]:
+    """给未成熟轨迹分配分类复核名额（让它们能从输入行拿到 cls_tile 修正早期错名）。"""
+    cfg = getattr(self, "_v2_cfg", None)
+    if not cfg:
+        return []
+    b = int(cfg["recheck_budget"]) if budget is None else max(0, int(budget))
+    if b <= 0:
+        return []
+    with self._lock:
+        cands = []
+        for tr in self._tracks.values():
+            if not tr.confirmed or not tr.label or tr.label == "?" or tr.removed:
+                continue
+            if str(tr.state or "") != "active" or int(tr.misses or 0) != 0 or tr.collision:
+                continue
+            if v2_is_mature_track(tr, float(t), cfg):
+                continue
+            last = self._v2_recheck_last.get(int(tr.track_id), -1e9)
+            cands.append((last, int(tr.seq), int(tr.track_id)))
+        cands.sort()
+        out = [tid for _, _, tid in cands[:b]]
+        for tid in out:
+            self._v2_recheck_last[tid] = float(t)
+        return out
+
+
+def apply_strict_lock_policy_v2(
+    memory: Any,
+    *,
+    min_hits: int = 6,
+    min_age_s: float = 2.0,
+    min_share: float = 0.55,
+    conflict_streak: int = 2,
+    recheck_budget: int = 4,
+    allow_moved_refresh: bool = False,
+) -> None:
+    """「先认熟、再冻名」实例级策略（只在指定 TableMemory 实例生效，不改类定义、不改锁名后不改名的终态）。
+
+    与 v1（``apply_strict_lock_policy``）的区别：
+    - v1 一上来关闭 ``allow_stable_refresh``/``strong_refresh``，并把全部可见已锁轨迹列入 ``known``
+      跳过分类复核 → 输入行没有 ``cls_tile``，``_maybe_refresh_label`` 永远直接返回，早期错名被永久焊死；
+    - v2 对**未成熟**轨迹保留稳定刷新能力并分配小额定向复核预算，只有满足 ``hits/年龄/份额`` 门槛
+      且没有持续强冲突的轨迹才被冻结；冻名后即使送到也不改（因此入河后的终态依然「零改名」）。
+    """
+    memory.allow_stable_refresh = True
+    memory.strong_refresh = True
+    memory.refresh_moved = bool(allow_moved_refresh)
+    memory.stale_row_mode = ""
+    memory.ml_r8_stale_replace = False
+    memory._v2_cfg = {
+        "min_hits": int(min_hits), "min_age_s": float(min_age_s), "min_share": float(min_share),
+        "conflict_streak": int(conflict_streak), "recheck_budget": int(recheck_budget),
+    }
+    memory._v2_recheck_last = {}
+
+    orig_refresh = memory._maybe_refresh_label
+    orig_copies_rule = memory._apply_copies_rule
+
+    def _frozen_reid(self: Any, track: Any, t: float) -> None:
+        track.reid_stable = 0
+        track.reid_active = False
+        track.reid_votes = {}
+        track.reid_hits = 0
+
+    def _guarded_refresh(self: Any, tr: Any, d: Mapping[str, Any], t: float, delta: float) -> None:
+        if self._v2_mature_for(tr, t):
+            tr.refresh_tile, tr.refresh_streak, tr.refresh_weight = "", 0, 0.0
+            return
+        # 未成熟：放开「label_lock（hits>=3 后的强刷新限制）」，让它走正常的强刷新/连续帧刷新判定
+        prev_lock = bool(getattr(self, "label_lock", False))
+        self.label_lock = False
+        try:
+            orig_refresh(tr, d, t, delta)
+        finally:
+            self.label_lock = prev_lock
+
+    def _label_preserving_copies_rule(self: Any, t: float, hand_tiles: Any = None) -> Any:
+        all_tr = list(getattr(self, "_tracks", {}).values()) + list(getattr(self, "_gone", []))
+        saved = [(tr, tr.label, tr.label_source) for tr in all_tr]
+        out = orig_copies_rule(t, hand_tiles)
+        for tr, lbl, src in saved:
+            if tr.label != lbl or tr.label_source != src:
+                tr.label = lbl
+                tr.label_source = src
+        return out
+
+    memory._maybe_reid = types.MethodType(_frozen_reid, memory)
+    memory._maybe_refresh_label = types.MethodType(_guarded_refresh, memory)
+    memory._apply_copies_rule = types.MethodType(_label_preserving_copies_rule, memory)
+    memory._v2_mature_for = types.MethodType(_v2_mature_for, memory)
+    memory.v2_pick_immature_recheck_ids = types.MethodType(_v2_pick_immature_recheck_ids, memory)

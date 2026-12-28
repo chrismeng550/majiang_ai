@@ -1,0 +1,44 @@
+{
+ "status_after_warm": "running",
+ "n_raw_frames": 51,
+ "res_t_range": [
+  60.0,
+  98.58
+ ],
+ "wall_s": 40.02,
+ "n_polls": 102,
+ "polls_per_s": 2.549,
+ "wall_P": 0.528,
+ "wall_R": 0.4648,
+ "wall_Top1": 0.6197,
+ "wall_pos_R": 0.75,
+ "wall_correct": 132,
+ "wall_pred_rows": 250,
+ "wall_gt_rows": 284,
+ "wall_snaps": 35,
+ "auto_t_P": null,
+ "auto_t_R": null,
+ "auto_t_Top1": null,
+ "auto_t_snaps": null,
+ "churn": [
+  29,
+  3,
+  5
+ ],
+ "river_label_flip_tids": 0,
+ "order_violation_polls": 0,
+ "over4_frames": 0,
+ "max_same_tile": 4,
+ "banner_new": 17,
+ "everSeen_banner_new_items_total": 17,
+ "river_unique_slots": 17,
+ "river_len_mean": 6.7,
+ "stale_s_mean": 1.328,
+ "lag_req_minus_res_mean": 1.33,
+ "final_river": [
+  "1条",
+  "2条",
+  "3筒"
+ ],
+ "v2flag": null
+}

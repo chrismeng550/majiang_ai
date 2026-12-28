@@ -1,0 +1,45 @@
+{
+  "case1_step1.2_prod_v1": {
+    "total_wrong_tile": 112,
+    "sum_mc_cat": 112,
+    "mc_counts": {
+      "1_slot_label_differs_from_track_label": 15,
+      "2_motion_compensated_move_gt35px": 59,
+      "3_samepos_motioncomp_early_wrong_later_cls_gt": 28,
+      "4_samepos_motioncomp_cls_mostly_not_gt": 10
+    },
+    "raw_uncompensated_ref": {
+      "3_or_4_samepos": 32,
+      "2_track_drift_or_rebind_gt35px": 65,
+      "1_slot_label_differs_from_track_label": 15
+    }
+  },
+  "trace_strict1_stab1": {
+    "total_wrong_tile": 104,
+    "sum_mc_cat": 104,
+    "mc_counts": {
+      "1_slot_label_differs_from_track_label": 45,
+      "2_motion_compensated_move_gt35px": 40,
+      "3_samepos_motioncomp_early_wrong_later_cls_gt": 11,
+      "4_samepos_motioncomp_cls_mostly_not_gt": 8
+    },
+    "raw_uncompensated_ref": {
+      "2_track_drift_or_rebind_gt35px": 40,
+      "1_slot_label_differs_from_track_label": 45,
+      "3_or_4_samepos": 19
+    }
+  },
+  "trace_strict0_stab0": {
+    "total_wrong_tile": 54,
+    "sum_mc_cat": 54,
+    "mc_counts": {
+      "2_motion_compensated_move_gt35px": 39,
+      "3_samepos_motioncomp_early_wrong_later_cls_gt": 13,
+      "4_samepos_motioncomp_cls_mostly_not_gt": 2
+    },
+    "raw_uncompensated_ref": {
+      "2_track_drift_or_rebind_gt35px": 39,
+      "3_or_4_samepos": 15
+    }
+  }
+}

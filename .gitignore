@@ -50,5 +50,9 @@ outputs/eval_bench/dump/
 outputs/pkg_step5/batch4/frames/
 outputs/pkg_step5/batch4/frames_v2/
 outputs/pkg_live/cache_dyn_*.pkl
+# 双机共用标准离线基准缓存（共约 0.7MB，保证本机离线 A/B 在 GPU 机上可逐位复现）
+!outputs/pkg_live/cache_dyn_40_100_s3.pkl
+!outputs/pkg_live/cache_dyn_40_100.pkl
+!outputs/pkg_live/cache_dyn_280_320.pkl
 
 mahjong/*.bak*

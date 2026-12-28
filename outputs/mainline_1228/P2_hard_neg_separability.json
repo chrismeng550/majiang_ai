@@ -1,0 +1,373 @@
+{
+ "set_summary": {
+  "pos": {
+   "n": 498,
+   "skipped": "空或 pos"
+  },
+  "N2_出牌区未匹配(>60px)_全部": {
+   "n": 62,
+   "face_mean": 0.57,
+   "face_q50_q90": [
+    0.429,
+    0.952
+   ],
+   "conf_mean": 0.729,
+   "t_range": [
+    64.0,
+    98.5
+   ],
+   "pos_face_mean_ref": 0.86
+  },
+  "N2_高牌面分(face>=0.6)子集": {
+   "n": 29,
+   "face_mean": 0.831,
+   "face_q50_q90": [
+    0.865,
+    0.965
+   ],
+   "conf_mean": 0.799,
+   "t_range": [
+    67.0,
+    98.5
+   ],
+   "pos_face_mean_ref": 0.86
+  },
+  "内碗非裸碗门失效期(门失效盲区的内碗误检)": {
+   "n": 1,
+   "face_mean": 0.771,
+   "face_q50_q90": [
+    0.771,
+    0.771
+   ],
+   "conf_mean": 0.995,
+   "t_range": [
+    78.7,
+    78.7
+   ],
+   "pos_face_mean_ref": 0.86
+  },
+  "内碗非裸碗期_且高face(>=0.6)": {
+   "n": 1,
+   "face_mean": 0.771,
+   "face_q50_q90": [
+    0.771,
+    0.771
+   ],
+   "conf_mean": 0.995,
+   "t_range": [
+    78.7,
+    78.7
+   ],
+   "pos_face_mean_ref": 0.86
+  },
+  "内碗裸碗门有效期(对照:BowlViewGate已能拦)": {
+   "n": 8,
+   "face_mean": 0.361,
+   "face_q50_q90": [
+    0.356,
+    0.387
+   ],
+   "conf_mean": 0.917,
+   "t_range": [
+    64.0,
+    67.0
+   ],
+   "pos_face_mean_ref": 0.86
+  }
+ },
+ "eval": {
+  "N2_出牌区未匹配(>60px)_全部": {
+   "n_pos": 498,
+   "n_neg": 62,
+   "n_folds": 5,
+   "face_score_单特征AUC": 0.7992,
+   "F1_不加15裁片_时间块CV": {
+    "auc_oof": 0.8908,
+    "fold_aucs": [
+     0.9003,
+     0.9859,
+     0.8849,
+     0.8163,
+     0.8738
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.3282,
+    "neg_reject_at_pos95": 0.7419,
+    "at_thr_0.30_neg_reject": 0.7419,
+    "at_thr_0.30_pos_retain": 0.9578,
+    "n_pos": 498,
+    "n_neg": 62,
+    "n_pos_scored": 498,
+    "n_neg_scored": 62
+   },
+   "F1_加15裁片_时间块CV": {
+    "auc_oof": 0.8866,
+    "fold_aucs": [
+     0.9112,
+     0.9879,
+     0.884,
+     0.7803,
+     0.8717
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.3502,
+    "neg_reject_at_pos95": 0.7258,
+    "at_thr_0.30_neg_reject": 0.6613,
+    "at_thr_0.30_pos_retain": 0.9598,
+    "n_pos": 498,
+    "n_neg": 62,
+    "n_pos_scored": 498,
+    "n_neg_scored": 62
+   },
+   "F2_不加15裁片_时间块CV": {
+    "auc_oof": 0.9231,
+    "fold_aucs": [
+     0.8893,
+     1.0,
+     0.9429,
+     0.9124,
+     0.9231
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.4051,
+    "neg_reject_at_pos95": 0.7742,
+    "at_thr_0.30_neg_reject": 0.7742,
+    "at_thr_0.30_pos_retain": 0.9759,
+    "n_pos": 498,
+    "n_neg": 62,
+    "n_pos_scored": 498,
+    "n_neg_scored": 62
+   },
+   "F1_同帧成组CV_上限参考": {
+    "auc_oof": 0.8901,
+    "fold_aucs": [
+     1.0,
+     0.9254,
+     0.8325,
+     0.8774,
+     0.757
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.332,
+    "neg_reject_at_pos95": 0.7097,
+    "at_thr_0.30_neg_reject": 0.7097,
+    "at_thr_0.30_pos_retain": 0.9558,
+    "n_pos": 498,
+    "n_neg": 62,
+    "n_pos_scored": 498,
+    "n_neg_scored": 62
+   }
+  },
+  "N2_高牌面分(face>=0.6)子集": {
+   "n_pos": 498,
+   "n_neg": 29,
+   "n_folds": 3,
+   "face_score_单特征AUC": 0.5714,
+   "F1_不加15裁片_时间块CV": {
+    "auc_oof": 0.7538,
+    "fold_aucs": [
+     0.7318,
+     0.7781,
+     0.7679
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.2704,
+    "neg_reject_at_pos95": 0.4828,
+    "at_thr_0.30_neg_reject": 0.4828,
+    "at_thr_0.30_pos_retain": 0.9237,
+    "n_pos": 498,
+    "n_neg": 29,
+    "n_pos_scored": 498,
+    "n_neg_scored": 29
+   },
+   "F1_加15裁片_时间块CV": {
+    "auc_oof": 0.7111,
+    "fold_aucs": [
+     0.7068,
+     0.6592,
+     0.7605
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.2655,
+    "neg_reject_at_pos95": 0.2069,
+    "at_thr_0.30_neg_reject": 0.2414,
+    "at_thr_0.30_pos_retain": 0.9277,
+    "n_pos": 498,
+    "n_neg": 29,
+    "n_pos_scored": 498,
+    "n_neg_scored": 29
+   },
+   "F2_不加15裁片_时间块CV": {
+    "auc_oof": 0.8252,
+    "fold_aucs": [
+     0.3841,
+     0.9042,
+     0.8705
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.3148,
+    "neg_reject_at_pos95": 0.5517,
+    "at_thr_0.30_neg_reject": 0.5517,
+    "at_thr_0.30_pos_retain": 0.9518,
+    "n_pos": 498,
+    "n_neg": 29,
+    "n_pos_scored": 498,
+    "n_neg_scored": 29
+   },
+   "F1_同帧成组CV_上限参考": {
+    "auc_oof": 0.7743,
+    "fold_aucs": [
+     0.8712,
+     0.68,
+     0.7725,
+     0.7795,
+     0.8951
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.2981,
+    "neg_reject_at_pos95": 0.4483,
+    "at_thr_0.30_neg_reject": 0.4483,
+    "at_thr_0.30_pos_retain": 0.9498,
+    "n_pos": 498,
+    "n_neg": 29,
+    "n_pos_scored": 498,
+    "n_neg_scored": 29
+   }
+  },
+  "内碗非裸碗门失效期(门失效盲区的内碗误检)": {
+   "n_pos": 498,
+   "n_neg": 1,
+   "n_folds": 3,
+   "face_score_单特征AUC": 0.7781,
+   "F1_不加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     1
+    ],
+    "n_pos_used": 319,
+    "n_neg_used": 0
+   },
+   "F1_加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     1
+    ],
+    "n_pos_used": 319,
+    "n_neg_used": 0
+   },
+   "F2_不加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     1
+    ],
+    "n_pos_used": 319,
+    "n_neg_used": 0
+   },
+   "F1_同帧成组CV_上限参考": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     2
+    ],
+    "n_pos_used": 440,
+    "n_neg_used": 0
+   }
+  },
+  "内碗非裸碗期_且高face(>=0.6)": {
+   "n_pos": 498,
+   "n_neg": 1,
+   "n_folds": 3,
+   "face_score_单特征AUC": 0.7781,
+   "F1_不加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     1
+    ],
+    "n_pos_used": 319,
+    "n_neg_used": 0
+   },
+   "F1_加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     1
+    ],
+    "n_pos_used": 319,
+    "n_neg_used": 0
+   },
+   "F2_不加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     1
+    ],
+    "n_pos_used": 319,
+    "n_neg_used": 0
+   },
+   "F1_同帧成组CV_上限参考": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     2
+    ],
+    "n_pos_used": 440,
+    "n_neg_used": 0
+   }
+  },
+  "内碗裸碗门有效期(对照:BowlViewGate已能拦)": {
+   "n_pos": 498,
+   "n_neg": 8,
+   "n_folds": 3,
+   "face_score_单特征AUC": 1.0,
+   "F1_不加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     0
+    ],
+    "n_pos_used": 388,
+    "n_neg_used": 0
+   },
+   "F1_加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     0
+    ],
+    "n_pos_used": 388,
+    "n_neg_used": 0
+   },
+   "F2_不加15裁片_时间块CV": {
+    "auc_oof": null,
+    "note": "有效样本不足，未产生评分",
+    "skipped_folds": [
+     0
+    ],
+    "n_pos_used": 388,
+    "n_neg_used": 0
+   },
+   "F1_同帧成组CV_上限参考": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.8066,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.996,
+    "n_pos": 498,
+    "n_neg": 8,
+    "n_pos_scored": 498,
+    "n_neg_scored": 8
+   }
+  }
+ }
+}

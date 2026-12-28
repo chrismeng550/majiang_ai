@@ -1,0 +1,466 @@
+{
+ "meta_check": {
+  "dense": {
+   "n_pos": 287,
+   "n_N1_bowl_rows": 61,
+   "n_N2_river_unmatched": 29,
+   "n_bare_bowl_frames": 88,
+   "sharpness_median_abs_diff_vs_cache": 0.0,
+   "face_score_median": 0.855
+  },
+  "sparse": {
+   "n_pos": 291,
+   "n_N1_bowl_rows": 23,
+   "n_N2_river_unmatched": 39,
+   "n_bare_bowl_frames": 30,
+   "sharpness_median_abs_diff_vs_cache": 0.0,
+   "face_score_median": 0.857
+  }
+ },
+ "n_crops_extra_train": 15,
+ "N2_时间块CV": {
+  "F1_5特征": {
+   "不加15裁片": {
+    "auc_oof": 0.9015,
+    "fold_aucs": [
+     0.9118,
+     0.9871,
+     0.9216,
+     0.82,
+     0.8754
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.3389,
+    "neg_reject_at_pos95": 0.7647,
+    "at_thr_0.30_neg_reject": 0.7647,
+    "at_thr_0.30_pos_retain": 0.9602,
+    "n_pos": 578,
+    "n_neg": 68,
+    "n_pos_scored": 578,
+    "n_neg_scored": 68
+   },
+   "加15裁片(只进训练)": {
+    "auc_oof": 0.8986,
+    "fold_aucs": [
+     0.9219,
+     0.9888,
+     0.9208,
+     0.7897,
+     0.8728
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.3562,
+    "neg_reject_at_pos95": 0.7647,
+    "at_thr_0.30_neg_reject": 0.6912,
+    "at_thr_0.30_pos_retain": 0.9637,
+    "n_pos": 578,
+    "n_neg": 68,
+    "n_pos_scored": 578,
+    "n_neg_scored": 68
+   }
+  },
+  "F2_加置信度8特征": {
+   "不加15裁片": {
+    "auc_oof": 0.9274,
+    "fold_aucs": [
+     0.8962,
+     1.0,
+     0.9589,
+     0.9078,
+     0.9246
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.4422,
+    "neg_reject_at_pos95": 0.7794,
+    "at_thr_0.30_neg_reject": 0.7794,
+    "at_thr_0.30_pos_retain": 0.9792,
+    "n_pos": 578,
+    "n_neg": 68,
+    "n_pos_scored": 578,
+    "n_neg_scored": 68
+   }
+  },
+  "逐特征剔除": {
+   "去掉_face_fraction": {
+    "auc_oof": 0.8893,
+    "fold_aucs": [
+     0.9018,
+     0.9527,
+     0.9199,
+     0.7402,
+     0.8944
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.337,
+    "neg_reject_at_pos95": 0.7206,
+    "at_thr_0.30_neg_reject": 0.7206,
+    "at_thr_0.30_pos_retain": 0.955,
+    "n_pos": 578,
+    "n_neg": 68,
+    "n_pos_scored": 578,
+    "n_neg_scored": 68
+   },
+   "去掉_aspect": {
+    "auc_oof": 0.9027,
+    "fold_aucs": [
+     0.9453,
+     0.9819,
+     0.9203,
+     0.7863,
+     0.8739
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.3418,
+    "neg_reject_at_pos95": 0.75,
+    "at_thr_0.30_neg_reject": 0.7206,
+    "at_thr_0.30_pos_retain": 0.9637,
+    "n_pos": 578,
+    "n_neg": 68,
+    "n_pos_scored": 578,
+    "n_neg_scored": 68
+   },
+   "去掉_sharpness": {
+    "auc_oof": 0.8525,
+    "fold_aucs": [
+     0.8996,
+     0.975,
+     0.9299,
+     0.6254,
+     0.8076
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.3228,
+    "neg_reject_at_pos95": 0.6029,
+    "at_thr_0.30_neg_reject": 0.5588,
+    "at_thr_0.30_pos_retain": 0.9602,
+    "n_pos": 578,
+    "n_neg": 68,
+    "n_pos_scored": 578,
+    "n_neg_scored": 68
+   },
+   "去掉_brightness": {
+    "auc_oof": 0.9115,
+    "fold_aucs": [
+     0.9141,
+     0.9862,
+     0.9242,
+     0.8853,
+     0.8697
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.3962,
+    "neg_reject_at_pos95": 0.7647,
+    "at_thr_0.30_neg_reject": 0.7206,
+    "at_thr_0.30_pos_retain": 0.9654,
+    "n_pos": 578,
+    "n_neg": 68,
+    "n_pos_scored": 578,
+    "n_neg_scored": 68
+   },
+   "去掉_contrast": {
+    "auc_oof": 0.9051,
+    "fold_aucs": [
+     0.9118,
+     0.9914,
+     0.9212,
+     0.8313,
+     0.8894
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.345,
+    "neg_reject_at_pos95": 0.75,
+    "at_thr_0.30_neg_reject": 0.7353,
+    "at_thr_0.30_pos_retain": 0.9637,
+    "n_pos": 578,
+    "n_neg": 68,
+    "n_pos_scored": 578,
+    "n_neg_scored": 68
+   }
+  }
+ },
+ "crop15_summary": {
+  "face_mean": 0.2343,
+  "aspect_mean": 1.54,
+  "sharp_mean": 889.6,
+  "n1_rows_face_mean": 0.298,
+  "n1_rows_aspect_mean": 2.0391
+ },
+ "N1_结果": {
+  "时间分布": {
+   "pos_range": [
+    63.99999999999977,
+    98.50000000000018
+   ],
+   "n1_range": [
+    40.0,
+    66.99999999999999
+   ],
+   "overlap_63.5_67.5_counts": {
+    "pos": 39,
+    "neg": 16
+   }
+  },
+  "重叠窗63.5-67.5_时间块CV": {
+   "不加裁片": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.9333,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9744,
+    "n_pos": 39,
+    "n_neg": 16,
+    "n_pos_scored": 39,
+    "n_neg_scored": 16
+   },
+   "加15裁片": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.9163,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9744,
+    "n_pos": 39,
+    "n_neg": 16,
+    "n_pos_scored": 39,
+    "n_neg_scored": 16
+   }
+  },
+  "重叠窗63.5-67.5_同帧成组CV(偏乐观)": {
+   "F1_不加裁片": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.9382,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9744,
+    "n_pos": 39,
+    "n_neg": 16,
+    "n_pos_scored": 39,
+    "n_neg_scored": 16
+   },
+   "F2_不加裁片": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.9143,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 1.0,
+    "n_pos": 39,
+    "n_neg": 16,
+    "n_pos_scored": 39,
+    "n_neg_scored": 16
+   }
+  },
+  "全量_同帧成组CV(标注：存在时间混杂风险)": {
+   "F1_不加裁片": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.7898,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9965,
+    "n_pos": 578,
+    "n_neg": 84,
+    "n_pos_scored": 578,
+    "n_neg_scored": 84
+   },
+   "F1_加15裁片": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.7735,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9983,
+    "n_pos": 578,
+    "n_neg": 84,
+    "n_pos_scored": 578,
+    "n_neg_scored": 84
+   },
+   "F2_不加裁片": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.798,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 1.0,
+    "n_pos": 578,
+    "n_neg": 84,
+    "n_pos_scored": 578,
+    "n_neg_scored": 84
+   }
+  },
+  "全量_逐特征剔除": {
+   "去掉_face_fraction": {
+    "auc_oof": 0.9999,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     0.999,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.6797,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9965,
+    "n_pos": 578,
+    "n_neg": 84,
+    "n_pos_scored": 578,
+    "n_neg_scored": 84
+   },
+   "去掉_aspect": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.7902,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9983,
+    "n_pos": 578,
+    "n_neg": 84,
+    "n_pos_scored": 578,
+    "n_neg_scored": 84
+   },
+   "去掉_sharpness": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.7896,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9983,
+    "n_pos": 578,
+    "n_neg": 84,
+    "n_pos_scored": 578,
+    "n_neg_scored": 84
+   },
+   "去掉_brightness": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     0.9995,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.6908,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9896,
+    "n_pos": 578,
+    "n_neg": 84,
+    "n_pos_scored": 578,
+    "n_neg_scored": 84
+   },
+   "去掉_contrast": {
+    "auc_oof": 1.0,
+    "fold_aucs": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "skipped_folds": [],
+    "thr_at_pos_retain_95": 0.7623,
+    "neg_reject_at_pos95": 1.0,
+    "at_thr_0.30_neg_reject": 1.0,
+    "at_thr_0.30_pos_retain": 0.9965,
+    "n_pos": 578,
+    "n_neg": 84,
+    "n_pos_scored": 578,
+    "n_neg_scored": 84
+   }
+  },
+  "单特征AUC与均值": {
+   "face_fraction": {
+    "auc_raw": 1.0,
+    "auc_best_dir": 1.0,
+    "pos_mean": 0.8628,
+    "n1_mean": 0.298
+   },
+   "aspect": {
+    "auc_raw": 0.5878,
+    "auc_best_dir": 0.5878,
+    "pos_mean": 2.2774,
+    "n1_mean": 2.0391
+   },
+   "sharpness": {
+    "auc_raw": 0.5748,
+    "auc_best_dir": 0.5748,
+    "pos_mean": 0.8626,
+    "n1_mean": 0.784
+   },
+   "brightness": {
+    "auc_raw": 1.0,
+    "auc_best_dir": 1.0,
+    "pos_mean": 0.6429,
+    "n1_mean": 0.396
+   },
+   "contrast": {
+    "auc_raw": 0.8121,
+    "auc_best_dir": 0.8121,
+    "pos_mean": 0.1994,
+    "n1_mean": 0.1746
+   }
+  }
+ }
+}

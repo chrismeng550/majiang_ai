@@ -1,0 +1,240 @@
+{
+  "tag": "cpu_fast_r1_1228",
+  "seq": [
+    "orig_prod",
+    "cpu_fast_noroi_chg",
+    "cpu_fast_noroi_chg",
+    "orig_prod"
+  ],
+  "seg": [
+    60.0,
+    100.0
+  ],
+  "extra_env": {},
+  "agg_unpaired_mean_per_mode": {
+    "orig_prod": {
+      "P": 0.4249,
+      "R": 0.3229,
+      "Top1": 0.4946,
+      "pos_R": 0.6583,
+      "pred_rows": 213.0,
+      "correct": 91.0,
+      "snaps": 33.5,
+      "n_raw_frames": 42.0,
+      "lag_mean": 1.609,
+      "banner_new": 18.0
+    },
+    "cpu_fast_noroi_chg": {
+      "P": 0.3098,
+      "R": 0.2273,
+      "Top1": 0.3398,
+      "pos_R": 0.3344,
+      "pred_rows": 113.0,
+      "correct": 70.0,
+      "snaps": 18.0,
+      "n_raw_frames": 24.5,
+      "lag_mean": 0.687,
+      "banner_new": 10.5
+    }
+  },
+  "pairwise_paired_delta_mean_over_pass_pairs": {
+    "cpu_fast_noroi_chg - orig_prod": {
+      "n_pairs": 4,
+      "common_snaps_mean": 15.5,
+      "dedup_dP_pp": 10.07,
+      "dedup_dR_pp": 7.987,
+      "dedup_dTop1_pp": 9.63,
+      "raw_dP_pp": 10.07,
+      "raw_dR_pp": 7.77,
+      "raw_dTop1_pp": 9.625
+    }
+  },
+  "pass_summaries": {
+    "orig_prod": [
+      {
+        "mode": "orig_prod",
+        "effective_env": {
+          "MAHJONG_RIVER_STABILIZER": null,
+          "MAHJONG_BOWL_VIEW_GATE": null,
+          "MAHJONG_LOCK_RECHECK": null,
+          "MAHJONG_STRICT_LOCK_V2": null,
+          "MAHJONG_FAST_ROI_GAP": null,
+          "MAHJONG_WHITE_GUARD": null,
+          "MAHJONG_CLUSTER_DUP": null
+        },
+        "status_after_warm": "running",
+        "wall_s": 40.02,
+        "elapsed_s": 47.8,
+        "n_raw_frames": 38,
+        "res_t_range": [
+          60.0,
+          98.09
+        ],
+        "lag_mean": 1.739,
+        "fast_frac_matched": 0.158,
+        "n_cls_mean_matched": 3.18,
+        "P": 0.3544,
+        "R": 0.2776,
+        "Top1": 0.4033,
+        "pos_R": 0.6882,
+        "pred_rows": 206,
+        "gt_rows": 263,
+        "correct": 73,
+        "snaps": 32,
+        "churn": {
+          "transitions": 37,
+          "removed_events": 22,
+          "renamed_at_pos_events": 2,
+          "order_inversions": 4,
+          "order_inv_transitions": 3,
+          "removed_per_100_transitions": 59.5
+        },
+        "river_unique_ids": 17,
+        "river_label_flip_tids": 0,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "banner_new": 17,
+        "tail_errors_count": 0,
+        "tail_errors_sample": []
+      },
+      {
+        "mode": "orig_prod",
+        "effective_env": {
+          "MAHJONG_RIVER_STABILIZER": null,
+          "MAHJONG_BOWL_VIEW_GATE": null,
+          "MAHJONG_LOCK_RECHECK": null,
+          "MAHJONG_STRICT_LOCK_V2": null,
+          "MAHJONG_FAST_ROI_GAP": null,
+          "MAHJONG_WHITE_GUARD": null,
+          "MAHJONG_CLUSTER_DUP": null
+        },
+        "status_after_warm": "running",
+        "wall_s": 40.02,
+        "elapsed_s": 43.8,
+        "n_raw_frames": 46,
+        "res_t_range": [
+          60.0,
+          98.34
+        ],
+        "lag_mean": 1.479,
+        "fast_frac_matched": 0.196,
+        "n_cls_mean_matched": 3.04,
+        "P": 0.4955,
+        "R": 0.3682,
+        "Top1": 0.586,
+        "pos_R": 0.6284,
+        "pred_rows": 220,
+        "gt_rows": 296,
+        "correct": 109,
+        "snaps": 35,
+        "churn": {
+          "transitions": 45,
+          "removed_events": 28,
+          "renamed_at_pos_events": 3,
+          "order_inversions": 5,
+          "order_inv_transitions": 2,
+          "removed_per_100_transitions": 62.2
+        },
+        "river_unique_ids": 19,
+        "river_label_flip_tids": 0,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "banner_new": 19,
+        "tail_errors_count": 0,
+        "tail_errors_sample": []
+      }
+    ],
+    "cpu_fast_noroi_chg": [
+      {
+        "mode": "cpu_fast_noroi_chg",
+        "effective_env": {
+          "MAHJONG_RIVER_STABILIZER": "0",
+          "MAHJONG_BOWL_VIEW_GATE": null,
+          "MAHJONG_LOCK_RECHECK": null,
+          "MAHJONG_STRICT_LOCK_V2": null,
+          "MAHJONG_FAST_ROI_GAP": null,
+          "MAHJONG_WHITE_GUARD": null,
+          "MAHJONG_CLUSTER_DUP": null
+        },
+        "status_after_warm": "running",
+        "wall_s": 40.02,
+        "elapsed_s": 44.3,
+        "n_raw_frames": 0,
+        "res_t_range": null,
+        "lag_mean": 0.0,
+        "fast_frac_matched": null,
+        "n_cls_mean_matched": null,
+        "P": 0.0,
+        "R": 0.0,
+        "Top1": 0.0,
+        "pos_R": 0.0,
+        "pred_rows": 0,
+        "gt_rows": 0,
+        "correct": 0,
+        "snaps": 0,
+        "churn": {
+          "transitions": 0,
+          "removed_events": 0,
+          "renamed_at_pos_events": 0,
+          "order_inversions": 0,
+          "order_inv_transitions": 0,
+          "removed_per_100_transitions": 0.0
+        },
+        "river_unique_ids": 0,
+        "river_label_flip_tids": 0,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "banner_new": 0,
+        "tail_errors_count": 0,
+        "tail_errors_sample": []
+      },
+      {
+        "mode": "cpu_fast_noroi_chg",
+        "effective_env": {
+          "MAHJONG_RIVER_STABILIZER": "0",
+          "MAHJONG_BOWL_VIEW_GATE": null,
+          "MAHJONG_LOCK_RECHECK": null,
+          "MAHJONG_STRICT_LOCK_V2": null,
+          "MAHJONG_FAST_ROI_GAP": null,
+          "MAHJONG_WHITE_GUARD": null,
+          "MAHJONG_CLUSTER_DUP": null
+        },
+        "status_after_warm": "running",
+        "wall_s": 40.01,
+        "elapsed_s": 43.8,
+        "n_raw_frames": 49,
+        "res_t_range": [
+          60.0,
+          98.66
+        ],
+        "lag_mean": 1.374,
+        "fast_frac_matched": 0.102,
+        "n_cls_mean_matched": 3.12,
+        "P": 0.6195,
+        "R": 0.4545,
+        "Top1": 0.6796,
+        "pos_R": 0.6688,
+        "pred_rows": 226,
+        "gt_rows": 308,
+        "correct": 140,
+        "snaps": 36,
+        "churn": {
+          "transitions": 48,
+          "removed_events": 35,
+          "renamed_at_pos_events": 6,
+          "order_inversions": 21,
+          "order_inv_transitions": 6,
+          "removed_per_100_transitions": 72.9
+        },
+        "river_unique_ids": 21,
+        "river_label_flip_tids": 0,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "banner_new": 21,
+        "tail_errors_count": 0,
+        "tail_errors_sample": []
+      }
+    ]
+  },
+  "out_dir": "D:\\ai\\majiang_ai\\outputs\\mainline_1228\\COORD_ab_cpu_fast_r1_1228"
+}

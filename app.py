@@ -768,12 +768,24 @@ with tab_realtime:
             if replay is None:
                 st.markdown("**选择要模拟的片段与数据源**")
                 video_key = f"{video_names.index(selected_rt_name)}"
+                recipe_preset = st.selectbox(
+                    "识别配置预设",
+                    ["cpu_river_fast", "prod_default"],
+                    format_func=lambda k: {
+                        "cpu_river_fast": "CPU 加速牌河预设（推荐本机无 GPU：wide_once单次宽桌检测提速 + 关旧硬冻稳定器 + 放宽手牌空复核 + 去fast误触发 + 清假自动纠正提示）",
+                        "prod_default": "生产原默认开关（对照用：旧硬冻稳定器开、原整帧+ROI与手牌节奏；远景段建议用此对照）",
+                    }[k],
+                    key=f"rt_recipe_preset_{video_key}",
+                    help="预设按会话隔离生效（会话级 flag_overrides），不修改全局环境变量；注意：切换下拉框后需重新点击“开始实时模拟”才会作用于新会话。",
+                )
                 sc1, sc2, sc3, sc4 = st.columns([1, 1, 1.6, 0.8])
                 with sc1:
+                    _dur_rt = max(1.0, float(info_rt["duration_seconds"] or 300.0))
                     start_t = st.number_input(
                         "起始时间（秒）", min_value=0.0,
                         max_value=float(info_rt["duration_seconds"]),
-                        value=0.0, step=1.0, key=f"rt_start_input_{video_key}",
+                        value=min(60.0, max(0.0, _dur_rt - 10.0)), step=1.0, key=f"rt_start_input_{video_key}",
+                        help="默认从 60s 开始（60–100s 为密集出牌与标注段），可自行改成任意时刻。",
                     )
                 with sc2:
                     seg_len = st.number_input(
@@ -829,6 +841,23 @@ with tab_realtime:
                             # 启动本地实时分析大屏服务（失败时自动回退到逐秒面板）
                             try:
                                 server = get_live_server()
+                                if recipe_preset == "cpu_river_fast":
+                                    from mahjong.river_live_preset import cpu_river_preset_env as _cp_env
+                                    _preset_ov = _cp_env()
+                                else:
+                                    _preset_ov = {
+                                        "MAHJONG_RIVER_STABILIZER": "1",
+                                        "MAHJONG_RIVER_DISPLAY_HOLD": "0",
+                                        "MAHJONG_CPU_SPEEDUP": "0",
+                                        "MAHJONG_CLEAN_COPIES_FIXES": "0",
+                                        "MAHJONG_SURGICAL_REFRESH": "0",
+                                        "MAHJONG_HAND_RECHECK_GAP": "1.2",
+                                        "MAHJONG_HAND_V2_GAP_S": "0.6",
+                                        "MAHJONG_ROI_GAP": "1.0",
+                                        "MAHJONG_NORMAL_TABLE_MODE": "default",
+                                        "MAHJONG_FAST_BUCKET_FIX": "0",
+                                        "MAHJONG_LOCK_RECHECK": "0",
+                                    }
                                 session_id = server.register_session(
                                     str(video_path_rt),
                                     replay_doc,
@@ -837,7 +866,9 @@ with tab_realtime:
                                     mode=selected_mode,
                                     video_name=selected_rt_name,
                                     auto_enabled=True,
+                                    flag_overrides=_preset_ov,
                                 )
+                                st.session_state["rt_recipe_preset_used"] = recipe_preset
                                 st.session_state["live_session_id"] = session_id
                                 st.session_state["live_base_url"] = server.base_url
                                 st.session_state.pop("_live_error", None)
@@ -871,6 +902,9 @@ with tab_realtime:
                         "**智能眼镜模拟画面**（第一视角视频 + 记牌器 + 本家手牌 + 规则校验 + 危险牌）"
                     )
                     _embed_iframe(live_url, height=980)
+                    _used_preset = st.session_state.get("rt_recipe_preset_used")
+                    if _used_preset:
+                        st.caption(f"当前实时会话配置预设：{_used_preset}（会话级参数隔离；如需换预设，请重选后重新点击“开始实时模拟”）")
                     st.caption(
                         f"大屏地址：{live_url}（仅本机访问，随工作台进程自动停止；画面为静音推流，"
                         "用于实时分析，原声可在“视频与画面”页播放）。"

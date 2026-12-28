@@ -1,0 +1,302 @@
+[
+ {
+  "src": "N1_crop:bowl_t39.5.jpg",
+  "face_score": 0.324,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 1061.8,
+  "brightness": 103.4,
+  "contrast": 43.4,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t40.0.jpg",
+  "face_score": 0.311,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 1128.6,
+  "brightness": 100.6,
+  "contrast": 44.8,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t40.5.jpg",
+  "face_score": 0.198,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 1108.6,
+  "brightness": 95.9,
+  "contrast": 42.8,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t44.5.jpg",
+  "face_score": 0.306,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 982.7,
+  "brightness": 102.2,
+  "contrast": 43.3,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t45.0.jpg",
+  "face_score": 0.304,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 970.3,
+  "brightness": 101.7,
+  "contrast": 42.6,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t45.5.jpg",
+  "face_score": 0.197,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 753.3,
+  "brightness": 89.0,
+  "contrast": 37.8,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t49.5.jpg",
+  "face_score": 0.033,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 535.7,
+  "brightness": 76.3,
+  "contrast": 32.5,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t50.0.jpg",
+  "face_score": 0.26,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 831.4,
+  "brightness": 102.0,
+  "contrast": 41.1,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t50.5.jpg",
+  "face_score": 0.245,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 956.6,
+  "brightness": 102.2,
+  "contrast": 42.5,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t54.5.jpg",
+  "face_score": 0.212,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 840.1,
+  "brightness": 95.2,
+  "contrast": 39.6,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t55.0.jpg",
+  "face_score": 0.227,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 852.9,
+  "brightness": 98.5,
+  "contrast": 40.6,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t55.5.jpg",
+  "face_score": 0.242,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 945.8,
+  "brightness": 99.1,
+  "contrast": 41.7,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t59.5.jpg",
+  "face_score": 0.23,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 739.2,
+  "brightness": 95.8,
+  "contrast": 40.3,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t60.0.jpg",
+  "face_score": 0.235,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 741.3,
+  "brightness": 96.6,
+  "contrast": 40.9,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ },
+ {
+  "src": "N1_crop:bowl_t60.5.jpg",
+  "face_score": 0.191,
+  "bw": 97.0,
+  "bh": 63.0,
+  "aspect": 1.54,
+  "sharpness": 895.4,
+  "brightness": 96.0,
+  "contrast": 39.5,
+  "conf": null,
+  "det_conf": null,
+  "cls_conf": null,
+  "t": 0.0,
+  "box": [
+   0.0,
+   0.0,
+   97.0,
+   63.0
+  ]
+ }
+]
