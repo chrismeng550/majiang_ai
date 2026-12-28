@@ -770,10 +770,10 @@ with tab_realtime:
                 video_key = f"{video_names.index(selected_rt_name)}"
                 recipe_preset = st.selectbox(
                     "识别配置预设",
-                    ["cpu_river_fast", "cpu_river_fast_rel", "prod_default"],
+                    ["cpu_river_fast_rel", "cpu_river_fast", "prod_default"],
                     format_func=lambda k: {
                         "cpu_river_fast": "CPU 加速牌河预设（wide_once单次宽桌检测提速 + 关旧硬冻稳定器 + 放宽手牌空复核 + 去fast误触发）",
-                        "cpu_river_fast_rel": "CPU加速+位移解绑（新验证：在加速预设上退役漂离锚点60px超3帧的旧绑定，实测配对Top1 +15~17pp；近中景60-100s推荐）",
+                        "cpu_river_fast_rel": "CPU加速+位移解绑（推荐：在加速预设上退役漂离锚点60px超3帧的旧绑定，实测配对Top1 +15~17pp；近中景60-100s验证）",
                         "prod_default": "生产原默认开关（对照用：旧硬冻稳定器开、原整帧+ROI与手牌节奏；CPU机滞后与fast比例偏高）",
                     }[k],
                     key=f"rt_recipe_preset_{video_key}",

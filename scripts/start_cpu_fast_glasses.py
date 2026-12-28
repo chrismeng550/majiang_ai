@@ -47,7 +47,7 @@ def main() -> None:
     ap.add_argument("--video", default="麻将素材1.mp4")
     ap.add_argument("--start", type=float, default=60.0)
     ap.add_argument("--end", type=float, default=140.0)
-    ap.add_argument("--preset", choices=["cpu_river_fast", "cpu_river_fast_rel", "prod_default"], default="cpu_river_fast")
+    ap.add_argument("--preset", choices=["cpu_river_fast", "cpu_river_fast_rel", "prod_default"], default="cpu_river_fast_rel")
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--port", type=int, default=0, help="0=自动分配空闲端口（默认，避免与旧服务冲突）")
     args = ap.parse_args()

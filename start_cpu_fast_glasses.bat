@@ -11,7 +11,7 @@ if not exist "%VENV_PY%" (
 )
 
 set "PRESET=%~1"
-if "%PRESET%"=="" set "PRESET=cpu_river_fast"
+if "%PRESET%"=="" set "PRESET=cpu_river_fast_rel"
 set "START_T=%~2"
 if "%START_T%"=="" set "START_T=60"
 set "END_T=%~3"

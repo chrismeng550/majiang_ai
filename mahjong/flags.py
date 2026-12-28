@@ -124,6 +124,8 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_HAND_DISCARD_LABEL_HINT": "0",  # 2026-12-27 默认禁用手牌减少猜牌名直接写到桌面轨迹（防未翻亮先锁名）
     "MAHJONG_LOG_LEVEL": "WARNING",
     "MAHJONG_MELD_ROI": "1",
+    "MAHJONG_MELD_GUARD": "1",            # 2026-12-28 副露守卫：按 碰/吃/杠 牌型+副露排几何把副露牌从牌河剔除（0 回退）
+    "MAHJONG_HAND_EDGE_SLIVER_GUARD": "1",  # 2026-12-28 手牌顶边细横条误检过滤（0 回退）
     "MAHJONG_ORIGIN_CALIB": "",
     "MAHJONG_ORIGIN_V2": "",
     "MAHJONG_ORIGIN_WEAK_MODE": "",

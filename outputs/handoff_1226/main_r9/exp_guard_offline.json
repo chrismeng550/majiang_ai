@@ -1,0 +1,432 @@
+{
+ "dense_40_100|baseline|40-100": {
+  "P": 0.5267,
+  "R": 0.4526,
+  "Top1": 0.6016,
+  "snaps": 39,
+  "churn_removed": 72,
+  "churn_renamed": 24,
+  "churn_inv": 52,
+  "lblChg": 1,
+  "newTot": 79,
+  "reentry": 50
+ },
+ "dense_40_100|baseline|64-99": {
+  "P": 0.5267,
+  "R": 0.4526,
+  "Top1": 0.6016,
+  "snaps": 39,
+  "churn_removed": 72,
+  "churn_renamed": 24,
+  "churn_inv": 52,
+  "lblChg": 1,
+  "newTot": 79,
+  "reentry": 50
+ },
+ "dense_40_100|guard|40-100": {
+  "P": 0.5267,
+  "R": 0.4526,
+  "Top1": 0.6016,
+  "snaps": 39,
+  "churn_removed": 72,
+  "churn_renamed": 24,
+  "churn_inv": 52,
+  "lblChg": 1,
+  "newTot": 79,
+  "reentry": 50
+ },
+ "dense_40_100|guard|64-99": {
+  "P": 0.5267,
+  "R": 0.4526,
+  "Top1": 0.6016,
+  "snaps": 39,
+  "churn_removed": 72,
+  "churn_renamed": 24,
+  "churn_inv": 52,
+  "lblChg": 1,
+  "newTot": 79,
+  "reentry": 50
+ },
+ "dense_40_100|sliver|40-100": {
+  "P": 0.5267,
+  "R": 0.4526,
+  "Top1": 0.6016,
+  "snaps": 39,
+  "churn_removed": 72,
+  "churn_renamed": 24,
+  "churn_inv": 52,
+  "lblChg": 1,
+  "newTot": 79,
+  "reentry": 50
+ },
+ "dense_40_100|sliver|64-99": {
+  "P": 0.5267,
+  "R": 0.4526,
+  "Top1": 0.6016,
+  "snaps": 39,
+  "churn_removed": 72,
+  "churn_renamed": 24,
+  "churn_inv": 52,
+  "lblChg": 1,
+  "newTot": 79,
+  "reentry": 50
+ },
+ "dense_40_100|guard+sliver|40-100": {
+  "P": 0.5267,
+  "R": 0.4526,
+  "Top1": 0.6016,
+  "snaps": 39,
+  "churn_removed": 72,
+  "churn_renamed": 24,
+  "churn_inv": 52,
+  "lblChg": 1,
+  "newTot": 79,
+  "reentry": 50
+ },
+ "dense_40_100|guard+sliver|64-99": {
+  "P": 0.5267,
+  "R": 0.4526,
+  "Top1": 0.6016,
+  "snaps": 39,
+  "churn_removed": 72,
+  "churn_renamed": 24,
+  "churn_inv": 52,
+  "lblChg": 1,
+  "newTot": 79,
+  "reentry": 50
+ },
+ "dense_40_100|guard+sliver+age0.6|40-100": {
+  "P": 0.52,
+  "R": 0.4373,
+  "Top1": 0.5934,
+  "snaps": 39,
+  "churn_removed": 71,
+  "churn_renamed": 21,
+  "churn_inv": 43,
+  "lblChg": 0,
+  "newTot": 76,
+  "reentry": 47
+ },
+ "dense_40_100|guard+sliver+age0.6|64-99": {
+  "P": 0.52,
+  "R": 0.4373,
+  "Top1": 0.5934,
+  "snaps": 39,
+  "churn_removed": 71,
+  "churn_renamed": 21,
+  "churn_inv": 43,
+  "lblChg": 0,
+  "newTot": 76,
+  "reentry": 47
+ },
+ "sparse_40_100|baseline|40-100": {
+  "P": 0.4649,
+  "R": 0.3242,
+  "Top1": 0.6023,
+  "snaps": 39,
+  "churn_removed": 41,
+  "churn_renamed": 10,
+  "churn_inv": 10,
+  "lblChg": 3,
+  "newTot": 44,
+  "reentry": 20
+ },
+ "sparse_40_100|guard|40-100": {
+  "P": 0.4649,
+  "R": 0.3242,
+  "Top1": 0.6023,
+  "snaps": 39,
+  "churn_removed": 41,
+  "churn_renamed": 10,
+  "churn_inv": 10,
+  "lblChg": 3,
+  "newTot": 44,
+  "reentry": 20
+ },
+ "sparse_40_100|sliver|40-100": {
+  "P": 0.4649,
+  "R": 0.3242,
+  "Top1": 0.6023,
+  "snaps": 39,
+  "churn_removed": 41,
+  "churn_renamed": 10,
+  "churn_inv": 10,
+  "lblChg": 3,
+  "newTot": 44,
+  "reentry": 20
+ },
+ "sparse_40_100|guard+sliver|40-100": {
+  "P": 0.4649,
+  "R": 0.3242,
+  "Top1": 0.6023,
+  "snaps": 39,
+  "churn_removed": 41,
+  "churn_renamed": 10,
+  "churn_inv": 10,
+  "lblChg": 3,
+  "newTot": 44,
+  "reentry": 20
+ },
+ "sparse_40_100|guard+sliver+age0.6|40-100": {
+  "P": 0.4649,
+  "R": 0.3242,
+  "Top1": 0.6023,
+  "snaps": 39,
+  "churn_removed": 41,
+  "churn_renamed": 10,
+  "churn_inv": 10,
+  "lblChg": 3,
+  "newTot": 44,
+  "reentry": 20
+ },
+ "mid_100_145|baseline|119.5-120.5": {
+  "P": 0.6364,
+  "R": 0.4667,
+  "Top1": 0.7,
+  "snaps": 1,
+  "churn_removed": 123,
+  "churn_renamed": 38,
+  "churn_inv": 203,
+  "lblChg": 1,
+  "newTot": 142,
+  "reentry": 100
+ },
+ "mid_100_145|baseline|100-145": {
+  "P": 0.6364,
+  "R": 0.4667,
+  "Top1": 0.7,
+  "snaps": 1,
+  "churn_removed": 123,
+  "churn_renamed": 38,
+  "churn_inv": 203,
+  "lblChg": 1,
+  "newTot": 142,
+  "reentry": 100
+ },
+ "mid_pred_120_baseline": [
+  [
+   "红中",
+   [
+    802,
+    336,
+    959,
+    412
+   ]
+  ],
+  [
+   "发财",
+   [
+    941,
+    288,
+    1052,
+    330
+   ]
+  ],
+  [
+   "西风",
+   [
+    1021,
+    314,
+    1124,
+    354
+   ]
+  ],
+  [
+   "9万",
+   [
+    868,
+    330,
+    955,
+    371
+   ]
+  ],
+  [
+   "8条",
+   [
+    903,
+    309,
+    1018,
+    354
+   ]
+  ],
+  [
+   "1条",
+   [
+    981,
+    349,
+    1089,
+    392
+   ]
+  ],
+  [
+   "2条",
+   [
+    1075,
+    344,
+    1188,
+    383
+   ]
+  ],
+  [
+   "9筒",
+   [
+    750,
+    326,
+    863,
+    382
+   ]
+  ],
+  [
+   "2条",
+   [
+    837,
+    322,
+    916,
+    350
+   ]
+  ],
+  [
+   "东风",
+   [
+    702,
+    293,
+    796,
+    362
+   ]
+  ],
+  [
+   "7筒",
+   [
+    1105,
+    418,
+    1224,
+    523
+   ]
+  ]
+ ],
+ "mid_100_145|guard+sliver|119.5-120.5": {
+  "P": 0.6364,
+  "R": 0.4667,
+  "Top1": 0.7,
+  "snaps": 1,
+  "churn_removed": 124,
+  "churn_renamed": 38,
+  "churn_inv": 203,
+  "lblChg": 1,
+  "newTot": 142,
+  "reentry": 99
+ },
+ "mid_100_145|guard+sliver|100-145": {
+  "P": 0.6364,
+  "R": 0.4667,
+  "Top1": 0.7,
+  "snaps": 1,
+  "churn_removed": 124,
+  "churn_renamed": 38,
+  "churn_inv": 203,
+  "lblChg": 1,
+  "newTot": 142,
+  "reentry": 99
+ },
+ "mid_pred_120_guard": [
+  [
+   "红中",
+   [
+    802,
+    336,
+    959,
+    412
+   ]
+  ],
+  [
+   "发财",
+   [
+    941,
+    288,
+    1052,
+    330
+   ]
+  ],
+  [
+   "西风",
+   [
+    1021,
+    314,
+    1124,
+    354
+   ]
+  ],
+  [
+   "9万",
+   [
+    868,
+    330,
+    955,
+    371
+   ]
+  ],
+  [
+   "8条",
+   [
+    903,
+    309,
+    1018,
+    354
+   ]
+  ],
+  [
+   "1条",
+   [
+    981,
+    349,
+    1089,
+    392
+   ]
+  ],
+  [
+   "2条",
+   [
+    1075,
+    344,
+    1188,
+    383
+   ]
+  ],
+  [
+   "9筒",
+   [
+    750,
+    326,
+    863,
+    382
+   ]
+  ],
+  [
+   "2条",
+   [
+    837,
+    322,
+    916,
+    350
+   ]
+  ],
+  [
+   "东风",
+   [
+    702,
+    293,
+    796,
+    362
+   ]
+  ],
+  [
+   "7筒",
+   [
+    1105,
+    418,
+    1224,
+    523
+   ]
+  ]
+ ]
+}

@@ -415,6 +415,29 @@ def _apply_river_tail_view(
         if _bvg is not None:
             out = _bvg.filter_rows(out, bowl_box)
             _excl = _bvg.exclude_circle(bowl_box)
+    # 副露守卫 + 手牌顶边细条过滤（2026-12-28，MAHJONG_MELD_GUARD=0 可回退）：
+    # 固定副露带多边形只覆盖早期机位；镜头移动后副露排落在多边形外会被当成“打出的牌”进未归属
+    # （1x 实测 156–166s 的 1万、196–206s 的 7筒/1筒/1万/5万）。这里按用户规则（3 张一样=碰、
+    # 3 张同花色连续=吃（任意顺序）、4 张一样=杠）在副露候选区域里识别副露排并把整排从牌河剔除；
+    # 同时剔除屏幕下部“立着手牌顶边”被误检成的细横条（1x 实测 133s 的 9万/9条）。
+    if _ov_flag_tail(record, "MAHJONG_MELD_GUARD", "1"):
+        with contextlib.suppress(Exception):
+            from .meld_guard import MeldGuardState, apply_meld_guard, filter_hand_edge_slivers
+            _fw, _fh = _video_size_cached(record.video_path)
+            _fw = int(_fw or 1920)
+            _fh = int(_fh or 1080)
+            if _ov_flag_tail(record, "MAHJONG_HAND_EDGE_SLIVER_GUARD", "1"):
+                out = filter_hand_edge_slivers(out, _fw, _fh)
+            _mg = getattr(record, "_meld_guard_state", None)
+            if _mg is None:
+                _mg = MeldGuardState(min_hits=2)
+                record._meld_guard_state = _mg
+            out, _new_melds = apply_meld_guard(
+                out, all_tr, t=float(t), frame_w=_fw, frame_h=_fh,
+                memory=getattr(record, "table_memory", None), state=_mg,
+            )
+            if _new_melds:
+                record._meld_guard_added = int(getattr(record, "_meld_guard_added", 0) or 0) + len(_new_melds)
     if _ov_flag_tail(record, "MAHJONG_RIVER_STABILIZER", "1") and not _env_flag("MAHJONG_DEAD_SLOT_LEDGER", "0"):
         _rstable = getattr(record, "_river_stabilizer", None)
         if _rstable is None:
