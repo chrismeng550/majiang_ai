@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """RULE_arch 等价拆分守卫：符号全覆盖、门面无实现、无反向依赖、CLI 与行为等价。
 
-拆前源码仅通过 ``git show HEAD:mahjong/rule_db.py`` 读到系统临时目录，
+拆前源码仅通过 ``git show 01beb4a:mahjong/rule_db.py`` 读到系统临时目录（钉死拆前提交），
 所有等价性对照均使用系统临时 sqlite 文件，不触碰仓库真实 DB。
 """
 import ast
@@ -28,7 +28,7 @@ SUBMODULES = {
 @pytest.fixture(scope="module")
 def bak_source():
     return subprocess.check_output(
-        ["git", "show", "HEAD:mahjong/rule_db.py"], cwd=str(ROOT)
+        ["git", "show", "01beb4a912049ce15b4aada227742c7432bff83f:mahjong/rule_db.py"], cwd=str(ROOT)
     ).decode("utf-8")
 
 

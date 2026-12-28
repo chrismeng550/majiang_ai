@@ -770,10 +770,11 @@ with tab_realtime:
                 video_key = f"{video_names.index(selected_rt_name)}"
                 recipe_preset = st.selectbox(
                     "识别配置预设",
-                    ["cpu_river_fast", "prod_default"],
+                    ["cpu_river_fast", "cpu_river_fast_rel", "prod_default"],
                     format_func=lambda k: {
-                        "cpu_river_fast": "CPU 加速牌河预设（推荐本机无 GPU：wide_once单次宽桌检测提速 + 关旧硬冻稳定器 + 放宽手牌空复核 + 去fast误触发 + 清假自动纠正提示）",
-                        "prod_default": "生产原默认开关（对照用：旧硬冻稳定器开、原整帧+ROI与手牌节奏；远景段建议用此对照）",
+                        "cpu_river_fast": "CPU 加速牌河预设（wide_once单次宽桌检测提速 + 关旧硬冻稳定器 + 放宽手牌空复核 + 去fast误触发）",
+                        "cpu_river_fast_rel": "CPU加速+位移解绑（新验证：在加速预设上退役漂离锚点60px超3帧的旧绑定，实测配对Top1 +15~17pp；近中景60-100s推荐）",
+                        "prod_default": "生产原默认开关（对照用：旧硬冻稳定器开、原整帧+ROI与手牌节奏；CPU机滞后与fast比例偏高）",
                     }[k],
                     key=f"rt_recipe_preset_{video_key}",
                     help="预设按会话隔离生效（会话级 flag_overrides），不修改全局环境变量；注意：切换下拉框后需重新点击“开始实时模拟”才会作用于新会话。",
@@ -844,9 +845,14 @@ with tab_realtime:
                                 if recipe_preset == "cpu_river_fast":
                                     from mahjong.river_live_preset import cpu_river_preset_env as _cp_env
                                     _preset_ov = _cp_env()
+                                    _preset_ov["MAHJONG_RELEASE_DRIFTED_LOCK"] = "0"
+                                elif recipe_preset == "cpu_river_fast_rel":
+                                    from mahjong.locked_label_audit import cpu_river_fast_rel_preset_env as _cp_rel_env
+                                    _preset_ov = _cp_rel_env()
                                 else:
                                     _preset_ov = {
                                         "MAHJONG_RIVER_STABILIZER": "1",
+                                        "MAHJONG_RELEASE_DRIFTED_LOCK": "0",
                                         "MAHJONG_RIVER_DISPLAY_HOLD": "0",
                                         "MAHJONG_CPU_SPEEDUP": "0",
                                         "MAHJONG_CLEAN_COPIES_FIXES": "0",

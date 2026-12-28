@@ -21,6 +21,11 @@ from mahjong.live_server import LiveServer  # noqa: E402
 from mahjong.river_live_preset import cpu_river_preset_env  # noqa: E402
 
 
+def cpu_river_fast_rel_ov() -> dict[str, str]:
+    from mahjong.locked_label_audit import cpu_river_fast_rel_preset_env
+    return cpu_river_fast_rel_preset_env()
+
+
 def prod_default_ov() -> dict[str, str]:
     return {
         "MAHJONG_RIVER_STABILIZER": "1",
@@ -42,12 +47,19 @@ def main() -> None:
     ap.add_argument("--video", default="麻将素材1.mp4")
     ap.add_argument("--start", type=float, default=60.0)
     ap.add_argument("--end", type=float, default=140.0)
-    ap.add_argument("--preset", choices=["cpu_river_fast", "prod_default"], default="cpu_river_fast")
+    ap.add_argument("--preset", choices=["cpu_river_fast", "cpu_river_fast_rel", "prod_default"], default="cpu_river_fast")
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--port", type=int, default=0, help="0=自动分配空闲端口（默认，避免与旧服务冲突）")
     args = ap.parse_args()
 
-    preset_ov = cpu_river_preset_env() if args.preset == "cpu_river_fast" else prod_default_ov()
+    if args.preset == "cpu_river_fast_rel":
+        preset_ov = cpu_river_fast_rel_ov()
+    elif args.preset == "cpu_river_fast":
+        preset_ov = cpu_river_preset_env()
+        preset_ov["MAHJONG_RELEASE_DRIFTED_LOCK"] = "0"
+    else:
+        preset_ov = prod_default_ov()
+        preset_ov["MAHJONG_RELEASE_DRIFTED_LOCK"] = "0"
     # 硬保持默认关候选不偷开
     preset_ov["MAHJONG_RIVER_DISPLAY_HOLD"] = "0"
     preset_ov["MAHJONG_SURGICAL_REFRESH"] = "0"

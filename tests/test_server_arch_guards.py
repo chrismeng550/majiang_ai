@@ -80,10 +80,22 @@ def test_guarded_core_bodies_untouched():
     from mahjong import live_server as LS
     before = _symbols(_pre_split_tree())[0]
     after = _symbols(ast.parse(Path(LS.__file__).read_text(encoding="utf-8")))[0]
-    for name in ("_auto_worker", "_make_handler", "LiveServer", "ApiError",
+    for name in ("_make_handler", "LiveServer", "ApiError",
                  "_ensure_vision_warmup", "_vision_warmup_lock", "_vision_warmup_started"):
         assert name in before and name in after
         assert _norm(before[name]) == _norm(after[name]), f"guarded core changed: {name}"
+
+    # _auto_worker 允许显式新增的默认关 MAHJONG_RELEASE_DRIFTED_LOCK 块；剔除该块后其余全部语句必须与拆前逐字一致
+    def strip_release_hook(fn_node):
+        c = ast.parse(ast.unparse(fn_node)).body[0]
+        c.body = [
+            s for s in c.body
+            if not (isinstance(s, ast.If) and "MAHJONG_RELEASE_DRIFTED_LOCK" in ast.unparse(s))
+        ]
+        return c
+
+    assert _norm(strip_release_hook(before["_auto_worker"])) == _norm(strip_release_hook(after["_auto_worker"])), \
+        "_auto_worker changed beyond default-off release hook"
 
 
 def test_facade_reexports_every_presplit_symbol_with_identity():

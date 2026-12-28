@@ -1,0 +1,72 @@
+[
+  {
+    "px": 40,
+    "st": 2,
+    "n_seqs": 20,
+    "n_all3_pos": 20,
+    "mean_dP": 14.92,
+    "mean_dR": 10.19,
+    "mean_dTop1": 15.72,
+    "neg_cases": []
+  },
+  {
+    "px": 45,
+    "st": 2,
+    "n_seqs": 20,
+    "n_all3_pos": 20,
+    "mean_dP": 13.96,
+    "mean_dR": 9.1,
+    "mean_dTop1": 14.58,
+    "neg_cases": []
+  },
+  {
+    "px": 50,
+    "st": 2,
+    "n_seqs": 20,
+    "n_all3_pos": 20,
+    "mean_dP": 13.78,
+    "mean_dR": 9.51,
+    "mean_dTop1": 14.38,
+    "neg_cases": []
+  },
+  {
+    "px": 50,
+    "st": 3,
+    "n_seqs": 20,
+    "n_all3_pos": 18,
+    "mean_dP": 10.4,
+    "mean_dR": 7.49,
+    "mean_dTop1": 10.63,
+    "neg_cases": [
+      [
+        "dense0.3",
+        2.26,
+        10.61,
+        -0.02
+      ],
+      [
+        "s1.5_ph0",
+        3.67,
+        -1.83,
+        3.8
+      ]
+    ]
+  },
+  {
+    "px": 45,
+    "st": 3,
+    "n_seqs": 20,
+    "n_all3_pos": 19,
+    "mean_dP": 11.4,
+    "mean_dR": 7.87,
+    "mean_dTop1": 11.97,
+    "neg_cases": [
+      [
+        "s1.5_ph0",
+        4.41,
+        -1.83,
+        4.83
+      ]
+    ]
+  }
+]

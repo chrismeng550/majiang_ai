@@ -1,0 +1,931 @@
+{
+  "tag": "coord_rel_stack_1228",
+  "seq": [
+    "cpu_river_fast_rel",
+    "wide_auto_rel",
+    "cpu_river_fast",
+    "cpu_river_fast",
+    "wide_auto_rel",
+    "cpu_river_fast_rel"
+  ],
+  "seg": [
+    60.0,
+    100.0
+  ],
+  "extra_env": {},
+  "agg_unpaired_mean_per_mode": {
+    "cpu_river_fast_rel": {
+      "P": 0.6578,
+      "R": 0.6224,
+      "Top1": 0.807,
+      "pos_R": 0.7691,
+      "pred_rows": 294.5,
+      "correct": 195.0,
+      "snaps": 37.5,
+      "n_raw_frames": 74.0,
+      "lag_mean": 0.8885,
+      "fast_frac": 0.0077,
+      "removed_events": 53.5,
+      "order_inversions": 27.5,
+      "banner_new": 37.5
+    },
+    "wide_auto_rel": {
+      "P": 0.626,
+      "R": 0.558,
+      "Top1": 0.7694,
+      "pos_R": 0.7224,
+      "pred_rows": 286.5,
+      "correct": 180.0,
+      "snaps": 38.0,
+      "n_raw_frames": 73.0,
+      "lag_mean": 0.874,
+      "fast_frac": 0.0,
+      "removed_events": 44.5,
+      "order_inversions": 25.5,
+      "banner_new": 32.0
+    },
+    "cpu_river_fast": {
+      "P": 0.5262,
+      "R": 0.503,
+      "Top1": 0.65,
+      "pos_R": 0.7768,
+      "pred_rows": 314.0,
+      "correct": 164.5,
+      "snaps": 39.0,
+      "n_raw_frames": 84.5,
+      "lag_mean": 0.7105,
+      "fast_frac": 0.0,
+      "removed_events": 53.0,
+      "order_inversions": 15.5,
+      "banner_new": 27.0
+    }
+  },
+  "pairwise_paired_delta_mean_over_pass_pairs": {
+    "wide_auto_rel - cpu_river_fast_rel": {
+      "n_pairs": 4,
+      "common_snaps_mean": 36.5,
+      "dedup_dP_pp": -2.788,
+      "dedup_dR_pp": -6.855,
+      "dedup_dTop1_pp": -3.595,
+      "raw_dP_pp": -2.95,
+      "raw_dR_pp": -6.667,
+      "raw_dTop1_pp": -3.62
+    },
+    "cpu_river_fast - cpu_river_fast_rel": {
+      "n_pairs": 4,
+      "common_snaps_mean": 37.5,
+      "dedup_dP_pp": -13.197,
+      "dedup_dR_pp": -12.92,
+      "dedup_dTop1_pp": -15.935,
+      "raw_dP_pp": -13.357,
+      "raw_dR_pp": -12.43,
+      "raw_dTop1_pp": -15.96
+    },
+    "cpu_river_fast - wide_auto_rel": {
+      "n_pairs": 4,
+      "common_snaps_mean": 38.0,
+      "dedup_dP_pp": -10.375,
+      "dedup_dR_pp": -6.35,
+      "dedup_dTop1_pp": -12.365,
+      "raw_dP_pp": -10.375,
+      "raw_dR_pp": -6.037,
+      "raw_dTop1_pp": -12.365
+    }
+  },
+  "pass_summaries": {
+    "cpu_river_fast_rel": [
+      {
+        "mode": "cpu_river_fast_rel",
+        "seg": [
+          60.0,
+          100.0
+        ],
+        "flag_overrides": {
+          "MAHJONG_RIVER_STABILIZER": "0",
+          "MAHJONG_RIVER_DISPLAY_HOLD": "0",
+          "MAHJONG_CPU_SPEEDUP": "1",
+          "MAHJONG_HAND_RECHECK_GAP": "4.0",
+          "MAHJONG_HAND_V2_GAP_S": "4.0",
+          "MAHJONG_ROI_GAP": "1.0",
+          "MAHJONG_NORMAL_TABLE_MODE": "wide_once",
+          "MAHJONG_FAST_BUCKET_FIX": "1",
+          "MAHJONG_CLEAN_COPIES_FIXES": "1",
+          "MAHJONG_SURGICAL_REFRESH": "0",
+          "MAHJONG_LOCK_RECHECK": "0",
+          "MAHJONG_STRICT_LOCK_V2": "0",
+          "MAHJONG_RELEASE_DRIFTED_LOCK": "1",
+          "MAHJONG_RELEASE_DRIFT_PX": "60.0",
+          "MAHJONG_RELEASE_DRIFT_STREAK": "3"
+        },
+        "device": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "onnxruntime_providers": [
+            "AzureExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "auto_status_end": "running",
+        "auto_error_end": "",
+        "wall_s": 40.02,
+        "n_raw_frames": 65,
+        "res_t_range": [
+          60.0,
+          98.7
+        ],
+        "lag_mean": 1.093,
+        "fast_frac": 0.0154,
+        "fast_count": 1,
+        "input_t_missing": 0,
+        "P": 0.5927,
+        "R": 0.5507,
+        "Top1": 0.7443,
+        "pos_R": 0.7399,
+        "pred_rows": 275,
+        "gt_rows": 296,
+        "correct": 163,
+        "snaps": 36,
+        "churn": {
+          "transitions": 64,
+          "removed_events": 58,
+          "renamed_at_pos_events": 9,
+          "order_inversions": 27,
+          "order_inv_transitions": 7,
+          "removed_per_100_transitions": 90.6
+        },
+        "removed_events": 58,
+        "order_inversions": 27,
+        "banner_new": 38,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "river_label_flip_tids": 1,
+        "policy_stats": null,
+        "policy_reason_counts_tail200": {},
+        "policy_events_tail": null
+      },
+      {
+        "mode": "cpu_river_fast_rel",
+        "seg": [
+          60.0,
+          100.0
+        ],
+        "flag_overrides": {
+          "MAHJONG_RIVER_STABILIZER": "0",
+          "MAHJONG_RIVER_DISPLAY_HOLD": "0",
+          "MAHJONG_CPU_SPEEDUP": "1",
+          "MAHJONG_HAND_RECHECK_GAP": "4.0",
+          "MAHJONG_HAND_V2_GAP_S": "4.0",
+          "MAHJONG_ROI_GAP": "1.0",
+          "MAHJONG_NORMAL_TABLE_MODE": "wide_once",
+          "MAHJONG_FAST_BUCKET_FIX": "1",
+          "MAHJONG_CLEAN_COPIES_FIXES": "1",
+          "MAHJONG_SURGICAL_REFRESH": "0",
+          "MAHJONG_LOCK_RECHECK": "0",
+          "MAHJONG_STRICT_LOCK_V2": "0",
+          "MAHJONG_RELEASE_DRIFTED_LOCK": "1",
+          "MAHJONG_RELEASE_DRIFT_PX": "60.0",
+          "MAHJONG_RELEASE_DRIFT_STREAK": "3"
+        },
+        "device": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "onnxruntime_providers": [
+            "AzureExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "auto_status_end": "running",
+        "auto_error_end": "",
+        "wall_s": 40.02,
+        "n_raw_frames": 83,
+        "res_t_range": [
+          60.0,
+          99.45
+        ],
+        "lag_mean": 0.684,
+        "fast_frac": 0.0,
+        "fast_count": 0,
+        "input_t_missing": 0,
+        "P": 0.7229,
+        "R": 0.6942,
+        "Top1": 0.8697,
+        "pos_R": 0.7982,
+        "pred_rows": 314,
+        "gt_rows": 327,
+        "correct": 227,
+        "snaps": 39,
+        "churn": {
+          "transitions": 82,
+          "removed_events": 49,
+          "renamed_at_pos_events": 5,
+          "order_inversions": 28,
+          "order_inv_transitions": 5,
+          "removed_per_100_transitions": 59.8
+        },
+        "removed_events": 49,
+        "order_inversions": 28,
+        "banner_new": 37,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "river_label_flip_tids": 0,
+        "policy_stats": null,
+        "policy_reason_counts_tail200": {},
+        "policy_events_tail": null
+      }
+    ],
+    "wide_auto_rel": [
+      {
+        "mode": "wide_auto_rel",
+        "seg": [
+          60.0,
+          100.0
+        ],
+        "flag_overrides": {
+          "MAHJONG_RIVER_STABILIZER": "0",
+          "MAHJONG_RIVER_DISPLAY_HOLD": "0",
+          "MAHJONG_CPU_SPEEDUP": "1",
+          "MAHJONG_HAND_RECHECK_GAP": "4.0",
+          "MAHJONG_HAND_V2_GAP_S": "4.0",
+          "MAHJONG_ROI_GAP": "1.0",
+          "MAHJONG_NORMAL_TABLE_MODE": "default",
+          "MAHJONG_FAST_BUCKET_FIX": "1",
+          "MAHJONG_CLEAN_COPIES_FIXES": "1",
+          "MAHJONG_SURGICAL_REFRESH": "0",
+          "MAHJONG_LOCK_RECHECK": "0",
+          "MAHJONG_STRICT_LOCK_V2": "0",
+          "MAHJONG_RELEASE_DRIFTED_LOCK": "1",
+          "MAHJONG_RELEASE_DRIFT_PX": "60.0",
+          "MAHJONG_RELEASE_DRIFT_STREAK": "3"
+        },
+        "device": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "onnxruntime_providers": [
+            "AzureExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "auto_status_end": "running",
+        "auto_error_end": "",
+        "wall_s": 40.01,
+        "n_raw_frames": 73,
+        "res_t_range": [
+          60.0,
+          98.25
+        ],
+        "lag_mean": 0.909,
+        "fast_frac": 0.0,
+        "fast_count": 0,
+        "input_t_missing": 0,
+        "P": 0.6812,
+        "R": 0.6285,
+        "Top1": 0.8219,
+        "pos_R": 0.7647,
+        "pred_rows": 298,
+        "gt_rows": 323,
+        "correct": 203,
+        "snaps": 38,
+        "churn": {
+          "transitions": 72,
+          "removed_events": 42,
+          "renamed_at_pos_events": 7,
+          "order_inversions": 23,
+          "order_inv_transitions": 8,
+          "removed_per_100_transitions": 58.3
+        },
+        "removed_events": 42,
+        "order_inversions": 23,
+        "banner_new": 33,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "river_label_flip_tids": 1,
+        "policy_stats": {
+          "n_decided": 83,
+          "n_wide": 67,
+          "n_default": 16,
+          "wide_frac": 0.8072289156626506
+        },
+        "policy_reason_counts_tail200": {
+          "cold_start": 1,
+          "warmup": 1,
+          "default_ok": 67,
+          "default_refresh_due": 10,
+          "low_rows": 1,
+          "force_window": 3
+        },
+        "policy_events_tail": [
+          {
+            "t": 80.937,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 81.328,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 81.718,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 82.109,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 82.515,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 82.906,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 83.297,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 83.687,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 84.078,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 84.468,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 84.859,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 85.25,
+            "reason": "low_rows(3<0.55x12)",
+            "mode": "default"
+          },
+          {
+            "t": 86.047,
+            "reason": "force_window",
+            "mode": "default"
+          },
+          {
+            "t": 86.437,
+            "reason": "force_window",
+            "mode": "default"
+          },
+          {
+            "t": 87.234,
+            "reason": "force_window",
+            "mode": "default"
+          },
+          {
+            "t": 87.625,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 87.625,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 88.015,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 88.406,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 89.187,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 89.578,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 89.968,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 90.359,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 90.765,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 91.156,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 91.562,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 91.953,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 92.359,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 92.75,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 93.14,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 93.937,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 94.328,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 94.718,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 95.109,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 95.515,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 95.906,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 96.687,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 97.078,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 98.656,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 99.437,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          }
+        ]
+      },
+      {
+        "mode": "wide_auto_rel",
+        "seg": [
+          60.0,
+          100.0
+        ],
+        "flag_overrides": {
+          "MAHJONG_RIVER_STABILIZER": "0",
+          "MAHJONG_RIVER_DISPLAY_HOLD": "0",
+          "MAHJONG_CPU_SPEEDUP": "1",
+          "MAHJONG_HAND_RECHECK_GAP": "4.0",
+          "MAHJONG_HAND_V2_GAP_S": "4.0",
+          "MAHJONG_ROI_GAP": "1.0",
+          "MAHJONG_NORMAL_TABLE_MODE": "default",
+          "MAHJONG_FAST_BUCKET_FIX": "1",
+          "MAHJONG_CLEAN_COPIES_FIXES": "1",
+          "MAHJONG_SURGICAL_REFRESH": "0",
+          "MAHJONG_LOCK_RECHECK": "0",
+          "MAHJONG_STRICT_LOCK_V2": "0",
+          "MAHJONG_RELEASE_DRIFTED_LOCK": "1",
+          "MAHJONG_RELEASE_DRIFT_PX": "60.0",
+          "MAHJONG_RELEASE_DRIFT_STREAK": "3"
+        },
+        "device": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "onnxruntime_providers": [
+            "AzureExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "auto_status_end": "running",
+        "auto_error_end": "",
+        "wall_s": 40.02,
+        "n_raw_frames": 73,
+        "res_t_range": [
+          60.0,
+          98.77
+        ],
+        "lag_mean": 0.839,
+        "fast_frac": 0.0,
+        "fast_count": 0,
+        "input_t_missing": 0,
+        "P": 0.5709,
+        "R": 0.4876,
+        "Top1": 0.7169,
+        "pos_R": 0.6801,
+        "pred_rows": 275,
+        "gt_rows": 322,
+        "correct": 157,
+        "snaps": 38,
+        "churn": {
+          "transitions": 72,
+          "removed_events": 47,
+          "renamed_at_pos_events": 11,
+          "order_inversions": 28,
+          "order_inv_transitions": 8,
+          "removed_per_100_transitions": 65.3
+        },
+        "removed_events": 47,
+        "order_inversions": 28,
+        "banner_new": 31,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "river_label_flip_tids": 2,
+        "policy_stats": {
+          "n_decided": 81,
+          "n_wide": 61,
+          "n_default": 20,
+          "wide_frac": 0.7530864197530864
+        },
+        "policy_reason_counts_tail200": {
+          "cold_start": 1,
+          "warmup": 1,
+          "default_ok": 61,
+          "default_refresh_due": 9,
+          "motion": 1,
+          "force_window": 7,
+          "outside_frac": 1
+        },
+        "policy_events_tail": [
+          {
+            "t": 79.75,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 80.532,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 80.922,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 81.313,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 81.704,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 82.094,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 82.891,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 83.297,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 83.704,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 84.11,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 84.516,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 84.907,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 85.313,
+            "reason": "outside_frac(0.33)",
+            "mode": "default"
+          },
+          {
+            "t": 86.11,
+            "reason": "force_window",
+            "mode": "default"
+          },
+          {
+            "t": 86.907,
+            "reason": "force_window",
+            "mode": "default"
+          },
+          {
+            "t": 87.704,
+            "reason": "force_window",
+            "mode": "default"
+          },
+          {
+            "t": 88.094,
+            "reason": "force_window",
+            "mode": "default"
+          },
+          {
+            "t": 88.907,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 89.704,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 90.094,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 90.485,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 90.875,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 91.266,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 91.657,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 92.063,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 92.469,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 92.86,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 93.25,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 94.047,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 94.438,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 94.844,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 95.25,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 95.641,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 96.032,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 96.422,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 96.813,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 97.594,
+            "reason": "default_refresh_due",
+            "mode": "default"
+          },
+          {
+            "t": 98.375,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 99.157,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          },
+          {
+            "t": 99.547,
+            "reason": "default_ok",
+            "mode": "wide_once"
+          }
+        ]
+      }
+    ],
+    "cpu_river_fast": [
+      {
+        "mode": "cpu_river_fast",
+        "seg": [
+          60.0,
+          100.0
+        ],
+        "flag_overrides": {
+          "MAHJONG_RIVER_STABILIZER": "0",
+          "MAHJONG_RIVER_DISPLAY_HOLD": "0",
+          "MAHJONG_CPU_SPEEDUP": "1",
+          "MAHJONG_HAND_RECHECK_GAP": "4.0",
+          "MAHJONG_HAND_V2_GAP_S": "4.0",
+          "MAHJONG_ROI_GAP": "1.0",
+          "MAHJONG_NORMAL_TABLE_MODE": "wide_once",
+          "MAHJONG_FAST_BUCKET_FIX": "1",
+          "MAHJONG_CLEAN_COPIES_FIXES": "1",
+          "MAHJONG_SURGICAL_REFRESH": "0",
+          "MAHJONG_LOCK_RECHECK": "0"
+        },
+        "device": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "onnxruntime_providers": [
+            "AzureExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "auto_status_end": "running",
+        "auto_error_end": "",
+        "wall_s": 40.03,
+        "n_raw_frames": 83,
+        "res_t_range": [
+          60.0,
+          99.09
+        ],
+        "lag_mean": 0.75,
+        "fast_frac": 0.0,
+        "fast_count": 0,
+        "input_t_missing": 0,
+        "P": 0.4537,
+        "R": 0.4495,
+        "Top1": 0.5632,
+        "pos_R": 0.7982,
+        "pred_rows": 324,
+        "gt_rows": 327,
+        "correct": 147,
+        "snaps": 39,
+        "churn": {
+          "transitions": 82,
+          "removed_events": 58,
+          "renamed_at_pos_events": 7,
+          "order_inversions": 15,
+          "order_inv_transitions": 6,
+          "removed_per_100_transitions": 70.7
+        },
+        "removed_events": 58,
+        "order_inversions": 15,
+        "banner_new": 27,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "river_label_flip_tids": 1,
+        "policy_stats": null,
+        "policy_reason_counts_tail200": {},
+        "policy_events_tail": null
+      },
+      {
+        "mode": "cpu_river_fast",
+        "seg": [
+          60.0,
+          100.0
+        ],
+        "flag_overrides": {
+          "MAHJONG_RIVER_STABILIZER": "0",
+          "MAHJONG_RIVER_DISPLAY_HOLD": "0",
+          "MAHJONG_CPU_SPEEDUP": "1",
+          "MAHJONG_HAND_RECHECK_GAP": "4.0",
+          "MAHJONG_HAND_V2_GAP_S": "4.0",
+          "MAHJONG_ROI_GAP": "1.0",
+          "MAHJONG_NORMAL_TABLE_MODE": "wide_once",
+          "MAHJONG_FAST_BUCKET_FIX": "1",
+          "MAHJONG_CLEAN_COPIES_FIXES": "1",
+          "MAHJONG_SURGICAL_REFRESH": "0",
+          "MAHJONG_LOCK_RECHECK": "0"
+        },
+        "device": {
+          "CUDA_VISIBLE_DEVICES": null,
+          "onnxruntime_providers": [
+            "AzureExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "auto_status_end": "running",
+        "auto_error_end": "",
+        "wall_s": 40.03,
+        "n_raw_frames": 86,
+        "res_t_range": [
+          60.0,
+          99.0
+        ],
+        "lag_mean": 0.671,
+        "fast_frac": 0.0,
+        "fast_count": 0,
+        "input_t_missing": 0,
+        "P": 0.5987,
+        "R": 0.5566,
+        "Top1": 0.7368,
+        "pos_R": 0.7554,
+        "pred_rows": 304,
+        "gt_rows": 327,
+        "correct": 182,
+        "snaps": 39,
+        "churn": {
+          "transitions": 85,
+          "removed_events": 48,
+          "renamed_at_pos_events": 5,
+          "order_inversions": 16,
+          "order_inv_transitions": 6,
+          "removed_per_100_transitions": 56.5
+        },
+        "removed_events": 48,
+        "order_inversions": 16,
+        "banner_new": 27,
+        "order_violation_polls": 0,
+        "over4_polls": 0,
+        "river_label_flip_tids": 1,
+        "policy_stats": null,
+        "policy_reason_counts_tail200": {},
+        "policy_events_tail": null
+      }
+    ]
+  },
+  "out_dir": "D:\\ai\\majiang_ai\\outputs\\mainline_1228\\V1_ab_coord_rel_stack_1228"
+}

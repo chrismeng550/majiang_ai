@@ -524,6 +524,16 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         with contextlib.suppress(Exception):
             from .river_live_preset import install_clean_copies_fixes
             install_clean_copies_fixes(memory)
+    if _rl_env_flag(record, "MAHJONG_RELEASE_DRIFTED_LOCK", "0"):
+        with contextlib.suppress(Exception):
+            from .locked_label_audit import install_displaced_track_release
+            install_displaced_track_release(
+                memory, enabled=True,
+                config={
+                    "release_px": _rl_env_float(record, "MAHJONG_RELEASE_DRIFT_PX", 45.0),
+                    "streak_required": int(_rl_env_float(record, "MAHJONG_RELEASE_DRIFT_STREAK", 2)),
+                },
+            )
     if _rl_env_flag(record, "MAHJONG_SURGICAL_REFRESH", "0"):
         with contextlib.suppress(Exception):
             from .river_live_preset import install_surgical_label_refresh

@@ -1,0 +1,488 @@
+{
+ "A1_unseen8s": {
+  "worker8seeds": {
+   "box_reentries": {
+    "base_mean": 11.25,
+    "cand_mean": 11.25,
+    "reduction_pct": 0.0
+   },
+   "removed_events": {
+    "base_mean": 26.12,
+    "cand_mean": 26.12,
+    "reduction_pct": 0.0
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 4.25,
+    "cand_mean": 4.25,
+    "reduction_pct": 0.0
+   },
+   "order_inversions": {
+    "base_mean": 2.88,
+    "cand_mean": 2.88,
+    "reduction_pct": 0.0
+   },
+   "dP": {
+    "mean": -0.01,
+    "min": -0.34,
+    "max": 0.29,
+    "n": 8
+   },
+   "dR": {
+    "mean": 0.04,
+    "min": 0.0,
+    "max": 0.33,
+    "n": 8
+   },
+   "dTop1": {
+    "mean": -0.01,
+    "min": -0.4,
+    "max": 0.31,
+    "n": 8
+   }
+  },
+  "lowfps_phases": {
+   "box_reentries": {
+    "base_mean": 9.67,
+    "cand_mean": 9.83,
+    "reduction_pct": -1.7
+   },
+   "removed_events": {
+    "base_mean": 29.33,
+    "cand_mean": 29.33,
+    "reduction_pct": 0.0
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 7.17,
+    "cand_mean": 7.17,
+    "reduction_pct": 0.0
+   },
+   "order_inversions": {
+    "base_mean": 15.83,
+    "cand_mean": 16.0,
+    "reduction_pct": -1.1
+   },
+   "dP": {
+    "mean": 0.3,
+    "min": 0.0,
+    "max": 1.49,
+    "n": 6
+   },
+   "dR": {
+    "mean": 0.06,
+    "min": 0.0,
+    "max": 0.38,
+    "n": 6
+   },
+   "dTop1": {
+    "mean": 0.08,
+    "min": 0.0,
+    "max": 0.5,
+    "n": 6
+   }
+  },
+  "dense": {
+   "box_reentries": {
+    "base_mean": 20.0,
+    "cand_mean": 20.0,
+    "reduction_pct": 0.0
+   },
+   "removed_events": {
+    "base_mean": 76.0,
+    "cand_mean": 76.0,
+    "reduction_pct": 0.0
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 22.0,
+    "cand_mean": 25.0,
+    "reduction_pct": -13.6
+   },
+   "order_inversions": {
+    "base_mean": 26.0,
+    "cand_mean": 39.0,
+    "reduction_pct": -50.0
+   },
+   "dP": {
+    "mean": -2.6,
+    "min": -2.6,
+    "max": -2.6,
+    "n": 1
+   },
+   "dR": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   },
+   "dTop1": {
+    "mean": -0.32,
+    "min": -0.32,
+    "max": -0.32,
+    "n": 1
+   }
+  },
+  "sparse": {
+   "box_reentries": {
+    "base_mean": 16.0,
+    "cand_mean": 16.0,
+    "reduction_pct": 0.0
+   },
+   "removed_events": {
+    "base_mean": 44.0,
+    "cand_mean": 44.0,
+    "reduction_pct": 0.0
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 10.0,
+    "cand_mean": 10.0,
+    "reduction_pct": 0.0
+   },
+   "order_inversions": {
+    "base_mean": 12.0,
+    "cand_mean": 12.0,
+    "reduction_pct": 0.0
+   },
+   "dP": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   },
+   "dR": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   },
+   "dTop1": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   }
+  }
+ },
+ "A2_reinstate": {
+  "worker8seeds": {
+   "box_reentries": {
+    "base_mean": 11.25,
+    "cand_mean": 11.12,
+    "reduction_pct": 1.1
+   },
+   "removed_events": {
+    "base_mean": 26.12,
+    "cand_mean": 26.25,
+    "reduction_pct": -0.5
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 4.25,
+    "cand_mean": 3.25,
+    "reduction_pct": 23.5
+   },
+   "order_inversions": {
+    "base_mean": 2.88,
+    "cand_mean": 7.25,
+    "reduction_pct": -152.2
+   },
+   "dP": {
+    "mean": -1.09,
+    "min": -3.08,
+    "max": 0.0,
+    "n": 8
+   },
+   "dR": {
+    "mean": 0.14,
+    "min": 0.0,
+    "max": 1.08,
+    "n": 8
+   },
+   "dTop1": {
+    "mean": -0.9,
+    "min": -3.21,
+    "max": 0.0,
+    "n": 8
+   }
+  },
+  "lowfps_phases": {
+   "box_reentries": {
+    "base_mean": 9.67,
+    "cand_mean": 9.33,
+    "reduction_pct": 3.4
+   },
+   "removed_events": {
+    "base_mean": 29.33,
+    "cand_mean": 29.5,
+    "reduction_pct": -0.6
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 7.17,
+    "cand_mean": 6.17,
+    "reduction_pct": 14.0
+   },
+   "order_inversions": {
+    "base_mean": 15.83,
+    "cand_mean": 20.0,
+    "reduction_pct": -26.3
+   },
+   "dP": {
+    "mean": -0.13,
+    "min": -0.85,
+    "max": 0.68,
+    "n": 6
+   },
+   "dR": {
+    "mean": 0.42,
+    "min": 0.0,
+    "max": 1.23,
+    "n": 6
+   },
+   "dTop1": {
+    "mean": 0.22,
+    "min": 0.0,
+    "max": 0.7,
+    "n": 6
+   }
+  },
+  "dense": {
+   "box_reentries": {
+    "base_mean": 20.0,
+    "cand_mean": 20.0,
+    "reduction_pct": 0.0
+   },
+   "removed_events": {
+    "base_mean": 76.0,
+    "cand_mean": 72.0,
+    "reduction_pct": 5.3
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 22.0,
+    "cand_mean": 22.0,
+    "reduction_pct": 0.0
+   },
+   "order_inversions": {
+    "base_mean": 26.0,
+    "cand_mean": 63.0,
+    "reduction_pct": -142.3
+   },
+   "dP": {
+    "mean": -1.26,
+    "min": -1.26,
+    "max": -1.26,
+    "n": 1
+   },
+   "dR": {
+    "mean": 0.96,
+    "min": 0.96,
+    "max": 0.96,
+    "n": 1
+   },
+   "dTop1": {
+    "mean": -1.23,
+    "min": -1.23,
+    "max": -1.23,
+    "n": 1
+   }
+  },
+  "sparse": {
+   "box_reentries": {
+    "base_mean": 16.0,
+    "cand_mean": 16.0,
+    "reduction_pct": 0.0
+   },
+   "removed_events": {
+    "base_mean": 44.0,
+    "cand_mean": 44.0,
+    "reduction_pct": 0.0
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 10.0,
+    "cand_mean": 8.0,
+    "reduction_pct": 20.0
+   },
+   "order_inversions": {
+    "base_mean": 12.0,
+    "cand_mean": 21.0,
+    "reduction_pct": -75.0
+   },
+   "dP": {
+    "mean": -0.51,
+    "min": -0.51,
+    "max": -0.51,
+    "n": 1
+   },
+   "dR": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   },
+   "dTop1": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   }
+  }
+ },
+ "A1A2": {
+  "worker8seeds": {
+   "box_reentries": {
+    "base_mean": 11.25,
+    "cand_mean": 11.12,
+    "reduction_pct": 1.1
+   },
+   "removed_events": {
+    "base_mean": 26.12,
+    "cand_mean": 26.25,
+    "reduction_pct": -0.5
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 4.25,
+    "cand_mean": 3.25,
+    "reduction_pct": 23.5
+   },
+   "order_inversions": {
+    "base_mean": 2.88,
+    "cand_mean": 7.25,
+    "reduction_pct": -152.2
+   },
+   "dP": {
+    "mean": -1.1,
+    "min": -3.08,
+    "max": 0.0,
+    "n": 8
+   },
+   "dR": {
+    "mean": 0.18,
+    "min": 0.0,
+    "max": 1.08,
+    "n": 8
+   },
+   "dTop1": {
+    "mean": -0.91,
+    "min": -3.21,
+    "max": 0.31,
+    "n": 8
+   }
+  },
+  "lowfps_phases": {
+   "box_reentries": {
+    "base_mean": 9.67,
+    "cand_mean": 9.5,
+    "reduction_pct": 1.7
+   },
+   "removed_events": {
+    "base_mean": 29.33,
+    "cand_mean": 29.5,
+    "reduction_pct": -0.6
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 7.17,
+    "cand_mean": 6.17,
+    "reduction_pct": 14.0
+   },
+   "order_inversions": {
+    "base_mean": 15.83,
+    "cand_mean": 20.17,
+    "reduction_pct": -27.4
+   },
+   "dP": {
+    "mean": 0.16,
+    "min": -0.79,
+    "max": 0.68,
+    "n": 6
+   },
+   "dR": {
+    "mean": 0.48,
+    "min": 0.0,
+    "max": 1.23,
+    "n": 6
+   },
+   "dTop1": {
+    "mean": 0.3,
+    "min": 0.0,
+    "max": 0.7,
+    "n": 6
+   }
+  },
+  "dense": {
+   "box_reentries": {
+    "base_mean": 20.0,
+    "cand_mean": 19.0,
+    "reduction_pct": 5.0
+   },
+   "removed_events": {
+    "base_mean": 76.0,
+    "cand_mean": 73.0,
+    "reduction_pct": 3.9
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 22.0,
+    "cand_mean": 25.0,
+    "reduction_pct": -13.6
+   },
+   "order_inversions": {
+    "base_mean": 26.0,
+    "cand_mean": 81.0,
+    "reduction_pct": -211.5
+   },
+   "dP": {
+    "mean": -4.63,
+    "min": -4.63,
+    "max": -4.63,
+    "n": 1
+   },
+   "dR": {
+    "mean": 0.32,
+    "min": 0.32,
+    "max": 0.32,
+    "n": 1
+   },
+   "dTop1": {
+    "mean": -1.78,
+    "min": -1.78,
+    "max": -1.78,
+    "n": 1
+   }
+  },
+  "sparse": {
+   "box_reentries": {
+    "base_mean": 16.0,
+    "cand_mean": 16.0,
+    "reduction_pct": 0.0
+   },
+   "removed_events": {
+    "base_mean": 44.0,
+    "cand_mean": 44.0,
+    "reduction_pct": 0.0
+   },
+   "renamed_at_pos_events": {
+    "base_mean": 10.0,
+    "cand_mean": 8.0,
+    "reduction_pct": 20.0
+   },
+   "order_inversions": {
+    "base_mean": 12.0,
+    "cand_mean": 21.0,
+    "reduction_pct": -75.0
+   },
+   "dP": {
+    "mean": -0.51,
+    "min": -0.51,
+    "max": -0.51,
+    "n": 1
+   },
+   "dR": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   },
+   "dTop1": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 1
+   }
+  }
+ }
+}

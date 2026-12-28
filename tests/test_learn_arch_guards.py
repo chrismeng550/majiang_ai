@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """LEARN_arch 守卫与拆前/拆后等价性对照。
 
-- 用 ``git show HEAD:mahjong/learning.py`` 取拆前源码与符号清单（只读，不改仓库）；
+- 用 ``git show 01beb4a:mahjong/learning.py`` 取拆前源码与符号清单（钉死拆前提交，避免 HEAD 前进后基准漂移）；
 - 断言门面 re-export 全部顶层符号且对象身份一致、门面无实现体、子模块无反向导入；
 - 在系统临时目录动态加载拆前模块为 ``bak``，对照代表性 API 的返回值与 SQLite 库内容。
 """
@@ -34,7 +34,7 @@ SUBMODULES = (
 
 def _original_source() -> str:
     return subprocess.check_output(
-        ["git", "show", "HEAD:mahjong/learning.py"],
+        ["git", "show", "01beb4a912049ce15b4aada227742c7432bff83f:mahjong/learning.py"],
         cwd=str(PROJECT_ROOT),
     ).decode("utf-8")
 

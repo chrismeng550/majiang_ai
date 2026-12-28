@@ -159,6 +159,9 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_CPU_SPEEDUP": "0",          # 无 CUDA 时 D-FINE OpenVINO 显式 device=CPU（小幅收益 ~16ms/次）
     "MAHJONG_CLEAN_COPIES_FIXES": "0",   # 清理 _apply_copies_rule 的 fixes 假自动纠正 notes 泄漏
     "MAHJONG_SURGICAL_REFRESH": "0",     # 位置未漂移轨迹的多帧高置信 cls_tile 原地精修（禁单帧强刷）
+    "MAHJONG_RELEASE_DRIFTED_LOCK": "0",  # 锁定轨迹运动补偿位移超阈连续N帧退役旧绑定（不改 label，位移解绑）
+    "MAHJONG_RELEASE_DRIFT_PX": "45",
+    "MAHJONG_RELEASE_DRIFT_STREAK": "2",
     "MAHJONG_HAND_V2_GAP_S": "0.6",      # 手牌 v2_pending 提前复核间隔秒数覆盖（默认 0.6 与旧常量一致）
     "MAHJONG_ROI_GAP": "1.0",            # 中央 ROI 间隔秒数覆盖（默认 1.0 与原局部常量一致）
     "MAHJONG_TRACK_FIX_MEMORY": "0",
