@@ -167,6 +167,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_DEAD_TILE_REBIND": "0",  # 死牌身份修复 P0：已锁名死牌无牌名判据几何回绑（_rebind_occluded/_revive_gone）
     "MAHJONG_RELEASE_TO_GONE": "0",   # 死牌身份修复 P0：位移解绑转 _gone 保留身份（可复活，removed=True 不设 retracted）
     "MAHJONG_RT_DETECT_SCHED": "0",   # RT 第八轮：检测调度去重（meld 帧中央+副露带 ROI 合并为一次宽覆盖）
+    "MAHJONG_MISS_DECAY": "0",        # RT 第九轮：OCCLUDED 漏检计数封顶（治视图单帧漏检抖动，不动 label/seq）
     "MAHJONG_ML_R12_RELEASE": "0",    # 主线 r10：陈旧错名行释放+新行接手（绝不改 label，保 seq/first_t 原子交接）
     "MAHJONG_ML_R12_REID_EVIDENCE": "1",  # R12 是否允许 reid 票池作反证族（0=彻底关掉 reid 族，DD R13 审计方向）
     "MAHJONG_ML_R12_MAX_PER_FRAME": "2",  # R12 每帧最多释放/接手数（安全阀）

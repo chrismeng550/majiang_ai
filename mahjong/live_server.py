@@ -579,6 +579,14 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     "clear_on_rebind_jump": _rl_env_flag(record, "MAHJONG_REID_JUMP_CLEAR", "0"),
                 },
             )
+    # RT 第九轮：OCCLUDED 漏检计数封顶（默认关）。churn tracer 归因：42 个 removed 事件
+    # 中 31 个无退役记录，系 _drop_stale_occluded_history(max_misses=8) 单帧漏检误剔的
+    # 视图抖动；封顶只动 misses 计数，不动 label/seq/first_t/box 与转 _gone 逻辑。
+    if _rl_env_flag(record, "MAHJONG_MISS_DECAY", "0"):
+        with contextlib.suppress(Exception):
+            from .rt_miss_decay_cand import install_miss_decay
+            install_miss_decay(memory, enabled=True,
+                               cap=int(_rl_env_float(record, "MAHJONG_MISS_DECAY_CAP", 8)))
     # RT 第八轮：检测调度去重（默认关）。meld 帧把中央 ROI + 两条副露带 ROI 合并为一次宽覆盖
     # 调用（4 次 D-FINE → 3 次），非 meld 帧逐字不变。真机 corr(n_raw_frames, P)=+0.81 吞吐杠杆。
     if _rl_env_flag(record, "MAHJONG_RT_DETECT_SCHED", "0"):
