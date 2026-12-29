@@ -85,15 +85,18 @@ def test_guarded_core_bodies_untouched():
         assert name in before and name in after
         assert _norm(before[name]) == _norm(after[name]), f"guarded core changed: {name}"
 
-    # _auto_worker 允许显式新增的默认关 MAHJONG_RELEASE_DRIFTED_LOCK 块；剔除该块后其余全部语句必须与拆前逐字一致
+    # _auto_worker 允许显式新增的默认关钩子块；剔除这些块后其余全部语句必须与拆前逐字一致
+    _DEFAULT_OFF_HOOKS = (
+        "MAHJONG_RELEASE_DRIFTED_LOCK",
+        "MAHJONG_ML_R12_RELEASE",          # 主线 r10：默认关 R12 接线块
+        "MAHJONG_REID_POOL_HYGIENE",       # 主线 r12：默认关 reid 票池卫生接线块
+    )
+
     def strip_release_hook(fn_node):
         c = ast.parse(ast.unparse(fn_node)).body[0]
         c.body = [
             s for s in c.body
-            if not (isinstance(s, ast.If) and (
-                "MAHJONG_RELEASE_DRIFTED_LOCK" in ast.unparse(s)
-                or "MAHJONG_ML_R12_RELEASE" in ast.unparse(s)   # 主线 r10：默认关 R12 接线块（同机制）
-            ))
+            if not (isinstance(s, ast.If) and any(h in ast.unparse(s) for h in _DEFAULT_OFF_HOOKS))
         ]
         return c
 

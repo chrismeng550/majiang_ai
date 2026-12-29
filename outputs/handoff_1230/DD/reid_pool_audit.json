@@ -1,0 +1,402 @@
+{
+  "note": "reid 票池构成审计（严格锁+white_fix+R12 reid on）；correct=该行本来正确(误放)",
+  "caches": {
+    "dense": {
+      "released_total": 21,
+      "reid_events": [
+        {
+          "t": 67.3,
+          "tid": 35,
+          "hits": 15,
+          "was": "北风",
+          "new_tile": "发财",
+          "mode": "det",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "发财",
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 70.9,
+          "tid": 31,
+          "hits": 34,
+          "was": "北风",
+          "new_tile": "9万",
+          "mode": "det",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "9万",
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 70.9,
+          "tid": 44,
+          "hits": 7,
+          "was": "1条",
+          "new_tile": "西风",
+          "mode": "row",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 72.4,
+          "tid": 41,
+          "hits": 13,
+          "was": "发财",
+          "new_tile": "1条",
+          "mode": "det",
+          "evidence": [
+            "det_streak",
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "1条",
+          "reid_vote_age_s": 0.3,
+          "last_jump_t": 71.5,
+          "jump_age_s": 0.9,
+          "channel": "transfer/rebind_jump"
+        },
+        {
+          "t": 74.8,
+          "tid": 53,
+          "hits": 9,
+          "was": "北风",
+          "new_tile": "发财",
+          "mode": "row",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "红中",
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 76.0,
+          "tid": 11,
+          "hits": 82,
+          "was": "西风",
+          "new_tile": "红中",
+          "mode": "det",
+          "evidence": [
+            "det_streak",
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "红中",
+          "reid_vote_age_s": 0.3,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 76.3,
+          "tid": 32,
+          "hits": 36,
+          "was": "西风",
+          "new_tile": "红中",
+          "mode": "row",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "北风",
+          "reid_vote_age_s": null,
+          "last_jump_t": 74.8,
+          "jump_age_s": 1.5,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 77.5,
+          "tid": 58,
+          "hits": 17,
+          "was": "1条",
+          "new_tile": "红中",
+          "mode": "row",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 78.7,
+          "tid": 56,
+          "hits": 20,
+          "was": "西风",
+          "new_tile": "1条",
+          "mode": "det",
+          "evidence": [
+            "det_streak",
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "1条",
+          "reid_vote_age_s": null,
+          "last_jump_t": 77.8,
+          "jump_age_s": 0.9,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 87.4,
+          "tid": 74,
+          "hits": 30,
+          "was": "发财",
+          "new_tile": "西风",
+          "mode": "row",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "3筒",
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 88.3,
+          "tid": 70,
+          "hits": 33,
+          "was": "西风",
+          "new_tile": "红中",
+          "mode": "row",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 88.3,
+          "tid": 83,
+          "hits": 15,
+          "was": "9筒",
+          "new_tile": "南风",
+          "mode": "det",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 92.8,
+          "tid": 72,
+          "hits": 54,
+          "was": "红中",
+          "new_tile": "8条",
+          "mode": "det",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 95.8,
+          "tid": 140,
+          "hits": 4,
+          "was": "红中",
+          "new_tile": "北风",
+          "mode": "det",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "北风",
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 96.7,
+          "tid": 55,
+          "hits": 26,
+          "was": "发财",
+          "new_tile": "9万",
+          "mode": "det",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": 0.6,
+          "last_jump_t": 95.2,
+          "jump_age_s": 1.5,
+          "channel": "transfer/rebind_jump"
+        },
+        {
+          "t": 98.5,
+          "tid": 54,
+          "hits": 25,
+          "was": "8万",
+          "new_tile": "红中",
+          "mode": "det",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "9万",
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 99.7,
+          "tid": 95,
+          "hits": 37,
+          "was": "3筒",
+          "new_tile": "红中",
+          "mode": "row",
+          "evidence": [
+            "conflict_flag",
+            "det_streak",
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 100.0,
+          "tid": 112,
+          "hits": 17,
+          "was": "3筒",
+          "new_tile": "2万",
+          "mode": "det",
+          "evidence": [
+            "conflict_flag",
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        }
+      ],
+      "reid_vote_age_buckets": {
+        "unknown": 15,
+        "0-3s": 3
+      },
+      "channel_counts": {
+        "recent_vote": 16,
+        "transfer/rebind_jump": 2
+      },
+      "misrelease": [],
+      "misrelease_hits": {},
+      "errors": 0
+    },
+    "sparse": {
+      "released_total": 3,
+      "reid_events": [
+        {
+          "t": 74.2,
+          "tid": 11,
+          "hits": 21,
+          "was": "西风",
+          "new_tile": "发财",
+          "mode": "det",
+          "evidence": [
+            "det_streak",
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "发财",
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        },
+        {
+          "t": 76.0,
+          "tid": 25,
+          "hits": 10,
+          "was": "北风",
+          "new_tile": "红中",
+          "mode": "det",
+          "evidence": [
+            "det_streak",
+            "reid_disagree"
+          ],
+          "gt": "wrong",
+          "gt_tile": "红中",
+          "reid_vote_age_s": 0.9,
+          "last_jump_t": 75.1,
+          "jump_age_s": 0.9,
+          "channel": "transfer/rebind_jump"
+        },
+        {
+          "t": 91.3,
+          "tid": 26,
+          "hits": 19,
+          "was": "1条",
+          "new_tile": "西风",
+          "mode": "row",
+          "evidence": [
+            "reid_disagree"
+          ],
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_vote_age_s": null,
+          "last_jump_t": null,
+          "jump_age_s": null,
+          "channel": "recent_vote"
+        }
+      ],
+      "reid_vote_age_buckets": {
+        "unknown": 2,
+        "0-3s": 1
+      },
+      "channel_counts": {
+        "recent_vote": 2,
+        "transfer/rebind_jump": 1
+      },
+      "misrelease": [],
+      "misrelease_hits": {},
+      "errors": 0
+    }
+  }
+}

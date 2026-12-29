@@ -1,0 +1,174 @@
+{
+  "tag": "MAIN_r12_ab_r14_1x",
+  "seg": [
+    60.0,
+    100.0
+  ],
+  "seq": [
+    "rel_r12",
+    "rel_r12_r14",
+    "rel_r12",
+    "rel_r12_r14",
+    "rel_r12",
+    "rel_r12_r14"
+  ],
+  "base_preset": {
+    "MAHJONG_RIVER_STABILIZER": "0",
+    "MAHJONG_RIVER_DISPLAY_HOLD": "0",
+    "MAHJONG_CPU_SPEEDUP": "1",
+    "MAHJONG_HAND_RECHECK_GAP": "4.0",
+    "MAHJONG_HAND_V2_GAP_S": "4.0",
+    "MAHJONG_ROI_GAP": "1.0",
+    "MAHJONG_NORMAL_TABLE_MODE": "wide_once",
+    "MAHJONG_FAST_BUCKET_FIX": "1",
+    "MAHJONG_CLEAN_COPIES_FIXES": "1",
+    "MAHJONG_SURGICAL_REFRESH": "0",
+    "MAHJONG_LOCK_RECHECK": "0",
+    "MAHJONG_STRICT_LOCK_V2": "0",
+    "MAHJONG_RELEASE_DRIFTED_LOCK": "1",
+    "MAHJONG_RELEASE_DRIFT_PX": "60.0",
+    "MAHJONG_RELEASE_DRIFT_STREAK": "3",
+    "MAHJONG_ML_R12_RELEASE": "1"
+  },
+  "arms_env": {
+    "rel_r12": {},
+    "rel_r12_r14": {
+      "MAHJONG_REID_POOL_HYGIENE": "1",
+      "MAHJONG_REID_WINDOW_S": "5",
+      "MAHJONG_REID_JUMP_CLEAR": "0"
+    }
+  },
+  "agg_mean_per_mode": {
+    "rel_r12": {
+      "P": 0.7374,
+      "R": 0.6629,
+      "Top1": 0.8105,
+      "pos_R": 0.8176,
+      "lag_mean": 0.885,
+      "river_label_flip_tids": 0.0,
+      "churn_mean": {
+        "removed_events": 39.0,
+        "renamed_at_pos_events": 9.5,
+        "order_inversions": 28.5
+      },
+      "per_pass": [
+        {
+          "P": 0.5709,
+          "R": 0.5146,
+          "Top1": 0.6528,
+          "lag_mean": 1.635,
+          "n_raw_frames": 49,
+          "churn": {
+            "removed_events": 23,
+            "renamed_at_pos_events": 8,
+            "order_inversions": 4
+          }
+        },
+        {
+          "P": 0.7148,
+          "R": 0.6286,
+          "Top1": 0.7734,
+          "lag_mean": 1.063,
+          "n_raw_frames": 66,
+          "churn": {
+            "removed_events": 30,
+            "renamed_at_pos_events": 8,
+            "order_inversions": 30
+          }
+        },
+        {
+          "P": 0.76,
+          "R": 0.6972,
+          "Top1": 0.8476,
+          "lag_mean": 0.707,
+          "n_raw_frames": 83,
+          "churn": {
+            "removed_events": 48,
+            "renamed_at_pos_events": 11,
+            "order_inversions": 27
+          }
+        }
+      ]
+    },
+    "rel_r12_r14": {
+      "P": 0.6951,
+      "R": 0.6026,
+      "Top1": 0.784,
+      "pos_R": 0.7634,
+      "lag_mean": 0.9073,
+      "river_label_flip_tids": 0.3333,
+      "churn_mean": {
+        "removed_events": 39.67,
+        "renamed_at_pos_events": 8.33,
+        "order_inversions": 15.0
+      },
+      "per_pass": [
+        {
+          "P": 0.7958,
+          "R": 0.7175,
+          "Top1": 0.8794,
+          "lag_mean": 0.867,
+          "n_raw_frames": 80,
+          "churn": {
+            "removed_events": 41,
+            "renamed_at_pos_events": 11,
+            "order_inversions": 13
+          }
+        },
+        {
+          "P": 0.5556,
+          "R": 0.4587,
+          "Top1": 0.6466,
+          "lag_mean": 1.124,
+          "n_raw_frames": 66,
+          "churn": {
+            "removed_events": 33,
+            "renamed_at_pos_events": 8,
+            "order_inversions": 26
+          }
+        },
+        {
+          "P": 0.7338,
+          "R": 0.6316,
+          "Top1": 0.8259,
+          "lag_mean": 0.731,
+          "n_raw_frames": 83,
+          "churn": {
+            "removed_events": 45,
+            "renamed_at_pos_events": 6,
+            "order_inversions": 6
+          }
+        }
+      ]
+    }
+  },
+  "pairwise_cand_minus_base": {
+    "dP (cand - base)": {
+      "mean_pp": -4.245,
+      "sd_pp": 10.198,
+      "n": 6
+    },
+    "dR (cand - base)": {
+      "mean_pp": -6.152,
+      "sd_pp": 11.647,
+      "n": 6
+    },
+    "dT1 (cand - base)": {
+      "mean_pp": -2.653,
+      "sd_pp": 10.511,
+      "n": 6
+    }
+  },
+  "within_arm_dP_sd": {
+    "base": {
+      "mean_pp": 6.03,
+      "sd_pp": 0.0,
+      "n": 1
+    },
+    "cand": {
+      "mean_pp": -3.57,
+      "sd_pp": 17.049,
+      "n": 3
+    }
+  }
+}

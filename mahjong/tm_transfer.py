@@ -244,9 +244,10 @@ class TableMemoryTransferMixin:
                 ref = tr.settled_box if (tr.settled and tr.settled_box) else tr.box
                 if not _adjacent(box, ref, self.rebind_dist, self.size_ratio):
                     continue
-                # 死牌身份修复 P0（dead_tile_rebind 开关）：已锁名且已确认的旧轨迹走无牌名判据
-                # 几何通道——锁名后绝不改 label，所以检测牌名与锁名不一致不是不重绑的理由；
-                # 只按几何距离（dead_tile_rebind_dist）+ 尺寸连续性（_adjacent）+ 时间窗接回。
+                # 死牌身份修复 P0（dead_tile_rebind 开关）：已锁名且已确认的旧轨迹走几何通道，
+                # 但必须过方向判别（任务一，修真机 rel_dr 掉分：几何回绑把相邻牌错接进旧身份）：
+                # 只有 (a) 检测无牌名；(b) 检测牌名 == 已锁 label；(c) 尺寸连续（宽高比差
+                # ≤ size_ratio）且归一位移 ≤ 0.5 张牌 之一才放行；异名高置信在任何距离都拒。
                 # 同物理位置已有活轨迹时不接：该检测必然已被 prim/pend 占用并在 used 中排除，
                 # 此处只放宽异名否决，仍保留一对一与歧义门（见下方 by_det 判定）。
                 geo_locked = bool(
@@ -256,6 +257,17 @@ class TableMemoryTransferMixin:
                 if geo_locked:
                     if tile_distance(box, ref) > self.dead_tile_rebind_dist:
                         continue
+                    _bw, _bh = float(box[2] - box[0]), float(box[3] - box[1])
+                    _rw, _rh = float(ref[2] - ref[0]), float(ref[3] - ref[1])
+                    if _bw > 0 and _rw > 0 and _bh > 0 and _rh > 0:
+                        _ar_box = _bw / _bh
+                        _ar_ref = _rw / _rh
+                        _ar_ok = max(_ar_box, _ar_ref) / min(_ar_box, _ar_ref) <= self.size_ratio
+                    else:
+                        _ar_ok = False
+                    if not (not d_tile or d_tile == tr.label
+                            or (_ar_ok and tile_distance(box, ref) <= 0.5)):
+                        continue   # 异名且尺寸/位移不连续：多半是落在这附近的另一张新牌
                 elif d_tile and tr.label and d_tile != tr.label and d_conf >= 0.70:
                     continue   # 高置信异牌名：多半是落在这附近的另一张新牌
                 dist = tile_distance(box, ref)
@@ -408,17 +420,27 @@ class TableMemoryTransferMixin:
                 # 重现时即使检测模型给出的牌名与用户结论不同，也不能因“异名高置信”被一票否决掉，
                 # 否则会把用户改过的牌误当新牌重建（丢掉 user_fixed / mark_key / seq / first_t）。
                 protected = bool(tr.user_fixed or tr.event_frozen or tr.mark_key is not None)
-                # 死牌身份修复 P0（dead_tile_rebind 开关）：已锁名且已确认的 _gone 轨迹走无牌名判据
-                # 几何复活通道——异名/无牌名不再一票否决（锁名后绝不改 label）；仍须过上面
-                # 原位/局部运动复合证据 + 一对一 + 无歧义门，复活不改 label/seq/first_t。
-                # 只在原位（in_place）放行异名否决：位移解绑转 _gone 的轨迹已复位到锚点，
-                # 若 displaced 路径也放行异名，会把漂移位异名检测误复活成旧身份（both 臂稠密
-                # P 0.74→0.49 实测）——displaced 仍走原异名门。
+                # 死牌身份修复 P0（dead_tile_rebind 开关）：已锁名且已确认的 _gone 轨迹走几何复活通道，
+                # 仍须过上面原位/局部运动复合证据 + 一对一 + 无歧义门，复活不改 label/seq/first_t。
+                # 方向判别（任务一，修真机 rel_dr 掉分：原位异名接管）：几何放行只在原位
+                # （in_place）且满足 (a) 检测无牌名；(b) 检测牌名 == 已锁 label；(c) 尺寸连续
+                # （宽高比差 ≤ size_ratio）且归一位移 ≤ 0.5 张牌 之一时才放行；异名高置信
+                # 在 in_place 也必须拒。displaced 路径仍走原异名门。
                 geo_locked = bool(
                     getattr(self, "dead_tile_rebind", False)
                     and tr.label is not None and tr.confirmed and in_place
                 )
-                if not protected and not geo_locked:
+                if geo_locked:
+                    if not (not d_tile or label_same):
+                        _bw, _bh = float(box[2] - box[0]), float(box[3] - box[1])
+                        _rw, _rh = float(ref[2] - ref[0]), float(ref[3] - ref[1])
+                        _ar_ok = bool(
+                            _bw > 0 and _rw > 0 and _bh > 0 and _rh > 0
+                            and max(_bw / _bh, _rw / _rh) / min(_bw / _bh, _rw / _rh) <= self.size_ratio
+                        )
+                        if not (_ar_ok and dist <= 0.5):
+                            continue   # 异名且尺寸/位移不连续：当另一张新牌，不复活旧身份
+                elif not protected:
                     if d_tile and tr.label and not label_same:
                         if d_conf >= self.revive_gone_conf:
                             continue    # 异名且置信度不低（>=0.70）：一票否决，当另一张新牌

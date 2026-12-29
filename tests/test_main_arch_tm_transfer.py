@@ -9,9 +9,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 BAK = ROOT / "outputs" / "handoff_1226" / "MAIN_tm_transfer" / "table_memory.py.bak_before"
-# 主线 r10（2026-12-29）评审并有意修改的两个方法（死牌身份修复 P0：已锁名死牌无牌名判据几何回绑）：
+# 主线评审并有意修改的两个方法（死牌身份修复 P0 + r1230 方向判别）：
 # 改为与评审后快照逐字比对——以后未经评审再改这两个方法，本守卫同样会失败（断言未放宽，只是重钉基准）。
-PINNED = ROOT / "outputs" / "handoff_1229" / "MAIN" / "tm_transfer_pinned_r10.py"
+PINNED = ROOT / "outputs" / "handoff_1230" / "MAIN" / "tm_transfer_pinned_r1230.py"
 PINNED_MOVED = {"_rebind_occluded", "_revive_gone"}
 MOVED = ['_split', '_landing_occupied', '_pair_transfers', '_rebind_occluded',
          '_revive_gone', '_transfer', '_mark_collision', '_handover']

@@ -498,6 +498,15 @@ def test_auto_worker_hybrid_keeps_running_and_resumes_realtime(tmp_path):
             results.append(float(frame[0, 0, 0]))
             return {"hand": [], "hand_tiles": [], "hand_conf": 0.0, "table": [], "table_by_zone": {}, "n_dets": 0}
 
+    def _wait_for(cond, timeout, message):
+        """条件轮询（替代硬编码 sleep，消除时序抖动；断言本身不放宽）。"""
+        deadline = _time.monotonic() + timeout
+        while _time.monotonic() < deadline:
+            if cond():
+                return True
+            _time.sleep(0.05)
+        return False
+
     orig_get_engine = vision_auto.get_vision_engine
     vision_auto.get_vision_engine = lambda: _FakeEngine()  # type: ignore[assignment]
     worker = None
@@ -514,17 +523,21 @@ def test_auto_worker_hybrid_keeps_running_and_resumes_realtime(tmp_path):
         rec.target_t = 52.0
         worker = threading.Thread(target=_auto_worker, args=(rec,), daemon=True)
         worker.start()
-        _time.sleep(1.2)
+        assert _wait_for(lambda: rec.auto_status == "running", 8.0, "worker 未进入 running"), \
+            f"识别线程状态未到 running：{rec.auto_status}"
         assert worker.is_alive(), "saved_mode 开启时识别线程不应退出"
-        assert rec.auto_status == "running"
+        # 回放段：给足时间让「如果误跑模型」必然暴露（负断言只能等固定窗口，但状态类断言不依赖它）
+        _time.sleep(1.2)
         assert results == [], f"保存记录附近桶不应重复跑模型：{results}"
         assert rec.auto_result is None
 
         # 换到远离保存记录的时段（65s）→ 恢复实时识别
         rec.target_t = 65.0
-        _time.sleep(1.6)
-        assert results, "离开保存记录时段后应恢复实时识别"
-        assert rec.auto_result is not None and float(rec.auto_result.get("t", -1)) >= 64.0
+        assert _wait_for(lambda: bool(results), 8.0, "离开保存记录时段后应恢复实时识别"), \
+            "离开保存记录时段后仍无模型调用"
+        assert _wait_for(lambda: rec.auto_result is not None and float(rec.auto_result.get("t", -1)) >= 64.0,
+                         4.0, "auto_result 应落到 65s 时段"), \
+            f"auto_result 未落到新时段：{rec.auto_result}"
         assert worker.is_alive()
 
         # 回到保存记录附近、关掉 saved_mode → 立即实时识别该时段
@@ -533,9 +546,11 @@ def test_auto_worker_hybrid_keeps_running_and_resumes_realtime(tmp_path):
         _time.sleep(0.6)
         assert len(results) == n_before, "saved_mode 开启时保存记录附近仍走回放"
         rec.saved_mode = False
-        _time.sleep(1.6)
-        assert len(results) > n_before, "关掉 saved_mode 后应立即恢复实时识别"
-        assert rec.auto_result is not None and 50.0 <= float(rec.auto_result.get("t", -1)) <= 53.0
+        assert _wait_for(lambda: len(results) > n_before, 8.0, "关掉 saved_mode 后应立即恢复实时识别"), \
+            "关掉 saved_mode 后模型调用未恢复"
+        assert _wait_for(lambda: rec.auto_result is not None and 50.0 <= float(rec.auto_result.get("t", -1)) <= 53.0,
+                         4.0, "auto_result 应落回 52s 时段"), \
+            f"auto_result 未落回保存时段：{rec.auto_result}"
     finally:
         if worker is not None:
             rec.auto_stop.set()

@@ -566,6 +566,19 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 min_cls_conf=_rl_env_float(record, "MAHJONG_SURGICAL_MIN_CLS_CONF", 0.85),
                 max_anchor_shift_px=_rl_env_float(record, "MAHJONG_SURGICAL_ANCHOR_PX", 25.0),
             )
+    # 主线 r12：reid 票池时间卫生（DD R14，默认 0）。严格锁口径离线稠密 PROD +8.35/+10.61/+9.66、
+    # 稀疏 +0.68/+0.96/+1.27（零改名，prune 陈旧 reid 票）。必须装在 R12 之前（内层重写票池，
+    # R12 读 history_rows 时才看得到干净票池）。换绑清票默认关（离线实测有害）。
+    if _rl_env_flag(record, "MAHJONG_REID_POOL_HYGIENE", "0"):
+        with contextlib.suppress(Exception):
+            from .ml_r14_reid_pool_hygiene_cand import install_ml_r14_reid_pool_hygiene
+            install_ml_r14_reid_pool_hygiene(
+                memory, enabled=True,
+                config={
+                    "reid_window_s": _rl_env_float(record, "MAHJONG_REID_WINDOW_S", 5.0),
+                    "clear_on_rebind_jump": _rl_env_flag(record, "MAHJONG_REID_JUMP_CLEAR", "0"),
+                },
+            )
     # 主线 r10：陈旧错名行释放+新行接手（ML R12，默认 0，行为不变；绝不改 label，只退役+接手保 seq/first_t）
     if _rl_env_flag(record, "MAHJONG_ML_R12_RELEASE", "0"):
         with contextlib.suppress(Exception):
