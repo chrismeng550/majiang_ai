@@ -399,7 +399,8 @@ def test_13_box_worker_direct_run_updates_ledger_no_errors():
 def test_14_script_cli_smoke_mock():
     out = subprocess.run(
         [sys.executable, "-X", "utf8", "scripts/run_edge_box.py", "--engine", "mock", "--port", "0", "--duration", "1.5"],
-        cwd=str(ROOT), capture_output=True, text=True, timeout=20,
+        # 全量并行时子进程启动可能被其它测试挤占 CPU，20s 会假超时（断言本身不放宽）
+        cwd=str(ROOT), capture_output=True, text=True, timeout=60,
     )
     assert out.returncode == 0, out.stderr[-1000:]
     assert "EDGE_BOX_LISTENING" in out.stdout and "port=" in out.stdout

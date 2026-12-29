@@ -463,6 +463,20 @@ def _apply_river_tail_view(
         out = _hold.update(out, float(t), motion=motion, copies=copies, all_tr=all_tr, exclude_circle=_excl)
         if _hold.epoch != _ep0:
             record._river_epoch = int(getattr(record, "_river_epoch", 0) or 0) + 1
+    # RT 第十轮：纯显示墓碑（默认关）。只在视图末端给消失 ≥0.45s 且 <ttl 的行加灰显占位，
+    # 零 TableMemory 交互、零牌名回填；治 _drop_stale_occluded_history 单帧漏检剔除的 blink。
+    if _ov_flag_tail(record, "MAHJONG_DISPLAY_TOMBSTONE", "0"):
+        with contextlib.suppress(Exception):
+            from .display_tombstone import DisplayTombstone
+            from .river_live_preset import ov_float as _rlf_dt
+            _dt = getattr(record, "_display_tombstone", None)
+            if _dt is None:
+                _dt = DisplayTombstone(
+                    ttl_s=_rlf_dt(record, "MAHJONG_DISPLAY_TOMBSTONE_TTL", 3.0),
+                    gap_s=_rlf_dt(record, "MAHJONG_DISPLAY_TOMBSTONE_GAP", 0.45),
+                )
+                record._display_tombstone = _dt
+            out = _dt.update(out, float(t))
     return out
 
 
