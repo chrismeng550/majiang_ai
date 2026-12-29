@@ -51,6 +51,9 @@ def test_default_off_and_byte_identical_off_snapshot(monkeypatch):
 
     sys.path.insert(0, str(ROOT / "outputs/handoff_1226/ML_r9/scripts"))
     sys.path.insert(0, str(ROOT / "outputs/pkg_live"))
+    _v5 = ROOT / "outputs/pkg_live/cache_dyn_40_100_s3_v5.pkl"
+    if not _v5.exists():
+        pytest.skip("改前基准缓存 cache_dyn_40_100_s3_v5.pkl 不在本机（仅旧机器/未随库），跳过逐位比对")
     import off_snapshot as S
 
     hashes = []

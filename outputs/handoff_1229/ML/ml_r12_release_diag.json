@@ -1,0 +1,18 @@
+{
+ "cache_dyn_40_100_s3.pkl/on": {
+  "evidence": {
+   "reid_disagree": 2,
+   "conflict_flag": 3
+  },
+  "bad": [],
+  "released": 7
+ },
+ "cache_dyn_40_100_s3.pkl/on_strict": {
+  "evidence": {
+   "reid_disagree": 2,
+   "conflict_flag": 3
+  },
+  "bad": [],
+  "released": 7
+ }
+}

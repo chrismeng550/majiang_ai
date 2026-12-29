@@ -9,6 +9,8 @@ import os
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
@@ -79,6 +81,9 @@ def test_default_off_and_dual_cache_snapshot_sha256():
         sys.path.insert(0, str(ROOT / "outputs/handoff_1226/ML_r11/scripts"))
         sys.path.insert(0, str(ROOT / "outputs/pkg_live"))
         import stale_row_off_snapshot as S
+        missing = [c for c in S.CACHES.values() if not (ROOT / "outputs/pkg_live" / c).exists()]
+        if missing:
+            pytest.skip(f"改前基准缓存缺失（未随库）：{missing}，跳过逐位比对")
         for name, cache in S.CACHES.items():
             h, _ = S.snap(cache)
             assert h == PRE_EDIT_SHA[name], (name, h)

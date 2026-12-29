@@ -1,0 +1,1541 @@
+{
+  "seg": [
+    40.0,
+    100.0
+  ],
+  "sweep_S": [
+    0,
+    2,
+    3,
+    4,
+    5
+  ],
+  "base_cfg": {
+    "readmit_s": 3.0,
+    "min_hits": 2,
+    "cover_tiles": 0.6,
+    "max_per_frame": 0,
+    "require_observed": false
+  },
+  "caches": {
+    "dense": {
+      "cache": "cache_dyn_40_100_s3.pkl",
+      "metrics_by_S": {
+        "0": {
+          "P": 0.8631,
+          "R": 0.8287,
+          "Top1": 0.9644,
+          "pos_R": 0.8593,
+          "correct": 271,
+          "pred": 314,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            71,
+            34,
+            37
+          ],
+          "pending_leak": 13,
+          "dual_identity": 6,
+          "disappear": 73,
+          "reappear": 84,
+          "unique_tids": 35,
+          "readmit_total": 0,
+          "leak_cases": [
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                51
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                50
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                51
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                50
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "9万",
+              "pending_tids": [
+                59
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 82.902,
+              "gt": "北风",
+              "pending_tids": [
+                99,
+                101
+              ]
+            },
+            {
+              "t": 92.0,
+              "gt": "3筒",
+              "pending_tids": [
+                141
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "2万",
+              "pending_tids": [
+                176
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "3筒",
+              "pending_tids": [
+                176
+              ]
+            }
+          ]
+        },
+        "2": {
+          "P": 0.8707,
+          "R": 0.7829,
+          "Top1": 0.9624,
+          "pos_R": 0.8135,
+          "correct": 256,
+          "pred": 294,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            81,
+            32,
+            27
+          ],
+          "pending_leak": 13,
+          "dual_identity": 5,
+          "disappear": 90,
+          "reappear": 99,
+          "unique_tids": 39,
+          "readmit_total": 4,
+          "leak_cases": [
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                49
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                48
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                49
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                48
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "9万",
+              "pending_tids": [
+                59
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 82.902,
+              "gt": "9筒",
+              "pending_tids": [
+                99
+              ]
+            },
+            {
+              "t": 92.0,
+              "gt": "3筒",
+              "pending_tids": [
+                140
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "2万",
+              "pending_tids": [
+                173
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "3筒",
+              "pending_tids": [
+                173
+              ]
+            }
+          ],
+          "paired_vs_base": {
+            "n_common_snaps": 39,
+            "dedup_dP_pp": 0.76,
+            "dedup_dR_pp": -4.82,
+            "dedup_dTop1_pp": -0.19,
+            "raw_dP_pp": 0.76,
+            "raw_dR_pp": -4.58,
+            "raw_dTop1_pp": -0.2
+          },
+          "fixed_broken": {
+            "fixed": 3,
+            "broken": 17,
+            "net": -14
+          }
+        },
+        "3": {
+          "P": 0.8707,
+          "R": 0.7829,
+          "Top1": 0.9624,
+          "pos_R": 0.8135,
+          "correct": 256,
+          "pred": 294,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            81,
+            32,
+            27
+          ],
+          "pending_leak": 13,
+          "dual_identity": 5,
+          "disappear": 88,
+          "reappear": 97,
+          "unique_tids": 39,
+          "readmit_total": 4,
+          "leak_cases": [
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                49
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                48
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                49
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                48
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "9万",
+              "pending_tids": [
+                59
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 82.902,
+              "gt": "9筒",
+              "pending_tids": [
+                99
+              ]
+            },
+            {
+              "t": 92.0,
+              "gt": "3筒",
+              "pending_tids": [
+                140
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "2万",
+              "pending_tids": [
+                173
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "3筒",
+              "pending_tids": [
+                173
+              ]
+            }
+          ],
+          "paired_vs_base": {
+            "n_common_snaps": 39,
+            "dedup_dP_pp": 0.76,
+            "dedup_dR_pp": -4.82,
+            "dedup_dTop1_pp": -0.19,
+            "raw_dP_pp": 0.76,
+            "raw_dR_pp": -4.58,
+            "raw_dTop1_pp": -0.2
+          },
+          "fixed_broken": {
+            "fixed": 3,
+            "broken": 17,
+            "net": -14
+          }
+        },
+        "4": {
+          "P": 0.8707,
+          "R": 0.7829,
+          "Top1": 0.9624,
+          "pos_R": 0.8135,
+          "correct": 256,
+          "pred": 294,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            81,
+            32,
+            27
+          ],
+          "pending_leak": 13,
+          "dual_identity": 5,
+          "disappear": 87,
+          "reappear": 96,
+          "unique_tids": 39,
+          "readmit_total": 4,
+          "leak_cases": [
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                49
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                48
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                49
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                48
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "9万",
+              "pending_tids": [
+                59
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 82.902,
+              "gt": "9筒",
+              "pending_tids": [
+                99
+              ]
+            },
+            {
+              "t": 92.0,
+              "gt": "3筒",
+              "pending_tids": [
+                140
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "2万",
+              "pending_tids": [
+                173
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "3筒",
+              "pending_tids": [
+                173
+              ]
+            }
+          ],
+          "paired_vs_base": {
+            "n_common_snaps": 39,
+            "dedup_dP_pp": 0.76,
+            "dedup_dR_pp": -4.82,
+            "dedup_dTop1_pp": -0.19,
+            "raw_dP_pp": 0.76,
+            "raw_dR_pp": -4.58,
+            "raw_dTop1_pp": -0.2
+          },
+          "fixed_broken": {
+            "fixed": 3,
+            "broken": 17,
+            "net": -14
+          }
+        },
+        "5": {
+          "P": 0.8707,
+          "R": 0.7829,
+          "Top1": 0.9624,
+          "pos_R": 0.8135,
+          "correct": 256,
+          "pred": 294,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            81,
+            32,
+            27
+          ],
+          "pending_leak": 13,
+          "dual_identity": 5,
+          "disappear": 87,
+          "reappear": 96,
+          "unique_tids": 39,
+          "readmit_total": 3,
+          "leak_cases": [
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                49
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                48
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "发财",
+              "pending_tids": [
+                49
+              ]
+            },
+            {
+              "t": 67.406,
+              "gt": "北风",
+              "pending_tids": [
+                48
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "9万",
+              "pending_tids": [
+                59
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                58
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "西风",
+              "pending_tids": [
+                85
+              ]
+            },
+            {
+              "t": 82.902,
+              "gt": "9筒",
+              "pending_tids": [
+                99
+              ]
+            },
+            {
+              "t": 92.0,
+              "gt": "3筒",
+              "pending_tids": [
+                140
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "2万",
+              "pending_tids": [
+                173
+              ]
+            },
+            {
+              "t": 98.5,
+              "gt": "3筒",
+              "pending_tids": [
+                173
+              ]
+            }
+          ],
+          "paired_vs_base": {
+            "n_common_snaps": 39,
+            "dedup_dP_pp": 0.76,
+            "dedup_dR_pp": -4.82,
+            "dedup_dTop1_pp": -0.19,
+            "raw_dP_pp": 0.76,
+            "raw_dR_pp": -4.58,
+            "raw_dTop1_pp": -0.2
+          },
+          "fixed_broken": {
+            "fixed": 3,
+            "broken": 17,
+            "net": -14
+          }
+        }
+      }
+    },
+    "sparse": {
+      "cache": "cache_dyn_40_100.pkl",
+      "metrics_by_S": {
+        "0": {
+          "P": 0.7726,
+          "R": 0.6544,
+          "Top1": 0.8954,
+          "pos_R": 0.7309,
+          "correct": 214,
+          "pred": 277,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            39,
+            22,
+            11
+          ],
+          "pending_leak": 48,
+          "dual_identity": 9,
+          "disappear": 33,
+          "reappear": 41,
+          "unique_tids": 20,
+          "readmit_total": 0,
+          "leak_cases": [
+            {
+              "t": 68.0,
+              "gt": "北风",
+              "pending_tids": [
+                32
+              ]
+            },
+            {
+              "t": 69.268,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 69.768,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 71.643,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 72.887,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "北风",
+              "pending_tids": [
+                43
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            }
+          ]
+        },
+        "2": {
+          "P": 0.8044,
+          "R": 0.6667,
+          "Top1": 0.9198,
+          "pos_R": 0.7248,
+          "correct": 218,
+          "pred": 271,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            38,
+            19,
+            7
+          ],
+          "pending_leak": 51,
+          "dual_identity": 9,
+          "disappear": 31,
+          "reappear": 39,
+          "unique_tids": 20,
+          "readmit_total": 2,
+          "leak_cases": [
+            {
+              "t": 68.0,
+              "gt": "北风",
+              "pending_tids": [
+                32
+              ]
+            },
+            {
+              "t": 69.268,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 69.768,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 71.643,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 72.887,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "北风",
+              "pending_tids": [
+                43
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            }
+          ],
+          "paired_vs_base": {
+            "n_common_snaps": 39,
+            "dedup_dP_pp": 3.17,
+            "dedup_dR_pp": 1.28,
+            "dedup_dTop1_pp": 2.45,
+            "raw_dP_pp": 3.18,
+            "raw_dR_pp": 1.23,
+            "raw_dTop1_pp": 2.44
+          },
+          "fixed_broken": {
+            "fixed": 4,
+            "broken": 1,
+            "net": 3
+          }
+        },
+        "3": {
+          "P": 0.7726,
+          "R": 0.6544,
+          "Top1": 0.8954,
+          "pos_R": 0.7309,
+          "correct": 214,
+          "pred": 277,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            39,
+            22,
+            11
+          ],
+          "pending_leak": 48,
+          "dual_identity": 9,
+          "disappear": 33,
+          "reappear": 41,
+          "unique_tids": 20,
+          "readmit_total": 0,
+          "leak_cases": [
+            {
+              "t": 68.0,
+              "gt": "北风",
+              "pending_tids": [
+                32
+              ]
+            },
+            {
+              "t": 69.268,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 69.768,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 71.643,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 72.887,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "北风",
+              "pending_tids": [
+                43
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            }
+          ],
+          "paired_vs_base": {
+            "n_common_snaps": 39,
+            "dedup_dP_pp": 0.0,
+            "dedup_dR_pp": 0.0,
+            "dedup_dTop1_pp": 0.0,
+            "raw_dP_pp": 0.0,
+            "raw_dR_pp": 0.0,
+            "raw_dTop1_pp": 0.0
+          },
+          "fixed_broken": {
+            "fixed": 0,
+            "broken": 0,
+            "net": 0
+          }
+        },
+        "4": {
+          "P": 0.7726,
+          "R": 0.6544,
+          "Top1": 0.8954,
+          "pos_R": 0.7309,
+          "correct": 214,
+          "pred": 277,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            39,
+            22,
+            11
+          ],
+          "pending_leak": 48,
+          "dual_identity": 9,
+          "disappear": 33,
+          "reappear": 41,
+          "unique_tids": 20,
+          "readmit_total": 0,
+          "leak_cases": [
+            {
+              "t": 68.0,
+              "gt": "北风",
+              "pending_tids": [
+                32
+              ]
+            },
+            {
+              "t": 69.268,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 69.768,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 71.643,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 72.887,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "北风",
+              "pending_tids": [
+                43
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            }
+          ],
+          "paired_vs_base": {
+            "n_common_snaps": 39,
+            "dedup_dP_pp": 0.0,
+            "dedup_dR_pp": 0.0,
+            "dedup_dTop1_pp": 0.0,
+            "raw_dP_pp": 0.0,
+            "raw_dR_pp": 0.0,
+            "raw_dTop1_pp": 0.0
+          },
+          "fixed_broken": {
+            "fixed": 0,
+            "broken": 0,
+            "net": 0
+          }
+        },
+        "5": {
+          "P": 0.7726,
+          "R": 0.6544,
+          "Top1": 0.8954,
+          "pos_R": 0.7309,
+          "correct": 214,
+          "pred": 277,
+          "gt": 327,
+          "snaps": 39,
+          "churn": [
+            39,
+            22,
+            11
+          ],
+          "pending_leak": 48,
+          "dual_identity": 9,
+          "disappear": 33,
+          "reappear": 41,
+          "unique_tids": 20,
+          "readmit_total": 0,
+          "leak_cases": [
+            {
+              "t": 68.0,
+              "gt": "北风",
+              "pending_tids": [
+                32
+              ]
+            },
+            {
+              "t": 69.268,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 69.768,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.3,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "西风",
+              "pending_tids": [
+                34
+              ]
+            },
+            {
+              "t": 70.843,
+              "gt": "北风",
+              "pending_tids": [
+                33
+              ]
+            },
+            {
+              "t": 71.643,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "北风",
+              "pending_tids": [
+                36
+              ]
+            },
+            {
+              "t": 72.163,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 72.887,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "北风",
+              "pending_tids": [
+                43
+              ]
+            },
+            {
+              "t": 74.326,
+              "gt": "西风",
+              "pending_tids": [
+                40
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 74.96,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "红中",
+              "pending_tids": [
+                38,
+                46
+              ]
+            },
+            {
+              "t": 75.46,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            },
+            {
+              "t": 76.0,
+              "gt": "北风",
+              "pending_tids": [
+                45
+              ]
+            },
+            {
+              "t": 76.187,
+              "gt": "红中",
+              "pending_tids": [
+                38
+              ]
+            }
+          ],
+          "paired_vs_base": {
+            "n_common_snaps": 39,
+            "dedup_dP_pp": 0.0,
+            "dedup_dR_pp": 0.0,
+            "dedup_dTop1_pp": 0.0,
+            "raw_dP_pp": 0.0,
+            "raw_dR_pp": 0.0,
+            "raw_dTop1_pp": 0.0
+          },
+          "fixed_broken": {
+            "fixed": 0,
+            "broken": 0,
+            "net": 0
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 7.5
+}

@@ -7,7 +7,7 @@ import pickle
 import sys
 from pathlib import Path
 
-ROOT = Path("D:/AI-Projects/mahjong_ai_v1")
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "outputs/pkg_live"))
 

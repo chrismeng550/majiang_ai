@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
@@ -49,6 +51,8 @@ def test_default_off_and_snapshot_sha256(monkeypatch):
         assert _mem().recheck_conflict is False
         sys.path.insert(0, str(ROOT / "outputs/handoff_1226/ML_r10/scripts"))
         sys.path.insert(0, str(ROOT / "outputs/pkg_live"))
+        if not (ROOT / "outputs/pkg_live/cache_dyn_40_100_s3_v5.pkl").exists():
+            pytest.skip("改前基准缓存 cache_dyn_40_100_s3_v5.pkl 不在本机（仅旧机器/未随库），跳过逐位比对")
         import sched_off_snapshot as S
         assert S.snap_for_env(None, "0")[0] == PRE_EDIT_SHA_OFF
         assert S.snap_for_env("0", "0")[0] == PRE_EDIT_SHA_OFF
