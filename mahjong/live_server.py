@@ -579,6 +579,12 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     "clear_on_rebind_jump": _rl_env_flag(record, "MAHJONG_REID_JUMP_CLEAR", "0"),
                 },
             )
+    # RT 第八轮：检测调度去重（默认关）。meld 帧把中央 ROI + 两条副露带 ROI 合并为一次宽覆盖
+    # 调用（4 次 D-FINE → 3 次），非 meld 帧逐字不变。真机 corr(n_raw_frames, P)=+0.81 吞吐杠杆。
+    if _rl_env_flag(record, "MAHJONG_RT_DETECT_SCHED", "0"):
+        with contextlib.suppress(Exception):
+            from .rt_detect_sched_cand import install_rt_detect_sched
+            install_rt_detect_sched(engine, enabled=True)
     # 主线 r10：陈旧错名行释放+新行接手（ML R12，默认 0，行为不变；绝不改 label，只退役+接手保 seq/first_t）
     if _rl_env_flag(record, "MAHJONG_ML_R12_RELEASE", "0"):
         with contextlib.suppress(Exception):

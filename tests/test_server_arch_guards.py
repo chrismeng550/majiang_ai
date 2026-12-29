@@ -90,6 +90,7 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_RELEASE_DRIFTED_LOCK",
         "MAHJONG_ML_R12_RELEASE",          # 主线 r10：默认关 R12 接线块
         "MAHJONG_REID_POOL_HYGIENE",       # 主线 r12：默认关 reid 票池卫生接线块
+        "MAHJONG_RT_DETECT_SCHED",         # RT 第八轮：默认关检测调度去重接线块
     )
 
     def strip_release_hook(fn_node):
