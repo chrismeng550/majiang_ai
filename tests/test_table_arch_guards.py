@@ -12,6 +12,10 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 BASE_COMMIT = "01beb4a912049ce15b4aada227742c7432bff83f"
+# 主线 r10（2026-12-29）评审并有意修改的方法（死牌身份修复 P0 新增 dead_tile_rebind* 参数）：
+# 与评审后快照逐字比对；未经评审再改将同样失败（断言未放宽，只是重钉基准）。
+PINNED_INIT = ROOT / "outputs" / "handoff_1229" / "MAIN" / "tm_init_pinned_r10.py"
+PINNED_MOVED = {"__init__"}
 
 STAY = ["update", "_decide", "_observe", "_chain", "_new_track", "_prune_duplicates"]
 INIT_MOVED = ["__init__", "_reset", "_reset_keep_ledger", "_call_lookup",
@@ -92,13 +96,19 @@ def test_moved_methods_verbatim_and_mixin_ownership():
                         "TableMemoryInitMixin", set(INIT_MOVED))
     after_live = _funcs(ast.parse(Path(TL.__file__).read_text(encoding="utf-8")),
                         "TableMemoryLiveFlagsMixin", set(LIVE_MOVED))
+    pinned = (_funcs(ast.parse(Path(PINNED_INIT).read_text(encoding="utf-8")),
+                     "TableMemoryInitMixin", PINNED_MOVED) if PINNED_INIT.exists() else {})
     assert set(after_init) == set(INIT_MOVED)
     assert set(after_live) == set(LIVE_MOVED)
     for name, expected_cls, after in (
         [(n, TI.TableMemoryInitMixin, after_init) for n in INIT_MOVED]
         + [(n, TL.TableMemoryLiveFlagsMixin, after_live) for n in LIVE_MOVED]
     ):
-        assert after[name] == before[name], f"搬移方法 {name} AST 不一致"
+        if name in PINNED_MOVED:
+            assert pinned.get(name) == after[name], (
+                f"搬移方法 {name} 与主线 r10 评审后基准不一致（如需改动请重新评审并更新快照）")
+        else:
+            assert after[name] == before[name], f"搬移方法 {name} AST 不一致"
         assert name not in TM.TableMemory.__dict__, f"{name} 不应留在主类"
         assert expected_cls.__dict__[name] is getattr(TM.TableMemory, name), (
             f"{name} MRO 解析归属不是 {expected_cls.__name__}"

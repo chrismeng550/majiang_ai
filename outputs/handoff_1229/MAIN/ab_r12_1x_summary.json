@@ -1,0 +1,258 @@
+{
+  "tag": "MAIN_r10_ab_r12_1x",
+  "seg": [
+    60.0,
+    100.0
+  ],
+  "seq": [
+    "rel",
+    "rel_dr",
+    "rel_r12",
+    "rel_r12_nr",
+    "rel_r12_nr",
+    "rel_r12",
+    "rel_dr",
+    "rel"
+  ],
+  "agg_mean_per_mode": {
+    "rel": {
+      "P": 0.6099,
+      "R": 0.4708,
+      "Top1": 0.6608,
+      "pos_R": 0.7111,
+      "pred_rows": 201.5,
+      "correct": 122.5,
+      "snaps": 29.5,
+      "n_raw_frames": 54.5,
+      "lag_mean": 1.9215,
+      "river_unique_ids": 27.5,
+      "river_label_flip_tids": 0.5,
+      "churn_mean": {
+        "removed_events": 31.0,
+        "renamed_at_pos_events": 7.5,
+        "order_inversions": 17.0
+      },
+      "per_pass": [
+        {
+          "P": 0.6298,
+          "R": 0.5135,
+          "Top1": 0.6826,
+          "lag_mean": 2.809,
+          "n_raw_frames": 39,
+          "churn": {
+            "removed_events": 19,
+            "renamed_at_pos_events": 4,
+            "order_inversions": 15
+          }
+        },
+        {
+          "P": 0.5901,
+          "R": 0.4281,
+          "Top1": 0.639,
+          "lag_mean": 1.034,
+          "n_raw_frames": 70,
+          "churn": {
+            "removed_events": 43,
+            "renamed_at_pos_events": 11,
+            "order_inversions": 19
+          }
+        }
+      ]
+    },
+    "rel_dr": {
+      "P": 0.5325,
+      "R": 0.4793,
+      "Top1": 0.5803,
+      "pos_R": 0.8265,
+      "pred_rows": 285.0,
+      "correct": 152.0,
+      "snaps": 38.5,
+      "n_raw_frames": 75.5,
+      "lag_mean": 0.9565,
+      "river_unique_ids": 32.0,
+      "river_label_flip_tids": 0.0,
+      "churn_mean": {
+        "removed_events": 43.0,
+        "renamed_at_pos_events": 8.5,
+        "order_inversions": 18.0
+      },
+      "per_pass": [
+        {
+          "P": 0.4946,
+          "R": 0.451,
+          "Top1": 0.5412,
+          "lag_mean": 1.033,
+          "n_raw_frames": 72,
+          "churn": {
+            "removed_events": 37,
+            "renamed_at_pos_events": 8,
+            "order_inversions": 7
+          }
+        },
+        {
+          "P": 0.5704,
+          "R": 0.5076,
+          "Top1": 0.6194,
+          "lag_mean": 0.88,
+          "n_raw_frames": 79,
+          "churn": {
+            "removed_events": 49,
+            "renamed_at_pos_events": 9,
+            "order_inversions": 29
+          }
+        }
+      ]
+    },
+    "rel_r12": {
+      "P": 0.7552,
+      "R": 0.6087,
+      "Top1": 0.866,
+      "pos_R": 0.7027,
+      "pred_rows": 257.0,
+      "correct": 194.0,
+      "snaps": 38.0,
+      "n_raw_frames": 68.5,
+      "lag_mean": 1.1025,
+      "river_unique_ids": 29.0,
+      "river_label_flip_tids": 1.0,
+      "churn_mean": {
+        "removed_events": 35.0,
+        "renamed_at_pos_events": 8.0,
+        "order_inversions": 13.5
+      },
+      "per_pass": [
+        {
+          "P": 0.7424,
+          "R": 0.6302,
+          "Top1": 0.8711,
+          "lag_mean": 1.055,
+          "n_raw_frames": 71,
+          "churn": {
+            "removed_events": 36,
+            "renamed_at_pos_events": 7,
+            "order_inversions": 16
+          }
+        },
+        {
+          "P": 0.768,
+          "R": 0.5872,
+          "Top1": 0.861,
+          "lag_mean": 1.15,
+          "n_raw_frames": 66,
+          "churn": {
+            "removed_events": 34,
+            "renamed_at_pos_events": 9,
+            "order_inversions": 11
+          }
+        }
+      ]
+    },
+    "rel_r12_nr": {
+      "P": 0.6905,
+      "R": 0.6057,
+      "Top1": 0.7767,
+      "pos_R": 0.7799,
+      "pred_rows": 274.5,
+      "correct": 189.5,
+      "snaps": 37.5,
+      "n_raw_frames": 63.0,
+      "lag_mean": 1.179,
+      "river_unique_ids": 29.0,
+      "river_label_flip_tids": 0.0,
+      "churn_mean": {
+        "removed_events": 38.5,
+        "renamed_at_pos_events": 5.0,
+        "order_inversions": 16.0
+      },
+      "per_pass": [
+        {
+          "P": 0.6877,
+          "R": 0.5994,
+          "Top1": 0.7747,
+          "lag_mean": 1.066,
+          "n_raw_frames": 70,
+          "churn": {
+            "removed_events": 41,
+            "renamed_at_pos_events": 5,
+            "order_inversions": 17
+          }
+        },
+        {
+          "P": 0.6932,
+          "R": 0.612,
+          "Top1": 0.7787,
+          "lag_mean": 1.292,
+          "n_raw_frames": 56,
+          "churn": {
+            "removed_events": 36,
+            "renamed_at_pos_events": 5,
+            "order_inversions": 15
+          }
+        }
+      ]
+    }
+  },
+  "pairwise_paired_delta": {
+    "rel_dr - rel": {
+      "n_pairs": 4,
+      "common_snaps_mean": 29.0,
+      "dedup_dP_pp": -9.402,
+      "dedup_dR_pp": -2.098,
+      "dedup_dTop1_pp": -11.217,
+      "raw_dP_pp": -9.402,
+      "raw_dR_pp": -2.12,
+      "raw_dTop1_pp": -11.115
+    },
+    "rel_r12 - rel": {
+      "n_pairs": 4,
+      "common_snaps_mean": 28.8,
+      "dedup_dP_pp": 13.843,
+      "dedup_dR_pp": 12.56,
+      "dedup_dTop1_pp": 18.178,
+      "raw_dP_pp": 13.843,
+      "raw_dR_pp": 11.957,
+      "raw_dTop1_pp": 18.39
+    },
+    "rel_r12_nr - rel": {
+      "n_pairs": 4,
+      "common_snaps_mean": 28.5,
+      "dedup_dP_pp": 6.458,
+      "dedup_dR_pp": 12.363,
+      "dedup_dTop1_pp": 8.215,
+      "raw_dP_pp": 6.928,
+      "raw_dR_pp": 12.21,
+      "raw_dTop1_pp": 8.748
+    },
+    "rel_r12 - rel_dr": {
+      "n_pairs": 4,
+      "common_snaps_mean": 37.5,
+      "dedup_dP_pp": 21.753,
+      "dedup_dR_pp": 14.232,
+      "dedup_dTop1_pp": 28.275,
+      "raw_dP_pp": 21.753,
+      "raw_dR_pp": 13.785,
+      "raw_dTop1_pp": 28.275
+    },
+    "rel_r12_nr - rel_dr": {
+      "n_pairs": 4,
+      "common_snaps_mean": 37.0,
+      "dedup_dP_pp": 15.283,
+      "dedup_dR_pp": 13.113,
+      "dedup_dTop1_pp": 19.365,
+      "raw_dP_pp": 15.473,
+      "raw_dR_pp": 12.942,
+      "raw_dTop1_pp": 19.495
+    },
+    "rel_r12_nr - rel_r12": {
+      "n_pairs": 4,
+      "common_snaps_mean": 36.5,
+      "dedup_dP_pp": -6.172,
+      "dedup_dR_pp": -0.315,
+      "dedup_dTop1_pp": -8.49,
+      "raw_dP_pp": -5.782,
+      "raw_dR_pp": 0.045,
+      "raw_dTop1_pp": -8.225
+    }
+  },
+  "note": "pass0(rel) 为预热影响轮（n_raw_frames=39、lag 2.81），均值已含它；配对口径用共同快照，受该轮影响较小"
+}

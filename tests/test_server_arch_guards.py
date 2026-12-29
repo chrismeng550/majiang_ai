@@ -90,7 +90,10 @@ def test_guarded_core_bodies_untouched():
         c = ast.parse(ast.unparse(fn_node)).body[0]
         c.body = [
             s for s in c.body
-            if not (isinstance(s, ast.If) and "MAHJONG_RELEASE_DRIFTED_LOCK" in ast.unparse(s))
+            if not (isinstance(s, ast.If) and (
+                "MAHJONG_RELEASE_DRIFTED_LOCK" in ast.unparse(s)
+                or "MAHJONG_ML_R12_RELEASE" in ast.unparse(s)   # 主线 r10：默认关 R12 接线块（同机制）
+            ))
         ]
         return c
 

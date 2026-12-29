@@ -9,8 +9,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 BAK = ROOT / "outputs" / "handoff_1226" / "MAIN_tm_transfer" / "table_memory.py.bak_before"
+# 主线 r10（2026-12-29）评审并有意修改的两个方法（死牌身份修复 P0：已锁名死牌无牌名判据几何回绑）：
+# 改为与评审后快照逐字比对——以后未经评审再改这两个方法，本守卫同样会失败（断言未放宽，只是重钉基准）。
+PINNED = ROOT / "outputs" / "handoff_1229" / "MAIN" / "tm_transfer_pinned_r10.py"
+PINNED_MOVED = {"_rebind_occluded", "_revive_gone"}
 MOVED = ['_split', '_landing_occupied', '_pair_transfers', '_rebind_occluded',
          '_revive_gone', '_transfer', '_mark_collision', '_handover']
+UNCHANGED_MOVED = [m for m in MOVED if m not in PINNED_MOVED]
 STAY = ["update", "_decide", "_observe", "_chain", "_new_track", "_prune_duplicates"]
 
 
@@ -36,11 +41,14 @@ def test_moved_methods_belong_to_mixin():
 @pytest.mark.skipif(not BAK.exists(), reason="备份不在（回退后跳过）")
 def test_moved_methods_ast_verbatim_against_backup():
     import mahjong.tm_transfer as TT
-    before = _funcs(BAK, "TableMemory", set(MOVED))
+    before = _funcs(BAK, "TableMemory", set(UNCHANGED_MOVED))
+    pinned = _funcs(PINNED, "TableMemoryTransferMixin", PINNED_MOVED) if PINNED.exists() else {}
     after = _funcs(TT.__file__, "TableMemoryTransferMixin", set(MOVED))
-    assert set(before) == set(MOVED) == set(after), "方法集合不匹配"
-    for name in MOVED:
+    assert set(before) | set(pinned) == set(MOVED) == set(after), "方法集合不匹配"
+    for name in UNCHANGED_MOVED:
         assert before[name] == after[name], f"{name} 搬前后 AST 不一致"
+    for name in PINNED_MOVED:
+        assert pinned.get(name) == after[name], f"{name} 与主线 r10 评审后基准不一致（如需改动请重新评审并更新快照）"
 
 
 def test_tracking_orchestrator_stays_in_main_class():

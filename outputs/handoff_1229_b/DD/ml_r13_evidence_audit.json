@@ -1,0 +1,436 @@
+{
+  "note": "R12 收紧默认释放画像；correct=该行本来正确(误放)",
+  "caches": {
+    "dense": {
+      "released_total": 14,
+      "handovers_row": 6,
+      "handovers_det": 8,
+      "errors": 0,
+      "family_trigger": {
+        "det_streak": 4,
+        "conflict_flag": 5,
+        "reid_disagree": 9,
+        "votes_disagree": 2
+      },
+      "family_gt_correctness": {
+        "reid_disagree": {
+          "no_gt": 8,
+          "wrong": 1
+        },
+        "votes_disagree": {
+          "wrong": 2
+        },
+        "refresh_disagree": {},
+        "conflict_flag": {
+          "no_gt": 4,
+          "wrong": 1
+        },
+        "det_streak": {
+          "no_gt": 3,
+          "wrong": 1
+        }
+      },
+      "reid_only_vs_corrob": {
+        "reid_only": 9,
+        "reid_with_corrob": 0
+      },
+      "reid_span_buckets": {
+        "0-3s": 8,
+        "12-+s": 1
+      },
+      "misrelease_hits_all": {},
+      "misrelease_hits_reid": {},
+      "long_reid_only_events": [
+        {
+          "t": 70.9,
+          "tid": 42,
+          "hits": 33,
+          "was": "北风",
+          "new_tile": "9万",
+          "gt": "wrong",
+          "gt_tile": "9万",
+          "reid_streak": 1
+        },
+        {
+          "t": 77.5,
+          "tid": 45,
+          "hits": 24,
+          "was": "1条",
+          "new_tile": "红中",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_streak": 1
+        },
+        {
+          "t": 84.7,
+          "tid": 95,
+          "hits": 25,
+          "was": "发财",
+          "new_tile": "北风",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_streak": 1
+        },
+        {
+          "t": 88.0,
+          "tid": 2,
+          "hits": 104,
+          "was": "9万",
+          "new_tile": "3筒",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_streak": 44
+        },
+        {
+          "t": 99.7,
+          "tid": 118,
+          "hits": 38,
+          "was": "西风",
+          "new_tile": "白板",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_streak": 1
+        }
+      ],
+      "events": [
+        {
+          "t": 57.4,
+          "tid": 1,
+          "evidence": [
+            "conflict_flag",
+            "det_streak"
+          ],
+          "hits": 18,
+          "was": "白板",
+          "new_tile": "西风",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": null
+        },
+        {
+          "t": 59.2,
+          "tid": 35,
+          "evidence": [
+            "conflict_flag",
+            "det_streak"
+          ],
+          "hits": 6,
+          "was": "白板",
+          "new_tile": "西风",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": null
+        },
+        {
+          "t": 61.0,
+          "tid": 33,
+          "evidence": [
+            "conflict_flag",
+            "reid_disagree"
+          ],
+          "hits": 11,
+          "was": "白板",
+          "new_tile": "西风",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 60.9999999999998
+        },
+        {
+          "t": 64.3,
+          "tid": 48,
+          "evidence": [
+            "votes_disagree"
+          ],
+          "hits": 3,
+          "was": "3筒",
+          "new_tile": "北风",
+          "gt": "wrong",
+          "gt_tile": "北风",
+          "reid_first_t": null
+        },
+        {
+          "t": 70.9,
+          "tid": 42,
+          "evidence": [
+            "reid_disagree"
+          ],
+          "hits": 33,
+          "was": "北风",
+          "new_tile": "9万",
+          "gt": "wrong",
+          "gt_tile": "9万",
+          "reid_first_t": 70.89999999999971
+        },
+        {
+          "t": 77.5,
+          "tid": 45,
+          "evidence": [
+            "reid_disagree"
+          ],
+          "hits": 24,
+          "was": "1条",
+          "new_tile": "红中",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 77.49999999999964
+        },
+        {
+          "t": 77.8,
+          "tid": 72,
+          "evidence": [
+            "conflict_flag",
+            "reid_disagree"
+          ],
+          "hits": 17,
+          "was": "白板",
+          "new_tile": "1条",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 77.79999999999964
+        },
+        {
+          "t": 84.7,
+          "tid": 95,
+          "evidence": [
+            "reid_disagree"
+          ],
+          "hits": 25,
+          "was": "发财",
+          "new_tile": "北风",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 84.69999999999958
+        },
+        {
+          "t": 86.8,
+          "tid": 91,
+          "evidence": [
+            "det_streak",
+            "reid_disagree"
+          ],
+          "hits": 5,
+          "was": "3筒",
+          "new_tile": "发财",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 86.49999999999956
+        },
+        {
+          "t": 88.0,
+          "tid": 2,
+          "evidence": [
+            "reid_disagree"
+          ],
+          "hits": 104,
+          "was": "9万",
+          "new_tile": "3筒",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 75.09999999999967
+        },
+        {
+          "t": 89.8,
+          "tid": 145,
+          "evidence": [
+            "votes_disagree"
+          ],
+          "hits": 3,
+          "was": "5筒",
+          "new_tile": "3筒",
+          "gt": "wrong",
+          "gt_tile": "3筒",
+          "reid_first_t": null
+        },
+        {
+          "t": 91.6,
+          "tid": 108,
+          "evidence": [
+            "conflict_flag",
+            "det_streak"
+          ],
+          "hits": 23,
+          "was": "3筒",
+          "new_tile": "西风",
+          "gt": "wrong",
+          "gt_tile": "西风",
+          "reid_first_t": null
+        },
+        {
+          "t": 96.1,
+          "tid": 169,
+          "evidence": [
+            "reid_disagree"
+          ],
+          "hits": 7,
+          "was": "8条",
+          "new_tile": "南风",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 96.09999999999947
+        },
+        {
+          "t": 99.7,
+          "tid": 118,
+          "evidence": [
+            "reid_disagree"
+          ],
+          "hits": 38,
+          "was": "西风",
+          "new_tile": "白板",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 99.69999999999943
+        }
+      ]
+    },
+    "sparse": {
+      "released_total": 7,
+      "handovers_row": 4,
+      "handovers_det": 3,
+      "errors": 0,
+      "family_trigger": {
+        "conflict_flag": 5,
+        "votes_disagree": 1,
+        "reid_disagree": 1,
+        "det_streak": 1
+      },
+      "family_gt_correctness": {
+        "reid_disagree": {
+          "correct": 1
+        },
+        "votes_disagree": {
+          "correct": 1
+        },
+        "refresh_disagree": {},
+        "conflict_flag": {
+          "wrong": 1,
+          "correct": 1,
+          "no_gt": 3
+        },
+        "det_streak": {
+          "correct": 1
+        }
+      },
+      "reid_only_vs_corrob": {
+        "reid_only": 1,
+        "reid_with_corrob": 0
+      },
+      "reid_span_buckets": {
+        "0-3s": 1
+      },
+      "misrelease_hits_all": {
+        "10": 2,
+        "30": 1
+      },
+      "misrelease_hits_reid": {
+        "30": 1
+      },
+      "long_reid_only_events": [
+        {
+          "t": 85.9,
+          "tid": 9,
+          "hits": 37,
+          "was": "3筒",
+          "new_tile": "1条",
+          "gt": "correct",
+          "gt_tile": "3筒",
+          "reid_streak": 1
+        }
+      ],
+      "events": [
+        {
+          "t": 64.3,
+          "tid": 11,
+          "evidence": [
+            "conflict_flag"
+          ],
+          "hits": 9,
+          "was": "白板",
+          "new_tile": "北风",
+          "gt": "wrong",
+          "gt_tile": "北风",
+          "reid_first_t": null
+        },
+        {
+          "t": 83.2,
+          "tid": 27,
+          "evidence": [
+            "votes_disagree"
+          ],
+          "hits": 11,
+          "was": "8条",
+          "new_tile": "北风",
+          "gt": "correct",
+          "gt_tile": "8条",
+          "reid_first_t": null
+        },
+        {
+          "t": 85.9,
+          "tid": 9,
+          "evidence": [
+            "reid_disagree"
+          ],
+          "hits": 37,
+          "was": "3筒",
+          "new_tile": "1条",
+          "gt": "correct",
+          "gt_tile": "3筒",
+          "reid_first_t": 85.9000000000001
+        },
+        {
+          "t": 90.4,
+          "tid": 53,
+          "evidence": [
+            "conflict_flag",
+            "det_streak"
+          ],
+          "hits": 10,
+          "was": "北风",
+          "new_tile": "红中",
+          "gt": "correct",
+          "gt_tile": "北风",
+          "reid_first_t": null
+        },
+        {
+          "t": 91.3,
+          "tid": 28,
+          "evidence": [
+            "conflict_flag"
+          ],
+          "hits": 6,
+          "was": "北风",
+          "new_tile": "3筒",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": 86.80000000000011
+        },
+        {
+          "t": 93.1,
+          "tid": 65,
+          "evidence": [
+            "conflict_flag"
+          ],
+          "hits": 10,
+          "was": "北风",
+          "new_tile": "发财",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": null
+        },
+        {
+          "t": 94.0,
+          "tid": 30,
+          "evidence": [
+            "conflict_flag"
+          ],
+          "hits": 21,
+          "was": "北风",
+          "new_tile": "3筒",
+          "gt": "no_gt",
+          "gt_tile": null,
+          "reid_first_t": null
+        }
+      ]
+    }
+  }
+}

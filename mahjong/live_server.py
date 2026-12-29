@@ -556,6 +556,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     "release_px": _rl_env_float(record, "MAHJONG_RELEASE_DRIFT_PX", 45.0),
                     "streak_required": int(_rl_env_float(record, "MAHJONG_RELEASE_DRIFT_STREAK", 2)),
                 },
+                release_to_gone=_rl_env_flag(record, "MAHJONG_RELEASE_TO_GONE", "0"),
             )
     if _rl_env_flag(record, "MAHJONG_SURGICAL_REFRESH", "0"):
         with contextlib.suppress(Exception):
@@ -564,6 +565,18 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 memory, enabled=True,
                 min_cls_conf=_rl_env_float(record, "MAHJONG_SURGICAL_MIN_CLS_CONF", 0.85),
                 max_anchor_shift_px=_rl_env_float(record, "MAHJONG_SURGICAL_ANCHOR_PX", 25.0),
+            )
+    # 主线 r10：陈旧错名行释放+新行接手（ML R12，默认 0，行为不变；绝不改 label，只退役+接手保 seq/first_t）
+    if _rl_env_flag(record, "MAHJONG_ML_R12_RELEASE", "0"):
+        with contextlib.suppress(Exception):
+            from .ml_r12_stale_release_cand import install_ml_r12_release
+            install_ml_r12_release(
+                memory, enabled=True,
+                config={
+                    "reid_evidence_enabled": _rl_env_flag(record, "MAHJONG_ML_R12_REID_EVIDENCE", "1"),
+                    "max_per_frame": int(_rl_env_float(record, "MAHJONG_ML_R12_MAX_PER_FRAME", 2)),
+                    "handover_seq": _rl_env_flag(record, "MAHJONG_ML_R12_HANDOVER_SEQ", "1"),
+                },
             )
     _sync_marks(record)   # 当前会话内的标记（历史回放默认已由铁律开关关闭）：能对上桌上已有的牌就绑上
     hand_stab = HandStabilizer()

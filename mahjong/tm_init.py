@@ -106,6 +106,8 @@ class TableMemoryInitMixin:
         assoc_min_vel: float = 0.10,  # 速度超过此值才用运动方向连续性（张/帧）
         rebind_dist: float = 1.0,   # 遮挡重出现重绑：旧轨迹在原位置附近重现允许的最大位移（张牌）
         rebind_window: float = 4.0,  # 遮挡重出现重绑：旧轨迹消失到重现的最大时间间隔（秒）
+        dead_tile_rebind: bool = False,  # 已锁名死牌几何回绑通道：不看检测牌名（默认关，MAHJONG_DEAD_TILE_REBIND=1 开启）
+        dead_tile_rebind_dist: float = 1.0,  # 几何回绑通道的最大位移（张牌）：只按距离+尺寸+时间窗接回，不看牌名
         revive_gone_dist: float = 0.75,  # R8-P4：已离开画面的已确认牌（_gone）在原位置重现时复活原轨迹的最大位移（张牌）
         revive_gone_window: float = 45.0,  # R8-P4：_gone 轨迹多久以内允许复活（秒）
         revive_gone_move_dist: float = 1.8,  # R8-P11B：被推走后重现——位移上限（张牌）；还要过“本帧局部运动同向”门
@@ -219,6 +221,9 @@ class TableMemoryInitMixin:
         self.assoc_min_vel = float(assoc_min_vel)
         self.rebind_dist = float(rebind_dist)
         self.rebind_window = float(rebind_window)
+        # 死牌身份修复 P0：已锁名死牌不看牌名回绑（默认关，env MAHJONG_DEAD_TILE_REBIND=1 开启）
+        self.dead_tile_rebind = bool(dead_tile_rebind) or env_flag_truthy("MAHJONG_DEAD_TILE_REBIND", default=False)
+        self.dead_tile_rebind_dist = float(dead_tile_rebind_dist)
         self.revive_gone_dist = float(revive_gone_dist)
         self.revive_gone_window = float(revive_gone_window)
         self.revive_gone_move_dist = float(revive_gone_move_dist)

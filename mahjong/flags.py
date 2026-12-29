@@ -164,6 +164,12 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_RELEASE_DRIFTED_LOCK": "0",  # 锁定轨迹运动补偿位移超阈连续N帧退役旧绑定（不改 label，位移解绑）
     "MAHJONG_RELEASE_DRIFT_PX": "45",
     "MAHJONG_RELEASE_DRIFT_STREAK": "2",
+    "MAHJONG_DEAD_TILE_REBIND": "0",  # 死牌身份修复 P0：已锁名死牌无牌名判据几何回绑（_rebind_occluded/_revive_gone）
+    "MAHJONG_RELEASE_TO_GONE": "0",   # 死牌身份修复 P0：位移解绑转 _gone 保留身份（可复活，removed=True 不设 retracted）
+    "MAHJONG_ML_R12_RELEASE": "0",    # 主线 r10：陈旧错名行释放+新行接手（绝不改 label，保 seq/first_t 原子交接）
+    "MAHJONG_ML_R12_REID_EVIDENCE": "1",  # R12 是否允许 reid 票池作反证族（0=彻底关掉 reid 族，DD R13 审计方向）
+    "MAHJONG_ML_R12_MAX_PER_FRAME": "2",  # R12 每帧最多释放/接手数（安全阀）
+    "MAHJONG_ML_R12_HANDOVER_SEQ": "1",   # R12 后继是否继承旧行 seq/first_t（0=只释放不保位）
     "MAHJONG_HAND_V2_GAP_S": "0.6",      # 手牌 v2_pending 提前复核间隔秒数覆盖（默认 0.6 与旧常量一致）
     "MAHJONG_ROI_GAP": "1.0",            # 中央 ROI 间隔秒数覆盖（默认 1.0 与原局部常量一致）
     "MAHJONG_TRACK_FIX_MEMORY": "0",

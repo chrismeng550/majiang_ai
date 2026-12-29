@@ -46,6 +46,10 @@ def cpu_river_fast_rel_preset_env(release_px: float = 60.0, streak: int = 3) -> 
     ov["MAHJONG_RELEASE_DRIFTED_LOCK"] = "1"
     ov["MAHJONG_RELEASE_DRIFT_PX"] = str(release_px)
     ov["MAHJONG_RELEASE_DRIFT_STREAK"] = str(streak)
+    # 主线 r11（2026-12-29）真机四臂 ABBA：R12 陈旧错名行释放+接手 dP +18.30 / dR +18.15 / dTop1 +22.48pp，
+    # churn 三项全降（removed 43→34、renamed 11→9、顺序逆数 19→11），牌名翻转 tid 仅 1。
+    # 真机证据见 outputs/handoff_1229/MAIN/ab_r12_1x_summary.json。出现闪烁可显式设 0 回退。
+    ov["MAHJONG_ML_R12_RELEASE"] = "1"
     return ov
 
 
@@ -69,6 +73,7 @@ def install_displaced_track_release(
     *,
     enabled: bool = False,
     config: Optional[Mapping[str, Any]] = None,
+    release_to_gone: bool = False,
 ) -> dict:
     """在单个 `TableMemory` 实例上安装位移解绑包装（不改类定义、不改 `tr.label`、幂等）。
 
@@ -82,11 +87,16 @@ def install_displaced_track_release(
         return memory._displaced_release_stats
 
     from .tm_geometry import warp_box
+    from .capabilities import env_flag_truthy
 
     cfg = release_config_from_mapping(config)
     px = float(cfg["release_px"])
     need = int(cfg["streak_required"])
     only_nonfast = bool(cfg["only_nonfast"])
+    # 死牌身份修复 P0：解绑转 _gone（默认关，env MAHJONG_RELEASE_TO_GONE=1 开启；显式参数优先）。
+    # 开启后被解绑的轨迹保留 label/seq/first_t 进 _gone，可由 _revive_gone 接回，历史条目不消失。
+    to_gone = bool(release_to_gone) or env_flag_truthy("MAHJONG_RELEASE_TO_GONE", default=False)
+    stats["release_to_gone"] = bool(to_gone)
     anchors: dict[int, dict] = {}
 
     def _clear_anchors(*_a, **_kw):
@@ -120,6 +130,7 @@ def install_displaced_track_release(
                 anchors.pop(tid, None)
 
         to_release: list[int] = []
+        release_anchors: dict[int, list[float]] = {}   # tid -> 运动补偿后的锚点框（解绑转 _gone 时复位用）
         count_this_frame = (not only_nonfast) or (not is_fast)
         for tid, tr in list(memory._tracks.items()):
             if tr.label is None or getattr(tr, "removed", False):
@@ -137,6 +148,10 @@ def install_displaced_track_release(
             else:
                 # 无有效 motion 时不累加也不清零、锚点保持不变，避免镜头移动未补偿时误释放或刷新锚点
                 continue
+            # 记住本帧运动补偿后的锚点：释放转 _gone 时把退役轨迹复位到锚点，
+            # 否则 _revive_gone 用漂移位 box 作参考，原位重现会因距离超窗接不住（事实 B）。
+            st["comp_box"] = list(b)
+            release_anchors[tid] = list(b)
 
             ax, ay = _center(b)
             cx, cy = _center(tr.box)
@@ -155,6 +170,27 @@ def install_displaced_track_release(
             lbl = getattr(tr, "label", None) if tr is not None else None
             if memory._tracks.pop(tid, None) is not None:
                 stats["released_total"] += 1
+                if to_gone and tr is not None:
+                    # 死牌身份修复 P0：解绑转 _gone 保留 label/seq/first_t（与正常离场转移语义一致：
+                    # 只置 removed，不改 last_t/misses，不设 retracted——与 ML R12 的不可复活退役区分）。
+                    tr.removed = True
+                    # 事实 B：把退役轨迹复位到运动补偿后的锚点（box/vel/settled），
+                    # 否则 _revive_gone 用漂移位 box 作参考，原位重现会因距离超窗接不住。
+                    anchor_box = release_anchors.get(tid) or (
+                        (anchors.get(tid) or {}).get("comp_box") if tid in anchors else None
+                    )
+                    if anchor_box:
+                        try:
+                            tr.box = list(anchor_box)
+                        except Exception:
+                            pass
+                    tr.vel = (0.0, 0.0)
+                    tr.settled = False
+                    tr.settled_box = None
+                    try:
+                        memory._gone.append(tr)
+                    except Exception:
+                        pass
                 if len(stats["released_events"]) < 500:
                     stats["released_events"].append({"t": round(t_now, 3), "track_id": int(tid), "label": lbl})
             anchors.pop(tid, None)

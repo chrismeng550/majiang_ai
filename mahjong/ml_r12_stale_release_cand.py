@@ -49,6 +49,10 @@ DEFAULT_CONFIG: dict = {
     "votes_min_total": 1.0,
     "reid_disagree_share": 0.75,   # 移动复核候选 top1≠label 且占比 ≥0.75（强反证）
     "reid_min_hits": 2,
+    # 主线接线新增（默认 True = 与交付行为逐位一致）：是否允许 reid 票池作为反证族。
+    # DD R13 审计证明 reid 释放 100% 是单族无佐证，且稀疏 89.5s 型误放（reid 票被邻牌旧错名污染）
+    # 与稠密正当 reid 修复在因果可见量上同形不可分 → 提供"彻底关掉 reid 族"的可选形态。
+    "reid_evidence_enabled": True,
     "conflict_min_hits": 6,        # conflict 标记单独作强反证要求的最长行龄（帧）
     # 稠密诊断证明：纯 det_streak（同槽异名检测）会误杀“本来正确、只是被相邻牌/摆放箱贴住”的
     # 长行（70/124 错放，其中 61 条来自 det_streak）。开启后只允许票池/复核内部强反证，
@@ -175,7 +179,7 @@ def _row_evidence(row: Mapping[str, Any], tr: Optional[Mapping[str, Any]],
         if rst >= 2 and rtile and rtile != label:
             ev.append("refresh_disagree")
     rc = row.get("reid_candidates") or []
-    if rc and int(_num(row.get("hits"), 0)) > 0:
+    if rc and bool(cfg.get("reid_evidence_enabled", True)) and int(_num(row.get("hits"), 0)) > 0:
         top = rc[0] if isinstance(rc[0], Mapping) else {}
         if (str(top.get("tile") or "") and str(top.get("tile")) != str(row.get("tile") or "")
                 and _num(top.get("share")) >= float(cfg["reid_disagree_share"])):

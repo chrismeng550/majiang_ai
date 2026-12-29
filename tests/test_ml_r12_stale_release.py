@@ -271,3 +271,51 @@ def test_handover_disabled_keeps_new_row_identity():
     out = ml_r12_plan(rows, dets, 50.0, state=new_state(),
                       tracks={1: trsnap(1, "北风"), 7: trsnap(7, "红中")})
     assert len(out) == 1 and out[0]["mode"] == "row"   # 决策仍生成，应用侧按 cfg 不继承
+
+
+# ---------------------------------------------------- 主线 r10 接线：reid 证据族开关
+
+def _reid_only_case():
+    """稀疏 89.5s 型：长行 + 只有 reid 票池相左（无 votes/refresh/conflict 佐证）。"""
+    row = mkrow(11, "8条", 600, 300, hits=36,
+                reid_candidates=[{"tile": "9条", "share": 0.85}])
+    snap = trsnap(11, "8条", {"8条": 30, "9条": 2}, reid_hits=6)
+    det = mkdet("9条", 602, 300, 0.95)
+    return [row], [det], {11: snap}
+
+
+def test_reid_evidence_enabled_default_true_keeps_shipped_behaviour():
+    rows, dets, trs = _reid_only_case()
+    assert "reid_evidence_enabled" in DEFAULT_CONFIG and DEFAULT_CONFIG["reid_evidence_enabled"] is True
+    st = new_state()
+    st["streak"] = {(11, "9条"): 2}
+    out = ml_r12_plan(rows, dets, 20.0, state=st, tracks=trs)
+    assert len(out) == 1 and "reid_disagree" in out[0]["evidence"]
+
+
+def test_reid_evidence_disabled_blocks_reid_only_release():
+    rows, dets, trs = _reid_only_case()
+    cfg = dict(DEFAULT_CONFIG)
+    cfg["reid_evidence_enabled"] = False
+    st = new_state()
+    st["streak"] = {(11, "9条"): 2}     # 即使同槽异名检测已连续 2 帧
+    out = ml_r12_plan(rows, dets, 20.0, cfg=cfg, state=st, tracks=trs)
+    assert out == []
+
+
+def test_reid_evidence_disabled_keeps_votes_and_conflict_paths():
+    """关掉 reid 族不得影响 votes_disagree 与 conflict∧高置信 两路（DD R13 方向 2 的可用形态）。"""
+    cfg = dict(DEFAULT_CONFIG)
+    cfg["reid_evidence_enabled"] = False
+    # votes 反证
+    rows = [mkrow(1, "北风", 500, 300, hits=8,
+                  reid_candidates=[{"tile": "红中", "share": 0.85}])]
+    out_v = ml_r12_plan(rows, [mkdet("红中", 502, 300, 0.95)], 50.0,
+                        cfg=cfg, state=new_state(),
+                        tracks={1: trsnap(1, "北风", {"红中": 3.2, "北风": 0.1}, reid_hits=6)})
+    assert len(out_v) == 1 and "votes_disagree" in out_v[0]["evidence"]
+    # conflict 组合反证
+    rows2 = [mkrow(2, "北风", 500, 300, hits=8, conflict=True)]
+    out_c = ml_r12_plan(rows2, [mkdet("红中", 502, 300, 0.95)], 50.0,
+                        cfg=cfg, state=new_state(), tracks={2: trsnap(2, "北风")})
+    assert len(out_c) == 1 and "conflict_flag" in out_c[0]["evidence"]

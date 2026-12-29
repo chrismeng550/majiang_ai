@@ -217,6 +217,10 @@ class TableMemoryTransferMixin:
         - 唯一合理候选 → 继承原 track_id（第 4 步照常 _observe，OCCLUDED 会标 reappeared）；
         - 多个相似候选 / 多个新框争同一旧轨迹 → 标 pending_association 待确认，不强行重绑；
         - 高置信异牌名（>=0.70）是“原牌重现”的强相反证据 → 不重绑，交给新建轨迹。
+        死牌身份修复 P0（开关 dead_tile_rebind，默认关）：已锁名且已确认的旧轨迹走“无牌名判据”
+        几何通道——严格锁 v1 保证锁名后绝不改 tr.label，所以检测牌名与锁名不一致不能作为不重绑
+        的理由；只按几何距离 + 尺寸连续性 + 时间窗接回，不改 label/seq/first_t。同物理位置已有
+        活轨迹（prim/pend 已占用）时不接（防双身份）。
         返回被消耗（已重绑）的检测序号集合。
         """
         used = set(prim.values()) | set(pend.values())
@@ -240,7 +244,19 @@ class TableMemoryTransferMixin:
                 ref = tr.settled_box if (tr.settled and tr.settled_box) else tr.box
                 if not _adjacent(box, ref, self.rebind_dist, self.size_ratio):
                     continue
-                if d_tile and tr.label and d_tile != tr.label and d_conf >= 0.70:
+                # 死牌身份修复 P0（dead_tile_rebind 开关）：已锁名且已确认的旧轨迹走无牌名判据
+                # 几何通道——锁名后绝不改 label，所以检测牌名与锁名不一致不是不重绑的理由；
+                # 只按几何距离（dead_tile_rebind_dist）+ 尺寸连续性（_adjacent）+ 时间窗接回。
+                # 同物理位置已有活轨迹时不接：该检测必然已被 prim/pend 占用并在 used 中排除，
+                # 此处只放宽异名否决，仍保留一对一与歧义门（见下方 by_det 判定）。
+                geo_locked = bool(
+                    getattr(self, "dead_tile_rebind", False)
+                    and tr.label is not None and tr.confirmed
+                )
+                if geo_locked:
+                    if tile_distance(box, ref) > self.dead_tile_rebind_dist:
+                        continue
+                elif d_tile and tr.label and d_tile != tr.label and d_conf >= 0.70:
                     continue   # 高置信异牌名：多半是落在这附近的另一张新牌
                 dist = tile_distance(box, ref)
                 bw, bh = float(box[2] - box[0]), float(box[3] - box[1])
@@ -323,6 +339,9 @@ class TableMemoryTransferMixin:
         3) 一对一：按得分（-位移 + 同名加分）贪心，一个旧 track_id 只能复活一个检测；一个检测对多条旧
            轨迹 / 多条检测争同一条旧轨迹 / 分差 < assoc_margin → 该检测标 ``pending_association`` +
            ``collision`` + ``assoc_candidates``（建临时待确认轨迹，不强制选一个）。
+        死牌身份修复 P0（开关 dead_tile_rebind，默认关）：已锁名且已确认的 _gone 轨迹走“无牌名判据”
+        几何复活通道——异名/无牌名不再一票否决（严格锁 v1 锁名后绝不改 label）；仍须过原位/局部运动
+        复合证据 + 一对一 + 无歧义门。复活不改 label/seq/first_t。
         返回被消耗（已复活）的检测序号集合。
         """
         used = set(prim.values()) | set(pend.values())
@@ -389,7 +408,17 @@ class TableMemoryTransferMixin:
                 # 重现时即使检测模型给出的牌名与用户结论不同，也不能因“异名高置信”被一票否决掉，
                 # 否则会把用户改过的牌误当新牌重建（丢掉 user_fixed / mark_key / seq / first_t）。
                 protected = bool(tr.user_fixed or tr.event_frozen or tr.mark_key is not None)
-                if not protected:
+                # 死牌身份修复 P0（dead_tile_rebind 开关）：已锁名且已确认的 _gone 轨迹走无牌名判据
+                # 几何复活通道——异名/无牌名不再一票否决（锁名后绝不改 label）；仍须过上面
+                # 原位/局部运动复合证据 + 一对一 + 无歧义门，复活不改 label/seq/first_t。
+                # 只在原位（in_place）放行异名否决：位移解绑转 _gone 的轨迹已复位到锚点，
+                # 若 displaced 路径也放行异名，会把漂移位异名检测误复活成旧身份（both 臂稠密
+                # P 0.74→0.49 实测）——displaced 仍走原异名门。
+                geo_locked = bool(
+                    getattr(self, "dead_tile_rebind", False)
+                    and tr.label is not None and tr.confirmed and in_place
+                )
+                if not protected and not geo_locked:
                     if d_tile and tr.label and not label_same:
                         if d_conf >= self.revive_gone_conf:
                             continue    # 异名且置信度不低（>=0.70）：一票否决，当另一张新牌
@@ -398,7 +427,7 @@ class TableMemoryTransferMixin:
                     if not d_tile:
                         if not in_place or dist > 0.40:
                             continue    # 没有牌名：只认几乎重合的原位
-                score = -dist + (0.5 if (label_same or protected) else 0.0)
+                score = -dist + (0.5 if (label_same or protected or geo_locked) else 0.0)
                 cand.append((score, i, tr.track_id))
         if not cand:
             return set()
