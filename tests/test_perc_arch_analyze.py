@@ -74,9 +74,29 @@ def test_stage_bodies_ast_verbatim_against_backup():
         "_stage_table_finalize": (892, 984),
         "_assemble_result": (986, 1007),
     }
+    # 守卫白名单（RT 十六轮，参照 test_server_arch_guards._DEFAULT_OFF_HOOKS 机制）：
+    # _stage_table_refine 允许显式新增的默认关高置信免复核块（mahjong/refine_gates.py，
+    # MAHJONG_REFINE_SKIP_HIGHCONF 默认 0）；剔除该块后其余语句必须与拆前逐字一致。
+    # 白名单变更待主线复核：outputs/handoff_1390/RT/report.md §守卫白名单。
+    _DEFAULT_OFF_HOOKS = ("MAHJONG_REFINE_SKIP_HIGHCONF", "_refine_highconf_filter")
+
+    def strip_default_off_hooks(fn_node: ast.FunctionDef) -> ast.FunctionDef:
+        c = ast.parse(ast.unparse(fn_node)).body[0]
+        # C1 块位于 `if not fast or debug:` 体内（非方法体顶层），在该层剔除
+        for stmt in c.body:
+            if isinstance(stmt, ast.If):
+                stmt.body = [
+                    s for s in stmt.body
+                    if not (isinstance(s, ast.If) and any(h in ast.unparse(s) for h in _DEFAULT_OFF_HOOKS))
+                ]
+        return c
+
     for name, (a, b) in ranges.items():
         expected = [s for s in baf.body if s.lineno >= a and s.end_lineno <= b]
         got = nm[name].body[:-1]
+        if name == "_stage_table_refine":
+            got_fn = strip_default_off_hooks(nm[name])
+            got = got_fn.body[:-1]
         assert len(got) == len(expected), name
         for g, e in zip(got, expected):
             assert ast.dump(g, include_attributes=False) == ast.dump(e, include_attributes=False), name

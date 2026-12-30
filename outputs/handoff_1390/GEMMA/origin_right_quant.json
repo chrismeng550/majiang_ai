@@ -1,0 +1,177 @@
+{
+ "task": "GEMMA R23 origin right 只读量化",
+ "diag": {
+  "n_files": 19,
+  "has_origin_side_field": false,
+  "has_origin_ambiguous_field": false,
+  "per_file": [
+   {
+    "file": "diag_20261219_194630.jsonl",
+    "targets": 80,
+    "with_origin": 80,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_194742.jsonl",
+    "targets": 104,
+    "with_origin": 104,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_194757.jsonl",
+    "targets": 105,
+    "with_origin": 105,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_194809.jsonl",
+    "targets": 87,
+    "with_origin": 87,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_194831.jsonl",
+    "targets": 59,
+    "with_origin": 59,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_194844.jsonl",
+    "targets": 124,
+    "with_origin": 123,
+    "origin_rate": 0.992
+   },
+   {
+    "file": "diag_20261219_194859.jsonl",
+    "targets": 127,
+    "with_origin": 127,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_203042.jsonl",
+    "targets": 75,
+    "with_origin": 75,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_203428.jsonl",
+    "targets": 92,
+    "with_origin": 92,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_203650.jsonl",
+    "targets": 88,
+    "with_origin": 88,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_214736.jsonl",
+    "targets": 12,
+    "with_origin": 12,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_215554.jsonl",
+    "targets": 4,
+    "with_origin": 4,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_215935.jsonl",
+    "targets": 5,
+    "with_origin": 5,
+    "origin_rate": 1.0
+   },
+   {
+    "file": "diag_20261219_225457.jsonl",
+    "targets": 4,
+    "with_origin": 0,
+    "origin_rate": 0.0
+   },
+   {
+    "file": "diag_20261219_225610.jsonl",
+    "targets": 43,
+    "with_origin": 5,
+    "origin_rate": 0.116
+   },
+   {
+    "file": "diag_20261219_225650.jsonl",
+    "targets": 36,
+    "with_origin": 0,
+    "origin_rate": 0.0
+   },
+   {
+    "file": "diag_20261219_225702.jsonl",
+    "targets": 4,
+    "with_origin": 0,
+    "origin_rate": 0.0
+   },
+   {
+    "file": "diag_20261220_085809.jsonl",
+    "targets": 51,
+    "with_origin": 6,
+    "origin_rate": 0.118
+   },
+   {
+    "file": "diag_20261220_090203.jsonl",
+    "targets": 16,
+    "with_origin": 0,
+    "origin_rate": 0.0
+   }
+  ],
+  "origin_zone_dist": {
+   "对家": 470,
+   "下家": 199,
+   "上家": 74,
+   "我": 229
+  },
+  "origin_zone_share": {
+   "对家": 0.484,
+   "下家": 0.205,
+   "上家": 0.076,
+   "我": 0.236
+  },
+  "right_player_share": 0.2047,
+  "conf_hist_0p1": {
+   "0.5": 18,
+   "0.6": 38,
+   "0.7": 35,
+   "0.8": 23,
+   "0.9": 24,
+   "1.0": 834
+  },
+  "right_third_zone_dist": {
+   "上家": 2,
+   "对家": 3
+  },
+  "right_third_total": 5,
+  "right_third_mismatch": 5,
+  "right_third_mismatch_rate": 1.0,
+  "rows_owner_unknown_despite_origin": 821,
+  "note_version": "diag 日志为 2026-12-19/20 会话（旧版本代码），分布仅供代理验证；与 DD R17（12-29）真机影子版本不同，right 缺席结论以 R17 为准"
+ },
+ "telemetry": {
+  "kinds": {
+   "white_gate": 141,
+   "mem_update": 141,
+   "tail_view": 141
+  },
+  "n_mem_update": 141,
+  "occluded_mig_nonzero": 65,
+  "occluded_mig_rate": 0.461,
+  "shift_px_nonzero": 140,
+  "note": "occluded_mig 46%（65/141）即 DD v5 §3 缺陷①的遥测证据：约半数分析帧发生遮挡迁移"
+ },
+ "cache": {
+  "cache_dyn_40_100_s3.pkl": {
+   "n_items": 201,
+   "origin_keys": []
+  },
+  "cache_dyn_40_100.pkl": {
+   "n_items": 67,
+   "origin_keys": []
+  }
+ },
+ "conclusion": "见同目录 report.md 任务A：数据只能做分布代理，三类缺陷逐次归因需补 origin_side/blob 落盘"
+}

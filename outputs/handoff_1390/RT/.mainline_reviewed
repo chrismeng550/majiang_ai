@@ -1,0 +1,9 @@
+mainline_reviewed
+reviewed_by: mainline auto-review r23 (2026-12-30 23:55)
+reviewed_at: 2026-12-30 23:55:00
+verdict: PASS (口径总账 1261/883/378/443/65、离线 thr=0.85 与 0.80 重放、ABBA 4对配对与同臂噪声、帧耗时 off/on 均值全部由主线独立重算并逐项吻合；pytest 1674 passed 0 failed；红线全过——开关默认0、flags +3/-0、过滤链顺序未变、fast零触碰、corrections.db 未写、280_320 断言在、无 git 写痕迹)
+corrections: 3 处如实记录不改结论——①§0 逐帧递归增量转写笔误(应为 3/4/4/3/6/4/9/7/6/11/8 合计65)；②offline_ab.json 只含 thr=0.8 扫描，0.85 无落盘，主线自主重放证实 0.85 三缓存全 0.00pp；③abba_cpu_1x.py 注释"阈值默认0.90"过期，实际按生产默认0.85运行
+guard_whitelist: 复核通过（AST 守卫仅剔除 if-not-fast-or-debug 层内含 MAHJONG_REFINE_SKIP_HIGHCONF/_refine_highconf_filter 的 If，机制同 test_server_arch_guards._DEFAULT_OFF_HOOKS）
+decision: C1 模块与接线保留、开关维持默认 0（默认关逐字节等价三证）；门禁④证伪 302.8→255-270ms 提速预期，不得默认开；优化方向转 known 命中率或 C2 fast 基准
+review_doc: docs/主线自动审阅日志_20261230.md
+recheck_script: outputs/handoff_1390/MAIN/recheck_rt_1390.py

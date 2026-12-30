@@ -371,6 +371,11 @@ class GlassesVisionAnalyzeMixin:
                     self._refine_table_rows(frame, locked_rows, allowed, debug=True, classify_only=True)
             else:
                 todo = table_rows
+            # RT 十六轮 C1 候选：高置信检测标签行免复核（默认关 MAHJONG_REFINE_SKIP_HIGHCONF=0；
+            # 关闭时 filter_highconf_rows 原样返回，行为与原来逐字节一致）。仅在非 debug 主链生效，
+            # 诊断模式不跳（必须能看到分类模型会认成什么）。
+            if not debug:
+                todo, _hc_skipped = _refine_highconf_filter(todo)
             self._refine_table_rows(
                 frame, todo, allowed, debug=debug, cluster_duplicates=bool(cluster_duplicates),
                 cls_cascade=cls_cascade, use_perspective=use_perspective_crop,
@@ -568,6 +573,9 @@ from mahjong.vision_gates import (  # noqa: E402
     _white_fixture_reject,
     withhold_ghost_white_rows,
 )
+
+# RT 十六轮 C1：refine 层高置信免复核门控（独立新模块 refine_gates，无回指无循环）。
+from mahjong.refine_gates import filter_highconf_rows as _refine_highconf_filter  # noqa: E402
 
 # 已声明的 3 个主模块代理之一：TABLE_CLS_ROTATIONS 定义归属 vision_classify（末尾回指 vision_auto），
 # 本轮不允许改 vision_classify，故常量直引；另两个动态代理由 vision_auto 注入（见执行日志）。

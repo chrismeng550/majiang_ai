@@ -1,0 +1,456 @@
+{
+ "A_count_probe": {
+  "recomputed": {
+   "n_frames": 100,
+   "sum_all": 1261,
+   "sum_hit": 883,
+   "sum_todo": 378,
+   "sum_rows_in": 443,
+   "sum_skipped": 0,
+   "sum_recur_extra": 65,
+   "n_with_refine": 99,
+   "n_eq_no_recur": 88,
+   "n_recur": 11,
+   "recur_extras": [
+    3,
+    3,
+    4,
+    4,
+    4,
+    6,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "single_row_cost_ms": 11.89
+  },
+  "landed": {
+   "sum_all": 1261,
+   "sum_hit": 883,
+   "sum_rows_in": 443,
+   "sum_skipped": 0,
+   "sum_recur_extra": 65
+  },
+  "landed_frames": {
+   "n_frames_with_refine": 99,
+   "n_eq_ok_no_recur": 88,
+   "n_with_cluster_recur": 11,
+   "equation": "all == hit + rows_in - cluster_recur_extra"
+  },
+  "report_claim": {
+   "sum_all": 1261,
+   "sum_hit": 883,
+   "sum_todo": 378,
+   "sum_rows_in": 443,
+   "sum_recur_extra": 65,
+   "n_with_refine": 99,
+   "n_eq": 88,
+   "n_recur": 11,
+   "recur_extras": [
+    3,
+    4,
+    9,
+    3,
+    6,
+    4,
+    9,
+    7,
+    6,
+    11,
+    8
+   ],
+   "row_cost_ms": 11.9
+  }
+ },
+ "B_offline_ab": {
+  "dense_40_100_s3": {
+   "base": {
+    "P": 0.7133,
+    "R": 0.6239,
+    "Top1": 0.8031,
+    "churn": [
+     70,
+     17,
+     47
+    ]
+   },
+   "arms": {
+    "0.9": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 0,
+     "d_renamed": 0,
+     "d_order_inv": 0,
+     "n_skip": 0,
+     "pass": true
+    },
+    "0.85": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 0,
+     "d_renamed": 0,
+     "d_order_inv": 0,
+     "n_skip": 26,
+     "pass": true
+    },
+    "0.8": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 0,
+     "d_renamed": 0,
+     "d_order_inv": 0,
+     "n_skip": 80,
+     "pass": true
+    }
+   }
+  },
+  "dense_100_145": {
+   "base": {
+    "P": 0.8571,
+    "R": 0.8,
+    "Top1": 0.8571,
+    "churn": [
+     126,
+     36,
+     130
+    ]
+   },
+   "arms": {
+    "0.9": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 0,
+     "d_renamed": 0,
+     "d_order_inv": 0,
+     "n_skip": 10,
+     "pass": true
+    },
+    "0.85": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 0,
+     "d_renamed": 0,
+     "d_order_inv": 0,
+     "n_skip": 71,
+     "pass": true
+    },
+    "0.8": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 3,
+     "d_renamed": 2,
+     "d_order_inv": 0,
+     "n_skip": 139,
+     "pass": false
+    }
+   }
+  },
+  "sparse_40_100": {
+   "base": {
+    "P": 0.5602,
+    "R": 0.4557,
+    "Top1": 0.6422,
+    "churn": [
+     31,
+     7,
+     15
+    ]
+   },
+   "arms": {
+    "0.9": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 0,
+     "d_renamed": 0,
+     "d_order_inv": 0,
+     "n_skip": 0,
+     "pass": true
+    },
+    "0.85": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 0,
+     "d_renamed": 0,
+     "d_order_inv": 0,
+     "n_skip": 12,
+     "pass": true
+    },
+    "0.8": {
+     "dP_pp": 0.0,
+     "dR_pp": 0.0,
+     "dTop1_pp": 0.0,
+     "raw_dP_pp": 0.0,
+     "raw_dR_pp": 0.0,
+     "d_removed": 1,
+     "d_renamed": 1,
+     "d_order_inv": -1,
+     "n_skip": 31,
+     "pass": false
+    }
+   }
+  }
+ },
+ "C_abba": {
+  "recomputed_pairs": [
+   {
+    "dP": 0.0,
+    "dR": 0.0,
+    "dT1": 0.0,
+    "n_common": 39
+   },
+   {
+    "dP": 0.87,
+    "dR": 0.96,
+    "dT1": 2.52,
+    "n_common": 39
+   },
+   {
+    "dP": -2.66,
+    "dR": 1.93,
+    "dT1": -2.03,
+    "n_common": 39
+   },
+   {
+    "dP": -1.79,
+    "dR": 2.89,
+    "dT1": 0.49,
+    "n_common": 39
+   }
+  ],
+  "recomputed_agg": {
+   "dP": {
+    "mean": -0.895,
+    "sd": 1.399
+   },
+   "dR": {
+    "mean": 1.445,
+    "sd": 1.078
+   },
+   "dT1": {
+    "mean": 0.245,
+    "sd": 1.618
+   }
+  },
+  "intra_arm_noise": {
+   "base_vs_base_dP": 2.66,
+   "c1_vs_c1_dP": 0.87
+  },
+  "landed_pairs": [
+   {
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "raw_dP_pp": 0.0,
+    "raw_dR_pp": 0.0,
+    "raw_dTop1_pp": 0.0,
+    "n_common_snaps": 39
+   },
+   {
+    "dedup_dP_pp": 0.87,
+    "dedup_dR_pp": 0.96,
+    "dedup_dTop1_pp": 2.52,
+    "raw_dP_pp": 0.87,
+    "raw_dR_pp": 0.92,
+    "raw_dTop1_pp": 2.52,
+    "n_common_snaps": 39
+   },
+   {
+    "dedup_dP_pp": -2.66,
+    "dedup_dR_pp": 1.93,
+    "dedup_dTop1_pp": -2.03,
+    "raw_dP_pp": -2.66,
+    "raw_dR_pp": 1.83,
+    "raw_dTop1_pp": -2.03,
+    "n_common_snaps": 39
+   },
+   {
+    "dedup_dP_pp": -1.79,
+    "dedup_dR_pp": 2.89,
+    "dedup_dTop1_pp": 0.49,
+    "raw_dP_pp": -1.79,
+    "raw_dR_pp": 2.75,
+    "raw_dTop1_pp": 0.49,
+    "n_common_snaps": 39
+   }
+  ],
+  "landed_agg": {
+   "dedup_dP_pp": {
+    "mean": -0.895,
+    "sd": 1.399
+   },
+   "dedup_dR_pp": {
+    "mean": 1.445,
+    "sd": 1.078
+   },
+   "dedup_dTop1_pp": {
+    "mean": 0.245,
+    "sd": 1.618
+   },
+   "raw_dP_pp": {
+    "mean": -0.895,
+    "sd": 1.399
+   },
+   "raw_dR_pp": {
+    "mean": 1.375,
+    "sd": 1.024
+   },
+   "raw_dTop1_pp": {
+    "mean": 0.245,
+    "sd": 1.618
+   }
+  },
+  "landed_cls": {
+   "base": [
+    4.29,
+    3.43
+   ],
+   "c1": [
+    3.71,
+    3.32
+   ]
+  },
+  "gate_strict_per_pair": false
+ },
+ "D_frame_budget": {
+  "recomputed_off": {
+   "n": 105,
+   "frame_total": 189.16,
+   "detect": 54.74,
+   "cls": 65.83,
+   "cls_table_refine": 61.7,
+   "motion": 16.31,
+   "decode": 28.9,
+   "rows_in": 388,
+   "all_rows": 1313,
+   "known_hit": 972
+  },
+  "recomputed_on": {
+   "n": 104,
+   "frame_total": 195.21,
+   "detect": 51.91,
+   "cls": 70.76,
+   "cls_table_refine": 63.43,
+   "motion": 16.78,
+   "decode": 29.37,
+   "rows_in": 428,
+   "all_rows": 1307,
+   "known_hit": 921
+  },
+  "delta_frame_total": 6.05,
+  "delta_rows_in": 40,
+  "landed": {
+   "off": {
+    "n_frames": 105,
+    "frame_total_ms": 189.16,
+    "detect_ms": 54.74,
+    "cls_ms": 65.83,
+    "cls_ms__table_refine": 61.7,
+    "cls_ms__stage1_analyze": 8.82,
+    "motion_ms": 16.31,
+    "decode_ms": 28.9,
+    "refine_rows_in_total": 388,
+    "refine_all_rows_total": 1313,
+    "detect_pct": 28.9,
+    "cls_pct": 34.8
+   },
+   "on": {
+    "n_frames": 104,
+    "frame_total_ms": 195.21,
+    "detect_ms": 51.91,
+    "cls_ms": 70.76,
+    "cls_ms__table_refine": 63.43,
+    "cls_ms__stage1_analyze": 9.16,
+    "motion_ms": 16.78,
+    "decode_ms": 29.37,
+    "refine_rows_in_total": 428,
+    "refine_all_rows_total": 1307,
+    "detect_pct": 26.6,
+    "cls_pct": 36.2
+   },
+   "deltas": {
+    "frame_total_ms": 6.05,
+    "cls_ms": 4.93,
+    "cls_ms__table_refine": 1.73
+   },
+   "mean_declines": false
+  },
+  "note": "report 门禁④表称 off 送复核 388 / on 428；本处按 refine_rows_in 总和与 (all-known_hit) 两口径分别核"
+ },
+ "E_gates": {
+  "flag_defaults": {
+   "MAHJONG_REFINE_SKIP_HIGHCONF": "0",
+   "MAHJONG_REFINE_SKIP_CONF": "0.85",
+   "MAHJONG_REFINE_SKIP_WIND_EXEMPT": "1"
+  },
+  "flags_numstat": {
+   "added": "3",
+   "removed": "0"
+  },
+  "flags_removed_lines": [],
+  "status": [
+   " M mahjong/flags.py",
+   " M mahjong/vision_analyze.py",
+   " M tests/test_perc_arch_analyze.py",
+   "?? \"docs/\\344\\270\\273\\347\\272\\277\\350\\207\\252\\345\\212\\250\\345\\256\\241\\351\\230\\205\\346\\227\\245\\345\\277\\227_20261230.md\"",
+   "?? mahjong/refine_gates.py",
+   "?? outputs/handoff_1390/GEMMA/",
+   "?? outputs/handoff_1390/MAIN/recheck_gemma_1390.py",
+   "?? outputs/handoff_1390/MAIN/recheck_rt_1390.py",
+   "?? outputs/handoff_1390/MAIN/recheck_rt_1390_stdout.txt",
+   "?? outputs/handoff_1390/RT/",
+   "?? outputs/handoff_1390/_pt_review/",
+   "?? outputs/handoff_1390/_pt_rt1390/",
+   "?? outputs/handoff_1390/_pt_rt1390_final/",
+   "?? tests/test_refine_highconf_gate.py"
+  ],
+  "tracked_modified": [
+   " M mahjong/flags.py",
+   " M mahjong/vision_analyze.py",
+   " M tests/test_perc_arch_analyze.py"
+  ],
+  "vision_classify_changed": false,
+  "corrections_db_mtime": "2026-12-30T20:53:35.747551",
+  "default_off_identity": {
+   "todo_is_same_object": true,
+   "skipped_empty": true
+  },
+  "default_threshold": 0.85,
+  "holdout_assert_present": true,
+  "reflog": [
+   "ed6d040 HEAD@{2026-12-30 21:46:28 +0800}: commit: 主线r23看门狗: 交接1390三模型(DD接线hand锚/RT接线C1免复核/GEMMA只读考古)交付状态监测脚本, 每小时自动审阅提交任务已挂",
+   "b992da4 HEAD@{2026-12-30 19:58:20 +0800}: reset: moving to origin/main",
+   "532573e HEAD@{2026-12-29 23:38:13 +0800}: commit: docs: 主线第十六轮进度说明文档",
+   "0988ed8 HEAD@{2026-12-29 23:35:38 +0800}: commit: 主线r16(2026-12-29): 红线彻查与清理 + 切断实时自动写答案库 + 检测分辨率严格半径复核 + 外援A切片提示词",
+   "a5df15a HEAD@{2026-12-29 20:53:28 +0800}: merge origin/main: Fast-forward",
+   "57d3b3d HEAD@{2026-12-28 21:33:20 +0800}: commit: 主线r9: 副露误判为弃牌+手牌顶边细条误检治理(meld_guard: 3同=碰/3连续=吃任意顺序/4同=杠, 外围副露带连排+2帧确认整排剔出牌河并登记副露; 细条过滤; 1x实测细条12->0 副露漏牌河19->3/36->7) + 默认预设切cpu_river_fast_rel; 全量1533 passed",
+   "a8d749f HEAD@{2026-12-28 21:00:27 +0800}: merge origin/main: Fast-forward",
+   "560890f HEAD@{2026-12-27 22:07:13 +0800}: commit: 补充死牌方案对比与验收评测脚本及证据图(outputs/proposal_eval_1227)、画布文件入库"
+  ]
+ }
+}

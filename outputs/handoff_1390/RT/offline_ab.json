@@ -1,0 +1,201 @@
+{
+ "thr": 0.8,
+ "wind_exempt": true,
+ "caches": {
+  "dense_40_100_s3": {
+   "base": {
+    "P": 0.7133,
+    "R": 0.6239,
+    "Top1": 0.8031,
+    "churn": [
+     70,
+     17,
+     47
+    ]
+   },
+   "cand": {
+    "P": 0.7133,
+    "R": 0.6239,
+    "Top1": 0.8031,
+    "churn": [
+     70,
+     17,
+     47
+    ]
+   },
+   "paired_dedup_m45": {
+    "dP_pp": 0.0,
+    "dR_pp": 0.0,
+    "dTop1_pp": 0.0,
+    "dPosR_pp": 0.0,
+    "dcorrect": 0,
+    "dpred": 0,
+    "dgt": 0
+   },
+   "paired_raw_m45": {
+    "dP_pp": 0.0,
+    "dR_pp": 0.0,
+    "dTop1_pp": 0.0,
+    "dPosR_pp": 0.0,
+    "dcorrect": 0,
+    "dpred": 0,
+    "dgt": 0
+   },
+   "gate": {
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "raw_dP_pp": 0.0,
+    "raw_dR_pp": 0.0,
+    "d_removed": 0,
+    "d_renamed": 0,
+    "d_order_inv": 0,
+    "n_highconf_skipped": 80,
+    "pass": true
+   }
+  },
+  "dense_100_145": {
+   "base": {
+    "P": 0.8571,
+    "R": 0.8,
+    "Top1": 0.8571,
+    "churn": [
+     126,
+     36,
+     130
+    ]
+   },
+   "cand": {
+    "P": 0.8571,
+    "R": 0.8,
+    "Top1": 0.8571,
+    "churn": [
+     129,
+     38,
+     130
+    ]
+   },
+   "paired_dedup_m45": {
+    "dP_pp": 0.0,
+    "dR_pp": 0.0,
+    "dTop1_pp": 0.0,
+    "dPosR_pp": 0.0,
+    "dcorrect": 0,
+    "dpred": 0,
+    "dgt": 0
+   },
+   "paired_raw_m45": {
+    "dP_pp": 0.0,
+    "dR_pp": 0.0,
+    "dTop1_pp": 0.0,
+    "dPosR_pp": 0.0,
+    "dcorrect": 0,
+    "dpred": 0,
+    "dgt": 0
+   },
+   "gate": {
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "raw_dP_pp": 0.0,
+    "raw_dR_pp": 0.0,
+    "d_removed": 3,
+    "d_renamed": 2,
+    "d_order_inv": 0,
+    "n_highconf_skipped": 139,
+    "pass": false
+   }
+  },
+  "sparse_40_100": {
+   "base": {
+    "P": 0.5602,
+    "R": 0.4557,
+    "Top1": 0.6422,
+    "churn": [
+     31,
+     7,
+     15
+    ]
+   },
+   "cand": {
+    "P": 0.5602,
+    "R": 0.4557,
+    "Top1": 0.6422,
+    "churn": [
+     32,
+     8,
+     14
+    ]
+   },
+   "paired_dedup_m45": {
+    "dP_pp": 0.0,
+    "dR_pp": 0.0,
+    "dTop1_pp": 0.0,
+    "dPosR_pp": 0.0,
+    "dcorrect": 0,
+    "dpred": 0,
+    "dgt": 0
+   },
+   "paired_raw_m45": {
+    "dP_pp": 0.0,
+    "dR_pp": 0.0,
+    "dTop1_pp": 0.0,
+    "dPosR_pp": 0.0,
+    "dcorrect": 0,
+    "dpred": 0,
+    "dgt": 0
+   },
+   "gate": {
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "raw_dP_pp": 0.0,
+    "raw_dR_pp": 0.0,
+    "d_removed": 1,
+    "d_renamed": 1,
+    "d_order_inv": -1,
+    "n_highconf_skipped": 31,
+    "pass": false
+   }
+  }
+ },
+ "gate": {
+  "dense_40_100_s3": {
+   "dedup_dP_pp": 0.0,
+   "dedup_dR_pp": 0.0,
+   "dedup_dTop1_pp": 0.0,
+   "raw_dP_pp": 0.0,
+   "raw_dR_pp": 0.0,
+   "d_removed": 0,
+   "d_renamed": 0,
+   "d_order_inv": 0,
+   "n_highconf_skipped": 80,
+   "pass": true
+  },
+  "dense_100_145": {
+   "dedup_dP_pp": 0.0,
+   "dedup_dR_pp": 0.0,
+   "dedup_dTop1_pp": 0.0,
+   "raw_dP_pp": 0.0,
+   "raw_dR_pp": 0.0,
+   "d_removed": 3,
+   "d_renamed": 2,
+   "d_order_inv": 0,
+   "n_highconf_skipped": 139,
+   "pass": false
+  },
+  "sparse_40_100": {
+   "dedup_dP_pp": 0.0,
+   "dedup_dR_pp": 0.0,
+   "dedup_dTop1_pp": 0.0,
+   "raw_dP_pp": 0.0,
+   "raw_dR_pp": 0.0,
+   "d_removed": 1,
+   "d_renamed": 1,
+   "d_order_inv": -1,
+   "n_highconf_skipped": 31,
+   "pass": false
+  },
+  "overall_pass": false
+ }
+}

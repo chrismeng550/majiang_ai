@@ -1,0 +1,78 @@
+{
+ "diag": {
+  "n_files": 19,
+  "targets": 1116,
+  "with_origin": 972,
+  "origin_rate": 0.871,
+  "has_origin_side_field": false,
+  "has_origin_ambiguous_field": false,
+  "has_origin_samples_field": false,
+  "zone_dist": {
+   "对家": 470,
+   "下家": 199,
+   "上家": 74,
+   "我": 229
+  },
+  "zone_share": {
+   "对家": 0.484,
+   "下家": 0.205,
+   "上家": 0.076,
+   "我": 0.236
+  },
+  "conf_hist": {
+   "0.5": 18,
+   "0.6": 38,
+   "0.7": 35,
+   "0.8": 23,
+   "0.9": 24,
+   "1.0": 834
+  },
+  "conf_1p0_share": 0.858,
+  "right_third_total": 5,
+  "right_third_dist": {
+   "上家": 2,
+   "对家": 3
+  },
+  "right_third_mismatch": 5
+ },
+ "telemetry": {
+  "kinds": {
+   "white_gate": 141,
+   "mem_update": 141,
+   "tail_view": 141
+  },
+  "n_mem_update": 141,
+  "occluded_mig_nonzero": 65,
+  "occluded_mig_rate": 0.461,
+  "shift_px_nonzero": 140
+ },
+ "cache": {
+  "cache_dyn_40_100_s3.pkl": {
+   "n_items": 201,
+   "origin_keys": []
+  },
+  "cache_dyn_40_100.pkl": {
+   "n_items": 67,
+   "origin_keys": []
+  }
+ },
+ "redline": {
+  "git_status_tracked": [
+   " M mahjong/flags.py",
+   " M mahjong/vision_analyze.py",
+   " M tests/test_perc_arch_analyze.py"
+  ],
+  "gemma_untracked": [
+   "?? outputs/handoff_1390/GEMMA/"
+  ],
+  "spot_checks": {
+   "diag_exports_origin_fields": true,
+   "side_return_empty_logic": true,
+   "prior_blob_bottom_big_me": true,
+   "poll_380_present": true,
+   "poll_900_present": true,
+   "pollBusy_present": true,
+   "no_poll_tests": true
+  }
+ }
+}

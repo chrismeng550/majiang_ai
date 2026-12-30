@@ -136,8 +136,11 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_PLAY_DENSE": "",
     "MAHJONG_QUALITY_WEIGHTING": "1",
     "MAHJONG_REFRESH_MOVED": "1",
+    "MAHJONG_REFINE_SKIP_CONF": "0.85",
+    "MAHJONG_REFINE_SKIP_WIND_EXEMPT": "1",
     "MAHJONG_REPLAY_HISTORY_MARKS": "0",
     "MAHJONG_RIVER_SRC_NO_EMPTY_FALLBACK": "1",
+    "MAHJONG_REFINE_SKIP_HIGHCONF": "0",  # RT 十六轮 C1：桌面复核层高置信行免 cls（默认关；阈值 MAHJONG_REFINE_SKIP_CONF）
     "MAHJONG_RIVER_STABILIZER": "1",   # 2026-12-27 新增：牌河顺序/新增提示稳定器（只动 table_history 视图出口）
     "MAHJONG_BOWL_VIEW_GATE": "1",    # 2026-12-27 新增：骰盅裸露出时 NCC 内碗视图过滤（被真牌压住自动失效）
     "MAHJONG_ROI_REDETECT": "0",

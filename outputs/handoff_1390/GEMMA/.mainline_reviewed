@@ -1,0 +1,7 @@
+mainline_reviewed
+reviewed_by: mainline auto-review r23 (2026-12-30 23:55)
+reviewed_at: 2026-12-30 23:55:00
+verdict: PASS (只读诊断，零生产改动；diag 19文件1116 targets/972 origin/分布与conf直方图、右1/3错位5/5、遥测 occluded_mig 65/141、缓存无origin键，全部由主线独立复算吻合；file:line 抽查 diagnostics:287-288、live_origin:62-71/:400-401/先验表、glasses_js:162/:2764 逐处一致)
+notes: 优先级建议采纳——观测补采(origin_side/ambiguous/samples/votes, ~3行)与DD验收同趟 → 前端轮询提频(380→300, 900→500 + 模板断言) → origin 先验细分修复最后单独一轮；缺陷③降级结论予以采信
+review_doc: docs/主线自动审阅日志_20261230.md
+recheck_script: outputs/handoff_1390/MAIN/recheck_gemma_1390.py
