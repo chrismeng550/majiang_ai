@@ -11,19 +11,26 @@ import time
 from pathlib import Path
 
 ROOT = Path(r"D:\AI-Projects\mahjong_ai_v1")
-MODELS = ("DD1390", "GEMMA1390", "RT1390")
+# r23 第二轮修正：交接目录实际为 handoff_1390/DD|GEMMA|RT；DD 本轮在
+# handoff_1380/DD1390 交付。看门狗按候选目录并集判定，避免假"未开工"。
+MODELS = (
+    ("DD1390", ("handoff_1390/DD", "handoff_1390/DD1390", "handoff_1380/DD1390")),
+    ("GEMMA1390", ("handoff_1390/GEMMA", "handoff_1390/GEMMA1390", "handoff_1380/GEMMA1390")),
+    ("RT1390", ("handoff_1390/RT", "handoff_1390/RT1390", "handoff_1380/RT1390")),
+)
 
 
 def main() -> None:
     now = time.time()
     out: dict = {"now": time.strftime("%Y-%m-%d %H:%M:%S")}
-    for m in MODELS:
-        d = ROOT / "outputs" / "handoff_1390" / m
-        info: dict = {"exists": d.exists()}
-        if d.exists():
-            files = [p for p in d.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+    for m, cands in MODELS:
+        dirs = [ROOT / "outputs" / c for c in cands if (ROOT / "outputs" / c).exists()]
+        files = [p for d in dirs for p in d.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+        info: dict = {"exists": bool(dirs)}
+        if dirs:
+            info["dirs"] = [str(d.relative_to(ROOT / "outputs")) for d in dirs]
             info["n_files"] = len(files)
-            info["reviewed"] = (d / ".mainline_reviewed").exists()
+            info["reviewed"] = any((d / ".mainline_reviewed").exists() for d in dirs)
             info["report_md"] = any(p.name.lower() == "report.md" for p in files)
             if files:
                 latest = max(f.stat().st_mtime for f in files)
@@ -35,11 +42,11 @@ def main() -> None:
     out["head"] = git("log", "--oneline", "-1").strip()
     st = [l for l in git("status", "--short").splitlines() if l.strip()]
     out["tracked_changes"] = [l for l in st if not l.startswith("??")][:40]
-    out["untracked_1390"] = [l for l in st if "handoff_1390" in l][:20]
+    out["untracked_1390"] = [l for l in st if "handoff_13" in l][:20]
     slot = ROOT / "outputs" / "pkg_live" / "_cpu_slot"
     out["cpu_locks"] = sorted(p.name for p in slot.glob("*")) if slot.exists() else []
     out["verdict"] = {}
-    for m in MODELS:
+    for m, _cands in MODELS:
         i = out[m]
         if not i["exists"]:
             v = "未开工"
