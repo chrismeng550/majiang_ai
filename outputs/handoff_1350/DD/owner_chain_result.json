@@ -1,0 +1,884 @@
+{
+ "phases": [
+  40.0,
+  50.0,
+  60.0
+ ],
+ "ownership": true,
+ "note": "缓存无 origin 数据→owner 主要来自在线轮转链",
+ "caches": {
+  "cache_dyn_40_100_s3.pkl": {
+   "cache": "cache_dyn_40_100_s3.pkl",
+   "per_phase": {
+    "40.0": {
+     "n_slots": 43,
+     "metrics": {
+      "n_slots": 43,
+      "settle_rate": 0.6977,
+      "post_settle_rewrite_rate": 0.0,
+      "unsettled_after_rate": 0.2333,
+      "owner_source_dist": {
+       "turn": 26,
+       "turn_recovered": 4
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.3023,
+      "rewrite_examples": []
+     },
+     "anatomy": {
+      "n_slots": 43,
+      "reason_breakdown": {
+       "落定后回落 unknown(collision/歧义)": 7,
+       "从未落定(owner 一直 unknown/未确认)": 13
+      }
+     }
+    },
+    "50.0": {
+     "n_slots": 42,
+     "metrics": {
+      "n_slots": 42,
+      "settle_rate": 0.7381,
+      "post_settle_rewrite_rate": 0.0645,
+      "unsettled_after_rate": 0.2258,
+      "owner_source_dist": {
+       "turn": 27,
+       "turn_recovered": 4
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.2619,
+      "rewrite_examples": [
+       {
+        "settle_t": 83.8,
+        "settled_owner": "我",
+        "settle_source": "turn",
+        "n_rewrite": 23,
+        "rewrites": [
+         {
+          "t": 93.4,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 93.7,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 94.0,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 94.3,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 94.6,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 94.9,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 95.2,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 95.5,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 95.8,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 96.1,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 96.4,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 96.7,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 97.0,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 97.3,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 97.6,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 97.9,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 98.2,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 98.5,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 98.8,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 99.1,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 99.4,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 99.7,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 100.0,
+          "to": "下家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 1
+       },
+       {
+        "settle_t": 83.8,
+        "settled_owner": "上家",
+        "settle_source": "turn",
+        "n_rewrite": 19,
+        "rewrites": [
+         {
+          "t": 93.4,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 93.7,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 94.0,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 94.3,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 94.6,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 94.9,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 95.2,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 95.5,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 95.8,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 96.1,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 96.4,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 96.7,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 97.3,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 97.6,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 97.9,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 98.2,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 98.5,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 98.8,
+          "to": "对家",
+          "source": "turn"
+         },
+         {
+          "t": 99.1,
+          "to": "对家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 1
+       }
+      ]
+     },
+     "anatomy": {
+      "n_slots": 42,
+      "reason_breakdown": {
+       "从未落定(owner 一直 unknown/未确认)": 11,
+       "落定后被轮转改写(疑似 meld 未接管/锚错)": 2,
+       "落定后回落 unknown(collision/歧义)": 7
+      }
+     }
+    },
+    "60.0": {
+     "n_slots": 38,
+     "metrics": {
+      "n_slots": 38,
+      "settle_rate": 0.6842,
+      "post_settle_rewrite_rate": 0.0385,
+      "unsettled_after_rate": 0.2308,
+      "owner_source_dist": {
+       "turn": 26
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.3158,
+      "rewrite_examples": [
+       {
+        "settle_t": 85.6,
+        "settled_owner": "我",
+        "settle_source": "turn",
+        "n_rewrite": 19,
+        "rewrites": [
+         {
+          "t": 93.4,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 93.7,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 94.0,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 94.3,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 94.6,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 94.9,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 95.2,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 95.5,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 95.8,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 96.1,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 96.4,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 96.7,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 97.3,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 97.6,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 97.9,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 98.2,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 98.5,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 98.8,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 99.1,
+          "to": "上家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 1
+       }
+      ]
+     },
+     "anatomy": {
+      "n_slots": 38,
+      "reason_breakdown": {
+       "从未落定(owner 一直 unknown/未确认)": 12,
+       "落定后回落 unknown(collision/歧义)": 6,
+       "落定后被轮转改写(疑似 meld 未接管/锚错)": 1
+      }
+     }
+    }
+   },
+   "cross_phase": {
+    "phases": [
+     40.0,
+     50.0,
+     60.0
+    ],
+    "pairs": {
+     "40.0|50.0": {
+      "aligned": 42,
+      "both_settled": 30,
+      "consistency": 0.6333
+     },
+     "40.0|60.0": {
+      "aligned": 32,
+      "both_settled": 20,
+      "consistency": 0.4
+     },
+     "50.0|60.0": {
+      "aligned": 32,
+      "both_settled": 20,
+      "consistency": 0.65
+     }
+    },
+    "overall_consistency": 0.5714,
+    "compared": 70
+   }
+  },
+  "cache_dyn_40_100.pkl": {
+   "cache": "cache_dyn_40_100.pkl",
+   "per_phase": {
+    "40.0": {
+     "n_slots": 24,
+     "metrics": {
+      "n_slots": 24,
+      "settle_rate": 0.8333,
+      "post_settle_rewrite_rate": 0.15,
+      "unsettled_after_rate": 0.05,
+      "owner_source_dist": {
+       "turn": 18,
+       "turn_recovered": 2
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.1667,
+      "rewrite_examples": [
+       {
+        "settle_t": 86.8,
+        "settled_owner": "下家",
+        "settle_source": "turn",
+        "n_rewrite": 10,
+        "rewrites": [
+         {
+          "t": 91.3,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 92.2,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 93.1,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 94.0,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 94.9,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 95.8,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 96.7,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 97.6,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 98.5,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 99.4,
+          "to": "我",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       },
+       {
+        "settle_t": 86.8,
+        "settled_owner": "我",
+        "settle_source": "turn",
+        "n_rewrite": 2,
+        "rewrites": [
+         {
+          "t": 98.5,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 99.4,
+          "to": "下家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 2
+       },
+       {
+        "settle_t": 85.9,
+        "settled_owner": "上家",
+        "settle_source": "turn_recovered",
+        "n_rewrite": 14,
+        "rewrites": [
+         {
+          "t": 86.8,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 87.7,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 88.6,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 89.5,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 90.4,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 91.3,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 92.2,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 93.1,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 94.0,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 94.9,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 96.7,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 97.6,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 98.5,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 99.4,
+          "to": "我",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       }
+      ]
+     },
+     "anatomy": {
+      "n_slots": 24,
+      "reason_breakdown": {
+       "从未落定(owner 一直 unknown/未确认)": 4,
+       "落定后被轮转改写(疑似 meld 未接管/锚错)": 3,
+       "落定后回落 unknown(collision/歧义)": 1
+      }
+     }
+    },
+    "50.0": {
+     "n_slots": 23,
+     "metrics": {
+      "n_slots": 23,
+      "settle_rate": 0.8696,
+      "post_settle_rewrite_rate": 0.15,
+      "unsettled_after_rate": 0.05,
+      "owner_source_dist": {
+       "turn": 18,
+       "turn_recovered": 2
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.1304,
+      "rewrite_examples": [
+       {
+        "settle_t": 86.8,
+        "settled_owner": "下家",
+        "settle_source": "turn",
+        "n_rewrite": 10,
+        "rewrites": [
+         {
+          "t": 91.3,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 92.2,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 93.1,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 94.0,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 94.9,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 95.8,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 96.7,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 97.6,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 98.5,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 99.4,
+          "to": "我",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       },
+       {
+        "settle_t": 86.8,
+        "settled_owner": "我",
+        "settle_source": "turn",
+        "n_rewrite": 2,
+        "rewrites": [
+         {
+          "t": 98.5,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 99.4,
+          "to": "下家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 2
+       },
+       {
+        "settle_t": 85.9,
+        "settled_owner": "上家",
+        "settle_source": "turn_recovered",
+        "n_rewrite": 14,
+        "rewrites": [
+         {
+          "t": 86.8,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 87.7,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 88.6,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 89.5,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 90.4,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 91.3,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 92.2,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 93.1,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 94.0,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 94.9,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 96.7,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 97.6,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 98.5,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 99.4,
+          "to": "我",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       }
+      ]
+     },
+     "anatomy": {
+      "n_slots": 23,
+      "reason_breakdown": {
+       "落定后被轮转改写(疑似 meld 未接管/锚错)": 3,
+       "落定后回落 unknown(collision/歧义)": 1,
+       "从未落定(owner 一直 unknown/未确认)": 3
+      }
+     }
+    },
+    "60.0": {
+     "n_slots": 25,
+     "metrics": {
+      "n_slots": 25,
+      "settle_rate": 0.92,
+      "post_settle_rewrite_rate": 0.0435,
+      "unsettled_after_rate": 0.1304,
+      "owner_source_dist": {
+       "turn": 23
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.08,
+      "rewrite_examples": [
+       {
+        "settle_t": 79.6,
+        "settled_owner": "上家",
+        "settle_source": "turn",
+        "n_rewrite": 2,
+        "rewrites": [
+         {
+          "t": 98.5,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 99.4,
+          "to": "下家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 10
+       }
+      ]
+     },
+     "anatomy": {
+      "n_slots": 25,
+      "reason_breakdown": {
+       "落定后被轮转改写(疑似 meld 未接管/锚错)": 1,
+       "落定后回落 unknown(collision/歧义)": 3,
+       "从未落定(owner 一直 unknown/未确认)": 2
+      }
+     }
+    }
+   },
+   "cross_phase": {
+    "phases": [
+     40.0,
+     50.0,
+     60.0
+    ],
+    "pairs": {
+     "40.0|50.0": {
+      "aligned": 23,
+      "both_settled": 20,
+      "consistency": 1.0
+     },
+     "40.0|60.0": {
+      "aligned": 18,
+      "both_settled": 14,
+      "consistency": 0.1429
+     },
+     "50.0|60.0": {
+      "aligned": 18,
+      "both_settled": 14,
+      "consistency": 0.1429
+     }
+    },
+    "overall_consistency": 0.5,
+    "compared": 48
+   }
+  }
+ }
+}

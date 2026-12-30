@@ -395,6 +395,11 @@ class DeadLedger:
 # 生产牌河/死牌视图准入过滤（主会话整合 M1 结论后的落地形态）
 # ---------------------------------------------------------------------------
 
+import threading as _threading
+
+_OCCLUDED_KEEP_TLS = _threading.local()
+
+
 def filter_dead_history_rows(
     hist_rows: Sequence[Mapping[str, Any]],
     *,
@@ -426,6 +431,77 @@ def filter_dead_history_rows(
             continue
         out.append(dict(r))
     return out
+
+
+def filter_dead_history_rows_keep(
+    hist_rows: Sequence[Mapping[str, Any]],
+    *,
+    hide_occluded: bool = True,
+    hide_unnamed: bool = True,
+) -> list[dict]:
+    """RT 第十二轮候选（``MAHJONG_OCCLUDED_KEEP``，默认 0 不接线）：双冻结 occluded 行视图保留。
+
+    与 ``filter_dead_history_rows`` 唯一差异：``track_state == 'occluded'`` 且
+    ``locked and settled`` 且牌名非空非 ``?`` 的"名位双冻结"行不隐藏（blink 主犯止血：
+    被隐藏的 496 行中 46.8% 是双冻结行），行加 ``occluded_kept=True`` 标记；
+    其余 occluded 行（未锁名/未落位/无名）仍隐藏。只动视图出口，零 TableMemory 交互。
+    原函数被 DEAD_arch AST 守卫逐字钉死，故候选用独立新函数（任务书"或新函数包装"路径）。
+    """
+    out: list[dict] = []
+    for r in hist_rows or ():
+        if not isinstance(r, Mapping):
+            continue
+        if hide_occluded and str(r.get("track_state") or "") == "occluded":
+            tile = str(r.get("tile") or "")
+            if bool(r.get("locked")) and bool(r.get("settled")) and tile not in ("", "?"):
+                row = dict(r)
+                row["occluded_kept"] = True
+                out.append(row)
+            continue
+        if hide_unnamed and str(r.get("tile") or "") in ("", "?"):
+            continue
+        out.append(dict(r))
+    return out
+
+
+def _install_occluded_keep(*, enabled: bool = True) -> None:
+    """RT 第十二轮：在**当前 worker 线程**启用双冻结 occluded 行视图保留（会话级 TLS 隔离）。
+
+    live_server._auto_worker 在会话 worker 线程内按 record flag（``MAHJONG_OCCLUDED_KEEP``，
+    默认 0，见 flags.py）调用：开启后把 ``mahjong.live_server.filter_dead_history_rows``
+    的模块绑定替换为按线程分流的包装——本 worker 线程（TLS 开）走
+    ``filter_dead_history_rows_keep``，其他线程/主线程保持原函数逐字行为（多会话隔离与
+    ``set_worker_flag_overrides`` 同款纪律）。``enabled=False`` 还原原绑定（守卫身份断言不变）。
+    只影响视图出口，零 TableMemory 交互。
+    """
+    _OCCLUDED_KEEP_TLS.enabled = bool(enabled)
+    import contextlib
+
+    with contextlib.suppress(Exception):
+        from . import live_server as _LS
+
+        if not enabled:
+            orig = getattr(_LS, "_occluded_keep_orig", None)
+            if orig is not None:
+                _LS.filter_dead_history_rows = orig
+                _LS._occluded_keep_patched = False
+                try:
+                    delattr(_LS, "_occluded_keep_orig")
+                except AttributeError:
+                    pass
+            return
+        if getattr(_LS, "_occluded_keep_patched", False):
+            return
+        _orig = _LS.filter_dead_history_rows
+
+        def _occluded_keep_patched(rows, **kw):
+            if getattr(_OCCLUDED_KEEP_TLS, "enabled", False):
+                return filter_dead_history_rows_keep(rows, **kw)
+            return _orig(rows, **kw)
+
+        _LS.filter_dead_history_rows = _occluded_keep_patched
+        _LS._occluded_keep_patched = True
+        _LS._occluded_keep_orig = _orig
 
 
 def dedup_near_history_rows(

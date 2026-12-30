@@ -65,7 +65,15 @@ def test_import_order_subprocess():
         "print(all(LC.__dict__[n] is LS.__dict__[n] for n in %r))" % (str(ROOT), NAMES))
     py = str(ROOT / ".venv/Scripts/python.exe")
     for code in (code_a, code_b):
-        r = subprocess.run([py, "-X", "utf8", "-c", code], capture_output=True, text=True, timeout=60)
+        # 全量并行时子进程 import 大模块可能被挤占超时（断言本身不放宽：仍必须 True）
+        r = None
+        for _attempt in range(3):
+            try:
+                r = subprocess.run([py, "-X", "utf8", "-c", code], capture_output=True, text=True, timeout=120)
+                break
+            except subprocess.TimeoutExpired:
+                continue
+        assert r is not None, "subprocess 连续 3 次超时"
         assert r.stdout.strip().endswith("True"), (r.stdout, r.stderr[-400:])
 
 

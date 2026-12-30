@@ -601,6 +601,13 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             from .rt_miss_decay_cand import install_miss_decay
             install_miss_decay(memory, enabled=True,
                                cap=int(_rl_env_float(record, "MAHJONG_MISS_DECAY_CAP", 8)))
+    # RT 第十二轮：双冻结 occluded 行视图保留（默认关）。blink 主因=filter_dead_history_rows
+    # 隐藏 occluded 行（46.8% 是 locked+settled 名位双冻结）；开关开时按 worker 线程 TLS 分流到
+    # filter_dead_history_rows_keep（原函数 AST 守卫钉死不动），其余线程逐字原行为；零 TableMemory 交互。
+    if _rl_env_flag(record, "MAHJONG_OCCLUDED_KEEP", "0"):
+        with contextlib.suppress(Exception):
+            from .dead_ledger_engine import _install_occluded_keep
+            _install_occluded_keep(enabled=True)
     # RT 第八轮：检测调度去重（默认关）。meld 帧把中央 ROI + 两条副露带 ROI 合并为一次宽覆盖
     # 调用（4 次 D-FINE → 3 次），非 meld 帧逐字不变。真机 corr(n_raw_frames, P)=+0.81 吞吐杠杆。
     if _rl_env_flag(record, "MAHJONG_RT_DETECT_SCHED", "0"):
