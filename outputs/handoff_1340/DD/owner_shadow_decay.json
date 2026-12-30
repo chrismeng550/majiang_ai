@@ -1,0 +1,1750 @@
+{
+ "turn_order": [
+  "我",
+  "下家",
+  "对家",
+  "上家"
+ ],
+ "passes": [
+  {
+   "path": "outputs/handoff_1300/RT/ab_decay_1x\\pass_00_rel_r12.json",
+   "n_slots": 33,
+   "agreement": {
+    "n_slots": 33,
+    "n_side_known": 27,
+    "n_side_unknown": 6,
+    "best_phase": 2,
+    "agreement_aligned": 0.3333,
+    "agreement_raw_phase0": 0.1852,
+    "agreement_by_phase": [
+     0.1852,
+     0.1852,
+     0.3333,
+     0.2963
+    ]
+   },
+   "per_slot": [
+    {
+     "seq": 2,
+     "tile": "西风",
+     "first_t": 61.203,
+     "blink": false,
+     "n_frames": 28,
+     "n_track_ids": 1,
+     "side": "bottom",
+     "side_owner": "我",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 4,
+     "tile": "白板",
+     "first_t": 68.719,
+     "blink": false,
+     "n_frames": 17,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 6,
+     "tile": "北风",
+     "first_t": 63.203,
+     "blink": false,
+     "n_frames": 42,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 7,
+     "tile": "西风",
+     "first_t": 62.407,
+     "blink": false,
+     "n_frames": 20,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 8,
+     "tile": "发财",
+     "first_t": 66.766,
+     "blink": true,
+     "n_frames": 22,
+     "n_track_ids": 2,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 9,
+     "tile": "北风",
+     "first_t": 63.61,
+     "blink": false,
+     "n_frames": 8,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 15,
+     "tile": "1条",
+     "first_t": 69.516,
+     "blink": false,
+     "n_frames": 51,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 16,
+     "tile": "白板",
+     "first_t": 70.688,
+     "blink": false,
+     "n_frames": 2,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 18,
+     "tile": "北风",
+     "first_t": 71.875,
+     "blink": false,
+     "n_frames": 9,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 19,
+     "tile": "北风",
+     "first_t": 75.813,
+     "blink": false,
+     "n_frames": 34,
+     "n_track_ids": 1,
+     "side": "bottom",
+     "side_owner": "我",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 20,
+     "tile": "北风",
+     "first_t": 71.875,
+     "blink": false,
+     "n_frames": 6,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 22,
+     "tile": "西风",
+     "first_t": 73.469,
+     "blink": false,
+     "n_frames": 10,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 27,
+     "tile": "9万",
+     "first_t": 75.813,
+     "blink": false,
+     "n_frames": 36,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 29,
+     "tile": "北风",
+     "first_t": 76.203,
+     "blink": false,
+     "n_frames": 32,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 31,
+     "tile": "西风",
+     "first_t": 77.0,
+     "blink": false,
+     "n_frames": 32,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 34,
+     "tile": "红中",
+     "first_t": 77.0,
+     "blink": false,
+     "n_frames": 23,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 35,
+     "tile": "西风",
+     "first_t": 77.0,
+     "blink": false,
+     "n_frames": 21,
+     "n_track_ids": 1,
+     "side": "bottom",
+     "side_owner": "我",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 37,
+     "tile": "发财",
+     "first_t": 78.188,
+     "blink": false,
+     "n_frames": 31,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 48,
+     "tile": "北风",
+     "first_t": 83.344,
+     "blink": false,
+     "n_frames": 20,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 51,
+     "tile": "9筒",
+     "first_t": 84.157,
+     "blink": false,
+     "n_frames": 7,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 60,
+     "tile": "3筒",
+     "first_t": 89.282,
+     "blink": false,
+     "n_frames": 8,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 61,
+     "tile": "南风",
+     "first_t": 90.469,
+     "blink": false,
+     "n_frames": 10,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 70,
+     "tile": "1条",
+     "first_t": 93.61,
+     "blink": false,
+     "n_frames": 7,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 73,
+     "tile": "3筒",
+     "first_t": 94.0,
+     "blink": false,
+     "n_frames": 6,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 74,
+     "tile": "发财",
+     "first_t": 94.0,
+     "blink": false,
+     "n_frames": 7,
+     "n_track_ids": 1,
+     "side": "top",
+     "side_owner": "对家",
+     "rotation_owner": "对家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 76,
+     "tile": "北风",
+     "first_t": 94.782,
+     "blink": false,
+     "n_frames": 6,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 77,
+     "tile": "8万",
+     "first_t": 94.782,
+     "blink": false,
+     "n_frames": 6,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 80,
+     "tile": "8条",
+     "first_t": 95.594,
+     "blink": false,
+     "n_frames": 5,
+     "n_track_ids": 1,
+     "side": "top",
+     "side_owner": "对家",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 81,
+     "tile": "2条",
+     "first_t": 95.594,
+     "blink": false,
+     "n_frames": 5,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 85,
+     "tile": "北风",
+     "first_t": 96.813,
+     "blink": false,
+     "n_frames": 3,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 87,
+     "tile": "西风",
+     "first_t": 98.766,
+     "blink": false,
+     "n_frames": 1,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 88,
+     "tile": "红中",
+     "first_t": 97.594,
+     "blink": false,
+     "n_frames": 2,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 93,
+     "tile": "3筒",
+     "first_t": 97.594,
+     "blink": false,
+     "n_frames": 2,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    }
+   ],
+   "anatomy": {
+    "n_slots": 33,
+    "n_disagree": 24,
+    "disagree_rate": 0.7273,
+    "reason_breakdown": {
+     "疑似副露断链(轮转被吃碰打乱)": {
+      "count": 17,
+      "pct": 0.5152
+     },
+     "首帧贴中心/无框(看不到进入侧)": {
+      "count": 6,
+      "pct": 0.1818
+     },
+     "首帧太晚/仅一帧(证据不足)": {
+      "count": 1,
+      "pct": 0.0303
+     }
+    },
+    "n_blink_slots": 1,
+    "n_side_unknown": 6,
+    "meld_uncertain_all": true
+   }
+  },
+  {
+   "path": "outputs/handoff_1300/RT/ab_decay_1x\\pass_02_rel_r12.json",
+   "n_slots": 26,
+   "agreement": {
+    "n_slots": 26,
+    "n_side_known": 22,
+    "n_side_unknown": 4,
+    "best_phase": 0,
+    "agreement_aligned": 0.2727,
+    "agreement_raw_phase0": 0.2727,
+    "agreement_by_phase": [
+     0.2727,
+     0.2273,
+     0.2273,
+     0.2727
+    ]
+   },
+   "per_slot": [
+    {
+     "seq": 1,
+     "tile": "西风",
+     "first_t": 60.797,
+     "blink": false,
+     "n_frames": 1,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 2,
+     "tile": "西风",
+     "first_t": 60.797,
+     "blink": true,
+     "n_frames": 61,
+     "n_track_ids": 2,
+     "side": "bottom",
+     "side_owner": "我",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 8,
+     "tile": "北风",
+     "first_t": 61.969,
+     "blink": false,
+     "n_frames": 22,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 9,
+     "tile": "西风",
+     "first_t": 62.75,
+     "blink": false,
+     "n_frames": 12,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 10,
+     "tile": "西风",
+     "first_t": 64.344,
+     "blink": true,
+     "n_frames": 18,
+     "n_track_ids": 2,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 12,
+     "tile": "北风",
+     "first_t": 63.547,
+     "blink": false,
+     "n_frames": 9,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 14,
+     "tile": "白板",
+     "first_t": 67.891,
+     "blink": false,
+     "n_frames": 9,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 18,
+     "tile": "北风",
+     "first_t": 69.469,
+     "blink": false,
+     "n_frames": 3,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 20,
+     "tile": "1条",
+     "first_t": 70.266,
+     "blink": false,
+     "n_frames": 30,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 21,
+     "tile": "发财",
+     "first_t": 70.656,
+     "blink": false,
+     "n_frames": 45,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 23,
+     "tile": "白板",
+     "first_t": 70.656,
+     "blink": true,
+     "n_frames": 19,
+     "n_track_ids": 2,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 25,
+     "tile": "北风",
+     "first_t": 72.219,
+     "blink": false,
+     "n_frames": 5,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 26,
+     "tile": "北风",
+     "first_t": 73.422,
+     "blink": true,
+     "n_frames": 12,
+     "n_track_ids": 2,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 28,
+     "tile": "西风",
+     "first_t": 73.813,
+     "blink": false,
+     "n_frames": 31,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 30,
+     "tile": "北风",
+     "first_t": 79.344,
+     "blink": true,
+     "n_frames": 23,
+     "n_track_ids": 2,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 31,
+     "tile": "南风",
+     "first_t": 89.938,
+     "blink": false,
+     "n_frames": 15,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 33,
+     "tile": "6万",
+     "first_t": 77.391,
+     "blink": false,
+     "n_frames": 18,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 37,
+     "tile": "红中",
+     "first_t": 77.391,
+     "blink": false,
+     "n_frames": 24,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 39,
+     "tile": "8条",
+     "first_t": 78.563,
+     "blink": false,
+     "n_frames": 26,
+     "n_track_ids": 1,
+     "side": "top",
+     "side_owner": "对家",
+     "rotation_owner": "对家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 49,
+     "tile": "北风",
+     "first_t": 84.031,
+     "blink": true,
+     "n_frames": 12,
+     "n_track_ids": 2,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 61,
+     "tile": "3筒",
+     "first_t": 89.938,
+     "blink": false,
+     "n_frames": 9,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 62,
+     "tile": "9万",
+     "first_t": 88.344,
+     "blink": false,
+     "n_frames": 18,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 68,
+     "tile": "3筒",
+     "first_t": 89.938,
+     "blink": false,
+     "n_frames": 16,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 73,
+     "tile": "北风",
+     "first_t": 91.531,
+     "blink": false,
+     "n_frames": 2,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 101,
+     "tile": "西风",
+     "first_t": 97.828,
+     "blink": false,
+     "n_frames": 3,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 113,
+     "tile": "9万",
+     "first_t": 99.0,
+     "blink": false,
+     "n_frames": 1,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    }
+   ],
+   "anatomy": {
+    "n_slots": 26,
+    "n_disagree": 20,
+    "disagree_rate": 0.7692,
+    "reason_breakdown": {
+     "首帧贴中心/无框(看不到进入侧)": {
+      "count": 4,
+      "pct": 0.1538
+     },
+     "blink换槽(多track_id)": {
+      "count": 5,
+      "pct": 0.1923
+     },
+     "疑似副露断链(轮转被吃碰打乱)": {
+      "count": 10,
+      "pct": 0.3846
+     },
+     "首帧太晚/仅一帧(证据不足)": {
+      "count": 1,
+      "pct": 0.0385
+     }
+    },
+    "n_blink_slots": 6,
+    "n_side_unknown": 4,
+    "meld_uncertain_all": true
+   }
+  },
+  {
+   "path": "outputs/handoff_1300/RT/ab_decay_1x\\pass_04_rel_r12.json",
+   "n_slots": 29,
+   "agreement": {
+    "n_slots": 29,
+    "n_side_known": 24,
+    "n_side_unknown": 5,
+    "best_phase": 3,
+    "agreement_aligned": 0.375,
+    "agreement_raw_phase0": 0.25,
+    "agreement_by_phase": [
+     0.25,
+     0.125,
+     0.25,
+     0.375
+    ]
+   },
+   "per_slot": [
+    {
+     "seq": 2,
+     "tile": "西风",
+     "first_t": 61.172,
+     "blink": false,
+     "n_frames": 59,
+     "n_track_ids": 1,
+     "side": "bottom",
+     "side_owner": "我",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 6,
+     "tile": "北风",
+     "first_t": 63.547,
+     "blink": true,
+     "n_frames": 40,
+     "n_track_ids": 2,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 7,
+     "tile": "西风",
+     "first_t": 62.375,
+     "blink": false,
+     "n_frames": 11,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 8,
+     "tile": "西风",
+     "first_t": 64.329,
+     "blink": true,
+     "n_frames": 18,
+     "n_track_ids": 2,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 9,
+     "tile": "白板",
+     "first_t": 67.875,
+     "blink": false,
+     "n_frames": 50,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 10,
+     "tile": "北风",
+     "first_t": 63.547,
+     "blink": false,
+     "n_frames": 9,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 14,
+     "tile": "发财",
+     "first_t": 68.657,
+     "blink": false,
+     "n_frames": 54,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 15,
+     "tile": "1条",
+     "first_t": 69.438,
+     "blink": true,
+     "n_frames": 54,
+     "n_track_ids": 2,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 16,
+     "tile": "北风",
+     "first_t": 70.219,
+     "blink": false,
+     "n_frames": 2,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 18,
+     "tile": "红中",
+     "first_t": 70.61,
+     "blink": true,
+     "n_frames": 36,
+     "n_track_ids": 2,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 19,
+     "tile": "北风",
+     "first_t": 72.188,
+     "blink": false,
+     "n_frames": 6,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 23,
+     "tile": "北风",
+     "first_t": 74.547,
+     "blink": false,
+     "n_frames": 1,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 26,
+     "tile": "西风",
+     "first_t": 73.36,
+     "blink": false,
+     "n_frames": 9,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 28,
+     "tile": "红中",
+     "first_t": 74.954,
+     "blink": false,
+     "n_frames": 45,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 33,
+     "tile": "北风",
+     "first_t": 76.141,
+     "blink": false,
+     "n_frames": 18,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 34,
+     "tile": "西风",
+     "first_t": 76.547,
+     "blink": false,
+     "n_frames": 38,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 37,
+     "tile": "8条",
+     "first_t": 78.516,
+     "blink": false,
+     "n_frames": 38,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 46,
+     "tile": "北风",
+     "first_t": 83.25,
+     "blink": true,
+     "n_frames": 10,
+     "n_track_ids": 2,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 50,
+     "tile": "2条",
+     "first_t": 84.422,
+     "blink": true,
+     "n_frames": 25,
+     "n_track_ids": 2,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 56,
+     "tile": "3筒",
+     "first_t": 88.375,
+     "blink": false,
+     "n_frames": 18,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 61,
+     "tile": "东风",
+     "first_t": 89.954,
+     "blink": false,
+     "n_frames": 23,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 62,
+     "tile": "1条",
+     "first_t": 89.547,
+     "blink": false,
+     "n_frames": 18,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 63,
+     "tile": "3筒",
+     "first_t": 89.547,
+     "blink": false,
+     "n_frames": 7,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "下家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 64,
+     "tile": "北风",
+     "first_t": 89.547,
+     "blink": false,
+     "n_frames": 10,
+     "n_track_ids": 1,
+     "side": "center",
+     "side_owner": "unknown",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 68,
+     "tile": "南风",
+     "first_t": 90.344,
+     "blink": false,
+     "n_frames": 7,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "上家",
+     "agree": true,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 72,
+     "tile": "2条",
+     "first_t": 91.954,
+     "blink": false,
+     "n_frames": 4,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "我",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 92,
+     "tile": "2万",
+     "first_t": 95.5,
+     "blink": false,
+     "n_frames": 10,
+     "n_track_ids": 1,
+     "side": "left",
+     "side_owner": "上家",
+     "rotation_owner": "下家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 105,
+     "tile": "3筒",
+     "first_t": 98.657,
+     "blink": false,
+     "n_frames": 2,
+     "n_track_ids": 1,
+     "side": "right",
+     "side_owner": "下家",
+     "rotation_owner": "对家",
+     "agree": false,
+     "meld_uncertain": true
+    },
+    {
+     "seq": 106,
+     "tile": "发财",
+     "first_t": 98.657,
+     "blink": false,
+     "n_frames": 2,
+     "n_track_ids": 1,
+     "side": "top",
+     "side_owner": "对家",
+     "rotation_owner": "上家",
+     "agree": false,
+     "meld_uncertain": true
+    }
+   ],
+   "anatomy": {
+    "n_slots": 29,
+    "n_disagree": 20,
+    "disagree_rate": 0.6897,
+    "reason_breakdown": {
+     "疑似副露断链(轮转被吃碰打乱)": {
+      "count": 11,
+      "pct": 0.3793
+     },
+     "blink换槽(多track_id)": {
+      "count": 3,
+      "pct": 0.1034
+     },
+     "首帧贴中心/无框(看不到进入侧)": {
+      "count": 5,
+      "pct": 0.1724
+     },
+     "首帧太晚/仅一帧(证据不足)": {
+      "count": 1,
+      "pct": 0.0345
+     }
+    },
+    "n_blink_slots": 6,
+    "n_side_unknown": 5,
+    "meld_uncertain_all": true
+   }
+  }
+ ],
+ "note": "pass 行无 meld 标记→纯轮转+meld_uncertain",
+ "cross_pass": {
+  "n_passes": 3,
+  "ref_slots": 33,
+  "rotation_consistency": 0.0769,
+  "side_consistency": 0.875,
+  "rot_compared": 26,
+  "side_compared": 24,
+  "per_slot": [
+   {
+    "seq": 2,
+    "tile": "西风",
+    "owners_rotation": [
+     "对家",
+     "下家",
+     "上家"
+    ],
+    "owners_side": [
+     "我",
+     "我",
+     "我"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 4,
+    "tile": "白板",
+    "owners_rotation": [
+     "上家",
+     "对家",
+     "上家"
+    ],
+    "owners_side": [
+     "上家",
+     "上家",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 6,
+    "tile": "北风",
+    "owners_rotation": [
+     "我",
+     "对家",
+     "我"
+    ],
+    "owners_side": [
+     "上家",
+     "上家",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 7,
+    "tile": "西风",
+    "owners_rotation": [
+     "下家",
+     "上家",
+     "下家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家",
+     "unknown"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 8,
+    "tile": "发财",
+    "owners_rotation": [
+     "对家"
+    ],
+    "owners_side": [
+     "unknown"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 9,
+    "tile": "北风",
+    "owners_rotation": [
+     "上家",
+     "下家",
+     "我"
+    ],
+    "owners_side": [
+     "上家",
+     "上家",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 15,
+    "tile": "1条",
+    "owners_rotation": [
+     "我",
+     "我",
+     "对家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 16,
+    "tile": "白板",
+    "owners_rotation": [
+     "下家",
+     "对家"
+    ],
+    "owners_side": [
+     "unknown",
+     "unknown"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 18,
+    "tile": "北风",
+    "owners_rotation": [
+     "对家",
+     "上家",
+     "下家"
+    ],
+    "owners_side": [
+     "unknown",
+     "unknown",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 19,
+    "tile": "北风",
+    "owners_rotation": [
+     "上家",
+     "上家",
+     "对家"
+    ],
+    "owners_side": [
+     "我",
+     "上家",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 20,
+    "tile": "北风",
+    "owners_rotation": [
+     "我",
+     "上家",
+     "上家"
+    ],
+    "owners_side": [
+     "上家",
+     "上家",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 22,
+    "tile": "西风",
+    "owners_rotation": [
+     "下家",
+     "下家",
+     "上家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 27,
+    "tile": "9万",
+    "owners_rotation": [
+     "对家",
+     "下家"
+    ],
+    "owners_side": [
+     "上家",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 29,
+    "tile": "北风",
+    "owners_rotation": [
+     "上家",
+     "对家",
+     "下家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 31,
+    "tile": "西风",
+    "owners_rotation": [
+     "我",
+     "对家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 34,
+    "tile": "红中",
+    "owners_rotation": [
+     "下家",
+     "下家",
+     "我"
+    ],
+    "owners_side": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 35,
+    "tile": "西风",
+    "owners_rotation": [
+     "对家",
+     "我",
+     "对家"
+    ],
+    "owners_side": [
+     "我",
+     "下家",
+     "unknown"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 37,
+    "tile": "发财",
+    "owners_rotation": [
+     "上家",
+     "下家",
+     "下家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 48,
+    "tile": "北风",
+    "owners_rotation": [
+     "我",
+     "上家",
+     "我"
+    ],
+    "owners_side": [
+     "下家",
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 51,
+    "tile": "9筒",
+    "owners_rotation": [
+     "下家"
+    ],
+    "owners_side": [
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 60,
+    "tile": "3筒",
+    "owners_rotation": [
+     "对家",
+     "对家",
+     "下家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 61,
+    "tile": "南风",
+    "owners_rotation": [
+     "上家",
+     "上家",
+     "上家"
+    ],
+    "owners_side": [
+     "上家",
+     "上家",
+     "上家"
+    ],
+    "rotation_stable": true
+   },
+   {
+    "seq": 70,
+    "tile": "1条",
+    "owners_rotation": [
+     "我"
+    ],
+    "owners_side": [
+     "unknown"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 73,
+    "tile": "3筒",
+    "owners_rotation": [
+     "下家",
+     "对家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 74,
+    "tile": "发财",
+    "owners_rotation": [
+     "对家",
+     "上家"
+    ],
+    "owners_side": [
+     "对家",
+     "对家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 76,
+    "tile": "北风",
+    "owners_rotation": [
+     "上家",
+     "我"
+    ],
+    "owners_side": [
+     "上家",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 77,
+    "tile": "8万",
+    "owners_rotation": [
+     "我"
+    ],
+    "owners_side": [
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 80,
+    "tile": "8条",
+    "owners_rotation": [
+     "下家",
+     "对家",
+     "上家"
+    ],
+    "owners_side": [
+     "对家",
+     "对家",
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 81,
+    "tile": "2条",
+    "owners_rotation": [
+     "对家",
+     "下家"
+    ],
+    "owners_side": [
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 85,
+    "tile": "北风",
+    "owners_rotation": [
+     "上家"
+    ],
+    "owners_side": [
+     "unknown"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 87,
+    "tile": "西风",
+    "owners_rotation": [
+     "我",
+     "我"
+    ],
+    "owners_side": [
+     "下家",
+     "下家"
+    ],
+    "rotation_stable": true
+   },
+   {
+    "seq": 88,
+    "tile": "红中",
+    "owners_rotation": [
+     "下家"
+    ],
+    "owners_side": [
+     "上家"
+    ],
+    "rotation_stable": false
+   },
+   {
+    "seq": 93,
+    "tile": "3筒",
+    "owners_rotation": [
+     "对家"
+    ],
+    "owners_side": [
+     "上家"
+    ],
+    "rotation_stable": false
+   }
+  ]
+ }
+}

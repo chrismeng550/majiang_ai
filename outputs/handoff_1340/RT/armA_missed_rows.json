@@ -1,0 +1,1078 @@
+[
+ {
+  "t": 66.906,
+  "tile": "西风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1033.0,
+  "cy": 400.0
+ },
+ {
+  "t": 67.406,
+  "tile": "北风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 968.0,
+  "cy": 354.0
+ },
+ {
+  "t": 67.406,
+  "tile": "发财",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 1034.0,
+  "cy": 324.0
+ },
+ {
+  "t": 67.406,
+  "tile": "北风",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 959.0,
+  "cy": 355.0
+ },
+ {
+  "t": 67.406,
+  "tile": "北风",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 922.0,
+  "cy": 386.0
+ },
+ {
+  "t": 67.406,
+  "tile": "西风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1032.0,
+  "cy": 400.0
+ },
+ {
+  "t": 67.406,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 974.0,
+  "cy": 437.0
+ },
+ {
+  "t": 68.0,
+  "tile": "北风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 958.0,
+  "cy": 364.0
+ },
+ {
+  "t": 68.578,
+  "tile": "北风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 958.0,
+  "cy": 360.0
+ },
+ {
+  "t": 69.268,
+  "tile": "1条",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1120.0,
+  "cy": 382.0
+ },
+ {
+  "t": 70.3,
+  "tile": "发财",
+  "pred": "2条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1013.0,
+  "cy": 361.0
+ },
+ {
+  "t": 70.3,
+  "tile": "1条",
+  "pred": "2条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1118.0,
+  "cy": 382.0
+ },
+ {
+  "t": 70.843,
+  "tile": "9万",
+  "pred": "8万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 797.0,
+  "cy": 348.0
+ },
+ {
+  "t": 70.843,
+  "tile": "1条",
+  "pred": "2条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1118.0,
+  "cy": 382.0
+ },
+ {
+  "t": 71.643,
+  "tile": "发财",
+  "pred": "2条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 1014.0,
+  "cy": 370.0
+ },
+ {
+  "t": 71.643,
+  "tile": "北风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 882.0,
+  "cy": 405.0
+ },
+ {
+  "t": 72.163,
+  "tile": "9万",
+  "pred": "7万",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 773.0,
+  "cy": 379.0
+ },
+ {
+  "t": 72.163,
+  "tile": "北风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 967.0,
+  "cy": 386.0
+ },
+ {
+  "t": 72.163,
+  "tile": "西风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "倒",
+  "cx": 1254.0,
+  "cy": 431.0
+ },
+ {
+  "t": 72.887,
+  "tile": "1条",
+  "pred": "2条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1116.0,
+  "cy": 383.0
+ },
+ {
+  "t": 72.887,
+  "tile": "北风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 969.0,
+  "cy": 386.0
+ },
+ {
+  "t": 72.887,
+  "tile": "西风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "倒",
+  "cx": 1252.0,
+  "cy": 432.0
+ },
+ {
+  "t": 74.326,
+  "tile": "北风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1073.0,
+  "cy": 409.0
+ },
+ {
+  "t": 74.326,
+  "tile": "西风",
+  "pred": "发财",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1242.0,
+  "cy": 426.0
+ },
+ {
+  "t": 74.326,
+  "tile": "西风",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 994.0,
+  "cy": 454.0
+ },
+ {
+  "t": 74.96,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 886.0,
+  "cy": 380.0
+ },
+ {
+  "t": 74.96,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 993.0,
+  "cy": 454.0
+ },
+ {
+  "t": 75.46,
+  "tile": "1条",
+  "pred": "8筒",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1116.0,
+  "cy": 363.0
+ },
+ {
+  "t": 75.46,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 887.0,
+  "cy": 383.0
+ },
+ {
+  "t": 75.46,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 994.0,
+  "cy": 455.0
+ },
+ {
+  "t": 76.0,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 888.0,
+  "cy": 383.0
+ },
+ {
+  "t": 76.0,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 1002.0,
+  "cy": 454.0
+ },
+ {
+  "t": 76.187,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 887.0,
+  "cy": 382.0
+ },
+ {
+  "t": 76.187,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 994.0,
+  "cy": 455.0
+ },
+ {
+  "t": 79.0,
+  "tile": "8条",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 942.0,
+  "cy": 324.0
+ },
+ {
+  "t": 79.1,
+  "tile": "8条",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 934.0,
+  "cy": 333.0
+ },
+ {
+  "t": 79.1,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 883.0,
+  "cy": 395.0
+ },
+ {
+  "t": 79.1,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1202.0,
+  "cy": 409.0
+ },
+ {
+  "t": 79.1,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 994.0,
+  "cy": 454.0
+ },
+ {
+  "t": 79.134,
+  "tile": "8条",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 938.0,
+  "cy": 322.0
+ },
+ {
+  "t": 79.134,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 888.0,
+  "cy": 385.0
+ },
+ {
+  "t": 79.134,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1208.0,
+  "cy": 403.0
+ },
+ {
+  "t": 79.134,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 1001.0,
+  "cy": 458.0
+ },
+ {
+  "t": 79.612,
+  "tile": "8条",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 934.0,
+  "cy": 334.0
+ },
+ {
+  "t": 79.612,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 884.0,
+  "cy": 391.0
+ },
+ {
+  "t": 79.612,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1202.0,
+  "cy": 410.0
+ },
+ {
+  "t": 79.612,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 994.0,
+  "cy": 454.0
+ },
+ {
+  "t": 80.572,
+  "tile": "8条",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 934.0,
+  "cy": 335.0
+ },
+ {
+  "t": 80.572,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 885.0,
+  "cy": 386.0
+ },
+ {
+  "t": 80.572,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1202.0,
+  "cy": 391.0
+ },
+ {
+  "t": 80.572,
+  "tile": "西风",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 994.0,
+  "cy": 454.0
+ },
+ {
+  "t": 81.553,
+  "tile": "8条",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 934.0,
+  "cy": 336.0
+ },
+ {
+  "t": 81.553,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 885.0,
+  "cy": 382.0
+ },
+ {
+  "t": 81.553,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1202.0,
+  "cy": 391.0
+ },
+ {
+  "t": 81.553,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 994.0,
+  "cy": 454.0
+ },
+ {
+  "t": 82.358,
+  "tile": "8条",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 934.0,
+  "cy": 334.0
+ },
+ {
+  "t": 82.358,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 885.0,
+  "cy": 390.0
+ },
+ {
+  "t": 82.358,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1202.0,
+  "cy": 391.0
+ },
+ {
+  "t": 82.358,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 994.0,
+  "cy": 454.0
+ },
+ {
+  "t": 82.358,
+  "tile": "白板",
+  "pred": "9筒",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1324.0,
+  "cy": 500.0
+ },
+ {
+  "t": 82.902,
+  "tile": "8条",
+  "pred": "白板",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 934.0,
+  "cy": 333.0
+ },
+ {
+  "t": 82.902,
+  "tile": "西风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1201.0,
+  "cy": 392.0
+ },
+ {
+  "t": 82.902,
+  "tile": "9筒",
+  "pred": "7筒",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 1169.0,
+  "cy": 428.0
+ },
+ {
+  "t": 82.902,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 994.0,
+  "cy": 454.0
+ },
+ {
+  "t": 83.458,
+  "tile": "8条",
+  "pred": "白板",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 935.0,
+  "cy": 335.0
+ },
+ {
+  "t": 83.458,
+  "tile": "西风",
+  "pred": "5筒",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 1188.0,
+  "cy": 392.0
+ },
+ {
+  "t": 83.458,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 994.0,
+  "cy": 455.0
+ },
+ {
+  "t": 84.0,
+  "tile": "北风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1066.0,
+  "cy": 398.0
+ },
+ {
+  "t": 84.0,
+  "tile": "西风",
+  "pred": "4条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 994.0,
+  "cy": 454.0
+ },
+ {
+  "t": 86.08,
+  "tile": "8条",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 894.0,
+  "cy": 309.0
+ },
+ {
+  "t": 86.08,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 865.0,
+  "cy": 381.0
+ },
+ {
+  "t": 86.08,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 1209.0,
+  "cy": 394.0
+ },
+ {
+  "t": 86.08,
+  "tile": "北风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "正",
+  "cx": 1061.0,
+  "cy": 411.0
+ },
+ {
+  "t": 86.08,
+  "tile": "8条",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 885.0,
+  "cy": 326.0
+ },
+ {
+  "t": 86.08,
+  "tile": "发财",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1035.0,
+  "cy": 336.0
+ },
+ {
+  "t": 86.08,
+  "tile": "3筒",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 1153.0,
+  "cy": 353.0
+ },
+ {
+  "t": 86.08,
+  "tile": "红中",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 963.0,
+  "cy": 367.0
+ },
+ {
+  "t": 86.08,
+  "tile": "1条",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1108.0,
+  "cy": 372.0
+ },
+ {
+  "t": 86.08,
+  "tile": "9万",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 862.0,
+  "cy": 379.0
+ },
+ {
+  "t": 86.08,
+  "tile": "西风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1205.0,
+  "cy": 393.0
+ },
+ {
+  "t": 86.08,
+  "tile": "北风",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 1054.0,
+  "cy": 405.0
+ },
+ {
+  "t": 86.08,
+  "tile": "北风",
+  "pred": "3条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 956.0,
+  "cy": 432.0
+ },
+ {
+  "t": 86.08,
+  "tile": "西风",
+  "kind": "no_box",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 988.0,
+  "cy": 452.0
+ },
+ {
+  "t": 87.247,
+  "tile": "3筒",
+  "pred": "1万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 890.0,
+  "cy": 348.0
+ },
+ {
+  "t": 87.247,
+  "tile": "9万",
+  "pred": "6万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 861.0,
+  "cy": 384.0
+ },
+ {
+  "t": 87.247,
+  "tile": "西风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1209.0,
+  "cy": 398.0
+ },
+ {
+  "t": 89.221,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1221.0,
+  "cy": 393.0
+ },
+ {
+  "t": 89.221,
+  "tile": "北风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 933.0,
+  "cy": 415.0
+ },
+ {
+  "t": 90.0,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "倒",
+  "cx": 1221.0,
+  "cy": 393.0
+ },
+ {
+  "t": 90.54,
+  "tile": "西风",
+  "pred": "北风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1221.0,
+  "cy": 393.0
+ },
+ {
+  "t": 92.0,
+  "tile": "西风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1218.0,
+  "cy": 394.0
+ },
+ {
+  "t": 92.0,
+  "tile": "北风",
+  "pred": "1条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 1039.0,
+  "cy": 403.0
+ },
+ {
+  "t": 95.0,
+  "tile": "西风",
+  "pred": "南风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1093.0,
+  "cy": 386.0
+ },
+ {
+  "t": 95.0,
+  "tile": "北风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 954.0,
+  "cy": 402.0
+ },
+ {
+  "t": 95.0,
+  "tile": "发财",
+  "kind": "no_box",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1039.0,
+  "cy": 408.0
+ },
+ {
+  "t": 95.0,
+  "tile": "北风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 874.0,
+  "cy": 424.0
+ },
+ {
+  "t": 96.0,
+  "tile": "3筒",
+  "pred": "红中",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 770.0,
+  "cy": 364.0
+ },
+ {
+  "t": 96.0,
+  "tile": "2条",
+  "pred": "9筒",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 1156.0,
+  "cy": 373.0
+ },
+ {
+  "t": 96.0,
+  "tile": "1条",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 1013.0,
+  "cy": 381.0
+ },
+ {
+  "t": 96.0,
+  "tile": "北风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 952.0,
+  "cy": 404.0
+ },
+ {
+  "t": 96.0,
+  "tile": "北风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 876.0,
+  "cy": 425.0
+ },
+ {
+  "t": 98.0,
+  "tile": "西风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1117.0,
+  "cy": 393.0
+ },
+ {
+  "t": 98.0,
+  "tile": "北风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 959.0,
+  "cy": 405.0
+ },
+ {
+  "t": 98.0,
+  "tile": "北风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 875.0,
+  "cy": 425.0
+ },
+ {
+  "t": 98.5,
+  "tile": "2万",
+  "pred": "7筒",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "横",
+  "cx": 723.0,
+  "cy": 326.0
+ },
+ {
+  "t": 98.5,
+  "tile": "9万",
+  "pred": "5万",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "横",
+  "cx": 862.0,
+  "cy": 344.0
+ },
+ {
+  "t": 98.5,
+  "tile": "西风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "倒",
+  "cx": 1117.0,
+  "cy": 393.0
+ },
+ {
+  "t": 98.5,
+  "tile": "北风",
+  "pred": "8条",
+  "kind": "wrong_label",
+  "occluded": "无",
+  "orient": "斜",
+  "cx": 960.0,
+  "cy": 405.0
+ },
+ {
+  "t": 98.5,
+  "tile": "北风",
+  "pred": "东风",
+  "kind": "wrong_label",
+  "occluded": "部分",
+  "orient": "斜",
+  "cx": 875.0,
+  "cy": 425.0
+ }
+]
