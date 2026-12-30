@@ -1,0 +1,5 @@
+mainline_reviewed
+reviewed_by: mainline auto-review r22
+reviewed_at: 2026-12-30 18:25:46
+verdict: PASS (all file:line citations verified against source; one index correction: ownership gates are in tm_turn.py:122/:145)
+review_doc: docs/主线第十五轮_自动审阅_帧率与归属锚_20261230.md

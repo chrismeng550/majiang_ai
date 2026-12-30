@@ -1,0 +1,6 @@
+mainline_reviewed
+reviewed_by: mainline auto-review r22
+reviewed_at: 2026-12-30 18:25:46
+verdict: PASS (report numbers independently recomputed from landed JSON; 12/12 checks pass)
+review_doc: docs/主线第十五轮_自动审阅_帧率与归属锚_20261230.md
+recheck_script: outputs/handoff_1380/MAIN/recheck_dd_1380.py
