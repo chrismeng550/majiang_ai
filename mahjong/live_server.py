@@ -608,6 +608,15 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         with contextlib.suppress(Exception):
             from .dead_ledger_engine import _install_occluded_keep
             _install_occluded_keep(enabled=True)
+    # RT 第十三轮：盲区帧状态卫生（默认关）。运动模糊/检测全盲瞬间跳过 misses 累加与
+    # TENTATIVE→OCCLUDED 迁移（实例级包装 memory.update 前后快照还原 misses/state 两字段，
+    # label/box/seq/退役零碰）；治 86.1s 型运动模糊帧的纯检测漏检 blink。
+    if _rl_env_flag(record, "MAHJONG_BLIND_FRAME_GUARD", "0"):
+        with contextlib.suppress(Exception):
+            from .rt_blind_frame_cand import install_blind_frame_guard
+            install_blind_frame_guard(
+                memory, enabled=True,
+                shift_thr_px=_rl_env_float(record, "MAHJONG_BLIND_SHIFT_PX", 25.0))
     # RT 第八轮：检测调度去重（默认关）。meld 帧把中央 ROI + 两条副露带 ROI 合并为一次宽覆盖
     # 调用（4 次 D-FINE → 3 次），非 meld 帧逐字不变。真机 corr(n_raw_frames, P)=+0.81 吞吐杠杆。
     if _rl_env_flag(record, "MAHJONG_RT_DETECT_SCHED", "0"):

@@ -1,0 +1,93 @@
+{
+ "n_passes": 2,
+ "per_pass": [
+  {
+   "n_slots": 43,
+   "metrics": {
+    "n_slots": 43,
+    "settle_rate": 0.4651,
+    "post_settle_rewrite_rate": 0.05,
+    "unsettled_after_rate": 0.25,
+    "owner_source_dist": {
+     "turn": 11,
+     "turn_recovered": 9
+    },
+    "owner_ambiguous_rate": 0.0,
+    "origin_ambiguous_rate": 0.5349,
+    "rewrite_examples": [
+     {
+      "settle_t": 84.141,
+      "settled_owner": "上家",
+      "settle_source": "turn_recovered",
+      "n_rewrite": 9,
+      "rewrites": [
+       {
+        "t": 88.094,
+        "to": "我",
+        "source": "turn_recovered"
+       },
+       {
+        "t": 88.5,
+        "to": "我",
+        "source": "turn_recovered"
+       },
+       {
+        "t": 88.906,
+        "to": "我",
+        "source": "turn_recovered"
+       },
+       {
+        "t": 89.297,
+        "to": "我",
+        "source": "turn_recovered"
+       },
+       {
+        "t": 90.094,
+        "to": "我",
+        "source": "turn_recovered"
+       },
+       {
+        "t": 90.485,
+        "to": "我",
+        "source": "turn_recovered"
+       },
+       {
+        "t": 90.875,
+        "to": "我",
+        "source": "turn_recovered"
+       },
+       {
+        "t": 91.266,
+        "to": "我",
+        "source": "turn_recovered"
+       },
+       {
+        "t": 92.078,
+        "to": "我",
+        "source": "turn_recovered"
+       }
+      ],
+      "unsettled_after": 1
+     }
+    ]
+   }
+  },
+  {
+   "n_slots": 44,
+   "metrics": {
+    "n_slots": 44,
+    "settle_rate": 0.0,
+    "post_settle_rewrite_rate": 0.0,
+    "unsettled_after_rate": 0.0,
+    "owner_source_dist": {},
+    "owner_ambiguous_rate": 0.0,
+    "origin_ambiguous_rate": 1.0,
+    "rewrite_examples": []
+   }
+  }
+ ],
+ "cross_pass": {
+  "compared_slots": 0,
+  "cross_pass_consistency": null
+ }
+}

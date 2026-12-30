@@ -93,6 +93,7 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_RT_DETECT_SCHED",         # RT 第八轮：默认关检测调度去重接线块
         "MAHJONG_MISS_DECAY",              # RT 第九轮：默认关 OCCLUDED 漏检计数封顶接线块
         "MAHJONG_OCCLUDED_KEEP",           # RT 第十二轮：默认关双冻结 occluded 视图保留接线块
+        "MAHJONG_BLIND_FRAME_GUARD",       # RT 第十三轮：默认关盲区帧状态卫生接线块
     )
 
     def strip_release_hook(fn_node):
