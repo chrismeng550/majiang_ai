@@ -1,0 +1,39 @@
+{
+  "note": "生产臂(cpu_river_fast_rel)真机 pass JSON 离线归因；PAN_PX=20/MISS_PX=8/BLINK_GAP_S=0.45",
+  "per_pass": {
+    "RT/00_rel_r12": {
+      "blinks": 115,
+      "camera_pan": 0,
+      "pure_miss": 91,
+      "mid_band": 24,
+      "pure_miss_frac": 0.7913,
+      "gap_median_s": 0.797,
+      "gap_p90_s": 2.0
+    },
+    "RT/02_rel_r12": {
+      "blinks": 95,
+      "camera_pan": 4,
+      "pure_miss": 86,
+      "mid_band": 5,
+      "pure_miss_frac": 0.9053,
+      "gap_median_s": 0.797,
+      "gap_p90_s": 1.188
+    },
+    "RT/04_rel_r12": {
+      "blinks": 101,
+      "camera_pan": 0,
+      "pure_miss": 97,
+      "mid_band": 4,
+      "pure_miss_frac": 0.9604,
+      "gap_median_s": 0.797,
+      "gap_p90_s": 1.578
+    }
+  },
+  "total": {
+    "blinks": 693,
+    "camera_pan": 4,
+    "pure_miss": 584,
+    "mid_band": 105,
+    "pure_miss_frac": 0.8427
+  }
+}
