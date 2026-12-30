@@ -1,0 +1,423 @@
+{"kind": "white_gate", "t_seen": 616907.682, "n_before": 6, "n_after": 5}
+{"kind": "mem_update", "t": 60.0, "fast": false, "n_rows": 5, "shift_px": null, "occluded_mig": 0, "new_tids": 5, "misses_hist": {"0": 5}, "delta_miss": 0, "n_tracks": 5}
+{"kind": "tail_view", "t": 60.0, "n_in": 0, "n_out": 0}
+{"kind": "white_gate", "t_seen": 616910.034, "n_before": 5, "n_after": 4}
+{"kind": "mem_update", "t": 62.75, "fast": true, "n_rows": 4, "shift_px": 0.41, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 4}, "delta_miss": 0, "n_tracks": 4}
+{"kind": "tail_view", "t": 62.75, "n_in": 1, "n_out": 1}
+{"kind": "white_gate", "t_seen": 616910.954, "n_before": 8, "n_after": 8}
+{"kind": "mem_update", "t": 64.313, "fast": false, "n_rows": 7, "shift_px": 0.36, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 7}, "delta_miss": 0, "n_tracks": 7}
+{"kind": "tail_view", "t": 64.313, "n_in": 3, "n_out": 3}
+{"kind": "white_gate", "t_seen": 616911.901, "n_before": 7, "n_after": 7}
+{"kind": "mem_update", "t": 65.5, "fast": false, "n_rows": 7, "shift_px": 0.38, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 7}, "delta_miss": 0, "n_tracks": 7}
+{"kind": "tail_view", "t": 65.5, "n_in": 5, "n_out": 4}
+{"kind": "white_gate", "t_seen": 616912.703, "n_before": 7, "n_after": 7}
+{"kind": "mem_update", "t": 66.282, "fast": false, "n_rows": 6, "shift_px": 0.08, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 6}, "delta_miss": 0, "n_tracks": 6}
+{"kind": "tail_view", "t": 66.282, "n_in": 5, "n_out": 4}
+{"kind": "white_gate", "t_seen": 616913.455, "n_before": 8, "n_after": 8}
+{"kind": "mem_update", "t": 67.063, "fast": false, "n_rows": 7, "shift_px": 0.09, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 7}, "delta_miss": 0, "n_tracks": 7}
+{"kind": "tail_view", "t": 67.063, "n_in": 5, "n_out": 4}
+{"kind": "white_gate", "t_seen": 616914.229, "n_before": 7, "n_after": 7}
+{"kind": "mem_update", "t": 67.844, "fast": false, "n_rows": 7, "shift_px": 0.9, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 6, "1": 2}, "delta_miss": 2, "n_tracks": 8}
+{"kind": "tail_view", "t": 67.844, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616915.443, "n_before": 6, "n_after": 6}
+{"kind": "mem_update", "t": 68.625, "fast": false, "n_rows": 6, "shift_px": 0.19, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 4, "1": 1, "2": 2}, "delta_miss": 3, "n_tracks": 7}
+{"kind": "tail_view", "t": 68.625, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616916.329, "n_before": 7, "n_after": 6}
+{"kind": "mem_update", "t": 69.813, "fast": false, "n_rows": 6, "shift_px": 0.41, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 6, "1": 1, "3": 1}, "delta_miss": 2, "n_tracks": 8}
+{"kind": "tail_view", "t": 69.813, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616917.066, "n_before": 7, "n_after": 7}
+{"kind": "mem_update", "t": 70.61, "fast": false, "n_rows": 7, "shift_px": 0.19, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 7, "2": 1, "4": 1}, "delta_miss": 2, "n_tracks": 9}
+{"kind": "tail_view", "t": 70.61, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616917.451, "n_before": 6, "n_after": 6}
+{"kind": "mem_update", "t": 71.407, "fast": false, "n_rows": 6, "shift_px": 1.21, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 6, "1": 1, "5": 1}, "delta_miss": 2, "n_tracks": 8}
+{"kind": "tail_view", "t": 71.407, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616917.834, "n_before": 7, "n_after": 7}
+{"kind": "mem_update", "t": 71.797, "fast": false, "n_rows": 6, "shift_px": 0.11, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 4, "1": 2, "2": 1, "6": 1}, "delta_miss": 4, "n_tracks": 8}
+{"kind": "tail_view", "t": 71.797, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616918.309, "n_before": 8, "n_after": 8}
+{"kind": "mem_update", "t": 72.188, "fast": false, "n_rows": 8, "shift_px": 0.81, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 8, "7": 1}, "delta_miss": 1, "n_tracks": 9}
+{"kind": "tail_view", "t": 72.188, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616918.858, "n_before": 9, "n_after": 9}
+{"kind": "mem_update", "t": 72.579, "fast": false, "n_rows": 9, "shift_px": 0.15, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 9, "8": 1}, "delta_miss": 1, "n_tracks": 10}
+{"kind": "tail_view", "t": 72.579, "n_in": 7, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616919.254, "n_before": 8, "n_after": 8}
+{"kind": "mem_update", "t": 73.36, "fast": false, "n_rows": 8, "shift_px": 0.1, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 8, "9": 1}, "delta_miss": 1, "n_tracks": 9}
+{"kind": "tail_view", "t": 73.36, "n_in": 6, "n_out": 6}
+{"kind": "white_gate", "t_seen": 616919.842, "n_before": 11, "n_after": 11}
+{"kind": "mem_update", "t": 73.75, "fast": false, "n_rows": 11, "shift_px": 0.28, "occluded_mig": 0, "new_tids": 5, "misses_hist": {"0": 10, "1": 2, "10": 1}, "delta_miss": 3, "n_tracks": 13}
+{"kind": "tail_view", "t": 73.75, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616920.319, "n_before": 5, "n_after": 5}
+{"kind": "mem_update", "t": 74.157, "fast": false, "n_rows": 5, "shift_px": 0.29, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 4, "1": 3, "2": 1, "11": 1}, "delta_miss": 5, "n_tracks": 9}
+{"kind": "tail_view", "t": 74.157, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616920.655, "n_before": 8, "n_after": 8}
+{"kind": "mem_update", "t": 74.547, "fast": false, "n_rows": 8, "shift_px": 0.23, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 8, "12": 1}, "delta_miss": 1, "n_tracks": 9}
+{"kind": "tail_view", "t": 74.547, "n_in": 5, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616921.407, "n_before": 10, "n_after": 10}
+{"kind": "mem_update", "t": 74.954, "fast": false, "n_rows": 10, "shift_px": 0.08, "occluded_mig": 0, "new_tids": 4, "misses_hist": {"0": 10, "1": 1, "13": 1}, "delta_miss": 2, "n_tracks": 12}
+{"kind": "tail_view", "t": 74.954, "n_in": 6, "n_out": 6}
+{"kind": "white_gate", "t_seen": 616921.847, "n_before": 10, "n_after": 9}
+{"kind": "mem_update", "t": 75.735, "fast": false, "n_rows": 9, "shift_px": 0.09, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 9, "2": 1, "14": 1}, "delta_miss": 2, "n_tracks": 11}
+{"kind": "tail_view", "t": 75.735, "n_in": 7, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616922.224, "n_before": 12, "n_after": 11}
+{"kind": "mem_update", "t": 76.141, "fast": false, "n_rows": 11, "shift_px": 0.19, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 11, "3": 1, "15": 1}, "delta_miss": 2, "n_tracks": 13}
+{"kind": "tail_view", "t": 76.141, "n_in": 7, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616922.624, "n_before": 10, "n_after": 9}
+{"kind": "mem_update", "t": 76.532, "fast": false, "n_rows": 9, "shift_px": 0.59, "occluded_mig": 1, "new_tids": 0, "misses_hist": {"0": 9, "1": 1, "4": 1, "16": 1}, "delta_miss": 3, "n_tracks": 12}
+{"kind": "tail_view", "t": 76.532, "n_in": 6, "n_out": 6}
+{"kind": "white_gate", "t_seen": 616923.139, "n_before": 10, "n_after": 9}
+{"kind": "mem_update", "t": 76.938, "fast": false, "n_rows": 9, "shift_px": 0.61, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 9, "2": 1, "5": 1, "17": 1}, "delta_miss": 3, "n_tracks": 12}
+{"kind": "tail_view", "t": 76.938, "n_in": 7, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616923.716, "n_before": 9, "n_after": 8}
+{"kind": "mem_update", "t": 77.719, "fast": false, "n_rows": 8, "shift_px": 2.15, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 8, "1": 2, "3": 1, "6": 1, "18": 1}, "delta_miss": 5, "n_tracks": 13}
+{"kind": "tail_view", "t": 77.719, "n_in": 7, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616924.051, "n_before": 10, "n_after": 10}
+{"kind": "mem_update", "t": 78.11, "fast": false, "n_rows": 10, "shift_px": 0.46, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 10, "2": 1, "7": 1, "19": 1}, "delta_miss": 3, "n_tracks": 13}
+{"kind": "tail_view", "t": 78.11, "n_in": 6, "n_out": 6}
+{"kind": "white_gate", "t_seen": 616924.348, "n_before": 9, "n_after": 9}
+{"kind": "mem_update", "t": 78.5, "fast": false, "n_rows": 9, "shift_px": 0.16, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 9, "1": 1, "3": 1, "8": 1, "20": 1}, "delta_miss": 4, "n_tracks": 13}
+{"kind": "tail_view", "t": 78.5, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616924.74, "n_before": 10, "n_after": 10}
+{"kind": "mem_update", "t": 78.891, "fast": false, "n_rows": 10, "shift_px": 0.1, "occluded_mig": 1, "new_tids": 0, "misses_hist": {"0": 10, "4": 1, "9": 1, "21": 1}, "delta_miss": 3, "n_tracks": 13}
+{"kind": "tail_view", "t": 78.891, "n_in": 8, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616925.574, "n_before": 15, "n_after": 15}
+{"kind": "mem_update", "t": 79.282, "fast": false, "n_rows": 15, "shift_px": 0.14, "occluded_mig": 0, "new_tids": 4, "misses_hist": {"0": 14, "5": 1, "10": 1, "22": 1}, "delta_miss": 3, "n_tracks": 17}
+{"kind": "tail_view", "t": 79.282, "n_in": 8, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616926.124, "n_before": 18, "n_after": 17}
+{"kind": "mem_update", "t": 80.063, "fast": false, "n_rows": 16, "shift_px": 0.57, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 15, "6": 1, "11": 1, "23": 1}, "delta_miss": 3, "n_tracks": 18}
+{"kind": "tail_view", "t": 80.063, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616926.596, "n_before": 17, "n_after": 17}
+{"kind": "mem_update", "t": 80.454, "fast": false, "n_rows": 17, "shift_px": 1.6, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 17, "7": 1, "12": 1, "24": 1}, "delta_miss": 3, "n_tracks": 20}
+{"kind": "tail_view", "t": 80.454, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616927.015, "n_before": 16, "n_after": 15}
+{"kind": "mem_update", "t": 80.844, "fast": false, "n_rows": 15, "shift_px": 0.14, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 15, "8": 1, "13": 1, "25": 1}, "delta_miss": 3, "n_tracks": 18}
+{"kind": "tail_view", "t": 80.844, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616927.456, "n_before": 18, "n_after": 18}
+{"kind": "mem_update", "t": 81.625, "fast": false, "n_rows": 18, "shift_px": 0.11, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 18, "9": 1, "14": 1, "26": 1}, "delta_miss": 3, "n_tracks": 21}
+{"kind": "tail_view", "t": 81.625, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616927.92, "n_before": 17, "n_after": 16}
+{"kind": "mem_update", "t": 82.032, "fast": false, "n_rows": 16, "shift_px": 0.11, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 16, "10": 1, "15": 1, "27": 1}, "delta_miss": 3, "n_tracks": 19}
+{"kind": "tail_view", "t": 82.032, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616928.459, "n_before": 17, "n_after": 17}
+{"kind": "mem_update", "t": 82.422, "fast": false, "n_rows": 16, "shift_px": 0.04, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 16, "1": 1, "16": 1, "28": 1}, "delta_miss": 3, "n_tracks": 19}
+{"kind": "tail_view", "t": 82.422, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616928.917, "n_before": 22, "n_after": 21}
+{"kind": "mem_update", "t": 82.813, "fast": false, "n_rows": 18, "shift_px": 0.18, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 18, "1": 1, "17": 1, "29": 1}, "delta_miss": 3, "n_tracks": 21}
+{"kind": "tail_view", "t": 82.813, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616929.342, "n_before": 22, "n_after": 22}
+{"kind": "mem_update", "t": 83.219, "fast": false, "n_rows": 19, "shift_px": 0.54, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 19, "1": 2, "2": 1, "18": 1, "30": 1}, "delta_miss": 5, "n_tracks": 24}
+{"kind": "tail_view", "t": 83.219, "n_in": 8, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616930.393, "n_before": 21, "n_after": 20}
+{"kind": "mem_update", "t": 83.625, "fast": false, "n_rows": 20, "shift_px": 0.3, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 20, "3": 1, "19": 1, "31": 1}, "delta_miss": 3, "n_tracks": 23}
+{"kind": "tail_view", "t": 83.625, "n_in": 9, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616930.773, "n_before": 9, "n_after": 9}
+{"kind": "mem_update", "t": 84.797, "fast": false, "n_rows": 8, "shift_px": 1.78, "occluded_mig": 1, "new_tids": 0, "misses_hist": {"0": 5, "1": 13, "4": 1, "20": 1, "32": 1}, "delta_miss": 16, "n_tracks": 21}
+{"kind": "tail_view", "t": 84.797, "n_in": 9, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616931.458, "n_before": 5, "n_after": 5}
+{"kind": "mem_update", "t": 85.188, "fast": false, "n_rows": 5, "shift_px": 0.19, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 4, "1": 4, "2": 10, "5": 1, "21": 1, "33": 1}, "delta_miss": 17, "n_tracks": 21}
+{"kind": "tail_view", "t": 85.188, "n_in": 9, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616931.954, "n_before": 17, "n_after": 17}
+{"kind": "mem_update", "t": 85.969, "fast": false, "n_rows": 16, "shift_px": 2.54, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 14, "1": 1, "2": 2, "3": 1, "22": 1, "34": 1}, "delta_miss": 6, "n_tracks": 20}
+{"kind": "tail_view", "t": 85.969, "n_in": 8, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616932.343, "n_before": 4, "n_after": 4}
+{"kind": "mem_update", "t": 86.36, "fast": false, "n_rows": 4, "shift_px": 0.75, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 4, "1": 12, "2": 1, "3": 1, "4": 1, "23": 1, "35": 1}, "delta_miss": 17, "n_tracks": 21}
+{"kind": "tail_view", "t": 86.36, "n_in": 6, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616932.673, "n_before": 8, "n_after": 8}
+{"kind": "mem_update", "t": 86.75, "fast": false, "n_rows": 7, "shift_px": 5.6, "occluded_mig": 1, "new_tids": 0, "misses_hist": {"0": 7, "1": 2, "2": 5, "3": 1, "4": 1, "5": 1, "24": 1, "36": 1}, "delta_miss": 12, "n_tracks": 19}
+{"kind": "tail_view", "t": 86.75, "n_in": 5, "n_out": 4}
+{"kind": "white_gate", "t_seen": 616933.038, "n_before": 6, "n_after": 6}
+{"kind": "mem_update", "t": 87.141, "fast": false, "n_rows": 6, "shift_px": 3.99, "occluded_mig": 1, "new_tids": 0, "misses_hist": {"0": 6, "1": 4, "3": 4, "4": 1, "5": 1, "25": 1, "37": 1}, "delta_miss": 12, "n_tracks": 18}
+{"kind": "tail_view", "t": 87.141, "n_in": 6, "n_out": 5}
+{"kind": "white_gate", "t_seen": 616933.496, "n_before": 6, "n_after": 6}
+{"kind": "mem_update", "t": 87.532, "fast": false, "n_rows": 6, "shift_px": 2.17, "occluded_mig": 4, "new_tids": 0, "misses_hist": {"0": 5, "1": 2, "2": 3, "4": 4, "5": 1, "6": 1, "26": 1, "38": 1}, "delta_miss": 13, "n_tracks": 18}
+{"kind": "tail_view", "t": 87.532, "n_in": 7, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616934.33, "n_before": 6, "n_after": 6}
+{"kind": "mem_update", "t": 87.922, "fast": false, "n_rows": 5, "shift_px": 0.7, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 3, "1": 3, "2": 2, "3": 3, "5": 4, "7": 1, "39": 1}, "delta_miss": 14, "n_tracks": 17}
+{"kind": "tail_view", "t": 87.922, "n_in": 8, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616934.916, "n_before": 10, "n_after": 10}
+{"kind": "mem_update", "t": 88.719, "fast": false, "n_rows": 10, "shift_px": 1.15, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 9, "1": 1, "2": 1, "3": 1, "4": 1, "6": 4, "40": 1}, "delta_miss": 9, "n_tracks": 18}
+{"kind": "tail_view", "t": 88.719, "n_in": 8, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616935.334, "n_before": 15, "n_after": 15}
+{"kind": "mem_update", "t": 89.5, "fast": false, "n_rows": 15, "shift_px": 0.23, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 11, "1": 1, "2": 1, "3": 1, "5": 1, "7": 2, "41": 1}, "delta_miss": 7, "n_tracks": 18}
+{"kind": "tail_view", "t": 89.5, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616935.655, "n_before": 14, "n_after": 14}
+{"kind": "mem_update", "t": 89.891, "fast": false, "n_rows": 14, "shift_px": 0.22, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 12, "1": 1, "3": 1, "4": 1, "6": 1, "8": 2, "42": 1}, "delta_miss": 7, "n_tracks": 19}
+{"kind": "tail_view", "t": 89.891, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616936.166, "n_before": 21, "n_after": 21}
+{"kind": "mem_update", "t": 90.297, "fast": false, "n_rows": 20, "shift_px": 0.07, "occluded_mig": 1, "new_tids": 2, "misses_hist": {"0": 17, "4": 1, "5": 1, "7": 1, "43": 1}, "delta_miss": 4, "n_tracks": 21}
+{"kind": "tail_view", "t": 90.297, "n_in": 11, "n_out": 10}
+{"kind": "white_gate", "t_seen": 616936.538, "n_before": 17, "n_after": 17}
+{"kind": "mem_update", "t": 90.688, "fast": false, "n_rows": 17, "shift_px": 0.03, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 15, "5": 1, "6": 1, "8": 1, "44": 1}, "delta_miss": 4, "n_tracks": 19}
+{"kind": "tail_view", "t": 90.688, "n_in": 14, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616937.168, "n_before": 20, "n_after": 20}
+{"kind": "mem_update", "t": 91.079, "fast": false, "n_rows": 20, "shift_px": 0.69, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 18, "6": 1, "7": 1, "9": 1}, "delta_miss": 3, "n_tracks": 21}
+{"kind": "tail_view", "t": 91.079, "n_in": 13, "n_out": 10}
+{"kind": "white_gate", "t_seen": 616937.728, "n_before": 18, "n_after": 18}
+{"kind": "mem_update", "t": 91.5, "fast": false, "n_rows": 18, "shift_px": 1.49, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 16, "1": 2, "7": 1, "8": 1, "10": 1}, "delta_miss": 5, "n_tracks": 21}
+{"kind": "tail_view", "t": 91.5, "n_in": 12, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616938.766, "n_before": 19, "n_after": 18}
+{"kind": "mem_update", "t": 92.282, "fast": false, "n_rows": 18, "shift_px": 0.17, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 14, "1": 1, "2": 2, "8": 1, "9": 1, "11": 1}, "delta_miss": 6, "n_tracks": 20}
+{"kind": "tail_view", "t": 92.282, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616939.343, "n_before": 17, "n_after": 17}
+{"kind": "mem_update", "t": 93.063, "fast": false, "n_rows": 17, "shift_px": 0.35, "occluded_mig": 0, "new_tids": 8, "misses_hist": {"0": 15, "1": 8, "3": 1, "9": 1, "10": 1, "12": 1}, "delta_miss": 12, "n_tracks": 27}
+{"kind": "tail_view", "t": 93.063, "n_in": 11, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616939.842, "n_before": 18, "n_after": 18}
+{"kind": "mem_update", "t": 93.86, "fast": false, "n_rows": 17, "shift_px": 0.09, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 12, "1": 2, "2": 8, "4": 1, "10": 1, "11": 1, "13": 1}, "delta_miss": 14, "n_tracks": 26}
+{"kind": "tail_view", "t": 93.86, "n_in": 11, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616940.336, "n_before": 19, "n_after": 19}
+{"kind": "mem_update", "t": 94.266, "fast": false, "n_rows": 18, "shift_px": 0.14, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 14, "1": 2, "2": 1, "3": 8, "5": 1, "12": 1, "14": 1}, "delta_miss": 14, "n_tracks": 28}
+{"kind": "tail_view", "t": 94.266, "n_in": 14, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616940.826, "n_before": 20, "n_after": 20}
+{"kind": "mem_update", "t": 94.657, "fast": false, "n_rows": 19, "shift_px": 0.18, "occluded_mig": 7, "new_tids": 1, "misses_hist": {"0": 11, "1": 3, "2": 2, "3": 1, "4": 7, "6": 1, "13": 1, "15": 1}, "delta_miss": 16, "n_tracks": 27}
+{"kind": "tail_view", "t": 94.657, "n_in": 9, "n_out": 6}
+{"kind": "white_gate", "t_seen": 616941.334, "n_before": 20, "n_after": 20}
+{"kind": "mem_update", "t": 95.063, "fast": false, "n_rows": 19, "shift_px": 0.23, "occluded_mig": 1, "new_tids": 3, "misses_hist": {"0": 14, "1": 2, "2": 1, "3": 2, "4": 1, "5": 6, "7": 1, "14": 1, "16": 1}, "delta_miss": 15, "n_tracks": 29}
+{"kind": "tail_view", "t": 95.063, "n_in": 9, "n_out": 6}
+{"kind": "white_gate", "t_seen": 616941.778, "n_before": 13, "n_after": 13}
+{"kind": "mem_update", "t": 95.86, "fast": false, "n_rows": 12, "shift_px": 0.32, "occluded_mig": 2, "new_tids": 2, "misses_hist": {"0": 10, "1": 7, "2": 2, "4": 2, "6": 5, "8": 1, "15": 1}, "delta_miss": 18, "n_tracks": 28}
+{"kind": "tail_view", "t": 95.86, "n_in": 10, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616942.194, "n_before": 18, "n_after": 18}
+{"kind": "mem_update", "t": 96.25, "fast": false, "n_rows": 17, "shift_px": 0.22, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 14, "1": 2, "2": 3, "3": 1, "5": 2, "7": 5, "9": 1, "16": 1}, "delta_miss": 15, "n_tracks": 29}
+{"kind": "tail_view", "t": 96.25, "n_in": 10, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616942.867, "n_before": 16, "n_after": 16}
+{"kind": "mem_update", "t": 96.657, "fast": false, "n_rows": 16, "shift_px": 1.09, "occluded_mig": 1, "new_tids": 0, "misses_hist": {"0": 13, "1": 4, "2": 2, "4": 1, "6": 2, "8": 5, "10": 1, "17": 1}, "delta_miss": 16, "n_tracks": 29}
+{"kind": "tail_view", "t": 96.657, "n_in": 8, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616943.321, "n_before": 20, "n_after": 20}
+{"kind": "mem_update", "t": 97.438, "fast": false, "n_rows": 18, "shift_px": 0.37, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 15, "1": 1, "2": 2, "3": 1, "5": 1, "7": 2, "9": 5, "11": 1, "18": 1}, "delta_miss": 14, "n_tracks": 29}
+{"kind": "tail_view", "t": 97.438, "n_in": 12, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616943.867, "n_before": 26, "n_after": 26}
+{"kind": "mem_update", "t": 97.829, "fast": false, "n_rows": 24, "shift_px": 0.04, "occluded_mig": 1, "new_tids": 3, "misses_hist": {"0": 22, "3": 1, "4": 1, "8": 2, "10": 4, "12": 1, "19": 1}, "delta_miss": 10, "n_tracks": 32}
+{"kind": "tail_view", "t": 97.829, "n_in": 12, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616944.404, "n_before": 26, "n_after": 26}
+{"kind": "mem_update", "t": 98.219, "fast": false, "n_rows": 25, "shift_px": 0.25, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 20, "1": 2, "4": 1, "5": 1, "9": 2, "11": 4, "13": 1, "20": 1}, "delta_miss": 12, "n_tracks": 32}
+{"kind": "tail_view", "t": 98.219, "n_in": 11, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616945.057, "n_before": 20, "n_after": 20}
+{"kind": "mem_update", "t": 99.016, "fast": false, "n_rows": 20, "shift_px": 0.65, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 20, "1": 4, "5": 1, "6": 1, "12": 4, "14": 1, "21": 1}, "delta_miss": 12, "n_tracks": 32}
+{"kind": "tail_view", "t": 99.016, "n_in": 13, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616945.597, "n_before": 25, "n_after": 25}
+{"kind": "mem_update", "t": 99.407, "fast": false, "n_rows": 23, "shift_px": 0.26, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 22, "1": 1, "2": 3, "6": 1, "7": 1, "13": 4, "15": 1, "22": 1}, "delta_miss": 12, "n_tracks": 34}
+{"kind": "tail_view", "t": 99.407, "n_in": 13, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616946.082, "n_before": 26, "n_after": 26}
+{"kind": "mem_update", "t": 100.188, "fast": false, "n_rows": 23, "shift_px": 0.73, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 17, "1": 7, "2": 1, "3": 3, "8": 1, "14": 3, "16": 1, "23": 1}, "delta_miss": 17, "n_tracks": 34}
+{"kind": "tail_view", "t": 100.188, "n_in": 16, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616946.596, "n_before": 7, "n_after": 7}
+{"kind": "mem_update", "t": 100.594, "fast": false, "n_rows": 7, "shift_px": 0.96, "occluded_mig": 3, "new_tids": 0, "misses_hist": {"0": 7, "1": 10, "2": 6, "3": 1, "4": 3, "9": 1, "15": 3, "17": 1, "24": 1}, "delta_miss": 26, "n_tracks": 33}
+{"kind": "tail_view", "t": 100.594, "n_in": 14, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616947.534, "n_before": 23, "n_after": 23}
+{"kind": "mem_update", "t": 100.985, "fast": false, "n_rows": 21, "shift_px": 1.42, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 16, "1": 2, "2": 4, "3": 5, "5": 3, "10": 1, "16": 2, "18": 1, "25": 1}, "delta_miss": 19, "n_tracks": 35}
+{"kind": "tail_view", "t": 100.985, "n_in": 16, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616948.24, "n_before": 27, "n_after": 27}
+{"kind": "mem_update", "t": 102.157, "fast": false, "n_rows": 26, "shift_px": 0.32, "occluded_mig": 3, "new_tids": 4, "misses_hist": {"0": 20, "1": 4, "2": 1, "3": 1, "4": 3, "6": 2, "11": 1, "17": 2, "19": 1, "26": 1}, "delta_miss": 16, "n_tracks": 36}
+{"kind": "tail_view", "t": 102.157, "n_in": 13, "n_out": 10}
+{"kind": "white_gate", "t_seen": 616948.723, "n_before": 25, "n_after": 25}
+{"kind": "mem_update", "t": 102.547, "fast": false, "n_rows": 24, "shift_px": 1.62, "occluded_mig": 1, "new_tids": 2, "misses_hist": {"0": 19, "1": 5, "2": 2, "3": 1, "4": 1, "5": 1, "7": 2, "12": 1, "18": 2, "20": 1, "27": 1}, "delta_miss": 17, "n_tracks": 36}
+{"kind": "tail_view", "t": 102.547, "n_in": 12, "n_out": 10}
+{"kind": "white_gate", "t_seen": 616949.246, "n_before": 30, "n_after": 30}
+{"kind": "mem_update", "t": 102.938, "fast": false, "n_rows": 27, "shift_px": 0.12, "occluded_mig": 1, "new_tids": 5, "misses_hist": {"0": 24, "1": 2, "2": 1, "3": 2, "4": 1, "5": 1, "6": 1, "8": 2, "13": 1, "19": 2, "21": 1, "28": 1}, "delta_miss": 15, "n_tracks": 39}
+{"kind": "tail_view", "t": 102.938, "n_in": 11, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616949.893, "n_before": 29, "n_after": 29}
+{"kind": "mem_update", "t": 103.719, "fast": false, "n_rows": 27, "shift_px": 0.37, "occluded_mig": 2, "new_tids": 4, "misses_hist": {"0": 23, "1": 3, "2": 2, "4": 2, "5": 1, "6": 1, "7": 1, "9": 1, "14": 1, "20": 2, "22": 1, "29": 1}, "delta_miss": 16, "n_tracks": 39}
+{"kind": "tail_view", "t": 103.719, "n_in": 10, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616950.443, "n_before": 28, "n_after": 28}
+{"kind": "mem_update", "t": 104.11, "fast": false, "n_rows": 27, "shift_px": 0.2, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 23, "2": 1, "3": 2, "5": 2, "6": 1, "7": 1, "8": 1, "10": 1, "15": 1, "21": 2, "23": 1, "30": 1}, "delta_miss": 14, "n_tracks": 37}
+{"kind": "tail_view", "t": 104.11, "n_in": 10, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616950.931, "n_before": 20, "n_after": 20}
+{"kind": "mem_update", "t": 104.922, "fast": false, "n_rows": 17, "shift_px": 0.72, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 13, "1": 10, "4": 1, "6": 2, "7": 1, "8": 1, "9": 1, "11": 1, "16": 1, "22": 2, "24": 1, "31": 1}, "delta_miss": 22, "n_tracks": 35}
+{"kind": "tail_view", "t": 104.922, "n_in": 9, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616951.806, "n_before": 27, "n_after": 27}
+{"kind": "mem_update", "t": 105.329, "fast": false, "n_rows": 24, "shift_px": 1.95, "occluded_mig": 0, "new_tids": 6, "misses_hist": {"0": 18, "1": 3, "2": 7, "5": 1, "7": 2, "8": 1, "9": 1, "10": 1, "12": 1, "17": 1, "23": 2, "25": 1, "32": 1}, "delta_miss": 22, "n_tracks": 40}
+{"kind": "tail_view", "t": 105.329, "n_in": 9, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616952.251, "n_before": 29, "n_after": 29}
+{"kind": "mem_update", "t": 106.11, "fast": false, "n_rows": 25, "shift_px": 0.63, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 19, "2": 2, "3": 4, "6": 1, "8": 1, "9": 1, "10": 1, "11": 1, "13": 1, "18": 1, "24": 2, "26": 1, "33": 1}, "delta_miss": 17, "n_tracks": 36}
+{"kind": "tail_view", "t": 106.11, "n_in": 9, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616952.823, "n_before": 24, "n_after": 24}
+{"kind": "mem_update", "t": 106.516, "fast": false, "n_rows": 23, "shift_px": 0.78, "occluded_mig": 3, "new_tids": 6, "misses_hist": {"0": 19, "1": 4, "3": 1, "4": 3, "7": 1, "9": 1, "10": 1, "11": 1, "12": 1, "14": 1, "19": 1, "25": 2, "27": 1, "34": 1}, "delta_miss": 19, "n_tracks": 38}
+{"kind": "tail_view", "t": 106.516, "n_in": 8, "n_out": 7}
+{"kind": "white_gate", "t_seen": 616953.676, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 107.297, "fast": false, "n_rows": 33, "shift_px": 0.9, "occluded_mig": 1, "new_tids": 9, "misses_hist": {"0": 27, "1": 1, "2": 2, "4": 1, "5": 2, "8": 1, "10": 1, "11": 1, "12": 1, "13": 1, "26": 2, "28": 1, "35": 1}, "delta_miss": 15, "n_tracks": 42}
+{"kind": "tail_view", "t": 107.297, "n_in": 9, "n_out": 8}
+{"kind": "white_gate", "t_seen": 616955.312, "n_before": 37, "n_after": 36}
+{"kind": "mem_update", "t": 108.079, "fast": false, "n_rows": 31, "shift_px": 18.33, "occluded_mig": 0, "new_tids": 5, "misses_hist": {"0": 25, "1": 7, "3": 1, "6": 2, "9": 1, "11": 1, "12": 1, "13": 1, "14": 1, "27": 2, "29": 1, "36": 1}, "delta_miss": 19, "n_tracks": 44}
+{"kind": "tail_view", "t": 108.079, "n_in": 10, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616956.782, "n_before": 36, "n_after": 35}
+{"kind": "mem_update", "t": 109.641, "fast": false, "n_rows": 32, "shift_px": 0.51, "occluded_mig": 1, "new_tids": 3, "misses_hist": {"0": 29, "1": 2, "2": 4, "4": 1, "7": 2, "10": 1, "12": 1, "13": 1, "14": 1, "28": 2, "37": 1}, "delta_miss": 16, "n_tracks": 45}
+{"kind": "tail_view", "t": 109.641, "n_in": 11, "n_out": 10}
+{"kind": "white_gate", "t_seen": 616957.369, "n_before": 32, "n_after": 31}
+{"kind": "mem_update", "t": 111.204, "fast": false, "n_rows": 25, "shift_px": 1.08, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 25, "1": 7, "3": 2, "5": 1, "8": 2, "11": 1, "13": 1, "15": 1, "29": 2, "38": 1}, "delta_miss": 18, "n_tracks": 43}
+{"kind": "tail_view", "t": 111.204, "n_in": 12, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616958.103, "n_before": 36, "n_after": 35}
+{"kind": "mem_update", "t": 111.61, "fast": false, "n_rows": 30, "shift_px": 0.19, "occluded_mig": 1, "new_tids": 0, "misses_hist": {"0": 30, "1": 1, "2": 2, "4": 1, "6": 1, "9": 2, "12": 1, "14": 1, "16": 1, "30": 2, "39": 1}, "delta_miss": 13, "n_tracks": 43}
+{"kind": "tail_view", "t": 111.61, "n_in": 12, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616958.893, "n_before": 36, "n_after": 36}
+{"kind": "mem_update", "t": 112.391, "fast": false, "n_rows": 32, "shift_px": 0.34, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 31, "1": 3, "2": 1, "5": 1, "7": 1, "10": 2, "13": 1, "15": 1, "17": 1, "31": 2, "40": 1}, "delta_miss": 14, "n_tracks": 45}
+{"kind": "tail_view", "t": 112.391, "n_in": 13, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616959.524, "n_before": 34, "n_after": 34}
+{"kind": "mem_update", "t": 113.188, "fast": false, "n_rows": 30, "shift_px": 0.17, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 30, "1": 1, "2": 3, "3": 1, "6": 1, "8": 1, "11": 2, "14": 1, "16": 1, "18": 1, "32": 2, "41": 1}, "delta_miss": 15, "n_tracks": 45}
+{"kind": "tail_view", "t": 113.188, "n_in": 12, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616960.593, "n_before": 33, "n_after": 33}
+{"kind": "mem_update", "t": 114.0, "fast": false, "n_rows": 30, "shift_px": 0.4, "occluded_mig": 1, "new_tids": 0, "misses_hist": {"0": 30, "2": 1, "3": 2, "4": 1, "7": 1, "9": 1, "12": 2, "15": 1, "17": 1, "19": 1, "33": 2, "42": 1}, "delta_miss": 14, "n_tracks": 44}
+{"kind": "tail_view", "t": 114.0, "n_in": 11, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616961.353, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 115.188, "fast": false, "n_rows": 33, "shift_px": 0.39, "occluded_mig": 1, "new_tids": 2, "misses_hist": {"0": 33, "1": 1, "3": 1, "4": 1, "5": 1, "8": 1, "10": 1, "13": 2, "16": 1, "18": 1, "20": 1, "34": 2}, "delta_miss": 13, "n_tracks": 46}
+{"kind": "tail_view", "t": 115.188, "n_in": 13, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616961.907, "n_before": 32, "n_after": 32}
+{"kind": "mem_update", "t": 115.969, "fast": false, "n_rows": 30, "shift_px": 0.46, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 30, "1": 5, "5": 1, "6": 1, "9": 1, "11": 1, "14": 2, "17": 1, "19": 1, "21": 1, "35": 2}, "delta_miss": 16, "n_tracks": 46}
+{"kind": "tail_view", "t": 115.969, "n_in": 14, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616962.286, "n_before": 33, "n_after": 33}
+{"kind": "mem_update", "t": 116.375, "fast": false, "n_rows": 30, "shift_px": 0.07, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 30, "2": 5, "6": 1, "7": 1, "10": 1, "12": 1, "15": 2, "18": 1, "20": 1, "22": 1, "36": 2}, "delta_miss": 16, "n_tracks": 46}
+{"kind": "tail_view", "t": 116.375, "n_in": 14, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616962.676, "n_before": 35, "n_after": 35}
+{"kind": "mem_update", "t": 116.766, "fast": false, "n_rows": 33, "shift_px": 0.08, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 32, "3": 5, "7": 1, "8": 1, "11": 1, "13": 1, "16": 2, "19": 1, "21": 1, "23": 1, "37": 2}, "delta_miss": 16, "n_tracks": 48}
+{"kind": "tail_view", "t": 116.766, "n_in": 14, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616963.333, "n_before": 38, "n_after": 38}
+{"kind": "mem_update", "t": 117.157, "fast": false, "n_rows": 34, "shift_px": 0.16, "occluded_mig": 3, "new_tids": 1, "misses_hist": {"0": 32, "1": 2, "4": 3, "8": 1, "12": 1, "14": 1, "17": 2, "20": 1, "22": 1, "24": 1, "38": 2}, "delta_miss": 15, "n_tracks": 47}
+{"kind": "tail_view", "t": 117.157, "n_in": 14, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616963.87, "n_before": 36, "n_after": 36}
+{"kind": "mem_update", "t": 117.938, "fast": false, "n_rows": 31, "shift_px": 0.28, "occluded_mig": 0, "new_tids": 2, "misses_hist": {"0": 30, "1": 8, "5": 1, "9": 1, "13": 1, "15": 1, "18": 2, "21": 1, "23": 1, "25": 1, "39": 1}, "delta_miss": 18, "n_tracks": 48}
+{"kind": "tail_view", "t": 117.938, "n_in": 15, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616964.964, "n_before": 33, "n_after": 33}
+{"kind": "mem_update", "t": 118.344, "fast": false, "n_rows": 29, "shift_px": 0.15, "occluded_mig": 0, "new_tids": 0, "misses_hist": {"0": 28, "1": 4, "2": 5, "6": 1, "10": 1, "14": 1, "19": 2, "22": 1, "24": 1, "26": 1, "40": 1}, "delta_miss": 18, "n_tracks": 46}
+{"kind": "tail_view", "t": 118.344, "n_in": 14, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616965.437, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 119.532, "fast": false, "n_rows": 35, "shift_px": 0.22, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 34, "1": 1, "2": 2, "3": 3, "7": 1, "11": 1, "15": 1, "20": 2, "23": 1, "25": 1, "27": 1, "41": 1}, "delta_miss": 15, "n_tracks": 49}
+{"kind": "tail_view", "t": 119.532, "n_in": 17, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616965.925, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 119.922, "fast": false, "n_rows": 35, "shift_px": 0.05, "occluded_mig": 2, "new_tids": 1, "misses_hist": {"0": 31, "1": 2, "2": 1, "3": 2, "4": 2, "8": 1, "12": 1, "16": 1, "21": 2, "24": 1, "26": 1, "28": 1, "42": 1}, "delta_miss": 16, "n_tracks": 47}
+{"kind": "tail_view", "t": 119.922, "n_in": 17, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616966.396, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 120.313, "fast": false, "n_rows": 35, "shift_px": 0.08, "occluded_mig": 2, "new_tids": 3, "misses_hist": {"0": 34, "1": 1, "3": 1, "4": 2, "5": 2, "9": 1, "13": 1, "17": 1, "22": 2, "25": 1, "27": 1, "29": 1, "43": 1}, "delta_miss": 15, "n_tracks": 49}
+{"kind": "tail_view", "t": 120.313, "n_in": 15, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616966.857, "n_before": 38, "n_after": 38}
+{"kind": "mem_update", "t": 120.704, "fast": false, "n_rows": 35, "shift_px": 0.25, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 30, "1": 2, "2": 1, "4": 1, "5": 2, "6": 2, "10": 1, "14": 1, "18": 1, "23": 2, "26": 1, "28": 1, "30": 1, "44": 1}, "delta_miss": 17, "n_tracks": 47}
+{"kind": "tail_view", "t": 120.704, "n_in": 15, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616967.426, "n_before": 38, "n_after": 38}
+{"kind": "mem_update", "t": 121.485, "fast": false, "n_rows": 36, "shift_px": 0.35, "occluded_mig": 0, "new_tids": 8, "misses_hist": {"0": 34, "1": 4, "2": 1, "3": 1, "5": 1, "6": 2, "7": 2, "11": 1, "15": 1, "19": 1, "24": 2, "27": 1, "29": 1, "31": 1}, "delta_miss": 19, "n_tracks": 53}
+{"kind": "tail_view", "t": 121.485, "n_in": 15, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616967.923, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 121.875, "fast": false, "n_rows": 36, "shift_px": 0.16, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 26, "1": 2, "2": 4, "3": 1, "6": 1, "7": 2, "8": 2, "12": 1, "16": 1, "20": 1, "25": 2, "28": 1, "30": 1, "32": 1}, "delta_miss": 20, "n_tracks": 46}
+{"kind": "tail_view", "t": 121.875, "n_in": 16, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616968.49, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 122.266, "fast": false, "n_rows": 36, "shift_px": 0.12, "occluded_mig": 1, "new_tids": 7, "misses_hist": {"0": 34, "1": 1, "3": 3, "4": 1, "7": 1, "8": 2, "9": 2, "13": 1, "17": 1, "21": 1, "26": 2, "29": 1, "31": 1, "33": 1}, "delta_miss": 18, "n_tracks": 52}
+{"kind": "tail_view", "t": 122.266, "n_in": 16, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616969.581, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 123.047, "fast": false, "n_rows": 36, "shift_px": 0.51, "occluded_mig": 3, "new_tids": 6, "misses_hist": {"0": 28, "1": 6, "2": 1, "4": 3, "5": 1, "8": 1, "9": 2, "10": 2, "14": 1, "18": 1, "22": 1, "27": 2, "30": 1, "32": 1, "34": 1}, "delta_miss": 24, "n_tracks": 52}
+{"kind": "tail_view", "t": 123.047, "n_in": 11, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616970.31, "n_before": 32, "n_after": 31}
+{"kind": "mem_update", "t": 123.829, "fast": false, "n_rows": 28, "shift_px": 0.31, "occluded_mig": 0, "new_tids": 4, "misses_hist": {"0": 23, "1": 6, "2": 5, "3": 1, "5": 3, "6": 1, "9": 1, "10": 2, "11": 1, "15": 1, "19": 1, "23": 1, "28": 2, "31": 1, "33": 1, "35": 1}, "delta_miss": 28, "n_tracks": 51}
+{"kind": "tail_view", "t": 123.829, "n_in": 16, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616970.896, "n_before": 33, "n_after": 33}
+{"kind": "mem_update", "t": 124.61, "fast": false, "n_rows": 32, "shift_px": 0.84, "occluded_mig": 0, "new_tids": 4, "misses_hist": {"0": 23, "1": 5, "2": 2, "3": 5, "6": 3, "7": 1, "10": 1, "11": 2, "12": 1, "16": 1, "20": 1, "24": 1, "29": 2, "32": 1, "34": 1, "36": 1}, "delta_miss": 28, "n_tracks": 51}
+{"kind": "tail_view", "t": 124.61, "n_in": 17, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616972.857, "n_before": 40, "n_after": 40}
+{"kind": "mem_update", "t": 125.391, "fast": false, "n_rows": 37, "shift_px": 0.18, "occluded_mig": 5, "new_tids": 4, "misses_hist": {"0": 32, "1": 1, "2": 1, "4": 5, "7": 2, "11": 1, "12": 2, "13": 1, "17": 1, "21": 1, "25": 1, "30": 2, "33": 1, "35": 1}, "delta_miss": 20, "n_tracks": 52}
+{"kind": "tail_view", "t": 125.391, "n_in": 15, "n_out": 10}
+{"kind": "white_gate", "t_seen": 616973.352, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 127.219, "fast": true, "n_rows": 33, "shift_px": 0.31, "occluded_mig": 0, "new_tids": 4, "misses_hist": {"0": 27, "1": 8, "2": 1, "3": 1, "5": 3, "8": 2, "12": 1, "13": 2, "14": 1, "18": 1, "26": 1, "31": 2, "34": 1, "36": 1}, "delta_miss": 25, "n_tracks": 52}
+{"kind": "tail_view", "t": 127.219, "n_in": 15, "n_out": 10}
+{"kind": "white_gate", "t_seen": 616974.109, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 127.625, "fast": false, "n_rows": 34, "shift_px": 0.45, "occluded_mig": 0, "new_tids": 5, "misses_hist": {"0": 29, "1": 6, "2": 5, "3": 1, "6": 3, "13": 1, "14": 2, "15": 1, "19": 1, "27": 1, "32": 2, "35": 1, "37": 1}, "delta_miss": 25, "n_tracks": 54}
+{"kind": "tail_view", "t": 127.625, "n_in": 9, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616974.623, "n_before": 43, "n_after": 42}
+{"kind": "mem_update", "t": 128.407, "fast": false, "n_rows": 38, "shift_px": 1.02, "occluded_mig": 1, "new_tids": 4, "misses_hist": {"0": 33, "1": 2, "2": 1, "3": 4, "4": 1, "7": 3, "14": 1, "15": 2, "16": 1, "28": 1, "33": 2, "36": 1, "38": 1}, "delta_miss": 20, "n_tracks": 53}
+{"kind": "tail_view", "t": 128.407, "n_in": 14, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616975.469, "n_before": 42, "n_after": 42}
+{"kind": "mem_update", "t": 129.204, "fast": false, "n_rows": 38, "shift_px": 0.05, "occluded_mig": 4, "new_tids": 7, "misses_hist": {"0": 35, "1": 4, "2": 2, "3": 1, "4": 4, "8": 3, "15": 1, "16": 2, "17": 1, "29": 1, "34": 2, "37": 1, "39": 1}, "delta_miss": 23, "n_tracks": 58}
+{"kind": "tail_view", "t": 129.204, "n_in": 14, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616976.096, "n_before": 43, "n_after": 43}
+{"kind": "mem_update", "t": 129.985, "fast": false, "n_rows": 40, "shift_px": 0.2, "occluded_mig": 1, "new_tids": 4, "misses_hist": {"0": 32, "1": 4, "2": 1, "3": 2, "4": 1, "5": 4, "9": 3, "16": 1, "17": 2, "18": 1, "30": 1, "35": 2, "38": 1, "40": 1}, "delta_miss": 24, "n_tracks": 56}
+{"kind": "tail_view", "t": 129.985, "n_in": 16, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616976.873, "n_before": 39, "n_after": 37}
+{"kind": "mem_update", "t": 130.766, "fast": false, "n_rows": 35, "shift_px": 0.27, "occluded_mig": 2, "new_tids": 4, "misses_hist": {"0": 31, "1": 4, "2": 4, "3": 1, "4": 2, "6": 4, "10": 3, "17": 1, "18": 1, "19": 1, "31": 1, "36": 2, "39": 1, "41": 1}, "delta_miss": 26, "n_tracks": 57}
+{"kind": "tail_view", "t": 130.766, "n_in": 16, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616977.463, "n_before": 42, "n_after": 42}
+{"kind": "mem_update", "t": 131.157, "fast": false, "n_rows": 38, "shift_px": 0.52, "occluded_mig": 1, "new_tids": 2, "misses_hist": {"0": 33, "1": 3, "3": 2, "4": 1, "5": 2, "7": 4, "11": 3, "18": 1, "19": 1, "20": 1, "32": 1, "37": 2, "40": 1, "42": 1}, "delta_miss": 23, "n_tracks": 56}
+{"kind": "tail_view", "t": 131.157, "n_in": 17, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616978.585, "n_before": 43, "n_after": 43}
+{"kind": "mem_update", "t": 131.954, "fast": false, "n_rows": 38, "shift_px": 0.31, "occluded_mig": 0, "new_tids": 5, "misses_hist": {"0": 35, "1": 6, "2": 1, "5": 1, "6": 2, "8": 4, "12": 3, "20": 1, "21": 1, "33": 1, "38": 2, "41": 1, "43": 1}, "delta_miss": 24, "n_tracks": 59}
+{"kind": "tail_view", "t": 131.954, "n_in": 13, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616979.308, "n_before": 37, "n_after": 37}
+{"kind": "mem_update", "t": 133.141, "fast": false, "n_rows": 35, "shift_px": 0.41, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 28, "1": 8, "2": 5, "3": 1, "6": 1, "7": 1, "9": 3, "13": 3, "21": 1, "22": 1, "34": 1, "39": 2, "42": 1, "44": 1}, "delta_miss": 29, "n_tracks": 57}
+{"kind": "tail_view", "t": 133.141, "n_in": 15, "n_out": 9}
+{"kind": "white_gate", "t_seen": 616979.919, "n_before": 44, "n_after": 44}
+{"kind": "mem_update", "t": 133.922, "fast": false, "n_rows": 41, "shift_px": 0.51, "occluded_mig": 1, "new_tids": 4, "misses_hist": {"0": 38, "1": 4, "2": 1, "3": 4, "4": 1, "7": 1, "8": 1, "10": 1, "14": 3, "22": 1, "23": 1, "35": 1, "40": 2, "43": 1}, "delta_miss": 22, "n_tracks": 60}
+{"kind": "tail_view", "t": 133.922, "n_in": 18, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616981.075, "n_before": 46, "n_after": 46}
+{"kind": "mem_update", "t": 134.313, "fast": false, "n_rows": 39, "shift_px": 1.09, "occluded_mig": 1, "new_tids": 2, "misses_hist": {"0": 31, "1": 7, "2": 4, "3": 1, "4": 1, "5": 1, "8": 1, "9": 1, "15": 3, "23": 1, "24": 1, "36": 1, "41": 2, "44": 1}, "delta_miss": 25, "n_tracks": 56}
+{"kind": "tail_view", "t": 134.313, "n_in": 19, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616981.726, "n_before": 39, "n_after": 39}
+{"kind": "mem_update", "t": 135.5, "fast": false, "n_rows": 35, "shift_px": 0.69, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 28, "1": 5, "2": 5, "3": 3, "4": 1, "5": 1, "6": 1, "10": 1, "16": 3, "24": 1, "25": 1, "37": 1, "42": 2}, "delta_miss": 25, "n_tracks": 53}
+{"kind": "tail_view", "t": 135.5, "n_in": 18, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616982.819, "n_before": 28, "n_after": 28}
+{"kind": "mem_update", "t": 136.297, "fast": false, "n_rows": 25, "shift_px": 0.55, "occluded_mig": 2, "new_tids": 2, "misses_hist": {"0": 21, "1": 12, "2": 4, "3": 3, "4": 2, "5": 1, "6": 1, "7": 1, "11": 1, "17": 3, "25": 1, "26": 1, "38": 1, "43": 2}, "delta_miss": 33, "n_tracks": 54}
+{"kind": "tail_view", "t": 136.297, "n_in": 15, "n_out": 10}
+{"kind": "white_gate", "t_seen": 616983.459, "n_before": 33, "n_after": 33}
+{"kind": "mem_update", "t": 137.079, "fast": false, "n_rows": 31, "shift_px": 0.51, "occluded_mig": 3, "new_tids": 3, "misses_hist": {"0": 29, "1": 1, "2": 7, "3": 3, "4": 3, "5": 2, "7": 1, "8": 1, "12": 1, "18": 3, "26": 1, "39": 1, "44": 2}, "delta_miss": 26, "n_tracks": 55}
+{"kind": "tail_view", "t": 137.079, "n_in": 16, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616983.983, "n_before": 34, "n_after": 34}
+{"kind": "mem_update", "t": 137.86, "fast": false, "n_rows": 30, "shift_px": 0.58, "occluded_mig": 3, "new_tids": 2, "misses_hist": {"0": 29, "1": 4, "2": 1, "3": 5, "4": 3, "5": 1, "6": 2, "8": 1, "9": 1, "13": 1, "19": 3, "27": 1, "40": 1}, "delta_miss": 24, "n_tracks": 53}
+{"kind": "tail_view", "t": 137.86, "n_in": 14, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616984.625, "n_before": 42, "n_after": 42}
+{"kind": "mem_update", "t": 138.266, "fast": false, "n_rows": 38, "shift_px": 0.18, "occluded_mig": 2, "new_tids": 2, "misses_hist": {"0": 31, "1": 5, "2": 1, "4": 2, "5": 2, "6": 1, "7": 1, "9": 1, "10": 1, "14": 1, "20": 3, "28": 1, "41": 1}, "delta_miss": 20, "n_tracks": 51}
+{"kind": "tail_view", "t": 138.266, "n_in": 13, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616985.224, "n_before": 35, "n_after": 35}
+{"kind": "mem_update", "t": 139.063, "fast": false, "n_rows": 32, "shift_px": 0.75, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 29, "1": 8, "2": 3, "5": 1, "6": 2, "7": 1, "8": 1, "10": 1, "11": 1, "15": 1, "21": 3, "29": 1, "42": 1}, "delta_miss": 24, "n_tracks": 53}
+{"kind": "tail_view", "t": 139.063, "n_in": 16, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616985.875, "n_before": 40, "n_after": 40}
+{"kind": "mem_update", "t": 139.454, "fast": false, "n_rows": 38, "shift_px": 0.26, "occluded_mig": 0, "new_tids": 4, "misses_hist": {"0": 32, "1": 6, "2": 2, "3": 2, "6": 1, "7": 1, "8": 1, "9": 1, "11": 1, "12": 1, "16": 1, "22": 3, "30": 1, "43": 1}, "delta_miss": 22, "n_tracks": 54}
+{"kind": "tail_view", "t": 139.454, "n_in": 16, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616986.555, "n_before": 47, "n_after": 46}
+{"kind": "mem_update", "t": 140.235, "fast": false, "n_rows": 43, "shift_px": 0.33, "occluded_mig": 1, "new_tids": 6, "misses_hist": {"0": 39, "2": 4, "3": 2, "4": 1, "7": 1, "8": 1, "9": 1, "10": 1, "12": 1, "13": 1, "17": 1, "23": 3, "31": 1, "44": 1}, "delta_miss": 19, "n_tracks": 58}
+{"kind": "tail_view", "t": 140.235, "n_in": 16, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616987.902, "n_before": 44, "n_after": 44}
+{"kind": "mem_update", "t": 141.032, "fast": false, "n_rows": 41, "shift_px": 0.31, "occluded_mig": 2, "new_tids": 1, "misses_hist": {"0": 35, "1": 1, "3": 4, "4": 2, "5": 1, "8": 1, "9": 1, "10": 1, "11": 1, "13": 1, "14": 1, "18": 1, "24": 3, "32": 1}, "delta_miss": 19, "n_tracks": 54}
+{"kind": "tail_view", "t": 141.032, "n_in": 16, "n_out": 16}
+{"kind": "white_gate", "t_seen": 616988.634, "n_before": 39, "n_after": 39}
+{"kind": "mem_update", "t": 142.204, "fast": false, "n_rows": 34, "shift_px": 1.3, "occluded_mig": 2, "new_tids": 5, "misses_hist": {"0": 33, "1": 11, "4": 2, "5": 2, "6": 1, "9": 1, "10": 1, "11": 1, "12": 1, "15": 1, "19": 1, "25": 3, "33": 1}, "delta_miss": 26, "n_tracks": 59}
+{"kind": "tail_view", "t": 142.204, "n_in": 12, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616989.428, "n_before": 38, "n_after": 38}
+{"kind": "mem_update", "t": 142.985, "fast": false, "n_rows": 35, "shift_px": 0.27, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 31, "1": 5, "2": 5, "5": 2, "6": 2, "7": 1, "10": 1, "11": 1, "12": 1, "13": 1, "16": 1, "20": 1, "26": 3, "34": 1}, "delta_miss": 25, "n_tracks": 56}
+{"kind": "tail_view", "t": 142.985, "n_in": 16, "n_out": 15}
+{"kind": "white_gate", "t_seen": 616990.645, "n_before": 43, "n_after": 43}
+{"kind": "mem_update", "t": 143.782, "fast": false, "n_rows": 40, "shift_px": 0.29, "occluded_mig": 0, "new_tids": 3, "misses_hist": {"0": 35, "1": 3, "2": 2, "3": 2, "6": 2, "7": 2, "8": 1, "11": 1, "12": 1, "13": 1, "14": 1, "17": 1, "21": 1, "27": 3, "35": 1}, "delta_miss": 22, "n_tracks": 57}
+{"kind": "tail_view", "t": 143.782, "n_in": 15, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616991.644, "n_before": 47, "n_after": 47}
+{"kind": "mem_update", "t": 144.969, "fast": false, "n_rows": 40, "shift_px": 0.17, "occluded_mig": 1, "new_tids": 4, "misses_hist": {"0": 35, "1": 5, "2": 1, "3": 2, "4": 1, "7": 2, "8": 1, "9": 1, "13": 1, "15": 1, "18": 1, "22": 1, "28": 3, "36": 1}, "delta_miss": 21, "n_tracks": 56}
+{"kind": "tail_view", "t": 144.969, "n_in": 14, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616992.968, "n_before": 46, "n_after": 46}
+{"kind": "mem_update", "t": 146.157, "fast": false, "n_rows": 41, "shift_px": 0.18, "occluded_mig": 2, "new_tids": 6, "misses_hist": {"0": 40, "1": 6, "2": 2, "3": 1, "4": 2, "5": 1, "8": 2, "10": 1, "14": 1, "16": 1, "19": 1, "29": 3, "37": 1}, "delta_miss": 22, "n_tracks": 62}
+{"kind": "tail_view", "t": 146.157, "n_in": 14, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616993.835, "n_before": 40, "n_after": 40}
+{"kind": "mem_update", "t": 147.329, "fast": false, "n_rows": 37, "shift_px": 0.95, "occluded_mig": 1, "new_tids": 2, "misses_hist": {"0": 34, "1": 8, "2": 4, "3": 2, "4": 1, "5": 2, "6": 1, "9": 1, "11": 1, "15": 1, "17": 1, "30": 2, "38": 1}, "delta_miss": 25, "n_tracks": 59}
+{"kind": "tail_view", "t": 147.329, "n_in": 13, "n_out": 11}
+{"kind": "white_gate", "t_seen": 616994.594, "n_before": 45, "n_after": 45}
+{"kind": "mem_update", "t": 148.11, "fast": false, "n_rows": 41, "shift_px": 0.26, "occluded_mig": 2, "new_tids": 4, "misses_hist": {"0": 40, "1": 2, "2": 3, "3": 3, "4": 2, "5": 1, "6": 2, "7": 1, "10": 1, "12": 1, "16": 1, "18": 1, "31": 2, "39": 1}, "delta_miss": 21, "n_tracks": 61}
+{"kind": "tail_view", "t": 148.11, "n_in": 15, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616995.617, "n_before": 44, "n_after": 44}
+{"kind": "mem_update", "t": 148.907, "fast": false, "n_rows": 42, "shift_px": 0.4, "occluded_mig": 3, "new_tids": 4, "misses_hist": {"0": 40, "1": 6, "2": 2, "3": 3, "4": 3, "6": 1, "7": 2, "8": 1, "11": 1, "13": 1, "17": 1, "19": 1, "32": 1, "40": 1}, "delta_miss": 24, "n_tracks": 64}
+{"kind": "tail_view", "t": 148.907, "n_in": 16, "n_out": 14}
+{"kind": "white_gate", "t_seen": 616996.541, "n_before": 39, "n_after": 39}
+{"kind": "mem_update", "t": 150.094, "fast": false, "n_rows": 34, "shift_px": 1.62, "occluded_mig": 3, "new_tids": 3, "misses_hist": {"0": 29, "1": 12, "2": 3, "3": 2, "4": 3, "5": 3, "7": 1, "8": 2, "9": 1, "12": 1, "14": 1, "18": 1, "20": 1, "33": 1, "41": 1}, "delta_miss": 33, "n_tracks": 62}
+{"kind": "tail_view", "t": 150.094, "n_in": 14, "n_out": 12}
+{"kind": "white_gate", "t_seen": 616998.145, "n_before": 39, "n_after": 39}
+{"kind": "mem_update", "t": 150.891, "fast": false, "n_rows": 37, "shift_px": 0.92, "occluded_mig": 2, "new_tids": 1, "misses_hist": {"0": 32, "1": 4, "2": 7, "3": 3, "4": 2, "5": 2, "6": 2, "8": 1, "9": 2, "10": 1, "13": 1, "19": 1, "21": 1, "34": 1}, "delta_miss": 28, "n_tracks": 60}
+{"kind": "tail_view", "t": 150.891, "n_in": 15, "n_out": 13}
+{"kind": "white_gate", "t_seen": 616999.222, "n_before": 41, "n_after": 41}
+{"kind": "mem_update", "t": 152.485, "fast": false, "n_rows": 38, "shift_px": 0.87, "occluded_mig": 3, "new_tids": 6, "misses_hist": {"0": 34, "1": 7, "2": 4, "3": 3, "4": 3, "5": 2, "6": 2, "7": 1, "9": 1, "10": 2, "11": 1, "14": 1, "20": 1, "22": 1, "35": 1}, "delta_miss": 30, "n_tracks": 64}
+{"kind": "tail_view", "t": 152.485, "n_in": 14, "n_out": 12}
+{"kind": "white_gate", "t_seen": 617000.176, "n_before": 47, "n_after": 47}
+{"kind": "mem_update", "t": 153.657, "fast": false, "n_rows": 45, "shift_px": 0.58, "occluded_mig": 3, "new_tids": 6, "misses_hist": {"0": 40, "1": 2, "2": 4, "3": 2, "4": 3, "5": 3, "6": 2, "7": 2, "8": 1, "10": 1, "11": 2, "12": 1, "15": 1, "21": 1, "23": 1, "36": 1}, "delta_miss": 27, "n_tracks": 67}
+{"kind": "tail_view", "t": 153.657, "n_in": 14, "n_out": 12}
+{"kind": "white_gate", "t_seen": 617001.127, "n_before": 52, "n_after": 52}
+{"kind": "mem_update", "t": 154.454, "fast": false, "n_rows": 47, "shift_px": 0.24, "occluded_mig": 2, "new_tids": 2, "misses_hist": {"0": 41, "1": 1, "2": 2, "3": 3, "4": 2, "5": 2, "6": 3, "7": 2, "8": 1, "9": 1, "11": 1, "12": 2, "13": 1, "16": 1, "22": 1, "24": 1, "37": 1}, "delta_miss": 25, "n_tracks": 66}
+{"kind": "tail_view", "t": 154.454, "n_in": 14, "n_out": 12}
+{"kind": "white_gate", "t_seen": 617002.656, "n_before": 46, "n_after": 46}
+{"kind": "mem_update", "t": 155.625, "fast": false, "n_rows": 41, "shift_px": 0.23, "occluded_mig": 3, "new_tids": 4, "misses_hist": {"0": 36, "1": 12, "3": 1, "4": 3, "5": 1, "6": 1, "7": 3, "8": 2, "9": 1, "10": 1, "12": 1, "13": 2, "14": 1, "17": 1, "23": 1, "38": 1}, "delta_miss": 32, "n_tracks": 68}
+{"kind": "tail_view", "t": 155.625, "n_in": 13, "n_out": 12}
+{"kind": "white_gate", "t_seen": 617003.513, "n_before": 54, "n_after": 54}
+{"kind": "mem_update", "t": 157.204, "fast": false, "n_rows": 47, "shift_px": 0.21, "occluded_mig": 1, "new_tids": 1, "misses_hist": {"0": 42, "1": 2, "2": 2, "4": 1, "5": 3, "6": 1, "7": 1, "8": 2, "9": 2, "10": 1, "11": 1, "13": 1, "14": 2, "15": 1, "18": 1, "24": 1, "39": 1}, "delta_miss": 23, "n_tracks": 65}
+{"kind": "tail_view", "t": 157.204, "n_in": 16, "n_out": 14}
+{"kind": "white_gate", "t_seen": 617004.328, "n_before": 55, "n_after": 55}
+{"kind": "mem_update", "t": 157.985, "fast": false, "n_rows": 48, "shift_px": 0.17, "occluded_mig": 0, "new_tids": 1, "misses_hist": {"0": 42, "1": 2, "2": 2, "3": 2, "6": 3, "7": 1, "8": 1, "9": 2, "10": 2, "11": 1, "14": 1, "15": 2, "16": 1, "19": 1, "25": 1, "40": 1}, "delta_miss": 23, "n_tracks": 65}
+{"kind": "tail_view", "t": 157.985, "n_in": 16, "n_out": 14}
+{"kind": "white_gate", "t_seen": 617005.515, "n_before": 42, "n_after": 42}
+{"kind": "mem_update", "t": 158.766, "fast": false, "n_rows": 38, "shift_px": 0.14, "occluded_mig": 2, "new_tids": 4, "misses_hist": {"0": 35, "1": 11, "2": 1, "3": 2, "4": 2, "7": 3, "8": 1, "9": 1, "10": 2, "11": 2, "12": 1, "15": 1, "16": 2, "17": 1, "20": 1, "26": 1, "41": 1}, "delta_miss": 33, "n_tracks": 68}
+{"kind": "tail_view", "t": 158.766, "n_in": 15, "n_out": 12}
