@@ -1,0 +1,6 @@
+mainline_reviewed
+reviewed_by: mainline auto-review r22 (18:59 补审)
+reviewed_at: 2026-12-30 18:59:30
+verdict: PASS (means/shares/fast-audit/known_boxes/theoretical-dt all independently recomputed from landed frame_budget.json; 6 table distribution corrections + 1 label swap noted, no conclusion changed)
+review_doc: docs/主线第十五轮_自动审阅_帧率与归属锚_20261230.md
+recheck_script: outputs/handoff_1380/MAIN/recheck_rt_report_1380.py

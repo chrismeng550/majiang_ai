@@ -1,0 +1,147 @@
+{
+  "round": 1380,
+  "stage": "audit",
+  "fast_audit": {
+    "n_frames": 100,
+    "n_fast_true": 0,
+    "fast_frac": 0.0,
+    "chase_distribution": {
+      "0": 100
+    },
+    "chase_gt0_frames": 0,
+    "dt_target_n": 99,
+    "dt_target_null_n": 1,
+    "dt_target_mean": 0.4,
+    "dt_target_p50": 0.375,
+    "dt_target_p90": 0.391,
+    "dt_target_max": 1.141,
+    "afl_values": [
+      1.8
+    ],
+    "bucket_fix_values": [
+      true
+    ],
+    "dt_target_ge_afl_frames": 0,
+    "verdict": "0 fast 帧根因：_compute_fast 两路均不满足——(a) chase 恒 0（0/100 帧非零，MAHJONG_TIME_GRID 默认 '0' 关闭，grid 跳格判 chase 的路不存在）；(b) dt_target >= afl=1.8 的帧仅 0/99（p50=0.38s, max=1.14s），落后阈值永不触发；bucket_fix=True（cpu_river_fast_rel 预设内）只是删掉 last_bucket 触发路，不加新路。"
+  },
+  "profile": {
+    "n_frames_with_total": 100,
+    "frame_total": {
+      "n": 100,
+      "mean": 302.8,
+      "p50": 267.5,
+      "p90": 442.4,
+      "p99": 729.7,
+      "max": 944.6,
+      "sum_s": 30.3
+    },
+    "segments": {
+      "detect_ms": {
+        "n": 100,
+        "mean": 163.9,
+        "p50": 142.1,
+        "p90": 276.7,
+        "p99": 333.9,
+        "max": 363.5,
+        "sum_s": 16.4
+      },
+      "cls_ms": {
+        "n": 100,
+        "mean": 51.9,
+        "p50": 46.5,
+        "p90": 92.2,
+        "p99": 160.7,
+        "max": 162.3,
+        "sum_s": 5.2
+      },
+      "motion_ms": {
+        "n": 99,
+        "mean": 23.3,
+        "p50": 18.1,
+        "p90": 21.4,
+        "p99": 38.3,
+        "max": 473.4,
+        "sum_s": 2.3
+      },
+      "decode_ms": {
+        "n": 100,
+        "mean": 28.2,
+        "p50": 21.1,
+        "p90": 32.5,
+        "p99": 82.9,
+        "max": 451.6,
+        "sum_s": 2.8
+      },
+      "fast_ms": {
+        "n": 100,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "sum_s": 0.0
+      },
+      "hand_yolo_ms": {
+        "n": 1,
+        "mean": 153.4,
+        "p50": 153.4,
+        "p90": 153.4,
+        "p99": 153.4,
+        "max": 153.4,
+        "sum_s": 0.2
+      }
+    },
+    "share_of_total_pct": {
+      "detect": 54.1,
+      "cls": 17.1,
+      "motion": 7.7,
+      "decode": 9.3,
+      "other_unaccounted": 11.7
+    },
+    "observed_dt_mean": 0.4,
+    "observed_dt_p50": 0.375,
+    "observed_dt_max": 1.141,
+    "theoretical_fastest_dt_ms": 302.8,
+    "theoretical_fps_if_back_to_back": 3.3,
+    "note_other": "other_unaccounted = frame_total - (detect+cls+motion+decode)：读帧前处理/内存update/history过滤/tail序列化/调度间隙"
+  },
+  "cls_eval": {
+    "cls_n_tensors": {
+      "n": 100,
+      "mean": 12.6,
+      "p50": 12.0,
+      "p90": 24.0,
+      "p99": 33.0,
+      "max": 37,
+      "sum_s": 1.3
+    },
+    "n_table": {
+      "n": 100,
+      "mean": 12.9,
+      "p50": 14.0,
+      "p90": 20.1,
+      "p99": 24.0,
+      "max": 26,
+      "sum_s": 1.3
+    },
+    "known_boxes_hit_note": "cls_n_tensors 是每次 _detect 后送 _classify_tensors 的候选框数（已经过 known_boxes 跳过）；n_table 是 memory 桌面行数。若 cls_n_tensors << n_table 则复核已被跳行机制大量省掉；若接近则复核几乎每框全跑——是提速候选空间。",
+    "cls_calls_per_frame": {
+      "n": 100,
+      "mean": 2.0,
+      "p50": 2.0,
+      "p90": 2.0,
+      "p99": 2.0,
+      "max": 3,
+      "sum_s": 0.2
+    },
+    "detect_calls_per_frame": {
+      "n": 100,
+      "mean": 1.1,
+      "p50": 1.0,
+      "p90": 2.0,
+      "p99": 2.0,
+      "max": 2,
+      "sum_s": 0.1
+    }
+  }
+}
