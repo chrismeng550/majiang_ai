@@ -1,0 +1,292 @@
+{
+ "offline": {
+  "cache_dyn_40_100_s3.pkl": {
+   "cache": "cache_dyn_40_100_s3.pkl",
+   "n_frames": 201,
+   "denominator": 45,
+   "attributed": 41,
+   "explicit_unknown": 4,
+   "silent_lost": 0,
+   "tentative_unconf_seqs": 2,
+   "absorbed_by_meld": 3,
+   "absorbed_with_owner": 3,
+   "melds_total": 1,
+   "melds_from_player": 1,
+   "melds_from_tile": 1,
+   "melds_uncertain": 0,
+   "meld_detail": [
+    {
+     "player": "上家",
+     "action": "peng",
+     "tile": "白板",
+     "from_player": "上家",
+     "source": "meld_zone",
+     "uncertain": false
+    }
+   ],
+   "r5_double_counted": 0,
+   "owner_source_hist": {
+    "turn": 28,
+    "meld": 2,
+    "collision": 8,
+    "turn_recovered": 1,
+    "meld_zone": 2,
+    "det": 4
+   },
+   "attribution_rate": 0.9111
+  },
+  "cache_dyn_40_100.pkl": {
+   "cache": "cache_dyn_40_100.pkl",
+   "n_frames": 67,
+   "denominator": 34,
+   "attributed": 33,
+   "explicit_unknown": 1,
+   "silent_lost": 0,
+   "tentative_unconf_seqs": 3,
+   "absorbed_by_meld": 11,
+   "absorbed_with_owner": 11,
+   "melds_total": 3,
+   "melds_from_player": 1,
+   "melds_from_tile": 1,
+   "melds_uncertain": 0,
+   "meld_detail": [
+    {
+     "player": "上家",
+     "action": "peng",
+     "tile": "白板",
+     "from_player": "对家",
+     "source": "meld_zone",
+     "uncertain": false
+    },
+    {
+     "player": "下家",
+     "action": "ming_gang",
+     "tile": "南风",
+     "from_player": "",
+     "source": "meld_zone",
+     "uncertain": false
+    },
+    {
+     "player": "下家",
+     "action": "peng",
+     "tile": "南风",
+     "from_player": "",
+     "source": "meld_zone",
+     "uncertain": false
+    }
+   ],
+   "r5_double_counted": 0,
+   "owner_source_hist": {
+    "turn": 19,
+    "collision": 3,
+    "meld": 10,
+    "turn_recovered": 1,
+    "det": 1
+   },
+   "attribution_rate": 0.9706
+  }
+ },
+ "shadow": {
+  "pass_00_owner.json": {
+   "pass": "pass_00_owner.json",
+   "denominator": 43,
+   "attributed": 43,
+   "explicit_unknown": 0,
+   "silent_lost": 0
+  },
+  "pass_01_owner.json": {
+   "pass": "pass_01_owner.json",
+   "denominator": 44,
+   "attributed": 44,
+   "explicit_unknown": 0,
+   "silent_lost": 0
+  }
+ },
+ "diag_20261221": {
+  "file": "diag_20261221_102909.jsonl",
+  "n_tracks": 16,
+  "attributed": 0,
+  "all_unknown": 16,
+  "attribution_rate": 0.0
+ },
+ "code_anchors": {
+  "tm_state_row_owner_unknown_explicit": true,
+  "tm_state_tentative_flag": true,
+  "tm_summary_owner_unknown_count": true,
+  "three_states": true,
+  "gang_to_ming_gang": true,
+  "no_live_an_gang": true,
+  "claimed_by_set": true,
+  "from_player_in_meld": true,
+  "meld_zone_source": true,
+  "chain_excludes_meld": true,
+  "history_excludes_claimed": true,
+  "deadzone_literal": true,
+  "claim_kept_row": true,
+  "river_rows_excludes_claimed": true,
+  "pool_includes_claimed": true,
+  "claim_policy_keep_default": true,
+  "events_claims": true,
+  "ls_add_event_only_replay_block": true,
+  "user_route_add_event": true,
+  "exclude_meldzone_default_1": true,
+  "owner_conf_unknown_zero": true
+ },
+ "cmp_rows": [
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "denominator",
+   45,
+   45,
+   true
+  ],
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "attributed",
+   41,
+   41,
+   true
+  ],
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "explicit_unknown",
+   4,
+   4,
+   true
+  ],
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "silent_lost",
+   0,
+   0,
+   true
+  ],
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "absorbed_by_meld",
+   3,
+   3,
+   true
+  ],
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "absorbed_with_owner",
+   3,
+   3,
+   true
+  ],
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "melds_total",
+   1,
+   1,
+   true
+  ],
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "melds_with_from_player",
+   1,
+   1,
+   true
+  ],
+  [
+   "cache_dyn_40_100_s3.pkl",
+   "r5_double_counted",
+   0,
+   0,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "denominator",
+   34,
+   34,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "attributed",
+   33,
+   33,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "explicit_unknown",
+   1,
+   1,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "silent_lost",
+   0,
+   0,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "absorbed_by_meld",
+   11,
+   11,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "absorbed_with_owner",
+   11,
+   11,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "melds_total",
+   3,
+   3,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "melds_with_from_player",
+   1,
+   1,
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   "r5_double_counted",
+   0,
+   0,
+   true
+  ],
+  [
+   "pass_00_owner.json",
+   "denominator",
+   43,
+   43,
+   true
+  ],
+  [
+   "pass_00_owner.json",
+   "attributed",
+   43,
+   43,
+   true
+  ],
+  [
+   "pass_01_owner.json",
+   "denominator",
+   44,
+   44,
+   true
+  ],
+  [
+   "pass_01_owner.json",
+   "attributed",
+   44,
+   44,
+   true
+  ]
+ ],
+ "mismatches": 0
+}
