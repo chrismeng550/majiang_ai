@@ -1,0 +1,77 @@
+{
+ "offline": {
+  "cache_dyn_40_100_s3.pkl": {
+   "cache": "cache_dyn_40_100_s3.pkl",
+   "n_frames": 201,
+   "t_range": [
+    40.0,
+    99.99999999999943
+   ],
+   "denominator": 45,
+   "attributed": 41,
+   "explicit_unknown": 4,
+   "silent_lost": 0,
+   "silent_lost_seqs": [],
+   "conservation_gap_pct": 0.0,
+   "absorbed_by_meld": 3,
+   "absorbed_with_owner": 3,
+   "melds_total": 1,
+   "melds_with_from_player": 1,
+   "melds_with_from_tile": 1,
+   "melds_uncertain": 0,
+   "r5_double_counted": 0,
+   "owner_source_hist": {
+    "turn": 28,
+    "meld": 2,
+    "collision": 8,
+    "turn_recovered": 1,
+    "meld_zone": 2,
+    "det": 4
+   }
+  },
+  "cache_dyn_40_100.pkl": {
+   "cache": "cache_dyn_40_100.pkl",
+   "n_frames": 67,
+   "t_range": [
+    40.0,
+    99.40000000000019
+   ],
+   "denominator": 34,
+   "attributed": 33,
+   "explicit_unknown": 1,
+   "silent_lost": 0,
+   "silent_lost_seqs": [],
+   "conservation_gap_pct": 0.0,
+   "absorbed_by_meld": 11,
+   "absorbed_with_owner": 11,
+   "melds_total": 3,
+   "melds_with_from_player": 1,
+   "melds_with_from_tile": 1,
+   "melds_uncertain": 0,
+   "r5_double_counted": 0,
+   "owner_source_hist": {
+    "turn": 19,
+    "collision": 3,
+    "meld": 10,
+    "turn_recovered": 1,
+    "det": 1
+   }
+  }
+ },
+ "shadow": {
+  "pass_00_owner.json": {
+   "denominator": 43,
+   "attributed": 43,
+   "explicit_unknown": 0,
+   "silent_lost_view": 0,
+   "note": "影子数据只含 history_rows 可见行；claimed/meld 行被视图排除无法在此渠道审计，静默丢失走离线重放口径"
+  },
+  "pass_01_owner.json": {
+   "denominator": 44,
+   "attributed": 44,
+   "explicit_unknown": 0,
+   "silent_lost_view": 0,
+   "note": "影子数据只含 history_rows 可见行；claimed/meld 行被视图排除无法在此渠道审计，静默丢失走离线重放口径"
+  }
+ }
+}
