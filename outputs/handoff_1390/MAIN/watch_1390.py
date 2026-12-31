@@ -10,7 +10,7 @@ import subprocess
 import time
 from pathlib import Path
 
-ROOT = Path(r"D:\AI-Projects\mahjong_ai_v1")
+ROOT = Path(r"D:\ai\majiang_ai")  # r24 修正：原 ROOT=D:\AI-Projects\mahjong_ai_v1 无仓库，看门狗全员假报"未开工"
 # r23 第二轮修正：交接目录实际为 handoff_1390/DD|GEMMA|RT；DD 本轮在
 # handoff_1380/DD1390 交付。看门狗按候选目录并集判定，避免假"未开工"。
 MODELS = (
