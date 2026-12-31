@@ -198,10 +198,18 @@ known_boxes 跳复核机制：真机命中率 64.3%，未命中 309 行里 78% �
 帧耗时节省实测只有 1.6~1.9ms/帧（理论预估 25ms 落空）。
 求助点：有没有更稳的"位置记忆复用"方案（例如带不确定度的匹配、只跳低风险复核）？
 
-**卡点 3：闪烁真凶已定位但没治好。**
+**卡点 3：闪烁真凶已定位，但内部所有提速旋钮已试完并全部关门。**
 闪烁主因是处理帧率 dt 中位 0.78 秒（不是识别错）。前端轮询已提频（380→300ms、900→500ms）。
-视图保留家族 14 项改动全部证伪。残存唯一未试旋钮 = 复核预算
-（生产 MAHJONG_LOCK_RECHECK 默认 0 → 复核豁免机制整个不存在）。
+视图保留家族 14 项改动全部证伪。
+最后两个未试旋钮刚刚都试过并 FAIL：
+- 放宽 known 资格（卡点 2）→ FAIL 归档；
+- **给复核加预算 budget 1/2/4 扫描**（`outputs/handoff_1610/RT/report.md` + `recheck_budget_scan.json`，
+  三缓存 × 三档）→ **九格无一"三缓存全过"**：budget=1 稠密段 dP−1.55pp/dR−2.89pp；
+  budget=2 order_inv +8/+52；budget=4 稠密段 dP−2.03pp/dR−6.11pp。
+  而且复核每开一档，known 池就缩水（命中率 76.7%/75.0%/57.3% → 36.7%/65.3%/24.2%），
+  省时与正确率直接对冲。
+→ **结论：现有"检测→复核→记忆"框架内的调参空间已穷尽。要再快，需要结构性新方案，不是调参。**
+这是最希望外援出主意的地方。
 
 **卡点 4：副露/杠的账不完整。**
 - 被吃碰拿走的牌：TableMemory 内部有账（claimed_by/from_player），但牌河视图静默消失；
@@ -219,6 +227,7 @@ known_boxes 跳复核机制：真机命中率 64.3%，未命中 309 行里 78% �
 - outputs/handoff_1510/MAIN/recheck_rt_dd_1510.py + _result.json   主线独立复算（含 from_player 打架裁定）
 - outputs/handoff_1500/MAIN/label_hint_1x_abba.py + _result.json   真机 4 趟 ABBA 实验（含"seq 会漂移"的口径教训）
 - outputs/handoff_1600/GEMMA/                     守恒最小接线（漏网计数 / 牌河墓碑 / 对账工具）
+- outputs/handoff_1610/RT/                          复核预算扫描 FAIL 全套（提速线穷尽的证据）
 - outputs/handoff_1610/MAIN/realmachine_conservation_first_table.json  真机守恒首表（429 槽，99.5% 有账，2 笔静默）
 - outputs/pkg_live/cache_dyn_40_100_s3.pkl / cache_dyn_40_100.pkl    可复现离线基准（稠密/稀疏）
 
