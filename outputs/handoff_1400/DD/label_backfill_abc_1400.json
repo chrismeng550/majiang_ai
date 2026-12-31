@@ -1,0 +1,964 @@
+{
+ "phases": [
+  40.0,
+  50.0,
+  60.0
+ ],
+ "ref_1390": {
+  "dense": {
+   "A": 0.5714,
+   "B": 0.6
+  },
+  "sparse": {
+   "A": 0.5,
+   "B": 0.6957
+  },
+  "mainline_LABEL_HINT1_rerun": {
+   "dense": 0.6889,
+   "sparse": 0.7561
+  }
+ },
+ "arms": {
+  "dense": {
+   "A_no_discard": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": false,
+    "label_hint": false,
+    "cross_phase_consistency": 0.5714,
+    "compared": 70,
+    "pairs": {
+     "40.0|50.0": 0.6333,
+     "40.0|60.0": 0.4,
+     "50.0|60.0": 0.65
+    },
+    "hand_anchor": {
+     "discard_total": 0,
+     "hand_anchor_slot_rate": 0.0,
+     "per_phase": {
+      "40.0": {
+       "n_frames": 201,
+       "n_discard": 0,
+       "n_slots": 43,
+       "n_hand_anchor_slots": 0,
+       "n_fill": 0,
+       "n_fixes": 38
+      },
+      "50.0": {
+       "n_frames": 167,
+       "n_discard": 0,
+       "n_slots": 42,
+       "n_hand_anchor_slots": 0,
+       "n_fill": 0,
+       "n_fixes": 39
+      },
+      "60.0": {
+       "n_frames": 134,
+       "n_discard": 0,
+       "n_slots": 38,
+       "n_hand_anchor_slots": 0,
+       "n_fill": 0,
+       "n_fixes": 39
+      }
+     }
+    },
+    "spoiler_cost": {
+     "n_filled_tracks": 0,
+     "n_wrong_lock": 0,
+     "wrong_lock_rate": 0.0,
+     "wrong_lock_detail": [],
+     "by_det_conf_bucket": {},
+     "expose_frame_idx": [],
+     "expose_det_conf": [],
+     "n_label_fixes_total": 116,
+     "n_label_fixes_flip": 109,
+     "fix_examples": [
+      [
+       56.5,
+       8,
+       "5筒",
+       "2筒",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       61.3,
+       33,
+       "白板",
+       "西风",
+       "位置大幅移动后多帧一致改判"
+      ],
+      [
+       64.0,
+       2,
+       "1筒",
+       "白板",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       67.6,
+       27,
+       "西风",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       68.2,
+       2,
+       "白板",
+       "北风",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       68.2,
+       46,
+       "北风",
+       "3筒",
+       "北风 已出现 5 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       71.2,
+       1,
+       "白板",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       74.2,
+       69,
+       "白板",
+       "3条",
+       "白板 已出现 7 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       74.8,
+       53,
+       "1条",
+       "红中",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       2,
+       "北风",
+       "9万",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       69,
+       "3条",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       57,
+       "白板",
+       "北风",
+       "白板 已出现 6 张（最多 4 张），按次选牌名改判"
+      ]
+     ]
+    }
+   },
+   "B_discard_nofill": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": true,
+    "label_hint": false,
+    "cross_phase_consistency": 0.6,
+    "compared": 90,
+    "pairs": {
+     "40.0|50.0": 0.8286,
+     "40.0|60.0": 0.4286,
+     "50.0|60.0": 0.4815
+    },
+    "hand_anchor": {
+     "discard_total": 15,
+     "hand_anchor_slot_rate": 0.0488,
+     "per_phase": {
+      "40.0": {
+       "n_frames": 201,
+       "n_discard": 5,
+       "n_slots": 43,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 0,
+       "n_fixes": 38
+      },
+      "50.0": {
+       "n_frames": 167,
+       "n_discard": 5,
+       "n_slots": 42,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 0,
+       "n_fixes": 39
+      },
+      "60.0": {
+       "n_frames": 134,
+       "n_discard": 5,
+       "n_slots": 38,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 0,
+       "n_fixes": 36
+      }
+     }
+    },
+    "spoiler_cost": {
+     "n_filled_tracks": 0,
+     "n_wrong_lock": 0,
+     "wrong_lock_rate": 0.0,
+     "wrong_lock_detail": [],
+     "by_det_conf_bucket": {},
+     "expose_frame_idx": [],
+     "expose_det_conf": [],
+     "n_label_fixes_total": 113,
+     "n_label_fixes_flip": 108,
+     "fix_examples": [
+      [
+       56.5,
+       8,
+       "5筒",
+       "2筒",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       61.3,
+       33,
+       "白板",
+       "西风",
+       "位置大幅移动后多帧一致改判"
+      ],
+      [
+       64.0,
+       2,
+       "1筒",
+       "白板",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       67.6,
+       27,
+       "西风",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       68.2,
+       2,
+       "白板",
+       "北风",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       68.2,
+       46,
+       "北风",
+       "3筒",
+       "北风 已出现 5 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       71.2,
+       1,
+       "白板",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       74.2,
+       69,
+       "白板",
+       "3条",
+       "白板 已出现 7 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       74.8,
+       53,
+       "1条",
+       "红中",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       2,
+       "北风",
+       "9万",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       69,
+       "3条",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       57,
+       "白板",
+       "北风",
+       "白板 已出现 6 张（最多 4 张），按次选牌名改判"
+      ]
+     ]
+    }
+   },
+   "C_discard_fill": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": true,
+    "label_hint": true,
+    "cross_phase_consistency": 0.6889,
+    "compared": 90,
+    "pairs": {
+     "40.0|50.0": 0.8286,
+     "40.0|60.0": 0.5714,
+     "50.0|60.0": 0.6296
+    },
+    "hand_anchor": {
+     "discard_total": 15,
+     "hand_anchor_slot_rate": 0.0488,
+     "per_phase": {
+      "40.0": {
+       "n_frames": 201,
+       "n_discard": 5,
+       "n_slots": 43,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 0,
+       "n_fixes": 38
+      },
+      "50.0": {
+       "n_frames": 167,
+       "n_discard": 5,
+       "n_slots": 42,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 0,
+       "n_fixes": 39
+      },
+      "60.0": {
+       "n_frames": 134,
+       "n_discard": 5,
+       "n_slots": 38,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 1,
+       "n_fixes": 38
+      }
+     }
+    },
+    "spoiler_cost": {
+     "n_filled_tracks": 1,
+     "n_wrong_lock": 0,
+     "wrong_lock_rate": 0.0,
+     "wrong_lock_detail": [
+      {
+       "seq": 56,
+       "filled_tile": "白板",
+       "final_tile": "",
+       "det_conf": 0.177,
+       "frame_idx": 53,
+       "bucket": "<0.5",
+       "wrong": false
+      }
+     ],
+     "by_det_conf_bucket": {
+      "<0.5": {
+       "n": 1,
+       "wrong": 0,
+       "rate": 0.0
+      }
+     },
+     "expose_frame_idx": [
+      53
+     ],
+     "expose_det_conf": [
+      0.177
+     ],
+     "n_label_fixes_total": 115,
+     "n_label_fixes_flip": 110,
+     "fix_examples": [
+      [
+       56.5,
+       8,
+       "5筒",
+       "2筒",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       61.3,
+       33,
+       "白板",
+       "西风",
+       "位置大幅移动后多帧一致改判"
+      ],
+      [
+       64.0,
+       2,
+       "1筒",
+       "白板",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       67.6,
+       27,
+       "西风",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       68.2,
+       2,
+       "白板",
+       "北风",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       68.2,
+       46,
+       "北风",
+       "3筒",
+       "北风 已出现 5 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       71.2,
+       1,
+       "白板",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       74.2,
+       69,
+       "白板",
+       "3条",
+       "白板 已出现 7 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       74.8,
+       53,
+       "1条",
+       "红中",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       2,
+       "北风",
+       "9万",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       69,
+       "3条",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       75.1,
+       57,
+       "白板",
+       "北风",
+       "白板 已出现 6 张（最多 4 张），按次选牌名改判"
+      ]
+     ]
+    }
+   }
+  },
+  "sparse": {
+   "A_no_discard": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": false,
+    "label_hint": false,
+    "cross_phase_consistency": 0.5,
+    "compared": 48,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.1429,
+     "50.0|60.0": 0.1429
+    },
+    "hand_anchor": {
+     "discard_total": 0,
+     "hand_anchor_slot_rate": 0.0,
+     "per_phase": {
+      "40.0": {
+       "n_frames": 67,
+       "n_discard": 0,
+       "n_slots": 24,
+       "n_hand_anchor_slots": 0,
+       "n_fill": 0,
+       "n_fixes": 32
+      },
+      "50.0": {
+       "n_frames": 55,
+       "n_discard": 0,
+       "n_slots": 23,
+       "n_hand_anchor_slots": 0,
+       "n_fill": 0,
+       "n_fixes": 31
+      },
+      "60.0": {
+       "n_frames": 44,
+       "n_discard": 0,
+       "n_slots": 25,
+       "n_hand_anchor_slots": 0,
+       "n_fill": 0,
+       "n_fixes": 29
+      }
+     }
+    },
+    "spoiler_cost": {
+     "n_filled_tracks": 0,
+     "n_wrong_lock": 0,
+     "wrong_lock_rate": 0.0,
+     "wrong_lock_detail": [],
+     "by_det_conf_bucket": {},
+     "expose_frame_idx": [],
+     "expose_det_conf": [],
+     "n_label_fixes_total": 92,
+     "n_label_fixes_flip": 86,
+     "fix_examples": [
+      [
+       64.3,
+       2,
+       "1筒",
+       "白板",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       66.1,
+       11,
+       "白板",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       68.8,
+       2,
+       "白板",
+       "北风",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       70.6,
+       21,
+       "白板",
+       "发财",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       70.6,
+       27,
+       "北风",
+       "8条",
+       "北风 已出现 5 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       72.4,
+       30,
+       "发财",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       73.3,
+       11,
+       "北风",
+       "8万",
+       "位置大幅移动后多帧一致改判"
+      ],
+      [
+       75.1,
+       36,
+       "北风",
+       "9万",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       9,
+       "西风",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       30,
+       "1条",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       40,
+       "西风",
+       "白板",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       84.1,
+       30,
+       "北风",
+       "9筒",
+       "强分类证据单帧刷新锁错牌名"
+      ]
+     ]
+    }
+   },
+   "B_discard_nofill": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": true,
+    "label_hint": false,
+    "cross_phase_consistency": 0.6957,
+    "compared": 46,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.4615,
+     "50.0|60.0": 0.4615
+    },
+    "hand_anchor": {
+     "discard_total": 6,
+     "hand_anchor_slot_rate": 0.0833,
+     "per_phase": {
+      "40.0": {
+       "n_frames": 67,
+       "n_discard": 2,
+       "n_slots": 24,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 0,
+       "n_fixes": 32
+      },
+      "50.0": {
+       "n_frames": 55,
+       "n_discard": 2,
+       "n_slots": 23,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 0,
+       "n_fixes": 31
+      },
+      "60.0": {
+       "n_frames": 44,
+       "n_discard": 2,
+       "n_slots": 25,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 0,
+       "n_fixes": 29
+      }
+     }
+    },
+    "spoiler_cost": {
+     "n_filled_tracks": 0,
+     "n_wrong_lock": 0,
+     "wrong_lock_rate": 0.0,
+     "wrong_lock_detail": [],
+     "by_det_conf_bucket": {},
+     "expose_frame_idx": [],
+     "expose_det_conf": [],
+     "n_label_fixes_total": 92,
+     "n_label_fixes_flip": 86,
+     "fix_examples": [
+      [
+       64.3,
+       2,
+       "1筒",
+       "白板",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       66.1,
+       11,
+       "白板",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       68.8,
+       2,
+       "白板",
+       "北风",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       70.6,
+       21,
+       "白板",
+       "发财",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       70.6,
+       27,
+       "北风",
+       "8条",
+       "北风 已出现 5 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       72.4,
+       30,
+       "发财",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       73.3,
+       11,
+       "北风",
+       "8万",
+       "位置大幅移动后多帧一致改判"
+      ],
+      [
+       75.1,
+       36,
+       "北风",
+       "9万",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       9,
+       "西风",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       30,
+       "1条",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       40,
+       "西风",
+       "白板",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       84.1,
+       30,
+       "北风",
+       "9筒",
+       "强分类证据单帧刷新锁错牌名"
+      ]
+     ]
+    }
+   },
+   "C_discard_fill": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": true,
+    "label_hint": true,
+    "cross_phase_consistency": 0.7561,
+    "compared": 41,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.5833,
+     "50.0|60.0": 0.5833
+    },
+    "hand_anchor": {
+     "discard_total": 6,
+     "hand_anchor_slot_rate": 0.0833,
+     "per_phase": {
+      "40.0": {
+       "n_frames": 67,
+       "n_discard": 2,
+       "n_slots": 24,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 2,
+       "n_fixes": 32
+      },
+      "50.0": {
+       "n_frames": 55,
+       "n_discard": 2,
+       "n_slots": 23,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 2,
+       "n_fixes": 31
+      },
+      "60.0": {
+       "n_frames": 44,
+       "n_discard": 2,
+       "n_slots": 25,
+       "n_hand_anchor_slots": 2,
+       "n_fill": 1,
+       "n_fixes": 30
+      }
+     }
+    },
+    "spoiler_cost": {
+     "n_filled_tracks": 5,
+     "n_wrong_lock": 5,
+     "wrong_lock_rate": 1.0,
+     "wrong_lock_detail": [
+      {
+       "seq": 45,
+       "filled_tile": "白板",
+       "final_tile": "北风",
+       "det_conf": 0.777,
+       "frame_idx": 42,
+       "bucket": "0.7-0.9",
+       "wrong": true
+      },
+      {
+       "seq": 67,
+       "filled_tile": "5条",
+       "final_tile": "发财",
+       "det_conf": 0.375,
+       "frame_idx": 53,
+       "bucket": "<0.5",
+       "wrong": true
+      },
+      {
+       "seq": 40,
+       "filled_tile": "白板",
+       "final_tile": "北风",
+       "det_conf": 0.777,
+       "frame_idx": 30,
+       "bucket": "0.7-0.9",
+       "wrong": true
+      },
+      {
+       "seq": 62,
+       "filled_tile": "5条",
+       "final_tile": "发财",
+       "det_conf": 0.375,
+       "frame_idx": 41,
+       "bucket": "<0.5",
+       "wrong": true
+      },
+      {
+       "seq": 46,
+       "filled_tile": "5条",
+       "final_tile": "西风",
+       "det_conf": 0.499,
+       "frame_idx": 31,
+       "bucket": "<0.5",
+       "wrong": true
+      }
+     ],
+     "by_det_conf_bucket": {
+      "0.7-0.9": {
+       "n": 2,
+       "wrong": 2,
+       "rate": 1.0
+      },
+      "<0.5": {
+       "n": 3,
+       "wrong": 3,
+       "rate": 1.0
+      }
+     },
+     "expose_frame_idx": [
+      30,
+      31,
+      41,
+      42,
+      53
+     ],
+     "expose_det_conf": [
+      0.777,
+      0.777,
+      0.499,
+      0.375,
+      0.375
+     ],
+     "n_label_fixes_total": 93,
+     "n_label_fixes_flip": 87,
+     "fix_examples": [
+      [
+       64.3,
+       2,
+       "1筒",
+       "白板",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       66.1,
+       11,
+       "白板",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       68.8,
+       2,
+       "白板",
+       "北风",
+       "稳定画面连续多帧一致刷新锁错牌名"
+      ],
+      [
+       70.6,
+       21,
+       "白板",
+       "发财",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       70.6,
+       27,
+       "北风",
+       "8条",
+       "北风 已出现 5 张（最多 4 张），按次选牌名改判"
+      ],
+      [
+       72.4,
+       30,
+       "发财",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       73.3,
+       11,
+       "北风",
+       "8万",
+       "位置大幅移动后多帧一致改判"
+      ],
+      [
+       75.1,
+       36,
+       "北风",
+       "9万",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       9,
+       "西风",
+       "1条",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       30,
+       "1条",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       76.9,
+       40,
+       "西风",
+       "白板",
+       "强分类证据单帧刷新锁错牌名"
+      ],
+      [
+       78.7,
+       45,
+       "白板",
+       "北风",
+       "强分类证据单帧刷新锁错牌名"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "verdict": {
+  "dense": {
+   "A_repro_1390": true,
+   "B_repro_1390": true,
+   "delta_C_minus_B": 0.0889,
+   "delta_C_minus_A": 0.1175
+  },
+  "sparse": {
+   "A_repro_1390": true,
+   "B_repro_1390": true,
+   "delta_C_minus_B": 0.0604,
+   "delta_C_minus_A": 0.2561
+  }
+ }
+}

@@ -1,0 +1,7 @@
+mainline_reviewed
+reviewed_by: mainline (大脑 r25, 2026-12-31 11:50)
+reviewed_at: 2026-12-31 11:50:00
+verdict: PASS 入库 (三臂 6/6 逐位对齐主线期望：A 0.5714/0.5000 复现 1390、B 0.6000/0.6957 复现 1390、C 0.6889/0.7561 复现主线 LABEL_HINT=1 实验；剧透代价落盘可复核：稠密 1 笔 0 错锁、稀疏 5 笔全被翻名链纠正 0 沉淀、翻名 +2/+1、暴露窗 3-5s 仅在"已在桌未锁名"窗口（table_memory.py:552-560 亲验无发牌前锁名）；召回解剖 pending 打断 68 次/below_min_hand=0 落盘 JSON 可重放；红线全过——零 mahjong/tests 改动、零 commit、禁读断言在)
+decision: 采纳候选 2（pending_removed 只读视图 + 桌面新槽多数票双证据）进 1500 接线轮（先看 DS 边界结论）。MAHJONG_HAND_LABEL_HINT 默认值维持 0——不采纳"默认开"：+6~9pp 为离线缓存数字，剧透是用户实测抱怨过的行为（strict_causal 守卫立法理由），默认翻转须真机 ABBA（LABEL_HINT=0/1 同趟）+ 用户验收后另裁；"仅 INTERMEDIATE 档开"降为真机轮候选
+review_doc: docs/主线自动审阅日志_20261231.md
+recheck_script: outputs/handoff_1400/MAIN/recheck_1400_main.py

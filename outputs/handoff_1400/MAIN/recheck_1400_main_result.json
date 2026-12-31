@@ -1,0 +1,12 @@
+{
+ "dd_align_ok": true,
+ "gemma_checks": {
+  "380旧轮询消失": true,
+  "300新值存在": true,
+  "900轮询消失": true,
+  "500轮询存在": true,
+  ":2769 openEntry 900 保留": true,
+  "autoplay 350 保留": true
+ },
+ "rt_fast_mismatch": 0
+}

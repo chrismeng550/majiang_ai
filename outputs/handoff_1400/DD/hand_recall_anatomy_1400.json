@@ -1,0 +1,571 @@
+{
+ "stable_min": 2,
+ "min_hand": 10,
+ "caches": {
+  "cache_dyn_40_100_s3.pkl": {
+   "cache": "cache_dyn_40_100_s3.pkl",
+   "n_frames_scanned": 502,
+   "n_discard_detected": 15,
+   "detected_tiles": [
+    "发财",
+    "白板",
+    "5条",
+    "5条",
+    "4万",
+    "发财",
+    "白板",
+    "5条",
+    "5条",
+    "4万",
+    "发财",
+    "白板",
+    "5条",
+    "5条",
+    "4万"
+   ],
+   "miss_reasons": {
+    "multi_change": 102,
+    "pending_not_confirmed": 24,
+    "swap_pending_not_confirmed": 18,
+    "not_stable_or_other": 6,
+    "jitter_pending_held": 3
+   },
+   "miss_detail": [
+    {
+     "t": 66.39999999999975,
+     "reason": "pending_not_confirmed",
+     "removed": "发财",
+     "phase_start": 40.0
+    },
+    {
+     "t": 67.59999999999974,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "7筒",
+     "added": "6筒",
+     "phase_start": 40.0
+    },
+    {
+     "t": 72.99999999999969,
+     "reason": "pending_not_confirmed",
+     "removed": "7筒",
+     "phase_start": 40.0
+    },
+    {
+     "t": 75.09999999999967,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "8万",
+     "added": "3条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 75.69999999999966,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "白板",
+     "added": "3条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 76.29999999999966,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "3条",
+     "added": "白板",
+     "phase_start": 40.0
+    },
+    {
+     "t": 76.59999999999965,
+     "reason": "pending_not_confirmed",
+     "removed": "3条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 76.89999999999965,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 77.19999999999965,
+     "reason": "not_stable_or_other",
+     "removed": "5条",
+     "stable": 0,
+     "phase_start": 40.0
+    },
+    {
+     "t": 79.59999999999962,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 40.0
+    },
+    {
+     "t": 79.89999999999962,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "9筒",
+     "phase_start": 40.0
+    },
+    {
+     "t": 80.19999999999962,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 81.9999999999996,
+     "reason": "not_stable_or_other",
+     "removed": "9筒",
+     "stable": 0,
+     "phase_start": 40.0
+    },
+    {
+     "t": 83.19999999999959,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 84.69999999999958,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 99.69999999999943,
+     "reason": "pending_not_confirmed",
+     "removed": "4万",
+     "phase_start": 40.0
+    },
+    {
+     "t": 66.39999999999975,
+     "reason": "pending_not_confirmed",
+     "removed": "发财",
+     "phase_start": 50.0
+    },
+    {
+     "t": 67.59999999999974,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "7筒",
+     "added": "6筒",
+     "phase_start": 50.0
+    },
+    {
+     "t": 72.99999999999969,
+     "reason": "pending_not_confirmed",
+     "removed": "7筒",
+     "phase_start": 50.0
+    },
+    {
+     "t": 75.09999999999967,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "8万",
+     "added": "3条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 75.69999999999966,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "白板",
+     "added": "3条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 76.29999999999966,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "3条",
+     "added": "白板",
+     "phase_start": 50.0
+    },
+    {
+     "t": 76.59999999999965,
+     "reason": "pending_not_confirmed",
+     "removed": "3条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 76.89999999999965,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 77.19999999999965,
+     "reason": "not_stable_or_other",
+     "removed": "5条",
+     "stable": 0,
+     "phase_start": 50.0
+    },
+    {
+     "t": 79.59999999999962,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 50.0
+    },
+    {
+     "t": 79.89999999999962,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "9筒",
+     "phase_start": 50.0
+    },
+    {
+     "t": 80.19999999999962,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 81.9999999999996,
+     "reason": "not_stable_or_other",
+     "removed": "9筒",
+     "stable": 0,
+     "phase_start": 50.0
+    },
+    {
+     "t": 83.19999999999959,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 84.69999999999958,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 99.69999999999943,
+     "reason": "pending_not_confirmed",
+     "removed": "4万",
+     "phase_start": 50.0
+    },
+    {
+     "t": 66.39999999999975,
+     "reason": "pending_not_confirmed",
+     "removed": "发财",
+     "phase_start": 60.0
+    },
+    {
+     "t": 67.59999999999974,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "7筒",
+     "added": "6筒",
+     "phase_start": 60.0
+    },
+    {
+     "t": 72.99999999999969,
+     "reason": "pending_not_confirmed",
+     "removed": "7筒",
+     "phase_start": 60.0
+    },
+    {
+     "t": 75.09999999999967,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "8万",
+     "added": "3条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 75.69999999999966,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "白板",
+     "added": "3条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 76.29999999999966,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "3条",
+     "added": "白板",
+     "phase_start": 60.0
+    },
+    {
+     "t": 76.59999999999965,
+     "reason": "pending_not_confirmed",
+     "removed": "3条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 76.89999999999965,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 77.19999999999965,
+     "reason": "not_stable_or_other",
+     "removed": "5条",
+     "stable": 0,
+     "phase_start": 60.0
+    },
+    {
+     "t": 79.59999999999962,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 60.0
+    },
+    {
+     "t": 79.89999999999962,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "9筒",
+     "phase_start": 60.0
+    },
+    {
+     "t": 80.19999999999962,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 81.9999999999996,
+     "reason": "not_stable_or_other",
+     "removed": "9筒",
+     "stable": 0,
+     "phase_start": 60.0
+    },
+    {
+     "t": 83.19999999999959,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 84.69999999999958,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 99.69999999999943,
+     "reason": "pending_not_confirmed",
+     "removed": "4万",
+     "phase_start": 60.0
+    }
+   ]
+  },
+  "cache_dyn_40_100.pkl": {
+   "cache": "cache_dyn_40_100.pkl",
+   "n_frames_scanned": 166,
+   "n_discard_detected": 6,
+   "detected_tiles": [
+    "白板",
+    "5条",
+    "白板",
+    "5条",
+    "白板",
+    "5条"
+   ],
+   "miss_reasons": {
+    "swap_pending_not_confirmed": 16,
+    "multi_change": 30,
+    "pending_not_confirmed": 10,
+    "not_stable_or_other": 4,
+    "jitter_pending_held": 8
+   },
+   "miss_detail": [
+    {
+     "t": 45.39999999999999,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5筒",
+     "added": "6筒",
+     "phase_start": 40.0
+    },
+    {
+     "t": 60.69999999999997,
+     "reason": "pending_not_confirmed",
+     "removed": "西风",
+     "phase_start": 40.0
+    },
+    {
+     "t": 61.599999999999966,
+     "reason": "not_stable_or_other",
+     "removed": "西风",
+     "stable": 0,
+     "phase_start": 40.0
+    },
+    {
+     "t": 66.99999999999999,
+     "reason": "pending_not_confirmed",
+     "removed": "发财",
+     "phase_start": 40.0
+    },
+    {
+     "t": 67.89999999999999,
+     "reason": "not_stable_or_other",
+     "removed": "发财",
+     "stable": 0,
+     "phase_start": 40.0
+    },
+    {
+     "t": 75.10000000000004,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "8万",
+     "added": "3条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 76.00000000000004,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "白板",
+     "added": "3条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 79.60000000000007,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 40.0
+    },
+    {
+     "t": 80.50000000000007,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "9筒",
+     "phase_start": 40.0
+    },
+    {
+     "t": 81.40000000000008,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 40.0
+    },
+    {
+     "t": 83.20000000000009,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 85.0000000000001,
+     "reason": "pending_not_confirmed",
+     "removed": "3条",
+     "phase_start": 40.0
+    },
+    {
+     "t": 66.99999999999999,
+     "reason": "pending_not_confirmed",
+     "removed": "发财",
+     "phase_start": 50.0
+    },
+    {
+     "t": 67.89999999999999,
+     "reason": "not_stable_or_other",
+     "removed": "发财",
+     "stable": 0,
+     "phase_start": 50.0
+    },
+    {
+     "t": 75.10000000000004,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "8万",
+     "added": "3条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 76.00000000000004,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "白板",
+     "added": "3条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 79.60000000000007,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 50.0
+    },
+    {
+     "t": 80.50000000000007,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "9筒",
+     "phase_start": 50.0
+    },
+    {
+     "t": 81.40000000000008,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 50.0
+    },
+    {
+     "t": 83.20000000000009,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 85.0000000000001,
+     "reason": "pending_not_confirmed",
+     "removed": "3条",
+     "phase_start": 50.0
+    },
+    {
+     "t": 66.99999999999999,
+     "reason": "pending_not_confirmed",
+     "removed": "发财",
+     "phase_start": 60.0
+    },
+    {
+     "t": 67.89999999999999,
+     "reason": "not_stable_or_other",
+     "removed": "发财",
+     "stable": 0,
+     "phase_start": 60.0
+    },
+    {
+     "t": 75.10000000000004,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "8万",
+     "added": "3条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 76.00000000000004,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "白板",
+     "added": "3条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 79.60000000000007,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 60.0
+    },
+    {
+     "t": 80.50000000000007,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "9筒",
+     "phase_start": 60.0
+    },
+    {
+     "t": 81.40000000000008,
+     "reason": "swap_pending_not_confirmed",
+     "removed": "5条",
+     "added": "7筒",
+     "phase_start": 60.0
+    },
+    {
+     "t": 83.20000000000009,
+     "reason": "pending_not_confirmed",
+     "removed": "5条",
+     "phase_start": 60.0
+    },
+    {
+     "t": 85.0000000000001,
+     "reason": "pending_not_confirmed",
+     "removed": "3条",
+     "phase_start": 60.0
+    }
+   ]
+  }
+ }
+}

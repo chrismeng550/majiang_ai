@@ -1,0 +1,7 @@
+mainline_reviewed
+reviewed_by: mainline (大脑 r25, 2026-12-31 11:50)
+reviewed_at: 2026-12-31 11:50:00
+verdict: PASS 入库 (改动面亲验仅 glasses_js.py:162 380→300 与 :2764 900→500 两行；:2769 openEntry 900 与 autoplay 350 未动；新 tests/test_glasses_poll_rate.py 4 用例；view_arch 三个 SHA256 守卫仅重钉哈希 6 处、结构断言未放宽；全量干净重跑 1682 passed 3 skipped 主线重跑一致；红线全过)
+notes: "1390 tests 0 覆盖"更正如实（两个 view_arch 哈希守卫在钉模板）；负载 +26.7% QPS 无争用采信；真机轮顺带观察提频后 dt p50 收窄验证
+review_doc: docs/主线自动审阅日志_20261231.md
+recheck_script: outputs/handoff_1400/MAIN/recheck_1400_main.py

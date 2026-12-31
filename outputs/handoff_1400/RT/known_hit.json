@@ -1,0 +1,47 @@
+{
+  "1380_budget": {
+    "n_frames": 100,
+    "rows_all": 1261,
+    "known_hit": 883,
+    "rows_into_refine": 443,
+    "skip_rate_mean_total": 30.0,
+    "per_frame_skip_rate_mean": 68.2,
+    "per_frame_skip_rate_p90": 86.8,
+    "rows_in_mean": 4.43,
+    "fast_frames_n": 0
+  },
+  "1390_off": {
+    "n_frames": 105,
+    "rows_all": 1313,
+    "known_hit": 972,
+    "rows_into_refine": 388,
+    "skip_rate_mean_total": 26.0,
+    "per_frame_skip_rate_mean": 72.7,
+    "per_frame_skip_rate_p90": 93.2,
+    "rows_in_mean": 3.7,
+    "fast_frames_n": 0
+  },
+  "1390_on": {
+    "n_frames": 104,
+    "rows_all": 1307,
+    "known_hit": 921,
+    "rows_into_refine": 428,
+    "skip_rate_mean_total": 29.5,
+    "per_frame_skip_rate_mean": 68.6,
+    "per_frame_skip_rate_p90": 86.7,
+    "rows_in_mean": 4.12,
+    "fast_frames_n": 0
+  },
+  "1370_telemetry_note": {
+    "mem_update_n_rows_mean": 23.65,
+    "mem_update_n_rows_p50": 24.0,
+    "note": "telemetry 无 refine 层计数，known 命中率以 1380/1390 budget 为准"
+  },
+  "supply_chain_facts": {
+    "MAHJONG_LOCK_RECHECK_default": 0,
+    "pick_recheck_ids_with_budget_0": "returns [] (tm_history.py:159 budget<=0 short-circuit)",
+    "strict_lock_v2_default": "0 (env MAHJONG_STRICT_LOCK_V2)",
+    "production_recheck_exempt_frames": 0,
+    "conclusion": "生产默认下 pick_recheck_ids 豁免不存在（budget=0 短路），known 供给只受 locked_boxes 资格过滤约束（misses>max_miss(2)/moving/removed/label None 排除）。1390 C1 on/off 对照：refine_all_rows 基本同(1313/1307)，但 known 命中绝对数 972→921（-51）、送复核行 388→428（+40）——C1 跳过的行拿不到 cls 证据→锁名变慢→轨迹更晚进 known 供给，命中率 26.0%→29.5% 的分母效应掩盖不了绝对损失。这就是 C1 轮补偿性抵消的口径源头：C1 省 6.05ms 又因 known 供给受损加回 40 行复核。"
+  }
+}

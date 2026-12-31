@@ -1,0 +1,55 @@
+{
+  "n_frames_total": 450,
+  "by_source": {
+    "1370_telemetry": {
+      "n": 141,
+      "fast_recorded_true": 2,
+      "fast_replay_true": 2
+    },
+    "1380_budget": {
+      "n": 100,
+      "fast_recorded_true": 0,
+      "fast_replay_true": 0
+    },
+    "1390_off": {
+      "n": 105,
+      "fast_recorded_true": 0,
+      "fast_replay_true": 0
+    },
+    "1390_on": {
+      "n": 104,
+      "fast_recorded_true": 0,
+      "fast_replay_true": 0
+    }
+  },
+  "replay_vs_recorded_mismatch": 0,
+  "deciding_factor_counts": {
+    "first_frame": 4,
+    "none": 444,
+    "lag": 2
+  },
+  "chase_nonzero_frames": 0,
+  "dt_target_stats": {
+    "n": 446,
+    "mean": 0.489,
+    "p50": 0.39,
+    "p90": 0.782,
+    "p99": 1.563,
+    "max": 2.75
+  },
+  "afl_sensitivity_sweep": {
+    "1.8": {
+      "frames_ge_threshold": 2,
+      "frac_of_frames_with_dt": 0.0045
+    },
+    "1.2": {
+      "frames_ge_threshold": 7,
+      "frac_of_frames_with_dt": 0.0157
+    },
+    "0.8": {
+      "frames_ge_threshold": 25,
+      "frac_of_frames_with_dt": 0.0561
+    }
+  },
+  "verdict": "0 触发的决定性因子：chase 恒 0（非 grid 模式 chase 循环需 target 领先>=1s 且推整数秒，正常播放节拍不满足）+ dt_target 全分布 < 1.8（p99=1.56s max=2.75s，落后阈值永不满足）+ bucket_fix=1 删除 last_bucket 路。回放与落盘 0 帧不一致（复算公式与生产一致）。"
+}

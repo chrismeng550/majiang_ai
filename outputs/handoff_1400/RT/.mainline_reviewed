@@ -1,0 +1,8 @@
+mainline_reviewed
+reviewed_by: mainline (大脑 r25, 2026-12-31 11:50)
+reviewed_at: 2026-12-31 11:50:00
+verdict: PASS (fast 回放主线独立重放 309 帧 0 不一致、chase 全 0、dt 分布合成口径吻合（budget p50 0.375 理想段 + 1370 遥测 p50 0.781 长尾）、AFL 扫描 2/7/24≈报告 2/7/25（边界舍入）、known 逐帧均值 0.6817/0.7268/0.6864 精确复现、C1 抵消 -51/+40 求和复现、豁免不存在亲验 flags.py:123+tm_history.py:158、口径 fast=normal wide_once 同构亲验；红线全过——零生产/测试改动、禁读断言在、无 git 写)
+decision: 候选排序采纳——K3 探针先做（零风险先导，定位容差错失 vs 资格过滤）→ K1 known 供给扩容接线轮（~13ms/帧）；K2 AFL=1.2 仅顺手调参备选；fast 常态化/detect 降载维持不碰
+notes: AFL 扫描 0.8 档差 1 帧为 dt 恰界舍入，不改结论
+review_doc: docs/主线自动审阅日志_20261231.md
+recheck_script: outputs/handoff_1400/MAIN/recheck_1400_main.py (+ recheck_1400_main_result.json)

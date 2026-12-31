@@ -159,7 +159,7 @@ hud_js_core = r"""<script>
       T += dt * speed;
       if (T >= END) { T = END; setPlaying(false); return; }
       updateClock();
-      if (ts - lastPollTs > 380) { lastPollTs = ts; poll(); }
+      if (ts - lastPollTs > 300) { lastPollTs = ts; poll(); }
     }
     requestAnimationFrame(loop);
   }
@@ -2761,7 +2761,7 @@ hud_js_poll = r"""  // 支持 ?t=秒 直接定位到指定画面（便于回看/
   requestAnimationFrame(loop);
   // 暂停/拖动后仍持续拉取结果：识别线程通常需要 0.5~2 秒才出当前帧结果，
   // 只在播放时轮询会导致暂停画面一直停在“等待识别”。
-  setInterval(function(){ if (!playing) poll(); }, 900);
+  setInterval(function(){ if (!playing) poll(); }, 500);
   if (/[?&]autoplay=1/.test(location.search)) {
     setTimeout(function(){ if (!playing) setPlaying(true); }, 350);
   }
