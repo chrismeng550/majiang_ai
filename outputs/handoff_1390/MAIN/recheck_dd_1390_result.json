@@ -1,0 +1,30 @@
+{
+ "backfill_on_rerun": {
+  "dense": {
+   "B_backfill_on": 0.6889,
+   "B_pairs": {
+    "40.0|50.0": 0.8286,
+    "40.0|60.0": 0.5714,
+    "50.0|60.0": 0.6296
+   },
+   "B_slot_rate": 0.0488,
+   "A_backfill_on": 0.5714,
+   "recorded_B_default_off": 0.6,
+   "recorded_A": 0.5714,
+   "r22_B": 0.6889
+  },
+  "sparse": {
+   "B_backfill_on": 0.7561,
+   "B_pairs": {
+    "40.0|50.0": 1.0,
+    "40.0|60.0": 0.5833,
+    "50.0|60.0": 0.5833
+   },
+   "B_slot_rate": 0.0833,
+   "A_backfill_on": 0.5,
+   "recorded_B_default_off": 0.6957,
+   "recorded_A": 0.5,
+   "r22_B": 0.7561
+  }
+ }
+}

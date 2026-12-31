@@ -1039,8 +1039,11 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             res["hand"] = []
 
         # 6) 牌桌记忆：跟踪 + 轮转/手来向归属 + 吃碰杠 + 规则纠错
-        # 严禁把“手牌少了哪张（hs['discard']）”当牌名提示传给桌面轨迹：那会在牌还没落桌翻亮、未经分类时
-        # 提前给轨迹写上牌名（用户实测“我还没打就提前知道我要打什么”）。默认 MAHJONG_HAND_DISCARD_LABEL_HINT=0。
+        # 2026-12-31 归属证据解耦（DD R20，owner_shadow_design v5 方案①）：hand_discard 作为
+        # 归属相位证据常开喂给 TableMemory（激活 _hand_hint→_hint_active→hand 强锚，重锚轮转）；
+        # 「未翻亮先锁名」风险只来自 label 回填（table_memory._decide 里 _hand_hint[0] 写 tr.label），
+        # 改由独立开关 MAHJONG_HAND_LABEL_HINT（默认 0）单独门控。旧开关 MAHJONG_HAND_DISCARD_LABEL_HINT
+        # 保留语义：=1 时等价于同时打开牌名提示（向后兼容，仍默认关）。
         if memory.last_t is not None and float(t) < float(memory.last_t) - 1e-6 and not jumped:
             # 防御：非单调旧时间戳绝不喂进 TableMemory（防轨迹位置/牌名回退与误重置）
             tracked = memory.rows()
@@ -1048,7 +1051,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             tracked = memory.update(
                 t, res.get("table") or [], motion=motion, fast=fast,
                 hand_tiles=stable_tiles,
-                hand_discard=(hs.get("discard") if _env_flag("MAHJONG_HAND_DISCARD_LABEL_HINT", "0") else None),
+                hand_discard=hs.get("discard"),
             )
         # 6.1) 本家副露同步到手牌锁定：牌桌记忆识别出的本家吃/碰/杠（非待确认）→ 从锁定手牌移走
         #      相应张数（碰/吃 2 张、明杠 3 张…）。否则碰后手牌 13→11→10 张，HandLock 仍拿着

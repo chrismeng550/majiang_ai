@@ -64,16 +64,21 @@ def test_strict_policy_locks_label_against_refresh_reid_and_copies_rule():
 
 
 def test_hand_hint_would_stamp_without_none_guard_so_caller_must_pass_none():
-    """证明根因真实存在：若把 hand_discard 传给 memory，未锁轨迹会被写上猜测牌名；调用方默认传 None 已切断。"""
+    """证明根因真实存在：若把 hand_discard 传给 memory，未锁轨迹会被写上猜测牌名。
+    DD R20 解耦：live_server 始终传 hand_discard（归属证据），牌名回填改由
+    MAHJONG_HAND_LABEL_HINT（默认 0）在 TableMemory 内部门控——默认关时仍无剧透。"""
     m_plain = TableMemory(
         {str(t): 4 for t in BASIC_TILE_NAMES},
         ownership=False, live_tracking=True,
     )
     m_plain.update(10.0, [], hand_tiles=["5万"] * 10, hand_discard="9筒")
     assert m_plain._hand_hint is not None and m_plain._hand_hint[0] == "9筒"
-    # 实时链路默认不传 hand_discard
+    # 解耦后：归属证据常开（不再在调用方 None 化）；防剧透由 TableMemory._hand_label_hint_enabled 门控
     src = Path("mahjong/live_server.py").read_text(encoding="utf-8")
-    assert '_env_flag("MAHJONG_HAND_DISCARD_LABEL_HINT", "0")' in src
+    assert "hand_discard=hs.get(\"discard\")" in src
+    from mahjong.flags import FLAG_DEFAULTS
+    assert FLAG_DEFAULTS.get("MAHJONG_HAND_LABEL_HINT") == "0"
+    assert FLAG_DEFAULTS.get("MAHJONG_HAND_DISCARD_LABEL_HINT") == "0"
 
 
 def test_no_future_probes_or_extra_future_store_in_worker_source():

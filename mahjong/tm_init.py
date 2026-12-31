@@ -276,6 +276,12 @@ class TableMemoryInitMixin:
         self.stale_row_max_changes = max(1, int(_srr_num("MAHJONG_STALE_ROW_MAX_CHANGES", 1.0, 1.0, 3.0)))
         self._stale_row_events: list[dict[str, Any]] = []
         self.origin_strong_samples = max(1, int(origin_strong_samples))
+        # 2026-12-31 归属证据解耦（DD R20）：hand_discard 归属证据常开；仅牌名回填受
+        # MAHJONG_HAND_LABEL_HINT（默认关）门控；旧开关 MAHJONG_HAND_DISCARD_LABEL_HINT=1 兼容同义。
+        self._hand_label_hint_enabled = (
+            env_flag_truthy("MAHJONG_HAND_LABEL_HINT", default=False)
+            or env_flag_truthy("MAHJONG_HAND_DISCARD_LABEL_HINT", default=False)
+        )
         self.meld_recall_v2 = _live_gate if meld_recall_v2 is None else bool(meld_recall_v2)
         self.meld_pending_pairs = _live_gate if meld_pending_pairs is None else bool(meld_pending_pairs)
         self.meld_candidate_margin = float(meld_candidate_margin)

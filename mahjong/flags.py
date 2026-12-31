@@ -126,6 +126,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_MELD_ROI": "1",
     "MAHJONG_MELD_GUARD": "1",            # 2026-12-28 副露守卫：按 碰/吃/杠 牌型+副露排几何把副露牌从牌河剔除（0 回退）
     "MAHJONG_HAND_EDGE_SLIVER_GUARD": "1",  # 2026-12-28 手牌顶边细横条误检过滤（0 回退）
+    "MAHJONG_HAND_LABEL_HINT": "0",  # 2026-12-31 归属证据解耦：hand_discard 归属证据常开，仅牌名回填（table_memory label 写入）受此开关（默认关防未翻亮先锁名）
     "MAHJONG_ORIGIN_CALIB": "",
     "MAHJONG_ORIGIN_V2": "",
     "MAHJONG_ORIGIN_WEAK_MODE": "",

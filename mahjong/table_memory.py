@@ -550,8 +550,11 @@ class TableMemory(TableMemoryStateMixin, TableMemoryTurnMixin, TableMemoryMeldsM
         tr.decided = True
         tr.ev_hand, tr.ev_claim, tr.ev_origin = hand, claim, used_origin
         if hand and not replay and self._hand_hint is not None:
-            # 手牌认出的牌名比远处的小牌可靠，但只用来补还没认出来的牌，不覆盖已锁定的牌名
-            if tr.label is None and not tr.user_fixed and self._hand_hint[0]:
+            # 2026-12-31 归属证据解耦：_hand_hint 的「归属锚」用途（_hint_active/ev_hand）常开；
+            # 只有「牌名回填」（未翻亮先写 tr.label，防剧透）受 MAHJONG_HAND_LABEL_HINT 门控（默认关）。
+            # 兼容：旧开关 MAHJONG_HAND_DISCARD_LABEL_HINT=1 也打开牌名回填（保留旧语义）。
+            # hint 无论开关与否都消费清空——discard 只锚一次，防残留跨帧误锚。
+            if self._hand_label_hint_enabled and tr.label is None and not tr.user_fixed and self._hand_hint[0]:
                 tr.label, tr.label_source = self._hand_hint[0], "hand"
             self._hand_hint = None
         if conflict:

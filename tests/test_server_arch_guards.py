@@ -94,6 +94,8 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_MISS_DECAY",              # RT 第九轮：默认关 OCCLUDED 漏检计数封顶接线块
         "MAHJONG_OCCLUDED_KEEP",           # RT 第十二轮：默认关双冻结 occluded 视图保留接线块
         "MAHJONG_BLIND_FRAME_GUARD",       # RT 第十三轮：默认关盲区帧状态卫生接线块
+        "MAHJONG_HAND_DISCARD_LABEL_HINT",  # DD R20：hand_discard 归属证据解耦（归属常开；牌名改走 MAHJONG_HAND_LABEL_HINT）
+        "MAHJONG_HAND_LABEL_HINT",         # DD R20：牌名回填门控新开关（默认关防未翻亮先锁名）
     )
 
     def strip_release_hook(fn_node):
@@ -102,7 +104,17 @@ def test_guarded_core_bodies_untouched():
             s for s in c.body
             if not (isinstance(s, ast.If) and any(h in ast.unparse(s) for h in _DEFAULT_OFF_HOOKS))
         ]
-        return c
+        # DD R20：hand_discard 归属证据解耦——受控豁免仅限 memory.update(...) 里 hand_discard=
+        # 这一处关键字表达式（归属证据常开；牌名回填移到 TableMemory 内部按 MAHJONG_HAND_LABEL_HINT 门控）。
+        # 归一化方式：把该关键字表达式改写为占位符后再比对，其余语句（含所有其它 kwarg）仍逐字钉死。
+        def _normalize_hand_discard(fn: ast.AST) -> ast.AST:
+            for nd in ast.walk(fn):
+                if isinstance(nd, ast.Call) and getattr(nd.func, "attr", "") == "update":
+                    for kw in nd.keywords:
+                        if kw.arg == "hand_discard":
+                            kw.value = ast.Constant(value="__HAND_DISCARD_KW__")
+            return fn
+        return _normalize_hand_discard(c)
 
     assert _norm(strip_release_hook(before["_auto_worker"])) == _norm(strip_release_hook(after["_auto_worker"])), \
         "_auto_worker changed beyond default-off release hook"

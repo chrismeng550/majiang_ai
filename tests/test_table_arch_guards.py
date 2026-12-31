@@ -16,7 +16,13 @@ BASE_COMMIT = "01beb4a912049ce15b4aada227742c7432bff83f"
 # 与评审后快照逐字比对；未经评审再改将同样失败（断言未放宽，只是重钉基准）。
 PINNED_INIT = ROOT / "outputs" / "handoff_1229" / "MAIN" / "tm_init_pinned_r10.py"
 PINNED_MOVED = {"__init__"}
-
+# DD R20（2026-12-31）评审并有意修改的方法（hand 锚解耦：_decide 牌名回填受 MAHJONG_HAND_LABEL_HINT
+# 门控 + hint 消费注释；__init__ 增 _hand_label_hint_enabled 装配）。断言未放宽，只是重钉基准：
+# 新快照 outputs/handoff_1390/DD/{table_memory,tm_init}_pinned_r20.py；未经评审再改将同样失败。
+PINNED_R20_DIR = ROOT / "outputs" / "handoff_1390" / "DD"
+PINNED_STAY_R20 = {"_decide"}
+PINNED_INIT_R20 = ROOT / "outputs" / "handoff_1390" / "DD" / "tm_init_pinned_r20.py"
+PINNED_TABLE_R20 = ROOT / "outputs" / "handoff_1390" / "DD" / "table_memory_pinned_r20.py"
 STAY = ["update", "_decide", "_observe", "_chain", "_new_track", "_prune_duplicates"]
 INIT_MOVED = ["__init__", "_reset", "_reset_keep_ledger", "_call_lookup",
               "_apply_saved", "_restore", "_restore_by_tile"]
@@ -82,9 +88,17 @@ def test_stay_methods_verbatim_in_main_class():
     after = _funcs(ast.parse(Path(TM.__file__).read_text(encoding="utf-8")),
                    "TableMemory", set(STAY))
     assert set(after) == set(STAY) == set(before) & set(STAY)
+    # DD R20 重钉：_decide 与 r20 评审后快照逐字比对（hand 锚解耦），其余 STAY 仍比 01beb4a 基线
+    pinned_stay = (_funcs(ast.parse(PINNED_TABLE_R20.read_text(encoding="utf-8")),
+                          "TableMemory", PINNED_STAY_R20)
+                   if PINNED_TABLE_R20.exists() else {})
     for name in STAY:
         assert name in TM.TableMemory.__dict__, f"{name} 不可搬出 TableMemory.__dict__"
-        assert after[name] == before[name], f"STAY {name} AST 不一致"
+        if name in PINNED_STAY_R20:
+            assert pinned_stay.get(name) == after[name], (
+                f"STAY {name} 与 DD R20 评审后基准不一致（如需改动请重新评审并更新快照）")
+        else:
+            assert after[name] == before[name], f"STAY {name} AST 不一致"
 
 
 def test_moved_methods_verbatim_and_mixin_ownership():
@@ -96,8 +110,12 @@ def test_moved_methods_verbatim_and_mixin_ownership():
                         "TableMemoryInitMixin", set(INIT_MOVED))
     after_live = _funcs(ast.parse(Path(TL.__file__).read_text(encoding="utf-8")),
                         "TableMemoryLiveFlagsMixin", set(LIVE_MOVED))
-    pinned = (_funcs(ast.parse(Path(PINNED_INIT).read_text(encoding="utf-8")),
+    pinned = (_funcs(ast.parse(PINNED_INIT.read_text(encoding="utf-8")),
                      "TableMemoryInitMixin", PINNED_MOVED) if PINNED_INIT.exists() else {})
+    # DD R20 重钉：__init__ 改比 r20 快照（含 _hand_label_hint_enabled 装配），r10 快照仅作历史留档
+    pinned_r20 = (_funcs(ast.parse(PINNED_INIT_R20.read_text(encoding="utf-8")),
+                         "TableMemoryInitMixin", PINNED_MOVED)
+                  if PINNED_INIT_R20.exists() else {})
     assert set(after_init) == set(INIT_MOVED)
     assert set(after_live) == set(LIVE_MOVED)
     for name, expected_cls, after in (
@@ -105,8 +123,8 @@ def test_moved_methods_verbatim_and_mixin_ownership():
         + [(n, TL.TableMemoryLiveFlagsMixin, after_live) for n in LIVE_MOVED]
     ):
         if name in PINNED_MOVED:
-            assert pinned.get(name) == after[name], (
-                f"搬移方法 {name} 与主线 r10 评审后基准不一致（如需改动请重新评审并更新快照）")
+            assert pinned_r20.get(name) == after[name], (
+                f"搬移方法 {name} 与 DD R20 评审后基准不一致（如需改动请重新评审并更新快照）")
         else:
             assert after[name] == before[name], f"搬移方法 {name} AST 不一致"
         assert name not in TM.TableMemory.__dict__, f"{name} 不应留在主类"

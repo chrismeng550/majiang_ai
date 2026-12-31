@@ -1,0 +1,8 @@
+mainline_reviewed
+reviewed_by: mainline (大脑交接 r24, 2026-12-31 10:50)
+reviewed_at: 2026-12-31 10:50:00
+verdict: PASS 入库 (A臂与r22逐对全同/配对整数解与槽率独立重算吻合/pytest 1678 passed 3 skipped 主线重跑一致/红线全过——flags +1行新开关默认0、live_server 单点常开、fast零触碰、守卫豁免窄仅归一 hand_discard= kwarg、重钉快照纪律、corrections.db 未写、280_320 断言在、无 git 写痕迹)
+corrections: 1 处归因更正——B 臂低于 0.689/0.756 非"r22→r23 生产代码演进"（git log 12-29 17:00 后 tm 链零提交）；主线实验 MAHJONG_HAND_LABEL_HINT=1 重跑 B 臂 → 稠密 0.6889/稀疏 0.7561 与 r22 逐对全同，差异=牌名回填门控（r22 模拟回填无条件生效）。默认关真实线：稠密 0.6000(+2.9pp)/稀疏 0.6957(+19.6pp)，ABBA FAIL 判定维持。
+decision: 接线保留（归属证据常开=r22 批准方向）、MAHJONG_HAND_LABEL_HINT 维持默认 0；回填 +9pp 稠密贡献作独立权衡项交 DD 1400 量化；真机预期线按默认关口径修正
+review_doc: docs/主线自动审阅日志_20261231.md
+recheck_script: outputs/handoff_1390/MAIN/recheck_dd_1390.py (+ recheck_dd_1390_result.json)
