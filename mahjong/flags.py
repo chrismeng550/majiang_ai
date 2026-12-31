@@ -177,6 +177,8 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_KNOWN_SUPPLY_WIDE": "0", # RT 1510 轮：K1 保守档 known 供给扩容（动态链路 locked_boxes misses 上限 2→3；容差/moving/OCCLUDED 零碰）
     "MAHJONG_KNOWN_MATCH_PROBE": "0", # RT 1500 轮：known 匹配探针（未命中行 vs known 的 IoU/中心距画像，定位 K1 改容差头还是供给头）
     "MAHJONG_CLAIM_TOMBSTONE": "0",   # GEMMA 1600 轮：牌河视图 claimed 行墓碑标记（纯显示字段，判定零碰）
+    "MAHJONG_MELD_LEDGER": "0",       # DD 1610 轮：守恒账本 meld_ledger_rows()（纯读方法可调用，生产默认不挂热路径调用点）
+    "MAHJONG_MELD_GANG_SOURCE_MARK": "0",  # DD 1610 轮：无弃牌证据的 4 张明牌杠标 gang_source="unknown"（只加字段，action 消费链零碰）
     "MAHJONG_DISPLAY_TOMBSTONE": "0", # RT 第十轮：纯显示墓碑（table_history 末端灰显占位，零 TableMemory 交互）
     "MAHJONG_ML_R12_RELEASE": "0",    # 主线 r10：陈旧错名行释放+新行接手（绝不改 label，保 seq/first_t 原子交接）
     "MAHJONG_ML_R12_REID_EVIDENCE": "1",  # R12 是否允许 reid 票池作反证族（0=彻底关掉 reid 族，DD R13 审计方向）

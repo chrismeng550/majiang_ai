@@ -1,0 +1,60 @@
+{
+  "schema": "mahjong_frames/v1",
+  "video_path": "D:\\ai\\majiang_ai\\outputs\\handoff_1610\\GEMMA\\.pytest_full2\\video0\\synthetic.mp4",
+  "video": {
+    "fps": 10.0,
+    "frames": 20,
+    "width": 160,
+    "height": 120,
+    "duration_seconds": 2.0,
+    "codec": "FMP4"
+  },
+  "extract": {
+    "interval_seconds": 0.5,
+    "step_frames": 5,
+    "max_frames": null,
+    "rotation": 0,
+    "crop": null,
+    "resize": null,
+    "quality": 92,
+    "prefix": "frame"
+  },
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp": 0.0,
+      "timestamp_ms": 0,
+      "filename": "frame_000000_000000000ms.jpg",
+      "path": "D:\\ai\\majiang_ai\\outputs\\handoff_1610\\GEMMA\\.pytest_full2\\test_extract_frames_interval_a0\\frames\\frame_000000_000000000ms.jpg",
+      "width": 160,
+      "height": 120
+    },
+    {
+      "frame_index": 5,
+      "timestamp": 0.5,
+      "timestamp_ms": 500,
+      "filename": "frame_000005_000000500ms.jpg",
+      "path": "D:\\ai\\majiang_ai\\outputs\\handoff_1610\\GEMMA\\.pytest_full2\\test_extract_frames_interval_a0\\frames\\frame_000005_000000500ms.jpg",
+      "width": 160,
+      "height": 120
+    },
+    {
+      "frame_index": 10,
+      "timestamp": 1.0,
+      "timestamp_ms": 1000,
+      "filename": "frame_000010_000001000ms.jpg",
+      "path": "D:\\ai\\majiang_ai\\outputs\\handoff_1610\\GEMMA\\.pytest_full2\\test_extract_frames_interval_a0\\frames\\frame_000010_000001000ms.jpg",
+      "width": 160,
+      "height": 120
+    },
+    {
+      "frame_index": 15,
+      "timestamp": 1.5,
+      "timestamp_ms": 1500,
+      "filename": "frame_000015_000001500ms.jpg",
+      "path": "D:\\ai\\majiang_ai\\outputs\\handoff_1610\\GEMMA\\.pytest_full2\\test_extract_frames_interval_a0\\frames\\frame_000015_000001500ms.jpg",
+      "width": 160,
+      "height": 120
+    }
+  ]
+}

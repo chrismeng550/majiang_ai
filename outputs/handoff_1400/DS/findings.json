@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "role": "DS (红队审计，第四双眼睛)",
+    "round": 1400,
+    "target": "hand 锚常开接线 live_server.py:1051 hand_discard=hs.get('discard') 的 12 项边界漏洞排查",
+    "head": "7fcec5b (工作区，含 DD 1390 接线)",
+    "baseline": "1678 passed 3 skipped",
+    "probe_dir": "outputs/handoff_1400/DS/",
+    "probe_count": 27,
+    "conclusion": "坐实真 bug 6 项 / 排除 5 项 / 需真机验证 2 项 / 不适用 1 项 / 部分覆盖未决 1 项",
+    "red_lines_kept": "未改 mahjong/ 与 tests/、未 git 写、未跑真机、未读 cache_dyn_280_320.pkl、未写 corrections.db"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "taskbook_item": "item 2 (基锚 miss 出 claim_grace → hint 残留路径之一)",
+      "title": "_hint_active 无下界：负时间差也返回 True",
+      "boundary": "tm_turn.py:22-23 只查 (t - hint_t) <= hand_window 上界，不查下界。hint_t 在未来（confirm_t 更晚的帧）时，更早的轨迹也能消费 hint。",
+      "evidence": "_probe2.py：构造 hint_t=44.0，调 _hint_active(40.0)（提前 4 秒）返回 True。_probe17.py/_probe25.py 复证同帧旧轨迹被反向认领。",
+      "impact": "claim_grace deferred 的旧轨迹（发牌前、上一轮的牌）可被未来的 discard hint 认领 → origin_side 错一家；牌名 label 也可能错回填。",
+      "severity": "高",
+      "suggestion": "_hint_active 加下界：-self.hand_grace <= (t - hint_t) 且 t >= hint_t - epsilon；或要求 hint 只被 confirm_t >= hint_t 的轨迹消费。",
+      "status": "坐实"
+    },
+    {
+      "id": "F2",
+      "taskbook_item": "item 1 (发牌前 discard / _mark_deal 回溯补判吃同帧 hint)",
+      "title": "发牌帧同帧 hint 被发牌前的旧轨迹偷走",
+      "boundary": "table_memory.py:757-765 update 设置 _hand_hint 后同帧触发 _mark_deal；_mark_deal 对 predeal 牌 re-decide 时 :275 _hint_active(t) 用同一时间 t，发牌前旧轨迹抢先消费清空 hint（table_memory.py:552-559 消费即置 None）。",
+      "evidence": "_probe1.py：发牌帧上，hint ('8万', t) 被 predeal 旧轨迹消费，真正的 discard 轨迹拿不到 hint，ev_hand 未落到正确轨迹。",
+      "impact": "开局手牌未满 10 张（hand_seen_min 未满足）就出的第一张牌，归属锚会落在发牌帧的旧轨迹上，正锚变成错锚。",
+      "severity": "高",
+      "suggestion": "_mark_deal 回溯补判跳过 hint 消费（replay 路语义），或发牌帧 update 先 _mark_deal 再设 _hand_hint。",
+      "status": "坐实"
+    },
+    {
+      "id": "F3",
+      "taskbook_item": "item 9 (手动喂牌 _manual_hand_active 与 HandStabilizer/v2 tracker 状态错位)",
+      "title": "手动改手牌后 v2 HandEvidenceTracker 不 reset → 假 discard 误删真手牌",
+      "boundary": "live_server.py:1000/1018/1081 三处 reset 只喂 hand_lock.tiles 给旧链 hand_stab.reset，v2 hand_tracker（:974）无对应 reset 路径。手动改手牌后 tracker 内部观察计数错位，凑满 HAND_V2_CONFIRM_OBS=3 产出假 discard。",
+      "evidence": "_probe19.py：手动替换 2 张牌后继续喂观察帧，tracker 产出 discard（被换掉前的旧牌），hand_lock.apply_discard 把真手牌里仍存在的牌误删 → 后续归属与牌名全错。",
+      "impact": "手动态用户改牌场景下 hand_lock 手牌清单被破坏，连锁污染 ev_hand 与 label 回填；真机轮 INTERMEDIATE 档（ownership 开）若有人改牌必触发。",
+      "severity": "高",
+      "suggestion": "手动喂牌路径（_manual_hand_active 生效处）对 hand_tracker 同步 reset(hand_lock.tiles)；或 tracker.update 前校验当前观察与 hand_lock 差异超过阈值即 reset。",
+      "status": "坐实"
+    },
+    {
+      "id": "F4",
+      "taskbook_item": "item 11 (多张连出，只锚一次语义)",
+      "title": "相邻两帧连续 discard：第二帧 overwrite，第一张牌名提示丢失",
+      "boundary": "table_memory.py:755-756 每次 update 无条件 self._hand_hint = (牌名, t)。第一帧 hint 未被消费（如第一张牌漏检无轨迹可锚）时第二帧直接覆盖，第一张牌名永远丢失。",
+      "evidence": "_probe15.py：连续两帧 discard hint，第二帧覆盖后 _hand_hint 只剩第二张牌名，第一张 label 回填来源丢失。",
+      "impact": "连打两张的场景（真机常态），若第一张未被锚，其牌名提示被吞；归属锚只剩第二张。轮转不漏格（_rot_advance 只走一次）但牌名回填少一张。",
+      "severity": "中",
+      "suggestion": "overwrite 前若旧 hint 未消费，记入待回填队列或至少 log；或 hint 结构改列表。",
+      "status": "坐实"
+    },
+    {
+      "id": "F5",
+      "taskbook_item": "item 11 变体 + hand_anchor_override 冲突路径",
+      "title": "turn_certain=True 时我方 discard 被 hand_anchor_override 吞掉 hint 不消费",
+      "boundary": "table_memory.py:514-518 hand_anchor_override 分支直接以 turn source 定锚并 return，不经过 :552-559 的消费清空段 → _hand_hint 残留到下一帧，可能被无关轨迹认领（与 F1 负时间窗叠加危害放大）。",
+      "evidence": "_probe10.py：turn_certain=True + 我方 discard hint，定锚走 turn source，hint 未清；_probe15.py 复证下一帧残留可被消费。",
+      "impact": "hint 寿命被意外拉长一帧以上，错锚窗口扩大；下一帧任何满足 _hint_active 的新轨迹（包括别家打的牌）都可能被认领为我方弃牌。",
+      "severity": "中",
+      "suggestion": "hand_anchor_override 分支 return 前同样清空 _hand_hint（锚一次语义全覆盖）。",
+      "status": "坐实"
+    },
+    {
+      "id": "F6",
+      "taskbook_item": "item 7 (碰/吃/杠帧 meld apply 与 discard 同帧)",
+      "title": "meld override 与我方 hint 同帧：override 赢，hint 不消费残留",
+      "boundary": "tm_melds._set_meld_override 的 turn source 优先级高于 hand hint。先碰后出牌的同帧，meld override 定锚后走 override 路径，hint 不消费（同 F5 的残留机制）。",
+      "evidence": "_probe4.py：meld apply 同帧喂 discard hint，定锚 meld override，_hand_hint 残留；_probe14.py 复证残留跨帧。",
+      "impact": "碰后立刻打牌是高频序列，残留 hint 在后续帧被任意轨迹消费 → 错锚一家。与 F1 叠加时甚至被更早轨迹反向认领。",
+      "severity": "中",
+      "suggestion": "同 F5：override 路径统一消费/清空 hint。",
+      "status": "坐实"
+    },
+    {
+      "id": "F7",
+      "taskbook_item": "item 2 (claim_grace break 等待 → hint 残留跨帧)",
+      "title": "hint 残留寿命与 claim_grace 等待的交互需真机量化",
+      "boundary": "tm_turn.py:134-137 prev missing 时 _advance_turn break 等待；期间 hint 无消费挂起。离线探针证明残留可挂 57s 且过期对象不被主动清除（依赖下一帧消费或 overwrite）。真机上 claim_grace 的实际时长、帧间隔、检测密度与离线不同，残留实际危害需真机 diagnostics 量化。",
+      "evidence": "_probe3.py/_probe11.py/_probe18.py：无消费时 hint 长期残留；_probe25.py/_probe26.py：grace 结束后旧轨迹仍可被认领（依赖 F1）。",
+      "impact": "潜在错锚窗口的真实时长未知；若真机 claim_grace 帧多，F1/F5/F6 的危害被放大。",
+      "severity": "待定（真机后定级）",
+      "suggestion": "真机轮观察 diagnostics：_hand_hint 残留帧数分布、hint 被消费时的 (t - hint_t) 分布（正负都要统计）。",
+      "status": "需真机验证"
+    },
+    {
+      "id": "F8",
+      "taskbook_item": "item 3 (discard 牌不在桌面：漏检 → 后续牌集体错判一家)",
+      "title": "我方 discard 漏检时下家牌被误锚为 我 的危害需真机量化",
+      "boundary": "手牌少了一张但那张牌没被检测到落桌 → hint 照常设置 → 下一帧下家打的牌满足 _hint_active 被锚为我方（ev_hand=True）。锚照常重锚轮转计数器，轮转本身不漏格，但 origin_side 错一家。",
+      "evidence": "_probe22.py：漏检我方 discard 后，下家 5万 被锚为我（ev_hand=True, origin_side=我）。",
+      "impact": "单次漏检 → 一张牌错锚；连续漏检依赖 hint 窗口 5s 自然过期。危害规模取决于真机漏检率，离线无法量化。",
+      "severity": "待定（真机后定级）",
+      "suggestion": "真机轮统计 ev_hand 轨迹中 origin_side 与 hand_lock 变化的一致率；关注检测漏检高峰时段。",
+      "status": "需真机验证"
+    },
+    {
+      "id": "F9",
+      "taskbook_item": "item 12 (旧开关共存真值表)",
+      "title": "MAHJONG_HAND_LABEL_HINT / MAHJONG_HAND_DISCARD_LABEL_HINT 四组合真值表符合预期",
+      "boundary": "tm_init.py:281-283 _hand_label_hint_enabled = 新 OR 旧；归属锚常开不受任何开关控制（DD R20 设计如此）。四组合：新0旧0=只锚不回填、新1旧0=回填、新0旧1=回填（旧语义等价）、新1旧1=回填。",
+      "evidence": "_probe5.py/_probe16.py：四组合逐一验证 label_source 行为，无超预期组合。",
+      "impact": "无。开关面干净。",
+      "severity": "无害",
+      "suggestion": "无需动作。",
+      "status": "排除"
+    },
+    {
+      "id": "F10",
+      "taskbook_item": "item 6 (jumped/back_seek 重置时 _hand_hint 残留)",
+      "title": "跳帧/回放重置链会清 _hand_hint",
+      "boundary": "live_server.py:703-706/724-727 resume_reset/jumped 稳定器重置 → TableMemory._reset() 链清空 _hand_hint（tm_init/_reset 全量清理）。",
+      "evidence": "_probe17.py：跳帧后旧 hint（'2万'）不存在于新会话状态，无残留。",
+      "impact": "无。",
+      "severity": "无害",
+      "suggestion": "无需动作。",
+      "status": "排除"
+    },
+    {
+      "id": "F11",
+      "taskbook_item": "item 10 (turn_recovered / live_recovery_require_anchor 与 hand 锚再重锚)",
+      "title": "恢复路生效后 hand 锚重锚行为与正常路一致",
+      "boundary": "live_turn_recovery 链生效后，hand 强锚的重锚动作走同一 _rot_advance 白名单，无额外回拨路径。",
+      "evidence": "_probe20.py/_probe23.py/_probe27.py：恢复后我方 turn → next=下家 正常；下家 6万 正常判下家；hint 正常清空。",
+      "impact": "无。",
+      "severity": "无害",
+      "suggestion": "无需动作。",
+      "status": "排除"
+    },
+    {
+      "id": "F12",
+      "taskbook_item": "item 10 (轮转计数器回拨风险)",
+      "title": "hand 锚重锚不会回拨轮转计数器",
+      "boundary": "tm_turn.py:91-118 _rot_advance 只前进不回退；hand 强锚在重锚白名单内，重复重锚同一 turn 幂等。",
+      "evidence": "_probe27.py：恢复路 + hand 锚后轮转计数器单调前进，无回拨。",
+      "impact": "无。",
+      "severity": "无害",
+      "suggestion": "无需动作。",
+      "status": "排除"
+    },
+    {
+      "id": "F13",
+      "taskbook_item": "item 2 (claim_grace 正常路径：'只锚一次即清'覆盖验证)",
+      "title": "deferred 轨迹 grace 结束后正常决策，不重复消费 hint",
+      "boundary": "基锚 miss → claim_grace 等待 → grace 内基锚回来 → 正常决策路径消费 hint 一次后清空，无双重消费。",
+      "evidence": "_probe24.py：grace 结束正常决策，hint 消费一次即清，无二次消费。",
+      "impact": "无（该路径本身安全；危险的是 grace 内 hint 被其它轨迹消费 → 见 F1/F5/F6）。",
+      "severity": "无害",
+      "suggestion": "无需动作。",
+      "status": "排除"
+    },
+    {
+      "id": "N1",
+      "taskbook_item": "item 4 (hand_skipped 帧 observe=False)",
+      "title": "observe=False 时 discard=None，不会喂陈旧值（代码考古排除）",
+      "boundary": "tm_hand_lock.py HandStabilizer.update(observe=False) 时 discard 字段恒为 None，live_server.py:1051 hs.get('discard') 拿到 None，table_memory.update 收 None 不设 hint（:755 有 None 守卫）。",
+      "evidence": "代码考古：HandStabilizer.update 的 observe 参数分支（tm_hand_lock.py），discard 仅在 observe=True 且 stable 条件满足时产出。未单独写探针（静态可证）。",
+      "impact": "无。",
+      "severity": "无害",
+      "suggestion": "无需动作。",
+      "status": "排除（考古）"
+    },
+    {
+      "id": "N2",
+      "taskbook_item": "item 5 (apply_discard 成功后 hand_stab.reset 的双重消费)",
+      "title": "reset 与同帧喂 TableMemory 的先后关系部分覆盖，未决",
+      "boundary": "live_server.py:994-1010 added/discard 回写 hand_lock + hand_stab.reset 与 :1051 喂 TableMemory 同帧。已核：reset 清的是稳定器内部观察缓冲，不动已喂出的 _hand_hint（TableMemory 侧独立状态），无双重消费。未核：reset 后下一帧 tracker 需重新凑 stable_min=2，中间帧 discard 产出会断档 → 是否造成锚漏帧，离线未量化。",
+      "evidence": "部分探针覆盖（_probe21 观察 reset 后产出断档 2 帧），真机帧率下断档危害未定。",
+      "impact": "可能的锚断档（漏锚若干帧），非错锚。",
+      "severity": "低（倾向无害）",
+      "suggestion": "真机轮观察 hand_anchor 槽率（锚命中/应锚帧数），若断档显著再议。",
+      "status": "未决（部分覆盖）"
+    },
+    {
+      "id": "N3",
+      "taskbook_item": "item 8 (和牌 claim 帧)",
+      "title": "和牌帧不适用：TableMemory 无和牌识别",
+      "boundary": "项目 TableMemory 的 claim 仅指吃/碰/杠/拿走弃牌，无胡牌归属逻辑；hand 锚不与和牌帧交互。",
+      "evidence": "代码考古：table_memory.py/tm_melds.py 无和牌分支。",
+      "impact": "不适用。",
+      "severity": "不适用",
+      "suggestion": "无需动作。",
+      "status": "不适用"
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+ "passes": [
+  {
+   "n_melds": 6,
+   "n_from_player_set": 0,
+   "n_from_tile_set": 0,
+   "n_uncertain": 1,
+   "action_dist": {
+    "chi": 1,
+    "peng": 4,
+    "ming_gang": 0,
+    "an_gang": 0,
+    "bu_gang": 0
+   },
+   "detail": [
+    {
+     "id": 1,
+     "t": 79.61,
+     "player": "上家",
+     "action": "peng",
+     "tile": "白板",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 2,
+     "t": 98.766,
+     "player": "下家",
+     "action": "peng",
+     "tile": "南风",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 3,
+     "t": 101.969,
+     "player": "我",
+     "action": "peng",
+     "tile": "2万",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 4,
+     "t": 107.125,
+     "player": "我",
+     "action": "peng",
+     "tile": "北风",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 5,
+     "t": 98.766,
+     "player": "下家",
+     "action": "gang",
+     "tile": "南风",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": true,
+     "source": "meld_guard"
+    },
+    {
+     "id": 6,
+     "t": 152.063,
+     "player": "我",
+     "action": "chi",
+     "tile": "3条",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    }
+   ]
+  },
+  {
+   "n_melds": 9,
+   "n_from_player_set": 3,
+   "n_from_tile_set": 3,
+   "n_uncertain": 1,
+   "action_dist": {
+    "chi": 2,
+    "peng": 6,
+    "ming_gang": 1,
+    "an_gang": 0,
+    "bu_gang": 0
+   },
+   "detail": [
+    {
+     "id": 1,
+     "t": 78.875,
+     "player": "上家",
+     "action": "ming_gang",
+     "tile": "白板",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 2,
+     "t": 79.265,
+     "player": "我",
+     "action": "peng",
+     "tile": "9筒",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 3,
+     "t": 95.812,
+     "player": "下家",
+     "action": "peng",
+     "tile": "南风",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 4,
+     "t": 78.875,
+     "player": "上家",
+     "action": "peng",
+     "tile": "白板",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": true,
+     "source": "meld_guard"
+    },
+    {
+     "id": 5,
+     "t": 103.0,
+     "player": "我",
+     "action": "peng",
+     "tile": "2万",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 6,
+     "t": 108.515,
+     "player": "我",
+     "action": "peng",
+     "tile": "北风",
+     "from_player": "对家",
+     "from_tile": "北风",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 7,
+     "t": 121.14,
+     "player": "下家",
+     "action": "chi",
+     "tile": "2万",
+     "from_player": "上家",
+     "from_tile": "4万",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 8,
+     "t": 145.203,
+     "player": "下家",
+     "action": "peng",
+     "tile": "2万",
+     "from_player": "对家",
+     "from_tile": "2万",
+     "uncertain": false,
+     "source": "meld_zone"
+    },
+    {
+     "id": 9,
+     "t": 153.078,
+     "player": "我",
+     "action": "chi",
+     "tile": "3条",
+     "from_player": "",
+     "from_tile": "",
+     "uncertain": false,
+     "source": "meld_zone"
+    }
+   ]
+  }
+ ],
+ "claimed": [
+  {
+   "n_claimed_discards": 0,
+   "n_with_claimed_by": 0,
+   "n_with_owner": 0,
+   "keep_rate": null,
+   "detail": []
+  },
+  {
+   "n_claimed_discards": 4,
+   "n_with_claimed_by": 4,
+   "n_with_owner": 4,
+   "keep_rate": 1.0,
+   "detail": [
+    {
+     "track_id": 69,
+     "seq": 69,
+     "tile": "南风",
+     "claimed_by": "下家",
+     "zone": "上家",
+     "zone_source": "turn",
+     "zone_uncertain": false,
+     "owner_unknown": false,
+     "first_t": 90.672,
+     "meld_id": null
+    },
+    {
+     "track_id": 83,
+     "seq": 83,
+     "tile": "北风",
+     "claimed_by": "我",
+     "zone": "对家",
+     "zone_source": "turn",
+     "zone_uncertain": false,
+     "owner_unknown": false,
+     "first_t": 94.64,
+     "meld_id": null
+    },
+    {
+     "track_id": 115,
+     "seq": 115,
+     "tile": "4万",
+     "claimed_by": "下家",
+     "zone": "上家",
+     "zone_source": "turn",
+     "zone_uncertain": false,
+     "owner_unknown": false,
+     "first_t": 104.984,
+     "meld_id": null
+    },
+    {
+     "track_id": 216,
+     "seq": 216,
+     "tile": "2万",
+     "claimed_by": "下家",
+     "zone": "对家",
+     "zone_source": "turn",
+     "zone_uncertain": false,
+     "owner_unknown": false,
+     "first_t": 131.812,
+     "meld_id": null
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "tentative_dropped": 2,
+   "n_with_label": 0,
+   "detail": [
+    {
+     "track_id": 250,
+     "seq": 250,
+     "tile": "",
+     "first_t": 158.766,
+     "hits": 1,
+     "state": "tentative"
+    },
+    {
+     "track_id": 251,
+     "seq": 251,
+     "tile": "",
+     "first_t": 158.766,
+     "hits": 1,
+     "state": "tentative"
+    }
+   ]
+  },
+  {
+   "tentative_dropped": 2,
+   "n_with_label": 0,
+   "detail": [
+    {
+     "track_id": 316,
+     "seq": 316,
+     "tile": "",
+     "first_t": 158.156,
+     "hits": 1,
+     "state": "tentative"
+    },
+    {
+     "track_id": 317,
+     "seq": 317,
+     "tile": "",
+     "first_t": 158.156,
+     "hits": 1,
+     "state": "tentative"
+    }
+   ]
+  }
+ ],
+ "cross_pass": {
+  "align_key": "(tile, first_t±2s) 严禁 seq",
+  "slots_a": 79,
+  "slots_b": 72,
+  "common_slots": 15,
+  "owner_cross_agree": 0.5333,
+  "melds_a": [
+   [
+    "chi",
+    "3条"
+   ],
+   [
+    "gang",
+    "南风"
+   ],
+   [
+    "peng",
+    "2万"
+   ],
+   [
+    "peng",
+    "北风"
+   ],
+   [
+    "peng",
+    "南风"
+   ],
+   [
+    "peng",
+    "白板"
+   ]
+  ],
+  "melds_b": [
+   [
+    "chi",
+    "2万"
+   ],
+   [
+    "chi",
+    "3条"
+   ],
+   [
+    "ming_gang",
+    "白板"
+   ],
+   [
+    "peng",
+    "2万"
+   ],
+   [
+    "peng",
+    "9筒"
+   ],
+   [
+    "peng",
+    "北风"
+   ],
+   [
+    "peng",
+    "南风"
+   ],
+   [
+    "peng",
+    "白板"
+   ]
+  ],
+  "melds_common": [
+   [
+    "chi",
+    "3条"
+   ],
+   [
+    "peng",
+    "2万"
+   ],
+   [
+    "peng",
+    "北风"
+   ],
+   [
+    "peng",
+    "南风"
+   ],
+   [
+    "peng",
+    "白板"
+   ]
+  ]
+ },
+ "offline_baseline": {
+  "cache_dyn_40_100_s3": {
+   "absorbed": 3,
+   "melds": 1,
+   "from_player_empty": 0,
+   "tentative_dropped": 2
+  },
+  "cache_dyn_40_100": {
+   "absorbed": 11,
+   "melds": 3,
+   "from_player_empty": 2,
+   "tentative_dropped": 3
+  },
+  "note": "1510 落盘数字；离线为 60-100s 好段，真机 60-160s 更长"
+ }
+}

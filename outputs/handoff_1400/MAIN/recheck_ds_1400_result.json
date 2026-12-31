@@ -1,0 +1,218 @@
+{
+  "anchors": [
+    {
+      "name": "F1 _hint_active upper-bound-only",
+      "path": "mahjong/tm_turn.py",
+      "hit": true,
+      "at_line": 23,
+      "claimed_window": [
+        22,
+        23
+      ],
+      "note": "无下界：负 (t-hint_t) 也返回 True"
+    },
+    {
+      "name": "F2 hint set then _mark_deal same frame",
+      "path": "mahjong/table_memory.py",
+      "hit": true,
+      "at_line": 756,
+      "claimed_window": [
+        755,
+        756
+      ],
+      "note": ""
+    },
+    {
+      "name": "F2 _mark_deal trigger follows hint set",
+      "path": "mahjong/table_memory.py",
+      "hit": true,
+      "at_line": 760,
+      "claimed_window": [
+        757,
+        765
+      ],
+      "note": ""
+    },
+    {
+      "name": "F2 re-decide uses _hint_active(t)",
+      "path": "mahjong/table_memory.py",
+      "hit": true,
+      "at_line": 275,
+      "claimed_window": [
+        275,
+        275
+      ],
+      "note": ""
+    },
+    {
+      "name": "F4/F5/F6 consume-and-clear only in _decide happy path",
+      "path": "mahjong/table_memory.py",
+      "hit": true,
+      "at_line": 559,
+      "claimed_window": [
+        552,
+        559
+      ],
+      "note": ""
+    },
+    {
+      "name": "F5 hand_anchor_override block",
+      "path": "mahjong/table_memory.py",
+      "hit": true,
+      "at_line": 514,
+      "claimed_window": [
+        514,
+        518
+      ],
+      "note": ""
+    },
+    {
+      "name": "label hint gate (no user_fixed conflict)",
+      "path": "mahjong/table_memory.py",
+      "hit": true,
+      "at_line": 557,
+      "claimed_window": [
+        553,
+        558
+      ],
+      "note": ""
+    },
+    {
+      "name": "tm_init new OR old flag",
+      "path": "mahjong/tm_init.py",
+      "hit": true,
+      "at_line": 282,
+      "claimed_window": [
+        281,
+        284
+      ],
+      "note": ""
+    },
+    {
+      "name": "live_server :1051-1064 hand_discard always-on feed",
+      "path": "mahjong/live_server.py",
+      "hit": true,
+      "at_line": 1063,
+      "claimed_window": [
+        1051,
+        1064
+      ],
+      "note": ""
+    },
+    {
+      "name": "live_server v2 tracker update",
+      "path": "mahjong/live_server.py",
+      "hit": true,
+      "at_line": 974,
+      "claimed_window": [
+        972,
+        976
+      ],
+      "note": ""
+    },
+    {
+      "name": "live_server reset pair (lock-align)",
+      "path": "mahjong/live_server.py",
+      "hit": true,
+      "at_line": 1001,
+      "claimed_window": [
+        998,
+        1002
+      ],
+      "note": "当前 HEAD 在 :1001/:1019/:1082 三处均有 v2 reset——F3 所述『v2 无对应 reset 路径』在 HEAD 不成立（审计基线 7fcec5b）"
+    }
+  ],
+  "probes": [
+    {
+      "probe": "_probe2",
+      "finding": "F1",
+      "expect": "_hint_active(40.0)=True（无下界坐实）",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe1",
+      "finding": "F2",
+      "expect": "predeal 西风(first_t=10.0) 在发牌帧拿到 src=hand/ev_hand=True（hint 被旧轨迹消费）",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe15",
+      "finding": "F4/F5",
+      "expect": "dump 中出现 _hand_hint 残留（tuple 非 None）",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe10",
+      "finding": "F5",
+      "expect": "turn source 定锚后 hint 残留（tuple 非 None）",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe4",
+      "finding": "F6",
+      "expect": "meld override 定锚后 _hand_hint 残留（tuple 非 None）",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe3",
+      "finding": "F7",
+      "expect": "claim_grace 期间 hint 残留",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe22",
+      "finding": "F8",
+      "expect": "漏检后下家牌被锚为 我（ev_hand=True）",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe5",
+      "finding": "F9-排除",
+      "expect": "开关真值表四组合符合预期（排除项：探针无坐实异常）",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe17",
+      "finding": "F10-排除/F1复证",
+      "expect": "jumped 重置链清 hint（排除项形态）",
+      "reproduced": true
+    },
+    {
+      "probe": "_probe24",
+      "finding": "F13-排除",
+      "expect": "deferred grace 结束正常决策，hint 一次消费",
+      "reproduced": true
+    }
+  ],
+  "claims": [
+    {
+      "findings_count": 16,
+      "expected_ids": "F1-F13 + N1-N3 = 16",
+      "ids": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "坐实数": 6,
+      "排除数": 6,
+      "未决数": 1
+    }
+  ],
+  "summary": {
+    "anchors": "11/11 命中",
+    "probes_reproduced": "10/10"
+  }
+}

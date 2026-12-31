@@ -1,0 +1,354 @@
+{
+ "per_cache": {
+  "dense_40_100_s3": {
+   "main_replay": {
+    "n_frames": 201,
+    "rows_n": 1508,
+    "hit_rate_base": 0.3674,
+    "hit_rate_cand": 0.3793,
+    "d_hit_pp": 1.19,
+    "d_rows": 18,
+    "d_rows_per_frame": 0.0896,
+    "ms_saved_per_frame": 0.96,
+    "n_extra_swallow": 18,
+    "n_wrong_label_swallow": 11,
+    "top_wrong_pairs": [
+     [
+      [
+       "北风",
+       "西风"
+      ],
+      1
+     ],
+     [
+      [
+       "3筒",
+       "西风"
+      ],
+      1
+     ],
+     [
+      [
+       "8万",
+       "9万"
+      ],
+      1
+     ],
+     [
+      [
+       "6万",
+       "1筒"
+      ],
+      1
+     ],
+     [
+      [
+       "1条",
+       "1筒"
+      ],
+      1
+     ],
+     [
+      [
+       "3条",
+       "白板"
+      ],
+      1
+     ],
+     [
+      [
+       "9万",
+       "1筒"
+      ],
+      1
+     ],
+     [
+      [
+       "北风",
+       "1条"
+      ],
+      1
+     ]
+    ]
+   },
+   "stored_gate": {
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "raw_dP_pp": 0.0,
+    "raw_dR_pp": 0.0,
+    "d_removed": 0,
+    "d_renamed": 0,
+    "d_order_inv": 0,
+    "hit_rate_base": 0.3674,
+    "hit_rate_cand": 0.3793,
+    "d_hit_rate_pp": 1.19,
+    "rows_n": 1508,
+    "pass": true
+   },
+   "stored_swallow": {
+    "n_extra_swallow": 18,
+    "n_wrong_label_swallow": 11
+   },
+   "checks": {
+    "hit_rate_base": {
+     "main": 0.3674,
+     "rt": 0.3674
+    },
+    "hit_rate_cand": {
+     "main": 0.3793,
+     "rt": 0.3793
+    },
+    "n_extra_swallow": {
+     "main": 18,
+     "rt": 18
+    },
+    "n_wrong_label_swallow": {
+     "main": 11,
+     "rt": 11
+    }
+   },
+   "gate_selfconsistent": true,
+   "numbers_match": true
+  },
+  "dense_100_145": {
+   "main_replay": {
+    "n_frames": 151,
+    "rows_n": 5001,
+    "hit_rate_base": 0.6527,
+    "hit_rate_cand": 0.6785,
+    "d_hit_pp": 2.58,
+    "d_rows": 129,
+    "d_rows_per_frame": 0.8543,
+    "ms_saved_per_frame": 9.14,
+    "n_extra_swallow": 308,
+    "n_wrong_label_swallow": 219,
+    "top_wrong_pairs": [
+     [
+      [
+       "8万",
+       "2万"
+      ],
+      14
+     ],
+     [
+      [
+       "北风",
+       "南风"
+      ],
+      14
+     ],
+     [
+      [
+       "4条",
+       "3条"
+      ],
+      9
+     ],
+     [
+      [
+       "7条",
+       "东风"
+      ],
+      8
+     ],
+     [
+      [
+       "1筒",
+       "7筒"
+      ],
+      7
+     ],
+     [
+      [
+       "南风",
+       "西风"
+      ],
+      6
+     ],
+     [
+      [
+       "东风",
+       "西风"
+      ],
+      6
+     ],
+     [
+      [
+       "红中",
+       "2万"
+      ],
+      5
+     ]
+    ]
+   },
+   "stored_gate": {
+    "dedup_dP_pp": 5.96,
+    "dedup_dR_pp": -6.67,
+    "dedup_dTop1_pp": 5.96,
+    "raw_dP_pp": 5.96,
+    "raw_dR_pp": -6.67,
+    "d_removed": -9,
+    "d_renamed": -5,
+    "d_order_inv": 80,
+    "hit_rate_base": 0.6527,
+    "hit_rate_cand": 0.6785,
+    "d_hit_rate_pp": 2.58,
+    "rows_n": 5001,
+    "pass": false
+   },
+   "stored_swallow": {
+    "n_extra_swallow": 308,
+    "n_wrong_label_swallow": 219
+   },
+   "checks": {
+    "hit_rate_base": {
+     "main": 0.6527,
+     "rt": 0.6527
+    },
+    "hit_rate_cand": {
+     "main": 0.6785,
+     "rt": 0.6785
+    },
+    "n_extra_swallow": {
+     "main": 308,
+     "rt": 308
+    },
+    "n_wrong_label_swallow": {
+     "main": 219,
+     "rt": 219
+    }
+   },
+   "gate_selfconsistent": false,
+   "numbers_match": true
+  },
+  "sparse_40_100": {
+   "main_replay": {
+    "n_frames": 67,
+    "rows_n": 503,
+    "hit_rate_base": 0.2425,
+    "hit_rate_cand": 0.2624,
+    "d_hit_pp": 1.99,
+    "d_rows": 10,
+    "d_rows_per_frame": 0.1493,
+    "ms_saved_per_frame": 1.6,
+    "n_extra_swallow": 10,
+    "n_wrong_label_swallow": 10,
+    "top_wrong_pairs": [
+     [
+      [
+       "6万",
+       "1筒"
+      ],
+      1
+     ],
+     [
+      [
+       "3筒",
+       "1筒"
+      ],
+      1
+     ],
+     [
+      [
+       "5筒",
+       "1条"
+      ],
+      1
+     ],
+     [
+      [
+       "南风",
+       "西风"
+      ],
+      1
+     ],
+     [
+      [
+       "3筒",
+       "发财"
+      ],
+      1
+     ],
+     [
+      [
+       "8万",
+       "发财"
+      ],
+      1
+     ],
+     [
+      [
+       "8条",
+       "红中"
+      ],
+      1
+     ],
+     [
+      [
+       "1条",
+       "红中"
+      ],
+      1
+     ]
+    ]
+   },
+   "stored_gate": {
+    "dedup_dP_pp": 0.17,
+    "dedup_dR_pp": 0.32,
+    "dedup_dTop1_pp": 0.15,
+    "raw_dP_pp": 0.16,
+    "raw_dR_pp": 0.3,
+    "d_removed": -2,
+    "d_renamed": 0,
+    "d_order_inv": 1,
+    "hit_rate_base": 0.2425,
+    "hit_rate_cand": 0.2624,
+    "d_hit_rate_pp": 1.99,
+    "rows_n": 503,
+    "pass": false
+   },
+   "stored_swallow": {
+    "n_extra_swallow": 10,
+    "n_wrong_label_swallow": 10
+   },
+   "checks": {
+    "hit_rate_base": {
+     "main": 0.2425,
+     "rt": 0.2425
+    },
+    "hit_rate_cand": {
+     "main": 0.2624,
+     "rt": 0.2624
+    },
+    "n_extra_swallow": {
+     "main": 10,
+     "rt": 10
+    },
+    "n_wrong_label_swallow": {
+     "main": 10,
+     "rt": 10
+    }
+   },
+   "gate_selfconsistent": false,
+   "numbers_match": true
+  }
+ },
+ "json_selfcheck": {},
+ "totals": {
+  "main_extra_swallow": 336,
+  "main_wrong_label": 240,
+  "main_wrong_ratio": 0.7143,
+  "rt_claimed": {
+   "extra": 336,
+   "wrong": 240,
+   "ratio": 0.714
+  },
+  "ms_saved_per_frame_range": [
+   0.96,
+   9.14,
+   1.6
+  ],
+  "all_numbers_match": true
+ }
+}

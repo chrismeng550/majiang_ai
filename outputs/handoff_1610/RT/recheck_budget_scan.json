@@ -1,0 +1,844 @@
+{
+ "budgets": [
+  0,
+  1,
+  2,
+  4
+ ],
+ "caches": {
+  "dense_40_100_s3": {
+   "0": {
+    "budget": 0,
+    "P": 0.7336,
+    "R": 0.682,
+    "Top1": 0.8199,
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "d_removed": 0,
+    "d_renamed": 0,
+    "d_order_inv": 0,
+    "hit_rate": 0.7672,
+    "d_hit_rate_pp": 0.0,
+    "recheck_rows_per_frame": 0.0,
+    "d_recheck_rows_per_frame": 0.0,
+    "recheck_mismatch": 0,
+    "est_extra_ms_per_frame": 0.0,
+    "recheck_detail_top": [],
+    "pass": true,
+    "feasible_ms": true
+   },
+   "1": {
+    "budget": 1,
+    "P": 0.7181,
+    "R": 0.6544,
+    "Top1": 0.8045,
+    "dedup_dP_pp": -1.55,
+    "dedup_dR_pp": -2.89,
+    "dedup_dTop1_pp": -1.54,
+    "d_removed": 5,
+    "d_renamed": 1,
+    "d_order_inv": -5,
+    "hit_rate": 0.6247,
+    "d_hit_rate_pp": -14.26,
+    "recheck_rows_per_frame": 0.736,
+    "d_recheck_rows_per_frame": 0.736,
+    "recheck_mismatch": 108,
+    "est_extra_ms_per_frame": 7.9,
+    "recheck_detail_top": [
+     {
+      "t": 47.5,
+      "det_tile": "1筒",
+      "locked_label": "5筒"
+     },
+     {
+      "t": 47.8,
+      "det_tile": "1筒",
+      "locked_label": "5筒"
+     },
+     {
+      "t": 52.3,
+      "det_tile": "9万",
+      "locked_label": "西风"
+     },
+     {
+      "t": 52.6,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 52.9,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.2,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.5,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.8,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.1,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.4,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.7,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 55.0,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     }
+    ],
+    "pass": false,
+    "feasible_ms": true
+   },
+   "2": {
+    "budget": 2,
+    "P": 0.722,
+    "R": 0.6514,
+    "Top1": 0.8161,
+    "dedup_dP_pp": -1.16,
+    "dedup_dR_pp": -3.21,
+    "dedup_dTop1_pp": -0.68,
+    "d_removed": 5,
+    "d_renamed": -1,
+    "d_order_inv": -8,
+    "hit_rate": 0.569,
+    "d_hit_rate_pp": -19.83,
+    "recheck_rows_per_frame": 1.423,
+    "d_recheck_rows_per_frame": 1.423,
+    "recheck_mismatch": 214,
+    "est_extra_ms_per_frame": 15.2,
+    "recheck_detail_top": [
+     {
+      "t": 47.5,
+      "det_tile": "1筒",
+      "locked_label": "5筒"
+     },
+     {
+      "t": 47.8,
+      "det_tile": "1筒",
+      "locked_label": "5筒"
+     },
+     {
+      "t": 52.3,
+      "det_tile": "9万",
+      "locked_label": "西风"
+     },
+     {
+      "t": 52.6,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 52.9,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.2,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.5,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.8,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.1,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.4,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.7,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 55.0,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     }
+    ],
+    "pass": false,
+    "feasible_ms": true
+   },
+   "4": {
+    "budget": 4,
+    "P": 0.7133,
+    "R": 0.6239,
+    "Top1": 0.8031,
+    "dedup_dP_pp": -2.03,
+    "dedup_dR_pp": -6.11,
+    "dedup_dTop1_pp": -1.98,
+    "d_removed": 7,
+    "d_renamed": -2,
+    "d_order_inv": -6,
+    "hit_rate": 0.3674,
+    "d_hit_rate_pp": -39.99,
+    "recheck_rows_per_frame": 2.577,
+    "d_recheck_rows_per_frame": 2.577,
+    "recheck_mismatch": 360,
+    "est_extra_ms_per_frame": 27.6,
+    "recheck_detail_top": [
+     {
+      "t": 47.5,
+      "det_tile": "1筒",
+      "locked_label": "5筒"
+     },
+     {
+      "t": 47.8,
+      "det_tile": "1筒",
+      "locked_label": "5筒"
+     },
+     {
+      "t": 52.3,
+      "det_tile": "9万",
+      "locked_label": "西风"
+     },
+     {
+      "t": 52.6,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 52.9,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.2,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.5,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 53.8,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.1,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.4,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.7,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 55.0,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     }
+    ],
+    "pass": false,
+    "feasible_ms": true
+   }
+  },
+  "dense_100_145": {
+   "0": {
+    "budget": 0,
+    "P": 0.7692,
+    "R": 0.6667,
+    "Top1": 0.7692,
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "d_removed": 0,
+    "d_renamed": 0,
+    "d_order_inv": 0,
+    "hit_rate": 0.7495,
+    "d_hit_rate_pp": 0.0,
+    "recheck_rows_per_frame": 0.0,
+    "d_recheck_rows_per_frame": 0.0,
+    "recheck_mismatch": 0,
+    "est_extra_ms_per_frame": 0.0,
+    "recheck_detail_top": [],
+    "pass": true,
+    "feasible_ms": true
+   },
+   "1": {
+    "budget": 1,
+    "P": 0.7692,
+    "R": 0.6667,
+    "Top1": 0.7692,
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "d_removed": -3,
+    "d_renamed": 2,
+    "d_order_inv": 7,
+    "hit_rate": 0.7251,
+    "d_hit_rate_pp": -2.44,
+    "recheck_rows_per_frame": 0.821,
+    "d_recheck_rows_per_frame": 0.821,
+    "recheck_mismatch": 101,
+    "est_extra_ms_per_frame": 8.8,
+    "recheck_detail_top": [
+     {
+      "t": 100.9,
+      "det_tile": "东风",
+      "locked_label": "北风"
+     },
+     {
+      "t": 101.5,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 101.8,
+      "det_tile": "8条",
+      "locked_label": "北风"
+     },
+     {
+      "t": 102.1,
+      "det_tile": "8万",
+      "locked_label": "2万"
+     },
+     {
+      "t": 102.4,
+      "det_tile": "红中",
+      "locked_label": "9筒"
+     },
+     {
+      "t": 103.0,
+      "det_tile": "9筒",
+      "locked_label": "2条"
+     },
+     {
+      "t": 103.6,
+      "det_tile": "8万",
+      "locked_label": "2万"
+     },
+     {
+      "t": 103.9,
+      "det_tile": "东风",
+      "locked_label": "北风"
+     },
+     {
+      "t": 104.2,
+      "det_tile": "3万",
+      "locked_label": "2万"
+     },
+     {
+      "t": 105.1,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 105.4,
+      "det_tile": "东风",
+      "locked_label": "1条"
+     },
+     {
+      "t": 105.7,
+      "det_tile": "发财",
+      "locked_label": "北风"
+     }
+    ],
+    "pass": false,
+    "feasible_ms": true
+   },
+   "2": {
+    "budget": 2,
+    "P": 0.7692,
+    "R": 0.6667,
+    "Top1": 0.7692,
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "d_removed": 1,
+    "d_renamed": 6,
+    "d_order_inv": 52,
+    "hit_rate": 0.6903,
+    "d_hit_rate_pp": -5.92,
+    "recheck_rows_per_frame": 1.702,
+    "d_recheck_rows_per_frame": 1.702,
+    "recheck_mismatch": 210,
+    "est_extra_ms_per_frame": 18.2,
+    "recheck_detail_top": [
+     {
+      "t": 100.6,
+      "det_tile": "南风",
+      "locked_label": "北风"
+     },
+     {
+      "t": 100.9,
+      "det_tile": "8条",
+      "locked_label": "北风"
+     },
+     {
+      "t": 100.9,
+      "det_tile": "8万",
+      "locked_label": "2万"
+     },
+     {
+      "t": 101.2,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 101.5,
+      "det_tile": "3筒",
+      "locked_label": "9筒"
+     },
+     {
+      "t": 101.5,
+      "det_tile": "8条",
+      "locked_label": "发财"
+     },
+     {
+      "t": 101.8,
+      "det_tile": "东风",
+      "locked_label": "北风"
+     },
+     {
+      "t": 101.8,
+      "det_tile": "8条",
+      "locked_label": "北风"
+     },
+     {
+      "t": 102.1,
+      "det_tile": "5万",
+      "locked_label": "南风"
+     },
+     {
+      "t": 102.1,
+      "det_tile": "8万",
+      "locked_label": "2万"
+     },
+     {
+      "t": 102.4,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 102.4,
+      "det_tile": "红中",
+      "locked_label": "9筒"
+     }
+    ],
+    "pass": false,
+    "feasible_ms": true
+   },
+   "4": {
+    "budget": 4,
+    "P": 0.8571,
+    "R": 0.8,
+    "Top1": 0.8571,
+    "dedup_dP_pp": 8.79,
+    "dedup_dR_pp": 13.33,
+    "dedup_dTop1_pp": 8.79,
+    "d_removed": -6,
+    "d_renamed": -5,
+    "d_order_inv": -107,
+    "hit_rate": 0.6527,
+    "d_hit_rate_pp": -9.68,
+    "recheck_rows_per_frame": 3.364,
+    "d_recheck_rows_per_frame": 3.364,
+    "recheck_mismatch": 427,
+    "est_extra_ms_per_frame": 36.0,
+    "recheck_detail_top": [
+     {
+      "t": 100.6,
+      "det_tile": "南风",
+      "locked_label": "北风"
+     },
+     {
+      "t": 100.6,
+      "det_tile": "8条",
+      "locked_label": "北风"
+     },
+     {
+      "t": 100.9,
+      "det_tile": "东风",
+      "locked_label": "北风"
+     },
+     {
+      "t": 100.9,
+      "det_tile": "8条",
+      "locked_label": "北风"
+     },
+     {
+      "t": 100.9,
+      "det_tile": "8万",
+      "locked_label": "2万"
+     },
+     {
+      "t": 101.2,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 101.2,
+      "det_tile": "红中",
+      "locked_label": "9筒"
+     },
+     {
+      "t": 101.5,
+      "det_tile": "8条",
+      "locked_label": "发财"
+     },
+     {
+      "t": 101.5,
+      "det_tile": "东风",
+      "locked_label": "北风"
+     },
+     {
+      "t": 101.5,
+      "det_tile": "8条",
+      "locked_label": "北风"
+     },
+     {
+      "t": 101.5,
+      "det_tile": "8万",
+      "locked_label": "2万"
+     },
+     {
+      "t": 101.8,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     }
+    ],
+    "pass": true,
+    "feasible_ms": true
+   }
+  },
+  "sparse_40_100": {
+   "0": {
+    "budget": 0,
+    "P": 0.4981,
+    "R": 0.4067,
+    "Top1": 0.5708,
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "d_removed": 0,
+    "d_renamed": 0,
+    "d_order_inv": 0,
+    "hit_rate": 0.5726,
+    "d_hit_rate_pp": 0.0,
+    "recheck_rows_per_frame": 0.0,
+    "d_recheck_rows_per_frame": 0.0,
+    "recheck_mismatch": 0,
+    "est_extra_ms_per_frame": 0.0,
+    "recheck_detail_top": [],
+    "pass": true,
+    "feasible_ms": true
+   },
+   "1": {
+    "budget": 1,
+    "P": 0.5382,
+    "R": 0.4312,
+    "Top1": 0.6157,
+    "dedup_dP_pp": 4.0,
+    "dedup_dR_pp": 2.58,
+    "dedup_dTop1_pp": 4.5,
+    "d_removed": 0,
+    "d_renamed": 0,
+    "d_order_inv": 0,
+    "hit_rate": 0.4592,
+    "d_hit_rate_pp": -11.33,
+    "recheck_rows_per_frame": 0.761,
+    "d_recheck_rows_per_frame": 0.761,
+    "recheck_mismatch": 36,
+    "est_extra_ms_per_frame": 8.1,
+    "recheck_detail_top": [
+     {
+      "t": 53.5,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.4,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 55.3,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 56.2,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 57.1,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 58.9,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 59.8,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 61.6,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 64.3,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 66.1,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 67.0,
+      "det_tile": "白板",
+      "locked_label": "1筒"
+     },
+     {
+      "t": 68.8,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     }
+    ],
+    "pass": true,
+    "feasible_ms": true
+   },
+   "2": {
+    "budget": 2,
+    "P": 0.5543,
+    "R": 0.4526,
+    "Top1": 0.6352,
+    "dedup_dP_pp": 5.62,
+    "dedup_dR_pp": 4.83,
+    "dedup_dTop1_pp": 6.46,
+    "d_removed": -2,
+    "d_renamed": 1,
+    "d_order_inv": 1,
+    "hit_rate": 0.3837,
+    "d_hit_rate_pp": -18.89,
+    "recheck_rows_per_frame": 1.343,
+    "d_recheck_rows_per_frame": 1.343,
+    "recheck_mismatch": 66,
+    "est_extra_ms_per_frame": 14.4,
+    "recheck_detail_top": [
+     {
+      "t": 53.5,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.4,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 55.3,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 56.2,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 57.1,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 58.9,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 59.8,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 59.8,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 60.7,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 61.6,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 62.5,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 63.4,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     }
+    ],
+    "pass": false,
+    "feasible_ms": true
+   },
+   "4": {
+    "budget": 4,
+    "P": 0.5602,
+    "R": 0.4557,
+    "Top1": 0.6422,
+    "dedup_dP_pp": 6.2,
+    "dedup_dR_pp": 5.15,
+    "dedup_dTop1_pp": 7.17,
+    "d_removed": -2,
+    "d_renamed": -2,
+    "d_order_inv": 1,
+    "hit_rate": 0.2425,
+    "d_hit_rate_pp": -33.0,
+    "recheck_rows_per_frame": 2.358,
+    "d_recheck_rows_per_frame": 2.358,
+    "recheck_mismatch": 115,
+    "est_extra_ms_per_frame": 25.2,
+    "recheck_detail_top": [
+     {
+      "t": 53.5,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 54.4,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 55.3,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 56.2,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 57.1,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 58.9,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 59.8,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 59.8,
+      "det_tile": "5筒",
+      "locked_label": "1筒"
+     },
+     {
+      "t": 59.8,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 60.7,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 60.7,
+      "det_tile": "北风",
+      "locked_label": "西风"
+     },
+     {
+      "t": 61.6,
+      "det_tile": "南风",
+      "locked_label": "西风"
+     }
+    ],
+    "pass": false,
+    "feasible_ms": true
+   }
+  }
+ },
+ "gate": {
+  "dense_40_100_s3": {
+   "1": false,
+   "2": false,
+   "4": false
+  },
+  "dense_100_145": {
+   "1": false,
+   "2": false,
+   "4": true
+  },
+  "sparse_40_100": {
+   "1": true,
+   "2": false,
+   "4": false
+  },
+  "budget_pass_summary": {
+   "1": false,
+   "2": false,
+   "4": false
+  },
+  "budget_feasible_summary": {
+   "1": true,
+   "2": true,
+   "4": true
+  }
+ }
+}
