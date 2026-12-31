@@ -96,6 +96,7 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_BLIND_FRAME_GUARD",       # RT 第十三轮：默认关盲区帧状态卫生接线块
         "MAHJONG_HAND_DISCARD_LABEL_HINT",  # DD R20：hand_discard 归属证据解耦（归属常开；牌名改走 MAHJONG_HAND_LABEL_HINT）
         "MAHJONG_HAND_LABEL_HINT",         # DD R20：牌名回填门控新开关（默认关防未翻亮先锁名）
+        "MAHJONG_KNOWN_MATCH_PROBE",       # RT 1500 轮：known 匹配探针（纯观测零判定，定位 K1 改容差头还是供给头）
     )
 
     def strip_release_hook(fn_node):

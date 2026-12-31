@@ -1,0 +1,7 @@
+mainline_reviewed
+reviewed_by: mainline (大脑 r26, 2026-12-31 12:50)
+reviewed_at: 2026-12-31 12:50:00
+verdict: PASS 入库 (四臂直读复算：A/B/C 逐位复现 1400/1390 与主线实验（A_repro/B_repro_1400/C_repro_1400 全 true、0.5714/0.6000/0.6889 与 0.5000/0.6957/0.7561）；阶段①升级重放稠密 3 次（同一事件三相位）/稀疏 0、误升级 0/3；全量门禁干净重跑 1691 passed 3 skipped 主线重跑一致——本轮零改 mahjong//tests/ 零 commit、禁读断言在、不跑真机、不写 corrections.db)
+decision: 候选2 不接线（设计稿 wiring_design_1500.md 留档备用）——D−B = −1.1pp/0.0pp，1400 外推 +14/+9 被自身实验证伪（三重门通过率极低，31/35 pending 事件挂 1 帧即被打断）；宁漏勿错数据成立（漏 97%/错 0%）。冲 0.8 现实路径确认=回填开（C 臂 Δ+8.9pp/+6.0pp）→ 决策权移交真机 LABEL_HINT=0/1 ABBA + 用户观感验收。下一杠杆=multi_change（132 次事件）证据层，派 DD 1510
+notes: 如实报 FAIL/证伪是本轮核心价值；新增 1 锚把稠密 50|60 pair 0.4815→0.3704 的扰动已记录（单事件锚边际收益噪声级）
+review_doc: docs/主线自动审阅日志_20261231.md

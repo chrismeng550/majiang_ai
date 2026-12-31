@@ -1,0 +1,133 @@
+{
+ "A_git_diff_files_3b10ccd_to_HEAD": [],
+ "A_gemma_dir_files": [
+  "origin_fix_design.md",
+  "origin_new_data_analyze.py",
+  "report.md"
+ ],
+ "B_anchors": {
+  "prior_bottom_big_3.2": true,
+  "prior_right_only_1.2": true,
+  "prior_bottom_small_0.8_0.6": true,
+  "prior_none_nearest_edge_0.5": true,
+  "side_only_edges_else_empty": true,
+  "ambiguous_line_0.35": true,
+  "usable_requires_not_ambiguous": true,
+  "empty_window_ambiguous_true": true,
+  "write_asymmetry_usable_then_amb_only": false,
+  "origin_not_reanchor_anchor": true,
+  "v1_side_of_point_fallback_exists": true,
+  "diag_4fields_export_only": true
+ },
+ "B_new_switches_not_in_flags_yet": {
+  "MAHJONG_ORIGIN_PRIOR_NX": false,
+  "MAHJONG_ORIGIN_OCCL_AMB": false,
+  "MAHJONG_ORIGIN_AMB_POLICY": false,
+  "MAHJONG_ORIGIN_ANCHOR_AWARE": false
+ },
+ "B_thresholds": {
+  "ORIGIN_CAPTURE_MIN_CONF": 0.6,
+  "ORIGIN_B_VETO": 0.65,
+  "ORIGIN_CAPTURE_MIN_SAMPLES": 2
+ },
+ "C_1390_zone_dist_recount": {},
+ "C_1390_coverage_sums": {
+  "targets": 1116,
+  "with_origin": 972,
+  "rate": 0.871,
+  "dist_sum": 972,
+  "dist_reported": {
+   "对家": 470,
+   "下家": 199,
+   "上家": 74,
+   "我": 229
+  }
+ },
+ "C_1390_occluded_mig": {
+  "rate_reported": 0.461,
+  "recomputed_65_141": 0.461,
+  "fields": 65
+ },
+ "C_caches_40_100": {
+  "cache_dyn_40_100_s3.pkl": {
+   "n_items": 201,
+   "origin_keys": [],
+   "n_items_matches_report_1390": true,
+   "origin_keys_empty_matches": true
+  },
+  "cache_dyn_40_100.pkl": {
+   "n_items": 67,
+   "origin_keys": [],
+   "n_items_matches_report_1390": true,
+   "origin_keys_empty_matches": true
+  }
+ },
+ "D_stage4": {
+  "origin_override_consistency": 0.3529,
+  "n_origin_both": 4,
+  "baseline_consistency": 0.3529,
+  "delta_pp": 0.0
+ },
+ "E_prior_current_behavior": [
+  {
+   "edges": [
+    "bottom"
+   ],
+   "area": 30000.0,
+   "got": {
+    "bottom": 3.2
+   },
+   "expect": {
+    "bottom": 3.2
+   },
+   "ok": true
+  },
+  {
+   "edges": [
+    "bottom"
+   ],
+   "area": 10000.0,
+   "got": {
+    "right": 0.8,
+    "bottom": 0.6
+   },
+   "expect": {
+    "right": 0.8,
+    "bottom": 0.6
+   },
+   "ok": true
+  },
+  {
+   "edges": [
+    "right"
+   ],
+   "area": 5000.0,
+   "got": {
+    "right": 1.2
+   },
+   "expect": {
+    "right": 1.2
+   },
+   "ok": true
+  },
+  {
+   "edges": [
+    "bottom",
+    "top"
+   ],
+   "area": 30000.0,
+   "got": {
+    "bottom": 2.6
+   },
+   "expect": {
+    "bottom": 2.6
+   },
+   "ok": true
+  }
+ ],
+ "F_analyze_smoke": {
+  "exit": 0,
+  "stdout_tail": "=0\n\n[表1] side × player 交叉（right 修复验收：right|下家 应 >0）\n  bottom  我:0     下家:0     对家:0     上家:0    \n  right   我:0     下家:0     对家:0     上家:0    \n  top     我:0     下家:0     对家:0     上家:0    \n  left    我:0     下家:0     对家:0     上家:0    \n\n[表2] ambiguous 通道健康（H3 裁决）\n  ambiguous=True=0  其中带zone=0  带side=0\n  ambiguous=False=0  zone空且非amb=0\n\n[表3] votes 分布（真歧义定义选型）\n  second/total: n=0 p50=None max=None  (V1 线 0.35 / V2 线 0.40)\n  熵:          n=0 p50=None max=None  (V3 线 1.10, 均匀上限 1.386)\n\n[表4] votes 顶层键形态 top8（R-A 先验细分回归依据）\n\n[per-file]\n  diag_20261221_102909.jsonl: rows=80 old=80 with_origin=0 amb_true=0\n",
+  "stderr_tail": ""
+ }
+}

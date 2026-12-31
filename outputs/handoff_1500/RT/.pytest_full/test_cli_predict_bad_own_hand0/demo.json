@@ -1,0 +1,1637 @@
+{
+  "schema": "mahjong_game/v1",
+  "format_version": "1.1",
+  "game_id": "demo_game_001",
+  "created_at": "2026-12-31T12:22:08+08:00",
+  "updated_at": "2026-12-31T12:22:08+08:00",
+  "rules_id": "hainan_default_pending",
+  "rules_snapshot": {
+    "schema_version": "1.1",
+    "rule_id": "hainan_default_pending",
+    "name": "海南麻将（待核实规则模板）",
+    "description": "可运行、可校验的规则配置骨架。顶层数值是当前程序运行所采用的“工作假设”，不代表已核实的海南麻将官方或视频玩法规则。verification 与 pending_questions 明确记录每项待确认内容；在全部确认前，本配置只能用于数据采集、复盘与测试，不得用于实战策略判断。",
+    "verification_status": "pending",
+    "verified_against": null,
+    "source_video": {
+      "url": "https://www.bilibili.com/video/BV1hrNkeCEhr/",
+      "title": null,
+      "checked_at": null,
+      "evidence_notes": "仅作为待研究素材，未凭标题或标签认定任何规则。"
+    },
+    "players": 4,
+    "seats": [
+      "我",
+      "下家",
+      "对家",
+      "上家"
+    ],
+    "turn_order": [
+      "我",
+      "下家",
+      "对家",
+      "上家"
+    ],
+    "turn_direction_note": "工作假设：按“我 → 下家 → 对家 → 上家”逆时针轮转；具体方向与庄家关系待视频核实。",
+    "tile_set": "basic_136",
+    "copies_per_tile": 4,
+    "initial_hand_size": 13,
+    "dealer": {
+      "rule": "pending",
+      "initial_extra_tile": false,
+      "first_draw": "dealer_draws_first",
+      "note": "工作假设：四家均起手 13 张，庄家先摸第 14 张；是否庄家起手 14 张、是否连庄、如何定庄均待确认。"
+    },
+    "flowers": {
+      "enabled": false,
+      "tile_names": [
+        "春",
+        "夏",
+        "秋",
+        "冬",
+        "梅",
+        "兰",
+        "竹",
+        "菊"
+      ],
+      "copies_per_tile": 1,
+      "replacement_draw": true,
+      "count_as_exposed": true,
+      "note": "当前 tile_set=basic_136，不启用花牌；若视频使用 8 花 144 张，请把 tile_set 改为 basic_136_plus_flowers_144 并同步更新 verification。"
+    },
+    "wildcards": {
+      "enabled": null,
+      "tiles": [],
+      "note": "是否存在混牌、癞子、百搭或特殊万能牌尚未核实；null 表示未知，不等于“没有”。"
+    },
+    "allowed_actions": [
+      "draw",
+      "discard",
+      "chi",
+      "peng",
+      "ming_gang",
+      "an_gang",
+      "bu_gang",
+      "gang",
+      "flower",
+      "hu",
+      "zimo",
+      "dianpao",
+      "pass",
+      "unknown"
+    ],
+    "meld_rules": {
+      "chi": {
+        "allowed": null,
+        "from_previous_only": null,
+        "status": "pending"
+      },
+      "peng": {
+        "allowed": null,
+        "status": "pending"
+      },
+      "ming_gang": {
+        "allowed": null,
+        "from_any_discard": null,
+        "status": "pending"
+      },
+      "an_gang": {
+        "allowed": null,
+        "status": "pending"
+      },
+      "bu_gang": {
+        "allowed": null,
+        "rob_kong_allowed": null,
+        "status": "pending"
+      },
+      "flower": {
+        "allowed": null,
+        "replacement_draw": null,
+        "status": "pending"
+      }
+    },
+    "win_rules": {
+      "base_pattern": null,
+      "min_fan": null,
+      "zimo_allowed": null,
+      "dianpao_allowed": null,
+      "multiple_winners": null,
+      "seven_pairs": null,
+      "thirteen_orphans": null,
+      "must_have_flowers": null,
+      "status": "pending"
+    },
+    "special_rules": {
+      "gang_flower": null,
+      "rob_kong": null,
+      "last_tile_draw": null,
+      "last_tile_discard": null,
+      "heavenly_hand": null,
+      "earthly_hand": null,
+      "status": "pending"
+    },
+    "scoring": {
+      "system": null,
+      "base_score": null,
+      "fan_table": [],
+      "payment": null,
+      "status": "pending"
+    },
+    "verification": {
+      "tile_set": {
+        "status": "pending",
+        "source": null,
+        "note": "是否使用花牌/特殊牌/癞子尚未核实"
+      },
+      "copies_per_tile": {
+        "status": "pending",
+        "source": null,
+        "note": "每种牌 4 张只是基础假设"
+      },
+      "initial_hand_size": {
+        "status": "pending",
+        "source": null,
+        "note": "起手 13 张待核实"
+      },
+      "dealer": {
+        "status": "pending",
+        "source": null,
+        "note": "定庄、连庄、起手张数待核实"
+      },
+      "turn_order": {
+        "status": "pending",
+        "source": null,
+        "note": "摸打顺序待核实"
+      },
+      "chi": {
+        "status": "pending",
+        "source": null,
+        "note": "是否允许吃牌待核实"
+      },
+      "peng": {
+        "status": "pending",
+        "source": null,
+        "note": "碰牌限制待核实"
+      },
+      "gang": {
+        "status": "pending",
+        "source": null,
+        "note": "明杠/暗杠/补杠及抢杠规则待核实"
+      },
+      "flower": {
+        "status": "pending",
+        "source": null,
+        "note": "是否补花、如何补花待核实"
+      },
+      "win_condition": {
+        "status": "pending",
+        "source": null,
+        "note": "胡牌基本条件与特殊牌型待核实"
+      },
+      "zimo_dianpao": {
+        "status": "pending",
+        "source": null,
+        "note": "自摸/点炮/一炮多响待核实"
+      },
+      "special_rules": {
+        "status": "pending",
+        "source": null,
+        "note": "杠上开花、抢杠胡、海底等待核实"
+      },
+      "scoring": {
+        "status": "pending",
+        "source": null,
+        "note": "番型、计分与结算方式待核实"
+      },
+      "local_rules": {
+        "status": "pending",
+        "source": null,
+        "note": "地方性特殊规则待核实"
+      }
+    },
+    "pending_questions": [
+      {
+        "id": "Q01",
+        "question": "麻将牌的完整组成是什么？是否含花牌、特殊牌？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q02",
+        "question": "是否使用花牌？花牌有哪些、每种几张？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q03",
+        "question": "是否有混牌、癞子或特殊万能牌？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q04",
+        "question": "每位玩家的起手牌数量是多少？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q05",
+        "question": "庄家如何确定？是否连庄？庄家是否起手多一张？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q06",
+        "question": "摸牌顺序是什么？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q07",
+        "question": "出牌顺序是什么？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q08",
+        "question": "是否允许吃牌？吃牌是否只能吃上家？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q09",
+        "question": "碰牌规则是什么？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q10",
+        "question": "明杠、暗杠、补杠规则分别是什么？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q11",
+        "question": "补花规则是什么？补花后如何补牌？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q12",
+        "question": "胡牌基本条件是什么？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q13",
+        "question": "自摸和点炮规则是什么？是否允许一炮多响？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q14",
+        "question": "有哪些特殊胡牌牌型？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q15",
+        "question": "杠上开花、抢杠胡、海底等特殊规则是否采用？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q16",
+        "question": "番型如何计算？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q17",
+        "question": "输赢如何结算？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      },
+      {
+        "id": "Q18",
+        "question": "有哪些地方性特殊规则？",
+        "status": "pending",
+        "answer": null,
+        "evidence": null
+      }
+    ],
+    "notes": [
+      "顶层数值是程序运行的工作假设，不是对海南麻将规则的认定。",
+      "确认任何一项规则后，请同时更新对应字段、verification 中该项状态/来源/证据，以及 pending_questions 中的 answer。",
+      "规则引擎与计分模块将在规则核实后实现；当前只做结构校验、事件校验和牌张守恒。"
+    ]
+  },
+  "video": {
+    "path": "",
+    "duration_seconds": 125.0,
+    "fps": 30.0,
+    "width": 1280,
+    "height": 720,
+    "rotation": 0,
+    "crop": null,
+    "resize": null
+  },
+  "setup": {
+    "dealer": "我",
+    "round_wind": "东风",
+    "observer": "我",
+    "initial_hand_size": 13,
+    "dealer_initial_extra_tile": false
+  },
+  "frame_manifest": null,
+  "events": [
+    {
+      "event_id": "3e5ecd544425",
+      "seq": 1,
+      "timestamp": 2.0,
+      "player": "我",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "东风",
+      "tiles": [
+        "东风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "b06ab6c33bc9",
+      "seq": 2,
+      "timestamp": 4.0,
+      "player": "我",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "东风",
+      "tiles": [
+        "东风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "0fa417ff1d71",
+      "seq": 3,
+      "timestamp": 6.0,
+      "player": "下家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "南风",
+      "tiles": [
+        "南风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "9e0370dc3cb9",
+      "seq": 4,
+      "timestamp": 8.0,
+      "player": "下家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "9条",
+      "tiles": [
+        "9条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "990cce6c7bea",
+      "seq": 5,
+      "timestamp": 10.0,
+      "player": "对家",
+      "action": "peng",
+      "action_label": "碰",
+      "tile": "9条",
+      "tiles": [
+        "9条",
+        "9条",
+        "9条"
+      ],
+      "from_player": "下家",
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "d3ea7798ff8c",
+      "seq": 6,
+      "timestamp": 12.0,
+      "player": "对家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "红中",
+      "tiles": [
+        "红中"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "e9dd31c8dbcc",
+      "seq": 7,
+      "timestamp": 14.0,
+      "player": "上家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "北风",
+      "tiles": [
+        "北风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "91a13f8dafea",
+      "seq": 8,
+      "timestamp": 16.0,
+      "player": "上家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "北风",
+      "tiles": [
+        "北风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "1c4cd817a051",
+      "seq": 9,
+      "timestamp": 18.0,
+      "player": "我",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "西风",
+      "tiles": [
+        "西风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "ed019829d12c",
+      "seq": 10,
+      "timestamp": 20.0,
+      "player": "我",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "西风",
+      "tiles": [
+        "西风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "75b519a6d377",
+      "seq": 11,
+      "timestamp": 22.0,
+      "player": "下家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "7条",
+      "tiles": [
+        "7条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "344f316a0346",
+      "seq": 12,
+      "timestamp": 24.0,
+      "player": "下家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "7条",
+      "tiles": [
+        "7条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "bab06180a76a",
+      "seq": 13,
+      "timestamp": 26.0,
+      "player": "对家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "8条",
+      "tiles": [
+        "8条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "99b190c92ecd",
+      "seq": 14,
+      "timestamp": 28.0,
+      "player": "对家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "8条",
+      "tiles": [
+        "8条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "8ee65d099ddc",
+      "seq": 15,
+      "timestamp": 30.0,
+      "player": "上家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "4条",
+      "tiles": [
+        "4条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "b362fe10e94b",
+      "seq": 16,
+      "timestamp": 32.0,
+      "player": "上家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "4条",
+      "tiles": [
+        "4条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "9b3e8b7c219b",
+      "seq": 17,
+      "timestamp": 34.0,
+      "player": "我",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "5万",
+      "tiles": [
+        "5万"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "f707a840abe6",
+      "seq": 18,
+      "timestamp": 36.0,
+      "player": "我",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "5万",
+      "tiles": [
+        "5万"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "e16485fdb1f7",
+      "seq": 19,
+      "timestamp": 38.0,
+      "player": "下家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "4条",
+      "tiles": [
+        "4条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "77d92c5362c2",
+      "seq": 20,
+      "timestamp": 40.0,
+      "player": "下家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "4条",
+      "tiles": [
+        "4条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "8c27e7563fea",
+      "seq": 21,
+      "timestamp": 42.0,
+      "player": "对家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "6条",
+      "tiles": [
+        "6条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "81a9885d0d0d",
+      "seq": 22,
+      "timestamp": 44.0,
+      "player": "对家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "6条",
+      "tiles": [
+        "6条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "f336bd97af37",
+      "seq": 23,
+      "timestamp": 46.0,
+      "player": "上家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "8条",
+      "tiles": [
+        "8条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "dc904675cbf5",
+      "seq": 24,
+      "timestamp": 48.0,
+      "player": "上家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "8条",
+      "tiles": [
+        "8条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "c8a12e164672",
+      "seq": 25,
+      "timestamp": 50.0,
+      "player": "我",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "6筒",
+      "tiles": [
+        "6筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "cf1acc7c42a2",
+      "seq": 26,
+      "timestamp": 52.0,
+      "player": "我",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "6筒",
+      "tiles": [
+        "6筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "6126123e6768",
+      "seq": 27,
+      "timestamp": 54.0,
+      "player": "下家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "9筒",
+      "tiles": [
+        "9筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "11cb8b4d63de",
+      "seq": 28,
+      "timestamp": 56.0,
+      "player": "下家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "9筒",
+      "tiles": [
+        "9筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "5ba47f06bb5f",
+      "seq": 29,
+      "timestamp": 58.0,
+      "player": "对家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "5筒",
+      "tiles": [
+        "5筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "498a76344549",
+      "seq": 30,
+      "timestamp": 60.0,
+      "player": "对家",
+      "action": "an_gang",
+      "action_label": "暗杠",
+      "tile": "5筒",
+      "tiles": [
+        "5筒",
+        "5筒",
+        "5筒",
+        "5筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "5b6908691178",
+      "seq": 31,
+      "timestamp": 62.0,
+      "player": "对家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "7筒",
+      "tiles": [
+        "7筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "b9542e021c9a",
+      "seq": 32,
+      "timestamp": 64.0,
+      "player": "对家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "7筒",
+      "tiles": [
+        "7筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "5672eee46dd0",
+      "seq": 33,
+      "timestamp": 66.0,
+      "player": "上家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "3条",
+      "tiles": [
+        "3条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "64f696a4842b",
+      "seq": 34,
+      "timestamp": 68.0,
+      "player": "上家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "3条",
+      "tiles": [
+        "3条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "d622332ed159",
+      "seq": 35,
+      "timestamp": 70.0,
+      "player": "我",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "7筒",
+      "tiles": [
+        "7筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "6ef9deba608d",
+      "seq": 36,
+      "timestamp": 72.0,
+      "player": "我",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "7筒",
+      "tiles": [
+        "7筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "200504af2d42",
+      "seq": 37,
+      "timestamp": 74.0,
+      "player": "下家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "2条",
+      "tiles": [
+        "2条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "90a6ccb6d91f",
+      "seq": 38,
+      "timestamp": 76.0,
+      "player": "下家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "2条",
+      "tiles": [
+        "2条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "96a0d5d349fb",
+      "seq": 39,
+      "timestamp": 78.0,
+      "player": "对家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "8筒",
+      "tiles": [
+        "8筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "0d95d12e6205",
+      "seq": 40,
+      "timestamp": 80.0,
+      "player": "对家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "8筒",
+      "tiles": [
+        "8筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "58c36af754b7",
+      "seq": 41,
+      "timestamp": 82.0,
+      "player": "上家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "9筒",
+      "tiles": [
+        "9筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "3344327a9ce6",
+      "seq": 42,
+      "timestamp": 84.0,
+      "player": "上家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "9筒",
+      "tiles": [
+        "9筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "fa70e4c5300d",
+      "seq": 43,
+      "timestamp": 86.0,
+      "player": "我",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "1条",
+      "tiles": [
+        "1条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "7cee26ecad40",
+      "seq": 44,
+      "timestamp": 88.0,
+      "player": "我",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "1条",
+      "tiles": [
+        "1条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "bd334b1f966f",
+      "seq": 45,
+      "timestamp": 90.0,
+      "player": "下家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "8条",
+      "tiles": [
+        "8条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "7aaed6ef326b",
+      "seq": 46,
+      "timestamp": 92.0,
+      "player": "下家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "8条",
+      "tiles": [
+        "8条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "e06258afea9b",
+      "seq": 47,
+      "timestamp": 94.0,
+      "player": "对家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "3条",
+      "tiles": [
+        "3条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "b337fe4a417a",
+      "seq": 48,
+      "timestamp": 96.0,
+      "player": "对家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "3条",
+      "tiles": [
+        "3条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "5a6e2db6b6bb",
+      "seq": 49,
+      "timestamp": 98.0,
+      "player": "上家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "2筒",
+      "tiles": [
+        "2筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "63faec9a2f56",
+      "seq": 50,
+      "timestamp": 100.0,
+      "player": "上家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "2筒",
+      "tiles": [
+        "2筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "9a3337ebc82b",
+      "seq": 51,
+      "timestamp": 102.0,
+      "player": "我",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "2条",
+      "tiles": [
+        "2条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "c2c52a454275",
+      "seq": 52,
+      "timestamp": 104.0,
+      "player": "我",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "2条",
+      "tiles": [
+        "2条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "4ad11880b127",
+      "seq": 53,
+      "timestamp": 106.0,
+      "player": "下家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "3条",
+      "tiles": [
+        "3条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "e720080a0f9a",
+      "seq": 54,
+      "timestamp": 108.0,
+      "player": "下家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "3条",
+      "tiles": [
+        "3条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "a696617e50bf",
+      "seq": 55,
+      "timestamp": 110.0,
+      "player": "对家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "6筒",
+      "tiles": [
+        "6筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "f49e5ec4c7a0",
+      "seq": 56,
+      "timestamp": 112.0,
+      "player": "对家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "6筒",
+      "tiles": [
+        "6筒"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "a66b4034580d",
+      "seq": 57,
+      "timestamp": 114.0,
+      "player": "上家",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "6条",
+      "tiles": [
+        "6条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "f52c67aa486a",
+      "seq": 58,
+      "timestamp": 116.0,
+      "player": "上家",
+      "action": "discard",
+      "action_label": "出牌",
+      "tile": "6条",
+      "tiles": [
+        "6条"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "c16d409cba6f",
+      "seq": 59,
+      "timestamp": 118.0,
+      "player": "我",
+      "action": "draw",
+      "action_label": "摸牌",
+      "tile": "东风",
+      "tiles": [
+        "东风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    },
+    {
+      "event_id": "3cfff1dd1976",
+      "seq": 60,
+      "timestamp": 120.0,
+      "player": "我",
+      "action": "zimo",
+      "action_label": "自摸",
+      "tile": "东风",
+      "tiles": [
+        "东风"
+      ],
+      "from_player": null,
+      "confidence": 1.0,
+      "confirmed": true,
+      "source": "imported",
+      "frame_index": null,
+      "frame_path": "",
+      "bbox": null,
+      "hand_index": 1,
+      "note": "合成示例事件（非真实牌局）"
+    }
+  ],
+  "corrections": [],
+  "notes": "合成示例牌局，用于验证状态机、牌张守恒与标准 JSON 格式，不是真实视频标注结果。",
+  "metadata": {
+    "synthetic": true,
+    "purpose": "状态机/守恒/JSON 格式演示",
+    "rule_status": "pending"
+  }
+}

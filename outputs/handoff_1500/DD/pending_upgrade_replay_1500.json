@@ -1,0 +1,137 @@
+{
+ "hand_window": 5.0,
+ "min_pending_frames": 2,
+ "caches": {
+  "cache_dyn_40_100_s3.pkl": {
+   "per_phase": {
+    "40.0": {
+     "phase": 40.0,
+     "n_pending_events": 35,
+     "n_eligible_pending": 2,
+     "n_upgrades": 1,
+     "upgrade_rate_of_eligible": 0.5,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0,
+     "upgrades": [
+      {
+       "t": 81.4,
+       "removed": "5条",
+       "n_pending_frames": 2,
+       "outcome": "interrupted",
+       "track_id": 106,
+       "seq": 106,
+       "share": 1.0,
+       "first_t": 83.5,
+       "confirm_delay": 2.1,
+       "label_final": ""
+      }
+     ],
+     "wrong_detail": [],
+     "confirm_delays": [
+      2.1
+     ]
+    },
+    "50.0": {
+     "phase": 50.0,
+     "n_pending_events": 30,
+     "n_eligible_pending": 2,
+     "n_upgrades": 1,
+     "upgrade_rate_of_eligible": 0.5,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0,
+     "upgrades": [
+      {
+       "t": 81.4,
+       "removed": "5条",
+       "n_pending_frames": 2,
+       "outcome": "interrupted",
+       "track_id": 95,
+       "seq": 95,
+       "share": 1.0,
+       "first_t": 83.5,
+       "confirm_delay": 2.1,
+       "label_final": ""
+      }
+     ],
+     "wrong_detail": [],
+     "confirm_delays": [
+      2.1
+     ]
+    },
+    "60.0": {
+     "phase": 60.0,
+     "n_pending_events": 14,
+     "n_eligible_pending": 2,
+     "n_upgrades": 1,
+     "upgrade_rate_of_eligible": 0.5,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0,
+     "upgrades": [
+      {
+       "t": 81.4,
+       "removed": "5条",
+       "n_pending_frames": 2,
+       "outcome": "interrupted",
+       "track_id": 74,
+       "seq": 74,
+       "share": 1.0,
+       "first_t": 83.5,
+       "confirm_delay": 2.1,
+       "label_final": ""
+      }
+     ],
+     "wrong_detail": [],
+     "confirm_delays": [
+      2.1
+     ]
+    }
+   },
+   "total_upgrades": 3,
+   "total_wrong": 0,
+   "total_wrong_rate": 0.0
+  },
+  "cache_dyn_40_100.pkl": {
+   "per_phase": {
+    "40.0": {
+     "phase": 40.0,
+     "n_pending_events": 16,
+     "n_eligible_pending": 1,
+     "n_upgrades": 0,
+     "upgrade_rate_of_eligible": 0.0,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0,
+     "upgrades": [],
+     "wrong_detail": [],
+     "confirm_delays": []
+    },
+    "50.0": {
+     "phase": 50.0,
+     "n_pending_events": 12,
+     "n_eligible_pending": 1,
+     "n_upgrades": 0,
+     "upgrade_rate_of_eligible": 0.0,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0,
+     "upgrades": [],
+     "wrong_detail": [],
+     "confirm_delays": []
+    },
+    "60.0": {
+     "phase": 60.0,
+     "n_pending_events": 8,
+     "n_eligible_pending": 1,
+     "n_upgrades": 0,
+     "upgrade_rate_of_eligible": 0.0,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0,
+     "upgrades": [],
+     "wrong_detail": [],
+     "confirm_delays": []
+    }
+   },
+   "total_upgrades": 0,
+   "total_wrong": 0,
+   "total_wrong_rate": 0.0
+  }
+ }
+}

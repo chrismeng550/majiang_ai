@@ -1,0 +1,202 @@
+{
+ "phases": [
+  40.0,
+  50.0,
+  60.0
+ ],
+ "ref": {
+  "B_1400": {
+   "dense": 0.6,
+   "sparse": 0.6957
+  },
+  "C_1400": {
+   "dense": 0.6889,
+   "sparse": 0.7561
+  },
+  "line_0.8_needs": "~22 anchors (r22 外推)"
+ },
+ "arms": {
+  "dense": {
+   "A": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": false,
+    "label_hint": false,
+    "with_upgrade": false,
+    "cross_phase_consistency": 0.5714,
+    "compared": 70,
+    "pairs": {
+     "40.0|50.0": 0.6333,
+     "40.0|60.0": 0.4,
+     "50.0|60.0": 0.65
+    },
+    "anchors": {
+     "discard_total": 0,
+     "upgrade_events": 0,
+     "extra_used": 0,
+     "hand_anchor_slot_rate": 0.0,
+     "n_slots_total": 123
+    }
+   },
+   "B": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": true,
+    "label_hint": false,
+    "with_upgrade": false,
+    "cross_phase_consistency": 0.6,
+    "compared": 90,
+    "pairs": {
+     "40.0|50.0": 0.8286,
+     "40.0|60.0": 0.4286,
+     "50.0|60.0": 0.4815
+    },
+    "anchors": {
+     "discard_total": 15,
+     "upgrade_events": 0,
+     "extra_used": 0,
+     "hand_anchor_slot_rate": 0.0488,
+     "n_slots_total": 123
+    }
+   },
+   "C": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": true,
+    "label_hint": true,
+    "with_upgrade": false,
+    "cross_phase_consistency": 0.6889,
+    "compared": 90,
+    "pairs": {
+     "40.0|50.0": 0.8286,
+     "40.0|60.0": 0.5714,
+     "50.0|60.0": 0.6296
+    },
+    "anchors": {
+     "discard_total": 15,
+     "upgrade_events": 0,
+     "extra_used": 0,
+     "hand_anchor_slot_rate": 0.0488,
+     "n_slots_total": 123
+    }
+   },
+   "D": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": true,
+    "label_hint": false,
+    "with_upgrade": true,
+    "cross_phase_consistency": 0.5889,
+    "compared": 90,
+    "pairs": {
+     "40.0|50.0": 0.8857,
+     "40.0|60.0": 0.4286,
+     "50.0|60.0": 0.3704
+    },
+    "anchors": {
+     "discard_total": 15,
+     "upgrade_events": 1,
+     "extra_used": 1,
+     "hand_anchor_slot_rate": 0.0569,
+     "n_slots_total": 123
+    }
+   }
+  },
+  "sparse": {
+   "A": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": false,
+    "label_hint": false,
+    "with_upgrade": false,
+    "cross_phase_consistency": 0.5,
+    "compared": 48,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.1429,
+     "50.0|60.0": 0.1429
+    },
+    "anchors": {
+     "discard_total": 0,
+     "upgrade_events": 0,
+     "extra_used": 0,
+     "hand_anchor_slot_rate": 0.0,
+     "n_slots_total": 72
+    }
+   },
+   "B": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": true,
+    "label_hint": false,
+    "with_upgrade": false,
+    "cross_phase_consistency": 0.6957,
+    "compared": 46,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.4615,
+     "50.0|60.0": 0.4615
+    },
+    "anchors": {
+     "discard_total": 6,
+     "upgrade_events": 0,
+     "extra_used": 0,
+     "hand_anchor_slot_rate": 0.0833,
+     "n_slots_total": 72
+    }
+   },
+   "C": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": true,
+    "label_hint": true,
+    "with_upgrade": false,
+    "cross_phase_consistency": 0.7561,
+    "compared": 41,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.5833,
+     "50.0|60.0": 0.5833
+    },
+    "anchors": {
+     "discard_total": 6,
+     "upgrade_events": 0,
+     "extra_used": 0,
+     "hand_anchor_slot_rate": 0.0833,
+     "n_slots_total": 72
+    }
+   },
+   "D": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": true,
+    "label_hint": false,
+    "with_upgrade": true,
+    "cross_phase_consistency": 0.6957,
+    "compared": 46,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.4615,
+     "50.0|60.0": 0.4615
+    },
+    "anchors": {
+     "discard_total": 6,
+     "upgrade_events": 0,
+     "extra_used": 0,
+     "hand_anchor_slot_rate": 0.0833,
+     "n_slots_total": 72
+    }
+   }
+  }
+ },
+ "verdict": {
+  "dense": {
+   "A_repro": true,
+   "B_repro_1400": true,
+   "C_repro_1400": true,
+   "D_minus_B": -0.0111,
+   "D_minus_C": -0.1,
+   "B_minus_A": 0.0286
+  },
+  "sparse": {
+   "A_repro": true,
+   "B_repro_1400": true,
+   "C_repro_1400": true,
+   "D_minus_B": 0.0,
+   "D_minus_C": -0.0604,
+   "B_minus_A": 0.1957
+  }
+ }
+}

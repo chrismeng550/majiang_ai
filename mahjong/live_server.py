@@ -623,6 +623,15 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         with contextlib.suppress(Exception):
             from .rt_detect_sched_cand import install_rt_detect_sched
             install_rt_detect_sched(engine, enabled=True)
+    # RT 1500 轮：known 匹配探针（默认关）。1400 轮遗留：known 命中率 68-73% 与 misses==0
+    # 行占比 89% 的差额卡在「locked_boxes 资格过滤」还是「_box_in_known 匹配容差」——
+    # 探针在 _stage_table_refine 层对未命中行记录与 known 的 IoU/中心距画像，分
+    # tolerance_miss（放宽容差即命中，K1 改容差头）与 truly_new（资格过滤/真新牌，K1 改
+    # 供给头）。纯观测零判定交互；数据决定 K1（~13ms/帧）改哪头。
+    if _rl_env_flag(record, "MAHJONG_KNOWN_MATCH_PROBE", "0"):
+        with contextlib.suppress(Exception):
+            from .rt_known_match_probe import install_known_match_probe
+            install_known_match_probe(engine, enabled=True)
     # 主线 r10：陈旧错名行释放+新行接手（ML R12，默认 0，行为不变；绝不改 label，只退役+接手保 seq/first_t）
     if _rl_env_flag(record, "MAHJONG_ML_R12_RELEASE", "0"):
         with contextlib.suppress(Exception):

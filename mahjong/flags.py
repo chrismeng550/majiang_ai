@@ -174,6 +174,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_MISS_DECAY": "0",        # RT 第九轮：OCCLUDED 漏检计数封顶（治视图单帧漏检抖动，不动 label/seq）
     "MAHJONG_OCCLUDED_KEEP": "0",     # RT 第十二轮：双冻结 occluded 行视图保留（locked+settled+有名，治 blink 主犯）
     "MAHJONG_BLIND_FRAME_GUARD": "0", # RT 第十三轮：盲区帧状态卫生（检测骤降/位移尖峰帧跳过 misses 累加与转 OCCLUDED）
+    "MAHJONG_KNOWN_MATCH_PROBE": "0", # RT 1500 轮：known 匹配探针（未命中行 vs known 的 IoU/中心距画像，定位 K1 改容差头还是供给头）
     "MAHJONG_DISPLAY_TOMBSTONE": "0", # RT 第十轮：纯显示墓碑（table_history 末端灰显占位，零 TableMemory 交互）
     "MAHJONG_ML_R12_RELEASE": "0",    # 主线 r10：陈旧错名行释放+新行接手（绝不改 label，保 seq/first_t 原子交接）
     "MAHJONG_ML_R12_REID_EVIDENCE": "1",  # R12 是否允许 reid 票池作反证族（0=彻底关掉 reid 族，DD R13 审计方向）

@@ -1,0 +1,8 @@
+mainline_reviewed
+reviewed_by: mainline (大脑 r26, 2026-12-31 12:50)
+reviewed_at: 2026-12-31 12:50:00
+verdict: PASS 入库 (K3 探针接线合规：新观测模块 rt_known_match_probe.py 纯函数+实例级包装只记不改判定、flags.py +1 行 MAHJONG_KNOWN_MATCH_PROBE 默认0、live_server 默认关钩子块 9 行、守卫白名单 +1、新 9 单测含开关0逐字节透传；真机 70 帧落盘主线逐行重算吻合：闭合 556+57+241+11=865、命中率 64.3%、truly_new 228 行孤立 128=56.1%/邻近 100=43.9%（IoU p50 0.085、中心距 p50 0.692）、tolerance_miss 53 IoU p50 0.213；缓冲只存最近 64 帧 281 行与全量 865 差异为机制所致非造假；全量 1691 passed 3 skipped 主线重跑一致；真机锁已释放、corrections.db 未写、280_320 未读、fast 零触碰)
+decision: 卡点定案=资格过滤/供给不足（非匹配容差）。改容差方向降级不推荐（上限 8.9ms/帧、放宽 IoU 有错吞风险）；K1 走 known 供给扩容两步走——先 locked_boxes misses 上限 2→3 保守档过门禁配对，再 OCCLUDED 短暂保留激进档；探针保留默认 0 备真机复采
+notes: 报告中 truly_new 邻近占比 44% 独立复现 43.9%，1.56 行/帧为全量口径（主线按缓冲口径 1.43）——同结论
+review_doc: docs/主线自动审阅日志_20261231.md
+recheck: outputs/handoff_1500/MAIN/（逐行重算记录见裁决文档）

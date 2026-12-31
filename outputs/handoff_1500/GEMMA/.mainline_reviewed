@@ -1,0 +1,1 @@
+mainline reviewed 2026-12-31 12:3x (r26): GEMMA 1500 origin design PASS. recheck=outputs/handoff_1500/MAIN/recheck_gemma_1500.py; anchors 12/12; caches 201/67 origin_keys empty; stage4 0.3529/0.3529 n=4; coverage 972/1116; zero prod/test changes 3b10ccd..HEAD.
