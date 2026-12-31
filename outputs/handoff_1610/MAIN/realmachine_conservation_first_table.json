@@ -1,0 +1,97 @@
+{
+ "outputs/handoff_1360/DD/pass_00_owner.json": {
+  "denominator": 43,
+  "attributed": 43,
+  "explicit_unknown": 0,
+  "silent_lost": 0,
+  "silent_lost_seqs": [],
+  "absorbed_by_meld": null,
+  "absorbed_with_owner": 0,
+  "conservation_rate": 1.0,
+  "attribution_rate": 1.0,
+  "channel": "history_rows 视图（claimed/meld 已被视图排除，R2 副露账不可审，须走内部账本口径）",
+  "_path": "outputs/handoff_1360/DD/pass_00_owner.json"
+ },
+ "outputs/handoff_1360/DD/pass_01_owner.json": {
+  "denominator": 44,
+  "attributed": 44,
+  "explicit_unknown": 0,
+  "silent_lost": 0,
+  "silent_lost_seqs": [],
+  "absorbed_by_meld": null,
+  "absorbed_with_owner": 0,
+  "conservation_rate": 1.0,
+  "attribution_rate": 1.0,
+  "channel": "history_rows 视图（claimed/meld 已被视图排除，R2 副露账不可审，须走内部账本口径）",
+  "_path": "outputs/handoff_1360/DD/pass_01_owner.json"
+ },
+ "outputs/handoff_1500/MAIN/lh_pass_00_base.json": {
+  "denominator": 61,
+  "attributed": 60,
+  "explicit_unknown": 0,
+  "silent_lost": 1,
+  "silent_lost_seqs": [
+   59
+  ],
+  "absorbed_by_meld": null,
+  "absorbed_with_owner": 0,
+  "conservation_rate": 0.9836,
+  "attribution_rate": 0.9836,
+  "channel": "history_rows 视图（claimed/meld 已被视图排除，R2 副露账不可审，须走内部账本口径）",
+  "_path": "outputs/handoff_1500/MAIN/lh_pass_00_base.json"
+ },
+ "outputs/handoff_1500/MAIN/lh_pass_01_hint.json": {
+  "denominator": 94,
+  "attributed": 94,
+  "explicit_unknown": 0,
+  "silent_lost": 0,
+  "silent_lost_seqs": [],
+  "absorbed_by_meld": null,
+  "absorbed_with_owner": 0,
+  "conservation_rate": 1.0,
+  "attribution_rate": 1.0,
+  "channel": "history_rows 视图（claimed/meld 已被视图排除，R2 副露账不可审，须走内部账本口径）",
+  "_path": "outputs/handoff_1500/MAIN/lh_pass_01_hint.json"
+ },
+ "outputs/handoff_1500/MAIN/lh_pass_02_base.json": {
+  "denominator": 92,
+  "attributed": 92,
+  "explicit_unknown": 0,
+  "silent_lost": 0,
+  "silent_lost_seqs": [],
+  "absorbed_by_meld": null,
+  "absorbed_with_owner": 0,
+  "conservation_rate": 1.0,
+  "attribution_rate": 1.0,
+  "channel": "history_rows 视图（claimed/meld 已被视图排除，R2 副露账不可审，须走内部账本口径）",
+  "_path": "outputs/handoff_1500/MAIN/lh_pass_02_base.json"
+ },
+ "outputs/handoff_1500/MAIN/lh_pass_03_hint.json": {
+  "denominator": 79,
+  "attributed": 78,
+  "explicit_unknown": 0,
+  "silent_lost": 1,
+  "silent_lost_seqs": [
+   69
+  ],
+  "absorbed_by_meld": null,
+  "absorbed_with_owner": 0,
+  "conservation_rate": 0.9873,
+  "attribution_rate": 0.9873,
+  "channel": "history_rows 视图（claimed/meld 已被视图排除，R2 副露账不可审，须走内部账本口径）",
+  "_path": "outputs/handoff_1500/MAIN/lh_pass_03_hint.json"
+ },
+ "data/diagnostics/diag_20261221_102909.jsonl": {
+  "denominator": 16,
+  "attributed": 0,
+  "explicit_unknown": 16,
+  "silent_lost": 0,
+  "silent_lost_seqs": [],
+  "absorbed_by_meld": 0,
+  "absorbed_with_owner": 0,
+  "conservation_rate": 1.0,
+  "attribution_rate": 0.0,
+  "channel": "diagnostics targets（owner 字段容错口径）",
+  "_path": "data/diagnostics/diag_20261221_102909.jsonl"
+ }
+}

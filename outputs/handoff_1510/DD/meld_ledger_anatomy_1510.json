@@ -1,0 +1,207 @@
+{
+ "note": "B 臂口径（回填关）；三相位重叠已按 (player,action,tile,t±1.5s) 去重；an_gang/bu_gang 不可能出现在 mem.melds（_meld_from_labels 只从可见明牌凑）",
+ "caches": {
+  "cache_dyn_40_100_s3.pkl": {
+   "per_phase_frames": {
+    "40.0": 201,
+    "50.0": 167,
+    "60.0": 134
+   },
+   "n_hand_discards_total": 15,
+   "n_river_rows_final_per_phase": {
+    "40.0": 26,
+    "50.0": 25,
+    "60.0": 22
+   },
+   "meld_events_dedup": 1,
+   "meld_action_dist": {
+    "peng": 1
+   },
+   "meld_player_dist": {
+    "上家": 1
+   },
+   "meld_source_dist": {
+    "meld_zone": 1
+   },
+   "meld_from_track_hit": 1,
+   "meld_from_player_hit": 1,
+   "meld_player_known": 1,
+   "meld_uncertain": 0,
+   "traceback_rate_of_known_player": 1.0,
+   "claimed_tracks_dedup": 3,
+   "claimed_with_evidence": 3,
+   "claimed_zone_unknown": 0,
+   "meld_tile_tracks_dedup": 6,
+   "meld_tiles_still_in_river_rows": 0,
+   "meld_detail": [
+    {
+     "id": 1,
+     "t": 79.0,
+     "player": "上家",
+     "action": "peng",
+     "tile": "白板",
+     "tiles": [
+      "白板",
+      "白板",
+      "白板"
+     ],
+     "from_player": "下家",
+     "from_tile": "白板",
+     "source": "meld_zone",
+     "uncertain": false,
+     "from_track_id": 84
+    }
+   ],
+   "claimed_detail": [
+    {
+     "track_id": 84,
+     "seq": 84,
+     "tile": "",
+     "zone_before": "下家",
+     "zone_source": "turn",
+     "claimed_by": "上家",
+     "ev_hand": false,
+     "owner_locked": true,
+     "user_fixed": false
+    },
+    {
+     "track_id": 73,
+     "seq": 73,
+     "tile": "",
+     "zone_before": "下家",
+     "zone_source": "turn",
+     "claimed_by": "上家",
+     "ev_hand": false,
+     "owner_locked": true,
+     "user_fixed": false
+    },
+    {
+     "track_id": 55,
+     "seq": 55,
+     "tile": "",
+     "zone_before": "上家",
+     "zone_source": "turn",
+     "claimed_by": "上家",
+     "ev_hand": false,
+     "owner_locked": true,
+     "user_fixed": false
+    }
+   ]
+  },
+  "cache_dyn_40_100.pkl": {
+   "per_phase_frames": {
+    "40.0": 67,
+    "50.0": 55,
+    "60.0": 44
+   },
+   "n_hand_discards_total": 6,
+   "n_river_rows_final_per_phase": {
+    "40.0": 17,
+    "50.0": 17,
+    "60.0": 18
+   },
+   "meld_events_dedup": 3,
+   "meld_action_dist": {
+    "peng": 2,
+    "ming_gang": 1
+   },
+   "meld_player_dist": {
+    "上家": 1,
+    "下家": 2
+   },
+   "meld_source_dist": {
+    "meld_zone": 3
+   },
+   "meld_from_track_hit": 1,
+   "meld_from_player_hit": 1,
+   "meld_player_known": 3,
+   "meld_uncertain": 0,
+   "traceback_rate_of_known_player": 0.3333,
+   "claimed_tracks_dedup": 2,
+   "claimed_with_evidence": 0,
+   "claimed_zone_unknown": 0,
+   "meld_tile_tracks_dedup": 25,
+   "meld_tiles_still_in_river_rows": 0,
+   "meld_detail": [
+    {
+     "id": 1,
+     "t": 79.6,
+     "player": "上家",
+     "action": "peng",
+     "tile": "白板",
+     "tiles": [
+      "白板",
+      "白板",
+      "白板"
+     ],
+     "from_player": "对家",
+     "from_tile": "白板",
+     "source": "meld_zone",
+     "uncertain": false,
+     "from_track_id": 40
+    },
+    {
+     "id": 2,
+     "t": 93.1,
+     "player": "下家",
+     "action": "ming_gang",
+     "tile": "南风",
+     "tiles": [
+      "南风",
+      "南风",
+      "南风",
+      "南风"
+     ],
+     "from_player": "",
+     "from_tile": "",
+     "source": "meld_zone",
+     "uncertain": false,
+     "from_track_id": null
+    },
+    {
+     "id": 3,
+     "t": 98.5,
+     "player": "下家",
+     "action": "peng",
+     "tile": "南风",
+     "tiles": [
+      "南风",
+      "南风",
+      "南风"
+     ],
+     "from_player": "",
+     "from_tile": "",
+     "source": "meld_zone",
+     "uncertain": false,
+     "from_track_id": null
+    }
+   ],
+   "claimed_detail": [
+    {
+     "track_id": 40,
+     "seq": 40,
+     "tile": "白板",
+     "zone_before": "对家",
+     "zone_source": "collision",
+     "claimed_by": "上家",
+     "ev_hand": false,
+     "owner_locked": false,
+     "user_fixed": false
+    },
+    {
+     "track_id": 35,
+     "seq": 35,
+     "tile": "白板",
+     "zone_before": "对家",
+     "zone_source": "collision",
+     "claimed_by": "上家",
+     "ev_hand": false,
+     "owner_locked": false,
+     "user_fixed": false
+    }
+   ]
+  }
+ },
+ "consumer_view_counter_meld_counts_tiles": true,
+ "consumer_history_sync_meld_tile_n": true
+}

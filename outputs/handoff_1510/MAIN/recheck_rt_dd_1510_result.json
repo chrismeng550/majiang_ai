@@ -1,0 +1,135 @@
+{
+ "rt_rows": [
+  [
+   "dense_40_100_s3",
+   {
+    "dP": 0.0,
+    "dR": 0.0,
+    "order": 0,
+    "swallow": [
+     18,
+     11
+    ],
+    "pass_": true
+   },
+   true
+  ],
+  [
+   "dense_100_145",
+   {
+    "dP": 5.96,
+    "dR": -6.67,
+    "order": 80,
+    "swallow": [
+     308,
+     219
+    ],
+    "pass_": false
+   },
+   true
+  ],
+  [
+   "sparse_40_100",
+   {
+    "dP": 0.17,
+    "dR": 0.32,
+    "order": 1,
+    "swallow": [
+     10,
+     10
+    ],
+    "pass_": false
+   },
+   true
+  ]
+ ],
+ "dd_rows": [
+  [
+   "cache_dyn_40_100_s3.pkl",
+   {
+    "melds": 1,
+    "action": {
+     "peng": 1
+    },
+    "claims": 3,
+    "from_track_hit": 1,
+    "traceback": 1.0,
+    "river_meld_tiles": 0
+   },
+   true
+  ],
+  [
+   "cache_dyn_40_100.pkl",
+   {
+    "melds": 3,
+    "action": {
+     "peng": 2,
+     "ming_gang": 1
+    },
+    "claims": 2,
+    "from_track_hit": 1,
+    "traceback": 0.3333,
+    "river_meld_tiles": 0
+   },
+   true
+  ]
+ ],
+ "swallow_recount": {
+  "total_extra": 336,
+  "total_wrong": 240,
+  "wrong_pct": 71.4,
+  "detail_sample_keys": [
+   "t",
+   "det_tile",
+   "locked_label",
+   "wrong_label_swallow"
+  ],
+  "top_pairs_dense100": []
+ },
+ "from_player_probe": {
+  "gemma": [
+   [
+    {
+     "action": "peng",
+     "tile": "白板",
+     "player": "上家",
+     "from_player": "上家",
+     "source": "meld_zone",
+     "from_track_id": 84
+    }
+   ],
+   [
+    {
+     "action": "peng",
+     "tile": "白板",
+     "player": "上家",
+     "from_player": "上家",
+     "source": "meld_zone",
+     "from_track_id": 84
+    }
+   ]
+  ],
+  "dd": [
+   [
+    {
+     "action": "peng",
+     "tile": "白板",
+     "player": "上家",
+     "from_player": "下家",
+     "source": "meld_zone",
+     "from_track_id": 84
+    }
+   ],
+   [
+    {
+     "action": "peng",
+     "tile": "白板",
+     "player": "上家",
+     "from_player": "下家",
+     "source": "meld_zone",
+     "from_track_id": 84
+    }
+   ]
+  ]
+ }
+}

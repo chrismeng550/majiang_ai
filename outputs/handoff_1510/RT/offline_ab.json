@@ -1,0 +1,1611 @@
+{
+ "caches": {
+  "dense_40_100_s3": {
+   "base": {
+    "P": 0.7133,
+    "R": 0.6239,
+    "Top1": 0.8031,
+    "churn": [
+     70,
+     17,
+     47
+    ],
+    "hit_rate": 0.3673740053050398
+   },
+   "cand": {
+    "P": 0.7133,
+    "R": 0.6239,
+    "Top1": 0.8031,
+    "churn": [
+     70,
+     17,
+     47
+    ],
+    "hit_rate": 0.3793103448275862
+   },
+   "paired_dedup_m45": {
+    "dP_pp": 0.0,
+    "dR_pp": 0.0,
+    "dTop1_pp": 0.0,
+    "dPosR_pp": 0.0,
+    "dcorrect": 0,
+    "dpred": 0,
+    "dgt": 0
+   },
+   "paired_raw_m45": {
+    "dP_pp": 0.0,
+    "dR_pp": 0.0,
+    "dTop1_pp": 0.0,
+    "dPosR_pp": 0.0,
+    "dcorrect": 0,
+    "dpred": 0,
+    "dgt": 0
+   },
+   "gate": {
+    "dedup_dP_pp": 0.0,
+    "dedup_dR_pp": 0.0,
+    "dedup_dTop1_pp": 0.0,
+    "raw_dP_pp": 0.0,
+    "raw_dR_pp": 0.0,
+    "d_removed": 0,
+    "d_renamed": 0,
+    "d_order_inv": 0,
+    "hit_rate_base": 0.3674,
+    "hit_rate_cand": 0.3793,
+    "d_hit_rate_pp": 1.19,
+    "rows_n": 1508,
+    "pass": true
+   }
+  },
+  "dense_100_145": {
+   "base": {
+    "P": 0.8571,
+    "R": 0.8,
+    "Top1": 0.8571,
+    "churn": [
+     126,
+     36,
+     130
+    ],
+    "hit_rate": 0.6526694661067787
+   },
+   "cand": {
+    "P": 0.9167,
+    "R": 0.7333,
+    "Top1": 0.9167,
+    "churn": [
+     117,
+     31,
+     210
+    ],
+    "hit_rate": 0.6784643071385723
+   },
+   "paired_dedup_m45": {
+    "dP_pp": 5.96,
+    "dR_pp": -6.67,
+    "dTop1_pp": 5.96,
+    "dPosR_pp": -13.33,
+    "dcorrect": -1,
+    "dpred": -2,
+    "dgt": 0
+   },
+   "paired_raw_m45": {
+    "dP_pp": 5.96,
+    "dR_pp": -6.67,
+    "dTop1_pp": 5.96,
+    "dPosR_pp": -13.33,
+    "dcorrect": -1,
+    "dpred": -2,
+    "dgt": 0
+   },
+   "gate": {
+    "dedup_dP_pp": 5.96,
+    "dedup_dR_pp": -6.67,
+    "dedup_dTop1_pp": 5.96,
+    "raw_dP_pp": 5.96,
+    "raw_dR_pp": -6.67,
+    "d_removed": -9,
+    "d_renamed": -5,
+    "d_order_inv": 80,
+    "hit_rate_base": 0.6527,
+    "hit_rate_cand": 0.6785,
+    "d_hit_rate_pp": 2.58,
+    "rows_n": 5001,
+    "pass": false
+   }
+  },
+  "sparse_40_100": {
+   "base": {
+    "P": 0.5602,
+    "R": 0.4557,
+    "Top1": 0.6422,
+    "churn": [
+     31,
+     7,
+     15
+    ],
+    "hit_rate": 0.24254473161033796
+   },
+   "cand": {
+    "P": 0.5618,
+    "R": 0.4587,
+    "Top1": 0.6438,
+    "churn": [
+     29,
+     7,
+     16
+    ],
+    "hit_rate": 0.2624254473161034
+   },
+   "paired_dedup_m45": {
+    "dP_pp": 0.17,
+    "dR_pp": 0.32,
+    "dTop1_pp": 0.15,
+    "dPosR_pp": 0.32,
+    "dcorrect": 1,
+    "dpred": 1,
+    "dgt": 0
+   },
+   "paired_raw_m45": {
+    "dP_pp": 0.16,
+    "dR_pp": 0.3,
+    "dTop1_pp": 0.16,
+    "dPosR_pp": 0.3,
+    "dcorrect": 1,
+    "dpred": 1,
+    "dgt": 0
+   },
+   "gate": {
+    "dedup_dP_pp": 0.17,
+    "dedup_dR_pp": 0.32,
+    "dedup_dTop1_pp": 0.15,
+    "raw_dP_pp": 0.16,
+    "raw_dR_pp": 0.3,
+    "d_removed": -2,
+    "d_renamed": 0,
+    "d_order_inv": 1,
+    "hit_rate_base": 0.2425,
+    "hit_rate_cand": 0.2624,
+    "d_hit_rate_pp": 1.99,
+    "rows_n": 503,
+    "pass": false
+   }
+  }
+ },
+ "gate": {
+  "dense_40_100_s3": {
+   "dedup_dP_pp": 0.0,
+   "dedup_dR_pp": 0.0,
+   "dedup_dTop1_pp": 0.0,
+   "raw_dP_pp": 0.0,
+   "raw_dR_pp": 0.0,
+   "d_removed": 0,
+   "d_renamed": 0,
+   "d_order_inv": 0,
+   "hit_rate_base": 0.3674,
+   "hit_rate_cand": 0.3793,
+   "d_hit_rate_pp": 1.19,
+   "rows_n": 1508,
+   "pass": true
+  },
+  "dense_100_145": {
+   "dedup_dP_pp": 5.96,
+   "dedup_dR_pp": -6.67,
+   "dedup_dTop1_pp": 5.96,
+   "raw_dP_pp": 5.96,
+   "raw_dR_pp": -6.67,
+   "d_removed": -9,
+   "d_renamed": -5,
+   "d_order_inv": 80,
+   "hit_rate_base": 0.6527,
+   "hit_rate_cand": 0.6785,
+   "d_hit_rate_pp": 2.58,
+   "rows_n": 5001,
+   "pass": false
+  },
+  "sparse_40_100": {
+   "dedup_dP_pp": 0.17,
+   "dedup_dR_pp": 0.32,
+   "dedup_dTop1_pp": 0.15,
+   "raw_dP_pp": 0.16,
+   "raw_dR_pp": 0.3,
+   "d_removed": -2,
+   "d_renamed": 0,
+   "d_order_inv": 1,
+   "hit_rate_base": 0.2425,
+   "hit_rate_cand": 0.2624,
+   "d_hit_rate_pp": 1.99,
+   "rows_n": 503,
+   "pass": false
+  },
+  "overall_pass": false
+ },
+ "swallow": {
+  "dense_40_100_s3": {
+   "n_extra_swallow": 18,
+   "n_wrong_label_swallow": 11,
+   "detail": [
+    {
+     "t": 70.3,
+     "det_tile": "北风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 70.3,
+     "det_tile": "3筒",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 72.1,
+     "det_tile": "8万",
+     "locked_label": "9万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 83.5,
+     "det_tile": "6万",
+     "locked_label": "1筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 83.5,
+     "det_tile": "1条",
+     "locked_label": "1筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 83.8,
+     "det_tile": "3条",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 85.6,
+     "det_tile": "发财",
+     "locked_label": "发财",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 85.9,
+     "det_tile": "9筒",
+     "locked_label": "9筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 88.6,
+     "det_tile": "9万",
+     "locked_label": "1筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 92.5,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 92.5,
+     "det_tile": "北风",
+     "locked_label": "1条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 92.5,
+     "det_tile": "5万",
+     "locked_label": "1筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 93.4,
+     "det_tile": "发财",
+     "locked_label": "8条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 93.7,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 98.8,
+     "det_tile": "2条",
+     "locked_label": "2条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 99.4,
+     "det_tile": "7万",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 99.7,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 99.7,
+     "det_tile": "8条",
+     "locked_label": "8条",
+     "wrong_label_swallow": false
+    }
+   ]
+  },
+  "dense_100_145": {
+   "n_extra_swallow": 308,
+   "n_wrong_label_swallow": 219,
+   "detail": [
+    {
+     "t": 103.9,
+     "det_tile": "2条",
+     "locked_label": "4万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 104.8,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 104.8,
+     "det_tile": "4条",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 104.8,
+     "det_tile": "9筒",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 107.2,
+     "det_tile": "2条",
+     "locked_label": "4万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 107.5,
+     "det_tile": "3万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 107.5,
+     "det_tile": "6万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 108.1,
+     "det_tile": "南风",
+     "locked_label": "南风",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 108.4,
+     "det_tile": "红中",
+     "locked_label": "9筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 109.0,
+     "det_tile": "3筒",
+     "locked_label": "3筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 110.5,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 110.5,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 110.8,
+     "det_tile": "6万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 111.1,
+     "det_tile": "8条",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 111.4,
+     "det_tile": "东风",
+     "locked_label": "9筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 111.7,
+     "det_tile": "2万",
+     "locked_label": "2万",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 112.6,
+     "det_tile": "1筒",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 112.9,
+     "det_tile": "2条",
+     "locked_label": "2条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 113.2,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 113.8,
+     "det_tile": "红中",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 114.1,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 114.1,
+     "det_tile": "1条",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 114.4,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 115.0,
+     "det_tile": "9条",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 115.0,
+     "det_tile": "4万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 116.2,
+     "det_tile": "7条",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 116.5,
+     "det_tile": "北风",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 116.8,
+     "det_tile": "北风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 117.1,
+     "det_tile": "南风",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 117.1,
+     "det_tile": "北风",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 117.4,
+     "det_tile": "北风",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 117.4,
+     "det_tile": "白板",
+     "locked_label": "2条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 117.7,
+     "det_tile": "南风",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 117.7,
+     "det_tile": "东风",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 118.0,
+     "det_tile": "北风",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 118.0,
+     "det_tile": "7条",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 118.3,
+     "det_tile": "北风",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 118.9,
+     "det_tile": "发财",
+     "locked_label": "发财",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 118.9,
+     "det_tile": "1条",
+     "locked_label": "1条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 120.4,
+     "det_tile": "7筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 120.4,
+     "det_tile": "6筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 120.7,
+     "det_tile": "5万",
+     "locked_label": "9万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 121.0,
+     "det_tile": "8条",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 121.3,
+     "det_tile": "南风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 121.3,
+     "det_tile": "6筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 121.6,
+     "det_tile": "2条",
+     "locked_label": "2条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 121.6,
+     "det_tile": "8条",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 121.6,
+     "det_tile": "3条",
+     "locked_label": "2条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 121.9,
+     "det_tile": "6筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 121.9,
+     "det_tile": "7条",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 122.2,
+     "det_tile": "8条",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 122.5,
+     "det_tile": "1筒",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 123.1,
+     "det_tile": "南风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 123.7,
+     "det_tile": "北风",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 123.7,
+     "det_tile": "7条",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 123.7,
+     "det_tile": "8万",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 123.7,
+     "det_tile": "9筒",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 123.7,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 124.0,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 124.3,
+     "det_tile": "南风",
+     "locked_label": "南风",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 124.3,
+     "det_tile": "北风",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 124.6,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 124.6,
+     "det_tile": "北风",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 124.6,
+     "det_tile": "南风",
+     "locked_label": "南风",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 124.6,
+     "det_tile": "8条",
+     "locked_label": "8条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 124.6,
+     "det_tile": "发财",
+     "locked_label": "发财",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 124.6,
+     "det_tile": "1条",
+     "locked_label": "1条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 124.9,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 124.9,
+     "det_tile": "东风",
+     "locked_label": "东风",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 125.2,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 125.5,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 125.5,
+     "det_tile": "4筒",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 125.5,
+     "det_tile": "东风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 125.8,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 125.8,
+     "det_tile": "东风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 126.1,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 126.1,
+     "det_tile": "9筒",
+     "locked_label": "9筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 126.1,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 126.4,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 126.4,
+     "det_tile": "4筒",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 126.4,
+     "det_tile": "7条",
+     "locked_label": "东风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 126.4,
+     "det_tile": "东风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 126.7,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 126.7,
+     "det_tile": "北风",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 126.7,
+     "det_tile": "2条",
+     "locked_label": "2条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 127.0,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 127.0,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.0,
+     "det_tile": "1条",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.3,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 127.3,
+     "det_tile": "1条",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.3,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.6,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 127.6,
+     "det_tile": "7万",
+     "locked_label": "9万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.6,
+     "det_tile": "6万",
+     "locked_label": "9万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.9,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 127.9,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 127.9,
+     "det_tile": "南风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.9,
+     "det_tile": "3条",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.9,
+     "det_tile": "白板",
+     "locked_label": "白板",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 127.9,
+     "det_tile": "东风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.9,
+     "det_tile": "1筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 127.9,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.2,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.2,
+     "det_tile": "东风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.2,
+     "det_tile": "1条",
+     "locked_label": "1条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.2,
+     "det_tile": "4条",
+     "locked_label": "3条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.2,
+     "det_tile": "7万",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.2,
+     "det_tile": "红中",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.5,
+     "det_tile": "南风",
+     "locked_label": "南风",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.5,
+     "det_tile": "北风",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "南风",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "北风",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "7筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.5,
+     "det_tile": "2万",
+     "locked_label": "2万",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.5,
+     "det_tile": "6万",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "1筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "2万",
+     "locked_label": "2万",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.5,
+     "det_tile": "1万",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "1条",
+     "locked_label": "1条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.5,
+     "det_tile": "9条",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "6万",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.5,
+     "det_tile": "6万",
+     "locked_label": "6万",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.5,
+     "det_tile": "5条",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.8,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.8,
+     "det_tile": "7筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.8,
+     "det_tile": "东风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.8,
+     "det_tile": "1筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 128.8,
+     "det_tile": "2条",
+     "locked_label": "2条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 128.8,
+     "det_tile": "红中",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 129.1,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 129.1,
+     "det_tile": "南风",
+     "locked_label": "东风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 129.1,
+     "det_tile": "7筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 129.1,
+     "det_tile": "1筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 129.4,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 129.4,
+     "det_tile": "1条",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 129.7,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 129.7,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.0,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 130.0,
+     "det_tile": "南风",
+     "locked_label": "东风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.0,
+     "det_tile": "8条",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.0,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.6,
+     "det_tile": "南风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.6,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 130.6,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.9,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 130.9,
+     "det_tile": "东风",
+     "locked_label": "东风",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 130.9,
+     "det_tile": "8条",
+     "locked_label": "8条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 130.9,
+     "det_tile": "9万",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.9,
+     "det_tile": "东风",
+     "locked_label": "东风",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 130.9,
+     "det_tile": "5万",
+     "locked_label": "9万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.9,
+     "det_tile": "9筒",
+     "locked_label": "9筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 130.9,
+     "det_tile": "7筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 130.9,
+     "det_tile": "1筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 130.9,
+     "det_tile": "4条",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 131.2,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 131.2,
+     "det_tile": "7筒",
+     "locked_label": "2条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 131.2,
+     "det_tile": "1筒",
+     "locked_label": "2条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 131.2,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 131.5,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 131.8,
+     "det_tile": "红中",
+     "locked_label": "红中",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 131.8,
+     "det_tile": "1筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 131.8,
+     "det_tile": "1万",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 132.1,
+     "det_tile": "4筒",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 132.1,
+     "det_tile": "南风",
+     "locked_label": "南风",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 132.1,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 132.4,
+     "det_tile": "1筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 132.4,
+     "det_tile": "7筒",
+     "locked_label": "7筒",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 133.3,
+     "det_tile": "8万",
+     "locked_label": "7筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 133.3,
+     "det_tile": "1筒",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 133.6,
+     "det_tile": "6万",
+     "locked_label": "6万",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 133.6,
+     "det_tile": "4条",
+     "locked_label": "3条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 133.9,
+     "det_tile": "南风",
+     "locked_label": "东风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 134.5,
+     "det_tile": "1万",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 134.8,
+     "det_tile": "3筒",
+     "locked_label": "1万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 135.1,
+     "det_tile": "发财",
+     "locked_label": "发财",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 135.1,
+     "det_tile": "8万",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 135.4,
+     "det_tile": "1条",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 135.4,
+     "det_tile": "4条",
+     "locked_label": "3条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 135.4,
+     "det_tile": "1筒",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 135.7,
+     "det_tile": "3筒",
+     "locked_label": "2条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 135.7,
+     "det_tile": "3条",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 135.7,
+     "det_tile": "红中",
+     "locked_label": "2万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 135.7,
+     "det_tile": "1万",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 136.0,
+     "det_tile": "4条",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 136.0,
+     "det_tile": "8条",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 136.3,
+     "det_tile": "7条",
+     "locked_label": "东风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 136.9,
+     "det_tile": "7万",
+     "locked_label": "3筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 136.9,
+     "det_tile": "1万",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "8筒",
+     "locked_label": "白板",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "南风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "2条",
+     "locked_label": "2条",
+     "wrong_label_swallow": false
+    },
+    {
+     "t": 137.2,
+     "det_tile": "7条",
+     "locked_label": "东风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "8万",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "5万",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "1万",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "6万",
+     "locked_label": "4万",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "4条",
+     "locked_label": "3条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "9条",
+     "locked_label": "南风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 137.2,
+     "det_tile": "9筒",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    }
+   ]
+  },
+  "sparse_40_100": {
+   "n_extra_swallow": 10,
+   "n_wrong_label_swallow": 10,
+   "detail": [
+    {
+     "t": 85.9,
+     "det_tile": "6万",
+     "locked_label": "1筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 90.4,
+     "det_tile": "3筒",
+     "locked_label": "1筒",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 90.4,
+     "det_tile": "5筒",
+     "locked_label": "1条",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 91.3,
+     "det_tile": "南风",
+     "locked_label": "西风",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 94.9,
+     "det_tile": "3筒",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 94.9,
+     "det_tile": "8万",
+     "locked_label": "发财",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 95.8,
+     "det_tile": "8条",
+     "locked_label": "红中",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 95.8,
+     "det_tile": "1条",
+     "locked_label": "红中",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 95.8,
+     "det_tile": "3筒",
+     "locked_label": "红中",
+     "wrong_label_swallow": true
+    },
+    {
+     "t": 99.4,
+     "det_tile": "东风",
+     "locked_label": "北风",
+     "wrong_label_swallow": true
+    }
+   ]
+  }
+ }
+}

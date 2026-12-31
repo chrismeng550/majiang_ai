@@ -1,0 +1,88 @@
+{
+ "cache_dyn_40_100_s3.pkl": {
+  "off": {
+   "denominator": 45,
+   "attributed": 41,
+   "explicit_unknown": 4,
+   "silent_lost": 0,
+   "tentative_dropped_summary": 2,
+   "tentative_dropped_1510_slots": 2,
+   "claimed_discard_slots": [
+    84
+   ],
+   "tombstones": []
+  },
+  "on": {
+   "denominator": 45,
+   "attributed": 41,
+   "explicit_unknown": 4,
+   "silent_lost": 0,
+   "tentative_dropped_summary": 2,
+   "tentative_dropped_1510_slots": 2,
+   "claimed_discard_slots": [
+    84
+   ],
+   "tombstones": [
+    {
+     "seq": 84,
+     "tile": "?",
+     "claimed_by": "上家",
+     "claim_tombstone": "被上家拿走"
+    }
+   ]
+  }
+ },
+ "cache_dyn_40_100.pkl": {
+  "off": {
+   "denominator": 34,
+   "attributed": 33,
+   "explicit_unknown": 1,
+   "silent_lost": 0,
+   "tentative_dropped_summary": 3,
+   "tentative_dropped_1510_slots": 3,
+   "claimed_discard_slots": [
+    40
+   ],
+   "tombstones": []
+  },
+  "on": {
+   "denominator": 34,
+   "attributed": 33,
+   "explicit_unknown": 1,
+   "silent_lost": 0,
+   "tentative_dropped_summary": 3,
+   "tentative_dropped_1510_slots": 3,
+   "claimed_discard_slots": [
+    40
+   ],
+   "tombstones": [
+    {
+     "seq": 40,
+     "tile": "白板",
+     "claimed_by": "上家",
+     "claim_tombstone": "被上家拿走"
+    }
+   ]
+  }
+ },
+ "shadow_off_equals_1510": {
+  "pass_00": {
+   "denominator": 43,
+   "attributed": 43,
+   "explicit_unknown": 0,
+   "silent_lost": 0
+  },
+  "pass_01": {
+   "denominator": 44,
+   "attributed": 44,
+   "explicit_unknown": 0,
+   "silent_lost": 0
+  }
+ },
+ "diag_20261221_off": {
+  "slots": 16,
+  "attributed": 0,
+  "explicit_unknown": 16,
+  "silent_lost": 0
+ }
+}
