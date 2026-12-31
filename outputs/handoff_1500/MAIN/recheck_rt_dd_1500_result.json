@@ -1,0 +1,372 @@
+{
+ "RT_stats": {
+  "stats_counters": {
+   "frames": 70,
+   "rows_all": 865,
+   "rows_hit": 556,
+   "tolerance_miss": 57,
+   "truly_new": 241
+  },
+  "no_known_in_stats": 11,
+  "sum_check_stats": true,
+  "per_frame_frames": 64,
+  "per_frame_sums": {
+   "rows_all": 824,
+   "rows_hit": 543,
+   "tolerance_miss": 53,
+   "truly_new": 228,
+   "no_known": 0
+  },
+  "ring_buffer_gap_ok": true
+ },
+ "RT_claims": {
+  "hit_rate": 0.6428,
+  "rows_per_frame": 12.36,
+  "miss_total": 309,
+  "tol_share": 0.184,
+  "new_share": 0.78
+ },
+ "RT_truly_new_split": {
+  "n_tn_detail": 228,
+  "isolated": 128,
+  "isolated_share": 0.561,
+  "adjacent": 100,
+  "adjacent_share": 0.439,
+  "adj_center_p50": 0.687,
+  "adj_iou_p50": 0.084
+ },
+ "RT_tol_profile": {
+  "n": 53,
+  "iou_p50": 0.213,
+  "iou_max": 0.3,
+  "per_frame_mean_rows": 0.828
+ },
+ "RT_ms_arith": {
+  "tol_per_frame": 0.828,
+  "adj_per_frame": 1.562,
+  "tol_ms": 8.9,
+  "supply_ms_theory": 25.6
+ },
+ "RT_prod_thresholds": {
+  "prod_iou_0.30_in_vision_features": true,
+  "prod_center_0.25": true,
+  "prod_ratio_0.55_1.8": true,
+  "docstring_lock_incident_note": true
+ },
+ "RT_probe_purity": {
+  "passthrough_return": true,
+  "disabled_returns_before_wrap": true,
+  "no_mutation_of_rows": true
+ },
+ "RT_guard_whitelist": {
+  "probe_in_default_off_hooks": true,
+  "flag_default_0": true
+ },
+ "RT_git_uncommitted_scope": [],
+ "RT_git_status_mahjong_tests": [],
+ "DD_verdict_arith": {
+  "dense": {
+   "consistency": {
+    "A": 0.5714,
+    "B": 0.6,
+    "C": 0.6889,
+    "D": 0.5889
+   },
+   "D_minus_B_ok": true,
+   "D_minus_C_ok": true,
+   "B_minus_A_ok": true,
+   "C_minus_B_pp": 8.89,
+   "A_repro_1390": true,
+   "B_repro_1390": true,
+   "C_repro_1400": true
+  },
+  "sparse": {
+   "consistency": {
+    "A": 0.5,
+    "B": 0.6957,
+    "C": 0.7561,
+    "D": 0.6957
+   },
+   "D_minus_B_ok": true,
+   "D_minus_C_ok": true,
+   "B_minus_A_ok": true,
+   "C_minus_B_pp": 6.04,
+   "A_repro_1390": true,
+   "B_repro_1390": true,
+   "C_repro_1400": true
+  }
+ },
+ "DD_pair_recon": {
+  "dense_A": {
+   "compared": 70,
+   "solution": [
+    [
+     30,
+     20,
+     20
+    ],
+    [
+     19,
+     8,
+     13
+    ]
+   ],
+   "consistency_from_pairs": 0.5714,
+   "matches_consistency": true
+  },
+  "dense_B": {
+   "compared": 90,
+   "solution": [
+    [
+     35,
+     28,
+     27
+    ],
+    [
+     29,
+     12,
+     13
+    ]
+   ],
+   "consistency_from_pairs": 0.6,
+   "matches_consistency": true
+  },
+  "dense_C": {
+   "compared": 90,
+   "solution": [
+    [
+     35,
+     28,
+     27
+    ],
+    [
+     29,
+     16,
+     17
+    ]
+   ],
+   "consistency_from_pairs": 0.6889,
+   "matches_consistency": true
+  },
+  "dense_D": {
+   "compared": 90,
+   "solution": [
+    [
+     35,
+     28,
+     27
+    ],
+    [
+     31,
+     12,
+     10
+    ]
+   ],
+   "consistency_from_pairs": 0.5889,
+   "matches_consistency": true
+  },
+  "sparse_A": {
+   "compared": 48,
+   "solution": [
+    [
+     20,
+     7,
+     21
+    ],
+    [
+     20,
+     1,
+     3
+    ]
+   ],
+   "consistency_from_pairs": 0.5,
+   "matches_consistency": true
+  },
+  "sparse_B": {
+   "compared": 46,
+   "solution": [
+    [
+     20,
+     13,
+     13
+    ],
+    [
+     20,
+     6,
+     6
+    ]
+   ],
+   "consistency_from_pairs": 0.6957,
+   "matches_consistency": true
+  },
+  "sparse_C": {
+   "compared": 41,
+   "solution": [
+    [
+     17,
+     12,
+     12
+    ],
+    [
+     17,
+     7,
+     7
+    ]
+   ],
+   "consistency_from_pairs": 0.7561,
+   "matches_consistency": true
+  },
+  "sparse_D": {
+   "compared": 46,
+   "solution": [
+    [
+     20,
+     13,
+     13
+    ],
+    [
+     20,
+     6,
+     6
+    ]
+   ],
+   "consistency_from_pairs": 0.6957,
+   "matches_consistency": true
+  }
+ },
+ "DD_dense_D_pair_total": {
+  "n": 90,
+  "matches": 53,
+  "consistency": 0.5889,
+  "compared_field": 90,
+  "denoms_match_r24_35_28_27": true
+ },
+ "DD_anchor_arith": {
+  "dense_D_anchors": {
+   "discard_total": 15,
+   "upgrade_events": 1,
+   "extra_used": 1,
+   "hand_anchor_slot_rate": 0.0569,
+   "n_slots_total": 123
+  },
+  "slot_rate_ok": false,
+  "B_slot_rate_claim_4.88pct": 0.122,
+  "sparse_B_anchors_check": {
+   "discard_total": 6,
+   "upgrade_events": 0,
+   "extra_used": 0,
+   "hand_anchor_slot_rate": 0.0833,
+   "n_slots_total": 72
+  },
+  "gap_to_22_anchors": 6
+ },
+ "DD_pair_shift_claim": {
+  "B_50_60": 0.4815,
+  "D_50_60": 0.3704
+ },
+ "DD_pending_sums": {
+  "cache_dyn_40_100_s3.pkl": {
+   "pending_events_sum": 79,
+   "eligible_sum": 6,
+   "upgrades_sum": 3,
+   "wrong_sum": 0,
+   "upgrades_sum_eq_total": true,
+   "wrong_sum_eq_total": true,
+   "total_wrong_rate": 0.0,
+   "confirm_delays": [
+    2.1,
+    2.1,
+    2.1
+   ],
+   "per_phase": {
+    "40.0": {
+     "phase": 40.0,
+     "n_pending_events": 35,
+     "n_eligible_pending": 2,
+     "n_upgrades": 1,
+     "upgrade_rate_of_eligible": 0.5,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0
+    },
+    "50.0": {
+     "phase": 50.0,
+     "n_pending_events": 30,
+     "n_eligible_pending": 2,
+     "n_upgrades": 1,
+     "upgrade_rate_of_eligible": 0.5,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0
+    },
+    "60.0": {
+     "phase": 60.0,
+     "n_pending_events": 14,
+     "n_eligible_pending": 2,
+     "n_upgrades": 1,
+     "upgrade_rate_of_eligible": 0.5,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0
+    }
+   }
+  },
+  "cache_dyn_40_100.pkl": {
+   "pending_events_sum": 36,
+   "eligible_sum": 3,
+   "upgrades_sum": 0,
+   "wrong_sum": 0,
+   "upgrades_sum_eq_total": true,
+   "wrong_sum_eq_total": true,
+   "total_wrong_rate": 0.0,
+   "confirm_delays": [],
+   "per_phase": {
+    "40.0": {
+     "phase": 40.0,
+     "n_pending_events": 16,
+     "n_eligible_pending": 1,
+     "n_upgrades": 0,
+     "upgrade_rate_of_eligible": 0.0,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0
+    },
+    "50.0": {
+     "phase": 50.0,
+     "n_pending_events": 12,
+     "n_eligible_pending": 1,
+     "n_upgrades": 0,
+     "upgrade_rate_of_eligible": 0.0,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0
+    },
+    "60.0": {
+     "phase": 60.0,
+     "n_pending_events": 8,
+     "n_eligible_pending": 1,
+     "n_upgrades": 0,
+     "upgrade_rate_of_eligible": 0.0,
+     "n_wrong_upgrade": 0,
+     "wrong_upgrade_rate": 0.0
+    }
+   }
+  }
+ },
+ "DD_claims_check": {
+  "dense_pending_79": 79,
+  "dense_eligible_6": 6,
+  "sparse_pending_36": 36,
+  "sparse_eligible_3": 3,
+  "dense_upgrades_3": 3,
+  "sparse_upgrades_0": 0,
+  "wrong_rate_0": true,
+  "dense_delay_2.1s": [
+   2.1,
+   2.1,
+   2.1
+  ],
+  "hand_window_5s_and_min_frames_2": [
+   5.0,
+   2
+  ]
+ },
+ "DD_zero_change_verify": {
+  "mahjong_or_tests_changed_beyond_rt": []
+ }
+}

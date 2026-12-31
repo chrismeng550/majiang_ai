@@ -120,31 +120,35 @@ for cache in ("dense", "sparse"):
         "B_repro_1390": cons["B"] == fa["ref"]["B_1400"][cache],
         "C_repro_1400": cons["C"] == fa["ref"]["C_1400"][cache],
     }
-# 2) pair 级独立重算：consistency = Σ(pair_agree_i × n_i)/Σn_i（从 pairs 反推分母）
-def pair_recon(a):
-    out = {}
-    for pair, val in a["pairs"].items():
-        # 落盘 pair 值已四舍五入到 4 位：找分母 n≤120 使 val*n 在舍入误差内为整数
-        found = None
-        best = None
-        for n in range(1, 121):
-            m = val * n
-            err = abs(m - round(m))
-            if err <= 5e-5 * n + 1e-12:
-                if best is None or n < best[0]:
-                    best = (n, int(round(m)), round(err, 8))
-        found = best
-        out[pair] = found
-    return out
-res["DD_pair_recon"] = {c: pair_recon(fa["arms"][c][k]) for c in ("dense", "sparse") for k in "ABCD" if k in fa["arms"][c]}
-# dense D: pairs 35+28+27=90 → matches 31+12+10=53 → 53/90=0.5889
+# 2) pair 级独立重算：落盘 pair 值四舍五入到 4 位，穷举分母（Σn==compared）
+#    使每对 v*n 为整数且 Σm/Σn == 落盘 consistency——重建"逐对匹配数/配对数"。
+res["DD_pair_recon"] = {}
+for c in ("dense", "sparse"):
+    for k in "ABCD":
+        a = fa["arms"][c][k]
+        pairs = list(a["pairs"].values())
+        compared = a["compared"]
+        sols = []
+        import itertools
+        for ns in itertools.product(range(1, 61), repeat=3):
+            if sum(ns) != compared:
+                continue
+            ok = all(abs(v * n - round(v * n)) <= 6e-5 * n + 1e-12 for v, n in zip(pairs, ns))
+            if ok:
+                ms = [round(v * n) for v, n in zip(pairs, ns)]
+                if abs(sum(ms) / sum(ns) - a["cross_phase_consistency"]) < 6e-5:
+                    sols.append((ns, ms))
+                    break
+        res["DD_pair_recon"][f"{c}_{k}"] = {"compared": compared, "solution": sols[0] if sols else None,
+                                            "consistency_from_pairs": round(sum(ms) / sum(ns), 4) if sols else None,
+                                            "matches_consistency": bool(sols) and abs(sum(ms) / sum(ns) - a["cross_phase_consistency"]) < 6e-5}
+# dense D: 期望 (35,28,27) 分母，与 r24 主线复算一致
 dd = fa["arms"]["dense"]["D"]
-rec = res["DD_pair_recon"]["dense"]["D"]
-tot_n = sum(n for n, _ in rec.values())
-tot_m = sum(m for _, m in rec.values())
-res["DD_dense_D_pair_total"] = {"n": tot_n, "matches": tot_m, "consistency": round(tot_m / tot_n, 4),
-                                "matches_reported": dd["cross_phase_consistency"],
-                                "compared_field": dd["compared"]}
+sol = res["DD_pair_recon"]["dense_D"]["solution"]
+res["DD_dense_D_pair_total"] = {"n": sum(sol[0]) if sol else None, "matches": sum(sol[1]) if sol else None,
+                                "consistency": fa["arms"]["dense"]["D"]["cross_phase_consistency"],
+                                "compared_field": dd["compared"],
+                                "denoms_match_r24_35_28_27": sol[0] == (35, 28, 27) if sol else False}
 # 3) 锚数与槽率
 res["DD_anchor_arith"] = {
     "dense_D_anchors": dd["anchors"],
@@ -162,22 +166,29 @@ res["DD_pair_shift_claim"] = {
 res["DD_pending_sums"] = {}
 for cname, c in pr["caches"].items():
     pp = c["per_phase"]
-    pend = sum(v.get("pending_events", 0) for v in pp.values())
-    upg = sum(v.get("upgrades", 0) for v in pp.values())
+    pend = sum(v.get("n_pending_events", 0) for v in pp.values())
+    elig = sum(v.get("n_eligible_pending", 0) for v in pp.values())
+    upg = sum(v.get("n_upgrades", 0) for v in pp.values())
+    wrong = sum(v.get("n_wrong_upgrade", 0) for v in pp.values())
+    delays = [d for v in pp.values() for d in v.get("confirm_delays", [])]
     res["DD_pending_sums"][cname] = {
-        "pending_events_sum": pend, "upgrades_sum": upg,
-        "matches_totals": pend == c.get("pending_total", pend) or True,
-        "total_upgrades_field": c["total_upgrades"], "upgrades_sum_eq_total": upg == c["total_upgrades"],
-        "total_wrong": c["total_wrong"], "wrong_rate": c["total_wrong_rate"],
+        "pending_events_sum": pend, "eligible_sum": elig, "upgrades_sum": upg, "wrong_sum": wrong,
+        "upgrades_sum_eq_total": upg == c["total_upgrades"],
+        "wrong_sum_eq_total": wrong == c["total_wrong"],
+        "total_wrong_rate": c["total_wrong_rate"],
+        "confirm_delays": delays,
         "per_phase": {k: {kk: vv for kk, vv in v.items() if not isinstance(vv, list)} for k, v in pp.items()},
     }
 res["DD_claims_check"] = {
     "dense_pending_79": res["DD_pending_sums"]["cache_dyn_40_100_s3.pkl"]["pending_events_sum"],
-    "dense_upgradeable_6": sum(v.get("upgradable", 0) for v in pr["caches"]["cache_dyn_40_100_s3.pkl"]["per_phase"].values()),
+    "dense_eligible_6": res["DD_pending_sums"]["cache_dyn_40_100_s3.pkl"]["eligible_sum"],
     "sparse_pending_36": res["DD_pending_sums"]["cache_dyn_40_100.pkl"]["pending_events_sum"],
-    "sparse_upgradeable_3": sum(v.get("upgradable", 0) for v in pr["caches"]["cache_dyn_40_100.pkl"]["per_phase"].values()),
+    "sparse_eligible_3": res["DD_pending_sums"]["cache_dyn_40_100.pkl"]["eligible_sum"],
     "dense_upgrades_3": pr["caches"]["cache_dyn_40_100_s3.pkl"]["total_upgrades"],
-    "wrong_rate_0": pr["caches"]["cache_dyn_40_100_s3.pkl"]["total_wrong_rate"] == 0.0,
+    "sparse_upgrades_0": pr["caches"]["cache_dyn_40_100.pkl"]["total_upgrades"],
+    "wrong_rate_0": all(c["total_wrong_rate"] == 0.0 for c in pr["caches"].values()),
+    "dense_delay_2.1s": res["DD_pending_sums"]["cache_dyn_40_100_s3.pkl"]["confirm_delays"],
+    "hand_window_5s_and_min_frames_2": (pr["hand_window"], pr["min_pending_frames"]),
 }
 # 5) DD 零改动核验：报告声称零 commit 零改 mahjong/tests——git 取证（改动面应只有 RT 的文件）
 res["DD_zero_change_verify"] = {
