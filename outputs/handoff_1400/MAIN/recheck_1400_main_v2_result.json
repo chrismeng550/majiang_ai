@@ -1,0 +1,48 @@
+{
+ "rt_telemetry_frames": 141,
+ "rt_telemetry_fast_recorded": 2,
+ "rt_telemetry_fast_replayed": 2,
+ "rt_telemetry_mismatch": 0,
+ "rt_miss0_share": 0.5957,
+ "rt_budget_mismatch": 0,
+ "rt_chase_nonzero": 0,
+ "rt_afl_sweep_v2": {
+  "1.8": {
+   "total": 2,
+   "budget": 0,
+   "telemetry": 2,
+   "frac": 0.0045
+  },
+  "1.2": {
+   "total": 7,
+   "budget": 0,
+   "telemetry": 7,
+   "frac": 0.0157
+  },
+  "0.8": {
+   "total": 25,
+   "budget": 1,
+   "telemetry": 24,
+   "frac": 0.0561
+  }
+ },
+ "rt_dt_all_n": 446,
+ "rt_c1_delta_known": -51,
+ "rt_c1_delta_rows_in": 40,
+ "dd_verdict_align": true,
+ "gemma_scope_ok": true,
+ "gemma_checks_v2": {
+  "380旧轮询消失": true,
+  "300新值存在": true,
+  "暂停900轮询消失": true,
+  "500轮询存在": true,
+  ":2769 openEntry 900 保留": true,
+  "autoplay 350 保留": true,
+  "380 全文不再出现": true
+ },
+ "redline_anchors": {
+  "AUTO_FAST_LAG=1.8": true,
+  "HAND_LABEL_HINT 开关存在(默认0)": true,
+  "FAST_BUCKET_FIX=1 预设": true
+ }
+}

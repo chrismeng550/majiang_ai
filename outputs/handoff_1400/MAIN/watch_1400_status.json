@@ -1,0 +1,28 @@
+{
+  "checked_at": 1798689555,
+  "rows": [
+    {
+      "role": "RT",
+      "state": "REVIEWED",
+      "report_age_min": 54.9,
+      "report_bytes": 8636
+    },
+    {
+      "role": "DD",
+      "state": "REVIEWED",
+      "report_age_min": 40.3,
+      "report_bytes": 7415
+    },
+    {
+      "role": "GEMMA",
+      "state": "REVIEWED",
+      "report_age_min": 44.5,
+      "report_bytes": 3713
+    },
+    {
+      "role": "DS",
+      "state": "NOT_STARTED",
+      "note": "目录不存在，保持等待不抢跑"
+    }
+  ]
+}
