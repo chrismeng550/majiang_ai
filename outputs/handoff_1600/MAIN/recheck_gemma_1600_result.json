@@ -1,0 +1,42 @@
+{
+ "cache_dyn_40_100_s3.pkl": {
+  "tentative_dropped": 2,
+  "tombstones": [
+   {
+    "seq": 84,
+    "tile": "?",
+    "claimed_by": "上家"
+   }
+  ],
+  "n_river": 26,
+  "denom_non_meld": 26,
+  "claimed_state": {
+   "84": [
+    null,
+    true,
+    84,
+    "下家"
+   ]
+  }
+ },
+ "cache_dyn_40_100.pkl": {
+  "tentative_dropped": 3,
+  "tombstones": [
+   {
+    "seq": 40,
+    "tile": "白板",
+    "claimed_by": "上家"
+   }
+  ],
+  "n_river": 17,
+  "denom_non_meld": 17,
+  "claimed_state": {
+   "40": [
+    null,
+    true,
+    40,
+    "对家"
+   ]
+  }
+ }
+}

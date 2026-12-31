@@ -1,0 +1,5 @@
+mainline reviewed 2026-12-31 17:35 (r30): GEMMA 1610 real-machine internal-ledger audit PASS.
+recheck=outputs/handoff_1610/MAIN/recheck_gemma_rt_1610.py (direct re-count of ledger_pass_00/01: melds 6/9 with actions peng4+chi1+gang1(uncertain) / ming_gang1+peng6+chi2(uncertain1); from_player filled 0/3 = 0%/33.33%; claimed 0/4, pass1 keep 4/4=100% with claimed_by+owner all present; tentative_dropped 2/2 all hits=1 no label; cross-pass bucket recompute 79/72/15/0.5333 == audit JSON; mainline loose align (|dt|<=2s) 22/0.5455 recorded as companion measure; melds_common 5 reproduced; 280_320 assert present).
+note: offline "absorbed" column for real-machine passes left as dash in report §6 (internal ledger does not count absorbed separately) - accepted, absorbed-rate re-measure belongs to DD 1610 meld_ledger consumption.
+gate: mainline full pytest 1713 passed 5 skipped (_pt_main_auto9, clean first run; +10 cases = DD 1610 WIP tests, GEMMA disclosed honestly). baseline >= 1705 not lowered.
+zero mahjong/tests diff by GEMMA (WIP mahjong diff = DD 1610). no git writes, corrections.db untouched.
