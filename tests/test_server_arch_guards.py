@@ -97,25 +97,31 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_HAND_DISCARD_LABEL_HINT",  # DD R20：hand_discard 归属证据解耦（归属常开；牌名改走 MAHJONG_HAND_LABEL_HINT）
         "MAHJONG_HAND_LABEL_HINT",         # DD R20：牌名回填门控新开关（默认关防未翻亮先锁名）
         "MAHJONG_KNOWN_MATCH_PROBE",       # RT 1500 轮：known 匹配探针（纯观测零判定，定位 K1 改容差头还是供给头）
+        "MAHJONG_CLAIM_TOMBSTONE",         # GEMMA 1600 轮：守恒 R2 牌河墓碑（纯显示字段，判定零碰）
     )
 
     def strip_release_hook(fn_node):
         c = ast.parse(ast.unparse(fn_node)).body[0]
-        c.body = [
-            s for s in c.body
-            if not (isinstance(s, ast.If) and any(h in ast.unparse(s) for h in _DEFAULT_OFF_HOOKS))
-        ]
-        # DD R20：hand_discard 归属证据解耦——受控豁免仅限 memory.update(...) 里 hand_discard=
-        # 这一处关键字表达式（归属证据常开；牌名回填移到 TableMemory 内部按 MAHJONG_HAND_LABEL_HINT 门控）。
-        # 归一化方式：把该关键字表达式改写为占位符后再比对，其余语句（含所有其它 kwarg）仍逐字钉死。
-        def _normalize_hand_discard(fn: ast.AST) -> ast.AST:
-            for nd in ast.walk(fn):
-                if isinstance(nd, ast.Call) and getattr(nd.func, "attr", "") == "update":
-                    for kw in nd.keywords:
-                        if kw.arg == "hand_discard":
-                            kw.value = ast.Constant(value="__HAND_DISCARD_KW__")
-            return fn
-        return _normalize_hand_discard(c)
+        # GEMMA 1600：剥离从顶层扩展到嵌套语句块（递归 prune）——语义不变：剔除默认关钩子块后
+        # 其余语句仍与拆前逐字一致；扩展原因是守恒 R2 牌河墓碑的注入点在 _run 内部过滤链
+        # （需要 _hist_out 上下文），顶层 If 剥离够不到。hand_discard 归一在 prune 之前全树生效。
+        for nd in ast.walk(c):
+            if isinstance(nd, ast.Call) and getattr(nd.func, "attr", "") == "update":
+                for kw in nd.keywords:
+                    if kw.arg == "hand_discard":
+                        kw.value = ast.Constant(value="__HAND_DISCARD_KW__")
+
+        def _prune(node: ast.AST) -> None:
+            if isinstance(node, (ast.FunctionDef, ast.If, ast.For, ast.While, ast.With, ast.Try)):
+                node.body = [
+                    s for s in node.body
+                    if not (isinstance(s, ast.If) and any(h in ast.unparse(s) for h in _DEFAULT_OFF_HOOKS))
+                ]
+            for child in ast.iter_child_nodes(node):
+                _prune(child)
+
+        _prune(c)
+        return c
 
     assert _norm(strip_release_hook(before["_auto_worker"])) == _norm(strip_release_hook(after["_auto_worker"])), \
         "_auto_worker changed beyond default-off release hook"

@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import math
+import os
 from typing import Any, Optional, Sequence
 
 from .tm_geometry import box_iou, warp_box
@@ -133,7 +134,17 @@ class TableMemoryHistoryMixin:
         exclude = {int(x) for x in (exclude_ids or ())}
         with self._lock:
             boxes: list[list[float]] = []
-            max_miss = 2 if self.live_tracking else 0
+            # RT 1510 轮 K1 保守档（MAHJONG_KNOWN_SUPPLY_WIDE，默认 0=逐字节原行为）：
+            # known 供给扩容——动态链路 misses 上限 2→3。1500 轮探针定位：未命中行 78% 是
+            # truly_new（供给外），其中 44% 有邻近 known 痕迹=牌还在原位但被资格过滤踢出；
+            # 放宽 1 帧漏检容忍让短暂遮挡牌回供 known（理论 ~25ms/帧复核节省的一半）。
+            # 只动 misses 上限：不碰 OCCLUDED 保留（激进档留观察）、moving 判定、
+            # _box_in_known 匹配容差（0.30/0.25）与过滤链顺序；静态链路恒 0（原状）。
+            if str(os.environ.get("MAHJONG_KNOWN_SUPPLY_WIDE", "0")).strip().lower() not in (
+                    "0", "false", "off", "no", "") and self.live_tracking:
+                max_miss = 3
+            else:
+                max_miss = 2 if self.live_tracking else 0
             now_t = self._last_t or 0.0
             for tr in self._tracks.values():
                 if tr.label is None or tr.removed or tr.misses > max_miss or tr.moving:

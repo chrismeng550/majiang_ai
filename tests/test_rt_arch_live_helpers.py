@@ -182,7 +182,9 @@ def test_filter_chain_order_unchanged():
     src = (ROOT / "mahjong/live_server.py").read_text(encoding="utf-8")
     i = src.find('_hist_raw = memory.history_rows(')
     assert i > 0, "找不到 table_history 组装起点"
-    region = src[i:i + 2600]
+    # GEMMA 1600：墓碑注入块（MAHJONG_CLAIM_TOMBSTONE 默认 0）插在 _exclude_meldzone_ledger_rows
+    # 与 res["table_history"] 之间，窗口 2600→3400 容纳；顺序断言本身不变（钉新基准不放宽）。
+    region = src[i:i + 4200]
     pats = [
         "_drop_stale_occluded_history(",
         "filter_dead_history_rows(",

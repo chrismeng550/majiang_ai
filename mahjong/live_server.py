@@ -1180,6 +1180,29 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 record, _hist_out, t=float(t), motion=motion,
                 copies=_copies_map, all_tr=_all_tr, bowl_box=_bowl_box,
             )
+            # GEMMA 1600 轮（守恒 R2 牌河墓碑，默认关）：被 _exclude_meldzone_ledger_rows /
+            # history_rows 排除的 claimed 弃牌（被吃/碰/明杠拿走）在牌河视图补"被 X 拿走"占位行——
+            # 数据源为 TableMemory 已有的 claimed_by（tm_melds.py:505-511），行形状与现账本行同源
+            # （tile/box/seq/first_t 取自轨迹本体），纯显示字段 claim_tombstone，判定零碰。
+            # 开关 0 时输出与现状逐字节一致；meld_id 组不标（副露成员本来就不算打牌）。
+            if _ov_flag_tail(record, "MAHJONG_CLAIM_TOMBSTONE", "0"):
+                with contextlib.suppress(Exception):
+                    _hist_seqs = {_r.get("seq") for _r in _hist_out}
+                    for _tr in _all_tr:
+                        if (getattr(_tr, "claimed", False) and getattr(_tr, "confirmed", False)
+                                and _tr.meld_id is None and _tr.seq not in _hist_seqs):
+                            _cb = str(getattr(_tr, "claimed_by", "") or "")
+                            if _cb:
+                                _hist_out.append({
+                                    "tile": str(_tr.label or "?"), "conf": 0.0, "share": 0.0,
+                                    "box": [float(v) for v in (_tr.box or [0, 0, 0, 0])],
+                                    "zone": _cb, "zone_source": "claim_tombstone",
+                                    "zone_uncertain": True, "owner_unknown": True,
+                                    "owner_source": "claim_tombstone", "owner_conf": 0.0,
+                                    "claimed": True, "claimed_by": _cb, "meld": False, "meld_id": None,
+                                    "seq": int(_tr.seq), "first_t": round(float(_tr.first_t), 3),
+                                    "track_id": int(_tr.track_id), "claim_tombstone": f"被{_cb}拿走",
+                                })
             res["table_history"] = _hist_out
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])

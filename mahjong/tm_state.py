@@ -248,6 +248,14 @@ class TableMemoryStateMixin:
                 "moving": sum(1 for r in rows if r.get("moving") and not r["tentative"]),
                 "pending_association": sum(1 for r in rows if r.get("pending_association")),
                 "owner_unknown": sum(1 for r in rows if r.get("owner_unknown") and not r["tentative"]),
+                # GEMMA 1600 轮（守恒 R1 漏网计数）：疑似打牌漏网笔数——从未 confirmed 的非开局轨迹
+                # （一闪而过/被上游过滤，既不进打牌分母也无任何标记）。纯诊断导出，不进判定。
+                # 口径与 1510 主线复算一致：终局账本快照里 confirmed=False 且非 predeal 的轨迹数
+                # （_tracks 残留 + _gone；1510 口径复现 稠密 2/稀疏 3）。
+                "tentative_dropped": sum(
+                    1 for tr in list(self._tracks.values()) + list(self._gone)
+                    if not tr.confirmed and not getattr(tr, "predeal", False)
+                ),
                 "events_bound": sum(1 for tr in self._tracks.values() if tr.event_frozen),
                 "transfers": [dict(x) for x in self.transfers[-4:]],
             }
