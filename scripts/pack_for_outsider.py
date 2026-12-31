@@ -17,7 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT / "_外援包_stage"
-ZIP_PATH = ROOT / "mahjong_ai_外援参考包_20261231.zip"
+import datetime as _dt
+_STAMP = _dt.datetime.now().strftime("%Y%m%d_%H%M")
+ZIP_PATH = ROOT / f"mahjong_ai_最新进度包_{_STAMP}.zip"
 
 EXCLUDE_PARTS = {".venv", "venv", "__pycache__", ".git", ".workbuddy-ai", ".workbuddy",
                  ".vscode", ".idea", ".pytest_cache", "node_modules", "dist", "build"}
@@ -137,7 +139,36 @@ def main() -> int:
             copy_one(src, rel)
 
     # 写一份"这包是什么"的入口说明
-    (STAGE / "给外援的说明_先读我.md").write_text(READ_ME, encoding="utf-8")
+    (STAGE / "给外援的说明_先读我.md").write_text(READ_ME + READ_ME_1610_ADDENDUM, encoding="utf-8")
+
+    # 生成变更清单 + 在途代码状态（供外援核对冻结面）
+    import subprocess as sp
+    head = sp.run(["git", "log", "-1", "--format=%H|%ci|%s"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    status = sp.run(["git", "status", "--short", "mahjong", "tests"], capture_output=True, text=True, cwd=ROOT).stdout
+    diff_m = sp.run(["git", "diff", "HEAD", "--", "mahjong", "tests"], capture_output=True, text=True, cwd=ROOT).stdout
+    from pathlib import Path as _P
+    import sys as _s
+    if str(ROOT) not in _s.path:
+        _s.path.insert(0, str(ROOT))
+    from mahjong.flags import FLAG_DEFAULTS  # noqa: E402
+    on = {k: v for k, v in FLAG_DEFAULTS.items() if str(v).strip() not in ("0", "")}
+    newoff = {k: v for k, v in FLAG_DEFAULTS.items() if k.startswith(("MAHJONG_MELD_LEDGER", "MAHJONG_MELD_GANG", "MAHJONG_CLAIM_TOMBSTONE", "MAHJONG_KNOWN_SUPPLY"))}
+    chg = [
+        "# 变更清单（相对 git HEAD 与上次包 16:17）", "",
+        f"- 打包时间：{_STAMP}　代码版本 HEAD={head}",
+        "- 工作区在途（未 commit，属冻结面，外援请以只读心态看）：", status or "(无)",
+        f"- 在途 diff 行数：{len(diff_m.splitlines())}（全文见 CHANGE_diff_head_to_worktree.patch）",
+        "- 生产默认开关键开关状态：",
+        f"  * 本轮新增/相关开关（全部默认 0=关）：{newoff}",
+        f"  * 全登记表默认开的开关共 {len(on)} 枚（多为长期稳定功能项），完整表见 mahjong/flags.py FLAG_DEFAULTS",
+        "- 上次包（mahjong_ai_外援参考包_20261231.zip，16:17 快照）到本包的代码净变化："
+        " mahjong/tm_melds.py +95（DD1610 账本，冻结）、mahjong/flags.py +2、tests/test_meld_ledger_1610.py 新增；"
+        "live_server/tm_history/tm_state 与上次包逐字节一致（diff=0）。",
+        "- 留出段说明：cache_dyn_280_320.pkl 未打包且禁止读取（红线）；"
+        "包内 outputs/pkg_live/cache_dyn_40_100_s3.pkl（稠密）与 cache_dyn_40_100.pkl（稀疏）为可复现离线基准。",
+    ]
+    (STAGE / "CHANGE_变更清单.md").write_text("\n".join(chg), encoding="utf-8")
+    (STAGE / "CHANGE_diff_head_to_worktree.patch").write_text(diff_m, encoding="utf-8")
 
     if ZIP_PATH.exists():
         ZIP_PATH.unlink()
@@ -250,6 +281,62 @@ B. 卡点 2/3：帧耗时 ~780ms 的处理链里，哪些环节最值得优化�
    减少重复检测（现在 known 复用已证伪）？
 C. 卡点 4：暗杠/加杠在没有手牌完整可见的前提下，有哪些可行的间接证据组合？
 D. 整体：这套"每牌一账"的记账结构，有没有更简洁可靠的建模（现有 TableMemory + DeadLedger 两本账无 id 关联）？
+"""
+
+READ_ME_1610_ADDENDUM = """
+
+---
+
+# 本轮增量（1610 轮，打包时间 2026-12-31 17:20，代码基线 git HEAD=729ec43 + 工作区在途 3 文件）
+
+## 你上次报告之后发生了什么
+1. **主线已对你的报告逐项裁决完毕**：全文见包内 `docs/主线裁决_外援报告_20261231.md`。
+   §1 八项数字口径修正**全部同意**（"meta 跨趟合并 bug"与"5/相位落定 2/相位"两项主线未定位到出处，标存疑）；
+   结构判断（三层压在逐帧判定）同意；A/D 修改后采纳、B 采纳为 P0、C 后置 P3。
+2. **DS 红队交付**（`outputs/handoff_1400/DS/report.md`，16:14）：坐实 hand 锚链 6 个真 bug——
+   F1 `_hint_active` 无时间下界（负时间差也激活）；F2 发牌帧同帧 hint 被 predeal 旧轨迹偷走；
+   F3 手动改手牌后 v2 HandEvidenceTracker 不 reset → 产假 discard 误删真手牌；
+   F4 连续两帧 discard 第二帧无条件覆盖第一帧牌名；F5 turn_certain override 定锚不消费 hint（残留跨帧）；
+   F6 meld override 与 hint 同帧冲突 hint 不消费。附 27 探针 + `adversarial_hand_anchor_tests.py`（可直接 pytest 复现）。
+   你的"逐帧当场判定是病根"论获得六个独立实锤。
+3. **RT 复核预算扫描**（`outputs/handoff_1610/RT/`，16:12）：budget 1/2/4 × 三缓存**九格全 FAIL**。
+   复核每开一档 known 池缩水（76.7/75/57.3% → 36.7/65.3/24.2%），省时与正确率直接对冲。
+   → 你报告 §卡点3 的判断被补全：**现有框架内调参空间正式穷尽，三条路全部关门**。
+4. **GEMMA 真机内部账本首翻**（`outputs/handoff_1610/GEMMA/`，16:48）：真机两趟（60–160s×2）
+   副露 6+9 组，from_player 填写率 **0% / 33%**；被吸收弃牌 claimed 保账 4/4=100%（另一趟 0 样本——
+   上游 claimed 标记本身跨趟不稳）；tentative_dropped 2/2 且全部无牌名；跨趟归属一致率 **0.5333**
+   （已按你认可的"牌名+时刻"对齐口径）。
+5. **DD meld_ledger 账本层接线**（`outputs/handoff_1610/DD/`，16:59）：meld_ledger_rows() 三类账行
+   （river/absorbed/meld_member）+ 10 用例。**但主线核实你报告的纪律问题属实并加重，本轮冻结未入库**：
+   吸收字段无条件写入 mem.melds（`tm_melds.py:539-562`），而 `live_server.py:1210` 把 meld 字典
+   直接序列化进眼镜 API payload → 开关 0 时 `res["melds"]` 输出形状已变；
+   `discard_kept = prev is not None` 会把 meld_visual 路（弃牌未跟踪）的副露记成 0 笔——
+   本身制造 R1 静默丢失。修复判据已写进裁决文件 §3。**包内代码含这个在途半成品，请以只读心态看，别当已定稿。**
+
+## 最新数字基线（全部有包内出处）
+- 全量测试：1715 passed / 3 skipped（主线独立复跑 17:11，含 DD 10 用例——注意测试绿不等于上表纪律问题不存在，测试没覆盖 API 输出面）。
+- 真机守恒首表：429 槽 99.5% 有标、2 笔静默（`outputs/handoff_1610/MAIN/realmachine_conservation_first_table.json`）——**没有 GT，这个 99.5% 只是"已建槽有标签"**。
+- 真机副露 from_player 0%/33%、跨趟一致率 0.5333（`outputs/handoff_1610/GEMMA/realmachine_meld_audit.json`）。
+- 复核扫描九格 FAIL（`outputs/handoff_1610/RT/recheck_budget_scan.json`）。
+
+## 这次希望外援重点看什么（按优先级）
+1. **P0 profiling 方案**：780ms 端到端 dt 的拆段设计——包内 `mahjong/live_server.py` `_auto_worker`/`live_worker` 是执行链，哪些点埋计时最合理、离线影子趟怎么对齐真机节拍，请直接给方案。
+2. **事件层落地形态**（你上次的 A+D 合并）：主线已同意方向、定了判据（本家召回、锚覆盖、错锚≤5%、GT+10pp）。请基于包内 TableMemory/DeadLedger 现状给出**最小可跑的影子数据结构与重放管线**（不改生产）。
+3. **DS 6 bug 的修复方案审阅**：F1-F6 修复方向主线已写在裁决 §3/P0-3，请检查有没有漏网的边界（尤其 F2 发牌时序、F3 与 hand_lock 三方同步）。
+4. **GT 标注协议**：60–160s 段人工真值怎么标最省（字段、粒度、歧义处理），主线想做"半自动预标+人工校对"。
+
+## 已知问题与 FAIL 清单（不只好消息）
+- 已知 FAIL：K1 保守档（1510）、复核预算（1610）、视图保留 14 项、LABEL_HINT 放量、候选 2 pending 双证据（1500）——证据位置见裁决文件 §5"不再做清单"。
+- 在途未决：DS F7/F8 需真机量化；GEMMA pass0 claimed=0 样本（采集漂移）；DD 修复三判据未完成；
+  hand 锚链修复未开工（等你确认）；GT 不存在；两级显示产品决策未定。
+- 已知 flaky 测试四件套（跨秒竞态，单跑必过）：见上文"必须知道的坑"第 4 条。
+
+## 本包相对上次包（16:17）的变更
+- `mahjong/tm_melds.py` +95 行（DD1610 账本接线，**冻结在途**）；`mahjong/flags.py` +2 开关（均默认 0）；
+- 新增 `tests/test_meld_ledger_1610.py`（10 用例）；
+- docs 新增：`主线裁决_外援报告_20261231.md`、1610 任务书 3 份、审阅日志 r28-r30 段、进度简报增量；
+- outputs 新增：`handoff_1610/{RT,DD,GEMMA,MAIN}` 全套交付与证据；
+- 上次包被指出含半成品的问题已如实保留在包内并显著标注（不再重蹈：这次用 17:19 工作区快照并列出全部在途文件）。
 """
 
 if __name__ == "__main__":
