@@ -223,6 +223,56 @@ def arm_report(timelines, metas, spoilers) -> dict:
             "n_spoiler_slots": len(sp), "spoilers": sp}
 
 
+def _aligned_settles(tl: dict, meta: dict) -> dict:
+    """seq -> (tile, first_t, settled_owner, settle_source)，只保留落定且有归属的槽。
+    跨趟对齐用 (tile, first_t) 而非 seq：真机检测顺序不稳，seq 会漂移（r27 实测 18 张共同牌 13 张 seq 全不重合）。"""
+    OC = _import_r16()
+    out = {}
+    for seq, timeline in tl.items():
+        s = OC.settle_info(sorted(timeline, key=lambda x: x[0]))
+        if not s or s.get("settled_owner") not in OC.ZONES:
+            continue
+        m = meta.get(seq, {})
+        out[seq] = (str(m.get("tile") or ""), round(float(m.get("first_t") or 0.0), 1),
+                    s["settled_owner"], s.get("settle_source"))
+    return out
+
+
+def aligned_cross(pass_sets: list[dict], tol_s: float = 2.0) -> dict:
+    """(tile, first_t) 对齐的跨趟归属一致率。返回一致率与对齐槽数。"""
+    if len(pass_sets) < 2:
+        return {"aligned_slots": 0, "aligned_consistency": None}
+    ref, others = pass_sets[0], pass_sets[1:]
+    match = tot = 0
+    for _, (tile, ft, owner, _src) in ref.items():
+        for other in others:
+            best = None
+            for _, (t2, f2, o2, _s2) in other.items():
+                if t2 != tile or abs(f2 - ft) > tol_s:
+                    continue
+                if best is None or abs(f2 - ft) < abs(best[1] - ft):
+                    best = (t2, f2, o2)
+            if best:
+                tot += 1
+                match += int(owner == best[2])
+    return {"aligned_slots": tot, "aligned_consistency": round(match / tot, 4) if tot else None}
+
+
+def aligned_pair(a: dict, b: dict, tol_s: float = 2.0) -> dict:
+    match = tot = 0
+    for _, (tile, ft, owner, _src) in a.items():
+        best = None
+        for _, (t2, f2, o2, _s2) in b.items():
+            if t2 != tile or abs(f2 - ft) > tol_s:
+                continue
+            if best is None or abs(f2 - ft) < abs(best[1] - ft):
+                best = (t2, f2, o2)
+        if best:
+            tot += 1
+            match += int(owner == best[2])
+    return {"aligned_slots": tot, "aligned_consistency": round(match / tot, 4) if tot else None}
+
+
 def _cross(timelines: list[dict]) -> dict:
     OC = _import_r16()
     if len(timelines) < 2:
@@ -293,6 +343,7 @@ def main() -> None:
             LOCK_PATH.unlink()
 
     timelines: dict[str, list] = {"base": [], "hint": []}
+    metas_per_pass: dict[str, list] = {"base": [], "hint": []}
     metas: dict[str, dict] = {"base": {}, "hint": {}}
     spoilers: dict[str, dict] = {"base": {}, "hint": {}}
     for p in pass_paths:
@@ -300,6 +351,7 @@ def main() -> None:
         mode = "hint" if Path(p).name.endswith("_hint.json") else "base"
         tl, meta, spl = build_timeline(pj)
         timelines[mode].append(tl)
+        metas_per_pass[mode].append(meta)
         metas[mode].update(meta)
         spoilers[mode].update(spl)
 
@@ -307,7 +359,25 @@ def main() -> None:
            "n_passes": {m: len(v) for m, v in timelines.items()},
            "arms": {m: arm_report(timelines[m], metas[m], spoilers[m]) for m in ("base", "hint")}}
 
-    # 跨臂配对（同 seq + 同 tile 才计，避免 seq 漂移污染）
+    # ===== 口径 A（可靠）：(tile, first_t) 对齐 —— 真机 seq 编号跨趟漂移，seq 对齐会低估 =====
+    sets = {m: [_aligned_settles(tl, metas[m]) for tl in timelines[m]] for m in ("base", "hint")}
+    out["aligned_metric_note"] = ("对齐键=(牌名, 首次出现时刻±2s)；seq 编号在真机各趟不稳定"
+                                  "（r27 实测 18 张共同牌中 13 张 seq 完全不重合），故 seq 口径仅作对照")
+    aligned_arms = {}
+    for m in ("base", "hint"):
+        aligned_arms[m] = aligned_cross(sets[m])
+    aligned_pairs = []
+    for tb, th in zip(sets["base"], sets["hint"]):
+        aligned_pairs.append(aligned_pair(tb, th))
+    vals = [p["aligned_consistency"] for p in aligned_pairs if p["aligned_consistency"] is not None]
+    amean = round(sum(vals) / len(vals), 4) if vals else None
+    asd = round((sum((v - amean) ** 2 for v in vals) / len(vals)) ** 0.5, 4) if len(vals) > 1 and amean is not None else None
+    ab, ah = aligned_arms["base"]["aligned_consistency"], aligned_arms["hint"]["aligned_consistency"]
+    out["aligned"] = {"arms": aligned_arms,
+                      "cross_arm_pairs": aligned_pairs, "cross_arm_mean": amean, "cross_arm_sd": asd,
+                      "hint_minus_base_pp": round((ah - ab) * 100, 2) if (ah is not None and ab is not None) else None}
+
+    # ===== 口径 B（对照，已知受 seq 漂移污染）：同 seq 配对 =====
     OC = _import_r16()
     pairs = []
     for tb, th in zip(timelines["base"], timelines["hint"]):
@@ -327,16 +397,16 @@ def main() -> None:
     sd = round((sum((v - mean) ** 2 for v in vals) / len(vals)) ** 0.5, 4) if len(vals) > 1 and mean is not None else None
     base_c = out["arms"]["base"]["cross_pass"]["cross_pass_consistency"]
     hint_c = out["arms"]["hint"]["cross_pass"]["cross_pass_consistency"]
-    out["cross_arm"] = {"pairs": pairs, "paired_mean": mean, "paired_sd": sd,
-                        "base_cross": base_c, "hint_cross": hint_c,
-                        "hint_minus_base_pp": round((hint_c - base_c) * 100, 2) if (hint_c is not None and base_c is not None) else None}
+    out["cross_arm_seq_aligned"] = {"pairs": pairs, "paired_mean": mean, "paired_sd": sd,
+                                    "base_cross": base_c, "hint_cross": hint_c,
+                                    "hint_minus_base_pp": round((hint_c - base_c) * 100, 2) if (hint_c is not None and base_c is not None) else None}
 
     (HERE / "label_hint_abba_result.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("=== RESULT ===", flush=True)
     print(json.dumps({"arms": {m: {k: v[k] for k in ("cross_pass", "hand_anchor_slots_total",
                                                      "hand_anchor_rate_per_pass", "n_spoiler_slots")}
                                for m, v in out["arms"].items()},
-                      "cross_arm": out["cross_arm"]}, ensure_ascii=False, indent=1), flush=True)
+                      "aligned": out["aligned"]}, ensure_ascii=False, indent=1), flush=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,972 @@
+{
+ "seq": [
+  "base",
+  "hint",
+  "base",
+  "hint"
+ ],
+ "seg": [
+  60.0,
+  160.0
+ ],
+ "video": "麻将素材1.mp4",
+ "poll_gap": 0.3,
+ "n_passes": {
+  "base": 2,
+  "hint": 2
+ },
+ "arms": {
+  "base": {
+   "per_pass": [
+    {
+     "n_slots": 61,
+     "owner_source_dist": {
+      "hand": 1,
+      "turn": 35,
+      "turn_recovered": 13
+     },
+     "metrics": {
+      "n_slots": 61,
+      "settle_rate": 0.8033,
+      "post_settle_rewrite_rate": 0.0612,
+      "unsettled_after_rate": 0.102,
+      "owner_source_dist": {
+       "turn_recovered": 13,
+       "turn": 35,
+       "hand": 1
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.1967,
+      "rewrite_examples": [
+       {
+        "settle_t": 72.406,
+        "settled_owner": "上家",
+        "settle_source": "turn_recovered",
+        "n_rewrite": 27,
+        "rewrites": [
+         {
+          "t": 97.5,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 98.453,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 100.031,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 102.968,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 104.25,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 107.109,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 108.687,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 111.859,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 113.468,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 117.593,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 119.812,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 121.734,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 123.015,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 126.5,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 128.109,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 131.64,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 133.218,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 136.109,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 137.39,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 140.218,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 141.843,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 145.703,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 148.062,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 149.656,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 152.828,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 154.75,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 156.625,
+          "to": "我",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       },
+       {
+        "settle_t": 119.812,
+        "settled_owner": "我",
+        "settle_source": "turn_recovered",
+        "n_rewrite": 10,
+        "rewrites": [
+         {
+          "t": 131.64,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 133.218,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 136.109,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 137.39,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 140.218,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 141.843,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 145.703,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 148.062,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 154.75,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 156.625,
+          "to": "上家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 4
+       },
+       {
+        "settle_t": 141.843,
+        "settled_owner": "上家",
+        "settle_source": "turn_recovered",
+        "n_rewrite": 4,
+        "rewrites": [
+         {
+          "t": 149.656,
+          "to": "我",
+          "source": "turn_recovered"
+         },
+         {
+          "t": 152.828,
+          "to": "我",
+          "source": "turn_recovered"
+         },
+         {
+          "t": 154.75,
+          "to": "我",
+          "source": "turn_recovered"
+         },
+         {
+          "t": 156.625,
+          "to": "我",
+          "source": "turn_recovered"
+         }
+        ],
+        "unsettled_after": 1
+       }
+      ]
+     }
+    },
+    {
+     "n_slots": 92,
+     "owner_source_dist": {
+      "hand": 3,
+      "turn": 77,
+      "turn_recovered": 5
+     },
+     "metrics": {
+      "n_slots": 92,
+      "settle_rate": 0.9239,
+      "post_settle_rewrite_rate": 0.0353,
+      "unsettled_after_rate": 0.0588,
+      "owner_source_dist": {
+       "turn_recovered": 5,
+       "turn": 77,
+       "hand": 3
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.0761,
+      "rewrite_examples": [
+       {
+        "settle_t": 81.14,
+        "settled_owner": "对家",
+        "settle_source": "turn",
+        "n_rewrite": 1,
+        "rewrites": [
+         {
+          "t": 103.25,
+          "to": "我",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       },
+       {
+        "settle_t": 90.984,
+        "settled_owner": "对家",
+        "settle_source": "turn_recovered",
+        "n_rewrite": 10,
+        "rewrites": [
+         {
+          "t": 94.468,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 94.781,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 96.656,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 97.609,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 98.234,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 98.875,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 99.5,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 100.125,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 100.75,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 101.375,
+          "to": "下家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       },
+       {
+        "settle_t": 125.343,
+        "settled_owner": "上家",
+        "settle_source": "turn",
+        "n_rewrite": 1,
+        "rewrites": [
+         {
+          "t": 142.765,
+          "to": "对家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       }
+      ]
+     }
+    }
+   ],
+   "cross_pass": {
+    "compared_slots": 15,
+    "cross_pass_consistency": 0.1333
+   },
+   "hand_anchor_slots_total": 4,
+   "hand_anchor_rate_per_pass": 0.0217,
+   "n_spoiler_slots": 0,
+   "spoilers": []
+  },
+  "hint": {
+   "per_pass": [
+    {
+     "n_slots": 94,
+     "owner_source_dist": {
+      "hand": 1,
+      "turn": 79
+     },
+     "metrics": {
+      "n_slots": 94,
+      "settle_rate": 0.8511,
+      "post_settle_rewrite_rate": 0.0375,
+      "unsettled_after_rate": 0.05,
+      "owner_source_dist": {
+       "turn": 79,
+       "hand": 1
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.1489,
+      "rewrite_examples": [
+       {
+        "settle_t": 97.984,
+        "settled_owner": "对家",
+        "settle_source": "turn",
+        "n_rewrite": 34,
+        "rewrites": [
+         {
+          "t": 127.437,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 128.375,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 129.328,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 130.281,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 131.234,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 132.203,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 132.828,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 133.453,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 134.421,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 135.375,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 136.015,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 136.953,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 137.609,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 138.234,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 139.203,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 140.468,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 142.078,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 142.703,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 143.656,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 144.937,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 145.875,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 146.828,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 147.765,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 149.031,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 149.984,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 150.625,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 151.25,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 152.187,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 153.453,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 154.406,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 155.359,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 156.296,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 157.609,
+          "to": "我",
+          "source": "turn"
+         },
+         {
+          "t": 158.546,
+          "to": "我",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 2
+       },
+       {
+        "settle_t": 130.281,
+        "settled_owner": "我",
+        "settle_source": "turn",
+        "n_rewrite": 1,
+        "rewrites": [
+         {
+          "t": 134.421,
+          "to": "对家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       },
+       {
+        "settle_t": 132.203,
+        "settled_owner": "下家",
+        "settle_source": "turn",
+        "n_rewrite": 1,
+        "rewrites": [
+         {
+          "t": 138.234,
+          "to": "对家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       }
+      ]
+     }
+    },
+    {
+     "n_slots": 79,
+     "owner_source_dist": {
+      "hand": 3,
+      "turn": 62,
+      "turn_recovered": 6
+     },
+     "metrics": {
+      "n_slots": 79,
+      "settle_rate": 0.8987,
+      "post_settle_rewrite_rate": 0.0423,
+      "unsettled_after_rate": 0.0423,
+      "owner_source_dist": {
+       "turn": 62,
+       "turn_recovered": 6,
+       "hand": 3
+      },
+      "owner_ambiguous_rate": 0.0,
+      "origin_ambiguous_rate": 0.1013,
+      "rewrite_examples": [
+       {
+        "settle_t": 84.016,
+        "settled_owner": "对家",
+        "settle_source": "turn_recovered",
+        "n_rewrite": 41,
+        "rewrites": [
+         {
+          "t": 107.156,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 108.094,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 109.047,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 111.297,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 112.235,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 113.203,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 114.797,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 116.063,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 116.703,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 117.656,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 118.61,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 119.235,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 119.86,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 120.813,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 121.453,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 122.078,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 123.344,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 123.969,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 124.938,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 126.203,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 128.11,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 128.75,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 129.688,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 130.313,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 131.25,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 131.891,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 132.516,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 133.453,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 134.078,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 135.031,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 135.969,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 137.235,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 137.86,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 138.813,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 140.703,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 142.938,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 144.906,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 146.828,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 148.735,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 150.641,
+          "to": "上家",
+          "source": "turn"
+         },
+         {
+          "t": 152.203,
+          "to": "上家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 16
+       },
+       {
+        "settle_t": 103.688,
+        "settled_owner": "我",
+        "settle_source": "turn",
+        "n_rewrite": 1,
+        "rewrites": [
+         {
+          "t": 134.078,
+          "to": "上家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       },
+       {
+        "settle_t": 135.969,
+        "settled_owner": "我",
+        "settle_source": "turn_recovered",
+        "n_rewrite": 2,
+        "rewrites": [
+         {
+          "t": 146.828,
+          "to": "下家",
+          "source": "turn"
+         },
+         {
+          "t": 148.735,
+          "to": "下家",
+          "source": "turn"
+         }
+        ],
+        "unsettled_after": 0
+       }
+      ]
+     }
+    }
+   ],
+   "cross_pass": {
+    "compared_slots": 19,
+    "cross_pass_consistency": 0.2632
+   },
+   "hand_anchor_slots_total": 4,
+   "hand_anchor_rate_per_pass": 0.0213,
+   "n_spoiler_slots": 3,
+   "spoilers": [
+    {
+     "seq": 16,
+     "hand_label": "发财",
+     "final_tile": "发财",
+     "expose_lag_s": 1.266,
+     "spoil_then_wrong": false
+    },
+    {
+     "seq": 132,
+     "hand_label": "4万",
+     "final_tile": "4万",
+     "expose_lag_s": 1.266,
+     "spoil_then_wrong": false
+    },
+    {
+     "seq": 152,
+     "hand_label": "7筒",
+     "final_tile": "2万",
+     "expose_lag_s": 2.859,
+     "spoil_then_wrong": true
+    }
+   ]
+  }
+ },
+ "aligned_metric_note": "对齐键=(牌名, 首次出现时刻±2s)；seq 编号在真机各趟不稳定（r27 实测 18 张共同牌中 13 张 seq 完全不重合），故 seq 口径仅作对照",
+ "aligned": {
+  "arms": {
+   "base": {
+    "aligned_slots": 22,
+    "aligned_consistency": 0.1818
+   },
+   "hint": {
+    "aligned_slots": 44,
+    "aligned_consistency": 0.3409
+   }
+  },
+  "cross_arm_pairs": [
+   {
+    "aligned_slots": 13,
+    "aligned_consistency": 0.4615
+   },
+   {
+    "aligned_slots": 40,
+    "aligned_consistency": 0.15
+   }
+  ],
+  "cross_arm_mean": 0.3058,
+  "cross_arm_sd": 0.1558,
+  "hint_minus_base_pp": 15.91
+ },
+ "cross_arm_seq_aligned": {
+  "pairs": [
+   {
+    "compared": 13,
+    "consistency": 0.1538
+   },
+   {
+    "compared": 27,
+    "consistency": 0.0741
+   }
+  ],
+  "paired_mean": 0.1139,
+  "paired_sd": 0.0399,
+  "base_cross": 0.1333,
+  "hint_cross": 0.2632,
+  "hint_minus_base_pp": 12.99
+ }
+}
