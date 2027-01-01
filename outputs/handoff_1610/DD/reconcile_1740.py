@@ -49,9 +49,11 @@ OBS_KIND_TO_SH_KIND = {
 
 
 def build_obs(cache_path: Path) -> dict:
-    """重放整段后同时取守恒账行与观测行（同一 mem 态）。
+    """重放整段后同时取守恒账行、观测行与 DS confirmed_rows()（同一 mem 态）。
 
-    内联与 reconcile_1720.dd_ledger_rows 相同的重放序列，段尾同时取两种行。
+    内联与 reconcile_1720.dd_ledger_rows 相同的重放序列；每帧把与 EventShadowHook.on_frame
+    同证据面的数据喂给 EventShadow.apply_frame（DD R5 复算：方案甲=DS confirmed_rows 数据源），
+    段尾 flush_open + confirmed_rows()。
     """
     import os
     import pickle
@@ -62,6 +64,7 @@ def build_obs(cache_path: Path) -> dict:
     try:
         import eval_dynamic_ab as E
         import replay_official as R2
+        from mahjong.event_shadow import EventShadow
         from mahjong.fp_filter_cand import apply_fp_filter
         from mahjong.live_correct import _exclude_meldzone_ledger_rows
         from mahjong.live_helpers import _drop_stale_occluded_history, _filter_hand_band_history
@@ -77,6 +80,7 @@ def build_obs(cache_path: Path) -> dict:
         cm = R2.copies_map()
         bowls = R2.BOWL_PRE.get(cache_path.name, {})
         hs = HandStabilizer()
+        shadow = EventShadow()   # DD R5：方案甲数据源（DS 施工的确认入河口径视图）
         for it in items:
             t, rows, hand, motion = float(it["t"]), it["rows"], it["hand"], it["motion"]
             known = mem.locked_boxes(motion)
@@ -96,14 +100,40 @@ def build_obs(cache_path: Path) -> dict:
             bowl_box = bowls.get(str(round(t, 4)))
             excl = bvg.exclude_circle(bowl_box)
             h = stab.update(h, t, motion=motion, copies=cm, tracks=all_tr, exclude_circle=excl)
+            # ---- 影子逐帧证据面（同 EventShadowHook.on_frame 字段构造，纯读 mem）----
+            tracked = mem.rows()
+            tracked_rows = [
+                {k: r.get(k) for k in
+                 ("track_id", "tile", "confirmed", "tentative", "predeal", "claimed",
+                  "claimed_by", "meld", "meld_id", "seq", "first_t", "box")}
+                for r in tracked]
+            turn = mem.summary()
+            melds_ev = [
+                {k: m.get(k) for k in ("id", "action", "tile", "tiles", "player",
+                                       "from_player", "t", "source", "track_ids", "uncertain")}
+                for m in mem.melds]
+            shadow.apply_frame(
+                round(t, 3),
+                tracked_rows=tracked_rows,
+                hand_tiles=[str(x) for x in (hand or []) if str(x or "")],
+                hand_hint=str(hint) if hint else None,
+                melds=melds_ev,
+                turn={"last_player": turn.get("last_player"),
+                      "turn_certain": turn.get("turn_certain")},
+                greedy_history=[{"track_id": r.get("track_id"), "tile": r.get("tile"),
+                                 "seq": r.get("seq"), "first_t": r.get("first_t")} for r in h],
+            )
+        shadow.flush_open(float(items[-1]["t"]) if items else 0.0)
         cons = mem.meld_ledger_rows()
         obs = mem.meld_ledger_rows_observational()
+        confirmed = shadow.confirmed_rows()
         melds = [dict(m) for m in mem.melds]
     finally:
         os.environ.pop("MAHJONG_MELD_LEDGER", None)
         os.environ.pop("MAHJONG_GANG_SOURCE_LEDGER", None)
         os.environ.pop("MAHJONG_MELD_LEDGER_OBS", None)
-    return {"cons": cons, "obs": obs, "melds": melds, "n_frames": len(items)}
+    return {"cons": cons, "obs": obs, "confirmed": confirmed, "melds": melds,
+            "n_frames": len(items)}
 
 
 def main() -> None:
@@ -120,6 +150,7 @@ def main() -> None:
         data = build_obs(path)
         obs = data["obs"]
         cons = data["cons"]
+        confirmed = data["confirmed"]   # DS R5 confirmed_rows()（方案甲数据源）
         by_kind = {}
         for r in obs:
             by_kind.setdefault(r["kind"], []).append(r)
@@ -127,17 +158,20 @@ def main() -> None:
         obs_claimed = by_kind.get("obs_claimed", [])
         obs_tent = by_kind.get("obs_tentative", [])
         cons_absorbed = [r for r in cons if r["kind"] == "absorbed"]
+        # confirmed 子集分面（DS 口径：discard=settled 落定 / unknown=confirmed_names>0）
+        cf_discard = [r for r in confirmed if r.get("kind") == "discard"]
+        cf_unknown = [r for r in confirmed if r.get("kind") == "unknown"]
 
-        # 判据 1 吸收层：守恒账 absorbed == 影子 meld（含 gang_source 分账修正）
+        # 判据 1 吸收层：守恒账 absorbed == 影子 meld 行（v1 表 meld 行=claim 型副露全量）
         c1_dd, c1_sh = len(cons_absorbed), len(sh_meld)
         c1 = "PASS" if c1_dd == c1_sh else "DIFF"
-        # 判据 2 入河层：obs_river vs 影子 discard
-        c2_dd, c2_sh = len(obs_river), len(sh_discard)
+        # 判据 2 入河层（方案甲主判据）：obs_river vs DS confirmed_rows 的 discard 面
+        c2_dd, c2_sh = len(obs_river), len(cf_discard)
         c2_tol = max(5, round(0.05 * max(c2_dd, c2_sh)))
         c2_delta = c2_dd - c2_sh
         c2 = "PASS" if abs(c2_delta) <= c2_tol else "FAIL"
-        # 判据 3 守恒等值：obs_river+obs_claimed vs discard+meld
-        c3_dd, c3_sh = len(obs_river) + len(obs_claimed), len(sh_discard) + len(sh_meld)
+        # 判据 3 守恒等值（方案甲）：obs_river+obs_claimed vs cf_discard+sh_meld
+        c3_dd, c3_sh = len(obs_river) + len(obs_claimed), len(cf_discard) + len(sh_meld)
         c3_tol = max(5, round(0.05 * max(c3_dd, c3_sh)))
         c3_delta = c3_dd - c3_sh
         c3 = "PASS" if abs(c3_delta) <= c3_tol else "FAIL"
@@ -176,12 +210,17 @@ def main() -> None:
                      "river": sum(1 for r in cons if r["kind"] == "river")},
             "obs_kind_counts": {k: len(v) for k, v in sorted(by_kind.items())},
             "shadow": {"discard": len(sh_discard), "meld": len(sh_meld), "unknown": len(sh_unknown)},
+            "ds_confirmed_rows": {"discard": len(cf_discard), "unknown": len(cf_unknown),
+                                  "total": len(confirmed)},
             "criteria": {
-                "c1_absorbed_layer": {"dd": c1_dd, "shadow": c1_sh, "verdict": c1},
+                "c1_absorbed_layer": {"dd": c1_dd, "shadow": c1_sh, "verdict": c1,
+                                      "note": "影子侧=v1 表 meld 行（claim 型副露全量）"},
                 "c2_river_layer": {"dd": c2_dd, "shadow": c2_sh, "delta": c2_delta,
-                                   "tol": c2_tol, "verdict": c2},
+                                   "tol": c2_tol, "verdict": c2,
+                                   "note": "方案甲主判据：影子侧=DS confirmed_rows discard 面"},
                 "c3_conservation_obs": {"dd": c3_dd, "shadow": c3_sh, "delta": c3_delta,
-                                        "tol": c3_tol, "verdict": c3},
+                                        "tol": c3_tol, "verdict": c3,
+                                        "note": "方案甲：cf_discard+sh_meld"},
                 "c4_reason_map": {"unmapped": unmapped, "verdict": c4},
             },
             "owner_reconciliation": {"agree": agree, "disagree": disagree,
@@ -215,10 +254,11 @@ def main() -> None:
         print(f"== {name}")
         print(f"   守恒账 absorbed={seg_out['cons']['absorbed']} river={seg_out['cons']['river']}")
         print(f"   观测视图 kind 计数: {seg_out['obs_kind_counts']}")
-        print(f"   影子 discard={len(sh_discard)} meld={len(sh_meld)} unknown={len(sh_unknown)}")
+        print(f"   影子全量(v1) discard={len(sh_discard)} meld={len(sh_meld)} unknown={len(sh_unknown)}")
+        print(f"   DS confirmed_rows: discard={len(cf_discard)} unknown={len(cf_unknown)} 总={len(confirmed)}")
         print(f"   判据1 吸收层: DD {c1_dd} vs SH {c1_sh} → {c1}")
-        print(f"   判据2 入河层: DD {c2_dd} vs SH {c2_sh} Δ={c2_delta} tol={c2_tol} → {c2}")
-        print(f"   判据3 守恒等值: DD {c3_dd} vs SH {c3_sh} Δ={c3_delta} tol={c3_tol} → {c3}")
+        print(f"   判据2 入河层(方案甲): DD {c2_dd} vs confirmed {c2_sh} Δ={c2_delta} tol={c2_tol} → {c2}")
+        print(f"   判据3 守恒等值(方案甲): DD {c3_dd} vs {c3_sh} Δ={c3_delta} tol={c3_tol} → {c3}")
         print(f"   判据4 原因码: {c4}")
         print(f"   owner 对账: agree={agree} disagree={disagree} dd_unknown={dd_unknown} "
               f"sh_unjoined={sh_unknown_join}")

@@ -1,0 +1,1 @@
++    "MAHJONG_HAND_HINT_TILE_CHECK": "0",    # DS 修复轮 R3：hint 牌名校验（1换1 形态判假 + 产出前 2s 手牌观测出现率<0.5 判假；假 hint 不喂锚；r3_hint_check_quant.py 判别力 3假全杀/1真保留）

@@ -1,0 +1,17 @@
+{
+ "gpu": {
+  "slots": 104,
+  "settled": 91,
+  "kept": 81
+ },
+ "cpu": {
+  "slots": 83,
+  "settled": 64,
+  "kept": 59
+ },
+ "cross": {
+  "gpu_matched_in_cpu": 44,
+  "owner_agree": 25,
+  "note": "CPU 趟 67 帧（处理慢轮询少采），槽/事件覆盖低于 GPU 趟属处理瓶颈非识别差异；owner 一致率基于共同配对小样本"
+ }
+}

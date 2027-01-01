@@ -1,0 +1,165 @@
+{
+ "frozen_commit": "62a1b5d",
+ "verdict": "COMPATIBLE_FULL",
+ "checks": {
+  "GANG_SOURCE_VALUES": {
+   "frozen": [
+    "claimed_discard",
+    "hand_self_drawn",
+    "peng_upgrade",
+    "duplicate_of_peng",
+    "unknown_no_discard_evidence"
+   ],
+   "current": [
+    "claimed_discard",
+    "hand_self_drawn",
+    "peng_upgrade",
+    "duplicate_of_peng",
+    "unknown_no_discard_evidence"
+   ],
+   "ok": true
+  },
+  "gang_ledger_effect_map": {
+   "rows": {
+    "claimed_discard": {
+     "frozen": {
+      "discard_kept": true,
+      "rows": 1,
+      "reason_code": ""
+     },
+     "current": {
+      "discard_kept": true,
+      "rows": 1,
+      "reason_code": ""
+     }
+    },
+    "hand_self_drawn": {
+     "frozen": {
+      "discard_kept": false,
+      "rows": 0,
+      "reason_code": "gang_source:hand_self_drawn"
+     },
+     "current": {
+      "discard_kept": false,
+      "rows": 0,
+      "reason_code": "gang_source:hand_self_drawn"
+     }
+    },
+    "peng_upgrade": {
+     "frozen": {
+      "discard_kept": false,
+      "rows": 0,
+      "reason_code": "gang_source:peng_upgrade"
+     },
+     "current": {
+      "discard_kept": false,
+      "rows": 0,
+      "reason_code": "gang_source:peng_upgrade"
+     }
+    },
+    "duplicate_of_peng": {
+     "frozen": {
+      "discard_kept": false,
+      "rows": 0,
+      "reason_code": "gang_source:duplicate_of_peng"
+     },
+     "current": {
+      "discard_kept": false,
+      "rows": 0,
+      "reason_code": "gang_source:duplicate_of_peng"
+     }
+    },
+    "unknown_no_discard_evidence": {
+     "frozen": {
+      "discard_kept": false,
+      "rows": 0,
+      "reason_code": "gang_source:unknown_no_discard_evidence"
+     },
+     "current": {
+      "discard_kept": false,
+      "rows": 0,
+      "reason_code": "gang_source:unknown_no_discard_evidence"
+     }
+    }
+   },
+   "ok": true
+  },
+  "gang_source_of_verdicts": {
+   "rows": [
+    {
+     "meld": "南风None",
+     "claimed": [],
+     "frozen": "duplicate_of_peng",
+     "current": "duplicate_of_peng"
+    },
+    {
+     "meld": "南风None",
+     "claimed": [
+      "南风"
+     ],
+     "frozen": "claimed_discard",
+     "current": "claimed_discard"
+    },
+    {
+     "meld": "南风7",
+     "claimed": [],
+     "frozen": "claimed_discard",
+     "current": "claimed_discard"
+    },
+    {
+     "meld": "南风7",
+     "claimed": [
+      "南风"
+     ],
+     "frozen": "claimed_discard",
+     "current": "claimed_discard"
+    },
+    {
+     "meld": "南风None",
+     "claimed": [],
+     "frozen": "unknown_no_discard_evidence",
+     "current": "unknown_no_discard_evidence"
+    },
+    {
+     "meld": "南风None",
+     "claimed": [
+      "南风"
+     ],
+     "frozen": "claimed_discard",
+     "current": "claimed_discard"
+    }
+   ],
+   "ok": true
+  },
+  "same_time_peng_duplicate_window": {
+   "rows": [
+    {
+     "other_t": 12.5,
+     "frozen": true,
+     "current": true
+    },
+    {
+     "other_t": 13.5,
+     "frozen": false,
+     "current": false
+    },
+    {
+     "other_t": 12.0,
+     "frozen": true,
+     "current": true
+    }
+   ],
+   "ok": true
+  },
+  "consumption_surface": {
+   "consumed_symbols": [
+    "gang_source_of",
+    "gang_ledger_effect",
+    "same_time_peng_duplicate",
+    "GANG_SOURCE_VALUES"
+   ],
+   "workspace_diff_scope": "make_gang_candidate_event 扩展字段 anchor_age_s/anchor_weight（Qwen v2-F8，DD 零消费）",
+   "ok": true
+  }
+ }
+}

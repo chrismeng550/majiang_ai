@@ -1,0 +1,99 @@
+{
+ "source": "outputs\\handoff_1710\\QWEN\\shadow_tables_dense_100_145.json",
+ "seg": "100-145",
+ "n_ledger_rows": 259,
+ "claim_links": 10,
+ "claimed_left_owner_nonempty": 0,
+ "claimed_left_owner_nonempty_lids": [],
+ "claim_dangling_links": 0,
+ "claim_one_to_many": {},
+ "claim_detail": [
+  {
+   "linkid": 37,
+   "t": 104.5,
+   "left_tile": "南风",
+   "left_kind": "discard",
+   "right_kind": "meld",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 38,
+   "t": 104.5,
+   "left_tile": "南风",
+   "left_kind": "discard",
+   "right_kind": "meld",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 48,
+   "t": 105.7,
+   "left_tile": "2万",
+   "left_kind": "discard",
+   "right_kind": "meld",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 49,
+   "t": 106.0,
+   "left_tile": "2万",
+   "left_kind": "discard",
+   "right_kind": "meld",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 75,
+   "t": 121.0,
+   "left_tile": "南风",
+   "left_kind": "discard",
+   "right_kind": "meld",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 108,
+   "t": 126.4,
+   "left_tile": "发财",
+   "left_kind": "discard",
+   "right_kind": "meld",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 109,
+   "t": 126.4,
+   "left_tile": "7万",
+   "left_kind": "discard",
+   "right_kind": "meld",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 121,
+   "t": 127.6,
+   "left_tile": "6万",
+   "left_kind": "discard",
+   "right_kind": "meld",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 128,
+   "t": 128.5,
+   "left_tile": "2条",
+   "left_kind": "discard",
+   "right_kind": "discard",
+   "left_owner_empty": true
+  },
+  {
+   "linkid": 183,
+   "t": 144.1,
+   "left_tile": "北风",
+   "left_kind": "discard",
+   "right_kind": "discard",
+   "left_owner_empty": true
+  }
+ ],
+ "rename_supersedes_links": 0,
+ "c3_silent_lost": 0,
+ "verdicts": {
+  "claimed_link_only": "PASS",
+  "claim_one_to_many_guard": "PASS",
+  "c3_supersede_silent_lost": "PASS(zero-event)"
+ }
+}

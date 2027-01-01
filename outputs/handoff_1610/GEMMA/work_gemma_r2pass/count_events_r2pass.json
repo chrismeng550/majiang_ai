@@ -1,0 +1,11 @@
+{
+ "source": "reviewer 导出 D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1610\\GEMMA\\work_gemma_r2pass\\export_gemma_r2.json",
+ "alive_events": 105,
+ "cross_pass_pairs": 13,
+ "independent_events": 92,
+ "by_pass": {
+  "pass_00": 57,
+  "pass_01": 48
+ },
+ "rule": "协议 v2 §1：跨 pass（牌名,t±2s）一对一带 used 最近匹配去重；两趟口径"
+}

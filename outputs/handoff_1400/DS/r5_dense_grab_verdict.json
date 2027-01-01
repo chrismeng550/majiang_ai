@@ -1,0 +1,23 @@
+{
+ "probe": "r5_dense_grab_probe.py (165-185s 真实视频，MAHJONG_PLAY_DENSE 默认开)",
+ "dense_triggered": 8,
+ "aux_reads_total": 16,
+ "aux_alignment_to_trigger": [
+  {"aux_ts": 168.009, "trig_t": 168.609, "offset": -0.6},
+  {"aux_ts": 168.309, "trig_t": 168.609, "offset": -0.3},
+  {"aux_ts": 170.415, "trig_t": 171.015, "offset": -0.6},
+  {"aux_ts": 170.715, "trig_t": 171.015, "offset": -0.3},
+  {"aux_ts": 172.525, "trig_t": 173.125, "offset": -0.6},
+  {"aux_ts": 172.825, "trig_t": 173.125, "offset": -0.3},
+  {"aux_ts": 179.759, "trig_t": 180.359, "offset": -0.6},
+  {"aux_ts": 180.059, "trig_t": 180.359, "offset": -0.3}
+ ],
+ "future_frame_violations": 0,
+ "verdict": {
+  "grabbed_nonzero": "PASS（8 触发事件中 4 事件各 grabbed 2 帧，16 次 aux 读取全部命中 PLAY_DENSE_GAPS=(-0.6,-0.3) 档位）",
+  "no_future_frames": "PASS（16/16 读取 tt <= 闭包主帧 t，逐条对齐 offset∈{-0.6,-0.3}，0 越界）",
+  "zero_grab_events": "4 事件 0 grab 为预算守卫按设计工作：float(target_t)-t > PLAY_DENSE_MAX_LAG+0.8（追帧滞后>2.3s 不追）或 tt>target_t 跳过，非缺陷",
+  "before_after": "修复前 RT beat 60-160s 全段 s5_aux_read_n=0（特性死置）；修复后同型段 165-185s 20 帧内 16 次 aux 读取"
+ },
+ "VERDICT": "GRABBED_NONZERO_OK_HISTORY_ONLY"
+}

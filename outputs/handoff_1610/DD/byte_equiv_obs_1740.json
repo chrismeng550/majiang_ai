@@ -1,0 +1,258 @@
+{
+ "peng": {
+  "scenario": "peng",
+  "A_melds_json": {
+   "off_sha16": "d5d7192d22d2801d",
+   "on_sha16": "d5d7192d22d2801d",
+   "byte_identical": true
+  },
+  "B_api_payload": {
+   "off_sha16": "f6484e0e6f30d13f",
+   "on_sha16": "f6484e0e6f30d13f",
+   "byte_identical": true
+  },
+  "C_update_rows": {
+   "off_sha16": "f49a5e2d0ea3171f",
+   "on_sha16": "f49a5e2d0ea3171f",
+   "byte_identical": true
+  },
+  "D_conservation_rows": {
+   "off_sha16": "311877ea96c93833",
+   "on_sha16": "311877ea96c93833",
+   "byte_identical": true
+  },
+  "E_obs_view_smoke": {
+   "n_rows": 3,
+   "kinds": [
+    "obs_claimed",
+    "obs_meld_member"
+   ],
+   "ok": true
+  },
+  "verdict": "BYTE_IDENTICAL"
+ },
+ "gang_visual": {
+  "scenario": "gang_visual",
+  "A_melds_json": {
+   "off_sha16": "d81defd0639b8b27",
+   "on_sha16": "d81defd0639b8b27",
+   "byte_identical": true
+  },
+  "B_api_payload": {
+   "off_sha16": "0eeb036f9ebd850f",
+   "on_sha16": "0eeb036f9ebd850f",
+   "byte_identical": true
+  },
+  "C_update_rows": {
+   "off_sha16": "f49a5e2d0ea3171f",
+   "on_sha16": "f49a5e2d0ea3171f",
+   "byte_identical": true
+  },
+  "D_conservation_rows": {
+   "off_sha16": "e7ca212cc2070579",
+   "on_sha16": "e7ca212cc2070579",
+   "byte_identical": true
+  },
+  "E_obs_view_smoke": {
+   "n_rows": 3,
+   "kinds": [
+    "obs_claimed",
+    "obs_meld_member"
+   ],
+   "ok": true
+  },
+  "verdict": "BYTE_IDENTICAL"
+ },
+ "r3_three_way": {
+  "peng_absorb": {
+   "scene": "peng_absorb",
+   "groups": {
+    "A_melds_json": {
+     "base16": "d5d7192d22d2801d",
+     "cur0_16": "d5d7192d22d2801d",
+     "cur1_16": "d5d7192d22d2801d",
+     "base_eq_cur0": true
+    },
+    "B_api_payload": {
+     "base16": "f6484e0e6f30d13f",
+     "cur0_16": "f6484e0e6f30d13f",
+     "cur1_16": "f6484e0e6f30d13f",
+     "base_eq_cur0": true
+    },
+    "C_update_rows": {
+     "base16": "575d52be1758c42f",
+     "cur0_16": "575d52be1758c42f",
+     "cur1_16": "575d52be1758c42f",
+     "base_eq_cur0": true
+    },
+    "D_conservation_rows": {
+     "base16": "311877ea96c93833",
+     "cur0_16": "311877ea96c93833",
+     "cur1_16": "311877ea96c93833",
+     "base_eq_cur0": true
+    }
+   },
+   "E_obs_view_smoke": {
+    "n_rows": 3,
+    "kinds": [
+     "obs_claimed",
+     "obs_meld_member"
+    ],
+    "ok": true
+   },
+   "verdict": "BYTE_IDENTICAL"
+  },
+  "gang_visual": {
+   "scene": "gang_visual",
+   "groups": {
+    "A_melds_json": {
+     "base16": "d81defd0639b8b27",
+     "cur0_16": "d81defd0639b8b27",
+     "cur1_16": "d81defd0639b8b27",
+     "base_eq_cur0": true
+    },
+    "B_api_payload": {
+     "base16": "0eeb036f9ebd850f",
+     "cur0_16": "0eeb036f9ebd850f",
+     "cur1_16": "0eeb036f9ebd850f",
+     "base_eq_cur0": true
+    },
+    "C_update_rows": {
+     "base16": "39d0f15e6e3b45d6",
+     "cur0_16": "39d0f15e6e3b45d6",
+     "cur1_16": "39d0f15e6e3b45d6",
+     "base_eq_cur0": true
+    },
+    "D_conservation_rows": {
+     "base16": "e7ca212cc2070579",
+     "cur0_16": "e7ca212cc2070579",
+     "cur1_16": "e7ca212cc2070579",
+     "base_eq_cur0": true
+    }
+   },
+   "E_obs_view_smoke": {
+    "n_rows": 4,
+    "kinds": [
+     "obs_meld_member"
+    ],
+    "ok": true
+   },
+   "verdict": "BYTE_IDENTICAL"
+  },
+  "claimed_hit": {
+   "scene": "claimed_hit",
+   "groups": {
+    "A_melds_json": {
+     "base16": "e4ae51a7bbf12daf",
+     "cur0_16": "e4ae51a7bbf12daf",
+     "cur1_16": "e4ae51a7bbf12daf",
+     "base_eq_cur0": true
+    },
+    "B_api_payload": {
+     "base16": "6a404cafc653471c",
+     "cur0_16": "6a404cafc653471c",
+     "cur1_16": "6a404cafc653471c",
+     "base_eq_cur0": true
+    },
+    "C_update_rows": {
+     "base16": "e95d8e2b94939368",
+     "cur0_16": "e95d8e2b94939368",
+     "cur1_16": "e95d8e2b94939368",
+     "base_eq_cur0": true
+    },
+    "D_conservation_rows": {
+     "base16": "5b000ea02c353d66",
+     "cur0_16": "5b000ea02c353d66",
+     "cur1_16": "5b000ea02c353d66",
+     "base_eq_cur0": true
+    }
+   },
+   "E_obs_view_smoke": {
+    "n_rows": 3,
+    "kinds": [
+     "obs_claimed",
+     "obs_meld_member"
+    ],
+    "ok": true
+   },
+   "verdict": "BYTE_IDENTICAL"
+  },
+  "unknown_river": {
+   "scene": "unknown_river",
+   "groups": {
+    "A_melds_json": {
+     "base16": "4f53cda18c2baa0c",
+     "cur0_16": "4f53cda18c2baa0c",
+     "cur1_16": "4f53cda18c2baa0c",
+     "base_eq_cur0": true
+    },
+    "B_api_payload": {
+     "base16": "cd83cd7b559fc383",
+     "cur0_16": "cd83cd7b559fc383",
+     "cur1_16": "cd83cd7b559fc383",
+     "base_eq_cur0": true
+    },
+    "C_update_rows": {
+     "base16": "52a45e78a1168c5a",
+     "cur0_16": "52a45e78a1168c5a",
+     "cur1_16": "52a45e78a1168c5a",
+     "base_eq_cur0": true
+    },
+    "D_conservation_rows": {
+     "base16": "4f53cda18c2baa0c",
+     "cur0_16": "4f53cda18c2baa0c",
+     "cur1_16": "4f53cda18c2baa0c",
+     "base_eq_cur0": true
+    }
+   },
+   "E_obs_view_smoke": {
+    "n_rows": 1,
+    "kinds": [
+     "obs_river"
+    ],
+    "ok": true
+   },
+   "verdict": "BYTE_IDENTICAL"
+  },
+  "duplicate": {
+   "scene": "duplicate",
+   "groups": {
+    "A_melds_json": {
+     "base16": "3025ab85ca956f42",
+     "cur0_16": "3025ab85ca956f42",
+     "cur1_16": "3025ab85ca956f42",
+     "base_eq_cur0": true
+    },
+    "B_api_payload": {
+     "base16": "a59a85cd423353c2",
+     "cur0_16": "a59a85cd423353c2",
+     "cur1_16": "a59a85cd423353c2",
+     "base_eq_cur0": true
+    },
+    "C_update_rows": {
+     "base16": "8984913300e39618",
+     "cur0_16": "8984913300e39618",
+     "cur1_16": "8984913300e39618",
+     "base_eq_cur0": true
+    },
+    "D_conservation_rows": {
+     "base16": "d0da62de9c8399de",
+     "cur0_16": "d0da62de9c8399de",
+     "cur1_16": "d0da62de9c8399de",
+     "base_eq_cur0": true
+    }
+   },
+   "E_obs_view_smoke": {
+    "n_rows": 3,
+    "kinds": [
+     "obs_claimed",
+     "obs_meld_member"
+    ],
+    "ok": true
+   },
+   "verdict": "BYTE_IDENTICAL"
+  }
+ },
+ "r3_verdict": "PASS",
+ "r3_note": "BASE=62a1b5d 动态加载基线版（实例级绑定 _detect_melds/meld_ledger_rows）；C_update 已场景相关化（每场景独立出牌序列，跨场景不同哈希）；等价判据=CUR0(默认关)与 BASE 逐字节一致（CUR1 只验 E 冒烟）"
+}

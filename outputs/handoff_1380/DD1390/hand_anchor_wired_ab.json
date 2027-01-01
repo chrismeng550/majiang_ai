@@ -1,0 +1,358 @@
+{
+ "phases": [
+  40.0,
+  50.0,
+  60.0
+ ],
+ "note": "生产接线版(install_hand_anchor_hint)离线验收: A=不注入(对齐旧行为) B=全注入(归属常开+牌名门控回滚)",
+ "arms": {
+  "cache_dyn_40_100_s3.pkl": {
+   "A_baseline": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": false,
+    "label_hint": false,
+    "cross_phase_consistency": 0.5714,
+    "compared": 70,
+    "pairs": {
+     "40.0|50.0": 0.6333,
+     "40.0|60.0": 0.4,
+     "50.0|60.0": 0.65
+    },
+    "hand_anchor": {
+     "discard_detected_total": 15,
+     "discard_injected_total": 0,
+     "hand_anchor_slot_rate": 0.0,
+     "per_phase_stats": {
+      "40.0": {
+       "n_frames": 201,
+       "n_discard_detected": 5,
+       "n_discard_injected": 0,
+       "n_slots": 43,
+       "n_hand_anchor_slots": 0,
+       "owner_source_dist": {
+        "turn": 26,
+        "turn_recovered": 4
+       }
+      },
+      "50.0": {
+       "n_frames": 167,
+       "n_discard_detected": 5,
+       "n_discard_injected": 0,
+       "n_slots": 42,
+       "n_hand_anchor_slots": 0,
+       "owner_source_dist": {
+        "turn": 27,
+        "turn_recovered": 4
+       }
+      },
+      "60.0": {
+       "n_frames": 134,
+       "n_discard_detected": 5,
+       "n_discard_injected": 0,
+       "n_slots": 38,
+       "n_hand_anchor_slots": 0,
+       "owner_source_dist": {
+        "turn": 26
+       }
+      }
+     }
+    }
+   },
+   "B_wired_default": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": true,
+    "label_hint": false,
+    "cross_phase_consistency": 0.6,
+    "compared": 90,
+    "pairs": {
+     "40.0|50.0": 0.8286,
+     "40.0|60.0": 0.4286,
+     "50.0|60.0": 0.4815
+    },
+    "hand_anchor": {
+     "discard_detected_total": 15,
+     "discard_injected_total": 15,
+     "hand_anchor_slot_rate": 0.0488,
+     "per_phase_stats": {
+      "40.0": {
+       "n_frames": 201,
+       "n_discard_detected": 5,
+       "n_discard_injected": 5,
+       "n_slots": 43,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 32,
+        "turn_recovered": 2,
+        "hand": 2
+       }
+      },
+      "50.0": {
+       "n_frames": 167,
+       "n_discard_detected": 5,
+       "n_discard_injected": 5,
+       "n_slots": 42,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 32,
+        "turn_recovered": 2,
+        "hand": 2
+       }
+      },
+      "60.0": {
+       "n_frames": 134,
+       "n_discard_detected": 5,
+       "n_discard_injected": 5,
+       "n_slots": 38,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 26,
+        "turn_recovered": 4,
+        "hand": 2
+       }
+      }
+     }
+    }
+   },
+   "B_label_on": {
+    "cache": "cache_dyn_40_100_s3.pkl",
+    "inject": true,
+    "label_hint": true,
+    "cross_phase_consistency": 0.6889,
+    "compared": 90,
+    "pairs": {
+     "40.0|50.0": 0.8286,
+     "40.0|60.0": 0.5714,
+     "50.0|60.0": 0.6296
+    },
+    "hand_anchor": {
+     "discard_detected_total": 15,
+     "discard_injected_total": 15,
+     "hand_anchor_slot_rate": 0.0488,
+     "per_phase_stats": {
+      "40.0": {
+       "n_frames": 201,
+       "n_discard_detected": 5,
+       "n_discard_injected": 5,
+       "n_slots": 43,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 32,
+        "turn_recovered": 2,
+        "hand": 2
+       }
+      },
+      "50.0": {
+       "n_frames": 167,
+       "n_discard_detected": 5,
+       "n_discard_injected": 5,
+       "n_slots": 42,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 32,
+        "turn_recovered": 2,
+        "hand": 2
+       }
+      },
+      "60.0": {
+       "n_frames": 134,
+       "n_discard_detected": 5,
+       "n_discard_injected": 5,
+       "n_slots": 38,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 29,
+        "turn_recovered": 2,
+        "hand": 2
+       }
+      }
+     }
+    }
+   }
+  },
+  "cache_dyn_40_100.pkl": {
+   "A_baseline": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": false,
+    "label_hint": false,
+    "cross_phase_consistency": 0.5,
+    "compared": 48,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.1429,
+     "50.0|60.0": 0.1429
+    },
+    "hand_anchor": {
+     "discard_detected_total": 6,
+     "discard_injected_total": 0,
+     "hand_anchor_slot_rate": 0.0,
+     "per_phase_stats": {
+      "40.0": {
+       "n_frames": 67,
+       "n_discard_detected": 2,
+       "n_discard_injected": 0,
+       "n_slots": 24,
+       "n_hand_anchor_slots": 0,
+       "owner_source_dist": {
+        "turn": 18,
+        "turn_recovered": 2
+       }
+      },
+      "50.0": {
+       "n_frames": 55,
+       "n_discard_detected": 2,
+       "n_discard_injected": 0,
+       "n_slots": 23,
+       "n_hand_anchor_slots": 0,
+       "owner_source_dist": {
+        "turn": 18,
+        "turn_recovered": 2
+       }
+      },
+      "60.0": {
+       "n_frames": 44,
+       "n_discard_detected": 2,
+       "n_discard_injected": 0,
+       "n_slots": 25,
+       "n_hand_anchor_slots": 0,
+       "owner_source_dist": {
+        "turn": 23
+       }
+      }
+     }
+    }
+   },
+   "B_wired_default": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": true,
+    "label_hint": false,
+    "cross_phase_consistency": 0.6957,
+    "compared": 46,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.4615,
+     "50.0|60.0": 0.4615
+    },
+    "hand_anchor": {
+     "discard_detected_total": 6,
+     "discard_injected_total": 6,
+     "hand_anchor_slot_rate": 0.0833,
+     "per_phase_stats": {
+      "40.0": {
+       "n_frames": 67,
+       "n_discard_detected": 2,
+       "n_discard_injected": 2,
+       "n_slots": 24,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 16,
+        "turn_recovered": 2,
+        "hand": 2
+       }
+      },
+      "50.0": {
+       "n_frames": 55,
+       "n_discard_detected": 2,
+       "n_discard_injected": 2,
+       "n_slots": 23,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 16,
+        "turn_recovered": 2,
+        "hand": 2
+       }
+      },
+      "60.0": {
+       "n_frames": 44,
+       "n_discard_detected": 2,
+       "n_discard_injected": 2,
+       "n_slots": 25,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 16,
+        "turn_recovered": 4,
+        "hand": 2
+       }
+      }
+     }
+    }
+   },
+   "B_label_on": {
+    "cache": "cache_dyn_40_100.pkl",
+    "inject": true,
+    "label_hint": true,
+    "cross_phase_consistency": 0.7561,
+    "compared": 41,
+    "pairs": {
+     "40.0|50.0": 1.0,
+     "40.0|60.0": 0.5833,
+     "50.0|60.0": 0.5833
+    },
+    "hand_anchor": {
+     "discard_detected_total": 6,
+     "discard_injected_total": 6,
+     "hand_anchor_slot_rate": 0.0833,
+     "per_phase_stats": {
+      "40.0": {
+       "n_frames": 67,
+       "n_discard_detected": 2,
+       "n_discard_injected": 2,
+       "n_slots": 24,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 12,
+        "turn_recovered": 3,
+        "hand": 2
+       }
+      },
+      "50.0": {
+       "n_frames": 55,
+       "n_discard_detected": 2,
+       "n_discard_injected": 2,
+       "n_slots": 23,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 12,
+        "turn_recovered": 3,
+        "hand": 2
+       }
+      },
+      "60.0": {
+       "n_frames": 44,
+       "n_discard_detected": 2,
+       "n_discard_injected": 2,
+       "n_slots": 25,
+       "n_hand_anchor_slots": 2,
+       "owner_source_dist": {
+        "turn": 16,
+        "turn_recovered": 4,
+        "hand": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "density": {
+  "step1": {
+   "approx_density": 1.0,
+   "cross_phase_consistency": 0.6,
+   "discard_injected": 15
+  },
+  "step2": {
+   "approx_density": 0.5,
+   "cross_phase_consistency": 0.6053,
+   "discard_injected": 6
+  },
+  "step4": {
+   "approx_density": 0.25,
+   "cross_phase_consistency": 0.5143,
+   "discard_injected": 3
+  },
+  "step8": {
+   "approx_density": 0.125,
+   "cross_phase_consistency": 0.5714,
+   "discard_injected": 0
+  }
+ }
+}

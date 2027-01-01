@@ -1,0 +1,894 @@
+{
+ "unique_67_分歧清单": {
+  "声明": "单趟独有事件=另趟±2s内无同牌名配对，属跨趟未证实（识别不稳或漏检），用户校对时优先核对",
+  "仅pass_00": [
+   {
+    "t": 364.44,
+    "tile": "9筒",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 367.0,
+    "tile": "红中",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 370.49,
+    "tile": "9筒",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 371.42,
+    "tile": "9万",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 374.58,
+    "tile": "9万",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 376.84,
+    "tile": "发财",
+    "owner": "上家",
+    "src": "turn"
+   },
+   {
+    "t": 378.56,
+    "tile": "2筒",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 379.86,
+    "tile": "6万",
+    "owner": "上家",
+    "src": "turn"
+   },
+   {
+    "t": 379.86,
+    "tile": "2万",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 379.86,
+    "tile": "7筒",
+    "owner": "上家",
+    "src": "turn"
+   },
+   {
+    "t": 382.09,
+    "tile": "7条",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 384.62,
+    "tile": "红中",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 385.56,
+    "tile": "7条",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 394.06,
+    "tile": "西风",
+    "owner": "",
+    "src": "collision"
+   },
+   {
+    "t": 396.89,
+    "tile": "1筒",
+    "owner": "",
+    "src": "det"
+   },
+   {
+    "t": 417.7,
+    "tile": "红中",
+    "owner": "我",
+    "src": "det"
+   },
+   {
+    "t": 418.41,
+    "tile": "5万",
+    "owner": "",
+    "src": "det"
+   },
+   {
+    "t": 422.3,
+    "tile": "9筒",
+    "owner": "",
+    "src": "det"
+   },
+   {
+    "t": 422.62,
+    "tile": "发财",
+    "owner": "",
+    "src": "turn"
+   },
+   {
+    "t": 422.95,
+    "tile": "1条",
+    "owner": "对家",
+    "src": "turn_recovered"
+   },
+   {
+    "t": 426.42,
+    "tile": "北风",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 427.39,
+    "tile": "白板",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 429.3,
+    "tile": "北风",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 437.69,
+    "tile": "北风",
+    "owner": "",
+    "src": "det"
+   },
+   {
+    "t": 440.56,
+    "tile": "白板",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 441.19,
+    "tile": "8筒",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 441.19,
+    "tile": "东风",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 441.5,
+    "tile": "2万",
+    "owner": "",
+    "src": "turn"
+   },
+   {
+    "t": 449.12,
+    "tile": "红中",
+    "owner": "我",
+    "src": "turn_recovered"
+   },
+   {
+    "t": 454.28,
+    "tile": "白板",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 456.25,
+    "tile": "9万",
+    "owner": "我",
+    "src": "collision"
+   },
+   {
+    "t": 456.25,
+    "tile": "8筒",
+    "owner": "上家",
+    "src": "turn"
+   },
+   {
+    "t": 458.5,
+    "tile": "7条",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 458.5,
+    "tile": "9筒",
+    "owner": "上家",
+    "src": "turn"
+   }
+  ],
+  "仅pass_01": [
+   {
+    "t": 372.91,
+    "tile": "发财",
+    "owner": "上家",
+    "src": "turn"
+   },
+   {
+    "t": 375.83,
+    "tile": "5万",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 379.03,
+    "tile": "1筒",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 380.3,
+    "tile": "1筒",
+    "owner": "上家",
+    "src": "turn"
+   },
+   {
+    "t": 381.27,
+    "tile": "3条",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 382.2,
+    "tile": "红中",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 383.47,
+    "tile": "1筒",
+    "owner": "我",
+    "src": "collision"
+   },
+   {
+    "t": 385.36,
+    "tile": "9筒",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 387.92,
+    "tile": "红中",
+    "owner": "下家",
+    "src": "collision"
+   },
+   {
+    "t": 388.56,
+    "tile": "8条",
+    "owner": "",
+    "src": "collision"
+   },
+   {
+    "t": 388.56,
+    "tile": "发财",
+    "owner": "",
+    "src": "collision"
+   },
+   {
+    "t": 388.56,
+    "tile": "东风",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 388.56,
+    "tile": "9条",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 390.81,
+    "tile": "9筒",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 392.41,
+    "tile": "3筒",
+    "owner": "",
+    "src": "collision"
+   },
+   {
+    "t": 410.25,
+    "tile": "?",
+    "owner": "",
+    "src": "det"
+   },
+   {
+    "t": 417.03,
+    "tile": "白板",
+    "owner": "",
+    "src": "turn"
+   },
+   {
+    "t": 418.31,
+    "tile": "4万",
+    "owner": "",
+    "src": "det"
+   },
+   {
+    "t": 421.52,
+    "tile": "红中",
+    "owner": "我",
+    "src": "det"
+   },
+   {
+    "t": 422.48,
+    "tile": "9万",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 425.38,
+    "tile": "1条",
+    "owner": "我",
+    "src": "turn_recovered"
+   },
+   {
+    "t": 426.03,
+    "tile": "发财",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 427.31,
+    "tile": "红中",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 429.2,
+    "tile": "西风",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 437.8,
+    "tile": "红中",
+    "owner": "下家",
+    "src": "turn"
+   },
+   {
+    "t": 443.25,
+    "tile": "东风",
+    "owner": "我",
+    "src": "turn"
+   },
+   {
+    "t": 446.72,
+    "tile": "东风",
+    "owner": "我",
+    "src": "collision"
+   },
+   {
+    "t": 450.27,
+    "tile": "东风",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 451.25,
+    "tile": "红中",
+    "owner": "",
+    "src": "turn"
+   },
+   {
+    "t": 451.25,
+    "tile": "发财",
+    "owner": "",
+    "src": "turn"
+   },
+   {
+    "t": 451.58,
+    "tile": "9筒",
+    "owner": "",
+    "src": "collision"
+   },
+   {
+    "t": 452.83,
+    "tile": "1条",
+    "owner": "对家",
+    "src": "turn"
+   },
+   {
+    "t": 454.75,
+    "tile": "7条",
+    "owner": "上家",
+    "src": "collision"
+   }
+  ]
+ },
+ "落定到存活过滤说明": {
+  "pass_00": {
+   "槽总数": 104,
+   "落定槽": 91,
+   "存活": 81,
+   "存活=落定存活+未落定存活说明": "存活规则不要求落定（owner 可空），空 owner 条目标 needs_owner_check",
+   "过滤账": {
+    "段外": 0,
+    "meld源排除": 20,
+    "重复去重": 3,
+    "未过滤落定+未落定": 81
+   },
+   "账闭合": true
+  },
+  "pass_01": {
+   "槽总数": 106,
+   "落定槽": 82,
+   "存活": 80,
+   "存活=落定存活+未落定存活说明": "存活规则不要求落定（owner 可空），空 owner 条目标 needs_owner_check",
+   "过滤账": {
+    "段外": 0,
+    "meld源排除": 23,
+    "重复去重": 3,
+    "未过滤落定+未落定": 80
+   },
+   "账闭合": true
+  },
+  "pass_00_排除明细": [
+   {
+    "seq": 39,
+    "t": 360.0,
+    "tile": "9万",
+    "src": "turn",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "同(owner,tile)±2s重复"
+   },
+   {
+    "seq": 42,
+    "t": 360.0,
+    "tile": "9万",
+    "src": "turn",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "同(owner,tile)±2s重复"
+   },
+   {
+    "seq": 2,
+    "t": 360.0,
+    "tile": "北风",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 3,
+    "t": 360.0,
+    "tile": "3筒",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 4,
+    "t": 360.0,
+    "tile": "8万",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 15,
+    "t": 360.0,
+    "tile": "3条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 17,
+    "t": 360.0,
+    "tile": "?",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 19,
+    "t": 360.0,
+    "tile": "1条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 30,
+    "t": 360.0,
+    "tile": "2筒",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 31,
+    "t": 360.0,
+    "tile": "1条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 32,
+    "t": 360.0,
+    "tile": "9条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "我",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 33,
+    "t": 360.0,
+    "tile": "1条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 47,
+    "t": 362.22,
+    "tile": "白板",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "我",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 80,
+    "t": 378.56,
+    "tile": "西风",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 178,
+    "t": 422.62,
+    "tile": "?",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 180,
+    "t": 422.62,
+    "tile": "8万",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 183,
+    "t": 423.27,
+    "tile": "?",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 185,
+    "t": 425.14,
+    "tile": "红中",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 192,
+    "t": 425.14,
+    "tile": "2条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 188,
+    "t": 425.47,
+    "tile": "1条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "我",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 193,
+    "t": 427.06,
+    "tile": "发财",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 201,
+    "t": 431.91,
+    "tile": "白板",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "我",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 214,
+    "t": 441.19,
+    "tile": "东风",
+    "src": "turn",
+    "settled": false,
+    "owner": "",
+    "excluded": "同(owner,tile)±2s重复"
+   }
+  ],
+  "pass_01_排除明细": [
+   {
+    "seq": 39,
+    "t": 360.0,
+    "tile": "9万",
+    "src": "turn",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "同(owner,tile)±2s重复"
+   },
+   {
+    "seq": 42,
+    "t": 360.0,
+    "tile": "9万",
+    "src": "turn",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "同(owner,tile)±2s重复"
+   },
+   {
+    "seq": 2,
+    "t": 360.0,
+    "tile": "北风",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 3,
+    "t": 360.0,
+    "tile": "3筒",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 4,
+    "t": 360.0,
+    "tile": "8万",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 7,
+    "t": 360.0,
+    "tile": "7万",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 9,
+    "t": 360.0,
+    "tile": "8万",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 15,
+    "t": 360.0,
+    "tile": "3条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 17,
+    "t": 360.0,
+    "tile": "?",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 19,
+    "t": 360.0,
+    "tile": "1条",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 30,
+    "t": 360.0,
+    "tile": "2筒",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 31,
+    "t": 360.0,
+    "tile": "1条",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 32,
+    "t": 360.0,
+    "tile": "9条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 33,
+    "t": 360.0,
+    "tile": "1条",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 37,
+    "t": 360.0,
+    "tile": "2万",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 47,
+    "t": 363.55,
+    "tile": "白板",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "我",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 60,
+    "t": 375.83,
+    "tile": "9万",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 70,
+    "t": 379.03,
+    "tile": "6万",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 73,
+    "t": 379.03,
+    "tile": "3筒",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 75,
+    "t": 379.03,
+    "tile": "7筒",
+    "src": "meld_zone",
+    "settled": false,
+    "owner": "",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 78,
+    "t": 380.3,
+    "tile": "西风",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 95,
+    "t": 385.36,
+    "tile": "7条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "下家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 97,
+    "t": 386.95,
+    "tile": "5条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "对家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 116,
+    "t": 388.56,
+    "tile": "4条",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 182,
+    "t": 423.45,
+    "tile": "?",
+    "src": "meld_zone",
+    "settled": true,
+    "owner": "上家",
+    "excluded": "meld源"
+   },
+   {
+    "seq": 210,
+    "t": 441.3,
+    "tile": "东风",
+    "src": "turn",
+    "settled": false,
+    "owner": "",
+    "excluded": "同(owner,tile)±2s重复"
+   }
+  ]
+ },
+ "meld排除统计": {
+  "pass_00": {
+   "meld_src_排除数": 20,
+   "槽内 meld_zone 源总数": 20
+  },
+  "pass_01": {
+   "meld_src_排除数": 23,
+   "槽内 meld_zone 源总数": 23
+  }
+ }
+}

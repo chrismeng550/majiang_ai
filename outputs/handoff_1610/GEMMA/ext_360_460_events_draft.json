@@ -1,0 +1,972 @@
+{
+ "pass_00": [
+  {
+   "t": 360.0,
+   "tile": "红中",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "东风",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9筒",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "东风",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "3条",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "发财",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "西风",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "发财",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "北风",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9万",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9万",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "1条",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "8条",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9条",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "2万",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "1万",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9条",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "7条",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "6万",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "5万",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9万",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "2条",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 364.44,
+   "tile": "9筒",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 368.89,
+   "tile": "?",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 369.52,
+   "tile": "1筒",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 369.52,
+   "tile": "7万",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 367.0,
+   "tile": "红中",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 373.62,
+   "tile": "3筒",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 374.58,
+   "tile": "9万",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 370.49,
+   "tile": "9筒",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 371.42,
+   "tile": "9万",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 376.2,
+   "tile": "3筒",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 376.84,
+   "tile": "发财",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 378.56,
+   "tile": "2筒",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 379.86,
+   "tile": "3筒",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 379.86,
+   "tile": "3筒",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 382.09,
+   "tile": "西风",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 382.09,
+   "tile": "7条",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 382.09,
+   "tile": "?",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 379.86,
+   "tile": "7条",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 379.86,
+   "tile": "6万",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 379.86,
+   "tile": "2万",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 379.86,
+   "tile": "7筒",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 384.62,
+   "tile": "红中",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 385.56,
+   "tile": "7条",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 388.81,
+   "tile": "9条",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 394.06,
+   "tile": "西风",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 396.89,
+   "tile": "1筒",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 417.7,
+   "tile": "红中",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 418.41,
+   "tile": "5万",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 421.97,
+   "tile": "南风",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 422.3,
+   "tile": "白板",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 422.3,
+   "tile": "9筒",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 422.62,
+   "tile": "发财",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 426.42,
+   "tile": "北风",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 427.06,
+   "tile": "红中",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 427.39,
+   "tile": "白板",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 427.39,
+   "tile": "白板",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 422.95,
+   "tile": "1条",
+   "owner": "对家",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 428.36,
+   "tile": "?",
+   "owner": "上家",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 429.3,
+   "tile": "北风",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 434.45,
+   "tile": "?",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 437.69,
+   "tile": "北风",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 440.88,
+   "tile": "东风",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 441.19,
+   "tile": "8筒",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 441.19,
+   "tile": "东风",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 441.5,
+   "tile": "2万",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 443.08,
+   "tile": "东风",
+   "owner": "上家",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 443.7,
+   "tile": "9万",
+   "owner": "我",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 445.91,
+   "tile": "发财",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 440.56,
+   "tile": "白板",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 446.86,
+   "tile": "红中",
+   "owner": "上家",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 449.12,
+   "tile": "红中",
+   "owner": "我",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 454.28,
+   "tile": "白板",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 454.61,
+   "tile": "东风",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 456.25,
+   "tile": "9筒",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 456.25,
+   "tile": "9万",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 456.25,
+   "tile": "8筒",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 458.16,
+   "tile": "发财",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 458.5,
+   "tile": "7条",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 458.5,
+   "tile": "9筒",
+   "owner": "上家",
+   "owner_source": "turn"
+  }
+ ],
+ "pass_01": [
+  {
+   "t": 360.0,
+   "tile": "红中",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "东风",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9筒",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "东风",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "3条",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "发财",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "西风",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "发财",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "北风",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9万",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9万",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "1条",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "8条",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9条",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "2万",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "1万",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9条",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "7条",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "6万",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "5万",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "9万",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 360.0,
+   "tile": "2条",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 369.03,
+   "tile": "?",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 370.34,
+   "tile": "1筒",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 370.34,
+   "tile": "7万",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 372.91,
+   "tile": "发财",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 373.86,
+   "tile": "3筒",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 375.83,
+   "tile": "3筒",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 375.83,
+   "tile": "5万",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 379.03,
+   "tile": "3筒",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 379.03,
+   "tile": "1筒",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 380.3,
+   "tile": "1筒",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 381.27,
+   "tile": "3筒",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 381.27,
+   "tile": "7条",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 381.27,
+   "tile": "?",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 382.2,
+   "tile": "西风",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 382.2,
+   "tile": "红中",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 383.47,
+   "tile": "1筒",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 385.36,
+   "tile": "9筒",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 381.27,
+   "tile": "3条",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 387.92,
+   "tile": "红中",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 388.56,
+   "tile": "8条",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 388.56,
+   "tile": "发财",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 388.56,
+   "tile": "9条",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 388.56,
+   "tile": "东风",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 388.56,
+   "tile": "9条",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 390.81,
+   "tile": "9筒",
+   "owner": "我",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 392.41,
+   "tile": "3筒",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 410.25,
+   "tile": "?",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 418.31,
+   "tile": "4万",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 421.52,
+   "tile": "红中",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 421.84,
+   "tile": "白板",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 421.84,
+   "tile": "南风",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 417.03,
+   "tile": "白板",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 427.31,
+   "tile": "?",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 427.31,
+   "tile": "白板",
+   "owner": "对家",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 427.31,
+   "tile": "红中",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 422.48,
+   "tile": "9万",
+   "owner": "对家",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 425.38,
+   "tile": "1条",
+   "owner": "我",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 426.03,
+   "tile": "发财",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 427.31,
+   "tile": "红中",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 429.2,
+   "tile": "西风",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 440.64,
+   "tile": "东风",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 435.86,
+   "tile": "?",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 443.25,
+   "tile": "东风",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 443.25,
+   "tile": "9万",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 437.8,
+   "tile": "红中",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 443.25,
+   "tile": "东风",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 446.08,
+   "tile": "发财",
+   "owner": "上家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 446.72,
+   "tile": "东风",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 446.72,
+   "tile": "红中",
+   "owner": "下家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 450.27,
+   "tile": "东风",
+   "owner": "对家",
+   "owner_source": "turn"
+  },
+  {
+   "t": 451.25,
+   "tile": "红中",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 451.58,
+   "tile": "9筒",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 452.83,
+   "tile": "东风",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 452.83,
+   "tile": "1条",
+   "owner": "对家",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 454.75,
+   "tile": "7条",
+   "owner": "上家",
+   "owner_source": "turn_recovered"
+  },
+  {
+   "t": 456.31,
+   "tile": "发财",
+   "owner": "我",
+   "owner_source": "turn"
+  },
+  {
+   "t": 451.25,
+   "tile": "发财",
+   "owner": "",
+   "owner_source": ""
+  },
+  {
+   "t": 456.95,
+   "tile": "9筒",
+   "owner": "",
+   "owner_source": ""
+  }
+ ]
+}

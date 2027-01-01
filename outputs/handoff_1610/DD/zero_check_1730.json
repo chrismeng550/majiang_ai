@@ -1,0 +1,46 @@
+{
+ "segment": "dense_100_145",
+ "flags": {
+  "MAHJONG_MELD_LEDGER": "1",
+  "MAHJONG_GANG_SOURCE_LEDGER": "1"
+ },
+ "absorbed": 7,
+ "river": 41,
+ "gang_skipped": 1,
+ "gang_skipped_detail": [
+  {
+   "account": "下家 的 ming_gang 不记打牌（duplicate_of_peng）",
+   "reason_code": "gang_source:duplicate_of_peng"
+  }
+ ],
+ "no_prev_total": 4,
+ "no_prev_gang": 0,
+ "no_prev_peng": 4,
+ "no_prev_detail": [
+  {
+   "account": "被 上家 的 peng 吸收",
+   "action": "peng",
+   "tile": "白板",
+   "player": null
+  },
+  {
+   "account": "被 下家 的 peng 吸收",
+   "action": "peng",
+   "tile": "南风",
+   "player": null
+  },
+  {
+   "account": "被 我 的 peng 吸收",
+   "action": "peng",
+   "tile": "2万",
+   "player": null
+  },
+  {
+   "account": "被 下家 的 peng 吸收",
+   "action": "peng",
+   "tile": "2万",
+   "player": null
+  }
+ ],
+ "verdict": "PASS"
+}
