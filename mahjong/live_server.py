@@ -253,7 +253,9 @@ ORIGIN_CAPTURE_MIN_SAMPLES = 2
 # Step 5A：播放中出牌追拍 / 手来向 v2 增强（env MAHJONG_PLAY_DENSE / MAHJONG_ORIGIN_V2 一键回退）
 ORIGIN_FRESH_WINDOW = 1.2      # first_t 在此窗口内的轨迹视为“新出牌”，允许算手来向（不被 known 跳过）
 PENDING_ORIGIN_TTL = 2.0       # 追拍算出的 origin 待回填有效期（秒）
-PLAY_DENSE_GAPS = (0.3, 0.6)   # 追拍帧相对本帧的时间偏移（秒）
+PLAY_DENSE_GAPS = (-0.6, -0.3)   # DS R5：追拍帧相对本帧的时间偏移（秒，历史窗口）。出牌落定前的
+# 0.3~0.6s 才是"手→桌面"过程画面（手来向证据源）；旧值 (0.3, 0.6) 是未来帧，被"禁止读未来帧"
+# 铁律守卫（tt > run_t 跳过）全杀 → grabbed 恒 0（RT beat 60–160s aux 读取 0 自证），特性死置。
 PLAY_DENSE_MAX_FRAMES = 2      # 每个出牌事件最多补 2 帧
 PLAY_DENSE_MIN_INTERVAL = 2.0  # 两次追拍的全局最小间隔（秒）
 PLAY_DENSE_MAX_LAG = 1.5       # 结果已落后目标超过该值就不再补帧（不追赶）
@@ -264,7 +266,7 @@ ORIGIN_CALIB_TABLE = ((0.0, 0.0), (0.30, 0.30), (0.45, 0.45), (0.55, 0.62),
                       (0.65, 0.72), (0.80, 0.82), (1.0, 0.92))
 ORIGIN_B_VETO = 0.65           # B 窗口强到该值且与 A 冲突时，整窗判歧义（否决）
 ORIGIN_WINDOW_A = (-0.4, 0.4)  # A 窗口：t±0.4 全帧
-ORIGIN_WINDOW_B = (0.0, 0.65)  # B 窗口：t→t+0.3/0.6 追拍段
+ORIGIN_WINDOW_B = (-0.65, 0.0)  # DS R5：B 窗口随追拍历史化翻转：t-0.6/-0.3 追拍段（原 (0.0, 0.65) 未来段已死置）
 # “回放已保存结果”是按时段混合的：只有当前时间点 ±该窗口内有保存的事件/手牌快照才回放，
 # 其余时段照常实时识别并继续保存；saved_mode 只是用户手动开关（默认关）。
 SAVED_NEAR_TOL = 5.0
@@ -1477,6 +1479,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             # 4.6) Step 5A：播放中出牌时刻追拍（轻量抓拍，不跑检测/分类模型）
             #      新出牌轨迹出现的瞬间，手→桌面的过程只有 0.3~0.6s，~1fps 主帧拍不到 →
             #      手来向证据在播放态几乎恒为 0（Step 5A 诊断：sparse_play 可用率 0%）。
+            #      DS R5：追拍帧改为历史窗口（本帧之前 0.3/0.6s）——手→桌面动作发生在
+            #      出牌落定"前"，未来帧本来就不存在证据且被铁律守卫全杀（grabbed 恒 0）；
             #      这里只 read_at + 缩图进 recent_frames，并用密帧窗口就地算 origin 挂账
             #      （pending_origins），下一帧 _run 按框回填；预算：每事件 <=2 帧、
             #      全局间隔 >=PLAY_DENSE_MIN_INTERVAL、结果落后目标 >PLAY_DENSE_MAX_LAG 不追。
@@ -1493,7 +1497,8 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 grabbed = 0
                 for k in PLAY_DENSE_GAPS:
                     tt = round(t + k, 3)
-                    # 严禁读当前主帧 run_t 之后的未来画面用于归属/证据判断
+                    # 严禁读当前主帧 run_t 之后的未来画面用于归属/证据判断；
+                    # 历史偏移（k<0）天然 tt <= run_t，守卫只拦网格/异常组合下的越界
                     if grabbed >= PLAY_DENSE_MAX_FRAMES or tt >= record.end_time or tt > run_t + 1e-6:
                         continue
                     if tt > float(record.target_t) + 1e-6 or float(record.target_t) - t > PLAY_DENSE_MAX_LAG + 0.8:

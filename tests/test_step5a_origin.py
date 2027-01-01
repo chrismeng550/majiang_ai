@@ -195,9 +195,12 @@ def test_has_new_discard_track_skips_meld_and_claimed():
 
 
 def test_play_dense_budget_constants():
-    # 每事件最多 2 帧、间隔 0.3/0.6s、全局最小间隔与滞后上限
+    # 每事件最多 2 帧、全局最小间隔与滞后上限
     assert PLAY_DENSE_MAX_FRAMES == 2
-    assert PLAY_DENSE_GAPS == (0.3, 0.6)
+    # DS R5：历史窗口偏移——出牌落定前 0.3/0.6s 才有"手→桌面"过程画面；
+    # 旧 (0.3, 0.6) 是未来帧，被"禁止读未来帧"铁律守卫（tt > run_t 跳过）全杀，grabbed 恒 0
+    assert PLAY_DENSE_GAPS == (-0.6, -0.3)
+    assert all(k < 0 for k in PLAY_DENSE_GAPS)   # 未来帧铁律：追拍只读本帧之前的历史画面
     assert PLAY_DENSE_MIN_INTERVAL >= 1.0
     assert PLAY_DENSE_MAX_LAG <= 2.0
     assert ORIGIN_FRESH_WINDOW <= 2.0
@@ -304,7 +307,8 @@ def test_origin_window_frames_filters_and_sorts():
     frames = [(9.5, "a"), (9.7, "b"), (10.0, "c"), (10.3, "d"), (10.4, "e"), (10.8, "f")]
     got = _origin_window_frames(frames, 10.0, -0.4, 0.4)
     assert [x[1] for x in got] == ["b", "c", "d", "e"]     # 边界含在内，按时间升序
-    assert _origin_window_frames(frames, 10.0, 0.0, 0.65) == [(10.0, "c"), (10.3, "d"), (10.4, "e")]
+    # DS R5：B 窗随追拍历史化翻转为 (-0.65, 0.0)——出牌落定前的手→桌面段
+    assert _origin_window_frames(frames, 10.0, -0.65, 0.0) == [(9.5, "a"), (9.7, "b"), (10.0, "c")]
     assert _origin_window_frames([], 10.0, -0.4, 0.4) == []
     # 乱序输入也按时间排序
     assert [x[1] for x in _origin_window_frames([(10.3, "d"), (10.0, "c")], 10.0, -0.4, 0.4)] == ["c", "d"]
