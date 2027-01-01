@@ -1,0 +1,150 @@
+{
+ "dense_100_145": {
+  "seg": "dense_100_145",
+  "seg_note": "100-145s 真机素材（60-160s 判据段内）",
+  "n_frames": 151,
+  "dd": {
+   "absorbed_rows": 8,
+   "river_rows": 41,
+   "river_unknown_rows": 40,
+   "owner_unresolved_rows": 40,
+   "no_prev_evidence_rows": 5,
+   "unknown_rate_absorbed": 0.875,
+   "from_player_filled_numerator": 1,
+   "from_player_filled_old_denom_rate": 0.125,
+   "from_player_gt_rate": "不可判定（GT 未校对，分母=GT 有证据的副露吸收事件缺失）",
+   "melds_total": 8
+  },
+  "qwen_shadow": {
+   "discard_rows": 88,
+   "unknown_rows": 163,
+   "meld_rows": 8,
+   "unknown_rate_all": 0.6494,
+   "reason_dist": {
+    "expired_unsettled": 141,
+    "no_tile_evidence": 0,
+    "multi_change_ambiguous": 0,
+    "hand_inferred_no_track": 22
+   }
+  },
+  "checks": {
+   "absorbed_vs_meld": {
+    "dd": 8,
+    "shadow": 8,
+    "equal": true
+   },
+   "total_conservation": {
+    "dd": 49,
+    "shadow": 259
+   },
+   "granularity_residual": {
+    "dd_owner_unresolved": 40,
+    "shadow_unknown_sum": 163
+   },
+   "an_gang_extra_rows_single_counted": 5
+  }
+ },
+ "dense_40_100": {
+  "seg": "dense_40_100",
+  "seg_note": "40-100s 离线好段（仅回归口径，不作判据）",
+  "n_frames": 201,
+  "dd": {
+   "absorbed_rows": 3,
+   "river_rows": 31,
+   "river_unknown_rows": 31,
+   "owner_unresolved_rows": 31,
+   "no_prev_evidence_rows": 1,
+   "unknown_rate_absorbed": 1.0,
+   "from_player_filled_numerator": 0,
+   "from_player_filled_old_denom_rate": 0.0,
+   "from_player_gt_rate": "不可判定（GT 未校对，分母=GT 有证据的副露吸收事件缺失）",
+   "melds_total": 3
+  },
+  "qwen_shadow": {
+   "discard_rows": 47,
+   "unknown_rows": 120,
+   "meld_rows": 3,
+   "unknown_rate_all": 0.7186,
+   "reason_dist": {
+    "expired_unsettled": 74,
+    "no_tile_evidence": 0,
+    "multi_change_ambiguous": 0,
+    "hand_inferred_no_track": 46
+   }
+  },
+  "checks": {
+   "absorbed_vs_meld": {
+    "dd": 3,
+    "shadow": 3,
+    "equal": true
+   },
+   "total_conservation": {
+    "dd": 34,
+    "shadow": 170
+   },
+   "granularity_residual": {
+    "dd_owner_unresolved": 31,
+    "shadow_unknown_sum": 120
+   },
+   "an_gang_extra_rows_single_counted": 1
+  }
+ },
+ "sparse_40_100": {
+  "seg": "sparse_40_100",
+  "seg_note": "40-100s 离线好段（仅回归口径，不作判据）",
+  "n_frames": 67,
+  "dd": {
+   "absorbed_rows": 3,
+   "river_rows": 25,
+   "river_unknown_rows": 25,
+   "owner_unresolved_rows": 25,
+   "no_prev_evidence_rows": 2,
+   "unknown_rate_absorbed": 1.0,
+   "from_player_filled_numerator": 0,
+   "from_player_filled_old_denom_rate": 0.0,
+   "from_player_gt_rate": "不可判定（GT 未校对，分母=GT 有证据的副露吸收事件缺失）",
+   "melds_total": 3
+  },
+  "qwen_shadow": {
+   "discard_rows": 31,
+   "unknown_rows": 105,
+   "meld_rows": 3,
+   "unknown_rate_all": 0.7721,
+   "reason_dist": {
+    "expired_unsettled": 71,
+    "no_tile_evidence": 0,
+    "multi_change_ambiguous": 0,
+    "hand_inferred_no_track": 34
+   }
+  },
+  "checks": {
+   "absorbed_vs_meld": {
+    "dd": 3,
+    "shadow": 3,
+    "equal": true
+   },
+   "total_conservation": {
+    "dd": 28,
+    "shadow": 139
+   },
+   "granularity_residual": {
+    "dd_owner_unresolved": 25,
+    "shadow_unknown_sum": 105
+   },
+   "an_gang_extra_rows_single_counted": 2
+  }
+ },
+ "_attribution_notes": {
+  "check2_total_conservation_delta": {
+   "root_cause": "口径差异非缺陷：DD meld_ledger_rows 只记 confirmed 入河轨迹（_chain 口径）；Qwen 影子对'曾观测上桌'的每个候选落行（observational 口径，含 tentative 碎片轨/未确认即超时候选 unknown=expired_unsettled 141 行 + 手侧推断 hand_inferred_no_track 22 行）。",
+   "evidence_dense_100_145": "影子 unknown 有 track 行=141（样本 lid39 白板 first_t=100.0 t_settled=108.1 expired_unsettled——同 track 在 DD 侧被 peng 吸收记 absorbed 行）；影子 unknown 无 track（手侧推断）=22；影子 discard 88 行 owner 全空（影子第一版不求解归属）。",
+   "normalization_rule_proposal": "对账归一分两层：①吸收行层 DD absorbed == 影子 meld 行（PASS 8==8/3==3/3==3）；②入河层不做行数等值断言，改为'影子 discard+unknown(有track) - DD river = 影子观测口径多出的未确认候选行数'单独计量（dense_100_145: 229-49=180），并入 Qwen C3/C4 已知 append-only/碎片轨语义差异，待影子 v2 与 DD 口径对齐后再定等值判据。"
+  },
+  "check3_granularity_residual_violation": {
+   "root_cause": "同上：DD owner_unresolved 只覆盖 confirmed 入河未识别行；影子 unknown 四档含未确认候选。DD 40 < 影子 163 是分母口径不同，非 DD 漏行。",
+   "rule_correction": "reason_codes_v1.md §4-3 的'≥'断言错误地假设同分母，作废；改为分口径各自统计（本表 dd/qwen_shadow 两节）。"
+  },
+  "an_gang_single_counting": "裁决执行项：暗杠误标多记行（no_prev_evidence 的 4 张明牌杠形态）单独计数（5/1/2），不混入重复判据。",
+  "from_player_rate": "新口径分母=GT 有证据的副露吸收事件；GT 未校对→不可判定。分子 dense_100_145=1（白板 peng owner=下家 evidence=turn），旧口径 1/8=12.5%。"
+ }
+}

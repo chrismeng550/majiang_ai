@@ -1,0 +1,52 @@
+{
+ "baseline_commit": "ef71950",
+ "api_byte_compare": true,
+ "scenarios": {
+  "peng_absorb": {
+   "melds_byte_identical": true,
+   "api_payload_byte_identical": true,
+   "byte_identical": true,
+   "n_melds_baseline": 1,
+   "api_payload_baseline": "{\"melds\": [{\"id\": 1, \"t\": 14.0, \"player\": \"上家\", \"action\": \"peng\", \"tile\": \"白板\", \"tiles\": [\"白板\", \"白板\", \"白板\"], \"from_player\": \"对家\", \"from_tile\": \"白板\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [2, 3], \"from_track_id\": 1, \"boxes\": [[1500.0, 100.0, 1560.0, 160.0], [1570.0, 100.0, 1630.0, 160.0]]}]}",
+   "api_payload_current": "{\"melds\": [{\"id\": 1, \"t\": 14.0, \"player\": \"上家\", \"action\": \"peng\", \"tile\": \"白板\", \"tiles\": [\"白板\", \"白板\", \"白板\"], \"from_player\": \"对家\", \"from_tile\": \"白板\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [2, 3], \"from_track_id\": 1, \"boxes\": [[1500.0, 100.0, 1560.0, 160.0], [1570.0, 100.0, 1630.0, 160.0]]}]}",
+   "first_diff_note": ""
+  },
+  "gang_visual4": {
+   "melds_byte_identical": true,
+   "api_payload_byte_identical": true,
+   "byte_identical": true,
+   "n_melds_baseline": 1,
+   "api_payload_baseline": "{\"melds\": [{\"id\": 1, \"t\": 12.0, \"player\": \"上家\", \"action\": \"ming_gang\", \"tile\": \"南风\", \"tiles\": [\"南风\", \"南风\", \"南风\", \"南风\"], \"from_player\": \"\", \"from_tile\": \"\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [1, 2, 3, 4], \"from_track_id\": null, \"boxes\": [[1500.0, 100.0, 1560.0, 160.0], [1570.0, 100.0, 1630.0, 160.0], [1640.0, 100.0, 1700.0, 160.0], [1710.0, 100.0, 1770.0, 160.0]]}]}",
+   "api_payload_current": "{\"melds\": [{\"id\": 1, \"t\": 12.0, \"player\": \"上家\", \"action\": \"ming_gang\", \"tile\": \"南风\", \"tiles\": [\"南风\", \"南风\", \"南风\", \"南风\"], \"from_player\": \"\", \"from_tile\": \"\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [1, 2, 3, 4], \"from_track_id\": null, \"boxes\": [[1500.0, 100.0, 1560.0, 160.0], [1570.0, 100.0, 1630.0, 160.0], [1640.0, 100.0, 1700.0, 160.0], [1710.0, 100.0, 1770.0, 160.0]]}]}",
+   "first_diff_note": ""
+  },
+  "chi_absorb": {
+   "melds_byte_identical": true,
+   "api_payload_byte_identical": true,
+   "byte_identical": true,
+   "n_melds_baseline": 1,
+   "api_payload_baseline": "{\"melds\": [{\"id\": 1, \"t\": 14.0, \"player\": \"上家\", \"action\": \"chi\", \"tile\": \"3万\", \"tiles\": [\"3万\", \"4万\", \"5万\"], \"from_player\": \"对家\", \"from_tile\": \"3万\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [2, 3], \"from_track_id\": 1, \"boxes\": [[1500.0, 100.0, 1560.0, 160.0], [1570.0, 100.0, 1630.0, 160.0]]}]}",
+   "api_payload_current": "{\"melds\": [{\"id\": 1, \"t\": 14.0, \"player\": \"上家\", \"action\": \"chi\", \"tile\": \"3万\", \"tiles\": [\"3万\", \"4万\", \"5万\"], \"from_player\": \"对家\", \"from_tile\": \"3万\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [2, 3], \"from_track_id\": 1, \"boxes\": [[1500.0, 100.0, 1560.0, 160.0], [1570.0, 100.0, 1630.0, 160.0]]}]}",
+   "first_diff_note": ""
+  },
+  "no_meld": {
+   "melds_byte_identical": true,
+   "api_payload_byte_identical": true,
+   "byte_identical": true,
+   "n_melds_baseline": 0,
+   "api_payload_baseline": "{\"melds\": []}",
+   "api_payload_current": "{\"melds\": []}",
+   "first_diff_note": ""
+  },
+  "multi_meld": {
+   "melds_byte_identical": true,
+   "api_payload_byte_identical": true,
+   "byte_identical": true,
+   "n_melds_baseline": 2,
+   "api_payload_baseline": "{\"melds\": [{\"id\": 1, \"t\": 14.0, \"player\": \"上家\", \"action\": \"peng\", \"tile\": \"白板\", \"tiles\": [\"白板\", \"白板\", \"白板\"], \"from_player\": \"对家\", \"from_tile\": \"白板\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [2, 3], \"from_track_id\": 1, \"boxes\": [[1500.0, 100.0, 1560.0, 160.0], [1570.0, 100.0, 1630.0, 160.0]]}, {\"id\": 2, \"t\": 20.0, \"player\": \"上家\", \"action\": \"chi\", \"tile\": \"6条\", \"tiles\": [\"6条\", \"7条\", \"8条\"], \"from_player\": \"对家\", \"from_tile\": \"6条\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [5, 6], \"from_track_id\": 4, \"boxes\": [[1640.0, 100.0, 1700.0, 160.0], [1710.0, 100.0, 1770.0, 160.0]]}]}",
+   "api_payload_current": "{\"melds\": [{\"id\": 1, \"t\": 14.0, \"player\": \"上家\", \"action\": \"peng\", \"tile\": \"白板\", \"tiles\": [\"白板\", \"白板\", \"白板\"], \"from_player\": \"对家\", \"from_tile\": \"白板\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [2, 3], \"from_track_id\": 1, \"boxes\": [[1500.0, 100.0, 1560.0, 160.0], [1570.0, 100.0, 1630.0, 160.0]]}, {\"id\": 2, \"t\": 20.0, \"player\": \"上家\", \"action\": \"chi\", \"tile\": \"6条\", \"tiles\": [\"6条\", \"7条\", \"8条\"], \"from_player\": \"对家\", \"from_tile\": \"6条\", \"source\": \"meld_zone\", \"uncertain\": false, \"track_ids\": [5, 6], \"from_track_id\": 4, \"boxes\": [[1640.0, 100.0, 1700.0, 160.0], [1710.0, 100.0, 1770.0, 160.0]]}]}",
+   "first_diff_note": ""
+  }
+ },
+ "verdict": "BYTE_IDENTICAL"
+}

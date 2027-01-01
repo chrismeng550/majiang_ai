@@ -251,5 +251,75 @@ def test_update_output_unchanged_when_ledger_on(monkeypatch):
     assert baseline == with_ledger
 
 
+# ---------------------------------------------------------------------------
+# DD 1730 判据A：gang_source 五值枚举分账（MAHJONG_GANG_SOURCE_LEDGER）
+# ---------------------------------------------------------------------------
+
+def test_gang_source_ledger_off_keeps_no_prev_row(monkeypatch):
+    """GANG_SOURCE_LEDGER=0（默认）：杠类无 prev 仍记 1 行 no_prev_evidence（与 4a0dea1 等价）。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_gang_visual(mem)
+    gangs = [m for m in mem.melds if m.get("action") in ("gang", "ming_gang")]
+    if not gangs:
+        pytest.skip("合成局未凑成 gang")
+    rows = mem.meld_ledger_rows()
+    absorbed = [r for r in rows if r["kind"] == "absorbed"]
+    assert len(absorbed) == 1
+    assert absorbed[0]["reason_code"] == "no_prev_evidence"
+    assert not any(r["kind"] == "gang_skipped" for r in rows)
+
+
+def test_gang_source_ledger_on_no_prev_becomes_gang_skipped(monkeypatch):
+    """GANG_SOURCE_LEDGER=1：杠类无 prev → gang_skipped 审计行 0 笔打牌（多记归零），
+    reason_code=gang_source:unknown_no_discard_evidence；chi/peng 不受影响。"""
+    monkeypatch.setenv("MAHJONG_GANG_SOURCE_LEDGER", "1")
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_gang_visual(mem)
+    gangs = [m for m in mem.melds if m.get("action") in ("gang", "ming_gang")]
+    if not gangs:
+        pytest.skip("合成局未凑成 gang")
+    rows = mem.meld_ledger_rows()
+    absorbed = [r for r in rows if r["kind"] == "absorbed"]
+    assert not absorbed, "无 prev 的杠类开关 1 时不得记吸收行（多记归零）"
+    skipped = [r for r in rows if r["kind"] == "gang_skipped"]
+    assert len(skipped) == 1
+    assert skipped[0]["reason_code"] == "gang_source:unknown_no_discard_evidence"
+    assert skipped[0]["by_player"] == gangs[0].get("player")
+
+
+def test_gang_source_ledger_on_duplicate_of_peng(monkeypatch):
+    """GANG_SOURCE_LEDGER=1：同刻同玩家同牌另有 peng → duplicate_of_peng → gang_skipped。"""
+    monkeypatch.setenv("MAHJONG_GANG_SOURCE_LEDGER", "1")
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_gang_visual(mem)
+    gangs = [m for m in mem.melds if m.get("action") in ("gang", "ming_gang")]
+    if not gangs:
+        pytest.skip("合成局未凑成 gang")
+    # 人工注入同刻同玩家同牌 peng 记录（模拟重复副露形态）
+    g = gangs[0]
+    mem.melds.append({"id": g["id"] + 100, "t": g["t"], "player": g["player"],
+                      "action": "peng", "tile": g["tile"], "tiles": [g["tile"]] * 3,
+                      "from_player": "", "from_tile": "", "source": "test",
+                      "uncertain": False, "track_ids": [], "from_track_id": None, "boxes": []})
+    rows = mem.meld_ledger_rows()
+    skipped = [r for r in rows if r["kind"] == "gang_skipped"]
+    assert len(skipped) == 1
+    assert skipped[0]["reason_code"] == "gang_source:duplicate_of_peng"
+
+
+def test_gang_source_ledger_on_claimed_discard_still_absorbed(monkeypatch):
+    """GANG_SOURCE_LEDGER=1：有 prev（claimed_discard）的杠/碰仍记吸收行——peng 路径不受影响。"""
+    monkeypatch.setenv("MAHJONG_GANG_SOURCE_LEDGER", "1")
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    melds = [m for m in mem.melds if m.get("action") == "peng"]
+    if not melds:
+        pytest.skip("合成局未凑成 peng")
+    rows = mem.meld_ledger_rows()
+    absorbed = [r for r in rows if r["kind"] == "absorbed"]
+    assert len(absorbed) == 1 and absorbed[0]["reason_code"] is None
+    assert not any(r["kind"] == "gang_skipped" for r in rows)
+
+
 if __name__ == "__main__":  # pragma: no cover
     raise SystemExit(pytest.main([__file__, "-q"]))

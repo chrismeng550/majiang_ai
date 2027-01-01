@@ -626,6 +626,9 @@ class TableMemoryMeldsMixin:
 
         守恒公式（消费方核算）：打牌总数 = 入河行数 + 吸收行数；静默丢失 = 0 当且仅当
         每张打出的牌恰好落进两类之一。明牌 meld_id 轨迹不是打牌（副露成员），不产账行（R5 一牌一账）。
+        DD 1730 轮：gang 类 4 张组在 MAHJONG_GANG_SOURCE_LEDGER=1 时按 gang_source 五值枚举
+        （新2 方案）分账——仅 claimed_discard 记吸收行；其余四值产 kind="gang_skipped" 审计行
+        （0 笔打牌，显式登记不静默），真暗杠误标 ming_gang 的"多记 1 行 unknown"归零。
         """
         def _evidence_tier(tr: Any) -> str:
             """从轨迹现值重建吸收证据层级（与 _detect_melds 转正块写入 absorbed_evidence 同一判定序）。"""
@@ -650,7 +653,17 @@ class TableMemoryMeldsMixin:
 
         with self._lock:
             rows: list[dict[str, Any]] = []
-            # 吸收行：claim 型副露（chi/peng/ming_gang）每个恰 1 行
+            # gang_source 五值枚举（新2 方案，DD 1730 轮采纳，MAHJONG_GANG_SOURCE_LEDGER 门控）：
+            # 4 张杠类（gang/ming_gang）不再一律记 1 笔吸收行——gang_source_of 分类后仅
+            # claimed_discard（有被拿走弃牌证据）记 1 笔；hand_self_drawn（真暗杠）/peng_upgrade
+            # （碰加杠）/duplicate_of_peng（重复副露）/unknown_no_discard_evidence 全部 0 笔，
+            # 改产 kind="gang_skipped" 审计行（显式登记不静默，不进打牌账，对账单独计数）。
+            # 这把「真暗杠被误标 ming_gang 多记 1 行 unknown」收归零（dense_100_145 原 5 行）。
+            # 开关 0（默认）：无 from_track_id 的杠类维持 1730 前口径（no_prev_evidence 记 1 行），
+            # 与冻结基线 4a0dea1 逐字节等价。
+            gang_source_ledger_on = str(os.environ.get("MAHJONG_GANG_SOURCE_LEDGER", "0")).strip().lower() not in (
+                "0", "false", "off", "no", "")
+            # 吸收行：claim 型副露（chi/peng/ming_gang）每个恰 1 行（gang 类受 gang_source 门控）
             claim_actions = ("chi", "peng", "ming_gang")
             for m in self.melds:
                 action = str(m.get("action") or "")
@@ -659,6 +672,32 @@ class TableMemoryMeldsMixin:
                 from_track_id = m.get("from_track_id")
                 from_player = str(m.get("from_player") or "")
                 from_tile = str(m.get("from_tile") or "")
+                if gang_source_ledger_on and action in ("gang", "ming_gang") and from_track_id is None:
+                    from mahjong.gang_candidate import gang_source_of, gang_ledger_effect
+                    # 同刻同玩家同牌另有 peng → duplicate_of_peng（新2 证据码 1）
+                    _dup = any(
+                        str(o.get("action") or "") == "peng"
+                        and str(o.get("player") or "") == str(m.get("player") or "")
+                        and str(o.get("tile") or "") == str(m.get("tile") or "")
+                        and o is not m
+                        for o in self.melds)
+                    src = gang_source_of(m, same_time_peng_duplicate=_dup)
+                    effect = gang_ledger_effect(src)
+                    if not effect["discard_kept"]:
+                        rows.append({
+                            "kind": "gang_skipped",
+                            "meld_id": m.get("id"),
+                            "t": m.get("t"),
+                            "action": action,
+                            "tile": str(m.get("tile") or "?"),
+                            "owner": None,
+                            "evidence": "unknown",
+                            "reason_code": effect["reason_code"],
+                            "account": f"{m.get('player') or '?'} 的 {action} 不记打牌（{src}）",
+                            "absorbed_track_id": None,
+                            "by_player": m.get("player"),
+                        })
+                        continue
                 reason_code: Optional[str] = None
                 if from_track_id is not None:
                     # 有被吸收弃牌：owner 从 from_player 取（基线字段，开关 0 也在）；
@@ -673,7 +712,7 @@ class TableMemoryMeldsMixin:
                         ev = _evidence_tier(tr)
                     reason_code = None if owner is not None else "from_player_unknown"
                 else:
-                    # claim 型但没跟踪到弃牌（3 张可见 meld_visual / 4 张明牌杠）：显式 unknown 行
+                    # claim 型但没跟踪到弃牌（3 张可见 meld_visual / 杠类开关 0）：显式 unknown 行
                     owner = None
                     ev = "unknown"
                     reason_code = "no_prev_evidence"
