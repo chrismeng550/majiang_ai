@@ -28,7 +28,12 @@ _ENV_LOG_DIR = "MAHJONG_EVENT_SHADOW_LOG_DIR"
 
 
 class EventShadowHook:
-    """每帧证据 → EventShadow.apply_frame 的薄适配层 + JSONL 证据日志。"""
+    """每帧证据 → EventShadow.apply_frame 的薄适配层 + JSONL 证据日志。
+
+    v2（1810 轮）：内置每帧自耗时统计（perf_counter，on_frame 全 body 含证据落盘+影子推进），
+    finalize 返回 avg/p50/p95/max 毫秒——供"钩子开关 1 帧耗时增量"实测（真机 0/1 两趟对比）。
+    统计只读自身，零生产影响。
+    """
 
     def __init__(self, log_dir: str | Path | None = None, session_tag: str = "") -> None:
         base = Path(log_dir) if log_dir else Path(tempfile.mkdtemp(prefix="mj_event_shadow_"))
@@ -41,6 +46,7 @@ class EventShadowHook:
         self.shadow = EventShadow(log_path=self.shadow_path)
         self._frames = 0
         self._error: str = ""
+        self._dt_ms: list[float] = []
 
     def on_frame(
         self,
@@ -51,6 +57,7 @@ class EventShadowHook:
         hand_hint: str | None,
         hist_out: Sequence[Mapping[str, Any]],
     ) -> None:
+        _dt0 = time.perf_counter()
         try:
             tracked = memory.rows()
             melds = [dict(m) for m in (getattr(memory, "melds", None) or ())]
@@ -92,6 +99,29 @@ class EventShadowHook:
             self._frames += 1
         except Exception as exc:  # 影子异常绝不影响实时
             self._error = f"{type(exc).__name__}: {exc}"
+        self._dt_ms.append(round((time.perf_counter() - _dt0) * 1000.0, 3))
+
+    @staticmethod
+    def _percentile(vals: Sequence[float], q: float) -> float:
+        if not vals:
+            return 0.0
+        s = sorted(vals)
+        i = min(len(s) - 1, max(0, int(round(q * (len(s) - 1)))))
+        return s[i]
+
+    def timing_stats(self) -> dict[str, Any]:
+        n = len(self._dt_ms)
+        if n == 0:
+            return {"n": 0}
+        return {
+            "n": n,
+            "avg_ms": round(sum(self._dt_ms) / n, 3),
+            "p50_ms": round(self._percentile(self._dt_ms, 0.50), 3),
+            "p95_ms": round(self._percentile(self._dt_ms, 0.95), 3),
+            "p99_ms": round(self._percentile(self._dt_ms, 0.99), 3),
+            "max_ms": round(max(self._dt_ms), 3),
+            "min_ms": round(min(self._dt_ms), 3),
+        }
 
     def finalize(self) -> dict[str, Any]:
         tables = self.shadow.dump_tables()
@@ -101,5 +131,6 @@ class EventShadowHook:
             "evidence_path": str(self.evidence_path),
             "shadow_path": str(self.shadow_path),
             "summary": self.shadow.summary(),
+            "timing_ms": self.timing_stats(),
             "shadow_tables_sha256": EventShadow.dump_hash(tables),
         }
