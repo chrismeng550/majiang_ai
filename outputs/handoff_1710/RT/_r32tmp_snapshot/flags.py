@@ -1,0 +1,229 @@
+# -*- coding: utf-8 -*-
+"""MAHJONG_* 环境变量开关的读取原语与清单（从 live_server.py 抽出的基础设施层）。
+
+为什么需要
+----------
+项目用 88 个 ``MAHJONG_*`` 环境变量做 A/B 实验、一键回退与功能灰度，读写散落在
+多个模块、且每处解析语义略有差异（``not in ("0","false",...)``、``!= "0"``、
+``float(... or default)`` 等）。本模块把通用读取原语与默认值清单集中到一处，
+作为单一事实来源，便于排查“某个开关当前是什么值、默认是什么”。
+
+设计原则
+--------
+1. **零行为变化**：``env_flag`` 与旧 ``live_server._env_flag`` 逐字等价；
+   ``live_server.py`` 通过 re-export 保留 ``_env_flag`` / ``_history_preload_enabled``
+   等全部既有名字，测试与外部调用不受影响。
+2. **不擅自统一内联判断**：46 处内联 ``os.environ.get(...)`` 语义各异，本阶段
+   只提供原语与清单，不批量替换调用点；后续可按块逐步迁移。
+3. **铁律相关开关原样保留**：``MAHJONG_ALLOW_HISTORY_PRELOAD`` 及分开关的总闸逻辑
+   仍在 ``live_server._history_preload_enabled``，本清单只记录其默认值，不改判断。
+
+用法
+----
+    from mahjong import flags
+    if flags.env_flag("MAHJONG_DEAD_LEDGER_VIEW", "1"): ...
+    flags.describe_flags()  # 排查当前所有开关的默认值与实时值
+"""
+from __future__ import annotations
+
+import os
+from typing import Any
+
+# ---------------------------------------------------------------------------
+# 读取原语（与 live_server.py 历史实现逐字等价）
+# ---------------------------------------------------------------------------
+
+_FALSE_TOKENS = ("0", "false", "off", "no", "")
+
+
+def env_flag(name: str, default: str = "1") -> bool:
+    """布尔开关：`not in ("0","false","off","no","")`。与旧 _env_flag 完全一致。"""
+    return str(os.environ.get(name, default)).strip().lower() not in _FALSE_TOKENS
+
+
+def env_flag_ne0(name: str, default: str = "1") -> bool:
+    """简化布尔开关：仅排除字符串 `"0"`（对应散落各处的 `!= "0"` 形态）。"""
+    return os.environ.get(name, default) != "0"
+
+
+def env_str(name: str, default: str = "") -> str:
+    """字符串开关，去空白；空值回退到 default。"""
+    return str(os.environ.get(name, default) or default).strip()
+
+
+def env_float(name: str, default: float) -> float:
+    """浮点开关，非法值回退到 default（保守，不抛异常）。"""
+    raw = str(os.environ.get(name, "") or "").strip()
+    if not raw:
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def env_int(name: str, default: int) -> int:
+    """整数开关，非法值回退到 default（保守，不抛异常）。"""
+    raw = str(os.environ.get(name, "") or "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+# ---------------------------------------------------------------------------
+# 开关默认值清单（单一事实来源；来源：全项目 os.environ.get / _env_flag 提取）
+# 注："" 表示读取时不提供默认值或默认取空串；具体解析以各调用点为准。
+# ---------------------------------------------------------------------------
+
+FLAG_DEFAULTS: dict[str, str] = {
+    "MAHJONG_ALLOW_HISTORY_PRELOAD": "0",  # 铁律总闸，默认全关，勿改
+    "MAHJONG_ANNOTATION_OVERRIDE": "0",
+    "MAHJONG_AUTO_FAST_LAG": "",
+    "MAHJONG_AUX_READER": "1",
+    "MAHJONG_CENTER_DUP_DIST": "0",
+    "MAHJONG_CHASE_LAG": "",
+    "MAHJONG_CLS_BACKEND": "auto",
+    "MAHJONG_CLS_MODEL": "",
+    "MAHJONG_CLUSTER_DUP": "1",
+    "MAHJONG_DEAD_LEDGER_VIEW": "1",
+    "MAHJONG_DEAD_SLOT_LEDGER": "0",  # 2026-12-27 实测默认关：独立锁名+只增回填导致误检永久复活，P/Top1 崩落
+    "MAHJONG_EVAL_PROJECT": "",
+    "MAHJONG_EVAL_VIDEO": "",
+    "MAHJONG_EXCLUDE_MELDZONE_LEDGER": "1",
+    "MAHJONG_FAST_BUCKET_FIX": "0",
+    "MAHJONG_FAST_NEW_CLS": "0",
+    "MAHJONG_FAST_ROI_GAP": "0.8",
+    "MAHJONG_FAST_TABLE_MODE": "wide_once",
+    "MAHJONG_FAST_WIND_FULL": "0",
+    "MAHJONG_FIXTURE_GATE": "0",
+    "MAHJONG_FP_FILTER_VIEW": "1",
+    "MAHJONG_HANDOVER_DIST": "0.9",
+    "MAHJONG_HAND_BACK_GATE": "1",
+    "MAHJONG_HAND_BACK_GREEN": "0.2",
+    "MAHJONG_HAND_FAST_RECHECK": "0",
+    "MAHJONG_HAND_ORDER_STABLE": "1",
+    "MAHJONG_HAND_PACE_V2": "1",
+    "MAHJONG_HAND_RECHECK_GAP": "",
+    "MAHJONG_HAND_V2": "",
+    "MAHJONG_HIST_DEDUP": "",
+    "MAHJONG_HIST_DEDUP_LIVE_GUARD": "1",
+    "MAHJONG_KEYFRAME_GATE": "1",
+    "MAHJONG_LEARNING_DIR": "",
+    "MAHJONG_LIVE_AMBIGUITY_PASS": "",
+    "MAHJONG_LIVE_CORRECTIONS": "0",
+    "MAHJONG_LIVE_FLAG_RELEASE_HITS": "",
+    "MAHJONG_LIVE_MELD_TURN": "",
+    "MAHJONG_LIVE_RECOVERY_REQUIRE_ANCHOR": "",
+    "MAHJONG_LIVE_ROTATION_COUNTING": "",
+    "MAHJONG_LIVE_TRACKING": "1",
+    "MAHJONG_LIVE_TURN_RECOVERY": "1",
+    "MAHJONG_LOCK_RECHECK": "0",       # 2026-12-27 默认关间歇复核：打过的牌锁名后不再每次重新识别改牌名
+    "MAHJONG_HAND_DISCARD_LABEL_HINT": "0",  # 2026-12-27 默认禁用手牌减少猜牌名直接写到桌面轨迹（防未翻亮先锁名）
+    "MAHJONG_LOG_LEVEL": "WARNING",
+    "MAHJONG_MELD_ROI": "1",
+    "MAHJONG_MELD_GUARD": "1",            # 2026-12-28 副露守卫：按 碰/吃/杠 牌型+副露排几何把副露牌从牌河剔除（0 回退）
+    "MAHJONG_HAND_EDGE_SLIVER_GUARD": "1",  # 2026-12-28 手牌顶边细横条误检过滤（0 回退）
+    "MAHJONG_HAND_LABEL_HINT": "0",  # 2026-12-31 归属证据解耦：hand_discard 归属证据常开，仅牌名回填（table_memory label 写入）受此开关（默认关防未翻亮先锁名）
+    "MAHJONG_ORIGIN_CALIB": "",
+    "MAHJONG_ORIGIN_V2": "",
+    "MAHJONG_ORIGIN_WEAK_MODE": "",
+    "MAHJONG_ORT_EP": "auto",
+    "MAHJONG_OWNER_ENABLED": "0",
+    "MAHJONG_PERC_FAST1_GATE": "0",
+    "MAHJONG_PERC_ROT4_GATE": "0",
+    "MAHJONG_PLAY_DENSE": "",
+    "MAHJONG_QUALITY_WEIGHTING": "1",
+    "MAHJONG_REFRESH_MOVED": "1",
+    "MAHJONG_REFINE_SKIP_CONF": "0.85",
+    "MAHJONG_REFINE_SKIP_WIND_EXEMPT": "1",
+    "MAHJONG_REPLAY_HISTORY_MARKS": "0",
+    "MAHJONG_RIVER_SRC_NO_EMPTY_FALLBACK": "1",
+    "MAHJONG_REFINE_SKIP_HIGHCONF": "0",  # RT 十六轮 C1：桌面复核层高置信行免 cls（默认关；阈值 MAHJONG_REFINE_SKIP_CONF）
+    "MAHJONG_RIVER_STABILIZER": "1",   # 2026-12-27 新增：牌河顺序/新增提示稳定器（只动 table_history 视图出口）
+    "MAHJONG_BOWL_VIEW_GATE": "1",    # 2026-12-27 新增：骰盅裸露出时 NCC 内碗视图过滤（被真牌压住自动失效）
+    "MAHJONG_ROI_REDETECT": "0",
+    "MAHJONG_ROI_REDETECT_CONF": "0.25",
+    "MAHJONG_ROI_REDETECT_MIN_DETS": "6",
+    "MAHJONG_ROI_REDETECT_PARTS": "2",
+    "MAHJONG_ROI_REDETECT_SCALE": "1.5",
+    "MAHJONG_ROW_BOX": "current",
+    "MAHJONG_SAVED_MODE": "0",
+    "MAHJONG_SPLIT_MERGED": "0",
+    "MAHJONG_STALE_ROW_MAX_CHANGES": "",
+    "MAHJONG_STALE_ROW_RELEASE": "0",
+    "MAHJONG_STRONG_REFRESH": "1",
+    "MAHJONG_TENTATIVE_MIN": "0.30",
+    "MAHJONG_TIME_GRID": "0",
+    "MAHJONG_TILE_GATE": "0",
+    "MAHJONG_TILE_GATE_THR": "",
+    "MAHJONG_STRICT_LOCK_V2": "0",  # 2026-12-28 候选：先认熟再冻名；默认 0 保持严格锁名 v1
+    # 2026-12-28 协调者 CPU 1x 预设候选（全部默认关，开启方式见 river_live_preset.cpu_river_preset_env）：
+    "MAHJONG_RIVER_DISPLAY_HOLD": "0",   # 非冻名短时桥接 + 同位同名显示身份复用（治重复识别/重报）
+    "MAHJONG_CPU_SPEEDUP": "0",          # 无 CUDA 时 D-FINE OpenVINO 显式 device=CPU（小幅收益 ~16ms/次）
+    "MAHJONG_CLEAN_COPIES_FIXES": "0",   # 清理 _apply_copies_rule 的 fixes 假自动纠正 notes 泄漏
+    "MAHJONG_SURGICAL_REFRESH": "0",     # 位置未漂移轨迹的多帧高置信 cls_tile 原地精修（禁单帧强刷）
+    "MAHJONG_RELEASE_DRIFTED_LOCK": "0",  # 锁定轨迹运动补偿位移超阈连续N帧退役旧绑定（不改 label，位移解绑）
+    "MAHJONG_RELEASE_DRIFT_PX": "45",
+    "MAHJONG_RELEASE_DRIFT_STREAK": "2",
+    "MAHJONG_DEAD_TILE_REBIND": "0",  # 死牌身份修复 P0：已锁名死牌无牌名判据几何回绑（_rebind_occluded/_revive_gone）
+    "MAHJONG_RELEASE_TO_GONE": "0",   # 死牌身份修复 P0：位移解绑转 _gone 保留身份（可复活，removed=True 不设 retracted）
+    "MAHJONG_RT_DETECT_SCHED": "0",   # RT 第八轮：检测调度去重（meld 帧中央+副露带 ROI 合并为一次宽覆盖）
+    "MAHJONG_MISS_DECAY": "0",        # RT 第九轮：OCCLUDED 漏检计数封顶（治视图单帧漏检抖动，不动 label/seq）
+    "MAHJONG_OCCLUDED_KEEP": "0",     # RT 第十二轮：双冻结 occluded 行视图保留（locked+settled+有名，治 blink 主犯）
+    "MAHJONG_BLIND_FRAME_GUARD": "0", # RT 第十三轮：盲区帧状态卫生（检测骤降/位移尖峰帧跳过 misses 累加与转 OCCLUDED）
+    "MAHJONG_KNOWN_SUPPLY_WIDE": "0", # RT 1510 轮：K1 保守档 known 供给扩容（动态链路 locked_boxes misses 上限 2→3；容差/moving/OCCLUDED 零碰）
+    "MAHJONG_KNOWN_MATCH_PROBE": "0", # RT 1500 轮：known 匹配探针（未命中行 vs known 的 IoU/中心距画像，定位 K1 改容差头还是供给头）
+    "MAHJONG_CLAIM_TOMBSTONE": "0",   # GEMMA 1600 轮：牌河视图 claimed 行墓碑标记（纯显示字段，判定零碰）
+    "MAHJONG_MELD_LEDGER": "0",       # DD 1610 轮：守恒账本 meld_ledger_rows()（纯读方法可调用，生产默认不挂热路径调用点）
+    "MAHJONG_MELD_GANG_SOURCE_MARK": "0",  # DD 1610 轮：无弃牌证据的 4 张明牌杠标 gang_source="unknown"（只加字段，action 消费链零碰）
+    "MAHJONG_EVENT_LAYER_SHADOW": "0",     # Qwen 1710 轮：事件层 A+D 影子只读钩子（四表 append-only；默认关生产逐字节等价）
+    "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S1sleep/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）
+    "MAHJONG_HAND_HINT_LOWER_BOUND": "0",   # DS 1400 轮 F1：_hint_active 补下界（hint 时刻之后的轨迹才可消费，负时间差返回 False）
+    "MAHJONG_HAND_HINT_PREDEAL_NO_CONSUME": "0",  # DS 1400 轮 F2：predeal（开局旧物）轨迹永不消费 hand hint（不变量，防发牌帧 hint 被旧轨迹偷走）
+    "MAHJONG_HAND_HINT_KEEP_FIRST": "0",    # DS 1400 轮 F4：连续 discard 不无条件 overwrite——未消费 hint 保留，按（牌名+窗口）FIFO 消费
+    "MAHJONG_HAND_HINT_LABEL_MATCH_CLEAR": "0",  # DS 1400 轮 F5/F6：hand 证据被轮转信任压制的分支只在牌名与轨迹一致时清 hint（不匹配保留给真正轨迹）
+    "MAHJONG_HAND_V2_MANUAL_RESET": "0",    # DS 1400 轮 F3：POST /hand 手动改手牌后同步 reset v2 HandEvidenceTracker（防假 discard 误删真手牌）
+    "MAHJONG_DISPLAY_TOMBSTONE": "0", # RT 第十轮：纯显示墓碑（table_history 末端灰显占位，零 TableMemory 交互）
+    "MAHJONG_ML_R12_RELEASE": "0",    # 主线 r10：陈旧错名行释放+新行接手（绝不改 label，保 seq/first_t 原子交接）
+    "MAHJONG_ML_R12_REID_EVIDENCE": "1",  # R12 是否允许 reid 票池作反证族（0=彻底关掉 reid 族，DD R13 审计方向）
+    "MAHJONG_ML_R12_MAX_PER_FRAME": "2",  # R12 每帧最多释放/接手数（安全阀）
+    "MAHJONG_ML_R12_HANDOVER_SEQ": "1",   # R12 后继是否继承旧行 seq/first_t（0=只释放不保位）
+    "MAHJONG_HAND_V2_GAP_S": "0.6",      # 手牌 v2_pending 提前复核间隔秒数覆盖（默认 0.6 与旧常量一致）
+    "MAHJONG_ROI_GAP": "1.0",            # 中央 ROI 间隔秒数覆盖（默认 1.0 与原局部常量一致）
+    "MAHJONG_TRACK_FIX_MEMORY": "0",
+    "MAHJONG_UNOWNED_INCLUDE_MARKED": "1",
+    "MAHJONG_UNOWNED_SEQ_ORDER": "1",
+    "MAHJONG_USER_LEVEL": "",
+    "MAHJONG_USER_TIER": "",
+    "MAHJONG_WHITE_FIX": "1",
+    "MAHJONG_WHITE_FIX_DET": "0.25",
+    "MAHJONG_WHITE_FIX_FACE": "0.40",
+    "MAHJONG_WHITE_GUARD": "1",
+}
+
+# 铁律相关开关：总闸 + 分开关，排查识别异常时优先看这些是否被误设
+HISTORY_PRELOAD_FLAGS = (
+    "MAHJONG_ALLOW_HISTORY_PRELOAD",
+    "MAHJONG_SAVED_MODE",
+    "MAHJONG_TRACK_FIX_MEMORY",
+    "MAHJONG_TILE_LEARNER_FILTER",
+    "MAHJONG_ANNOTATION_OVERRIDE",
+    "MAHJONG_REPLAY_HISTORY_MARKS",
+    "MAHJONG_LIVE_CORRECTIONS",
+)
+
+
+def describe_flags() -> dict[str, dict[str, Any]]:
+    """返回所有已知开关的默认值与当前生效值，供排查使用（只读，不改环境）。"""
+    result: dict[str, dict[str, Any]] = {}
+    for name, default in sorted(FLAG_DEFAULTS.items()):
+        result[name] = {
+            "default": default,
+            "current": os.environ.get(name),
+            "set": name in os.environ,
+            "history_guard": name in HISTORY_PRELOAD_FLAGS,
+        }
+    return result
