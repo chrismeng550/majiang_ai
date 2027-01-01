@@ -1,8 +1,8 @@
 {
  "src_meta": {
-  "src": "D:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv",
+  "src": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv",
   "src_sha256": "080f09b843d84029cb81598a440ad2ad6b6b899888a0734e1d516d4c937d32fd",
-  "imported_at": "2027-01-01T16:26:59",
+  "imported_at": "2027-01-01T17:05:27",
   "src_format": ".csv",
   "src_gt_version": "csv:noseg"
  },

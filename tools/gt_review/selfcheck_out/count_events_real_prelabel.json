@@ -1,5 +1,5 @@
 {
- "source": "预标 JSON D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1610\\GEMMA\\gt_prelabel_60_160_gt_v1.json (gt_version=gt_v1，未校对口径)",
+ "source": "预标 JSON d:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1610\\GEMMA\\gt_prelabel_60_160_gt_v1.json (gt_version=gt_v1，未校对口径)",
  "alive_events": 105,
  "cross_pass_pairs": 13,
  "independent_events": 92,
