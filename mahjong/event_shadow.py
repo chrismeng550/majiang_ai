@@ -1006,6 +1006,34 @@ class EventShadow:
             "hints": [dict(h) for h in self.hints],
         }
 
+    def confirmed_rows(self) -> list[dict[str, Any]]:
+        """确认入河口径只读视图（DD 1730 轮方案甲，DS R5 施工）。
+
+        口径（reconcile_plan_1730 §方案一原文）：只输出
+        ``track_id is not None 且（kind=discard（settled 落定）或 unknown 行满足 confirmed_names>0）``
+        的 LedgerRow，dict 形式（同 dump_tables["ledger_rows"] 元素结构），**纯读零副作用**、
+        不改行本体、不改任何判定路径；superseded（被改名链取代的旧行）与被 claim 吸收的行不在此视图——
+        吸收事实由 claim link 承载（link-only 语义），对账时由消费方按 TrackLink 归一。
+        confirmed_names 在 CandidateEvent 上（LedgerRow 无此字段），经 evidence ceid 回查。
+
+        与 DD `_history()` 确认口径的已知差（方案甲 §缺点原文，不视为缺陷）：
+        DD confirmed 需 2 帧一致+清晰度门限的状态机；影子只看 track 绑定 + 确认观测数。
+        复算脚本：outputs/handoff_1610/DD/reconcile_1740.py 换数据源即跑。
+        """
+        superseded = self._superseded_lids()
+        claim_lids = {l.left[1] for l in self.links
+                      if l.kind == "claim" and l.left[0] == "ledger"}
+        ce_conf = {c.ceid: int(c.confirmed_names) for c in self.candidates}
+        out: list[dict[str, Any]] = []
+        for r in self.rows:
+            if r.track_id is None or r.lid in superseded or r.lid in claim_lids:
+                continue
+            if r.kind == "discard":
+                out.append(r.__dict__)
+            elif r.kind == "unknown" and any(ce_conf.get(ceid, 0) > 0 for ceid in r.evidence):
+                out.append(r.__dict__)
+        return out
+
     @staticmethod
     def dump_hash(tables: Mapping[str, Any]) -> str:
         blob = json.dumps(tables, ensure_ascii=False, sort_keys=True, default=str)

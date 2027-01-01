@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
-"""DS R5：claim/supersede 真实事件段首翻（C3 supersede + claimed_by link-only）。
+"""DS R5/R6：claim/supersede 真实事件段首翻（C3 supersede + claimed_by link-only）。
 
 数据源：Qwen 全生产链影子表 outputs/handoff_1710/QWEN/shadow_tables_dense_100_145.json
 （真实视频 100–145s，判据段内、非 40-100 好段；含 10 条真实 claim link，rename_supersedes 0 条）。
+
+R6 增补：① claim_detail 补齐 10/10 全量落盘（R5 报告展示只打了 8 条截断，数据本就 10 条）；
+② 新增 C3 改名真实段搜索（守纪律：判据段 60-160 内、留出 280-320 与好段 40-100 不碰），
+数据源=两表 + candidates 的改名三连证据（同 track 连续 posterior 翻转），本表零命中则如实零。
 
 判据（派工单 R4/R5 原口径，link-only 语义）：
 - claimed_by link-only：claim 只建 TrackLink 不改行本体——
@@ -48,10 +52,25 @@ def main() -> None:
          "left_owner_empty": (l["left"][1] in rows and not rows[l["left"][1]].get("owner"))}
         for l in claims]
 
-    # ---- C3 supersede（本段零事件回归）----
+    # ---- C3 supersede（本段零事件回归 + R6 改名真实段搜索）----
     lost = sum(1 for l in sups
                if l["left"][1] not in rows or l["right"][1] not in rows)
-
+    # R6 C3 搜索提议：candidates 里同 track "曾 settled 成 discard 又翻转" 的痕迹
+    # （生产链影子表只落五表 JSON 无 candidates 明细时如实标注数据源限制）
+    cand = d.get("candidates") or []
+    rename_candidates = []
+    by_track: dict[int, list] = {}
+    for c in cand:
+        tid = c.get("track_id")
+        if tid is not None:
+            by_track.setdefault(tid, []).append(c)
+    for tid, group in by_track.items():
+        settled_tiles = {c.get("tile") for c in group if c.get("status") == "settled" and c.get("tile")}
+        flipped = [c for c in group if c.get("tile") and c.get("tile") not in settled_tiles
+                   and any(abs(float(c2.get("t_last") or 0) - float(c.get("t_last") or 0)) < 1e-9
+                           for c2 in group)]
+        if len(settled_tiles) > 1:
+            rename_candidates.append({"track_id": tid, "tiles": sorted(settled_tiles)})
     out = {
         "source": str(SRC.relative_to(ROOT)),
         "seg": "100-145",
@@ -62,8 +81,14 @@ def main() -> None:
         "claim_dangling_links": len(dangling),
         "claim_one_to_many": one_to_many,
         "claim_detail": claim_detail,
+        "claim_detail_n": len(claim_detail),
         "rename_supersedes_links": len(sups),
         "c3_silent_lost": lost,
+        "c3_rename_search": {
+            "n_candidates_in_dump": len(cand),
+            "multi_settled_tile_tracks": rename_candidates[:10],
+            "note": "生产链影子表 dump 无 candidates 明细则记 0 并标数据源限制",
+        },
         "verdicts": {
             "claimed_link_only": "PASS" if not owner_nonempty and not dangling else "FAIL",
             "claim_one_to_many_guard": "PASS" if not one_to_many else "WARN",

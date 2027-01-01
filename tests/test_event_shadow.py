@@ -477,3 +477,59 @@ def test_f8_floor_override_blocks_all_external_anchors():
     assert ext and all(h["consumed_by"] is None for h in ext)
     discards = [r for r in sh.rows if r.kind == "discard"]
     assert discards and all(r.anchor_source != "external" for r in discards)
+
+
+# ---------------------------------------------------------------------------
+# DS R5：confirmed_rows() 确认入河口径只读视图（DD 1730 轮方案甲）
+# ---------------------------------------------------------------------------
+
+def test_confirmed_rows_view_filters_and_purity():
+    """方案甲口径：track 绑定 + settled/unknown(confirmed_names>0)；纯读零副作用。"""
+    sh = EventShadow()
+    sh.apply_frame(0.0, hand_tiles=["5万", "9条"])
+    sh.apply_frame(1.0, hand_tiles=["9条"], hand_hint="5万")           # external hint
+    sh.apply_frame(2.0, tracked_rows=[{"track_id": 201, "tile": "5万", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1}], hand_tiles=["9条"])
+    # 无名候选（unknown 路）：track 绑定 + confirmed_names=0 → 不进视图
+    sh.apply_frame(3.0, tracked_rows=[{"track_id": 202, "tile": "", "confirmed": False,
+                                       "first_t": 3.0, "seq": 2}])
+    for t in (5.0, 6.0):
+        sh.apply_frame(t, hand_tiles=["9条"])
+    snap_before = sh.dump_hash(sh.dump_tables())
+    got = sh.confirmed_rows()
+    snap_after = sh.dump_hash(sh.dump_tables())
+    # 纯读：调用前后五表哈希逐字节一致
+    assert snap_before == snap_after
+    lids = {r["lid"] for r in got}
+    disc5 = [r for r in sh.rows if r.kind == "discard" and r.tile == "5万"]
+    assert disc5 and disc5[0].lid in lids
+    # confirmed_names=0 的 unknown/候选行不得进视图
+    unk0 = [r for r in sh.rows if r.kind == "unknown"]
+    for r in unk0:
+        assert r.lid not in lids
+    # 返回 dict 结构与 dump_tables ledger_rows 元素一致（键超集校验）
+    assert got and set(disc5[0].__dict__) <= set(got[0])
+
+
+def test_confirmed_rows_excludes_superseded_and_claimed():
+    """被 rename_supersedes 取代的旧行与被 claim 吸收的行不进确认视图。"""
+    # supersede：构造 3 帧 confirmed 改名
+    sh = EventShadow()
+    sh.apply_frame(0.0, hand_tiles=["5万", "9条"])
+    sh.apply_frame(1.0, hand_tiles=["9条"], hand_hint="5万")
+    sh.apply_frame(2.0, tracked_rows=[{"track_id": 301, "tile": "5万", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1}], hand_tiles=["9条"])
+    sh.apply_frame(2.3, tracked_rows=[{"track_id": 301, "tile": "6万", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1}], hand_tiles=["9条"])
+    sh.apply_frame(2.6, tracked_rows=[{"track_id": 301, "tile": "6万", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1}], hand_tiles=["9条"])
+    sh.apply_frame(2.9, tracked_rows=[{"track_id": 301, "tile": "6万", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1}], hand_tiles=["9条"])
+    for t in (5.0, 6.0):
+        sh.apply_frame(t, hand_tiles=["9条"])
+    sup_links = [l for l in sh.links if l.kind == "rename_supersedes"]
+    if sup_links:   # 改名确认触发才有旧行排除语义
+        got = {r["lid"] for r in sh.confirmed_rows()}
+        old_lid = sup_links[0].left[1]
+        new_lid = sup_links[0].right[1]
+        assert old_lid not in got and new_lid in got

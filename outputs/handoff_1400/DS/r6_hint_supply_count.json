@@ -1,0 +1,11 @@
+{
+ "seg_counts": {
+  "60-100": {"hints_total": 5, "src": {"external": 5}, "consumed": 3, "expired": 2,
+             "hint_list": [[66.7, "发财"], [76.0, "白板"], [80.5, "5条"], [83.5, "5条"], [100.0, "4万"]]},
+  "100-145": {"hints_total": 0, "consumed": 0, "expired": 0},
+  "145-160": {"hints_total": 0, "consumed": 0, "expired": 0}
+ },
+ "口径": "HS(HandStabilizer).update(observe=True) 自产 discard hint，逐帧重放缓存；100-160 两段 0 供给=该段手牌观测无'净减一张'形态（与 R2 诊断 min_hand=10 小把手段零供给同根），如实零",
+ "consumed_注记": "60-100 consumed=3 是 hint 被候选消费计数；成 discard 行仅 2 行（另 1 消费未成行/走 unknown 口径，见 r4_owner_judge_results.json n_discards=2）",
+ "VERDICT": "100-160 供给=0 如实零（真机 A/B 窗口采集项维持）"
+}

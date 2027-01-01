@@ -1,0 +1,45 @@
+{
+ "qwen_dump_recount": [
+  {
+   "seg": "60-100",
+   "n_confirmed": 34,
+   "by_kind": {
+    "discard": 34
+   },
+   "source": "outputs\\handoff_1710\\QWEN\\shadow_tables_dense_40_100.json"
+  },
+  {
+   "seg": "100-145",
+   "n_confirmed": 79,
+   "by_kind": {
+    "discard": 78,
+    "unknown": 1
+   },
+   "source": "outputs\\handoff_1710\\QWEN\\shadow_tables_dense_100_145.json"
+  }
+ ],
+ "direct_replay": [
+  {
+   "seg": "60-100",
+   "n_rows_total": 19,
+   "n_confirmed": 0,
+   "by_kind": {},
+   "source": "EventShadow.confirmed_rows() direct replay"
+  },
+  {
+   "seg": "100-145",
+   "n_rows_total": 25,
+   "n_confirmed": 0,
+   "by_kind": {},
+   "source": "EventShadow.confirmed_rows() direct replay"
+  },
+  {
+   "seg": "145-160",
+   "n_rows_total": 8,
+   "n_confirmed": 0,
+   "by_kind": {},
+   "source": "EventShadow.confirmed_rows() direct replay"
+  }
+ ],
+ "口径注记": "直喂重放 0 正例为口径性结果非缺陷：直喂喂影子的是缓存的原始 tracked rows (无 track_id 绑定链)，unknown 45 行全部 hand_inferred 源 (track_id=None)，仅 2 行 external 锚 discard 也是 hand 侧差分 (track_id=None)——confirmed_rows 的 track 绑定前提在直喂口径天然不满足。正例见 Qwen 全生产链表重算 (34+79=113，track 绑定链来自生产 TableMemory)。"
+}

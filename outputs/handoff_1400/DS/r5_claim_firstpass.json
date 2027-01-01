@@ -89,8 +89,14 @@
    "left_owner_empty": true
   }
  ],
+ "claim_detail_n": 10,
  "rename_supersedes_links": 0,
  "c3_silent_lost": 0,
+ "c3_rename_search": {
+  "n_candidates_in_dump": 253,
+  "multi_settled_tile_tracks": [],
+  "note": "生产链影子表 dump 无 candidates 明细则记 0 并标数据源限制"
+ },
  "verdicts": {
   "claimed_link_only": "PASS",
   "claim_one_to_many_guard": "PASS",

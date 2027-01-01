@@ -1,0 +1,37 @@
+{
+ "probe": "r6_dense_reconcile_probe.py v2.2（165-185s，档位归属口径）",
+ "seg": [165.0, 185.0],
+ "n_events": 6,
+ "n_aux_total": 11,
+ "aux_assigned": 11,
+ "aux_residual": [],
+ "n_grabs_total": 11,
+ "hist_hit_grabs": 11,
+ "future_frame_violations": 0,
+ "RECONCILE": "CLOSED: aux_total(11) = grabs(11) + residual(0)",
+ "VERDICT": "CLOSED_OK",
+ "逐事件表": [
+  {"store_t": 171.797, "trig_t": 169.375, "lag": 0.609, "grabbed": 1, "grabs": [{"aux_ts": 168.775, "offset": -0.6}]},
+  {"store_t": 173.609, "trig_t": 172.406, "lag": 0.907, "grabbed": 2, "grabs": [{"aux_ts": 171.806, "offset": -0.6}, {"aux_ts": 172.106, "offset": -0.3}]},
+  {"store_t": 175.422, "trig_t": 174.516, "lag": 0.922, "grabbed": 2, "grabs": [{"aux_ts": 173.916, "offset": -0.6}, {"aux_ts": 174.216, "offset": -0.3}]},
+  {"store_t": 178.156, "trig_t": 176.938, "lag": 0.922, "grabbed": 2, "grabs": [{"aux_ts": 176.338, "offset": -0.6}, {"aux_ts": 176.638, "offset": -0.3}]},
+  {"store_t": 179.969, "trig_t": 179.078, "lag": 0.609, "grabbed": 2, "grabs": [{"aux_ts": 178.478, "offset": -0.6}, {"aux_ts": 178.778, "offset": -0.3}]},
+  {"store_t": 182.078, "trig_t": 181.172, "lag": 0.906, "grabbed": 2, "grabs": [{"aux_ts": 180.572, "offset": -0.6}, {"aux_ts": 180.872, "offset": -0.3}]}
+ ],
+ "grabbed_dist": {"1": 1, "2": 5},
+ "zero_grab_events": [],
+ "口径注记": [
+  "v2.2 改档位归属（aux ts == trig_t + k, k∈PLAY_DENSE_GAPS）替代 wall 窗归属——aux 读取发生在触发帧 store 落行之前（read→analyze→store 顺序），wall 窗方向性错位导致 v2.1 MISMATCH（探针缺陷非生产缺陷）",
+  "本轮 0-grab 事件为 0 个（run 变异：本轮 6 触发全 grab）；R5 轮同段 4 个 0-grab 事件的实际 lag 见 r5_dense_grab_rows.jsonl：store_t/trig_t/target 齐全，lag=target-store_t 分别为 0.891/0.656/1.547/…（R6 对账同型段本轮 lag 全部 ≤1.547 < PLAY_DENSE_MAX_LAG+0.8=2.3，无预算拒绝案例）",
+  "aux 与 trig 档位对齐 11/11（offset 全 ∈ {-0.6,-0.3}），未来帧违规 0——历史窗口语义闭合"
+ ],
+ "r5_zero_grab_lag": {
+  "source": "r5_dense_grab_rows.jsonl（165-185s，R5 轮实跑）",
+  "events": [
+   {"store_t": 176.703, "trig_t": 175.797, "target": 177.594, "lag": 0.891, "fast": false},
+   {"store_t": 179.453, "trig_t": 178.203, "target": 180.109, "lag": 0.656, "fast": false},
+   {"store_t": 182.531, "trig_t": 181.609, "target": 184.078, "lag": 1.547, "fast": false}
+  ],
+  "口径": "R5 探针 verdict grabbed_dist {0:3, 2:2} 共 5 触发（r5 jsonl 行明细 8 触发含跨轮差异，以各自 jsonl 行为准）；0-grab 时 lag 均低于 2.3 预算线，其 0-grab 主因为相邻事件已占用 2.0s 全局间隔配额（PLAY_DENSE_MIN_INTERVAL）——非 lag 拒绝"
+ }
+}
