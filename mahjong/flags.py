@@ -132,6 +132,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_HAND_HINT_KEEP_FIRST": "0",    # DS 1400 修复轮 F4：连续 discard 不无条件 overwrite——未消费 hint 走惰性 FIFO 队列（keep-first）
     "MAHJONG_HAND_HINT_LABEL_MATCH_CLEAR": "0",  # DS 1400 修复轮 F5/F6：hand 证据被轮转信任压制的分支只在牌名与轨迹一致时受控清 hint
     "MAHJONG_HAND_V2_MANUAL_RESET": "0",    # DS 1400 修复轮 F3：POST /hand 手动改手牌后同步 reset v2 HandEvidenceTracker（防假 discard 误删真手牌）
+    "MAHJONG_HAND_V2_UNDO_SYNC": "0",    # DS 修复轮 R3：undo/event_delete 本家 discard/draw 后同步 reset v2 tracker（防 confirming 拖延链与假 discard 污染 hand 锚；hand_lock 不回滚）
     "MAHJONG_ORIGIN_CALIB": "",
     "MAHJONG_ORIGIN_V2": "",
     "MAHJONG_ORIGIN_WEAK_MODE": "",
@@ -184,8 +185,12 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_CLAIM_TOMBSTONE": "0",   # GEMMA 1600 轮：牌河视图 claimed 行墓碑标记（纯显示字段，判定零碰）
     "MAHJONG_MELD_LEDGER": "0",       # DD 1610 轮：守恒账本 meld_ledger_rows()（纯读方法可调用，生产默认不挂热路径调用点）
     "MAHJONG_MELD_GANG_SOURCE_MARK": "0",  # DD 1610 轮：无弃牌证据的 4 张明牌杠标 gang_source="unknown"（只加字段，action 消费链零碰）
+    "MAHJONG_GANG_SOURCE_LEDGER": "0",  # DD 1730 轮：meld_ledger_rows 对杠类 4 张组按 gang_source 五值枚举分账（新2 方案；仅 claimed_discard 记吸收行，其余 gang_skipped 审计行 0 笔；默认关=4a0dea1 逐字节等价）
     "MAHJONG_EVENT_LAYER_SHADOW": "0",     # Qwen 1710 轮：事件层 A+D 影子只读钩子（四表 append-only；默认关生产逐字节等价）
-    "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S1sleep/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）
+    "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）。门控说明：worker 侧由本环境变量控制（仅离线采集脚本子进程置 1）；前端侧与此变量无关，由 URL 参数 ?beatprobe=1 门控（glasses_js.py，生产 URL 不带参数时零额外逻辑）。
+    "MAHJONG_GT_REVIEW_TOOL": "0",   # 新3 1720轮：GT校对工具登记（tools/gt_review/ 纯离线CLI）；生产代码零消费点，仅工具内"打开视频"动作门控；默认关=生产链路逐字节等价
+    "MAHJONG_GANG_CANDIDATE_SHADOW": "0",  # 新2 C线探索：杠候选证据链影子（纯离线/无生产调用点；默认关=生产链路逐字节等价）
+    "MAHJONG_F8_HINT_DECAY_SHADOW": "0",   # 新2 C线探索：F8 hint 超时降权影子（无生产调用点；默认关=生产链路逐字节等价）
     "MAHJONG_DISPLAY_TOMBSTONE": "0", # RT 第十轮：纯显示墓碑（table_history 末端灰显占位，零 TableMemory 交互）
     "MAHJONG_ML_R12_RELEASE": "0",    # 主线 r10：陈旧错名行释放+新行接手（绝不改 label，保 seq/first_t 原子交接）
     "MAHJONG_ML_R12_REID_EVIDENCE": "1",  # R12 是否允许 reid 票池作反证族（0=彻底关掉 reid 族，DD R13 审计方向）
