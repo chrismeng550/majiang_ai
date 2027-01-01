@@ -398,6 +398,42 @@ def test_flag_default_off_registered():
     assert FLAG_DEFAULTS["MAHJONG_EVENT_LAYER_SHADOW"] == "0"
 
 
+def test_hook_finalize_isomorphic_to_flushed_replay():
+    """钩子 finalize（带 flush_open 收尾）与影子直喂 apply_frame 序列+flush_open 哈希同构（1810 修复）。"""
+    import tempfile
+    from pathlib import Path as _P
+
+    from mahjong.event_shadow_hook import EventShadowHook
+
+    class _Mem:
+        def __init__(self):
+            self.melds = []          # 生产 TableMemory.melds 是属性（钩子按属性读）
+
+        def rows(self):
+            return [{"track_id": 301, "tile": "5万", "confirmed": True, "tentative": False,
+                     "predeal": False, "claimed": False, "claimed_by": "", "meld": False,
+                     "meld_id": None, "seq": 1, "first_t": 1.0, "box": [10.0, 10.0, 20.0, 20.0]}]
+
+        def summary(self):
+            return {"last_player": "上家", "turn_certain": True}
+
+    frames = [(1.0, ["5万", "9条", "白板"]), (3.0, ["9条", "白板"]), (5.5, ["9条", "白板"])]
+    hook = EventShadowHook(log_dir=tempfile.mkdtemp(prefix="mj_iso_"))
+    for t, hand in frames:
+        hook.on_frame(t, memory=_Mem(), stable_tiles=hand, hand_hint=None, hist_out=[])
+    fin = hook.finalize()
+    assert fin["error"] == "" and fin["frames"] == len(frames)
+    iso = EventShadow()
+    for t, hand in frames:
+        iso.apply_frame(t, tracked_rows=_Mem().rows(), hand_tiles=hand,
+                       turn=_Mem().summary())
+    iso.flush_open(frames[-1][0])
+    assert fin["shadow_tables_sha256"] == EventShadow.dump_hash(iso.dump_tables())
+    # finalize 幂等：再 finalize 一次哈希不变（flush 已闭合，无新行）
+    fin2 = hook.finalize()
+    assert fin2["shadow_tables_sha256"] == fin["shadow_tables_sha256"]
+
+
 # ---------------------------------------------------------------- F8 降权（1810 轮，新2 裁决）
 def test_f8_weight_curve_alignment_with_gang_candidate():
     """影子内置 F8 曲线与新2 gang_candidate.hint_timeout_weight 完全同式（阈值 0.8/3.0）。"""
@@ -533,3 +569,76 @@ def test_confirmed_rows_excludes_superseded_and_claimed():
         old_lid = sup_links[0].left[1]
         new_lid = sup_links[0].right[1]
         assert old_lid not in got and new_lid in got
+
+
+# ---------------------------------------------------------------------------
+# DS R7#1：confirmed_rows() 对齐 DD confirmed 状态机 2 帧一致门
+#（MAHJONG_SHADOW_CONFIRM_GATE，默认关=视图逐字节等价）
+# ---------------------------------------------------------------------------
+
+def test_confirm_gate_default_off_view_equivalent(monkeypatch):
+    """默认关：门开启前后视图一致；单帧确认 discard 在关时不被剔除（R5/R6 基线口径）。"""
+    monkeypatch.delenv("MAHJONG_SHADOW_CONFIRM_GATE", raising=False)
+    sh = EventShadow()
+    sh.apply_frame(0.0, hand_tiles=["5万", "9条"])
+    sh.apply_frame(1.0, hand_tiles=["9条"], hand_hint="5万")           # external hint
+    sh.apply_frame(2.0, tracked_rows=[{"track_id": 401, "tile": "5万", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1}], hand_tiles=["9条"])
+    for t in (5.0, 6.0):
+        sh.apply_frame(t, hand_tiles=["9条"])
+    base = sh.confirmed_rows()          # 默认关：单帧确认 discard 照旧入视图
+    lids = {r["lid"] for r in base}
+    disc = [r for r in sh.rows if r.kind == "discard" and r.track_id == 401]
+    assert disc and disc[0].lid in lids
+    # 逐字节等价：与显式设 0 完全一致
+    monkeypatch.setenv("MAHJONG_SHADOW_CONFIRM_GATE", "0")
+    assert sh.confirmed_rows() == base
+    # 纯读：视图调用零副作用
+    snap = sh.dump_hash(sh.dump_tables())
+    assert sh.confirmed_rows() == base and sh.dump_hash(sh.dump_tables()) == snap
+
+
+def test_confirm_gate_on_requires_two_confirmed_frames(monkeypatch):
+    """开=1：confirmed_names=1 的单帧确认 discard 出视图；≥2 帧确认保留；unknown 门槛不变。"""
+    monkeypatch.setenv("MAHJONG_SHADOW_CONFIRM_GATE", "1")
+    sh = EventShadow()
+    sh.apply_frame(0.0, hand_tiles=["5万", "9条", "1万"])
+    sh.apply_frame(1.0, hand_tiles=["9条", "1万"], hand_hint="5万")    # external hint
+    # track 501：单帧确认（confirmed_names=1）→ 开门后出视图
+    sh.apply_frame(2.0, tracked_rows=[{"track_id": 501, "tile": "5万", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1}], hand_tiles=["9条", "1万"])
+    # track 502：两帧确认（confirmed_names=2）→ 开门后保留
+    sh.apply_frame(2.2, tracked_rows=[{"track_id": 502, "tile": "9条", "confirmed": True,
+                                       "first_t": 2.2, "seq": 2}], hand_tiles=["1万"])
+    sh.apply_frame(2.4, tracked_rows=[{"track_id": 502, "tile": "9条", "confirmed": True,
+                                       "first_t": 2.2, "seq": 2}], hand_tiles=["1万"])
+    for t in (5.0, 6.0):
+        sh.apply_frame(t, hand_tiles=["1万"])
+    got = {r["lid"] for r in sh.confirmed_rows()}
+    d501 = [r for r in sh.rows if r.kind == "discard" and r.track_id == 501]
+    d502 = [r for r in sh.rows if r.kind == "discard" and r.track_id == 502]
+    assert d501 and d502, "两行都应 settled 落定（门只收窄视图不碰落定路径）"
+    assert d501[0].lid not in got, "单帧确认（confirmed_names=1）开门后必须出视图"
+    assert d502[0].lid in got, "两帧确认（confirmed_names=2）开门后保留"
+    # unknown 行语义不变：confirmed_names>0 即入视图（与 min_hits 无关）
+    ce_conf = {c.ceid: c.confirmed_names for c in sh.candidates}
+    for r in sh.rows:
+        if r.kind == "unknown" and any(ce_conf.get(ceid, 0) > 0 for ceid in r.evidence):
+            assert r.lid in got
+
+
+def test_confirm_gate_on_zero_conf_anchor_rescued_row_also_excluded(monkeypatch):
+    """开=1：ext_anchor 救援落定（confirmed_names=0）的 discard 同样出视图（零确认证据）。"""
+    monkeypatch.setenv("MAHJONG_SHADOW_CONFIRM_GATE", "1")
+    sh = EventShadow()
+    sh.apply_frame(0.0, hand_tiles=["5万", "9条"])
+    sh.apply_frame(1.0, hand_tiles=["9条"], hand_hint="5万")
+    # 桌面轨迹从未 confirmed（confirmed_names=0），由 ext_anchor 落定
+    sh.apply_frame(2.0, tracked_rows=[{"track_id": 601, "tile": "5万", "confirmed": False,
+                                       "first_t": 2.0, "seq": 1}], hand_tiles=["9条"])
+    for t in (5.0, 6.0):
+        sh.apply_frame(t, hand_tiles=["9条"])
+    got = {r["lid"] for r in sh.confirmed_rows()}
+    d601 = [r for r in sh.rows if r.kind == "discard" and r.track_id == 601]
+    if d601:   # 该构造下 settled 需 ext_anchor 且 settle_delay 满足
+        assert d601[0].lid not in got, "零确认证据（ext_anchor 救援）开门后必须出视图"

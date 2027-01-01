@@ -234,6 +234,23 @@ def scenario_k():
     print("K reason codes v2:", sorted(REASON_CODES), "| drop:", sorted(DROP_REASONS))
 
 
+def scenario_l():
+    """L(v2-F8): 新2 裁决阈值 0.8/3.0/0.3——过期 hint 不锚（f8_expired 诊断）、新鲜 hint 满权。"""
+    from mahjong.event_shadow import hint_timeout_weight
+    assert hint_timeout_weight(0.5) == 1.0
+    assert hint_timeout_weight(1.9) == 0.5
+    assert hint_timeout_weight(3.0) == 0.0
+    sh = EventShadow()
+    sh.apply_frame(0.0)
+    sh.apply_frame(1.0, hand_hint="9条")
+    sh.apply_frame(4.5, tracked_rows=[{"track_id": 130, "tile": "9条", "tentative": True,
+                                       "confirmed": False, "first_t": 4.5, "seq": 1}])
+    h = sh.hints[0]
+    assert h["consumed_by"] is None and h["expired"] is True and h.get("f8_expired") is True
+    assert sh.summary()["hints_f8_expired"] == 1
+    print("L f8:", h["consumed_by"], h.get("f8_expired"), "| weight(1.9)=", hint_timeout_weight(1.9))
+
+
 if __name__ == "__main__":
     scenario_ab()
     scenario_c()
@@ -245,4 +262,5 @@ if __name__ == "__main__":
     scenario_i()
     scenario_j()
     scenario_k()
+    scenario_l()
     print("ALL SMOKE V2 OK")

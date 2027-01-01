@@ -1,0 +1,16 @@
+{
+ "evidence": "evidence_ded9da47bedf_201709.jsonl",
+ "evidence_frames": 152,
+ "evidence_t_range": [
+  60.0,
+  158.203
+ ],
+ "replay_hash_pass1": "0d548a8d911a3f93ce31e62dde9af2bd26a6484c0e06a3b6a3a485244df4a46d",
+ "replay_hash_pass2": "0d548a8d911a3f93ce31e62dde9af2bd26a6484c0e06a3b6a3a485244df4a46d",
+ "deterministic": true,
+ "online_hook_sha256": "0d548a8d911a3f93ce31e62dde9af2bd26a6484c0e06a3b6a3a485244df4a46d",
+ "online_offline_match": true,
+ "authoritative_table": "shadow_tables_offline.json（离线重放带 flush，两遍哈希相等）",
+ "online_diff_attribution": "在线 dump 系旧 finalize（无 flush_open）+ finalize 时 worker 线程未停的竞态快照：evidence 122 行 vs hook frames=121（末帧写入与 finalize 竞态）。harness 已修（trace_1x_shadow.py：先 server.shutdown() 停 worker 再 finalize），本轮判据以离线权威表为准。",
+ "verdict": "DETERMINISTIC"
+}

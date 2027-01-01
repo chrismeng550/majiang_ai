@@ -1,0 +1,313 @@
+{
+ "dense_40_100": {
+  "cache": "dense_40_100",
+  "n_frames": 201,
+  "shadow_hashes": [
+   "67c6f70c78ca29e3bac4280e471c1646c083d67dbf2e1d577101cae92d1ac244",
+   "67c6f70c78ca29e3bac4280e471c1646c083d67dbf2e1d577101cae92d1ac244"
+  ],
+  "deterministic": true,
+  "shadow_summary": {
+   "observations": 997,
+   "candidates": 189,
+   "rows_discard": 47,
+   "rows_discard_superseded": 4,
+   "rows_unknown": 32,
+   "rows_meld": 3,
+   "rows_dropped": 104,
+   "links": 76,
+   "owner_resolutions": 103,
+   "owner_covered_discards": 23,
+   "hints_total": 10,
+   "hints_external": 5,
+   "hints_internal": 5,
+   "hints_consumed": 9,
+   "hints_expired": 1,
+   "hints_f8_expired": 1,
+   "anchor_rows_low_weight": 0,
+   "anchor_rows_external": 2,
+   "anchor_rows_any": 4,
+   "open_candidates": 0,
+   "hints_detected": 5
+  },
+  "greedy_final": [
+   99.99999999999943,
+   [
+    [
+     "北风",
+     7,
+     61.6
+    ],
+    [
+     "1筒",
+     11,
+     67.9
+    ],
+    [
+     "1条",
+     13,
+     69.7
+    ],
+    [
+     "北风",
+     16,
+     74.8
+    ],
+    [
+     "红中",
+     17,
+     75.4
+    ],
+    [
+     "8条",
+     21,
+     88.6
+    ],
+    [
+     "1条",
+     22,
+     88.9
+    ],
+    [
+     "南风",
+     23,
+     90.1
+    ],
+    [
+     "1筒",
+     24,
+     90.4
+    ],
+    [
+     "白板",
+     25,
+     91.6
+    ],
+    [
+     "发财",
+     29,
+     94.0
+    ],
+    [
+     "北风",
+     30,
+     96.4
+    ],
+    [
+     "1条",
+     31,
+     99.7
+    ]
+   ]
+  ]
+ },
+ "sparse_40_100": {
+  "cache": "sparse_40_100",
+  "n_frames": 67,
+  "shadow_hashes": [
+   "f0d693383193a480de321de98f0805bf5e352076a8b899db181ca2bdc2ca979f",
+   "f0d693383193a480de321de98f0805bf5e352076a8b899db181ca2bdc2ca979f"
+  ],
+  "deterministic": true,
+  "shadow_summary": {
+   "observations": 324,
+   "candidates": 153,
+   "rows_discard": 31,
+   "rows_discard_superseded": 5,
+   "rows_unknown": 15,
+   "rows_meld": 3,
+   "rows_dropped": 101,
+   "links": 36,
+   "owner_resolutions": 54,
+   "owner_covered_discards": 15,
+   "hints_total": 8,
+   "hints_external": 2,
+   "hints_internal": 6,
+   "hints_consumed": 8,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "anchor_rows_low_weight": 0,
+   "anchor_rows_external": 2,
+   "anchor_rows_any": 4,
+   "open_candidates": 0,
+   "hints_detected": 2
+  },
+  "greedy_final": [
+   99.40000000000019,
+   [
+    [
+     "西风",
+     5,
+     58.9
+    ],
+    [
+     "北风",
+     13,
+     83.2
+    ],
+    [
+     "红中",
+     14,
+     84.1
+    ],
+    [
+     "9万",
+     15,
+     89.5
+    ],
+    [
+     "3筒",
+     18,
+     93.1
+    ],
+    [
+     "9万",
+     20,
+     97.6
+    ]
+   ]
+  ]
+ },
+ "dense_100_145": {
+  "cache": "dense_100_145",
+  "n_frames": 151,
+  "shadow_hashes": [
+   "43e9944170a4ca8680d26c3c93cde852f5764ea374862b3861e9d0ae3a87a404",
+   "43e9944170a4ca8680d26c3c93cde852f5764ea374862b3861e9d0ae3a87a404"
+  ],
+  "deterministic": true,
+  "shadow_summary": {
+   "observations": 1355,
+   "candidates": 257,
+   "rows_discard": 88,
+   "rows_discard_superseded": 11,
+   "rows_unknown": 11,
+   "rows_meld": 8,
+   "rows_dropped": 156,
+   "links": 201,
+   "owner_resolutions": 686,
+   "owner_covered_discards": 16,
+   "hints_total": 2,
+   "hints_external": 0,
+   "hints_internal": 2,
+   "hints_consumed": 2,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "anchor_rows_low_weight": 0,
+   "anchor_rows_external": 0,
+   "anchor_rows_any": 0,
+   "open_candidates": 0,
+   "hints_detected": 0
+  },
+  "greedy_final": [
+   145.0,
+   [
+    [
+     "8条",
+     8,
+     100.3
+    ],
+    [
+     "2万",
+     10,
+     100.3
+    ],
+    [
+     "2条",
+     11,
+     101.2
+    ],
+    [
+     "发财",
+     12,
+     101.2
+    ],
+    [
+     "9筒",
+     13,
+     102.7
+    ],
+    [
+     "2条",
+     15,
+     103.9
+    ],
+    [
+     "东风",
+     18,
+     108.1
+    ],
+    [
+     "2条",
+     19,
+     108.4
+    ],
+    [
+     "5筒",
+     22,
+     111.7
+    ],
+    [
+     "3条",
+     26,
+     121.0
+    ],
+    [
+     "9筒",
+     27,
+     125.8
+    ],
+    [
+     "7筒",
+     28,
+     125.8
+    ],
+    [
+     "1万",
+     29,
+     126.4
+    ],
+    [
+     "7条",
+     30,
+     126.7
+    ],
+    [
+     "发财",
+     31,
+     130.6
+    ],
+    [
+     "2条",
+     33,
+     131.2
+    ],
+    [
+     "1条",
+     34,
+     136.9
+    ],
+    [
+     "西风",
+     36,
+     139.0
+    ],
+    [
+     "9万",
+     37,
+     142.6
+    ],
+    [
+     "3筒",
+     38,
+     143.5
+    ],
+    [
+     "西风",
+     39,
+     143.5
+    ]
+   ]
+  ]
+ }
+}

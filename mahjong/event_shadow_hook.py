@@ -47,6 +47,9 @@ class EventShadowHook:
         self._frames = 0
         self._error: str = ""
         self._dt_ms: list[float] = []
+        self._last_t: float = 0.0
+        self._evidence_fh = None   # 证据行计数（竞态断言用，O(1)）
+        self._evidence_n = 0
 
     def on_frame(
         self,
@@ -59,6 +62,7 @@ class EventShadowHook:
     ) -> None:
         _dt0 = time.perf_counter()
         try:
+            self._last_t = float(t)
             tracked = memory.rows()
             melds = [dict(m) for m in (getattr(memory, "melds", None) or ())]
             turn = memory.summary()
@@ -87,6 +91,7 @@ class EventShadowHook:
             }
             with self.evidence_path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(ev, ensure_ascii=False, sort_keys=True, default=str) + "\n")
+            self._evidence_n += 1
             self.shadow.apply_frame(
                 float(t),
                 tracked_rows=ev["tracked_rows"],
@@ -124,6 +129,8 @@ class EventShadowHook:
         }
 
     def finalize(self) -> dict[str, Any]:
+        # 收尾与离线 replay_log 同构：open 候选按门槛落 unknown/dropped 后再 dump（影子私有，零生产影响）
+        self.shadow.flush_open(self._last_t)
         tables = self.shadow.dump_tables()
         return {
             "frames": self._frames,

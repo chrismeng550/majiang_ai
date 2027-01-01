@@ -1,0 +1,268 @@
+{
+ "mode": "on",
+ "seg": [
+  60.0,
+  160.0
+ ],
+ "preset": "cpu_river_fast_rel",
+ "flag_event_layer_shadow": "1",
+ "auto_status0": "running",
+ "wall_total_s": 100.08,
+ "n_poll": 275,
+ "n_err": 0,
+ "n_worker_frames": 145,
+ "worker_fps": 1.449,
+ "greedy_final_t": 158.203,
+ "greedy_final": [
+  [
+   "发财",
+   17,
+   6,
+   61.438,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "9万",
+   147,
+   36,
+   73.766,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "8条",
+   58,
+   58,
+   79.172,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "1条",
+   89,
+   89,
+   87.984,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "红中",
+   119,
+   91,
+   89.438,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "西风",
+   309,
+   96,
+   91.625,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "1条",
+   179,
+   132,
+   98.141,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "7条",
+   136,
+   136,
+   99.25,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "7筒",
+   146,
+   146,
+   100.703,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "东风",
+   173,
+   173,
+   106.938,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "东风",
+   200,
+   200,
+   114.531,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "3条",
+   314,
+   202,
+   115.625,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "3条",
+   209,
+   209,
+   120.406,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "2条",
+   248,
+   216,
+   124.094,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "2万",
+   241,
+   241,
+   130.391,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "红中",
+   246,
+   246,
+   133.703,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "2条",
+   268,
+   268,
+   143.188,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "白板",
+   287,
+   287,
+   151.953,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "7筒",
+   296,
+   296,
+   154.172,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "3筒",
+   306,
+   306,
+   157.094,
+   false,
+   "",
+   "det"
+  ]
+ ],
+ "hook": {
+  "frames": 152,
+  "error": "",
+  "evidence_path": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1810\\QWEN\\trace1x_on\\evidence_ded9da47bedf_201709.jsonl",
+  "shadow_path": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1810\\QWEN\\trace1x_on\\shadow_ded9da47bedf_201709.jsonl",
+  "summary": {
+   "observations": 1074,
+   "candidates": 225,
+   "rows_discard": 115,
+   "rows_discard_superseded": 18,
+   "rows_unknown": 1,
+   "rows_meld": 9,
+   "rows_dropped": 108,
+   "links": 111,
+   "owner_resolutions": 354,
+   "owner_covered_discards": 63,
+   "hints_total": 5,
+   "hints_external": 4,
+   "hints_internal": 1,
+   "hints_consumed": 5,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "anchor_rows_low_weight": 0,
+   "anchor_rows_external": 4,
+   "anchor_rows_any": 4,
+   "open_candidates": 0
+  },
+  "timing_ms": {
+   "n": 152,
+   "avg_ms": 39.159,
+   "p50_ms": 21.856,
+   "p95_ms": 118.151,
+   "p99_ms": 152.229,
+   "max_ms": 255.89,
+   "min_ms": 4.485
+  },
+  "shadow_tables_sha256": "0d548a8d911a3f93ce31e62dde9af2bd26a6484c0e06a3b6a3a485244df4a46d"
+ },
+ "hook_timing_ms": {
+  "n": 152,
+  "avg_ms": 39.159,
+  "p50_ms": 21.856,
+  "p95_ms": 118.151,
+  "p99_ms": 152.229,
+  "max_ms": 255.89,
+  "min_ms": 4.485
+ },
+ "shadow_tables_sha256": "0d548a8d911a3f93ce31e62dde9af2bd26a6484c0e06a3b6a3a485244df4a46d",
+ "shadow_summary": {
+  "observations": 1074,
+  "candidates": 225,
+  "rows_discard": 115,
+  "rows_discard_superseded": 18,
+  "rows_unknown": 1,
+  "rows_meld": 9,
+  "rows_dropped": 108,
+  "links": 111,
+  "owner_resolutions": 354,
+  "owner_covered_discards": 63,
+  "hints_total": 5,
+  "hints_external": 4,
+  "hints_internal": 1,
+  "hints_consumed": 5,
+  "hints_expired": 0,
+  "hints_f8_expired": 0,
+  "anchor_rows_low_weight": 0,
+  "anchor_rows_external": 4,
+  "anchor_rows_any": 4,
+  "open_candidates": 0
+ }
+}

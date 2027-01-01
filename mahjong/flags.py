@@ -195,6 +195,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_GANG_SOURCE_LEDGER": "0",  # DD 1730 轮：meld_ledger_rows 对杠类 4 张组按 gang_source 五值枚举分账（新2 方案；仅 claimed_discard 记吸收行，其余 gang_skipped 审计行 0 笔；默认关=4a0dea1 逐字节等价）
     "MAHJONG_MELD_LEDGER_OBS": "0",   # DD 1740 轮：meld_ledger_rows_observational() 观测口径只读视图门控（对账专用，默认关=调用即 RuntimeError 防误用为守恒账；开=观测行全落含 tentative；生产零调用点）
     "MAHJONG_EVENT_LAYER_SHADOW": "0",     # Qwen 1710 轮：事件层 A+D 影子只读钩子（四表 append-only；默认关生产逐字节等价）
+    "MAHJONG_SHADOW_CONFIRM_GATE": "0",  # DS R7 轮：影子 confirmed_rows 视图对齐 DD confirmed 状态机 2帧一致门（discard 行需 confirmed_names>=2；默认关=视图逐字节等价；清晰度门由输入面 confirmed 标志承载不重复加）
     "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）。门控说明：worker 侧由本环境变量控制（仅离线采集脚本子进程置 1）；前端侧与此变量无关，由 URL 参数 ?beatprobe=1 门控（glasses_js.py，生产 URL 不带参数时零额外逻辑）。
     "MAHJONG_GT_REVIEW_TOOL": "0",   # 新3 1720轮：GT校对工具登记（tools/gt_review/ 纯离线CLI）；生产代码零消费点，仅工具内"打开视频"动作门控；默认关=生产链路逐字节等价
     "MAHJONG_GANG_CANDIDATE_SHADOW": "0",  # 新2 C线探索：杠候选证据链影子（纯离线/无生产调用点；默认关=生产链路逐字节等价）

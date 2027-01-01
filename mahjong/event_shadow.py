@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -44,6 +45,16 @@ from typing import Any, Mapping, Sequence
 
 DEAD_LEDGER_ID_BASE = 10_000_000  # DeadLedger 假 track_id 起点（GEMMA 1510 考古，主线 r28 亲验）
 ZONES_DEFAULT = ("我", "下家", "对家", "上家")  # 生产 tm_models.ZONES 同序（影子零生产依赖，内置副本）
+
+# DS R7#1：影子确认视图对齐 DD confirmed 状态机的 2 帧一致门（默认关）。
+# DD 侧语义（replay_official.prod_table_memory）：lock_min_hits=2 + quality_weighting
+# 清晰度门（tm_labels._quality_factor，min_sharpness=40，模糊帧 q=0 不投票）。
+# 影子输入面（EventShadowHook.on_frame 12 字段）不含 sharpness/quality 字段——清晰度门
+# 作用在 TableMemory.update 输入侧，tracked_rows 的 confirmed 标志本身即质量门产物
+# （模糊帧 confirmed=False 不计数）。故"2 帧一致+清晰度门"在影子侧由
+# confirmed_names≥CONFIRM_MIN_HITS 承载：只数通过质量门的确认帧，不重复加门。
+CONFIRM_GATE_ENV = "MAHJONG_SHADOW_CONFIRM_GATE"
+CONFIRM_MIN_HITS = 2
 
 # F8 hint 超时降权（1810 轮接入，裁决=新2 采纳）：与新2 mahjong/gang_candidate.py 同式内置副本，
 # 影子保持零跨模块依赖；两库一致性由 tests/test_event_shadow.py 对齐断言守卫。
@@ -1019,7 +1030,17 @@ class EventShadow:
         与 DD `_history()` 确认口径的已知差（方案甲 §缺点原文，不视为缺陷）：
         DD confirmed 需 2 帧一致+清晰度门限的状态机；影子只看 track 绑定 + 确认观测数。
         复算脚本：outputs/handoff_1610/DD/reconcile_1740.py 换数据源即跑。
+
+        DS R7#1 对齐门（MAHJONG_SHADOW_CONFIRM_GATE，默认关=视图逐字节等价）：
+        开=1 时本视图追加 DD confirmed 状态机对齐门——discard 行（含 rename supersede
+        链新行）要求证据链 confirmed_names >= CONFIRM_MIN_HITS(=2)（DD lock_min_hits=2
+        的"2 帧一致"）；unknown 行 confirmed_names>0 门槛不变（其语义本就是"有确认
+        证据的未落定行"，与 min_hits 无关）。清晰度门不重复加：输入面 confirmed 标志
+        是 TableMemory 质量门（模糊帧不投票）的产物，confirmed_names 只数通过质量门
+        的确认帧——"≥2 帧确认"即 DD 语义"2 帧一致（且各自过清晰度门）"。视图仍是
+        纯读零副作用；门只收窄本视图，不改五表与任何落定路径。
         """
+        confirm_gate = os.environ.get(CONFIRM_GATE_ENV, "0") not in ("0", "false", "off", "no", "")
         superseded = self._superseded_lids()
         claim_lids = {l.left[1] for l in self.links
                       if l.kind == "claim" and l.left[0] == "ledger"}
@@ -1029,6 +1050,10 @@ class EventShadow:
             if r.track_id is None or r.lid in superseded or r.lid in claim_lids:
                 continue
             if r.kind == "discard":
+                if confirm_gate:
+                    row_conf = max((ce_conf.get(ceid, 0) for ceid in r.evidence), default=0)
+                    if row_conf < CONFIRM_MIN_HITS:
+                        continue
                 out.append(r.__dict__)
             elif r.kind == "unknown" and any(ce_conf.get(ceid, 0) > 0 for ceid in r.evidence):
                 out.append(r.__dict__)
