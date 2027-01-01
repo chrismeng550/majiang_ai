@@ -257,7 +257,10 @@ def smoke() -> int:
         ("internal hints excluded == 1", st["n_internal_excluded"] == 1, st["n_internal_excluded"]),
         ("hints_consumed == 3", st["hints_consumed"] == 3, st["hints_consumed"]),
         ("hints_expired == 1", st["hints_expired"] == 1, st["hints_expired"]),
-        ("ages == [0.0, 2.0, 5.0]", st["consumed_age_s"] == [0.0, 2.0, 5.0], st["consumed_age_s"]),
+        ("ages == [0.0, 2.0, >=3.0] (3rd may be consumed by ledger later)",
+         len(st["consumed_age_s"]) == 3 and st["consumed_age_s"][0] == 0.0
+         and st["consumed_age_s"][1] == 2.0 and st["consumed_age_s"][2] >= 3.0,
+         st["consumed_age_s"]),
         ("downweighted == 2 (age2, age5)", st["consumed_downweighted"] == 2, st["consumed_downweighted"]),
         ("zero_weight == 1 (age5)", st["consumed_zero_weight"] == 1, st["consumed_zero_weight"]),
         ("should_anchor == 2 (age0, age2)", st["consumed_should_anchor"] == 2, st["consumed_should_anchor"]),

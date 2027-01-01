@@ -123,3 +123,29 @@
   消费时 age（link_t - hint_t）：`[0, 0, 3.0, 0, 0, 0]` → 按降权曲线将降权 **1/6**（3.0s 那条）。
 - 缓存段探索（不作判据）：手牌单张消失事件 38/15/19，其中 5s 内无桌面同牌匹配（漏检形态）18/8/7
   （rate 47.4%/53.3%/36.8%）。
+
+---
+
+## 7. v2 增补（2027-01-01 第三轮 · 影子候选生成器，不接生产）
+
+- 代码：`mahjong/gang_candidate.py::GangCandidateGenerator` / `run_shadow`；开关
+  `MAHJONG_GANG_CANDIDATE_SHADOW` 默认 `"0"`（关时 `run_shadow` 直接返回空、不迭代帧流；零生产消费、
+  不接管轮转锚；唯一生产引用是 DD 在 `tm_melds.py` 的默认关闸门 `MAHJONG_GANG_SOURCE_LEDGER='0'` 内，
+  只调 `gang_source_of`/`gang_ledger_effect` 两个纯函数，不调生成器）。
+- 输入：帧流（`t / hand / rows`）与账本流（`melds / claimed / slots`）。
+- 触发与分级（与 §1/§2 同一套 `EVIDENCE` 与 `grade_gang_evidence`）：
+  - 强证据：`hand_same_tile_drop4`（本家手牌同牌单步 −4）、`meld_zone_group4`（副露带同牌框去重后 ≥4）、
+    `peng_upgrade_3to4`（先见 3 张碰再 4 张 / 账本先碰后杠）、`claimed_discard_evidence`（from_track_id 或
+    claimed 命中）；
+  - 弱证据：`hand_total_drop_ge3`（手牌单步总降 ≥3）、`track_first_t_span_small`（≤0.5s）；
+  - 矛盾：`same_time_peng_duplicate`（±1s）、`track_first_t_span_large`（>2s）。
+  - 候选状态：生成时 `open`；`finalize()` 后 A/B→`settled`，C→`dropped`（`closed_reason`=分级原因）。
+  - 账本与帧候选同牌 ±5s 合并证据并重分级（两组强证据 → A，如实测 example：帧 4 组 + 账本 claimed）。
+  - 他家暗杠（`action=="an_gang"` 且 player≠我）→ `posterior={}`、`tile_unknown=True`，不编造牌名。
+- 离线触发（`outputs/新2/gang_generator_trigger_stats.json`）：
+  - 判据段 60–160s：`dense_100_145` 151 帧 → 8 候选（全 C，仅 `hand_total_drop_ge3`，A=0/B=0）；
+    `ledger_pass_00` 1 候选 C（same_time_peng_duplicate + track span 13.859s）；
+    `ledger_pass_01` 1 候选 C（same_time_peng_duplicate + track span 0.0s）；
+    `dense_40_100_s3@t≥60` 134 帧 → 4 候选 C；GT 60–160 副露带 4 张组 0 帧 → 0 候选。
+  - 回归段（不作判据）：`dense_40_100_s3` 201 帧 → 15 C；`sparse_40_100_v5` 67 帧 → 9 C。
+  - **A 级候选 0 条**（`a_tier_precision_gate(0, 0)` → pass=False）；不调门槛凑数。

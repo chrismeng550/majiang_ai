@@ -214,6 +214,7 @@ CANDIDATE_EVENT_FIELDS = (
     "ceid", "t_first", "t_last", "kind", "posterior", "evidence", "status",
     "track_id", "seq", "box", "anchor_oid", "source", "confirmed_names",
     "closed_reason", "hand_provenance", "obs_frames", "anchor_source",
+    "anchor_age_s", "anchor_weight",   # Qwen v2-F8（1810）：消费时 hint age 与 F8 降权权重
 )
 
 
@@ -250,11 +251,14 @@ def make_gang_candidate_event(
     evidence_codes: Sequence[str] = (),
     obs_frames: int = 0,
     anchor_source: str = "",
+    anchor_age_s: float = -1.0,
+    anchor_weight: float = 0.0,
 ) -> dict[str, Any]:
     """构造一条与 Qwen ``CandidateEvent`` 字段对齐的杠候选事件。
 
     - ``posterior={}``（缺省）表示牌名未知（他家暗杠不编造牌名），``confirmed_names=0``；
-    - 扩展字段以 ``gang_*`` / ``evidence_codes`` 命名，不改 event_shadow 的字段集合。
+    - 扩展字段以 ``gang_*`` / ``evidence_codes`` 命名，不改 event_shadow 的字段集合；
+    - ``anchor_age_s``/``anchor_weight`` 对齐 Qwen v2-F8（未消费时 -1.0 / 0.0）。
     """
     post = dict(posterior) if posterior else unknown_posterior()
     ev = {
@@ -275,6 +279,8 @@ def make_gang_candidate_event(
         "hand_provenance": bool(hand_provenance),
         "obs_frames": int(obs_frames),
         "anchor_source": str(anchor_source),
+        "anchor_age_s": float(anchor_age_s),
+        "anchor_weight": float(anchor_weight),
         # ---- 杠专用扩展字段（只增不改）----
         "gang_kind": str(gang_kind),
         "gang_tier": str(gang_tier),

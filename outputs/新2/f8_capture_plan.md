@@ -43,9 +43,9 @@
 |---|---|
 | external hints_total | 4（另有 internal 1 条已排除 `n_internal_excluded=1`） |
 | consumed / expired | 3 / 1 |
-| consumed ages | `[0.0, 2.0, 5.0]` |
+| consumed ages | `[0.0, 2.0, ≥3.0]`（第 3 条在 Qwen 1810 F8 语义下由 ledger 行在 t=50 消费 → age 10.0，仍落 gt_3.0 桶） |
 | downweighted / zero_weight | 2 / 1 |
-| should_anchor | 2（age 0 与 2.0；age 5.0 为 0 权不锚） |
+| should_anchor | 2（age 0 与 2.0；age ≥3.0 为 0 权不锚） |
 | 分桶 | le_0.8=1, 0.8_1.5=0, 1.5_3.0=1, gt_3.0=1 |
 | rate/min / 100s 窗口预期 / 达 60 所需窗口 | 4.0 / — / 9（合成流 60s 跨度） |
 

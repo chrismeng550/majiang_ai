@@ -1,18 +1,37 @@
-# 新2 r3 flags.py 存证（git diff，含其他角色在途行；新2 仅以下两行）
-# 时间: 2027-01-01 15:31:26
+# 新2 r3 flags.py 存证（2027-01-01 15:55 复核，16:00 补注）
+# 状态: 新2 两行已随 main 7f5e4a4（新1 六线汇总，15:36）入库；新2 本轮对 flags.py 零改动（以下第4节 git diff 中非新2 行为其他角色在途改动）
 
-+    "MAHJONG_HAND_HINT_LOWER_BOUND": "0",   # DS 1400 修复轮 F1：_hint_active 补下界（hint 时刻之后的轨迹才可消费，负时间差返回 False）
-+    "MAHJONG_HAND_HINT_PREDEAL_NO_CONSUME": "0",  # DS 1400 修复轮 F2：predeal（开局旧物）轨迹永不消费 hand hint（不变量，防发牌帧 hint 被旧轨迹偷走）
-+    "MAHJONG_HAND_HINT_KEEP_FIRST": "0",    # DS 1400 修复轮 F4：连续 discard 不无条件 overwrite——未消费 hint 走惰性 FIFO 队列（keep-first）
-+    "MAHJONG_HAND_HINT_LABEL_MATCH_CLEAR": "0",  # DS 1400 修复轮 F5/F6：hand 证据被轮转信任压制的分支只在牌名与轨迹一致时受控清 hint
-+    "MAHJONG_HAND_V2_MANUAL_RESET": "0",    # DS 1400 修复轮 F3：POST /hand 手动改手牌后同步 reset v2 HandEvidenceTracker（防假 discard 误删真手牌）
+## 1) 当前工作树 flags.py 中新2 两行（grep 行号）
+193:    "MAHJONG_GANG_CANDIDATE_SHADOW": "0",  # 新2 C线探索：杠候选证据链影子（纯离线/无生产调用点；默认关=生产链路逐字节等价）
+194:    "MAHJONG_F8_HINT_DECAY_SHADOW": "0",   # 新2 C线探索：F8 hint 超时降权影子（无生产调用点；默认关=生产链路逐字节等价）
+
+## 2) 入库提交 7f5e4a4 中 flags.py 的 diff（含新2两行）
 +    "MAHJONG_HAND_V2_UNDO_SYNC": "0",    # DS 修复轮 R3：undo/event_delete 本家 discard/draw 后同步 reset v2 tracker（防 confirming 拖延链与假 discard 污染 hand 锚；hand_lock 不回滚）
 +    "MAHJONG_GANG_SOURCE_LEDGER": "0",  # DD 1730 轮：meld_ledger_rows 对杠类 4 张组按 gang_source 五值枚举分账（新2 方案；仅 claimed_discard 记吸收行，其余 gang_skipped 审计行 0 笔；默认关=4a0dea1 逐字节等价）
+-    "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S1sleep/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）
 +    "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）。门控说明：worker 侧由本环境变量控制（仅离线采集脚本子进程置 1）；前端侧与此变量无关，由 URL 参数 ?beatprobe=1 门控（glasses_js.py，生产 URL 不带参数时零额外逻辑）。
 +    "MAHJONG_GT_REVIEW_TOOL": "0",   # 新3 1720轮：GT校对工具登记（tools/gt_review/ 纯离线CLI）；生产代码零消费点，仅工具内"打开视频"动作门控；默认关=生产链路逐字节等价
 +    "MAHJONG_GANG_CANDIDATE_SHADOW": "0",  # 新2 C线探索：杠候选证据链影子（纯离线/无生产调用点；默认关=生产链路逐字节等价）
 +    "MAHJONG_F8_HINT_DECAY_SHADOW": "0",   # 新2 C线探索：F8 hint 超时降权影子（无生产调用点；默认关=生产链路逐字节等价）
 
-## 新2 两行原文（grep 行号）
-192:    "MAHJONG_GANG_CANDIDATE_SHADOW": "0",  # 新2 C线探索：杠候选证据链影子（纯离线/无生产调用点；默认关=生产链路逐字节等价）
-193:    "MAHJONG_F8_HINT_DECAY_SHADOW": "0",   # 新2 C线探索：F8 hint 超时降权影子（无生产调用点；默认关=生产链路逐字节等价）
+## 3) 入库提交 abbe803（新2 1720 轮，含 gang_candidate.py 与 outputs/新2 首批）
+    新2 1720轮: C线探索入库——杠候选证据链影子模块mahjong/gang_candidate.py(纯函数零生产调用点:10证据码4strong/4weak/2contradiction分A/B/C级+A_TIER_PRECISION_GATE=0.95+gang_source五值枚举与账本效果(供DD1730采纳)+unknown_posterior不编造牌名+17字段与Qwen CandidateEvent对齐+F8 hint超时降权0.8/3.0s门限0.3)+离线统计(真机60-160s判据段:杠类2/15带contradiction 2/2,GT无4张组,缓存段去重后0/0/0仅作回归)+selftest 34 PASS+字节等价(payload sha三态全等495b7f24+150生产模块零引用)+F8捕获计划/gang_source集成样例/生成器触发统计(报告后续件)+flags_diff_evidence.txt存证+两开关登记默认0; 判据段纪律60-160s真机+GT,40-100s仅回归; 样本极小已标Wilson CI; basetemp/嵌套worktree不入库
+ mahjong/gang_candidate.py                          | 994 +++++++++++++++++++++
+ "outputs/\346\226\2602/selftest_gang_candidate.py" | 107 +++
+
+## 4) 当前工作树 flags.py 未提交改动（仅他人在途，非新2）
++    "MAHJONG_HAND_HINT_TILE_CHECK": "0",    # DS 修复轮 R3：hint 牌名校验（1换1 形态判假 + 产出前 2s 手牌观测出现率<0.5 判假；假 hint 不喂锚；r3_hint_check_quant.py 判别力 3假全杀/1真保留）
+
+## 5) 本线 r3 相对 7e66f09 的未提交改动（仅新2独占面）
+ M mahjong/gang_candidate.py
+ M outputs/新2/_smoke/f8_smoke.json
+ M outputs/新2/byte_equiv_evidence.json
+ M outputs/新2/byte_equiv_evidence.py
+ M outputs/新2/f8_capture_plan.md
+ M outputs/新2/f8_hints_capture.py
+ M outputs/新2/flags_diff_evidence.txt
+ M outputs/新2/gang_candidate_grading_and_plan.md
+ M outputs/新2/gang_generator_trigger_stats.json
+ M outputs/新2/selftest_gang_candidate.py
+?? docs/交付报告/新2_20270101_1555.md
+?? outputs/新2/evidence_summary.txt

@@ -28,39 +28,67 @@ NEW_FLAGS = ("MAHJONG_GANG_CANDIDATE_SHADOW", "MAHJONG_F8_HINT_DECAY_SHADOW")
 
 
 def _grep_no_prod_reference() -> dict:
-    """生产模块（mahjong/ 下，除 gang_candidate.py 与 flags.py）引用审计。
+    """生产模块（mahjong/ 下，除 gang_candidate.py 与 flags.py）引用审计（区分代码 token 与注释/文档串）。
 
-    允许的引用形态：仅位于 DD 的默认关闸门（``MAHJONG_GANG_SOURCE_LEDGER``，默认 "0"）内
-    （tm_melds.meld_ledger_rows 的 gang_source 五值联调，DD 1730 轮采纳）。
-    任何**无条件**引用（不在该默认关闸门内）都算不干净（会破坏默认关逐字节等价）。
+    - 代码命中（NAME/STRING token）：必须位于 DD 的默认关闸门（``MAHJONG_GANG_SOURCE_LEDGER``，
+      默认 "0"）内（tm_melds.meld_ledger_rows 的 gang_source 五值联调，DD 1730 轮采纳）；
+      任何闸门之外/无条件代码命中都算不干净（会破坏默认关逐字节等价）。
+    - 注释/文档串里提到 gang_candidate（如 Qwen 1810 的"同式内置副本"说明）只记 comment_mentions，
+      不算代码依赖。
     """
     import ast
+    import io
+    import tokenize
 
+    tokens_target = ("gang_candidate", "GangCandidateGenerator", "run_shadow") + NEW_FLAGS
     hits = []
-    tokens = ("gang_candidate", "GangCandidateGenerator", "run_shadow") + NEW_FLAGS
+    comment_mentions = []
     files = sorted((ROOT / "mahjong").rglob("*.py"))
     for p in files:
         if p.name in ("gang_candidate.py", "flags.py"):
             continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        if not any(t in txt for t in tokens):
+        if not any(t in txt for t in tokens_target):
             continue
         tree = ast.parse(txt)
         gated_lines: set[int] = set()
+        doc_lines: set[int] = set()
         for node in ast.walk(tree):
             if isinstance(node, ast.If):
                 test_src = ast.unparse(node.test)
                 if "gang_source_ledger_on" in test_src or "MAHJONG_GANG_SOURCE_LEDGER" in test_src:
                     for ln in range(node.lineno, (node.end_lineno or node.lineno) + 1):
                         gated_lines.add(ln)
-        for i, line in enumerate(txt.splitlines(), start=1):
-            for token in tokens:
-                if token in line:
-                    hits.append({"file": str(p.relative_to(ROOT)), "line": i, "token": token,
-                                 "gated_by_ledger_flag": i in gated_lines})
+            body = getattr(node, "body", None)
+            if isinstance(body, list) and body and isinstance(body[0], ast.Expr) \
+                    and isinstance(getattr(body[0], "value", None), ast.Constant) \
+                    and isinstance(body[0].value.value, str):
+                for ln in range(body[0].lineno, (body[0].end_lineno or body[0].lineno) + 1):
+                    doc_lines.add(ln)
+        code_line_hit: set[tuple[int, str]] = set()
+        try:
+            for tok in tokenize.generate_tokens(io.StringIO(txt).readline):
+                if tok.type == tokenize.NAME and tok.string in (
+                        "gang_candidate", "GangCandidateGenerator", "run_shadow"):
+                    code_line_hit.add((tok.start[0], tok.string))
+                elif tok.type == tokenize.STRING and tok.string.strip("'\"") in NEW_FLAGS:
+                    code_line_hit.add((tok.start[0], tok.string.strip("'\"")))
+        except (tokenize.TokenError, IndentationError):
+            pass
+        for ln, token in sorted(code_line_hit):
+            hits.append({"file": str(p.relative_to(ROOT)), "line": ln, "token": token,
+                         "gated_by_ledger_flag": ln in gated_lines})
+        # 注释/文档串提及（非代码依赖）：raw 文本命中但不在 code_line_hit 的行
+        lines = txt.splitlines()
+        code_lines = {ln for ln, _ in code_line_hit}
+        for i, line in enumerate(lines, start=1):
+            if i not in code_lines and any(t in line for t in tokens_target):
+                comment_mentions.append({"file": str(p.relative_to(ROOT)), "line": i,
+                                         "text": line.strip()[:160]})
     ungated = [h for h in hits if not h["gated_by_ledger_flag"]]
     return {"checked_files": len(files) - 2, "hits": hits,
             "ungated_hits": ungated,
+            "comment_mentions": comment_mentions,
             "clean_when_default_off": len(ungated) == 0}
 
 
@@ -174,7 +202,7 @@ def main() -> int:
         res["byte_identical"]
         and res["byte_identical_under_ledger_gate"]
         and audit["clean_when_default_off"]
-        and ledger_gate_default == "0"
+        and ledger_gate_default in (None, "0")   # 基线无 DD 行时为 None（无消费方）；有则须默认 "0"
         and res["flag_lines_check"]["ok"]
         and res["run_shadow_flag_off_no_consume"]["ok"]
     )

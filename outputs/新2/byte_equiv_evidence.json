@@ -35,6 +35,23 @@
    }
   ],
   "ungated_hits": [],
+  "comment_mentions": [
+   {
+    "file": "mahjong\\event_shadow.py",
+    "line": 48,
+    "text": "# F8 hint 超时降权（1810 轮接入，裁决=新2 采纳）：与新2 mahjong/gang_candidate.py 同式内置副本，"
+   },
+   {
+    "file": "mahjong\\event_shadow.py",
+    "line": 57,
+    "text": "\"\"\"F8 降权系数（同式 gang_candidate.hint_timeout_weight）：≤full 1.0；线性衰减；≥zero 0.0；负 age 0.0。\"\"\""
+   },
+   {
+    "file": "mahjong\\event_shadow.py",
+    "line": 83,
+    "text": "\"hint_expired_f8\": \"hint 超 F8 权重门（age≥门槛）不再作锚，只留诊断（1810 轮接入，阈值同新2 gang_candidate）\","
+   }
+  ],
   "clean_when_default_off": true
  },
  "run_shadow_flag_off_no_consume": {

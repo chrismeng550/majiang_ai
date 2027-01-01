@@ -27,8 +27,8 @@
    },
    "tile_unknown": 8,
    "deterministic": true,
-   "sha256_prefix": "dab2fa5299230046",
-   "run_ms": 95.07,
+   "sha256_prefix": "0fc46d264c927194",
+   "run_ms": 168.93,
    "candidates": [
     {
      "ceid": 1,
@@ -195,8 +195,8 @@
    },
    "tile_unknown": 4,
    "deterministic": true,
-   "sha256_prefix": "bf2ec9e7aed161fa",
-   "run_ms": 12.51,
+   "sha256_prefix": "b191ce9a5d7f315f",
+   "run_ms": 29.92,
    "candidates": [
     {
      "ceid": 1,
@@ -297,7 +297,7 @@
      "reason_code": "gang_source:duplicate_of_peng"
     }
    },
-   "run_ms": 0.14,
+   "run_ms": 0.36,
    "candidates": [
     {
      "ceid": 1,
@@ -349,7 +349,7 @@
      "reason_code": "gang_source:duplicate_of_peng"
     }
    },
-   "run_ms": 0.12,
+   "run_ms": 0.31,
    "candidates": [
     {
      "ceid": 1,
@@ -401,8 +401,8 @@
    },
    "tile_unknown": 15,
    "deterministic": true,
-   "sha256_prefix": "ebdb387537c6076c",
-   "run_ms": 23.95,
+   "sha256_prefix": "57635bdde6dd8047",
+   "run_ms": 33.74,
    "candidates": [
     {
      "ceid": 1,
@@ -688,8 +688,8 @@
    },
    "tile_unknown": 9,
    "deterministic": true,
-   "sha256_prefix": "bb89f8008e6b7c28",
-   "run_ms": 5.32,
+   "sha256_prefix": "932a2c62e2ad93c5",
+   "run_ms": 15.51,
    "candidates": [
     {
      "ceid": 1,

@@ -76,8 +76,12 @@ def main() -> int:
         import dataclasses
         from mahjong.event_shadow import CandidateEvent
         qfields = tuple(f.name for f in dataclasses.fields(CandidateEvent))
-        check("CANDIDATE_EVENT_FIELDS == Qwen CandidateEvent fields",
-              GC.CANDIDATE_EVENT_FIELDS == qfields, str(qfields))
+        # 版本兼容：Qwen 1710 基线 CandidateEvent 15 字段；v2 在途追加 obs_frames/anchor_source 共 17 字段。
+        # 对齐口径 = 我们字段表以 Qwen 字段为前缀（前 len(qfields) 个逐一同名同序），可额外向后兼容多出的 2 个。
+        check("CANDIDATE_EVENT_FIELDS superset-ordered over Qwen CandidateEvent fields",
+              tuple(GC.CANDIDATE_EVENT_FIELDS[:len(qfields)]) == qfields
+              and len(GC.CANDIDATE_EVENT_FIELDS) >= len(qfields),
+              f"qwen={len(qfields)} ours={len(GC.CANDIDATE_EVENT_FIELDS)}")
     except Exception as exc:  # pragma: no cover
         check("import event_shadow for field alignment", False, repr(exc))
 

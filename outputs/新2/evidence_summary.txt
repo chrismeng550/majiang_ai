@@ -1,0 +1,28 @@
+== 新2 r3 evidence summary (2027-01-01 16:00:46) ==
+
+[selftest_gang_generator] PASS=88 TOTAL FAILED = 0
+[selftest_gang_candidate] PASS=34 TOTAL FAILED: 0
+[f8 smoke] PASS=11
+[byte_equiv]
+ "ledger_gate_flag_default": "0",
+ "byte_identical": true,
+ "byte_identical_under_ledger_gate": true,
+  "checked_files": 150,
+  "clean_when_default_off": true
+ "all_ok": true
+[trigger stats]
+== 判据段 60-160s ==
+  dense_100_145            frames/melds= 151 cands=  8 tiers={'A': 0, 'B': 0, 'C': 8} kinds={'an_gang': 8} ev={'hand_total_drop_ge3': 8}
+  dense_40_100_s3_t60_100  frames/melds= 134 cands=  4 tiers={'A': 0, 'B': 0, 'C': 4} kinds={'an_gang': 4} ev={'hand_total_drop_ge3': 4}
+  ledger_pass_00           frames/melds=   6 cands=  1 tiers={'A': 0, 'B': 0, 'C': 1} kinds={'ming_gang_unknown_source': 1} ev={'same_time_peng_duplicate': 1, 'track_first_t_span_large': 1}
+  ledger_pass_01           frames/melds=   9 cands=  1 tiers={'A': 0, 'B': 0, 'C': 1} kinds={'ming_gang_unknown_source': 1} ev={'same_time_peng_duplicate': 1, 'track_first_t_span_small': 1}
+== 回归段 40-100s（不作判据）==
+  dense_40_100_s3          frames= 201 cands= 15 tiers={'A': 0, 'B': 0, 'C': 15} ev={'hand_total_drop_ge3': 15}
+  sparse_40_100_v5         frames=  67 cands=  9 tiers={'A': 0, 'B': 0, 'C': 9} ev={'hand_total_drop_ge3': 9}
+== GT 60-160s 副露带 ==
+  {"segment": "60-160s (labels_v4 副露带)", "n_t_groups": 25, "n_frames_with_meld_zone": 25, "max_group_dist": {"1": 3, "2": 1, "3": 21}, "frames_with_group_ge4": 0, "candidates_from_gt": 0}
+saved D:\AI-Projects\mahjong_ai_v1\outputs\新2\gang_generator_trigger_stats.json
+[pytest logs tails]
+outputs/新2/pytest_main_7f5e4a4_base.log: 1748 passed, 3 skipped in 242.25s (0:04:02)
+outputs/新2/pytest_main_7f5e4a4_plus_new2_r3.log: 1748 passed, 3 skipped in 149.29s (0:02:29)
+outputs/新2/pytest_main_7e66f09_plus_new2_r3.log: 1748 passed, 3 skipped in 159.55s (0:02:39)

@@ -11,7 +11,7 @@
  "consumed_age_s": [
   0.0,
   2.0,
-  5.0
+  10.0
  ],
  "age_buckets": {
   "le_0.8": 1,
@@ -60,8 +60,8 @@
    "tile": "3筒",
    "src": "external",
    "consumed": true,
-   "expired": false,
-   "age_at_consume_s": 5.0,
+   "expired": true,
+   "age_at_consume_s": 10.0,
    "weight_at_consume": 0.0,
    "downweighted": true,
    "zero_weight": true,
