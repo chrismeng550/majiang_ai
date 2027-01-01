@@ -179,6 +179,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_CLAIM_TOMBSTONE": "0",   # GEMMA 1600 轮：牌河视图 claimed 行墓碑标记（纯显示字段，判定零碰）
     "MAHJONG_MELD_LEDGER": "0",       # DD 1610 轮：守恒账本 meld_ledger_rows()（纯读方法可调用，生产默认不挂热路径调用点）
     "MAHJONG_MELD_GANG_SOURCE_MARK": "0",  # DD 1610 轮：无弃牌证据的 4 张明牌杠标 gang_source="unknown"（只加字段，action 消费链零碰）
+    "MAHJONG_EVENT_LAYER_SHADOW": "0",     # Qwen 1710 轮：事件层 A+D 影子只读钩子（四表 append-only；默认关生产逐字节等价）
     "MAHJONG_DISPLAY_TOMBSTONE": "0", # RT 第十轮：纯显示墓碑（table_history 末端灰显占位，零 TableMemory 交互）
     "MAHJONG_ML_R12_RELEASE": "0",    # 主线 r10：陈旧错名行释放+新行接手（绝不改 label，保 seq/first_t 原子交接）
     "MAHJONG_ML_R12_REID_EVIDENCE": "1",  # R12 是否允许 reid 票池作反证族（0=彻底关掉 reid 族，DD R13 审计方向）

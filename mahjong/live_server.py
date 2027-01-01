@@ -1204,6 +1204,25 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                                     "track_id": int(_tr.track_id), "claim_tombstone": f"被{_cb}拿走",
                                 })
             res["table_history"] = _hist_out
+        # 事件层 A+D 影子（Qwen 1710 轮，MAHJONG_EVENT_LAYER_SHADOW 默认 0）：账本过滤链之后把
+        # 当帧证据喂只读影子（memory.rows/melds/summary + stable_tiles + hs hint + 过滤后 _hist_out），
+        # 影子不回写任何生产结构、返回值丢弃、异常 suppress；开关 0 时 If 门短路零调用，
+        # 生产链路逐字节等价。影子表/证据落 record._event_shadow_hook（临时目录，不写 data/）。
+        if _env_flag("MAHJONG_EVENT_LAYER_SHADOW", "0"):
+            with contextlib.suppress(Exception):
+                _esh = getattr(record, "_event_shadow_hook", None)
+                if _esh is None:
+                    from .event_shadow_hook import EventShadowHook
+                    _esh = EventShadowHook(
+                        log_dir=(os.environ.get("MAHJONG_EVENT_SHADOW_LOG_DIR") or None),
+                        session_tag=str(getattr(record, "session_id", "sess")),
+                    )
+                    record._event_shadow_hook = _esh
+                _esh.on_frame(
+                    t, memory=memory, stable_tiles=stable_tiles,
+                    hand_hint=(hs.get("discard") if isinstance(hs, dict) else None),
+                    hist_out=(locals().get("_hist_out") or []),
+                )
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
         res["turn"] = memory.summary()

@@ -1,0 +1,62 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 33%]
+................................F....................................... [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+....................................................F.F................. [ 62%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+........................................................................ [ 74%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+F....................................................................... [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+.............                                                            [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert {'schema': 'm...2+08:00', ...} == {'schema': 'm...3+08:00', ...}
+      
+      Omitting 12 identical items, use -vv to show
+      Differing items:
+      {'updated_at': '2026-12-31T22:15:02+08:00'} != {'updated_at': '2026-12-31T22:15:03+08:00'}
+      {'created_at': '2026-12-31T22:15:02+08:00'} != {'created_at': '2026-12-31T22:15:03+08:00'}
+      Use -v to get more diff
+D:\AI-Projects\mahjong_ai_v1\tests\test_live_arch_guards.py:204: AssertionError: assert {'schema': 'm...2+08:00', ...} == {'schema': 'm...3+08:00', ...}
+E   AssertionError: AST changed: LiveSessionRecord
+    assert 'ClassDef(nam...pe_params=[])' == 'ClassDef(nam...pe_params=[])'
+      
+      Skipping 5704 identical leading characters in diff, use -v to show
+      - =Name(id='hand_tracker', ctx=Store()), annotation=Name(id='Any', ctx=Load()), value=Constant(value=None), simple=1), AnnAssign(target=Name(id='tile_voter', ctx=Store()), annotation=Name(id='Any', ctx=Load()), value=Constant(value=None), simple=1), AnnAssign(target=Name(id='region_lock', ctx=Store()), annotation=Name(id='Any', ctx=Load()), value=Constant(value=None), simple=1), AnnAssign(target=Name(id='region_locked_t', ctx=Store()), annotation=Name(id='float', ctx=Load()), value=Constant(value=0.0), si...
+      
+      ...Full output truncated, use '-vv' to show
+D:\AI-Projects\mahjong_ai_v1\tests\test_records_arch_guards.py:176: AssertionError: AST changed: LiveSessionRecord
+E   AssertionError: LiveSessionRecord.__init__
+    assert False
+     +  where False = _code_equal(<code object __init__ at 0x000001E86EF38490, file "<string>", line 2>, <code object __init__ at 0x000001E85C4AEB70, file "<string>", line 2>)
+     +    where <code object __init__ at 0x000001E86EF38490, file "<string>", line 2> = <function LiveSessionRecord.__init__ at 0x000001E870F8A7A0>.__code__
+     +    and   <code object __init__ at 0x000001E85C4AEB70, file "<string>", line 2> = <function LiveSessionRecord.__init__ at 0x000001E86D3AE340>.__code__
+D:\AI-Projects\mahjong_ai_v1\tests\test_records_arch_guards.py:199: AssertionError: LiveSessionRecord.__init__
+E   AssertionError: STAY update AST 不一致
+    assert 'FunctionDef(...pe_params=[])' == 'FunctionDef(...pe_params=[])'
+      
+      Skipping 23777 identical leading characters in diff, use -v to show
+      - )), body=[Assign(targets=[Attribute(value=Name(id='self', ctx=Load()), attr='_hand_hint', ctx=Store())], value=Tuple(elts=[Call(func=Name(id='str', ctx=Load()), args=[Name(id='hand_discard', ctx=Load())], keywords=[]), Name(id='t', ctx=Load())], ctx=Load()))], orelse=[]), If(test=Compare(left=Attribute(value=Name(id='self', ctx=Load()), attr='_deal_t', ctx=Load()), ops=[Is()], comparators=[Constant(value=None)]), body=[Assign(targets=[Name(id='n_hand', ctx=Store())], value=Call(func=Name(id='len', ctx=...
+      
+      ...Full output truncated, use '-vv' to show
+D:\AI-Projects\mahjong_ai_v1\tests\test_table_arch_guards.py:101: AssertionError: STAY update AST 不一致
+=========================== short test summary info ===========================
+FAILED tests/test_live_arch_guards.py::test_representative_api_outputs_bit_identical_to_presplit
+FAILED tests/test_records_arch_guards.py::test_all_function_and_class_bodies_ast_identical_to_presplit
+FAILED tests/test_records_arch_guards.py::test_class_method_bytecode_identical_to_presplit
+FAILED tests/test_table_arch_guards.py::test_stay_methods_verbatim_in_main_class
+4 failed, 1737 passed, 2 deselected in 159.20s (0:02:39)

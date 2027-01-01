@@ -98,6 +98,7 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_HAND_LABEL_HINT",         # DD R20：牌名回填门控新开关（默认关防未翻亮先锁名）
         "MAHJONG_KNOWN_MATCH_PROBE",       # RT 1500 轮：known 匹配探针（纯观测零判定，定位 K1 改容差头还是供给头）
         "MAHJONG_CLAIM_TOMBSTONE",         # GEMMA 1600 轮：守恒 R2 牌河墓碑（纯显示字段，判定零碰）
+        "MAHJONG_EVENT_LAYER_SHADOW",      # Qwen 1710 轮：事件层 A+D 影子只读钩子（默认关，影子不回写生产）
     )
 
     def strip_release_hook(fn_node):

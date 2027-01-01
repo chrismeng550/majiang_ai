@@ -1,0 +1,148 @@
+{
+ "dense_40_100": {
+  "cache": "dense_40_100",
+  "rows_discard": 47,
+  "rows_unknown": 120,
+  "rows_meld": 3,
+  "anchor_rows": 3,
+  "c1_anchor_coverage": 0.0638,
+  "c1_anchor_coverage_wide": 0.0851,
+  "c1_target_ge_0.15": false,
+  "c1_target_ge_0.15_wide": false,
+  "c2_wrong_anchor_rows": 0,
+  "c2_wrong_anchor_rate": 0.0,
+  "c2_target_le_0.05": true,
+  "c3_greedy_terminal_rows": 13,
+  "c3_silent_lost_rows": 3,
+  "c3_lost_detail": [
+   "1筒",
+   "北风",
+   "1条"
+  ],
+  "c3_target_eq_0": false,
+  "c4_duplicate_pairs": 1,
+  "c4_dup_detail": [
+   [
+    9,
+    11,
+    "5筒",
+    45.4,
+    46.3
+   ]
+  ],
+  "c4_target_eq_0": false,
+  "c5_unknown_coded": 120,
+  "c5_reason_coverage": 1.0,
+  "c5_target_eq_1": true,
+  "reason_breakdown": {
+   "hand_inferred_no_track": 46,
+   "expired_unsettled": 74
+  }
+ },
+ "sparse_40_100": {
+  "cache": "sparse_40_100",
+  "rows_discard": 31,
+  "rows_unknown": 105,
+  "rows_meld": 3,
+  "anchor_rows": 2,
+  "c1_anchor_coverage": 0.0645,
+  "c1_anchor_coverage_wide": 0.0968,
+  "c1_target_ge_0.15": false,
+  "c1_target_ge_0.15_wide": false,
+  "c2_wrong_anchor_rows": 0,
+  "c2_wrong_anchor_rate": 0.0,
+  "c2_target_le_0.05": true,
+  "c3_greedy_terminal_rows": 6,
+  "c3_silent_lost_rows": 2,
+  "c3_lost_detail": [
+   "北风",
+   "9万"
+  ],
+  "c3_target_eq_0": false,
+  "c4_duplicate_pairs": 2,
+  "c4_dup_detail": [
+   [
+    105,
+    126,
+    "9万",
+    95.8,
+    95.8
+   ],
+   [
+    98,
+    115,
+    "发财",
+    93.1,
+    93.1
+   ]
+  ],
+  "c4_target_eq_0": false,
+  "c5_unknown_coded": 105,
+  "c5_reason_coverage": 1.0,
+  "c5_target_eq_1": true,
+  "reason_breakdown": {
+   "hand_inferred_no_track": 34,
+   "expired_unsettled": 71
+  }
+ },
+ "dense_100_145": {
+  "cache": "dense_100_145",
+  "rows_discard": 88,
+  "rows_unknown": 163,
+  "rows_meld": 8,
+  "anchor_rows": 0,
+  "c1_anchor_coverage": 0.0,
+  "c1_anchor_coverage_wide": 0.0,
+  "c1_target_ge_0.15": false,
+  "c1_target_ge_0.15_wide": false,
+  "c2_wrong_anchor_rows": 0,
+  "c2_wrong_anchor_rate": 0.0,
+  "c2_target_le_0.05": true,
+  "c3_greedy_terminal_rows": 21,
+  "c3_silent_lost_rows": 2,
+  "c3_lost_detail": [
+   "5筒",
+   "1条"
+  ],
+  "c3_target_eq_0": false,
+  "c4_duplicate_pairs": 4,
+  "c4_dup_detail": [
+   [
+    235,
+    197,
+    "7筒",
+    138.7,
+    139.0
+   ],
+   [
+    122,
+    128,
+    "南风",
+    126.1,
+    126.7
+   ],
+   [
+    208,
+    166,
+    "发财",
+    133.0,
+    133.9
+   ],
+   [
+    104,
+    72,
+    "白板",
+    114.1,
+    114.7
+   ]
+  ],
+  "c4_target_eq_0": false,
+  "c5_unknown_coded": 163,
+  "c5_reason_coverage": 1.0,
+  "c5_target_eq_1": true,
+  "reason_breakdown": {
+   "hand_inferred_no_track": 22,
+   "expired_unsettled": 141
+  }
+ }
+}

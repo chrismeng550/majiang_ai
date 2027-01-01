@@ -1,0 +1,11376 @@
+{
+ "observations": [
+  {
+   "oid": 1,
+   "t": 40.0,
+   "kind": "hand_multiset",
+   "tile_dist": {},
+   "payload": {
+    "n": 0
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 2,
+   "t": 40.0,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 3,
+   "t": 40.9,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "n": 1
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 4,
+   "t": 40.9,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 5,
+   "t": 41.8,
+   "kind": "hand_multiset",
+   "tile_dist": {},
+   "payload": {
+    "n": 0
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 6,
+   "t": 41.8,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 7,
+   "t": 42.7,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 2,
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 1,
+    "5条": 1,
+    "白板": 1
+   },
+   "payload": {
+    "n": 8
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 8,
+   "t": 42.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "1筒": 1
+   },
+   "payload": {
+    "track_id": 2,
+    "seq": 2,
+    "first_t": 40.0,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 9,
+   "t": 42.7,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 10,
+   "t": 43.6,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 2,
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 1,
+    "5条": 1,
+    "白板": 1
+   },
+   "payload": {
+    "n": 8
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 11,
+   "t": 43.6,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 12,
+   "t": 44.5,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 2,
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 1,
+    "5条": 1,
+    "白板": 1
+   },
+   "payload": {
+    "n": 8
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 13,
+   "t": 44.5,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 14,
+   "t": 45.4,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 1,
+    "6筒": 1,
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 1,
+    "5条": 1,
+    "白板": 1
+   },
+   "payload": {
+    "n": 8
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 15,
+   "t": 45.4,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 16,
+   "t": 46.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "2万": 2,
+    "1筒": 1
+   },
+   "payload": {
+    "n": 10
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 17,
+   "t": 46.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 1,
+    "6筒": 1
+   },
+   "payload": {
+    "multi_change": 2,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 18,
+   "t": 46.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "?": 1
+   },
+   "payload": {
+    "track_id": 4,
+    "seq": 4,
+    "first_t": 46.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 19,
+   "t": 46.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "5筒": 1
+   },
+   "payload": {
+    "track_id": 5,
+    "seq": 5,
+    "first_t": 46.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 20,
+   "t": 46.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2条": 1
+   },
+   "payload": {
+    "track_id": 6,
+    "seq": 6,
+    "first_t": 46.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 21,
+   "t": 46.3,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 22,
+   "t": 47.2,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "2万": 2,
+    "1筒": 1
+   },
+   "payload": {
+    "n": 10
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 23,
+   "t": 47.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "5筒": 1
+   },
+   "payload": {
+    "track_id": 5,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 24,
+   "t": 47.2,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 25,
+   "t": 48.1,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 1,
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 2,
+    "2万": 2,
+    "1筒": 1,
+    "红中": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 26,
+   "t": 48.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "5筒": 1
+   },
+   "payload": {
+    "track_id": 5,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 27,
+   "t": 48.1,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 28,
+   "t": 49.0,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 1,
+    "2筒": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 2,
+    "2万": 1
+   },
+   "payload": {
+    "n": 8
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 29,
+   "t": 49.0,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "7万": 1,
+    "西风": 1,
+    "2万": 1,
+    "1筒": 1,
+    "红中": 1
+   },
+   "payload": {
+    "multi_change": 5,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 30,
+   "t": 49.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "5筒": 1
+   },
+   "payload": {
+    "track_id": 5,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 31,
+   "t": 49.0,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 32,
+   "t": 49.9,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 2,
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "2万": 2,
+    "1筒": 1,
+    "发财": 1,
+    "4万": 1
+   },
+   "payload": {
+    "n": 14
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 33,
+   "t": 49.9,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 34,
+   "t": 50.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 2,
+    "7万": 1,
+    "西风": 1,
+    "2筒": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1
+   },
+   "payload": {
+    "n": 9
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 35,
+   "t": 50.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "2万": 2,
+    "1筒": 1,
+    "发财": 1,
+    "4万": 1
+   },
+   "payload": {
+    "multi_change": 5,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 36,
+   "t": 50.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "?": 1
+   },
+   "payload": {
+    "track_id": 7,
+    "seq": 7,
+    "first_t": 50.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 37,
+   "t": 50.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9万": 1
+   },
+   "payload": {
+    "track_id": 8,
+    "seq": 8,
+    "first_t": 50.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 38,
+   "t": 50.8,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 39,
+   "t": 51.7,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 2,
+    "7万": 1,
+    "2筒": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "2万": 1,
+    "1筒": 1
+   },
+   "payload": {
+    "n": 10
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 40,
+   "t": 51.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "西风": 1
+   },
+   "payload": {
+    "track_id": 9,
+    "seq": 9,
+    "first_t": 51.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 41,
+   "t": 51.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 10,
+    "seq": 10,
+    "first_t": 51.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 42,
+   "t": 51.7,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 43,
+   "t": 52.6,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 2,
+    "7万": 1,
+    "8万": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 5
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 44,
+   "t": 52.6,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "2筒": 1,
+    "8万": 1,
+    "白板": 1,
+    "2万": 1,
+    "1筒": 1
+   },
+   "payload": {
+    "multi_change": 5,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 45,
+   "t": 52.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "西风": 1
+   },
+   "payload": {
+    "track_id": 9,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 46,
+   "t": 52.6,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 47,
+   "t": 53.5,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "白板": 2,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "2万": 2
+   },
+   "payload": {
+    "n": 8
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 48,
+   "t": 53.5,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "5筒": 2
+   },
+   "payload": {
+    "multi_change": 2,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 49,
+   "t": 53.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 11,
+    "seq": 11,
+    "first_t": 53.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 50,
+   "t": 53.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9筒": 1
+   },
+   "payload": {
+    "track_id": 12,
+    "seq": 12,
+    "first_t": 53.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 51,
+   "t": 53.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "6条": 1
+   },
+   "payload": {
+    "track_id": 13,
+    "seq": 13,
+    "first_t": 53.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 52,
+   "t": 53.5,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 53,
+   "t": 54.4,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "5筒": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "2万": 2
+   },
+   "payload": {
+    "n": 9
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 54,
+   "t": 54.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 11,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 55,
+   "t": 54.4,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 56,
+   "t": 55.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7万": 1,
+    "8万": 1,
+    "5条": 1,
+    "白板": 2
+   },
+   "payload": {
+    "n": 9
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 57,
+   "t": 55.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "8万": 1,
+    "2万": 2
+   },
+   "payload": {
+    "multi_change": 3,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 58,
+   "t": 55.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 11,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 59,
+   "t": 55.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 14,
+    "seq": 14,
+    "first_t": 55.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 60,
+   "t": 55.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "8万": 1
+   },
+   "payload": {
+    "track_id": 15,
+    "seq": 15,
+    "first_t": 55.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 61,
+   "t": 55.3,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 62,
+   "t": 56.2,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "8万": 1,
+    "2万": 1
+   },
+   "payload": {
+    "n": 3
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 63,
+   "t": 56.2,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "2筒": 1,
+    "5筒": 2,
+    "7万": 1,
+    "5条": 1,
+    "白板": 2
+   },
+   "payload": {
+    "multi_change": 7,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 64,
+   "t": 56.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "5筒": 1
+   },
+   "payload": {
+    "track_id": 16,
+    "seq": 16,
+    "first_t": 56.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 65,
+   "t": 56.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "4筒": 1
+   },
+   "payload": {
+    "track_id": 17,
+    "seq": 17,
+    "first_t": 56.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 66,
+   "t": 56.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "?": 1
+   },
+   "payload": {
+    "track_id": 18,
+    "seq": 18,
+    "first_t": 56.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 67,
+   "t": 56.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "6条": 1
+   },
+   "payload": {
+    "track_id": 19,
+    "seq": 19,
+    "first_t": 56.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 68,
+   "t": 56.2,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 69,
+   "t": 57.1,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 1,
+    "2万": 1,
+    "5条": 1,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "发财": 1
+   },
+   "payload": {
+    "n": 10
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 70,
+   "t": 57.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "西风": 1
+   },
+   "payload": {
+    "track_id": 20,
+    "seq": 20,
+    "first_t": 57.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 71,
+   "t": 57.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 21,
+    "seq": 21,
+    "first_t": 57.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 72,
+   "t": 57.1,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 73,
+   "t": 58.0,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "9筒": 1,
+    "5筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1
+   },
+   "payload": {
+    "n": 10
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 74,
+   "t": 58.0,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "发财": 1
+   },
+   "payload": {
+    "multi_change": 3,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 75,
+   "t": 58.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "西风": 1
+   },
+   "payload": {
+    "track_id": 20,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 76,
+   "t": 58.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 21,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 77,
+   "t": 58.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "1筒": 1
+   },
+   "payload": {
+    "track_id": 23,
+    "seq": 23,
+    "first_t": 58.0,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 78,
+   "t": 58.0,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 79,
+   "t": 58.9,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "白板": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2
+   },
+   "payload": {
+    "n": 8
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 80,
+   "t": 58.9,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "9筒": 1,
+    "5筒": 1,
+    "5条": 1
+   },
+   "payload": {
+    "multi_change": 3,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 81,
+   "t": 58.9,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 82,
+   "t": 59.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2
+   },
+   "payload": {
+    "n": 10
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 83,
+   "t": 59.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "白板": 2
+   },
+   "payload": {
+    "multi_change": 2,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 84,
+   "t": 59.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 24,
+    "seq": 24,
+    "first_t": 59.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 85,
+   "t": 59.8,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 86,
+   "t": 60.7,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "发财": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 87,
+   "t": 60.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 24,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 88,
+   "t": 60.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "?": 1
+   },
+   "payload": {
+    "track_id": 26,
+    "seq": 26,
+    "first_t": 60.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 89,
+   "t": 60.7,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 90,
+   "t": 61.6,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "发财": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 91,
+   "t": 61.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 25,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 92,
+   "t": 61.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 27,
+    "seq": 27,
+    "first_t": 61.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 93,
+   "t": 61.6,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 94,
+   "t": 62.5,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "发财": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 95,
+   "t": 62.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 25,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 96,
+   "t": 62.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 27,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 97,
+   "t": 62.5,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 98,
+   "t": 63.4,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "发财": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 99,
+   "t": 63.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 25,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 100,
+   "t": 63.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 27,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 101,
+   "t": 63.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 28,
+    "seq": 28,
+    "first_t": 63.4,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 102,
+   "t": 63.4,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 103,
+   "t": 64.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "发财": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 104,
+   "t": 64.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 25,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 105,
+   "t": 64.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 28,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 106,
+   "t": 64.3,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 107,
+   "t": 65.2,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "发财": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 108,
+   "t": 65.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 28,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 109,
+   "t": 65.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2条": 1
+   },
+   "payload": {
+    "track_id": 30,
+    "seq": 30,
+    "first_t": 65.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 110,
+   "t": 65.2,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 111,
+   "t": 66.1,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "发财": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "n": 14
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 112,
+   "t": 66.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2条": 1
+   },
+   "payload": {
+    "track_id": 30,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 113,
+   "t": 66.1,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 114,
+   "t": 67.0,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 115,
+   "t": 67.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2条": 1
+   },
+   "payload": {
+    "track_id": 30,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 116,
+   "t": 67.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 31,
+    "seq": 31,
+    "first_t": 67.0,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 117,
+   "t": 67.0,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 118,
+   "t": 67.9,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 119,
+   "t": 67.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 32,
+    "seq": 32,
+    "first_t": 67.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 120,
+   "t": 67.9,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 121,
+   "t": 68.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 122,
+   "t": 68.8,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 123,
+   "t": 69.7,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 124,
+   "t": 69.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 33,
+    "seq": 33,
+    "first_t": 69.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 125,
+   "t": 69.7,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 126,
+   "t": 70.6,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 127,
+   "t": 70.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 33,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 128,
+   "t": 70.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2条": 1
+   },
+   "payload": {
+    "track_id": 34,
+    "seq": 34,
+    "first_t": 70.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 129,
+   "t": 70.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 35,
+    "seq": 35,
+    "first_t": 70.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 130,
+   "t": 70.6,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 131,
+   "t": 71.5,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 132,
+   "t": 71.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 36,
+    "seq": 36,
+    "first_t": 71.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 133,
+   "t": 71.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "6条": 1
+   },
+   "payload": {
+    "track_id": 37,
+    "seq": 37,
+    "first_t": 71.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 134,
+   "t": 71.5,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 135,
+   "t": 72.4,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 136,
+   "t": 72.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 36,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 137,
+   "t": 72.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 38,
+    "seq": 38,
+    "first_t": 72.4,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 138,
+   "t": 72.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "西风": 1
+   },
+   "payload": {
+    "track_id": 39,
+    "seq": 39,
+    "first_t": 72.4,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 139,
+   "t": 72.4,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 140,
+   "t": 73.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "2万": 1
+   },
+   "payload": {
+    "n": 5
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 141,
+   "t": 73.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "2万": 1,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1,
+    "7筒": 1
+   },
+   "payload": {
+    "multi_change": 8,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 142,
+   "t": 73.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 38,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 143,
+   "t": 73.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "西风": 1
+   },
+   "payload": {
+    "track_id": 39,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 144,
+   "t": 73.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9筒": 1
+   },
+   "payload": {
+    "track_id": 41,
+    "seq": 41,
+    "first_t": 73.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 145,
+   "t": 73.3,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 146,
+   "t": 74.2,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "白板": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 147,
+   "t": 74.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 42,
+    "seq": 42,
+    "first_t": 74.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 148,
+   "t": 74.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 43,
+    "seq": 43,
+    "first_t": 74.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 149,
+   "t": 74.2,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 150,
+   "t": 75.1,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 1,
+    "5条": 1,
+    "白板": 1,
+    "3条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 151,
+   "t": 75.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 44,
+    "seq": 44,
+    "first_t": 75.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 152,
+   "t": 75.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "1条": 1
+   },
+   "payload": {
+    "track_id": 45,
+    "seq": 45,
+    "first_t": 75.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 153,
+   "t": 75.1,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 154,
+   "t": 76.0,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "5条": 1,
+    "3条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 155,
+   "t": 76.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "1条": 1
+   },
+   "payload": {
+    "track_id": 45,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 156,
+   "t": 76.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 157,
+   "t": 76.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "?": 1
+   },
+   "payload": {
+    "track_id": 47,
+    "seq": 47,
+    "first_t": 76.0,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 158,
+   "t": 76.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "5条": 1
+   },
+   "payload": {
+    "track_id": 48,
+    "seq": 48,
+    "first_t": 76.0,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 159,
+   "t": 76.0,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 160,
+   "t": 76.9,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1
+   },
+   "payload": {
+    "n": 12
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 161,
+   "t": 76.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 162,
+   "t": 76.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 49,
+    "seq": 49,
+    "first_t": 76.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 163,
+   "t": 76.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 50,
+    "seq": 50,
+    "first_t": 76.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 164,
+   "t": 76.9,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 165,
+   "t": 77.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 166,
+   "t": 77.8,
+   "kind": "hand_hint",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "hint_seq": 1
+   },
+   "source": "live_hint"
+  },
+  {
+   "oid": 167,
+   "t": 77.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 168,
+   "t": 77.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 51,
+    "seq": 51,
+    "first_t": 77.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 169,
+   "t": 77.8,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 170,
+   "t": 78.7,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 171,
+   "t": 78.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 172,
+   "t": 78.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 52,
+    "seq": 52,
+    "first_t": 78.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 173,
+   "t": 78.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "8筒": 1
+   },
+   "payload": {
+    "track_id": 53,
+    "seq": 53,
+    "first_t": 78.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 174,
+   "t": 78.7,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": false
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 175,
+   "t": 79.6,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 176,
+   "t": 79.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 177,
+   "t": 79.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 54,
+    "seq": 54,
+    "first_t": 79.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 178,
+   "t": 79.6,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 179,
+   "t": 80.5,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "9筒": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 180,
+   "t": 80.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 181,
+   "t": 80.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 58,
+    "seq": 58,
+    "first_t": 80.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 182,
+   "t": 80.5,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 183,
+   "t": 81.4,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 2,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 184,
+   "t": 81.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 185,
+   "t": 81.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 59,
+    "seq": 59,
+    "first_t": 81.4,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 186,
+   "t": 81.4,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 187,
+   "t": 82.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 188,
+   "t": 82.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 189,
+   "t": 82.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 60,
+    "seq": 60,
+    "first_t": 82.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 190,
+   "t": 82.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 61,
+    "seq": 61,
+    "first_t": 82.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 191,
+   "t": 82.3,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 192,
+   "t": 83.2,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1
+   },
+   "payload": {
+    "n": 12
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 193,
+   "t": 83.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 194,
+   "t": 83.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 60,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 195,
+   "t": 83.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "4条": 1
+   },
+   "payload": {
+    "track_id": 63,
+    "seq": 63,
+    "first_t": 83.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 196,
+   "t": 83.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9筒": 1
+   },
+   "payload": {
+    "track_id": 65,
+    "seq": 65,
+    "first_t": 83.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 197,
+   "t": 83.2,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 198,
+   "t": 84.1,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1
+   },
+   "payload": {
+    "n": 12
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 199,
+   "t": 84.1,
+   "kind": "hand_hint",
+   "tile_dist": {
+    "5条": 1
+   },
+   "payload": {
+    "hint_seq": 2
+   },
+   "source": "live_hint"
+  },
+  {
+   "oid": 200,
+   "t": 84.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 201,
+   "t": 84.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "4条": 1
+   },
+   "payload": {
+    "track_id": 63,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 202,
+   "t": 84.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "6万": 1
+   },
+   "payload": {
+    "track_id": 66,
+    "seq": 66,
+    "first_t": 84.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 203,
+   "t": 84.1,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 204,
+   "t": 85.0,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2
+   },
+   "payload": {
+    "n": 11
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 205,
+   "t": 85.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 206,
+   "t": 85.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 67,
+    "seq": 67,
+    "first_t": 85.0,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 207,
+   "t": 85.0,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 208,
+   "t": 85.9,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 209,
+   "t": 85.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 210,
+   "t": 85.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9万": 1
+   },
+   "payload": {
+    "track_id": 68,
+    "seq": 68,
+    "first_t": 85.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 211,
+   "t": 85.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 69,
+    "seq": 69,
+    "first_t": 85.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 212,
+   "t": 85.9,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 213,
+   "t": 86.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2
+   },
+   "payload": {
+    "n": 4
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 214,
+   "t": 86.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "multi_change": 9,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 215,
+   "t": 86.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 216,
+   "t": 86.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9万": 1
+   },
+   "payload": {
+    "track_id": 68,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 217,
+   "t": 86.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 70,
+    "seq": 70,
+    "first_t": 86.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 218,
+   "t": 86.8,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 219,
+   "t": 87.7,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 220,
+   "t": 87.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 221,
+   "t": 87.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 71,
+    "seq": 71,
+    "first_t": 87.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 222,
+   "t": 87.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2筒": 1
+   },
+   "payload": {
+    "track_id": 72,
+    "seq": 72,
+    "first_t": 87.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 223,
+   "t": 87.7,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 224,
+   "t": 88.6,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 225,
+   "t": 88.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 226,
+   "t": 88.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "南风": 1
+   },
+   "payload": {
+    "track_id": 74,
+    "seq": 74,
+    "first_t": 88.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 227,
+   "t": 88.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 75,
+    "seq": 75,
+    "first_t": 88.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 228,
+   "t": 88.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 77,
+    "seq": 77,
+    "first_t": 88.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 229,
+   "t": 88.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2条": 1
+   },
+   "payload": {
+    "track_id": 78,
+    "seq": 78,
+    "first_t": 88.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 230,
+   "t": 88.6,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 231,
+   "t": 89.5,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 232,
+   "t": 89.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 233,
+   "t": 89.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 75,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 234,
+   "t": 89.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 76,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 235,
+   "t": 89.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 79,
+    "seq": 79,
+    "first_t": 89.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 236,
+   "t": 89.5,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 237,
+   "t": 90.4,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 238,
+   "t": 90.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 46,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 239,
+   "t": 90.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 76,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 240,
+   "t": 90.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "南风": 1
+   },
+   "payload": {
+    "track_id": 81,
+    "seq": 81,
+    "first_t": 90.4,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 241,
+   "t": 90.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9筒": 1
+   },
+   "payload": {
+    "track_id": 82,
+    "seq": 82,
+    "first_t": 90.4,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 242,
+   "t": 90.4,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 243,
+   "t": 91.3,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 244,
+   "t": 91.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 76,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 245,
+   "t": 91.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 81,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 246,
+   "t": 91.3,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 83,
+    "seq": 83,
+    "first_t": 91.3,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 247,
+   "t": 91.3,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 248,
+   "t": 92.2,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 249,
+   "t": 92.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 76,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 250,
+   "t": 92.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 83,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 251,
+   "t": 92.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "?": 1
+   },
+   "payload": {
+    "track_id": 85,
+    "seq": 85,
+    "first_t": 92.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 252,
+   "t": 92.2,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 86,
+    "seq": 86,
+    "first_t": 92.2,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 253,
+   "t": 92.2,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 254,
+   "t": 93.1,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 255,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 76,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 256,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 84,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 257,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 87,
+    "seq": 87,
+    "first_t": 93.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 258,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 88,
+    "seq": 88,
+    "first_t": 93.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 259,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "1条": 1
+   },
+   "payload": {
+    "track_id": 89,
+    "seq": 89,
+    "first_t": 93.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 260,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "8条": 1
+   },
+   "payload": {
+    "track_id": 90,
+    "seq": 90,
+    "first_t": 93.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 261,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9筒": 1
+   },
+   "payload": {
+    "track_id": 91,
+    "seq": 91,
+    "first_t": 93.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 262,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "北风": 1
+   },
+   "payload": {
+    "track_id": 92,
+    "seq": 92,
+    "first_t": 93.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 263,
+   "t": 93.1,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "南风": 1
+   },
+   "payload": {
+    "track_id": 93,
+    "seq": 93,
+    "first_t": 93.1,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 264,
+   "t": 93.1,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 265,
+   "t": 94.0,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 266,
+   "t": 94.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 84,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 267,
+   "t": 94.0,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "南风": 1
+   },
+   "payload": {
+    "track_id": 93,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 268,
+   "t": 94.0,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 269,
+   "t": 94.9,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 270,
+   "t": 94.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 84,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 271,
+   "t": 94.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "南风": 1
+   },
+   "payload": {
+    "track_id": 93,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 272,
+   "t": 94.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 94,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 273,
+   "t": 94.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 95,
+    "seq": 95,
+    "first_t": 94.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 274,
+   "t": 94.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 96,
+    "seq": 96,
+    "first_t": 94.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 275,
+   "t": 94.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "1条": 1
+   },
+   "payload": {
+    "track_id": 97,
+    "seq": 97,
+    "first_t": 94.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 276,
+   "t": 94.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "南风": 1
+   },
+   "payload": {
+    "track_id": 98,
+    "seq": 98,
+    "first_t": 94.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 277,
+   "t": 94.9,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 99,
+    "seq": 99,
+    "first_t": 94.9,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 278,
+   "t": 94.9,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 279,
+   "t": 95.8,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 280,
+   "t": 95.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 84,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 281,
+   "t": 95.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 94,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 282,
+   "t": 95.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "8万": 1
+   },
+   "payload": {
+    "track_id": 100,
+    "seq": 100,
+    "first_t": 95.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 283,
+   "t": 95.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 101,
+    "seq": 101,
+    "first_t": 95.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 284,
+   "t": 95.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "7万": 1
+   },
+   "payload": {
+    "track_id": 102,
+    "seq": 102,
+    "first_t": 95.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 285,
+   "t": 95.8,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9万": 1
+   },
+   "payload": {
+    "track_id": 103,
+    "seq": 103,
+    "first_t": 95.8,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 286,
+   "t": 95.8,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 287,
+   "t": 96.7,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 288,
+   "t": 96.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 84,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 289,
+   "t": 96.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 94,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 290,
+   "t": 96.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9万": 1
+   },
+   "payload": {
+    "track_id": 101,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 291,
+   "t": 96.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 106,
+    "seq": 106,
+    "first_t": 96.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 292,
+   "t": 96.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 107,
+    "seq": 107,
+    "first_t": 96.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 293,
+   "t": 96.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 108,
+    "seq": 108,
+    "first_t": 96.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 294,
+   "t": 96.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "1条": 1
+   },
+   "payload": {
+    "track_id": 113,
+    "seq": 113,
+    "first_t": 96.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 295,
+   "t": 96.7,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 114,
+    "seq": 114,
+    "first_t": 96.7,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 296,
+   "t": 96.7,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 297,
+   "t": 97.6,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 298,
+   "t": 97.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 84,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 299,
+   "t": 97.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 94,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 300,
+   "t": 97.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "1条": 1
+   },
+   "payload": {
+    "track_id": 113,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 301,
+   "t": 97.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "8万": 1
+   },
+   "payload": {
+    "track_id": 115,
+    "seq": 115,
+    "first_t": 97.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 302,
+   "t": 97.6,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "8条": 1
+   },
+   "payload": {
+    "track_id": 116,
+    "seq": 116,
+    "first_t": 97.6,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 303,
+   "t": 97.6,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 304,
+   "t": 98.5,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "7万": 1,
+    "8万": 2,
+    "3条": 1,
+    "5条": 1
+   },
+   "payload": {
+    "n": 13
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 305,
+   "t": 98.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "8条": 1
+   },
+   "payload": {
+    "track_id": 116,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 306,
+   "t": 98.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "红中": 1
+   },
+   "payload": {
+    "track_id": 118,
+    "seq": 118,
+    "first_t": 98.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 307,
+   "t": 98.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 119,
+    "seq": 119,
+    "first_t": 98.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 308,
+   "t": 98.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "发财": 1
+   },
+   "payload": {
+    "track_id": 120,
+    "seq": 120,
+    "first_t": 98.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 309,
+   "t": 98.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "9万": 1
+   },
+   "payload": {
+    "track_id": 121,
+    "seq": 121,
+    "first_t": 98.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 310,
+   "t": 98.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2筒": 1
+   },
+   "payload": {
+    "track_id": 122,
+    "seq": 122,
+    "first_t": 98.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 311,
+   "t": 98.5,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "南风": 1
+   },
+   "payload": {
+    "track_id": 123,
+    "seq": 123,
+    "first_t": 98.5,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 312,
+   "t": 98.5,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  },
+  {
+   "oid": 313,
+   "t": 99.4,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "1筒": 1,
+    "2筒": 1,
+    "5筒": 2,
+    "7筒": 1,
+    "2万": 2,
+    "4万": 1,
+    "8万": 2,
+    "3条": 1
+   },
+   "payload": {
+    "n": 11
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 314,
+   "t": 99.4,
+   "kind": "hand_multiset",
+   "tile_dist": {
+    "7万": 1,
+    "5条": 1
+   },
+   "payload": {
+    "multi_change": 2,
+    "pair_off": {}
+   },
+   "source": "hand_stab"
+  },
+  {
+   "oid": 315,
+   "t": 99.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "3筒": 1
+   },
+   "payload": {
+    "track_id": 119,
+    "confirmed": true
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 316,
+   "t": 99.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "2万": 1
+   },
+   "payload": {
+    "track_id": 126,
+    "seq": 126,
+    "first_t": 99.4,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 317,
+   "t": 99.4,
+   "kind": "table_candidate",
+   "tile_dist": {
+    "白板": 1
+   },
+   "payload": {
+    "track_id": 128,
+    "seq": 128,
+    "first_t": 99.4,
+    "confirmed": false
+   },
+   "source": "vision"
+  },
+  {
+   "oid": 318,
+   "t": 99.4,
+   "kind": "turn_state",
+   "tile_dist": null,
+   "payload": {
+    "last_player": "",
+    "turn_certain": true
+   },
+   "source": "memory"
+  }
+ ],
+ "candidates": [
+  {
+   "ceid": 1,
+   "t_first": 41.8,
+   "t_last": 41.8,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 2,
+   "t_first": 40.0,
+   "t_last": 42.7,
+   "kind": "discard",
+   "posterior": {
+    "1筒": 1.0
+   },
+   "evidence": [
+    8
+   ],
+   "status": "settled",
+   "track_id": 2,
+   "seq": 2,
+   "box": [
+    789.7,
+    359.0,
+    975.2,
+    436.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 3,
+   "t_first": 45.4,
+   "t_last": 46.3,
+   "kind": "discard",
+   "posterior": {
+    "5筒": 1.0
+   },
+   "evidence": [],
+   "status": "absorbed",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "并入桌面轨迹候选",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 4,
+   "t_first": 46.3,
+   "t_last": 46.3,
+   "kind": "discard",
+   "posterior": {
+    "6筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 5,
+   "t_first": 46.3,
+   "t_last": 46.3,
+   "kind": "discard",
+   "posterior": {
+    "?": 1.0
+   },
+   "evidence": [
+    18
+   ],
+   "status": "unknown",
+   "track_id": 4,
+   "seq": 4,
+   "box": [
+    821.0,
+    221.2,
+    1010.6,
+    286.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 6,
+   "t_first": 46.3,
+   "t_last": 49.0,
+   "kind": "discard",
+   "posterior": {
+    "5筒": 1.0
+   },
+   "evidence": [
+    19,
+    23,
+    26,
+    30
+   ],
+   "status": "settled",
+   "track_id": 5,
+   "seq": 5,
+   "box": [
+    459.6,
+    629.0,
+    603.7,
+    778.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 3,
+   "closed_reason": "",
+   "hand_provenance": true
+  },
+  {
+   "ceid": 7,
+   "t_first": 46.3,
+   "t_last": 46.3,
+   "kind": "discard",
+   "posterior": {
+    "2条": 1.0
+   },
+   "evidence": [
+    20
+   ],
+   "status": "unknown",
+   "track_id": 6,
+   "seq": 6,
+   "box": [
+    1360.2,
+    438.5,
+    1489.0,
+    583.2
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 8,
+   "t_first": 49.0,
+   "t_last": 49.0,
+   "kind": "discard",
+   "posterior": {
+    "7万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 9,
+   "t_first": 49.0,
+   "t_last": 49.0,
+   "kind": "discard",
+   "posterior": {
+    "西风": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 10,
+   "t_first": 49.0,
+   "t_last": 49.0,
+   "kind": "discard",
+   "posterior": {
+    "2万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 11,
+   "t_first": 49.0,
+   "t_last": 49.0,
+   "kind": "discard",
+   "posterior": {
+    "1筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 12,
+   "t_first": 49.0,
+   "t_last": 49.0,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 13,
+   "t_first": 49.9,
+   "t_last": 49.9,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 14,
+   "t_first": 50.8,
+   "t_last": 50.8,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 15,
+   "t_first": 50.8,
+   "t_last": 50.8,
+   "kind": "discard",
+   "posterior": {
+    "4万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 16,
+   "t_first": 50.8,
+   "t_last": 50.8,
+   "kind": "discard",
+   "posterior": {
+    "?": 1.0
+   },
+   "evidence": [
+    36
+   ],
+   "status": "unknown",
+   "track_id": 7,
+   "seq": 7,
+   "box": [
+    1813.4,
+    473.3,
+    1919.9,
+    621.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 17,
+   "t_first": 50.8,
+   "t_last": 50.8,
+   "kind": "discard",
+   "posterior": {
+    "9万": 1.0
+   },
+   "evidence": [
+    37
+   ],
+   "status": "unknown",
+   "track_id": 8,
+   "seq": 8,
+   "box": [
+    1662.7,
+    654.0,
+    1855.1,
+    751.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 18,
+   "t_first": 51.7,
+   "t_last": 52.6,
+   "kind": "discard",
+   "posterior": {
+    "西风": 1.0
+   },
+   "evidence": [
+    40,
+    45
+   ],
+   "status": "settled",
+   "track_id": 9,
+   "seq": 9,
+   "box": [
+    919.9,
+    407.7,
+    1040.6,
+    465.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 19,
+   "t_first": 51.7,
+   "t_last": 51.7,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    41
+   ],
+   "status": "unknown",
+   "track_id": 10,
+   "seq": 10,
+   "box": [
+    849.0,
+    432.2,
+    922.4,
+    472.1
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 20,
+   "t_first": 52.6,
+   "t_last": 52.6,
+   "kind": "discard",
+   "posterior": {
+    "2筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 21,
+   "t_first": 52.6,
+   "t_last": 52.6,
+   "kind": "discard",
+   "posterior": {
+    "8万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 22,
+   "t_first": 53.5,
+   "t_last": 53.5,
+   "kind": "discard",
+   "posterior": {
+    "5筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 23,
+   "t_first": 53.5,
+   "t_last": 53.5,
+   "kind": "discard",
+   "posterior": {
+    "5筒": 1.0
+   },
+   "evidence": [],
+   "status": "absorbed",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "同键已有账本行（恰一行守卫）",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 24,
+   "t_first": 53.5,
+   "t_last": 55.3,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    49,
+    54,
+    58
+   ],
+   "status": "settled",
+   "track_id": 11,
+   "seq": 11,
+   "box": [
+    849.4,
+    432.7,
+    919.9,
+    470.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 2,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 25,
+   "t_first": 53.5,
+   "t_last": 53.5,
+   "kind": "discard",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "evidence": [
+    50
+   ],
+   "status": "unknown",
+   "track_id": 12,
+   "seq": 12,
+   "box": [
+    992.7,
+    216.0,
+    1052.4,
+    238.8
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 26,
+   "t_first": 53.5,
+   "t_last": 53.5,
+   "kind": "discard",
+   "posterior": {
+    "6条": 1.0
+   },
+   "evidence": [
+    51
+   ],
+   "status": "unknown",
+   "track_id": 13,
+   "seq": 13,
+   "box": [
+    301.9,
+    39.0,
+    380.9,
+    102.2
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 27,
+   "t_first": 55.3,
+   "t_last": 55.3,
+   "kind": "discard",
+   "posterior": {
+    "2万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 28,
+   "t_first": 55.3,
+   "t_last": 55.3,
+   "kind": "discard",
+   "posterior": {
+    "2万": 1.0
+   },
+   "evidence": [],
+   "status": "absorbed",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "同键已有账本行（恰一行守卫）",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 29,
+   "t_first": 55.3,
+   "t_last": 55.3,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    59
+   ],
+   "status": "unknown",
+   "track_id": 14,
+   "seq": 14,
+   "box": [
+    1564.5,
+    652.8,
+    1705.9,
+    753.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 30,
+   "t_first": 55.3,
+   "t_last": 55.3,
+   "kind": "discard",
+   "posterior": {
+    "8万": 1.0
+   },
+   "evidence": [
+    60
+   ],
+   "status": "unknown",
+   "track_id": 15,
+   "seq": 15,
+   "box": [
+    1367.5,
+    651.1,
+    1529.6,
+    777.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 31,
+   "t_first": 56.2,
+   "t_last": 56.2,
+   "kind": "discard",
+   "posterior": {
+    "7万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 32,
+   "t_first": 56.2,
+   "t_last": 56.2,
+   "kind": "discard",
+   "posterior": {
+    "5条": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 33,
+   "t_first": 56.2,
+   "t_last": 56.2,
+   "kind": "discard",
+   "posterior": {
+    "5筒": 1.0
+   },
+   "evidence": [
+    64
+   ],
+   "status": "unknown",
+   "track_id": 16,
+   "seq": 16,
+   "box": [
+    768.6,
+    641.6,
+    903.8,
+    776.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 34,
+   "t_first": 56.2,
+   "t_last": 56.2,
+   "kind": "discard",
+   "posterior": {
+    "4筒": 1.0
+   },
+   "evidence": [
+    65
+   ],
+   "status": "unknown",
+   "track_id": 17,
+   "seq": 17,
+   "box": [
+    923.1,
+    335.4,
+    1054.4,
+    421.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 35,
+   "t_first": 56.2,
+   "t_last": 56.2,
+   "kind": "discard",
+   "posterior": {
+    "?": 1.0
+   },
+   "evidence": [
+    66
+   ],
+   "status": "unknown",
+   "track_id": 18,
+   "seq": 18,
+   "box": [
+    1037.3,
+    569.1,
+    1123.1,
+    651.6
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 36,
+   "t_first": 56.2,
+   "t_last": 56.2,
+   "kind": "discard",
+   "posterior": {
+    "6条": 1.0
+   },
+   "evidence": [
+    67
+   ],
+   "status": "unknown",
+   "track_id": 19,
+   "seq": 19,
+   "box": [
+    279.5,
+    39.1,
+    381.3,
+    103.2
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 37,
+   "t_first": 57.1,
+   "t_last": 58.0,
+   "kind": "discard",
+   "posterior": {
+    "西风": 1.0
+   },
+   "evidence": [
+    70,
+    75
+   ],
+   "status": "settled",
+   "track_id": 20,
+   "seq": 20,
+   "box": [
+    926.2,
+    341.0,
+    1015.8,
+    394.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 38,
+   "t_first": 57.1,
+   "t_last": 58.0,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    71,
+    76
+   ],
+   "status": "settled",
+   "track_id": 21,
+   "seq": 21,
+   "box": [
+    917.3,
+    375.4,
+    1007.5,
+    419.3
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 39,
+   "t_first": 58.0,
+   "t_last": 58.0,
+   "kind": "discard",
+   "posterior": {
+    "1筒": 1.0
+   },
+   "evidence": [],
+   "status": "absorbed",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "并入桌面轨迹候选",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 40,
+   "t_first": 58.0,
+   "t_last": 58.0,
+   "kind": "discard",
+   "posterior": {
+    "2筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 41,
+   "t_first": 58.0,
+   "t_last": 58.0,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 42,
+   "t_first": 58.0,
+   "t_last": 58.0,
+   "kind": "discard",
+   "posterior": {
+    "1筒": 1.0
+   },
+   "evidence": [
+    77
+   ],
+   "status": "unknown",
+   "track_id": 23,
+   "seq": 23,
+   "box": [
+    963.5,
+    216.4,
+    1057.5,
+    272.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": true
+  },
+  {
+   "ceid": 43,
+   "t_first": 58.9,
+   "t_last": 58.9,
+   "kind": "discard",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 44,
+   "t_first": 59.8,
+   "t_last": 64.3,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    84,
+    87,
+    91,
+    95,
+    99,
+    104
+   ],
+   "status": "settled",
+   "track_id": 24,
+   "seq": 24,
+   "box": [
+    959.8,
+    203.2,
+    1054.6,
+    274.1
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 5,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 45,
+   "t_first": 60.7,
+   "t_last": 60.7,
+   "kind": "discard",
+   "posterior": {
+    "?": 1.0
+   },
+   "evidence": [
+    88
+   ],
+   "status": "unknown",
+   "track_id": 26,
+   "seq": 26,
+   "box": [
+    1293.0,
+    259.0,
+    1379.3,
+    341.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 46,
+   "t_first": 61.6,
+   "t_last": 63.4,
+   "kind": "discard",
+   "posterior": {
+    "北风": 1.0
+   },
+   "evidence": [
+    92,
+    96,
+    100
+   ],
+   "status": "settled",
+   "track_id": 27,
+   "seq": 27,
+   "box": [
+    873.9,
+    353.6,
+    973.7,
+    418.1
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 2,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 47,
+   "t_first": 63.4,
+   "t_last": 65.2,
+   "kind": "discard",
+   "posterior": {
+    "北风": 1.0
+   },
+   "evidence": [
+    101,
+    105,
+    108
+   ],
+   "status": "settled",
+   "track_id": 28,
+   "seq": 28,
+   "box": [
+    827.0,
+    290.5,
+    936.3,
+    320.6
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 2,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 48,
+   "t_first": 65.2,
+   "t_last": 67.0,
+   "kind": "discard",
+   "posterior": {
+    "2条": 1.0
+   },
+   "evidence": [
+    109,
+    112,
+    115
+   ],
+   "status": "settled",
+   "track_id": 30,
+   "seq": 30,
+   "box": [
+    823.3,
+    288.8,
+    939.0,
+    360.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 2,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 49,
+   "t_first": 67.0,
+   "t_last": 67.0,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [],
+   "status": "absorbed",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "并入桌面轨迹候选",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 50,
+   "t_first": 67.0,
+   "t_last": 67.0,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    116
+   ],
+   "status": "unknown",
+   "track_id": 31,
+   "seq": 31,
+   "box": [
+    1086.7,
+    296.4,
+    1181.0,
+    402.8
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": true
+  },
+  {
+   "ceid": 51,
+   "t_first": 67.9,
+   "t_last": 67.9,
+   "kind": "discard",
+   "posterior": {
+    "北风": 1.0
+   },
+   "evidence": [
+    119
+   ],
+   "status": "unknown",
+   "track_id": 32,
+   "seq": 32,
+   "box": [
+    826.8,
+    365.7,
+    954.2,
+    466.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 52,
+   "t_first": 69.7,
+   "t_last": 70.6,
+   "kind": "discard",
+   "posterior": {
+    "北风": 1.0
+   },
+   "evidence": [
+    124,
+    127
+   ],
+   "status": "settled",
+   "track_id": 33,
+   "seq": 33,
+   "box": [
+    825.7,
+    367.4,
+    951.9,
+    469.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 53,
+   "t_first": 70.6,
+   "t_last": 70.6,
+   "kind": "discard",
+   "posterior": {
+    "2条": 1.0
+   },
+   "evidence": [
+    128
+   ],
+   "status": "unknown",
+   "track_id": 34,
+   "seq": 34,
+   "box": [
+    1004.9,
+    403.3,
+    1091.9,
+    456.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 54,
+   "t_first": 70.6,
+   "t_last": 70.6,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    129
+   ],
+   "status": "unknown",
+   "track_id": 35,
+   "seq": 35,
+   "box": [
+    973.6,
+    397.1,
+    1013.2,
+    427.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 55,
+   "t_first": 71.5,
+   "t_last": 72.4,
+   "kind": "discard",
+   "posterior": {
+    "北风": 1.0
+   },
+   "evidence": [
+    132,
+    136
+   ],
+   "status": "settled",
+   "track_id": 36,
+   "seq": 36,
+   "box": [
+    904.3,
+    355.8,
+    1041.8,
+    434.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 56,
+   "t_first": 71.5,
+   "t_last": 71.5,
+   "kind": "discard",
+   "posterior": {
+    "6条": 1.0
+   },
+   "evidence": [
+    133
+   ],
+   "status": "unknown",
+   "track_id": 37,
+   "seq": 37,
+   "box": [
+    831.3,
+    221.2,
+    985.3,
+    260.3
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 57,
+   "t_first": 72.4,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    137,
+    142
+   ],
+   "status": "settled",
+   "track_id": 38,
+   "seq": 38,
+   "box": [
+    965.6,
+    347.8,
+    1077.8,
+    455.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 58,
+   "t_first": 72.4,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "西风": 1.0
+   },
+   "evidence": [
+    138,
+    143
+   ],
+   "status": "settled",
+   "track_id": 39,
+   "seq": 39,
+   "box": [
+    1196.4,
+    402.7,
+    1310.5,
+    459.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 59,
+   "t_first": 73.3,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "2万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 60,
+   "t_first": 73.3,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "4万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 61,
+   "t_first": 73.3,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "7万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 62,
+   "t_first": 73.3,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "8万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 63,
+   "t_first": 73.3,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "5条": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 64,
+   "t_first": 73.3,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "7筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 65,
+   "t_first": 73.3,
+   "t_last": 73.3,
+   "kind": "discard",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "evidence": [
+    144
+   ],
+   "status": "unknown",
+   "track_id": 41,
+   "seq": 41,
+   "box": [
+    1011.7,
+    393.0,
+    1076.1,
+    454.2
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 66,
+   "t_first": 74.2,
+   "t_last": 90.4,
+   "kind": "discard",
+   "posterior": {
+    "北风": 1.0
+   },
+   "evidence": [
+    147,
+    156,
+    161,
+    167,
+    171,
+    176,
+    180,
+    184,
+    188,
+    193,
+    200,
+    205,
+    209,
+    215,
+    220,
+    225,
+    232,
+    238
+   ],
+   "status": "settled",
+   "track_id": 42,
+   "seq": 42,
+   "box": [
+    1010.1,
+    372.9,
+    1135.0,
+    452.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 17,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 67,
+   "t_first": 74.2,
+   "t_last": 74.2,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    148
+   ],
+   "status": "unknown",
+   "track_id": 43,
+   "seq": 43,
+   "box": [
+    1651.7,
+    329.7,
+    1735.3,
+    413.2
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 68,
+   "t_first": 75.1,
+   "t_last": 75.1,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [
+    151
+   ],
+   "status": "unknown",
+   "track_id": 44,
+   "seq": 44,
+   "box": [
+    926.5,
+    354.7,
+    1039.4,
+    403.3
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 69,
+   "t_first": 75.1,
+   "t_last": 76.0,
+   "kind": "discard",
+   "posterior": {
+    "1条": 1.0
+   },
+   "evidence": [
+    152,
+    155
+   ],
+   "status": "settled",
+   "track_id": 45,
+   "seq": 45,
+   "box": [
+    1061.8,
+    338.9,
+    1171.1,
+    385.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 70,
+   "t_first": 76.0,
+   "t_last": 76.0,
+   "kind": "discard",
+   "posterior": {
+    "?": 1.0
+   },
+   "evidence": [
+    157
+   ],
+   "status": "unknown",
+   "track_id": 47,
+   "seq": 47,
+   "box": [
+    1642.7,
+    284.9,
+    1729.3,
+    401.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 71,
+   "t_first": 76.0,
+   "t_last": 76.0,
+   "kind": "discard",
+   "posterior": {
+    "5条": 1.0
+   },
+   "evidence": [
+    158
+   ],
+   "status": "unknown",
+   "track_id": 48,
+   "seq": 48,
+   "box": [
+    1815.0,
+    263.8,
+    1920.0,
+    389.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 72,
+   "t_first": 76.9,
+   "t_last": 76.9,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [
+    162
+   ],
+   "status": "unknown",
+   "track_id": 49,
+   "seq": 49,
+   "box": [
+    926.1,
+    353.4,
+    1040.4,
+    406.8
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 73,
+   "t_first": 76.9,
+   "t_last": 76.9,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    163
+   ],
+   "status": "settled",
+   "track_id": 50,
+   "seq": 50,
+   "box": [
+    850.7,
+    338.7,
+    916.1,
+    362.0
+   ],
+   "anchor_oid": 1,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 74,
+   "t_first": 77.8,
+   "t_last": 77.8,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    168
+   ],
+   "status": "unknown",
+   "track_id": 51,
+   "seq": 51,
+   "box": [
+    992.1,
+    325.7,
+    1107.3,
+    384.8
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 75,
+   "t_first": 78.7,
+   "t_last": 78.7,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [
+    172
+   ],
+   "status": "unknown",
+   "track_id": 52,
+   "seq": 52,
+   "box": [
+    927.0,
+    353.9,
+    1038.5,
+    404.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 76,
+   "t_first": 78.7,
+   "t_last": 78.7,
+   "kind": "discard",
+   "posterior": {
+    "8筒": 1.0
+   },
+   "evidence": [
+    173
+   ],
+   "status": "unknown",
+   "track_id": 53,
+   "seq": 53,
+   "box": [
+    1607.1,
+    149.9,
+    1703.5,
+    241.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 77,
+   "t_first": 79.6,
+   "t_last": 79.6,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    177
+   ],
+   "status": "unknown",
+   "track_id": 54,
+   "seq": 54,
+   "box": [
+    993.5,
+    326.3,
+    1106.0,
+    384.6
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 78,
+   "t_first": 80.5,
+   "t_last": 80.5,
+   "kind": "discard",
+   "posterior": {
+    "7筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 79,
+   "t_first": 80.5,
+   "t_last": 80.5,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [
+    181
+   ],
+   "status": "unknown",
+   "track_id": 58,
+   "seq": 58,
+   "box": [
+    928.0,
+    354.4,
+    1038.3,
+    403.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 80,
+   "t_first": 81.4,
+   "t_last": 81.4,
+   "kind": "discard",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 81,
+   "t_first": 81.4,
+   "t_last": 81.4,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    185
+   ],
+   "status": "unknown",
+   "track_id": 59,
+   "seq": 59,
+   "box": [
+    994.0,
+    326.8,
+    1105.5,
+    384.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 82,
+   "t_first": 82.3,
+   "t_last": 83.2,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [
+    189,
+    194
+   ],
+   "status": "settled",
+   "track_id": 60,
+   "seq": 60,
+   "box": [
+    927.8,
+    354.2,
+    1038.4,
+    403.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 83,
+   "t_first": 82.3,
+   "t_last": 82.3,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    190
+   ],
+   "status": "unknown",
+   "track_id": 61,
+   "seq": 61,
+   "box": [
+    1249.3,
+    471.3,
+    1398.5,
+    528.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 84,
+   "t_first": 83.2,
+   "t_last": 83.2,
+   "kind": "discard",
+   "posterior": {
+    "5条": 1.0
+   },
+   "evidence": [],
+   "status": "settled",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": 2,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 85,
+   "t_first": 83.2,
+   "t_last": 84.1,
+   "kind": "discard",
+   "posterior": {
+    "4条": 1.0
+   },
+   "evidence": [
+    195,
+    201
+   ],
+   "status": "settled",
+   "track_id": 63,
+   "seq": 63,
+   "box": [
+    1005.0,
+    355.2,
+    1127.0,
+    442.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 86,
+   "t_first": 83.2,
+   "t_last": 83.2,
+   "kind": "discard",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "evidence": [
+    196
+   ],
+   "status": "unknown",
+   "track_id": 65,
+   "seq": 65,
+   "box": [
+    1100.7,
+    413.5,
+    1149.5,
+    447.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 87,
+   "t_first": 84.1,
+   "t_last": 84.1,
+   "kind": "discard",
+   "posterior": {
+    "6万": 1.0
+   },
+   "evidence": [
+    202
+   ],
+   "status": "unknown",
+   "track_id": 66,
+   "seq": 66,
+   "box": [
+    798.9,
+    351.9,
+    923.4,
+    406.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 88,
+   "t_first": 85.0,
+   "t_last": 85.0,
+   "kind": "discard",
+   "posterior": {
+    "3条": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 89,
+   "t_first": 85.0,
+   "t_last": 85.0,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    206
+   ],
+   "status": "unknown",
+   "track_id": 67,
+   "seq": 67,
+   "box": [
+    1853.1,
+    510.6,
+    1919.2,
+    576.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 90,
+   "t_first": 85.9,
+   "t_last": 86.8,
+   "kind": "discard",
+   "posterior": {
+    "9万": 1.0
+   },
+   "evidence": [
+    210,
+    216
+   ],
+   "status": "settled",
+   "track_id": 68,
+   "seq": 68,
+   "box": [
+    801.0,
+    353.4,
+    923.7,
+    404.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 91,
+   "t_first": 85.9,
+   "t_last": 85.9,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    211
+   ],
+   "status": "unknown",
+   "track_id": 69,
+   "seq": 69,
+   "box": [
+    778.6,
+    350.8,
+    831.8,
+    373.3
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 92,
+   "t_first": 86.8,
+   "t_last": 86.8,
+   "kind": "discard",
+   "posterior": {
+    "7筒": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 93,
+   "t_first": 86.8,
+   "t_last": 86.8,
+   "kind": "discard",
+   "posterior": {
+    "2万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 94,
+   "t_first": 86.8,
+   "t_last": 86.8,
+   "kind": "discard",
+   "posterior": {
+    "4万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 95,
+   "t_first": 86.8,
+   "t_last": 86.8,
+   "kind": "discard",
+   "posterior": {
+    "7万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 96,
+   "t_first": 86.8,
+   "t_last": 86.8,
+   "kind": "discard",
+   "posterior": {
+    "8万": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 97,
+   "t_first": 86.8,
+   "t_last": 86.8,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    217
+   ],
+   "status": "unknown",
+   "track_id": 70,
+   "seq": 70,
+   "box": [
+    1558.7,
+    381.5,
+    1622.5,
+    416.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 98,
+   "t_first": 87.7,
+   "t_last": 93.1,
+   "kind": "discard",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "evidence": [
+    221,
+    234,
+    239,
+    244,
+    249,
+    255
+   ],
+   "status": "settled",
+   "track_id": 71,
+   "seq": 71,
+   "box": [
+    845.6,
+    334.0,
+    952.8,
+    378.2
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 5,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 99,
+   "t_first": 87.7,
+   "t_last": 87.7,
+   "kind": "discard",
+   "posterior": {
+    "2筒": 1.0
+   },
+   "evidence": [
+    222
+   ],
+   "status": "unknown",
+   "track_id": 72,
+   "seq": 72,
+   "box": [
+    393.7,
+    297.6,
+    502.1,
+    422.8
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 100,
+   "t_first": 88.6,
+   "t_last": 88.6,
+   "kind": "discard",
+   "posterior": {
+    "南风": 1.0
+   },
+   "evidence": [
+    226
+   ],
+   "status": "unknown",
+   "track_id": 74,
+   "seq": 74,
+   "box": [
+    873.0,
+    395.7,
+    994.2,
+    433.3
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 101,
+   "t_first": 88.6,
+   "t_last": 89.5,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    227,
+    233
+   ],
+   "status": "settled",
+   "track_id": 75,
+   "seq": 75,
+   "box": [
+    1068.4,
+    305.7,
+    1176.6,
+    363.6
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 102,
+   "t_first": 88.6,
+   "t_last": 88.6,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    228
+   ],
+   "status": "unknown",
+   "track_id": 77,
+   "seq": 77,
+   "box": [
+    778.5,
+    351.1,
+    837.0,
+    374.2
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 103,
+   "t_first": 88.6,
+   "t_last": 88.6,
+   "kind": "discard",
+   "posterior": {
+    "2条": 1.0
+   },
+   "evidence": [
+    229
+   ],
+   "status": "unknown",
+   "track_id": 78,
+   "seq": 78,
+   "box": [
+    1568.1,
+    381.7,
+    1672.0,
+    468.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 104,
+   "t_first": 89.5,
+   "t_last": 89.5,
+   "kind": "discard",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "evidence": [
+    235
+   ],
+   "status": "unknown",
+   "track_id": 79,
+   "seq": 79,
+   "box": [
+    829.7,
+    332.9,
+    950.6,
+    377.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 105,
+   "t_first": 90.4,
+   "t_last": 91.3,
+   "kind": "discard",
+   "posterior": {
+    "北风": 1.0
+   },
+   "evidence": [
+    240,
+    245
+   ],
+   "status": "settled",
+   "track_id": 81,
+   "seq": 81,
+   "box": [
+    872.2,
+    395.1,
+    995.4,
+    432.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 106,
+   "t_first": 90.4,
+   "t_last": 90.4,
+   "kind": "discard",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "evidence": [
+    241
+   ],
+   "status": "unknown",
+   "track_id": 82,
+   "seq": 82,
+   "box": [
+    975.7,
+    317.0,
+    1157.1,
+    398.3
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 107,
+   "t_first": 91.3,
+   "t_last": 97.6,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [
+    246,
+    250,
+    256,
+    266,
+    270,
+    280,
+    288,
+    298
+   ],
+   "status": "settled",
+   "track_id": 83,
+   "seq": 83,
+   "box": [
+    1100.7,
+    340.3,
+    1218.5,
+    384.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 7,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 108,
+   "t_first": 92.2,
+   "t_last": 92.2,
+   "kind": "discard",
+   "posterior": {
+    "?": 1.0
+   },
+   "evidence": [
+    251
+   ],
+   "status": "unknown",
+   "track_id": 85,
+   "seq": 85,
+   "box": [
+    1138.2,
+    140.5,
+    1268.7,
+    206.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 109,
+   "t_first": 92.2,
+   "t_last": 92.2,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    252
+   ],
+   "status": "unknown",
+   "track_id": 86,
+   "seq": 86,
+   "box": [
+    778.9,
+    350.2,
+    844.9,
+    374.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 110,
+   "t_first": 93.1,
+   "t_last": 93.1,
+   "kind": "discard",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "evidence": [
+    257
+   ],
+   "status": "unknown",
+   "track_id": 87,
+   "seq": 87,
+   "box": [
+    1010.4,
+    330.4,
+    1122.9,
+    371.2
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 111,
+   "t_first": 93.1,
+   "t_last": 93.1,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    258
+   ],
+   "status": "unknown",
+   "track_id": 88,
+   "seq": 88,
+   "box": [
+    963.2,
+    298.2,
+    1069.9,
+    346.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 112,
+   "t_first": 93.1,
+   "t_last": 93.1,
+   "kind": "discard",
+   "posterior": {
+    "1条": 1.0
+   },
+   "evidence": [
+    259
+   ],
+   "status": "unknown",
+   "track_id": 89,
+   "seq": 89,
+   "box": [
+    934.7,
+    346.0,
+    1055.6,
+    401.0
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 113,
+   "t_first": 93.1,
+   "t_last": 97.6,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    260,
+    272,
+    281,
+    289,
+    299
+   ],
+   "status": "settled",
+   "track_id": 90,
+   "seq": 90,
+   "box": [
+    895.2,
+    378.2,
+    1012.8,
+    426.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 4,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 114,
+   "t_first": 93.1,
+   "t_last": 93.1,
+   "kind": "discard",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "evidence": [
+    261
+   ],
+   "status": "unknown",
+   "track_id": 91,
+   "seq": 91,
+   "box": [
+    910.7,
+    303.8,
+    1058.4,
+    404.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 115,
+   "t_first": 93.1,
+   "t_last": 93.1,
+   "kind": "discard",
+   "posterior": {
+    "北风": 1.0
+   },
+   "evidence": [
+    262
+   ],
+   "status": "unknown",
+   "track_id": 92,
+   "seq": 92,
+   "box": [
+    1584.0,
+    408.7,
+    1650.8,
+    448.1
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 116,
+   "t_first": 93.1,
+   "t_last": 94.9,
+   "kind": "discard",
+   "posterior": {
+    "南风": 1.0
+   },
+   "evidence": [
+    263,
+    267,
+    271
+   ],
+   "status": "settled",
+   "track_id": 93,
+   "seq": 93,
+   "box": [
+    1579.2,
+    407.4,
+    1705.8,
+    461.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 2,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 117,
+   "t_first": 94.9,
+   "t_last": 94.9,
+   "kind": "discard",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "evidence": [
+    273
+   ],
+   "status": "unknown",
+   "track_id": 95,
+   "seq": 95,
+   "box": [
+    1009.9,
+    329.7,
+    1122.0,
+    372.3
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 118,
+   "t_first": 94.9,
+   "t_last": 94.9,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    274
+   ],
+   "status": "unknown",
+   "track_id": 96,
+   "seq": 96,
+   "box": [
+    963.5,
+    298.0,
+    1069.5,
+    345.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 119,
+   "t_first": 94.9,
+   "t_last": 94.9,
+   "kind": "discard",
+   "posterior": {
+    "1条": 1.0
+   },
+   "evidence": [
+    275
+   ],
+   "status": "unknown",
+   "track_id": 97,
+   "seq": 97,
+   "box": [
+    933.4,
+    345.3,
+    1056.1,
+    404.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 120,
+   "t_first": 94.9,
+   "t_last": 94.9,
+   "kind": "discard",
+   "posterior": {
+    "南风": 1.0
+   },
+   "evidence": [
+    276
+   ],
+   "status": "unknown",
+   "track_id": 98,
+   "seq": 98,
+   "box": [
+    893.8,
+    378.0,
+    1014.4,
+    426.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 121,
+   "t_first": 94.9,
+   "t_last": 94.9,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    277
+   ],
+   "status": "unknown",
+   "track_id": 99,
+   "seq": 99,
+   "box": [
+    610.9,
+    216.2,
+    727.2,
+    287.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 122,
+   "t_first": 95.8,
+   "t_last": 95.8,
+   "kind": "discard",
+   "posterior": {
+    "8万": 1.0
+   },
+   "evidence": [
+    282
+   ],
+   "status": "unknown",
+   "track_id": 100,
+   "seq": 100,
+   "box": [
+    774.8,
+    382.0,
+    858.4,
+    440.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 123,
+   "t_first": 95.8,
+   "t_last": 96.7,
+   "kind": "discard",
+   "posterior": {
+    "9万": 1.0
+   },
+   "evidence": [
+    283,
+    290
+   ],
+   "status": "settled",
+   "track_id": 101,
+   "seq": 101,
+   "box": [
+    780.7,
+    287.7,
+    872.7,
+    367.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 124,
+   "t_first": 95.8,
+   "t_last": 95.8,
+   "kind": "discard",
+   "posterior": {
+    "7万": 1.0
+   },
+   "evidence": [
+    284
+   ],
+   "status": "unknown",
+   "track_id": 102,
+   "seq": 102,
+   "box": [
+    727.7,
+    334.1,
+    849.5,
+    429.1
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 125,
+   "t_first": 95.8,
+   "t_last": 95.8,
+   "kind": "discard",
+   "posterior": {
+    "9万": 1.0
+   },
+   "evidence": [
+    285
+   ],
+   "status": "unknown",
+   "track_id": 103,
+   "seq": 103,
+   "box": [
+    804.4,
+    287.1,
+    872.4,
+    317.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 126,
+   "t_first": 96.7,
+   "t_last": 96.7,
+   "kind": "discard",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "evidence": [
+    291
+   ],
+   "status": "unknown",
+   "track_id": 106,
+   "seq": 106,
+   "box": [
+    1009.2,
+    329.8,
+    1122.5,
+    372.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 127,
+   "t_first": 96.7,
+   "t_last": 96.7,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    292
+   ],
+   "status": "unknown",
+   "track_id": 107,
+   "seq": 107,
+   "box": [
+    968.7,
+    297.5,
+    1072.7,
+    343.6
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 128,
+   "t_first": 96.7,
+   "t_last": 96.7,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [
+    293
+   ],
+   "status": "unknown",
+   "track_id": 108,
+   "seq": 108,
+   "box": [
+    805.4,
+    351.9,
+    932.0,
+    413.8
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 129,
+   "t_first": 96.7,
+   "t_last": 97.6,
+   "kind": "discard",
+   "posterior": {
+    "1条": 1.0
+   },
+   "evidence": [
+    294,
+    300
+   ],
+   "status": "settled",
+   "track_id": 113,
+   "seq": 113,
+   "box": [
+    968.3,
+    354.6,
+    1079.7,
+    404.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 130,
+   "t_first": 96.7,
+   "t_last": 96.7,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    295
+   ],
+   "status": "unknown",
+   "track_id": 114,
+   "seq": 114,
+   "box": [
+    1372.4,
+    279.9,
+    1441.8,
+    329.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 131,
+   "t_first": 97.6,
+   "t_last": 97.6,
+   "kind": "discard",
+   "posterior": {
+    "8万": 1.0
+   },
+   "evidence": [
+    301
+   ],
+   "status": "unknown",
+   "track_id": 115,
+   "seq": 115,
+   "box": [
+    775.5,
+    382.9,
+    856.7,
+    430.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 132,
+   "t_first": 97.6,
+   "t_last": 98.5,
+   "kind": "discard",
+   "posterior": {
+    "8条": 1.0
+   },
+   "evidence": [
+    302,
+    305
+   ],
+   "status": "settled",
+   "track_id": 116,
+   "seq": 116,
+   "box": [
+    921.0,
+    310.9,
+    1012.1,
+    353.6
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 133,
+   "t_first": 98.5,
+   "t_last": 98.5,
+   "kind": "discard",
+   "posterior": {
+    "红中": 1.0
+   },
+   "evidence": [
+    306
+   ],
+   "status": "unknown",
+   "track_id": 118,
+   "seq": 118,
+   "box": [
+    803.3,
+    356.6,
+    940.6,
+    414.1
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 134,
+   "t_first": 98.5,
+   "t_last": 99.4,
+   "kind": "discard",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "evidence": [
+    307,
+    315
+   ],
+   "status": "settled",
+   "track_id": 119,
+   "seq": 119,
+   "box": [
+    1010.2,
+    329.3,
+    1122.8,
+    371.8
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 1,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 135,
+   "t_first": 98.5,
+   "t_last": 98.5,
+   "kind": "discard",
+   "posterior": {
+    "发财": 1.0
+   },
+   "evidence": [
+    308
+   ],
+   "status": "unknown",
+   "track_id": 120,
+   "seq": 120,
+   "box": [
+    969.3,
+    297.9,
+    1073.6,
+    342.6
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 136,
+   "t_first": 98.5,
+   "t_last": 98.5,
+   "kind": "discard",
+   "posterior": {
+    "9万": 1.0
+   },
+   "evidence": [
+    309
+   ],
+   "status": "unknown",
+   "track_id": 121,
+   "seq": 121,
+   "box": [
+    832.9,
+    324.1,
+    946.7,
+    380.3
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 137,
+   "t_first": 98.5,
+   "t_last": 98.5,
+   "kind": "discard",
+   "posterior": {
+    "2筒": 1.0
+   },
+   "evidence": [
+    310
+   ],
+   "status": "unknown",
+   "track_id": 122,
+   "seq": 122,
+   "box": [
+    396.5,
+    313.3,
+    494.1,
+    418.9
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 138,
+   "t_first": 98.5,
+   "t_last": 98.5,
+   "kind": "discard",
+   "posterior": {
+    "南风": 1.0
+   },
+   "evidence": [
+    311
+   ],
+   "status": "unknown",
+   "track_id": 123,
+   "seq": 123,
+   "box": [
+    1299.3,
+    373.5,
+    1455.9,
+    437.5
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 139,
+   "t_first": 99.4,
+   "t_last": 99.4,
+   "kind": "discard",
+   "posterior": {
+    "5条": 1.0
+   },
+   "evidence": [],
+   "status": "unknown",
+   "track_id": null,
+   "seq": null,
+   "box": null,
+   "anchor_oid": null,
+   "source": "hand_inferred",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 140,
+   "t_first": 99.4,
+   "t_last": 99.4,
+   "kind": "discard",
+   "posterior": {
+    "2万": 1.0
+   },
+   "evidence": [
+    316
+   ],
+   "status": "unknown",
+   "track_id": 126,
+   "seq": 126,
+   "box": [
+    774.5,
+    381.1,
+    858.7,
+    432.4
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  },
+  {
+   "ceid": 141,
+   "t_first": 99.4,
+   "t_last": 99.4,
+   "kind": "discard",
+   "posterior": {
+    "白板": 1.0
+   },
+   "evidence": [
+    317
+   ],
+   "status": "unknown",
+   "track_id": 128,
+   "seq": 128,
+   "box": [
+    1394.6,
+    292.1,
+    1462.6,
+    337.7
+   ],
+   "anchor_oid": null,
+   "source": "table",
+   "confirmed_names": 0,
+   "closed_reason": "",
+   "hand_provenance": false
+  }
+ ],
+ "ledger_rows": [
+  {
+   "lid": 1,
+   "kind": "discard",
+   "tile": "1筒",
+   "posterior": {
+    "1筒": 1.0
+   },
+   "seq": 2,
+   "first_t": 40.0,
+   "t_settled": 42.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    2
+   ],
+   "track_id": 2,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 2,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": null,
+   "first_t": 41.8,
+   "t_settled": 44.5,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    1
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 3,
+   "kind": "unknown",
+   "tile": "6筒",
+   "posterior": {
+    "6筒": 1.0
+   },
+   "seq": null,
+   "first_t": 46.3,
+   "t_settled": 49.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    4
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 4,
+   "kind": "discard",
+   "tile": "5筒",
+   "posterior": {
+    "5筒": 1.0
+   },
+   "seq": 5,
+   "first_t": 46.3,
+   "t_settled": 49.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    6
+   ],
+   "track_id": 5,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 5,
+   "kind": "unknown",
+   "tile": "7万",
+   "posterior": {
+    "7万": 1.0
+   },
+   "seq": null,
+   "first_t": 49.0,
+   "t_settled": 49.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    8
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 6,
+   "kind": "unknown",
+   "tile": "西风",
+   "posterior": {
+    "西风": 1.0
+   },
+   "seq": null,
+   "first_t": 49.0,
+   "t_settled": 49.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    9
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 7,
+   "kind": "unknown",
+   "tile": "2万",
+   "posterior": {
+    "2万": 1.0
+   },
+   "seq": null,
+   "first_t": 49.0,
+   "t_settled": 49.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    10
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 8,
+   "kind": "unknown",
+   "tile": "1筒",
+   "posterior": {
+    "1筒": 1.0
+   },
+   "seq": null,
+   "first_t": 49.0,
+   "t_settled": 49.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    11
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 9,
+   "kind": "unknown",
+   "tile": "红中",
+   "posterior": {
+    "红中": 1.0
+   },
+   "seq": null,
+   "first_t": 49.0,
+   "t_settled": 49.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    12
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 10,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": null,
+   "first_t": 49.9,
+   "t_settled": 50.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    13
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 11,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": null,
+   "first_t": 50.8,
+   "t_settled": 51.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    14
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 12,
+   "kind": "unknown",
+   "tile": "4万",
+   "posterior": {
+    "4万": 1.0
+   },
+   "seq": null,
+   "first_t": 50.8,
+   "t_settled": 51.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    15
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 13,
+   "kind": "discard",
+   "tile": "西风",
+   "posterior": {
+    "西风": 1.0
+   },
+   "seq": 9,
+   "first_t": 51.7,
+   "t_settled": 52.6,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    18
+   ],
+   "track_id": 9,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 14,
+   "kind": "unknown",
+   "tile": "2筒",
+   "posterior": {
+    "2筒": 1.0
+   },
+   "seq": null,
+   "first_t": 52.6,
+   "t_settled": 53.5,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    20
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 15,
+   "kind": "unknown",
+   "tile": "8万",
+   "posterior": {
+    "8万": 1.0
+   },
+   "seq": null,
+   "first_t": 52.6,
+   "t_settled": 53.5,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    21
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 16,
+   "kind": "unknown",
+   "tile": "?",
+   "posterior": {
+    "?": 1.0
+   },
+   "seq": 4,
+   "first_t": 46.3,
+   "t_settled": 54.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    5
+   ],
+   "track_id": 4,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 17,
+   "kind": "unknown",
+   "tile": "2条",
+   "posterior": {
+    "2条": 1.0
+   },
+   "seq": 6,
+   "first_t": 46.3,
+   "t_settled": 54.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    7
+   ],
+   "track_id": 6,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 18,
+   "kind": "unknown",
+   "tile": "5筒",
+   "posterior": {
+    "5筒": 1.0
+   },
+   "seq": null,
+   "first_t": 53.5,
+   "t_settled": 55.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    22
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 19,
+   "kind": "discard",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 11,
+   "first_t": 53.5,
+   "t_settled": 55.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    24
+   ],
+   "track_id": 11,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 20,
+   "kind": "unknown",
+   "tile": "2万",
+   "posterior": {
+    "2万": 1.0
+   },
+   "seq": null,
+   "first_t": 55.3,
+   "t_settled": 56.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    27
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 21,
+   "kind": "unknown",
+   "tile": "7万",
+   "posterior": {
+    "7万": 1.0
+   },
+   "seq": null,
+   "first_t": 56.2,
+   "t_settled": 57.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    31
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 22,
+   "kind": "unknown",
+   "tile": "5条",
+   "posterior": {
+    "5条": 1.0
+   },
+   "seq": null,
+   "first_t": 56.2,
+   "t_settled": 57.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    32
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 23,
+   "kind": "discard",
+   "tile": "西风",
+   "posterior": {
+    "西风": 1.0
+   },
+   "seq": 20,
+   "first_t": 57.1,
+   "t_settled": 58.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    37
+   ],
+   "track_id": 20,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 24,
+   "kind": "discard",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 21,
+   "first_t": 57.1,
+   "t_settled": 58.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    38
+   ],
+   "track_id": 21,
+   "claimed_by": "上家",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 25,
+   "kind": "unknown",
+   "tile": "?",
+   "posterior": {
+    "?": 1.0
+   },
+   "seq": 7,
+   "first_t": 50.8,
+   "t_settled": 58.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    16
+   ],
+   "track_id": 7,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 26,
+   "kind": "unknown",
+   "tile": "9万",
+   "posterior": {
+    "9万": 1.0
+   },
+   "seq": 8,
+   "first_t": 50.8,
+   "t_settled": 58.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    17
+   ],
+   "track_id": 8,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 27,
+   "kind": "unknown",
+   "tile": "2筒",
+   "posterior": {
+    "2筒": 1.0
+   },
+   "seq": null,
+   "first_t": 58.0,
+   "t_settled": 58.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    40
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 28,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": null,
+   "first_t": 58.0,
+   "t_settled": 58.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    41
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 29,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 10,
+   "first_t": 51.7,
+   "t_settled": 59.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    19
+   ],
+   "track_id": 10,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 30,
+   "kind": "unknown",
+   "tile": "9筒",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "seq": null,
+   "first_t": 58.9,
+   "t_settled": 59.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    43
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 31,
+   "kind": "discard",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 24,
+   "first_t": 59.8,
+   "t_settled": 60.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    44
+   ],
+   "track_id": 24,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 32,
+   "kind": "unknown",
+   "tile": "9筒",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "seq": 12,
+   "first_t": 53.5,
+   "t_settled": 61.6,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    25
+   ],
+   "track_id": 12,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 33,
+   "kind": "unknown",
+   "tile": "6条",
+   "posterior": {
+    "6条": 1.0
+   },
+   "seq": 13,
+   "first_t": 53.5,
+   "t_settled": 61.6,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    26
+   ],
+   "track_id": 13,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 34,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 14,
+   "first_t": 55.3,
+   "t_settled": 63.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    29
+   ],
+   "track_id": 14,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 35,
+   "kind": "unknown",
+   "tile": "8万",
+   "posterior": {
+    "8万": 1.0
+   },
+   "seq": 15,
+   "first_t": 55.3,
+   "t_settled": 63.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    30
+   ],
+   "track_id": 15,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 36,
+   "kind": "discard",
+   "tile": "北风",
+   "posterior": {
+    "北风": 1.0
+   },
+   "seq": 27,
+   "first_t": 61.6,
+   "t_settled": 63.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    46
+   ],
+   "track_id": 27,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 37,
+   "kind": "unknown",
+   "tile": "5筒",
+   "posterior": {
+    "5筒": 1.0
+   },
+   "seq": 16,
+   "first_t": 56.2,
+   "t_settled": 64.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    33
+   ],
+   "track_id": 16,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 38,
+   "kind": "unknown",
+   "tile": "4筒",
+   "posterior": {
+    "4筒": 1.0
+   },
+   "seq": 17,
+   "first_t": 56.2,
+   "t_settled": 64.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    34
+   ],
+   "track_id": 17,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 39,
+   "kind": "unknown",
+   "tile": "?",
+   "posterior": {
+    "?": 1.0
+   },
+   "seq": 18,
+   "first_t": 56.2,
+   "t_settled": 64.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    35
+   ],
+   "track_id": 18,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 40,
+   "kind": "unknown",
+   "tile": "6条",
+   "posterior": {
+    "6条": 1.0
+   },
+   "seq": 19,
+   "first_t": 56.2,
+   "t_settled": 64.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    36
+   ],
+   "track_id": 19,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 41,
+   "kind": "discard",
+   "tile": "北风",
+   "posterior": {
+    "北风": 1.0
+   },
+   "seq": 28,
+   "first_t": 63.4,
+   "t_settled": 65.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    47
+   ],
+   "track_id": 28,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 42,
+   "kind": "unknown",
+   "tile": "1筒",
+   "posterior": {
+    "1筒": 1.0
+   },
+   "seq": 23,
+   "first_t": 58.0,
+   "t_settled": 66.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    42
+   ],
+   "track_id": 23,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 43,
+   "kind": "discard",
+   "tile": "2条",
+   "posterior": {
+    "2条": 1.0
+   },
+   "seq": 30,
+   "first_t": 65.2,
+   "t_settled": 67.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    48
+   ],
+   "track_id": 30,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 44,
+   "kind": "unknown",
+   "tile": "?",
+   "posterior": {
+    "?": 1.0
+   },
+   "seq": 26,
+   "first_t": 60.7,
+   "t_settled": 68.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    45
+   ],
+   "track_id": 26,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 45,
+   "kind": "discard",
+   "tile": "北风",
+   "posterior": {
+    "北风": 1.0
+   },
+   "seq": 33,
+   "first_t": 69.7,
+   "t_settled": 70.6,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    52
+   ],
+   "track_id": 33,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 46,
+   "kind": "discard",
+   "tile": "北风",
+   "posterior": {
+    "北风": 1.0
+   },
+   "seq": 36,
+   "first_t": 71.5,
+   "t_settled": 72.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    55
+   ],
+   "track_id": 36,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 47,
+   "kind": "discard",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 38,
+   "first_t": 72.4,
+   "t_settled": 73.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    57
+   ],
+   "track_id": 38,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 48,
+   "kind": "discard",
+   "tile": "西风",
+   "posterior": {
+    "西风": 1.0
+   },
+   "seq": 39,
+   "first_t": 72.4,
+   "t_settled": 73.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    58
+   ],
+   "track_id": 39,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 49,
+   "kind": "unknown",
+   "tile": "2万",
+   "posterior": {
+    "2万": 1.0
+   },
+   "seq": null,
+   "first_t": 73.3,
+   "t_settled": 74.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    59
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 50,
+   "kind": "unknown",
+   "tile": "4万",
+   "posterior": {
+    "4万": 1.0
+   },
+   "seq": null,
+   "first_t": 73.3,
+   "t_settled": 74.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    60
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 51,
+   "kind": "unknown",
+   "tile": "7万",
+   "posterior": {
+    "7万": 1.0
+   },
+   "seq": null,
+   "first_t": 73.3,
+   "t_settled": 74.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    61
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 52,
+   "kind": "unknown",
+   "tile": "8万",
+   "posterior": {
+    "8万": 1.0
+   },
+   "seq": null,
+   "first_t": 73.3,
+   "t_settled": 74.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    62
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 53,
+   "kind": "unknown",
+   "tile": "5条",
+   "posterior": {
+    "5条": 1.0
+   },
+   "seq": null,
+   "first_t": 73.3,
+   "t_settled": 74.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    63
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 54,
+   "kind": "unknown",
+   "tile": "7筒",
+   "posterior": {
+    "7筒": 1.0
+   },
+   "seq": null,
+   "first_t": 73.3,
+   "t_settled": 74.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    64
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 55,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 31,
+   "first_t": 67.0,
+   "t_settled": 75.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    50
+   ],
+   "track_id": 31,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 56,
+   "kind": "unknown",
+   "tile": "北风",
+   "posterior": {
+    "北风": 1.0
+   },
+   "seq": 32,
+   "first_t": 67.9,
+   "t_settled": 76.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    51
+   ],
+   "track_id": 32,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 57,
+   "kind": "discard",
+   "tile": "北风",
+   "posterior": {
+    "北风": 1.0
+   },
+   "seq": 42,
+   "first_t": 74.2,
+   "t_settled": 76.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    66
+   ],
+   "track_id": 42,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 58,
+   "kind": "discard",
+   "tile": "1条",
+   "posterior": {
+    "1条": 1.0
+   },
+   "seq": 45,
+   "first_t": 75.1,
+   "t_settled": 76.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    69
+   ],
+   "track_id": 45,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 59,
+   "kind": "discard",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 50,
+   "first_t": 76.9,
+   "t_settled": 77.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    73
+   ],
+   "track_id": 50,
+   "claimed_by": "",
+   "anchor_oid": 1,
+   "anchor_tile": "白板"
+  },
+  {
+   "lid": 60,
+   "kind": "unknown",
+   "tile": "2条",
+   "posterior": {
+    "2条": 1.0
+   },
+   "seq": 34,
+   "first_t": 70.6,
+   "t_settled": 78.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    53
+   ],
+   "track_id": 34,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 61,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 35,
+   "first_t": 70.6,
+   "t_settled": 78.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    54
+   ],
+   "track_id": 35,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 62,
+   "kind": "meld",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": null,
+   "first_t": 79.6,
+   "t_settled": 79.6,
+   "owner": "上家",
+   "owner_source": "meld_zone",
+   "reason_code": "meld_from_player_unknown",
+   "evidence": [],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 63,
+   "kind": "unknown",
+   "tile": "6条",
+   "posterior": {
+    "6条": 1.0
+   },
+   "seq": 37,
+   "first_t": 71.5,
+   "t_settled": 79.6,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    56
+   ],
+   "track_id": 37,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 64,
+   "kind": "unknown",
+   "tile": "9筒",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "seq": 41,
+   "first_t": 73.3,
+   "t_settled": 81.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    65
+   ],
+   "track_id": 41,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 65,
+   "kind": "unknown",
+   "tile": "7筒",
+   "posterior": {
+    "7筒": 1.0
+   },
+   "seq": null,
+   "first_t": 80.5,
+   "t_settled": 81.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    78
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 66,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 43,
+   "first_t": 74.2,
+   "t_settled": 82.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    67
+   ],
+   "track_id": 43,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 67,
+   "kind": "unknown",
+   "tile": "9筒",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "seq": null,
+   "first_t": 81.4,
+   "t_settled": 82.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    80
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 68,
+   "kind": "unknown",
+   "tile": "红中",
+   "posterior": {
+    "红中": 1.0
+   },
+   "seq": 44,
+   "first_t": 75.1,
+   "t_settled": 83.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    68
+   ],
+   "track_id": 44,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 69,
+   "kind": "discard",
+   "tile": "红中",
+   "posterior": {
+    "红中": 1.0
+   },
+   "seq": 60,
+   "first_t": 82.3,
+   "t_settled": 83.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    82
+   ],
+   "track_id": 60,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 70,
+   "kind": "unknown",
+   "tile": "?",
+   "posterior": {
+    "?": 1.0
+   },
+   "seq": 47,
+   "first_t": 76.0,
+   "t_settled": 84.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    70
+   ],
+   "track_id": 47,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 71,
+   "kind": "unknown",
+   "tile": "5条",
+   "posterior": {
+    "5条": 1.0
+   },
+   "seq": 48,
+   "first_t": 76.0,
+   "t_settled": 84.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    71
+   ],
+   "track_id": 48,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 72,
+   "kind": "discard",
+   "tile": "5条",
+   "posterior": {
+    "5条": 1.0
+   },
+   "seq": null,
+   "first_t": 83.2,
+   "t_settled": 84.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    84
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": 2,
+   "anchor_tile": "5条"
+  },
+  {
+   "lid": 73,
+   "kind": "discard",
+   "tile": "4条",
+   "posterior": {
+    "4条": 1.0
+   },
+   "seq": 63,
+   "first_t": 83.2,
+   "t_settled": 84.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    85
+   ],
+   "track_id": 63,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 74,
+   "kind": "unknown",
+   "tile": "红中",
+   "posterior": {
+    "红中": 1.0
+   },
+   "seq": 49,
+   "first_t": 76.9,
+   "t_settled": 85.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    72
+   ],
+   "track_id": 49,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 75,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 51,
+   "first_t": 77.8,
+   "t_settled": 85.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    74
+   ],
+   "track_id": 51,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 76,
+   "kind": "unknown",
+   "tile": "3条",
+   "posterior": {
+    "3条": 1.0
+   },
+   "seq": null,
+   "first_t": 85.0,
+   "t_settled": 85.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    88
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 77,
+   "kind": "unknown",
+   "tile": "红中",
+   "posterior": {
+    "红中": 1.0
+   },
+   "seq": 52,
+   "first_t": 78.7,
+   "t_settled": 86.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    75
+   ],
+   "track_id": 52,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 78,
+   "kind": "unknown",
+   "tile": "8筒",
+   "posterior": {
+    "8筒": 1.0
+   },
+   "seq": 53,
+   "first_t": 78.7,
+   "t_settled": 86.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    76
+   ],
+   "track_id": 53,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 79,
+   "kind": "discard",
+   "tile": "9万",
+   "posterior": {
+    "9万": 1.0
+   },
+   "seq": 68,
+   "first_t": 85.9,
+   "t_settled": 86.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    90
+   ],
+   "track_id": 68,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 80,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 54,
+   "first_t": 79.6,
+   "t_settled": 87.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    77
+   ],
+   "track_id": 54,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 81,
+   "kind": "unknown",
+   "tile": "7筒",
+   "posterior": {
+    "7筒": 1.0
+   },
+   "seq": null,
+   "first_t": 86.8,
+   "t_settled": 87.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    92
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 82,
+   "kind": "unknown",
+   "tile": "2万",
+   "posterior": {
+    "2万": 1.0
+   },
+   "seq": null,
+   "first_t": 86.8,
+   "t_settled": 87.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    93
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 83,
+   "kind": "unknown",
+   "tile": "4万",
+   "posterior": {
+    "4万": 1.0
+   },
+   "seq": null,
+   "first_t": 86.8,
+   "t_settled": 87.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    94
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 84,
+   "kind": "unknown",
+   "tile": "7万",
+   "posterior": {
+    "7万": 1.0
+   },
+   "seq": null,
+   "first_t": 86.8,
+   "t_settled": 87.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    95
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 85,
+   "kind": "unknown",
+   "tile": "8万",
+   "posterior": {
+    "8万": 1.0
+   },
+   "seq": null,
+   "first_t": 86.8,
+   "t_settled": 87.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    96
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 86,
+   "kind": "unknown",
+   "tile": "红中",
+   "posterior": {
+    "红中": 1.0
+   },
+   "seq": 58,
+   "first_t": 80.5,
+   "t_settled": 88.6,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    79
+   ],
+   "track_id": 58,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 87,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 59,
+   "first_t": 81.4,
+   "t_settled": 89.5,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    81
+   ],
+   "track_id": 59,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 88,
+   "kind": "discard",
+   "tile": "3筒",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "seq": 71,
+   "first_t": 87.7,
+   "t_settled": 89.5,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    98
+   ],
+   "track_id": 71,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 89,
+   "kind": "discard",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 75,
+   "first_t": 88.6,
+   "t_settled": 89.5,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    101
+   ],
+   "track_id": 75,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 90,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 61,
+   "first_t": 82.3,
+   "t_settled": 90.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    83
+   ],
+   "track_id": 61,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 91,
+   "kind": "unknown",
+   "tile": "9筒",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "seq": 65,
+   "first_t": 83.2,
+   "t_settled": 91.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    86
+   ],
+   "track_id": 65,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 92,
+   "kind": "discard",
+   "tile": "北风",
+   "posterior": {
+    "北风": 1.0
+   },
+   "seq": 81,
+   "first_t": 90.4,
+   "t_settled": 91.3,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    105
+   ],
+   "track_id": 81,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 93,
+   "kind": "unknown",
+   "tile": "6万",
+   "posterior": {
+    "6万": 1.0
+   },
+   "seq": 66,
+   "first_t": 84.1,
+   "t_settled": 92.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    87
+   ],
+   "track_id": 66,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 94,
+   "kind": "discard",
+   "tile": "3筒",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "seq": 83,
+   "first_t": 91.3,
+   "t_settled": 92.2,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    107
+   ],
+   "track_id": 83,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 95,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 67,
+   "first_t": 85.0,
+   "t_settled": 93.1,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    89
+   ],
+   "track_id": 67,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 96,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 69,
+   "first_t": 85.9,
+   "t_settled": 94.0,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    91
+   ],
+   "track_id": 69,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 97,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 70,
+   "first_t": 86.8,
+   "t_settled": 94.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    97
+   ],
+   "track_id": 70,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 98,
+   "kind": "discard",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 90,
+   "first_t": 93.1,
+   "t_settled": 94.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    113
+   ],
+   "track_id": 90,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 99,
+   "kind": "discard",
+   "tile": "南风",
+   "posterior": {
+    "南风": 1.0
+   },
+   "seq": 93,
+   "first_t": 93.1,
+   "t_settled": 94.9,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    116
+   ],
+   "track_id": 93,
+   "claimed_by": "下家",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 100,
+   "kind": "unknown",
+   "tile": "2筒",
+   "posterior": {
+    "2筒": 1.0
+   },
+   "seq": 72,
+   "first_t": 87.7,
+   "t_settled": 95.8,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    99
+   ],
+   "track_id": 72,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 101,
+   "kind": "meld",
+   "tile": "南风",
+   "posterior": {
+    "南风": 1.0
+   },
+   "seq": null,
+   "first_t": 93.1,
+   "t_settled": 96.7,
+   "owner": "下家",
+   "owner_source": "meld_zone",
+   "reason_code": "meld_from_player_unknown",
+   "evidence": [],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 102,
+   "kind": "unknown",
+   "tile": "南风",
+   "posterior": {
+    "南风": 1.0
+   },
+   "seq": 74,
+   "first_t": 88.6,
+   "t_settled": 96.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    100
+   ],
+   "track_id": 74,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 103,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 77,
+   "first_t": 88.6,
+   "t_settled": 96.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    102
+   ],
+   "track_id": 77,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 104,
+   "kind": "unknown",
+   "tile": "2条",
+   "posterior": {
+    "2条": 1.0
+   },
+   "seq": 78,
+   "first_t": 88.6,
+   "t_settled": 96.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    103
+   ],
+   "track_id": 78,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 105,
+   "kind": "discard",
+   "tile": "9万",
+   "posterior": {
+    "9万": 1.0
+   },
+   "seq": 101,
+   "first_t": 95.8,
+   "t_settled": 96.7,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    123
+   ],
+   "track_id": 101,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 106,
+   "kind": "unknown",
+   "tile": "3筒",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "seq": 79,
+   "first_t": 89.5,
+   "t_settled": 97.6,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    104
+   ],
+   "track_id": 79,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 107,
+   "kind": "discard",
+   "tile": "1条",
+   "posterior": {
+    "1条": 1.0
+   },
+   "seq": 113,
+   "first_t": 96.7,
+   "t_settled": 97.6,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    129
+   ],
+   "track_id": 113,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 108,
+   "kind": "unknown",
+   "tile": "9筒",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "seq": 82,
+   "first_t": 90.4,
+   "t_settled": 98.5,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    106
+   ],
+   "track_id": 82,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 109,
+   "kind": "discard",
+   "tile": "8条",
+   "posterior": {
+    "8条": 1.0
+   },
+   "seq": 116,
+   "first_t": 97.6,
+   "t_settled": 98.5,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    132
+   ],
+   "track_id": 116,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 110,
+   "kind": "meld",
+   "tile": "南风",
+   "posterior": {
+    "南风": 1.0
+   },
+   "seq": null,
+   "first_t": 98.5,
+   "t_settled": 99.4,
+   "owner": "下家",
+   "owner_source": "meld_zone",
+   "reason_code": "meld_from_player_unknown",
+   "evidence": [],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 111,
+   "kind": "discard",
+   "tile": "3筒",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "seq": 119,
+   "first_t": 98.5,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "",
+   "evidence": [
+    134
+   ],
+   "track_id": 119,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 112,
+   "kind": "unknown",
+   "tile": "?",
+   "posterior": {
+    "?": 1.0
+   },
+   "seq": 85,
+   "first_t": 92.2,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    108
+   ],
+   "track_id": 85,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 113,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 86,
+   "first_t": 92.2,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    109
+   ],
+   "track_id": 86,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 114,
+   "kind": "unknown",
+   "tile": "3筒",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "seq": 87,
+   "first_t": 93.1,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    110
+   ],
+   "track_id": 87,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 115,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 88,
+   "first_t": 93.1,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    111
+   ],
+   "track_id": 88,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 116,
+   "kind": "unknown",
+   "tile": "1条",
+   "posterior": {
+    "1条": 1.0
+   },
+   "seq": 89,
+   "first_t": 93.1,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    112
+   ],
+   "track_id": 89,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 117,
+   "kind": "unknown",
+   "tile": "9筒",
+   "posterior": {
+    "9筒": 1.0
+   },
+   "seq": 91,
+   "first_t": 93.1,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    114
+   ],
+   "track_id": 91,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 118,
+   "kind": "unknown",
+   "tile": "北风",
+   "posterior": {
+    "北风": 1.0
+   },
+   "seq": 92,
+   "first_t": 93.1,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    115
+   ],
+   "track_id": 92,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 119,
+   "kind": "unknown",
+   "tile": "3筒",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "seq": 95,
+   "first_t": 94.9,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    117
+   ],
+   "track_id": 95,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 120,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 96,
+   "first_t": 94.9,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    118
+   ],
+   "track_id": 96,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 121,
+   "kind": "unknown",
+   "tile": "1条",
+   "posterior": {
+    "1条": 1.0
+   },
+   "seq": 97,
+   "first_t": 94.9,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    119
+   ],
+   "track_id": 97,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 122,
+   "kind": "unknown",
+   "tile": "南风",
+   "posterior": {
+    "南风": 1.0
+   },
+   "seq": 98,
+   "first_t": 94.9,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    120
+   ],
+   "track_id": 98,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 123,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 99,
+   "first_t": 94.9,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    121
+   ],
+   "track_id": 99,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 124,
+   "kind": "unknown",
+   "tile": "8万",
+   "posterior": {
+    "8万": 1.0
+   },
+   "seq": 100,
+   "first_t": 95.8,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    122
+   ],
+   "track_id": 100,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 125,
+   "kind": "unknown",
+   "tile": "7万",
+   "posterior": {
+    "7万": 1.0
+   },
+   "seq": 102,
+   "first_t": 95.8,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    124
+   ],
+   "track_id": 102,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 126,
+   "kind": "unknown",
+   "tile": "9万",
+   "posterior": {
+    "9万": 1.0
+   },
+   "seq": 103,
+   "first_t": 95.8,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    125
+   ],
+   "track_id": 103,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 127,
+   "kind": "unknown",
+   "tile": "3筒",
+   "posterior": {
+    "3筒": 1.0
+   },
+   "seq": 106,
+   "first_t": 96.7,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    126
+   ],
+   "track_id": 106,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 128,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 107,
+   "first_t": 96.7,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    127
+   ],
+   "track_id": 107,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 129,
+   "kind": "unknown",
+   "tile": "红中",
+   "posterior": {
+    "红中": 1.0
+   },
+   "seq": 108,
+   "first_t": 96.7,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    128
+   ],
+   "track_id": 108,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 130,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 114,
+   "first_t": 96.7,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    130
+   ],
+   "track_id": 114,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 131,
+   "kind": "unknown",
+   "tile": "8万",
+   "posterior": {
+    "8万": 1.0
+   },
+   "seq": 115,
+   "first_t": 97.6,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    131
+   ],
+   "track_id": 115,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 132,
+   "kind": "unknown",
+   "tile": "红中",
+   "posterior": {
+    "红中": 1.0
+   },
+   "seq": 118,
+   "first_t": 98.5,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    133
+   ],
+   "track_id": 118,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 133,
+   "kind": "unknown",
+   "tile": "发财",
+   "posterior": {
+    "发财": 1.0
+   },
+   "seq": 120,
+   "first_t": 98.5,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    135
+   ],
+   "track_id": 120,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 134,
+   "kind": "unknown",
+   "tile": "9万",
+   "posterior": {
+    "9万": 1.0
+   },
+   "seq": 121,
+   "first_t": 98.5,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    136
+   ],
+   "track_id": 121,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 135,
+   "kind": "unknown",
+   "tile": "2筒",
+   "posterior": {
+    "2筒": 1.0
+   },
+   "seq": 122,
+   "first_t": 98.5,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    137
+   ],
+   "track_id": 122,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 136,
+   "kind": "unknown",
+   "tile": "南风",
+   "posterior": {
+    "南风": 1.0
+   },
+   "seq": 123,
+   "first_t": 98.5,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    138
+   ],
+   "track_id": 123,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 137,
+   "kind": "unknown",
+   "tile": "5条",
+   "posterior": {
+    "5条": 1.0
+   },
+   "seq": null,
+   "first_t": 99.4,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "hand_inferred_no_track",
+   "evidence": [
+    139
+   ],
+   "track_id": null,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 138,
+   "kind": "unknown",
+   "tile": "2万",
+   "posterior": {
+    "2万": 1.0
+   },
+   "seq": 126,
+   "first_t": 99.4,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    140
+   ],
+   "track_id": 126,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  },
+  {
+   "lid": 139,
+   "kind": "unknown",
+   "tile": "白板",
+   "posterior": {
+    "白板": 1.0
+   },
+   "seq": 128,
+   "first_t": 99.4,
+   "t_settled": 99.4,
+   "owner": "",
+   "owner_source": "shadow_v1",
+   "reason_code": "expired_unsettled",
+   "evidence": [
+    141
+   ],
+   "track_id": 128,
+   "claimed_by": "",
+   "anchor_oid": null,
+   "anchor_tile": ""
+  }
+ ],
+ "track_links": [
+  {
+   "linkid": 1,
+   "t": 46.3,
+   "left": [
+    "candidate",
+    3
+   ],
+   "right": [
+    "candidate",
+    6
+   ],
+   "kind": "provenance",
+   "reason": "手牌差分先于桌面轨迹"
+  },
+  {
+   "linkid": 2,
+   "t": 55.3,
+   "left": [
+    "candidate",
+    23
+   ],
+   "right": [
+    "ledger",
+    18
+   ],
+   "kind": "supersedes",
+   "reason": "同键已有账本行（恰一行守卫）"
+  },
+  {
+   "linkid": 3,
+   "t": 56.2,
+   "left": [
+    "candidate",
+    28
+   ],
+   "right": [
+    "ledger",
+    20
+   ],
+   "kind": "supersedes",
+   "reason": "同键已有账本行（恰一行守卫）"
+  },
+  {
+   "linkid": 4,
+   "t": 57.1,
+   "left": [
+    "track",
+    22
+   ],
+   "right": [
+    "candidate",
+    38
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 5,
+   "t": 58.0,
+   "left": [
+    "candidate",
+    39
+   ],
+   "right": [
+    "candidate",
+    42
+   ],
+   "kind": "provenance",
+   "reason": "手牌差分先于桌面轨迹"
+  },
+  {
+   "linkid": 6,
+   "t": 60.7,
+   "left": [
+    "track",
+    25
+   ],
+   "right": [
+    "candidate",
+    44
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 7,
+   "t": 67.0,
+   "left": [
+    "candidate",
+    49
+   ],
+   "right": [
+    "candidate",
+    50
+   ],
+   "kind": "provenance",
+   "reason": "手牌差分先于桌面轨迹"
+  },
+  {
+   "linkid": 8,
+   "t": 75.1,
+   "left": [
+    "track",
+    46
+   ],
+   "right": [
+    "candidate",
+    66
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 9,
+   "t": 77.8,
+   "left": [
+    "hint",
+    1
+   ],
+   "right": [
+    "candidate",
+    73
+   ],
+   "kind": "consumes_hint",
+   "reason": ""
+  },
+  {
+   "linkid": 10,
+   "t": 82.3,
+   "left": [
+    "track",
+    62
+   ],
+   "right": [
+    "candidate",
+    81
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 11,
+   "t": 83.2,
+   "left": [
+    "ledger",
+    24
+   ],
+   "right": [
+    "track",
+    21
+   ],
+   "kind": "claim",
+   "reason": "打牌行被副露认领（原行保留，副露另有恰 1 行）"
+  },
+  {
+   "linkid": 12,
+   "t": 83.2,
+   "left": [
+    "track",
+    64
+   ],
+   "right": [
+    "candidate",
+    83
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 13,
+   "t": 84.1,
+   "left": [
+    "hint",
+    2
+   ],
+   "right": [
+    "candidate",
+    84
+   ],
+   "kind": "consumes_hint",
+   "reason": ""
+  },
+  {
+   "linkid": 14,
+   "t": 87.7,
+   "left": [
+    "track",
+    73
+   ],
+   "right": [
+    "candidate",
+    97
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 15,
+   "t": 88.6,
+   "left": [
+    "track",
+    76
+   ],
+   "right": [
+    "candidate",
+    98
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 16,
+   "t": 89.5,
+   "left": [
+    "track",
+    80
+   ],
+   "right": [
+    "candidate",
+    103
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 17,
+   "t": 92.2,
+   "left": [
+    "track",
+    84
+   ],
+   "right": [
+    "candidate",
+    107
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 18,
+   "t": 94.0,
+   "left": [
+    "track",
+    94
+   ],
+   "right": [
+    "candidate",
+    113
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 19,
+   "t": 95.8,
+   "left": [
+    "track",
+    104
+   ],
+   "right": [
+    "candidate",
+    118
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 20,
+   "t": 95.8,
+   "left": [
+    "track",
+    105
+   ],
+   "right": [
+    "candidate",
+    117
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 21,
+   "t": 96.7,
+   "left": [
+    "ledger",
+    99
+   ],
+   "right": [
+    "ledger",
+    101
+   ],
+   "kind": "claim",
+   "reason": "打牌行被副露认领（原行保留，副露另有恰 1 行）"
+  },
+  {
+   "linkid": 22,
+   "t": 97.6,
+   "left": [
+    "track",
+    117
+   ],
+   "right": [
+    "candidate",
+    130
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  },
+  {
+   "linkid": 23,
+   "t": 98.5,
+   "left": [
+    "track",
+    124
+   ],
+   "right": [
+    "candidate",
+    138
+   ],
+   "kind": "alias_of",
+   "reason": "同名同首刻轨碎片（感知重编号），恰一行"
+  }
+ ],
+ "hints": [
+  {
+   "oid": 1,
+   "t": 77.8,
+   "tile": "白板",
+   "consumed_by": 73,
+   "expired": false
+  },
+  {
+   "oid": 2,
+   "t": 84.1,
+   "tile": "5条",
+   "consumed_by": 84,
+   "expired": false
+  }
+ ]
+}
