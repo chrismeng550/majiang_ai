@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "table": {
+      "equal": true,
+      "head_sha256_prefix": "0135741bdfb383f0",
+      "cur_sha256_prefix": "0135741bdfb383f0",
+      "head_bytes": 4719,
+      "cur_bytes": 4719
+    },
+    "table_by_zone": {
+      "equal": true,
+      "head_sha256_prefix": "f4f079351d407919",
+      "cur_sha256_prefix": "f4f079351d407919",
+      "head_bytes": 74,
+      "cur_bytes": 74
+    },
+    "table_tracks": {
+      "equal": true,
+      "head_sha256_prefix": "0135741bdfb383f0",
+      "cur_sha256_prefix": "0135741bdfb383f0",
+      "head_bytes": 4719,
+      "cur_bytes": 4719
+    },
+    "table_history": {
+      "equal": true,
+      "head_sha256_prefix": "4eb4df06882b24d7",
+      "cur_sha256_prefix": "4eb4df06882b24d7",
+      "head_bytes": 3546,
+      "cur_bytes": 3546
+    },
+    "summary": {
+      "equal": true,
+      "head_sha256_prefix": "309c71ccba3686f2",
+      "cur_sha256_prefix": "309c71ccba3686f2",
+      "head_bytes": 682,
+      "cur_bytes": 682
+    },
+    "melds": {
+      "equal": true,
+      "head_sha256_prefix": "4f53cda18c2baa0c",
+      "cur_sha256_prefix": "4f53cda18c2baa0c",
+      "head_bytes": 2,
+      "cur_bytes": 2
+    },
+    "transfers": {
+      "equal": true,
+      "head_sha256_prefix": "4f53cda18c2baa0c",
+      "cur_sha256_prefix": "4f53cda18c2baa0c",
+      "head_bytes": 2,
+      "cur_bytes": 2
+    },
+    "fixes": {
+      "equal": true,
+      "head_sha256_prefix": "4f53cda18c2baa0c",
+      "cur_sha256_prefix": "4f53cda18c2baa0c",
+      "head_bytes": 2,
+      "cur_bytes": 2
+    }
+  },
+  "all_equal": true
+}
