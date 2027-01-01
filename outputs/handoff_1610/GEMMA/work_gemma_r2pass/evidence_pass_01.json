@@ -1,0 +1,1378 @@
+{
+ "slots": {
+  "2": {
+   "first_t": 61.27,
+   "tile": "西风",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 129,
+   "last_t": 161.34
+  },
+  "4": {
+   "first_t": 61.27,
+   "tile": "白板",
+   "settle": null,
+   "n_obs": 15,
+   "last_t": 71.06
+  },
+  "7": {
+   "first_t": 63.19,
+   "tile": "西风",
+   "settle": null,
+   "n_obs": 14,
+   "last_t": 71.06
+  },
+  "6": {
+   "first_t": 63.83,
+   "tile": "北风",
+   "settle": null,
+   "n_obs": 19,
+   "last_t": 74.53
+  },
+  "8": {
+   "first_t": 63.83,
+   "tile": "北风",
+   "settle": null,
+   "n_obs": 13,
+   "last_t": 71.06
+  },
+  "9": {
+   "first_t": 63.83,
+   "tile": "2条",
+   "settle": null,
+   "n_obs": 10,
+   "last_t": 69.47
+  },
+  "13": {
+   "first_t": 69.16,
+   "tile": "发财",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 86,
+   "last_t": 136.58
+  },
+  "14": {
+   "first_t": 70.42,
+   "tile": "白板",
+   "settle": null,
+   "n_obs": 116,
+   "last_t": 161.34
+  },
+  "16": {
+   "first_t": 71.69,
+   "tile": "8条",
+   "settle": {
+    "settle_t": 93.797,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 62,
+   "last_t": 161.34
+  },
+  "17": {
+   "first_t": 73.28,
+   "tile": "1条",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 69,
+   "last_t": 117.56
+  },
+  "18": {
+   "first_t": 73.28,
+   "tile": "西风",
+   "settle": {
+    "settle_t": 84.281,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 61,
+   "last_t": 142.92
+  },
+  "15": {
+   "first_t": 74.53,
+   "tile": "北风",
+   "settle": null,
+   "n_obs": 3,
+   "last_t": 75.47
+  },
+  "20": {
+   "first_t": 75.16,
+   "tile": "北风",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 50,
+   "last_t": 126.73
+  },
+  "23": {
+   "first_t": 75.16,
+   "tile": "9筒",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 60,
+   "last_t": 109.33
+  },
+  "24": {
+   "first_t": 75.16,
+   "tile": "9筒",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 58,
+   "last_t": 106.8
+  },
+  "21": {
+   "first_t": 76.11,
+   "tile": "6万",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 54,
+   "last_t": 113.42
+  },
+  "22": {
+   "first_t": 76.11,
+   "tile": "北风",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 1
+   },
+   "n_obs": 35,
+   "last_t": 93.8
+  },
+  "28": {
+   "first_t": 77.05,
+   "tile": "红中",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 1
+   },
+   "n_obs": 31,
+   "last_t": 92.83
+  },
+  "29": {
+   "first_t": 77.05,
+   "tile": "西风",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 52,
+   "last_t": 136.58
+  },
+  "31": {
+   "first_t": 78.61,
+   "tile": "8条",
+   "settle": {
+    "settle_t": 79.86,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 102,
+   "last_t": 161.34
+  },
+  "35": {
+   "first_t": 79.55,
+   "tile": "1筒",
+   "settle": null,
+   "n_obs": 99,
+   "last_t": 161.34
+  },
+  "41": {
+   "first_t": 83.66,
+   "tile": "发财",
+   "settle": {
+    "settle_t": 83.656,
+    "settled_owner": "我",
+    "settle_source": "hand",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 89,
+   "last_t": 161.34
+  },
+  "43": {
+   "first_t": 84.28,
+   "tile": "9筒",
+   "settle": {
+    "settle_t": 84.281,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 4,
+   "last_t": 87.11
+  },
+  "36": {
+   "first_t": 86.48,
+   "tile": "9筒",
+   "settle": null,
+   "n_obs": 8,
+   "last_t": 90.92
+  },
+  "57": {
+   "first_t": 89.0,
+   "tile": "3筒",
+   "settle": {
+    "settle_t": 89.0,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 5,
+   "last_t": 91.86
+  },
+  "58": {
+   "first_t": 90.92,
+   "tile": "发财",
+   "settle": {
+    "settle_t": 90.922,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 3,
+   "last_t": 92.83
+  },
+  "59": {
+   "first_t": 90.92,
+   "tile": "9万",
+   "settle": {
+    "settle_t": 90.922,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 79,
+   "last_t": 161.34
+  },
+  "61": {
+   "first_t": 91.23,
+   "tile": "南风",
+   "settle": {
+    "settle_t": 91.235,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 28,
+   "last_t": 108.05
+  },
+  "71": {
+   "first_t": 93.16,
+   "tile": "南风",
+   "settle": null,
+   "n_obs": 2,
+   "last_t": 93.8
+  },
+  "72": {
+   "first_t": 94.77,
+   "tile": "2条",
+   "settle": {
+    "settle_t": 94.766,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 7,
+   "last_t": 97.94
+  },
+  "60": {
+   "first_t": 95.39,
+   "tile": "3筒",
+   "settle": {
+    "settle_t": 95.391,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 12,
+   "last_t": 101.09
+  },
+  "74": {
+   "first_t": 95.39,
+   "tile": "北风",
+   "settle": {
+    "settle_t": 95.391,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 46,
+   "last_t": 138.81
+  },
+  "76": {
+   "first_t": 95.39,
+   "tile": "北风",
+   "settle": {
+    "settle_t": 95.391,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 36,
+   "last_t": 123.56
+  },
+  "82": {
+   "first_t": 96.67,
+   "tile": "1条",
+   "settle": {
+    "settle_t": 96.672,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 63,
+   "last_t": 161.34
+  },
+  "93": {
+   "first_t": 98.88,
+   "tile": "9筒",
+   "settle": null,
+   "n_obs": 7,
+   "last_t": 106.17
+  },
+  "95": {
+   "first_t": 99.83,
+   "tile": "3筒",
+   "settle": {
+    "settle_t": 106.172,
+    "settled_owner": "下家",
+    "settle_source": "turn_recovered",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 1
+   },
+   "n_obs": 63,
+   "last_t": 161.34
+  },
+  "103": {
+   "first_t": 101.73,
+   "tile": "9万",
+   "settle": {
+    "settle_t": 106.172,
+    "settled_owner": "对家",
+    "settle_source": "turn_recovered",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 38,
+   "last_t": 150.88
+  },
+  "91": {
+   "first_t": 104.23,
+   "tile": "2条",
+   "settle": {
+    "settle_t": 106.172,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 56,
+   "last_t": 161.34
+  },
+  "94": {
+   "first_t": 104.23,
+   "tile": "2万",
+   "settle": {
+    "settle_t": 109.328,
+    "settled_owner": "我",
+    "settle_source": "hand",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 31,
+   "last_t": 146.77
+  },
+  "106": {
+   "first_t": 104.23,
+   "tile": "3筒",
+   "settle": {
+    "settle_t": 106.172,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 56,
+   "last_t": 161.34
+  },
+  "125": {
+   "first_t": 109.33,
+   "tile": "4万",
+   "settle": {
+    "settle_t": 109.328,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 44,
+   "last_t": 161.34
+  },
+  "129": {
+   "first_t": 109.33,
+   "tile": "9万",
+   "settle": {
+    "settle_t": 118.188,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 33,
+   "last_t": 161.34
+  },
+  "130": {
+   "first_t": 109.33,
+   "tile": "9万",
+   "settle": {
+    "settle_t": 109.328,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 42,
+   "last_t": 158.16
+  },
+  "132": {
+   "first_t": 109.33,
+   "tile": "9万",
+   "settle": {
+    "settle_t": 110.281,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 20,
+   "last_t": 154.06
+  },
+  "110": {
+   "first_t": 110.28,
+   "tile": "2万",
+   "settle": {
+    "settle_t": 110.281,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 28,
+   "last_t": 144.81
+  },
+  "117": {
+   "first_t": 110.28,
+   "tile": "南风",
+   "settle": null,
+   "n_obs": 3,
+   "last_t": 113.42
+  },
+  "118": {
+   "first_t": 110.28,
+   "tile": "3万",
+   "settle": {
+    "settle_t": 113.422,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 3,
+   "last_t": 113.42
+  },
+  "131": {
+   "first_t": 110.28,
+   "tile": "红中",
+   "settle": {
+    "settle_t": 110.281,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 39,
+   "last_t": 158.16
+  },
+  "139": {
+   "first_t": 110.28,
+   "tile": "东风",
+   "settle": {
+    "settle_t": 114.063,
+    "settled_owner": "我",
+    "settle_source": "hand",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 49,
+   "last_t": 161.34
+  },
+  "115": {
+   "first_t": 114.06,
+   "tile": "南风",
+   "settle": {
+    "settle_t": 114.063,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 4,
+   "last_t": 118.19
+  },
+  "127": {
+   "first_t": 114.06,
+   "tile": "北风",
+   "settle": {
+    "settle_t": 114.063,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 38,
+   "last_t": 161.34
+  },
+  "134": {
+   "first_t": 114.06,
+   "tile": "?",
+   "settle": {
+    "settle_t": 114.063,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 46,
+   "last_t": 161.34
+  },
+  "141": {
+   "first_t": 114.06,
+   "tile": "7条",
+   "settle": {
+    "settle_t": 114.063,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 46,
+   "last_t": 161.34
+  },
+  "143": {
+   "first_t": 114.06,
+   "tile": "9条",
+   "settle": {
+    "settle_t": 114.063,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 46,
+   "last_t": 161.34
+  },
+  "146": {
+   "first_t": 117.56,
+   "tile": "9万",
+   "settle": null,
+   "n_obs": 40,
+   "last_t": 158.16
+  },
+  "148": {
+   "first_t": 117.56,
+   "tile": "东风",
+   "settle": null,
+   "n_obs": 44,
+   "last_t": 161.34
+  },
+  "152": {
+   "first_t": 118.19,
+   "tile": "3条",
+   "settle": {
+    "settle_t": 120.719,
+    "settled_owner": "上家",
+    "settle_source": "turn_recovered",
+    "n_rewrite": 2,
+    "rewrites": [
+     {
+      "t": 126.735,
+      "to": "我",
+      "source": "turn_recovered"
+     },
+     {
+      "t": 127.688,
+      "to": "我",
+      "source": "turn_recovered"
+     }
+    ],
+    "unsettled_after": 0
+   },
+   "n_obs": 11,
+   "last_t": 127.69
+  },
+  "153": {
+   "first_t": 120.72,
+   "tile": "东风",
+   "settle": {
+    "settle_t": 120.719,
+    "settled_owner": "我",
+    "settle_source": "turn_recovered",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 20,
+   "last_t": 161.34
+  },
+  "155": {
+   "first_t": 120.72,
+   "tile": "2条",
+   "settle": {
+    "settle_t": 128.641,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 21,
+   "last_t": 142.92
+  },
+  "151": {
+   "first_t": 124.5,
+   "tile": "西风",
+   "settle": {
+    "settle_t": 126.735,
+    "settled_owner": "上家",
+    "settle_source": "turn_recovered",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 27
+   },
+   "n_obs": 30,
+   "last_t": 156.56
+  },
+  "173": {
+   "first_t": 126.73,
+   "tile": "1万",
+   "settle": {
+    "settle_t": 126.735,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 34,
+   "last_t": 161.34
+  },
+  "177": {
+   "first_t": 127.69,
+   "tile": "2万",
+   "settle": {
+    "settle_t": 127.688,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 5,
+   "last_t": 133.74
+  },
+  "183": {
+   "first_t": 127.69,
+   "tile": "1万",
+   "settle": {
+    "settle_t": 127.688,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 12,
+   "last_t": 141.97
+  },
+  "186": {
+   "first_t": 127.69,
+   "tile": "1万",
+   "settle": {
+    "settle_t": 127.688,
+    "settled_owner": "我",
+    "settle_source": "hand",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 33,
+   "last_t": 161.34
+  },
+  "192": {
+   "first_t": 128.64,
+   "tile": "9筒",
+   "settle": {
+    "settle_t": 139.766,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 31,
+   "last_t": 160.39
+  },
+  "201": {
+   "first_t": 135.95,
+   "tile": "2条",
+   "settle": {
+    "settle_t": 135.953,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 2,
+   "last_t": 144.81
+  },
+  "202": {
+   "first_t": 136.58,
+   "tile": "东风",
+   "settle": {
+    "settle_t": 136.578,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 2,
+   "last_t": 137.52
+  },
+  "197": {
+   "first_t": 137.52,
+   "tile": "4万",
+   "settle": {
+    "settle_t": 137.516,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 18,
+   "last_t": 156.56
+  },
+  "204": {
+   "first_t": 137.52,
+   "tile": "1条",
+   "settle": {
+    "settle_t": 137.516,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 6,
+   "last_t": 141.97
+  },
+  "206": {
+   "first_t": 137.52,
+   "tile": "发财",
+   "settle": {
+    "settle_t": 137.516,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 26,
+   "last_t": 161.34
+  },
+  "207": {
+   "first_t": 137.52,
+   "tile": "1万",
+   "settle": {
+    "settle_t": 137.516,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 25,
+   "last_t": 160.39
+  },
+  "213": {
+   "first_t": 139.77,
+   "tile": "2万",
+   "settle": {
+    "settle_t": 139.766,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 24,
+   "last_t": 161.34
+  },
+  "217": {
+   "first_t": 139.77,
+   "tile": "7筒",
+   "settle": {
+    "settle_t": 139.766,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 24,
+   "last_t": 161.34
+  },
+  "222": {
+   "first_t": 141.34,
+   "tile": "9万",
+   "settle": {
+    "settle_t": 141.344,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 3,
+   "last_t": 142.92
+  },
+  "210": {
+   "first_t": 141.97,
+   "tile": "发财",
+   "settle": {
+    "settle_t": 141.969,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 21,
+   "last_t": 161.34
+  },
+  "208": {
+   "first_t": 142.92,
+   "tile": "2条",
+   "settle": null,
+   "n_obs": 2,
+   "last_t": 144.19
+  },
+  "199": {
+   "first_t": 144.81,
+   "tile": "2万",
+   "settle": {
+    "settle_t": 144.813,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 16,
+   "last_t": 160.39
+  },
+  "227": {
+   "first_t": 144.81,
+   "tile": "西风",
+   "settle": {
+    "settle_t": 144.813,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 18,
+   "last_t": 161.34
+  },
+  "218": {
+   "first_t": 145.78,
+   "tile": "北风",
+   "settle": {
+    "settle_t": 145.781,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 17,
+   "last_t": 161.34
+  },
+  "237": {
+   "first_t": 145.78,
+   "tile": "2条",
+   "settle": {
+    "settle_t": 145.781,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 17,
+   "last_t": 161.34
+  },
+  "238": {
+   "first_t": 145.78,
+   "tile": "7筒",
+   "settle": {
+    "settle_t": 145.781,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 17,
+   "last_t": 161.34
+  },
+  "243": {
+   "first_t": 146.77,
+   "tile": "西风",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 16,
+   "last_t": 161.34
+  },
+  "249": {
+   "first_t": 147.41,
+   "tile": "2条",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 15,
+   "last_t": 161.34
+  },
+  "225": {
+   "first_t": 148.34,
+   "tile": "红中",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 14,
+   "last_t": 161.34
+  },
+  "260": {
+   "first_t": 148.97,
+   "tile": "2筒",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 6,
+   "last_t": 159.44
+  },
+  "261": {
+   "first_t": 148.97,
+   "tile": "3筒",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 6,
+   "last_t": 159.44
+  },
+  "263": {
+   "first_t": 150.25,
+   "tile": "7条",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 11,
+   "last_t": 161.34
+  },
+  "266": {
+   "first_t": 150.25,
+   "tile": "8条",
+   "settle": null,
+   "n_obs": 2,
+   "last_t": 150.88
+  },
+  "269": {
+   "first_t": 150.25,
+   "tile": "1万",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 11,
+   "last_t": 161.34
+  },
+  "268": {
+   "first_t": 155.62,
+   "tile": "2万",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 2,
+   "last_t": 156.56
+  },
+  "270": {
+   "first_t": 155.62,
+   "tile": "8条",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 7,
+   "last_t": 161.34
+  },
+  "275": {
+   "first_t": 155.62,
+   "tile": "白板",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 5,
+   "last_t": 159.44
+  },
+  "279": {
+   "first_t": 155.62,
+   "tile": "7筒",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 7,
+   "last_t": 161.34
+  },
+  "280": {
+   "first_t": 155.62,
+   "tile": "1万",
+   "settle": {
+    "settle_t": 155.625,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 7,
+   "last_t": 161.34
+  },
+  "271": {
+   "first_t": 158.16,
+   "tile": "西风",
+   "settle": {
+    "settle_t": 158.156,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 1,
+   "last_t": 158.16
+  },
+  "287": {
+   "first_t": 160.39,
+   "tile": "发财",
+   "settle": {
+    "settle_t": 160.391,
+    "settled_owner": "下家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 1,
+   "last_t": 160.39
+  },
+  "298": {
+   "first_t": 160.39,
+   "tile": "2条",
+   "settle": {
+    "settle_t": 160.391,
+    "settled_owner": "对家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 2,
+   "last_t": 161.34
+  },
+  "296": {
+   "first_t": 161.34,
+   "tile": "9筒",
+   "settle": {
+    "settle_t": 161.344,
+    "settled_owner": "上家",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 1,
+   "last_t": 161.34
+  },
+  "297": {
+   "first_t": 161.34,
+   "tile": "1万",
+   "settle": {
+    "settle_t": 161.344,
+    "settled_owner": "我",
+    "settle_source": "turn",
+    "n_rewrite": 0,
+    "rewrites": [],
+    "unsettled_after": 0
+   },
+   "n_obs": 1,
+   "last_t": 161.34
+  },
+  "300": {
+   "first_t": 161.34,
+   "tile": "北风",
+   "settle": null,
+   "n_obs": 1,
+   "last_t": 161.34
+  }
+ },
+ "melds": [
+  [
+   78.875,
+   "上家",
+   "白板",
+   "ming_gang"
+  ],
+  [
+   78.875,
+   "上家",
+   "白板",
+   "peng"
+  ],
+  [
+   79.265,
+   "我",
+   "9筒",
+   "peng"
+  ],
+  [
+   95.812,
+   "下家",
+   "南风",
+   "peng"
+  ],
+  [
+   103.0,
+   "我",
+   "2万",
+   "peng"
+  ],
+  [
+   108.515,
+   "我",
+   "北风",
+   "peng"
+  ],
+  [
+   121.14,
+   "下家",
+   "2万",
+   "chi"
+  ],
+  [
+   145.203,
+   "下家",
+   "2万",
+   "peng"
+  ],
+  [
+   153.078,
+   "我",
+   "3条",
+   "chi"
+  ]
+ ],
+ "claimed": [
+  [
+   90.672,
+   "南风",
+   "下家",
+   "上家"
+  ],
+  [
+   94.64,
+   "北风",
+   "我",
+   "对家"
+  ],
+  [
+   104.984,
+   "4万",
+   "下家",
+   "上家"
+  ],
+  [
+   131.812,
+   "2万",
+   "下家",
+   "对家"
+  ]
+ ]
+}

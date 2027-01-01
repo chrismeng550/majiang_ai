@@ -1,0 +1,848 @@
+[
+ {
+  "pass_id": "pass_00",
+  "src_index": 0,
+  "t_s": 60.0,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 1,
+  "t_s": 60.0,
+  "tile": "西风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 2,
+  "t_s": 63.55,
+  "tile": "北风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 3,
+  "t_s": 63.55,
+  "tile": "8条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 4,
+  "t_s": 63.55,
+  "tile": "红中",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 5,
+  "t_s": 69.89,
+  "tile": "发财",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 6,
+  "t_s": 73.89,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 7,
+  "t_s": 76.41,
+  "tile": "北风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 8,
+  "t_s": 76.41,
+  "tile": "西风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 9,
+  "t_s": 76.41,
+  "tile": "2条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 10,
+  "t_s": 76.41,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 11,
+  "t_s": 76.41,
+  "tile": "北风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 12,
+  "t_s": 79.61,
+  "tile": "9条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 13,
+  "t_s": 79.61,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 14,
+  "t_s": 87.58,
+  "tile": "2万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 15,
+  "t_s": 87.58,
+  "tile": "3条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 16,
+  "t_s": 89.94,
+  "tile": "发财",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 17,
+  "t_s": 89.94,
+  "tile": "4条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 18,
+  "t_s": 91.55,
+  "tile": "西风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 19,
+  "t_s": 98.77,
+  "tile": "3筒",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 20,
+  "t_s": 98.77,
+  "tile": "北风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 21,
+  "t_s": 98.77,
+  "tile": "北风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 22,
+  "t_s": 105.55,
+  "tile": "4万",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 23,
+  "t_s": 105.94,
+  "tile": "红中",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 24,
+  "t_s": 105.94,
+  "tile": "9条",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 25,
+  "t_s": 107.12,
+  "tile": "9条",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 26,
+  "t_s": 108.69,
+  "tile": "东风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 27,
+  "t_s": 108.69,
+  "tile": "9万",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 28,
+  "t_s": 108.69,
+  "tile": "9万",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 29,
+  "t_s": 109.08,
+  "tile": "9万",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 30,
+  "t_s": 109.08,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 31,
+  "t_s": 112.62,
+  "tile": "9条",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 32,
+  "t_s": 115.03,
+  "tile": "东风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 33,
+  "t_s": 122.97,
+  "tile": "东风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 34,
+  "t_s": 124.14,
+  "tile": "2条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 35,
+  "t_s": 125.34,
+  "tile": "西风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 36,
+  "t_s": 128.11,
+  "tile": "2万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 37,
+  "t_s": 132.09,
+  "tile": "2条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 38,
+  "t_s": 132.5,
+  "tile": "红中",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 39,
+  "t_s": 132.5,
+  "tile": "西风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 40,
+  "t_s": 132.5,
+  "tile": "1条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 41,
+  "t_s": 132.5,
+  "tile": "8筒",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 42,
+  "t_s": 133.28,
+  "tile": "西风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 43,
+  "t_s": 134.47,
+  "tile": "北风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 44,
+  "t_s": 135.67,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 45,
+  "t_s": 139.22,
+  "tile": "1万",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 46,
+  "t_s": 140.42,
+  "tile": "西风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 47,
+  "t_s": 141.59,
+  "tile": "西风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 48,
+  "t_s": 144.34,
+  "tile": "西风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 49,
+  "t_s": 145.52,
+  "tile": "1筒",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 50,
+  "t_s": 145.91,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 51,
+  "t_s": 150.08,
+  "tile": "9万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 52,
+  "t_s": 150.88,
+  "tile": "7筒",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 53,
+  "t_s": 152.06,
+  "tile": "白板",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 54,
+  "t_s": 152.06,
+  "tile": "西风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 55,
+  "t_s": 154.83,
+  "tile": "4条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_00",
+  "src_index": 56,
+  "t_s": 154.83,
+  "tile": "1万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 57,
+  "t_s": 63.14,
+  "tile": "北风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 58,
+  "t_s": 63.55,
+  "tile": "白板",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 59,
+  "t_s": 67.86,
+  "tile": "发财",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 60,
+  "t_s": 70.2,
+  "tile": "1条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 61,
+  "t_s": 77.28,
+  "tile": "红中",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 62,
+  "t_s": 78.47,
+  "tile": "西风",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 63,
+  "t_s": 79.27,
+  "tile": "2条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 64,
+  "t_s": 87.14,
+  "tile": "北风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 65,
+  "t_s": 87.53,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 66,
+  "t_s": 89.89,
+  "tile": "北风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 67,
+  "t_s": 90.67,
+  "tile": "南风",
+  "verdict": "edit",
+  "edited": {
+   "owner": "上家"
+  }
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 68,
+  "t_s": 91.08,
+  "tile": "西风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 69,
+  "t_s": 94.64,
+  "tile": "北风",
+  "verdict": "edit",
+  "edited": {
+   "owner": "对家"
+  }
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 70,
+  "t_s": 94.64,
+  "tile": "1条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 71,
+  "t_s": 94.64,
+  "tile": "2条",
+  "verdict": "edit",
+  "edited": {
+   "owner": "对家"
+  }
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 72,
+  "t_s": 97.81,
+  "tile": "3筒",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 73,
+  "t_s": 101.83,
+  "tile": "2条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 74,
+  "t_s": 104.98,
+  "tile": "4万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 75,
+  "t_s": 104.98,
+  "tile": "西风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 76,
+  "t_s": 105.77,
+  "tile": "白板",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 77,
+  "t_s": 108.52,
+  "tile": "9万",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 78,
+  "t_s": 108.52,
+  "tile": "9万",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 79,
+  "t_s": 108.52,
+  "tile": "9条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 80,
+  "t_s": 112.06,
+  "tile": "9条",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 81,
+  "t_s": 114.44,
+  "tile": "9万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 82,
+  "t_s": 115.22,
+  "tile": "东风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 83,
+  "t_s": 119.95,
+  "tile": "2条",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 84,
+  "t_s": 121.92,
+  "tile": "7条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 85,
+  "t_s": 125.84,
+  "tile": "1万",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 86,
+  "t_s": 128.23,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 87,
+  "t_s": 129.83,
+  "tile": "2条",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 88,
+  "t_s": 131.81,
+  "tile": "西风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 89,
+  "t_s": 131.81,
+  "tile": "东风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 90,
+  "t_s": 131.81,
+  "tile": "2万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 91,
+  "t_s": 134.58,
+  "tile": "1万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 92,
+  "t_s": 137.34,
+  "tile": "红中",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 93,
+  "t_s": 138.14,
+  "tile": "7筒",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 94,
+  "t_s": 139.31,
+  "tile": "1筒",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 95,
+  "t_s": 140.51,
+  "tile": "发财",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 96,
+  "t_s": 147.17,
+  "tile": "2万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 97,
+  "t_s": 147.17,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 98,
+  "t_s": 149.55,
+  "tile": "8条",
+  "verdict": "keep",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 99,
+  "t_s": 151.51,
+  "tile": "2筒",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 100,
+  "t_s": 153.08,
+  "tile": "1万",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 101,
+  "t_s": 153.86,
+  "tile": "西风",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 102,
+  "t_s": 155.03,
+  "tile": "发财",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 103,
+  "t_s": 155.81,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ },
+ {
+  "pass_id": "pass_01",
+  "src_index": 104,
+  "t_s": 157.38,
+  "tile": "?",
+  "verdict": "delete",
+  "edited": {}
+ }
+]
