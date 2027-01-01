@@ -1,0 +1,40 @@
+            ["search", "宝牌", "--rule-set", "qiqihar_mahjong"],
+            ["select", "qiqihar_mahjong"],
+            ["active"],
+            ["export-config", "--rule-set", "qiqihar_mahjong", "--set", "chi=chi_from_previous_only"],
+            ["context", "--rule-set", "hainan_mahjong"],
+            ["quiz", "--n", "3", "--show-answers", "--seed", "1"],
+            ["stats"],
+        ]
+        def _norm(text: str) -> str:
+            # build 输出的 db_path 为 JSON 转义字符串，两个临时 db 路径统一置为占位符
+            for path in (bak_db, new_db):
+                for form in (str(path), str(Path(str(path))), json.dumps(str(path))[1:-1]):
+                    text = text.replace(form, "<DB>")
+            return text
+    
+        for argv in cases:
+            capsys.readouterr()
+            rc_old = bak_module.main(["--db", str(bak_db)] + argv)
+            out_old = _norm(capsys.readouterr().out)
+            capsys.readouterr()
+            rc_new = rule_db.main(["--db", str(new_db)] + argv)
+            out_new = _norm(capsys.readouterr().out)
+            assert rc_old == rc_new, argv
+>           assert out_old == out_new, argv
+E           AssertionError: ['build']
+E           assert '规则数据库已生成：\n{...ng"\n  ]\n}\n' == '规则数据库已生成：\n{...ng"\n  ]\n}\n'
+E             
+E               规则数据库已生成：
+E               {
+E                 "rule_sets": 2,
+E                 "sources": 28,
+E                 "rule_items": 89,
+E                 "rule_items_by_category": {...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests\test_rule_arch_guards.py:255: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_rule_arch_guards.py::test_cli_outputs_match_pre_split - Ass...
+================ 1 failed, 2 passed, 1780 deselected in 12.71s ================

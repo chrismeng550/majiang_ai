@@ -1,0 +1,175 @@
+════════ cad1073 ════════
+commit cad10734d44132e5baf509c9cb0dbd2d31a99702
+Author: chrismeng550 <258188022+chrismeng550@users.noreply.github.com>
+Date:   Fri Jan 1 17:18:51 2027 +0800
+
+    DD 1740轮: 账本增强入库(在途态tests同步全绿1783)——claimed_tiles=claimed=True轨迹牌名表作gang_source_of第二证据(杠第四张在被拿走弃牌中→真明杠记1笔)+action=gang原生4张组纳入claim_actions+1s窗口收紧+meld_ledger_rows_observational()观测口径只读视图(对账专用,默认关调用即RuntimeError防误用,生产零调用点)+守卫适配(新方法白名单+2)+新开关MAHJONG_MELD_LEDGER_OBS登记(flags.py:193,默认0,存证随本轮flags汇总diff)
+
+ .../\346\226\2603_20270101_1635.md"                |  132 +
+ .../\346\226\2603_20270101_1700.md"                |  128 +
+ mahjong/tm_melds.py                                |   92 +-
+ outputs/handoff_1610/DD/reconcile_1720.json        |   41 +-
+ .../ds_consumer_real_first_run_report.json         |   57 +
+ .../X3/user_first_run/gt_checked_export.json       | 2670 ++++++++++++++++++++
+ .../gt_checked_export_gt_checked_60-160_gt_v1.json | 2237 ++++++++++++++++
+ ...xport_\346\240\241\345\257\271\345\220\216.csv" |  106 +
+ ...231\252\350\267\221\350\256\260\345\275\225.md" |   39 +
+ tests/test_meld_ledger_1610.py                     |    5 +-
+ tests/test_meld_ledger_gate_1700.py                |  124 +
+ tools/gt_review/ds_consumer_smoke.py               |   14 +-
+ tools/gt_review/selfcheck.py                       |   38 +-
+ tools/gt_review/user_first_run_work/gt_items.json  | 1600 ++++++++++++
+ tools/gt_review/user_first_run_work/progress.json  |    6 +
+ 15 files changed, 7241 insertions(+), 48 deletions(-)
+
+════════ a8df729 ════════
+commit a8df7295f912566c30c7ec5de9b17583a350f76f
+Author: chrismeng550 <258188022+chrismeng550@users.noreply.github.com>
+Date:   Fri Jan 1 17:19:33 2027 +0800
+
+    DS R3轮收尾: hint牌名校验生产接线入库(在途态全绿)——live_server._hint_feed暂存+假hint置None+MAHJONG_HAND_HINT_TILE_CHECK消费(1换1形态判假+产出前2s手牌观测出现率<0.5判假,_hand_obs_hist维护块)+server守卫白名单3条登记(钩子If/With观测块/_hint_feed赋值,剥后逐字一致)+strict_causal_river喂锚断言等强重钉(1→2匹配点,FLAG默认0断言保留)+A/B五flags脚本与runbook更新; 5用例守卫tests/test_ds_r3_hint_check.py已随 earlier 入库全绿
+
+ mahjong/live_server.py                       | 48 +++++++++++++++++++++++++-
+ outputs/handoff_1400/DS/r2_realab_5flags.py  | 13 +++++--
+ outputs/handoff_1400/DS/r3_realab_runbook.md | 51 +++++++++++++++-------------
+ tests/test_server_arch_guards.py             |  8 +++++
+ tests/test_strict_causal_river.py            |  5 ++-
+ 5 files changed, 98 insertions(+), 27 deletions(-)
+
+════════ 61aea27 ════════
+commit 61aea2740ed5c3575574e95c49c9043873a55eaf
+Author: chrismeng550 <258188022+chrismeng550@users.noreply.github.com>
+Date:   Fri Jan 1 17:19:44 2027 +0800
+
+    Qwen 1810 v2轮: 影子v2入库(28用例全绿,快照移交清单HANDOVER_TO_DS已备)——event_shadow v2(reason codes v2八码对齐DD枚举表:meld_no_prev_track/meld_prev_owner_unknown落地+hint_expired_f8对齐新2 F8方案+锚硬约束owners轮转)+hook v2+测试15→28用例(净增13); 默认关字节等价BYTE_IDENTICAL_FLAG_OFF_EQUIVALENT(新1复跑16:21)+smoke V2 OK; 无交付报告由大脑裁决交接(DS按快照接手或补报告)
+
+ mahjong/event_shadow.py      | 723 ++++++++++++++++++++++++++++++++-----------
+ mahjong/event_shadow_hook.py |  33 +-
+ tests/test_event_shadow.py   | 305 ++++++++++++++++--
+ 3 files changed, 841 insertions(+), 220 deletions(-)
+
+════════ 3602829 ════════
+commit 360282917cc6c2998c41f45539d70a3f68b99c71
+Author: chrismeng550 <258188022+chrismeng550@users.noreply.github.com>
+Date:   Fri Jan 1 17:19:45 2027 +0800
+
+    新2 R3轮: F8捕获与gang_source集成样例入库(在途态全绿)——gang_candidate.py更新+F8 hints捕获计划/脚本+gang_source_dd_interface(DD 1730/1740采纳落地)+生成器触发统计+字节等价复跑+flags_diff_evidence存证更新; A级候选生成器接线仍待派工(开关预留)
+
+ mahjong/gang_candidate.py                          |  8 +++-
+ "outputs/\346\226\2602/_smoke/f8_smoke.json"       |  6 +--
+ "outputs/\346\226\2602/byte_equiv_evidence.json"   | 17 +++++++
+ "outputs/\346\226\2602/byte_equiv_evidence.py"     | 52 +++++++++++++++++-----
+ "outputs/\346\226\2602/evidence_summary.txt"       | 28 ++++++++++++
+ "outputs/\346\226\2602/f8_capture_plan.md"         |  4 +-
+ "outputs/\346\226\2602/f8_hints_capture.py"        |  5 ++-
+ "outputs/\346\226\2602/flags_diff_evidence.txt"    | 39 +++++++++++-----
+ .../gang_candidate_grading_and_plan.md"            | 26 +++++++++++
+ .../gang_generator_trigger_stats.json"             | 20 ++++-----
+ "outputs/\346\226\2602/selftest_gang_candidate.py" |  8 +++-
+ 11 files changed, 172 insertions(+), 41 deletions(-)
+
+════════ 67e7c07 ════════
+commit 67e7c07c436a7efbf0777e1ab819677b302b1d3a
+Author: chrismeng550 <258188022+chrismeng550@users.noreply.github.com>
+Date:   Fri Jan 1 17:19:55 2027 +0800
+
+    RT 1539轮数据更新+大脑交接文档: beat_rows/summary复测数据刷新+probe脚本微调(60-160s判据段)+主线交接_大脑角色文档入库; 全量1764口径已由RT 1539报告自证
+
+ ...50\204\221\350\247\222\350\211\262_20261231.md" |   1 +
+ outputs/handoff_1710/RT/beat_rows.jsonl            | 135 +++------------------
+ outputs/handoff_1710/RT/beat_summary.json          |  96 +++++++--------
+ outputs/handoff_1710/RT/probe_e2e_beat_1x.py       |  18 ++-
+ 4 files changed, 82 insertions(+), 168 deletions(-)
+
+════════ e943e2f ════════
+commit e943e2f31a31a0bee337db61c4b8c551a3c121de
+Author: chrismeng550 <258188022+chrismeng550@users.noreply.github.com>
+Date:   Fri Jan 1 17:19:55 2027 +0800
+
+    flags.py两行汇总入库(新1第三基线合并监督): MAHJONG_HAND_HINT_TILE_CHECK=0(DS R3,消费live_server._hint_feed,存证tests/test_ds_r3_hint_check.py 5用例+DS r3_flags_diff_tilecheck.txt)+MAHJONG_MELD_LEDGER_OBS=0(DD 1740观测口径视图,生产零调用点,默认关调用即RuntimeError); 新1 diff存证: flags两行均系各线自主登记,本轮逐行核对无丢行(grep 13+2=15键全在位); 全部默认0
+
+ mahjong/flags.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+════════ 2059e16 ════════
+commit 2059e16143307fbfe4e5b93d3c39f04b34a0075f
+Author: chrismeng550 <258188022+chrismeng550@users.noreply.github.com>
+Date:   Fri Jan 1 17:21:08 2027 +0800
+
+    第三基线收尾(新1合并监督,精确清单63文件): 新3 1635/1700两轮报告+用户首跑记录(gt_checked_60-160_gt_v1命名合规)+DS r3 undo测试(test_ds_r3_undo_sync)+DD 1740产物(byte_equiv_obs/reconcile_1740/flags_diff_1740.patch/zero_check_1730/compat_gang_frozen)+GEMMA用户校对支持包与360-460补段采集准备(时钟坑文档)+RT dense触发探针+新2_1555等各线报告+新1 flaky诊断三件套; basetemp等临时目录不入库(上一次add -A误收1577文件已回退重做,教训:commit前staged复核)
+
+ .../DD_20270101_1532.md"                           | 104 +++++++++
+ .../DD_20270101_1652.md"                           | 108 ++++++++++
+ .../DD_20270101_1712.md"                           | 109 ++++++++++
+ .../DS_20270101_1545.md"                           | 122 +++++++++++
+ .../DS_20270101_1640.md"                           | 110 ++++++++++
+ .../GEMMA_20270101_1535.md"                        | 125 +++++++++++
+ .../GEMMA_20270101_1625.md"                        | 107 ++++++++++
+ .../GEMMA_20270101_1715.md"                        | 107 ++++++++++
+ .../RT_20270101_1500.md"                           | 127 +++++++++++
+ .../RT_20270101_1539.md"                           | 205 ++++++++++++++++++
+ .../RT_20270101_1642.md"                           | 190 +++++++++++++++++
+ .../RT_20270101_1711.md"                           | 163 ++++++++++++++
+ .../\346\226\2601_20270101_1431.md"                | 217 +++++++++++++++++++
+ .../\346\226\2602_20270101_1555.md"                | 200 +++++++++++++++++
+ outputs/handoff_1610/DD/byte_equiv_obs_1740.py     |  98 +++++++++
+ outputs/handoff_1610/DD/compat_gang_frozen_1740.py | 141 ++++++++++++
+ outputs/handoff_1610/DD/flags_diff_1740.patch      |  20 ++
+ outputs/handoff_1610/DD/reconcile_1740.py          | 236 +++++++++++++++++++++
+ outputs/handoff_1610/DD/zero_check_1730.py         |  69 ++++++
+ outputs/handoff_1610/GEMMA/ext_collect_360_460.py  |  55 +++++
+ ...207\207\351\233\206\345\207\206\345\244\207.md" |  67 ++++++
+ ...14\201\345\214\205_\351\246\226\346\256\265.md" |  57 +++++
+ outputs/handoff_1710/RT/probe_dense_trigger_1x.py  | 233 ++++++++++++++++++++
+ .../handoff_1720/X3/byte_equiv_check_stdout.txt    |   4 +-
+ .../handoff_1720/X3/byte_equiv_check_stdout_r5.txt |   9 +
+ .../handoff_1720/X3/byte_equiv_evidence_1720.json  |   4 +-
+ .../diag_flaky_pytest_repro.py"                    |  89 ++++++++
+ .../diag_flaky_rule_cli.py"                        |  86 ++++++++
+ .../new1_faildump_plugin.py"                       |  31 +++
+ .../\351\252\214\346\224\266/re_flaky_locals.json" |  11 +
+ tests/test_ds_r3_undo_sync.py                      | 154 ++++++++++++++
+ .../arbitration_a/_arb_work/gt_items.json          |   4 +-
+ .../selfcheck_out/arbitration_a/arbitrated.json    |  28 +--
+ .../arbitrated_gt_checked_60-160_gt_v1.json        |  24 +--
+ .../arbitration_a/arbitration_decision.json        |  10 +-
+ .../arbitration_cli/_arb_work/gt_items.json        |   4 +-
+ .../selfcheck_out/arbitration_cli/arbitrated.json  |  30 +--
+ .../arbitrated_gt_checked_60-160_gt_v1.json        |  26 +--
+ .../arbitration_cli/arbitration_decision.json      |  12 +-
+ .../arbitration_cli_custom/_arb_work/gt_items.json |   4 +-
+ .../arbitration_cli_custom/arbitrated.json         |  30 +--
+ .../arbitrated_gt_checked_60-160_gt_v1.json        |  26 +--
+ .../arbitration_decision.json                      |  12 +-
+ .../arbitration_default/_arb_work/gt_items.json    |   4 +-
+ .../arbitration_default/arbitrated.json            |  30 +--
+ .../arbitrated_gt_checked_60-160_gt_v1.json        |  26 +--
+ .../arbitration_default/arbitration_decision.json  |  12 +-
+ .../arbitration_inject/_arb_work/gt_items.json     |   4 +-
+ .../arbitration_inject/arbitrated.json             |  30 +--
+ .../arbitrated_gt_checked_60-160_gt_v1.json        |  26 +--
+ .../arbitration_inject/arbitration_decision.json   |  12 +-
+ tools/gt_review/selfcheck_out/cli_export.json      |  26 +--
+ .../cli_export_gt_checked_60-160_gt_v1.json        |  22 +-
+ .../selfcheck_out/cli_smoke_work/gt_items.json     |   4 +-
+ .../selfcheck_out/cli_smoke_work/progress.json     |   2 +-
+ .../selfcheck_out/count_events_real_prelabel.json  |   2 +-
+ .../selfcheck_out/ds_consumer_sample_report.json   |  11 +-
+ tools/gt_review/selfcheck_out/export_A.json        |  28 +--
+ .../export_A_gt_checked_60-160_gt_v1.json          |  24 +--
+ tools/gt_review/selfcheck_out/export_B.json        |  28 +--
+ .../selfcheck_out/sample_work/gt_items.json        |   4 +-
+ .../selfcheck_out/sample_work/progress.json        |   2 +-
+ tools/gt_review/selfcheck_out/selfcheck_log.txt    |  54 ++---
+ 63 files changed, 3640 insertions(+), 279 deletions(-)
+
+════════ f7462bb ════════
+commit f7462bb48f85e2cd5fe175d023340497dfca6fc2
+Author: chrismeng550 <258188022+chrismeng550@users.noreply.github.com>
+Date:   Fri Jan 1 17:31:52 2027 +0800
+
+    DS R3守卫补遗commit(新1监督自纠): test_ds_r3_hint_check.py 5用例(hint牌名校验守卫,新1第五轮抽验5/5全绿)漏于第二/三基线——第二基线1751不含(基线数与主工作区1774差1的构成),第三基线1778vs1783差5即此文件; 纯守卫测试零生产影响
+
+ tests/test_ds_r3_hint_check.py | 100 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+

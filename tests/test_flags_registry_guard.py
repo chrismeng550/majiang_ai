@@ -18,6 +18,8 @@ sys.path.insert(0, str(ROOT))
 from scripts.check_flags_registry import (  # noqa: E402
     LEGACY_BOOL_EXEMPT,
     PARAM_EXEMPT,
+    PLACEHOLDER_EXEMPT,
+    RESERVED_FLAGS,
     _consumed_keys,
     _registered_keys,
     check,
@@ -28,11 +30,16 @@ def test_no_unregistered_switch_keys():
     """消费键必须全部已登记或在豁免清单内（新开关漏登记即 FAIL）。"""
     result = check()
     assert result["ok"], (
-        f"存在未登记且未豁免的 MAHJONG_* 键: {result['violations']}——"
+        f"未登记开关: {result['violations']}；僵尸登记键: {result['zombies_unclassified']}——"
         f"按纪律先登记 mahjong/flags.py（只加自己行+git diff 存证）再交付")
-    # 豁免清单规模锚定：分类清单变更必须显式改本数字并注明理由（防静默扩豁免）
+    # 豁免/白名单规模锚定：变更必须显式改本数字并注明理由（防静默扩豁免）
     assert len(PARAM_EXEMPT) == 22, f"参数豁免清单 {len(PARAM_EXEMPT)} != 22，清单变更须评审"
-    assert len(LEGACY_BOOL_EXEMPT) == 6, f"历史开关豁免清单 {len(LEGACY_BOOL_EXEMPT)} != 6，清单变更须评审"
+    assert len(LEGACY_BOOL_EXEMPT) == 0, f"历史开关豁免清单 {len(LEGACY_BOOL_EXEMPT)} != 0（第六轮已全部补登记），新增豁免须评审"
+    assert len(PLACEHOLDER_EXEMPT) == 0, f"占位白名单 {len(PLACEHOLDER_EXEMPT)} != 0（EVAL×2 已删除），新增占位须评审"
+    assert len(RESERVED_FLAGS) == 1, f"预留白名单 {len(RESERVED_FLAGS)} != 1，清单变更须评审"
+    # v2 僵尸方向：登记但零消费的键必须全部落在占位/预留白名单内
+    assert result["zombies_unclassified"] == [], (
+        f"存在未分类僵尸登记键（登记但零消费且不在白名单）: {result['zombies_unclassified']}")
 
 
 def test_exempt_list_no_rot():

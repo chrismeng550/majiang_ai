@@ -90,8 +90,6 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_CLUSTER_DUP": "1",
     "MAHJONG_DEAD_LEDGER_VIEW": "1",
     "MAHJONG_DEAD_SLOT_LEDGER": "0",  # 2026-12-27 实测默认关：独立锁名+只增回填导致误检永久复活，P/Top1 崩落
-    "MAHJONG_EVAL_PROJECT": "",
-    "MAHJONG_EVAL_VIDEO": "",
     "MAHJONG_EXCLUDE_MELDZONE_LEDGER": "1",
     "MAHJONG_FAST_BUCKET_FIX": "0",
     "MAHJONG_FAST_NEW_CLS": "0",
@@ -199,7 +197,13 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_ML_R12_MAX_PER_FRAME": "2",  # R12 每帧最多释放/接手数（安全阀）
     "MAHJONG_ML_R12_HANDOVER_SEQ": "1",   # R12 后继是否继承旧行 seq/first_t（0=只释放不保位）
     "MAHJONG_HAND_V2_GAP_S": "0.6",      # 手牌 v2_pending 提前复核间隔秒数覆盖（默认 0.6 与旧常量一致）
+    "MAHJONG_LIVE_DEALER_ANCHOR": "0",  # 补登记(新1 第六轮依大脑指令; 历史存量补登记,行为零变化; 消费点见注释)
+    "MAHJONG_ML_R8_STALE_REPLACE": "0",  # 补登记(新1 第六轮依大脑指令; 历史存量补登记,行为零变化; 消费点见注释)
+    "MAHJONG_RECHECK_CONFLICT": "0",  # 补登记(新1 第六轮依大脑指令; 历史存量补登记,行为零变化; 消费点见注释)
+    "MAHJONG_REID_JUMP_CLEAR": "0",  # 补登记(新1 第六轮依大脑指令; 历史存量补登记,行为零变化; 消费点见注释)
+    "MAHJONG_REID_POOL_HYGIENE": "0",  # 补登记(新1 第六轮依大脑指令; 历史存量补登记,行为零变化; 消费点见注释)
     "MAHJONG_ROI_GAP": "1.0",            # 中央 ROI 间隔秒数覆盖（默认 1.0 与原局部常量一致）
+    "MAHJONG_TILE_LEARNER_FILTER": "0",  # 补登记(新1 第六轮依大脑指令; 历史存量补登记,行为零变化; 消费点见注释)
     "MAHJONG_TRACK_FIX_MEMORY": "0",
     "MAHJONG_UNOWNED_INCLUDE_MARKED": "1",
     "MAHJONG_UNOWNED_SEQ_ORDER": "1",

@@ -36,8 +36,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCAN_DIR = ROOT / "mahjong"
+SCAN_DIRS = (ROOT / "mahjong", ROOT / "tools", ROOT / "scripts")
 FLAGS_PY = ROOT / "mahjong" / "flags.py"
+SELF = Path(__file__).resolve()
 
 # 参数/模式/路径/标签型豁免（22 键）：非布尔语义，历史口径不进 FLAG_DEFAULTS
 PARAM_EXEMPT = {
@@ -65,15 +66,16 @@ PARAM_EXEMPT = {
     "MAHJONG_USER_TAG": "用户标签(请求头, 非开关)",
 }
 
-# 历史布尔开关豁免（5 键）：按纪律本应登记，系登记制推行前的历史存量；
-# 任何修改其行为的轮次必须先补登记 flags.py 再改代码
-LEGACY_BOOL_EXEMPT = {
-    "MAHJONG_LIVE_DEALER_ANCHOR": "布尔开关(capabilities 能力清单引用; 历史存量)",
-    "MAHJONG_ML_R8_STALE_REPLACE": "布尔开关(_env_on, tm_init; 历史存量)",
-    "MAHJONG_RECHECK_CONFLICT": "布尔开关(_env_on, tm_init; 历史存量)",
-    "MAHJONG_REID_JUMP_CLEAR": "布尔开关(_rl_env_flag, live_server; 历史存量)",
-    "MAHJONG_REID_POOL_HYGIENE": "布尔开关(_rl_env_flag, live_server; 历史存量)",
-    "MAHJONG_TILE_LEARNER_FILTER": "布尔开关(_history_preload_enabled, live_server:847; 历史存量, 2026-12-28 架构重构轮 251759e 入库时遗漏登记, 新1 第四轮脚本首跑发现)",
+# 历史布尔开关豁免：**已清空**（2027-01-01 第六轮——6 个历史开关依大脑指令全部补登记
+# flags.py，见 re_flags_r6_eval_del_6reg.patch；此清单保留为空结构以防未来再出现
+# 历史遗漏时复用分类）。
+LEGACY_BOOL_EXEMPT = {}
+
+# 占位键白名单：**已清空**（MAHJONG_EVAL_PROJECT/EVAL_VIDEO 已依大脑指令从 flags.py
+# 删除，僵尸消除；若未来再出现占位型登记键，在此白名单登记并注明理由）。
+PLACEHOLDER_EXEMPT = {}
+RESERVED_FLAGS = {
+    "MAHJONG_F8_HINT_DECAY_SHADOW": "新2 C线合法预留(A级候选生成器接线轮消费,其交付报告已声明)",
 }
 
 _EXEMPT = {**PARAM_EXEMPT, **LEGACY_BOOL_EXEMPT}
@@ -88,25 +90,39 @@ def _registered_keys() -> set:
 
 
 def _consumed_keys() -> dict:
-    """扫描 mahjong/ 生产代码消费的键 → {键: [文件:行, ...]}。
+    """扫描 mahjong/ + tools/ + scripts/（排除本脚本与 flags.py 登记侧）消费的键。
 
-    flags.py 本身是登记侧，不参与消费扫描。
+    → {键: [文件:行, ...]}
     """
     consumed: dict = {}
-    for py in sorted(SCAN_DIR.rglob("*.py")):
-        if py.resolve() == FLAGS_PY.resolve():
-            continue
-        if "__pycache__" in py.parts:
-            continue
-        rel = str(py.relative_to(ROOT))
-        for i, line in enumerate(io.open(py, encoding="utf-8", errors="ignore"), 1):
-            for m in _KEY_RE.finditer(line):
-                consumed.setdefault(m.group(1), []).append(f"{rel}:{i}")
+    seen = set()
+    for scan_dir in SCAN_DIRS:
+        for py in sorted(scan_dir.rglob("*.py")):
+            rp = py.resolve()
+            if rp == FLAGS_PY.resolve() or rp == SELF or rp in seen:
+                continue
+            if "__pycache__" in py.parts:
+                continue
+            seen.add(rp)
+            rel = str(py.relative_to(ROOT))
+            for i, line in enumerate(io.open(py, encoding="utf-8", errors="ignore"), 1):
+                # startswith( 元组里的键名前缀是打包/策展过滤用，非开关消费（pack_for_outsider.py:155 实例）
+                if "startswith(" in line:
+                    continue
+                for m in _KEY_RE.finditer(line):
+                    consumed.setdefault(m.group(1), []).append(f"{rel}:{i}")
     return consumed
 
 
 def check(verbose: bool = False) -> dict:
-    """主检查：返回 {ok, violations, exempt_param, exempt_legacy, registered_n, consumed_n}。"""
+    """主检查：返回 {ok, violations, exempt_param, exempt_legacy, zombies_unclassified,
+    placeholder, reserved, registered_n, consumed_n}。
+
+    两个方向的检查：
+    - 未登记消费键（violations）：消费了但 flags.py 没登记、也不在豁免清单 → FAIL；
+    - 僵尸登记键（zombies_unclassified）：登记了但全扫描范围零消费、又不在
+      占位/预留白名单 → FAIL（防"登记了没人用"的静默腐烂）。
+    """
     registered = _registered_keys()
     consumed = _consumed_keys()
     violations = {}
@@ -121,9 +137,19 @@ def check(verbose: bool = False) -> dict:
             exempt_param[key] = locs
         else:
             violations[key] = locs
+    # 僵尸方向：登记了但扫描范围零消费
+    unclassified_zombies = sorted(
+        k for k in registered - set(consumed)
+        if k not in PLACEHOLDER_EXEMPT and k not in RESERVED_FLAGS
+    )
+    placeholder = sorted(k for k in registered - set(consumed) if k in PLACEHOLDER_EXEMPT)
+    reserved = sorted(k for k in registered - set(consumed) if k in RESERVED_FLAGS)
     result = {
-        "ok": not violations,
+        "ok": not violations and not unclassified_zombies,
         "violations": {k: v[:3] for k, v in sorted(violations.items())},
+        "zombies_unclassified": unclassified_zombies,
+        "placeholder": placeholder,
+        "reserved": reserved,
         "exempt_param": sorted(exempt_param),
         "exempt_legacy": sorted(exempt_legacy),
         "registered_n": len(registered),
@@ -144,11 +170,16 @@ def main(argv: list) -> int:
         print(f"registered={result['registered_n']} consumed={result['consumed_n']} "
               f"exempt_param={len(result['exempt_param'])} "
               f"exempt_legacy={len(result['exempt_legacy'])} "
-              f"violations={len(result['violations'])}")
+              f"placeholder={len(result['placeholder'])} "
+              f"reserved={len(result['reserved'])} "
+              f"violations={len(result['violations'])} "
+              f"zombies_unclassified={len(result['zombies_unclassified'])}")
         for key, locs in result["violations"].items():
             print(f"  [FAIL] 未登记开关 {key} @ {', '.join(locs)}")
+        for key in result["zombies_unclassified"]:
+            print(f"  [FAIL] 僵尸登记键（零消费且未列占位/预留白名单）: {key}")
         if result["ok"]:
-            print("OK: 未登记且未豁免的 MAHJONG_* 键为 0")
+            print("OK: 未登记且未豁免的 MAHJONG_* 键为 0；僵尸键均在白名单内")
     return 0 if result["ok"] else 1
 
 

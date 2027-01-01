@@ -240,7 +240,10 @@ def test_cli_outputs_match_pre_split(bak_module, tmp_path, capsys):
     def _norm(text: str) -> str:
         # build 输出的 db_path 为 JSON 转义字符串，两个临时 db 路径统一置为占位符
         for path in (bak_db, new_db):
-            for form in (str(path), str(Path(str(path))), json.dumps(str(path))[1:-1]):
+            for form in (str(path), str(Path(str(path))), json.dumps(str(path), ensure_ascii=False)[1:-1]):
+                # ensure_ascii=False 与 rule_db_cli._print_json(ensure_ascii=False) 对齐：
+                # basetemp 路径含非 ASCII（如 outputs/验收）时，默认 True 会把中文转成 \uXXXX
+                # 导致三种替换形式全 miss——新1 第五轮 flaky 根因（2027-01-01），大脑第六轮授权修复
                 text = text.replace(form, "<DB>")
         return text
 

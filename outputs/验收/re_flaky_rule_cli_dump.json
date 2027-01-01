@@ -1,0 +1,36 @@
+{
+ "first_pair": [
+  {
+   "tag": "OLD",
+   "rc": 0,
+   "out": "规则数据库已生成：\n{\n  \"rule_sets\": 2,\n  \"sources\": 28,\n  \"rule_items\": 89,\n  \"rule_items_by_category\": {\n    \"action\": 20,\n    \"scoring\": 13,\n    \"setup\": 15,\n    \"special\": 16,\n    \"turn\": 7,\n    \"win\": 18\n  },\n  \"rule_items_by_status\": {\n    \"confirmed\": 40,\n    \"pending\": 2,\n    \"variant\": 47\n  },\n  \"rule_variants\": 54,\n  \"fan_types\": 47,\n  \"fans_by_scope\": {\n    \"core\": 26,\n    \"extended\": 13,\n    \"platform\": 8\n  },\n  \"scoring_models\": 5,\n  \"verification_questions\": 36,\n  \"questions_by_status\": {\n    \"answered\": 25,\n    \"partial\": 11\n  },\n  \"open_questions\": 33,\n  \"practice_items\": 53,\n  \"db_path\": \"C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\rule_db_flaky_diag_w0xhnieo\\\\bak_cli.db\",\n  \"seed_paths\": [\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\hainan_mahjong_v1.json\",\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\qiqihar_mahjong_v1.json\"\n  ],\n  \"rule_set_ids\": [\n    \"hainan_mahjong\",\n    \"qiqihar_mahjong\"\n  ]\n}\n",
+   "db": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\rule_db_flaky_diag_w0xhnieo\\bak_cli.db"
+  },
+  {
+   "tag": "NEW",
+   "rc": 0,
+   "out": "规则数据库已生成：\n{\n  \"rule_sets\": 2,\n  \"sources\": 28,\n  \"rule_items\": 89,\n  \"rule_items_by_category\": {\n    \"action\": 20,\n    \"scoring\": 13,\n    \"setup\": 15,\n    \"special\": 16,\n    \"turn\": 7,\n    \"win\": 18\n  },\n  \"rule_items_by_status\": {\n    \"confirmed\": 40,\n    \"pending\": 2,\n    \"variant\": 47\n  },\n  \"rule_variants\": 54,\n  \"fan_types\": 47,\n  \"fans_by_scope\": {\n    \"core\": 26,\n    \"extended\": 13,\n    \"platform\": 8\n  },\n  \"scoring_models\": 5,\n  \"verification_questions\": 36,\n  \"questions_by_status\": {\n    \"answered\": 25,\n    \"partial\": 11\n  },\n  \"open_questions\": 33,\n  \"practice_items\": 53,\n  \"db_path\": \"C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\rule_db_flaky_diag_w0xhnieo\\\\new_cli.db\",\n  \"seed_paths\": [\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\hainan_mahjong_v1.json\",\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\qiqihar_mahjong_v1.json\"\n  ],\n  \"rule_set_ids\": [\n    \"hainan_mahjong\",\n    \"qiqihar_mahjong\"\n  ]\n}\n",
+   "db": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\rule_db_flaky_diag_w0xhnieo\\new_cli.db"
+  }
+ ],
+ "sequence": [
+  {
+   "tag": "OLD2",
+   "rc": 0,
+   "out": "规则数据库已生成：\n{\n  \"rule_sets\": 2,\n  \"sources\": 28,\n  \"rule_items\": 89,\n  \"rule_items_by_category\": {\n    \"action\": 20,\n    \"scoring\": 13,\n    \"setup\": 15,\n    \"special\": 16,\n    \"turn\": 7,\n    \"win\": 18\n  },\n  \"rule_items_by_status\": {\n    \"confirmed\": 40,\n    \"pending\": 2,\n    \"variant\": 47\n  },\n  \"rule_variants\": 54,\n  \"fan_types\": 47,\n  \"fans_by_scope\": {\n    \"core\": 26,\n    \"extended\": 13,\n    \"platform\": 8\n  },\n  \"scoring_models\": 5,\n  \"verification_questions\": 36,\n  \"questions_by_status\": {\n    \"answered\": 25,\n    \"partial\": 11\n  },\n  \"open_questions\": 33,\n  \"practice_items\": 53,\n  \"db_path\": \"C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\rule_db_flaky_diag_w0xhnieo\\\\bak_cli.db\",\n  \"seed_paths\": [\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\hainan_mahjong_v1.json\",\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\qiqihar_mahjong_v1.json\"\n  ],\n  \"rule_set_ids\": [\n    \"hainan_mahjong\",\n    \"qiqihar_mahjong\"\n  ]\n}\n",
+   "db": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\rule_db_flaky_diag_w0xhnieo\\bak_cli.db"
+  },
+  {
+   "tag": "NEW2",
+   "rc": 0,
+   "out": "规则数据库已生成：\n{\n  \"rule_sets\": 2,\n  \"sources\": 28,\n  \"rule_items\": 89,\n  \"rule_items_by_category\": {\n    \"action\": 20,\n    \"scoring\": 13,\n    \"setup\": 15,\n    \"special\": 16,\n    \"turn\": 7,\n    \"win\": 18\n  },\n  \"rule_items_by_status\": {\n    \"confirmed\": 40,\n    \"pending\": 2,\n    \"variant\": 47\n  },\n  \"rule_variants\": 54,\n  \"fan_types\": 47,\n  \"fans_by_scope\": {\n    \"core\": 26,\n    \"extended\": 13,\n    \"platform\": 8\n  },\n  \"scoring_models\": 5,\n  \"verification_questions\": 36,\n  \"questions_by_status\": {\n    \"answered\": 25,\n    \"partial\": 11\n  },\n  \"open_questions\": 33,\n  \"practice_items\": 53,\n  \"db_path\": \"C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\rule_db_flaky_diag_w0xhnieo\\\\new_cli.db\",\n  \"seed_paths\": [\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\hainan_mahjong_v1.json\",\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\qiqihar_mahjong_v1.json\"\n  ],\n  \"rule_set_ids\": [\n    \"hainan_mahjong\",\n    \"qiqihar_mahjong\"\n  ]\n}\n",
+   "db": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\rule_db_flaky_diag_w0xhnieo\\new_cli.db"
+  },
+  {
+   "tag": "OLD3",
+   "rc": 0,
+   "out": "规则数据库已生成：\n{\n  \"rule_sets\": 2,\n  \"sources\": 28,\n  \"rule_items\": 89,\n  \"rule_items_by_category\": {\n    \"action\": 20,\n    \"scoring\": 13,\n    \"setup\": 15,\n    \"special\": 16,\n    \"turn\": 7,\n    \"win\": 18\n  },\n  \"rule_items_by_status\": {\n    \"confirmed\": 40,\n    \"pending\": 2,\n    \"variant\": 47\n  },\n  \"rule_variants\": 54,\n  \"fan_types\": 47,\n  \"fans_by_scope\": {\n    \"core\": 26,\n    \"extended\": 13,\n    \"platform\": 8\n  },\n  \"scoring_models\": 5,\n  \"verification_questions\": 36,\n  \"questions_by_status\": {\n    \"answered\": 25,\n    \"partial\": 11\n  },\n  \"open_questions\": 33,\n  \"practice_items\": 53,\n  \"db_path\": \"C:\\\\Users\\\\Administrator\\\\AppData\\\\Local\\\\Temp\\\\rule_db_flaky_diag_w0xhnieo\\\\bak_cli.db\",\n  \"seed_paths\": [\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\hainan_mahjong_v1.json\",\n    \"D:\\\\AI-Projects\\\\mahjong_ai_v1\\\\config\\\\rules\\\\qiqihar_mahjong_v1.json\"\n  ],\n  \"rule_set_ids\": [\n    \"hainan_mahjong\",\n    \"qiqihar_mahjong\"\n  ]\n}\n",
+   "db": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\rule_db_flaky_diag_w0xhnieo\\bak_cli.db"
+  }
+ ]
+}
