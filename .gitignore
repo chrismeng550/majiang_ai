@@ -56,3 +56,6 @@ outputs/pkg_live/cache_dyn_*.pkl
 !outputs/pkg_live/cache_dyn_280_320.pkl
 
 mahjong/*.bak*
+
+# 基线快照 zip（体积>100MB 超 GitHub 单文件硬限，留档于仓外 D:/AI-Projects/baseline_zips_backup/，2027-01-01 剥离）
+outputs/验收/mj_baseline*.zip
