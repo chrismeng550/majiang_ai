@@ -26,3 +26,9 @@
 | **第三（本签署）** | **`f7462bb`（baseline/new1-frozen-1740）** | **1783** | **正式基线 ✓** |
 
 *记录：新1 第七轮 · 2027-01-01 · 大脑签署引用：第七轮派工令*
+
+## 补充（新1 第八轮，2027-01-01 22:1x）：基线包仓外留档更新
+
+- 主线已完成基线 zip 剥离（tag `pre_zip_strip_1b266e4` 标记剥离前状态；.gitignore 增补 `outputs/验收/mj_baseline*.zip`——GitHub 单文件 100MB 硬限）。
+- 三个基线包现留档于**仓外** `D:/AI-Projects/baseline_zips_backup/`：mj_baseline_1710_4a0dea1.zip / mj_baseline2_1720_62a1b5d.zip / mj_baseline3_1740_f7462bb.zip。
+- **第三基线包 SHA256 复验未变**（f7462bb 包前缀 d88136d5d324，移动未重生成）——追认记录的包引用路径自此以仓外目录为准，仓内 git 历史按剥离后状态（zip 不入库）。
