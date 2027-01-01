@@ -783,8 +783,11 @@
    "needs_tile": true,
    "needs_owner_check": true,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "owner": "unknown"
+   },
+   "note": "陪跑规范化: owner 空值按协议§5存疑填 unknown(det/low/?)"
   },
   {
    "pass_id": "pass_00",
@@ -1008,8 +1011,11 @@
    "needs_tile": true,
    "needs_owner_check": true,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "owner": "unknown"
+   },
+   "note": "陪跑规范化: owner 空值按协议§5存疑填 unknown(det/low/?)"
   },
   {
    "pass_id": "pass_01",
@@ -1593,8 +1599,11 @@
    "needs_tile": true,
    "needs_owner_check": true,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "owner": "unknown"
+   },
+   "note": "陪跑规范化: owner 空值按协议§5存疑填 unknown(det/low/?)"
   }
  ]
 }

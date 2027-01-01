@@ -397,11 +397,15 @@ class ReviewSession:
 
     # -- 导出 ---------------------------------------------------------------
     def export(self, out_prefix: str, reviewer: str = "",
-               checked_version: str = GT_CHECKED_VERSION_DEFAULT) -> list:
+               checked_version: str = GT_CHECKED_VERSION_DEFAULT,
+               exact_filename: bool = False) -> list:
         """导出三件套（不改 GEMMA 原文件；协议 v2 §5 命名）：
         <prefix>.json                          双人对比用全量判定（items/changelog/owner_unverified 声明）
-        <prefix>_gt_checked_<seg>_<ver>.json   每 seg 一个 GT 校对产物（对齐 gt_checked_60-160_gt_v1.json）
-        <prefix>_校对后.csv                    协议 §5 表头（含 seg 时 11 列）+ arb 回填列
+        gt_checked_<seg>_<ver>.json            GT 校对产物。缺省前缀模式 <prefix>_gt_checked_...；
+                                               --exact-filename 精确模式=文件名恰为 gt_checked_<seg>_<ver>.json
+                                               （对齐派工单"文件名精确"要求，前缀不得再叠加）
+        <prefix>_校对后.csv                    协议 §5 表头（含 seg 时 11 列）+ arb 回填列（精确模式下命名
+                                               gt_checked_<seg>_<ver>_校对后.csv）
         """
         out_prefix = os.path.abspath(out_prefix)
         os.makedirs(os.path.dirname(out_prefix) or ".", exist_ok=True)
@@ -467,6 +471,7 @@ class ReviewSession:
                 ev["edited_fields"] = sorted(it["edited"].keys())
             seg_passes.setdefault(it["seg"], {}).setdefault(it["pass_id"], []).append(ev)
         cand_paths = []
+        out_dir = os.path.dirname(out_prefix) or "."
         for seg, by_pass in sorted(seg_passes.items()):
             cand = {
                 "gt_version": "gt_checked_v1",
@@ -481,12 +486,18 @@ class ReviewSession:
                 "passes": {pid: {"events": evs} for pid, evs in by_pass.items()},
                 "changelog": [r for r in changelog if r["seg"] == seg],
             }
-            cand_path = f"{out_prefix}_gt_checked_{seg}_{checked_version}.json"
+            if exact_filename:
+                # 精确模式：文件名恰为 gt_checked_<seg>_<version>.json（不得再叠加任何前缀）
+                cand_path = os.path.join(out_dir, f"gt_checked_{seg}_{checked_version}.json")
+            else:
+                cand_path = f"{out_prefix}_gt_checked_{seg}_{checked_version}.json"
             with open(cand_path, "w", encoding="utf-8") as f:
                 json.dump(cand, f, ensure_ascii=False, indent=1)
             cand_paths.append(cand_path)
 
         csv_path = out_prefix + "_校对后.csv"
+        if exact_filename:
+            csv_path = os.path.join(out_dir, f"gt_checked_{sorted(seg_passes)[0]}_{checked_version}_校对后.csv") if len(seg_passes) == 1 else csv_path
         columns = (list(self.columns) if self.has_seg else list(CSV_COLUMNS_BASE))
         if ARB_COLUMN not in columns:
             columns = columns + [ARB_COLUMN]
@@ -693,7 +704,8 @@ def cmd_export(args) -> None:
                          f"（未校条目判定列留空、逐条标 owner_unverified=true、文件头声明计数，绝不静默进入）。")
     checked_version = args.checked_version or GT_CHECKED_VERSION_DEFAULT
     paths = sess.export(os.path.abspath(args.out), reviewer=args.reviewer,
-                        checked_version=checked_version)
+                        checked_version=checked_version,
+                        exact_filename=bool(getattr(args, "exact_filename", False)))
     print(f"[OK] 导出（gt_checked_v1 命名；GEMMA 原文件未动）:")
     for p in paths:
         print(f"     {p}")
@@ -757,6 +769,8 @@ def main(argv=None) -> None:
     p.add_argument("--checked-version", default="", help="校对产物版本号（默认 gt_v1，命名 gt_checked_<seg>_<version>）")
     p.add_argument("--allow-pending", action="store_true",
                    help="未校条目判定列留空并逐条标 owner_unverified（文件头声明，不静默）")
+    p.add_argument("--exact-filename", action="store_true",
+                   help="精确模式：GT 产物文件名恰为 gt_checked_<seg>_<version>.json（不叠加前缀）")
     p.set_defaults(fn=cmd_export)
 
     p = sub.add_parser("count-events", help="独立事件计数（协议 v2 §1：跨 pass 牌名,t±2s used 去重）")

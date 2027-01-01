@@ -17,6 +17,14 @@
    只提供原语与清单，不批量替换调用点；后续可按块逐步迁移。
 3. **铁律相关开关原样保留**：``MAHJONG_ALLOW_HISTORY_PRELOAD`` 及分开关的总闸逻辑
    仍在 ``live_server._history_preload_enabled``，本清单只记录其默认值，不改判断。
+4. **双注册位关系（新1 第七轮注明，2027-01-01）**：本模块存在两个开关注册位——
+   ①下方 ``FLAG_DEFAULTS`` 清单（单一事实源，describe_flags 按此输出）；
+   ②``live_server._history_preload_enabled`` 的子开关**元组**（history_preload 总闸
+   的分开关名册，如 ``MAHJONG_TILE_LEARNER_FILTER``/``MAHJONG_LIVE_DEALER_ANCHOR``
+   等，两处键名重合属有意设计：元组成员语义=受总闸门控的分开关）。
+   ``scripts/check_flags_registry.py`` 只以 ① 为登记判据；② 内的键若不在 ①，
+   会被判为未登记——2027-01-01 第六轮已把 6 个历史分开关补登记进 ①（见
+   ``re_flags_r6_eval_del_6reg.patch``），今后 ② 新增成员必须同步登记 ①。
 
 用法
 ----

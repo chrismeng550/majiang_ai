@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """GT 校对工具自检（新3 · gt_review v2）—— 合成示例全流程 + CLI 交互冒烟 + 真实文件只读冒烟 + 改版项专项。
 
+**检查项编号冻结（第六轮起）**：S1–S19 编号与语义固定，不再改动/重命名/删除；
+新增检查一律以 S20 起追加编号（本轮新增 S20）。修复断言实现时只改函数体不改编号。
+
 纪律自证
 --------
 - 示例数据全部合成，不含真实预标、不含留出段（封存窗口）任何数据；代码本体无序列化库、
@@ -579,7 +582,13 @@ def s15_readme_frozen() -> None:
 
 def s16_ds_consumer() -> None:
     print("\n== S16 DS 消费端对接冒烟（gt_checked_v1 -> 判读端） ==")
-    sample_cand = os.path.join(OUT, "export_A_gt_checked_60-160_gt_v1.json")
+    # 第六轮精确命名：对示例 work 二次 export --exact-filename，产物名恰为 gt_checked_60-160_gt_v1.json
+    exact_dir = os.path.join(OUT, "exact")
+    os.makedirs(exact_dir, exist_ok=True)
+    sess = gr.ReviewSession(os.path.join(OUT, "sample_work"))
+    sess.export(os.path.join(exact_dir, "any_prefix"), reviewer="精确名示例",
+                exact_filename=True)
+    sample_cand = os.path.join(exact_dir, "gt_checked_60-160_gt_v1.json")
     report_path = os.path.join(OUT, "ds_consumer_sample_report.json")
     r = subprocess.run([PY, "-X", "utf8", os.path.join(HERE, "ds_consumer_smoke.py"),
                         "--src", sample_cand, "--report", report_path],
@@ -614,6 +623,13 @@ def s16_ds_consumer() -> None:
                         capture_output=True, text=True, encoding="utf-8", timeout=60)
     check("S16 消费端拒收非 gt_checked_v1 产物(命名纪律)", r2.returncode != 0)
     os.remove(old_style)
+    # C2 精确匹配（第六轮收紧）：前缀名产物（旧命名形态）必须被拒
+    prefix_named = os.path.join(OUT, "export_A_gt_checked_60-160_gt_v1.json")
+    r3 = subprocess.run([PY, "-X", "utf8", os.path.join(HERE, "ds_consumer_smoke.py"),
+                         "--src", prefix_named],
+                        capture_output=True, text=True, encoding="utf-8", timeout=60)
+    check("S16 C2 精确匹配拒收前缀名产物(旧命名形态)", r3.returncode != 0,
+          (r3.stdout or "")[-120:].replace("\n", " "))
     # 判读前置门（第五轮新增）：严格语义（协议 §2 owner 逐条核无豁免）——只要 owner_unverified>0 即 BLOCKED
     check("S16 示例产物前置门数字正确(BLOCKED: 已核 8/未核 2)",
           rep["counts"]["gate"]["status"] == "BLOCKED"
@@ -622,20 +638,26 @@ def s16_ds_consumer() -> None:
           f"{rep['counts']['gate']['status']} v={rep['counts']['gate']['owner_verified_count']} "
           f"u={rep['counts']['gate']['owner_unverified_count']}")
     real_first = os.path.join(ROOT, "outputs", "handoff_1720", "X3", "user_first_run",
-                              "ds_consumer_real_first_run_report.json")
+                              "ds_consumer_real_gate_report.json")
     if os.path.isfile(real_first):
         with open(real_first, encoding="utf-8") as f:
             rep_real = json.load(f)
-        check("S18 真实首跑产物消费冒烟 C1-C6 全 PASS",
+        check("S18 真实首跑产物(精确名)消费冒烟 C1-C6 全 PASS",
               all(c["ok"] for c in rep_real["checks"].values()))
-        check("S18 真实首跑前置门 BLOCKED(0/105 未核，归属指标不放行)",
+        check("S18 真实首跑前置门 BLOCKED(已核 3/未核 102，归属指标不放行)",
               rep_real["counts"]["gate"]["status"] == "BLOCKED"
-              and rep_real["counts"]["gate"]["owner_verified_count"] == 0
+              and rep_real["counts"]["gate"]["owner_verified_count"] == 3
+              and rep_real["counts"]["gate"]["owner_unverified_count"] == 102
               and rep_real["counts"]["alive_events"] == 105,
-              f"{rep_real['counts']['gate']['status']} alive={rep_real['counts']['alive_events']}")
+              f"{rep_real['counts']['gate']['status']} "
+              f"v={rep_real['counts']['gate']['owner_verified_count']} "
+              f"u={rep_real['counts']['gate']['owner_unverified_count']}")
         check("S18 首跑独立事件=92(未校口径，与 S12 预标口径一致)",
               rep_real["counts"]["independent_events"] == 92,
               str(rep_real["counts"]["independent_events"]))
+        check("S18 陪跑 3 条 owner=unknown 生效(unknown=3)",
+              rep_real["counts"]["owner_distribution"].get("unknown") == 3,
+              str(rep_real["counts"]["owner_distribution"]))
     else:
         check("S18 真实首跑产物报告存在", False, f"missing {real_first}")
 
@@ -654,6 +676,44 @@ def s19_cheatsheet() -> None:
           and "待核归属" in txt)
     check("S19 一页纸含 c 分支仲裁选项与 o 键验证",
           "`c` 自定义" in txt and "MAHJONG_GT_REVIEW_TOOL=1" in txt)
+
+
+# ---------------------------------------------------------------------------
+# S20 gate OPEN 机制实证（第六轮追加；编号冻结规则：新增检查只从 S20 起追加）
+# ---------------------------------------------------------------------------
+
+def s20_gate_open() -> None:
+    print("\n== S20 gate OPEN 机制实证（合成示例全核 -> OPEN） ==")
+    sess = gr.ReviewSession(os.path.join(OUT, "sample_work"))
+    # 把剩余 2 条 owner_unverified（索引 3/9，needs_owner_check=Y 的 keep）按"核对后改值"处理
+    for idx in (3, 9):
+        it = sess.items[idx]
+        sess.set_verdict(idx, "edit", edited={"owner": it["owner"] or "unknown"},
+                         note="S20 机制实证：模拟核对后确认/存疑")
+    open_dir = os.path.join(OUT, "exact_open")
+    os.makedirs(open_dir, exist_ok=True)
+    paths = sess.export(os.path.join(open_dir, "all_checked"), reviewer="机制实证",
+                        exact_filename=True)
+    cand_open = paths[1]  # [full, gt_checked..., csv]
+    check("S20 全核后导出产物名为精确 gt_checked_60-160_gt_v1.json",
+          os.path.basename(cand_open) == "gt_checked_60-160_gt_v1.json",
+          os.path.basename(cand_open))
+    report_open = os.path.join(OUT, "ds_consumer_gate_open_report.json")
+    r = subprocess.run([PY, "-X", "utf8", os.path.join(HERE, "ds_consumer_smoke.py"),
+                        "--src", cand_open, "--report", report_open],
+                       capture_output=True, text=True, encoding="utf-8", timeout=60)
+    check("S20 全核产物消费冒烟退出码 0", r.returncode == 0, (r.stderr or r.stdout)[-160:])
+    with open(report_open, encoding="utf-8") as f:
+        rep_open = json.load(f)
+    check("S20 gate=OPEN（owner_unverified=0 时放行归属指标）",
+          rep_open["counts"]["gate"]["status"] == "OPEN"
+          and rep_open["counts"]["gate"]["owner_unverified_count"] == 0,
+          str(rep_open["counts"]["gate"]))
+    check("S20 OPEN 态可判读集=存活事件（全核）",
+          rep_open["counts"]["judged_events_excluding_owner_unverified"]
+          == rep_open["counts"]["alive_events"] == 10,
+          f"judged={rep_open['counts']['judged_events_excluding_owner_unverified']} "
+          f"alive={rep_open['counts']['alive_events']}")
 
 
 def main() -> None:
@@ -681,6 +741,7 @@ def main() -> None:
         s15_readme_frozen()
         s16_ds_consumer()
         s19_cheatsheet()
+        s20_gate_open()
     finally:
         sys.stdout = tee.stdout
     n_fail = sum(1 for _, ok, _ in RESULTS if not ok)

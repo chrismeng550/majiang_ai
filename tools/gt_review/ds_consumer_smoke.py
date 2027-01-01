@@ -31,7 +31,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import sys
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -44,7 +43,6 @@ from gt_review import count_independent_events  # noqa: E402
 REQUIRED_FIELDS = ["t", "tile", "owner", "owner_source", "conf",
                    "needs_tile", "needs_owner_check", "arb", "owner_unverified"]
 OWNERS = ("我", "下家", "对家", "上家", "unknown")
-FILENAME_RE = re.compile(r"gt_checked_(?P<seg>.+)_(?P<version>.+)\.json$")
 
 
 def consume(src: str) -> tuple:
@@ -56,9 +54,10 @@ def consume(src: str) -> tuple:
 
     checks["C1_gt_version"] = {"ok": doc.get("gt_version") == "gt_checked_v1",
                                "detail": f"gt_version={doc.get('gt_version')!r}"}
-    m = FILENAME_RE.search(os.path.basename(src))
-    checks["C2_filename_pattern"] = {"ok": bool(m),
-                                     "detail": os.path.basename(src)}
+    # C2 精确匹配（第六轮收紧）：文件名必须恰为 gt_checked_<seg>_<version>.json（fullmatch，不得叠加前缀）
+    exact_name = f"gt_checked_{doc.get('seg')}_{doc.get('checked_version', 'gt_v1')}.json"
+    checks["C2_filename_pattern"] = {"ok": os.path.basename(src) == exact_name,
+                                     "detail": f"{os.path.basename(src)}（精确应为 {exact_name}）"}
     checks["C3_seg_present"] = {"ok": bool(doc.get("seg")),
                                 "detail": f"seg={doc.get('seg')!r}"}
 
