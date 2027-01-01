@@ -296,5 +296,12 @@ def handle_post_hand_draw(h, server, record, payload, t, rules):
     if record.hand_stabilizer is not None:
         with _LS.contextlib.suppress(Exception):
             record.hand_stabilizer.reset(hl.tiles)
+    # DS 1400 修复轮 R2（F3 矩阵缺口 D）：hand_draw 改了 hand_lock（+1 张）后，
+    # v2 HandEvidenceTracker 视图同步（默认关 MAHJONG_HAND_V2_MANUAL_RESET 时行为不变）。
+    if os.environ.get("MAHJONG_HAND_V2_MANUAL_RESET", "0").strip().lower() \
+            not in ("0", "false", "off", "no", "") \
+            and getattr(record, "hand_tracker", None) is not None:
+        with _LS.contextlib.suppress(Exception):
+            record.hand_tracker.reset(hl.tiles)
     message = f"本家摸牌已记入手牌锁定：{tile}（共 {len(hl.tiles)} 张）"
     return message

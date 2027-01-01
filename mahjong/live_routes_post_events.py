@@ -2,6 +2,8 @@
 """POST 事件/标注/撤销处理器（从 live_routes.py 逐字搬出）。"""
 from __future__ import annotations
 
+import os
+
 from . import live_server as _LS
 
 
@@ -135,6 +137,14 @@ def handle_post_event(h, server, record, payload, t, rules):
                                   from_player=str(event.from_player or ""))
                 if record.hand_stabilizer is not None and hl.locked:
                     record.hand_stabilizer.reset(hl.tiles)
+                # DS 1400 修复轮 R2（F3 矩阵缺口 C）：HUD 事件录入改了 hand_lock 后，
+                # v2 HandEvidenceTracker 的手牌视图若不同步，下一帧会把视图差当出牌产假 discard。
+                # 默认关（MAHJONG_HAND_V2_MANUAL_RESET）时行为不变。
+                if hl.locked and record.hand_tracker is not None \
+                        and os.environ.get("MAHJONG_HAND_V2_MANUAL_RESET", "0").strip().lower() \
+                        not in ("0", "false", "off", "no", ""):
+                    with _LS.contextlib.suppress(Exception):
+                        record.hand_tracker.reset(hl.tiles)
         with _LS.contextlib.suppress(Exception):
             mark_tiles = list(event.tiles) if event.tiles else ([event.tile] if event.tile else [])
             _LS.add_mark(
@@ -149,6 +159,31 @@ def handle_post_event(h, server, record, payload, t, rules):
 
 
 
+def _undo_sync_trackers(record, player: str, action: str) -> None:
+    """DS 修复轮 R3（矩阵 #14 处置）：undo/event_delete 本家 discard/draw 后的证据链对齐。
+
+    量化结论（r3_undo_quant.py）：undo 后 hand_lock 不回滚（维持现状），三载体靠
+    _auto_worker 收敛——undo discard 下一帧 v2 产 1 条假 draw 并 apply_draw 回 hand_lock
+    （1 帧收敛）；undo draw 下一帧 v2 进 confirming/occlusion，若凑不满 confirm 走
+    state_reset（≥1.2s 断档），凑满则产假 discard 污染 hand 锚（假 hint）。
+    本方法在 undo 本家 discard/draw 后把 v2 tracker reset 到 hand_lock 当前视图：
+    消除 confirming 拖延链与假 discard 污染；假 draw 仍可能产出（v2 视图比 hand_lock
+    少一张 undo 前减掉的牌），但该假 draw 只提前手牌复核、不进归属锚（hand_discard 锚
+    只吃 discard），且 hand_lock 张数经 worker apply_draw 收敛——危害有界。
+    默认关（MAHJONG_HAND_V2_UNDO_SYNC）时行为不变。只动 v2 tracker，不回滚 hand_lock
+    （盲回滚会破坏 undo 之前已发生的后续事件状态，见 r3_undo_quant.py 方案对比）。
+    """
+    if str(player or "") != "我" or str(action or "") not in ("discard", "draw"):
+        return
+    if os.environ.get("MAHJONG_HAND_V2_UNDO_SYNC", "0").strip().lower() \
+            not in ("0", "false", "off", "no", ""):
+        hl = record.hand_lock
+        ht = getattr(record, "hand_tracker", None)
+        if hl is not None and hl.locked and ht is not None:
+            with _LS.contextlib.suppress(Exception):
+                ht.reset(hl.tiles)
+
+
 def handle_post_undo(h, server, record, payload, t, rules):
     # POST :undo — 撤销最近一条事件并同步学习库标记
     ordered = sorted(record.doc.events, key=lambda e: (e.timestamp, e.seq or 0))
@@ -156,6 +191,7 @@ def handle_post_undo(h, server, record, payload, t, rules):
         raise ValueError("没有可撤销的事件")
     last = ordered[-1]
     record.doc.remove_event(last.event_id)
+    _undo_sync_trackers(record, last.player, last.action)
     with _LS.contextlib.suppress(Exception):
         _LS.delete_mark(
             record.video_path, last.timestamp, last.player, last.action,
@@ -186,6 +222,7 @@ def handle_post_event_delete(h, server, record, payload, t, rules):
     if target is None:
         raise ValueError("未找到要删除的标记（可能已被删除）")
     record.doc.remove_event(target.event_id)
+    _undo_sync_trackers(record, target.player, target.action)
     with _LS.contextlib.suppress(Exception):
         _LS.delete_mark(
             record.video_path, target.timestamp, target.player, target.action,

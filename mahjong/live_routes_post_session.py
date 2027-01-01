@@ -2,6 +2,8 @@
 """POST 会话/诊断/标记/自动识别开关处理器（从 live_routes.py 逐字搬出）。"""
 from __future__ import annotations
 
+import os
+
 from . import live_server as _LS
 
 from .live_routes_common import RESPONDED
@@ -66,6 +68,19 @@ def handle_post_saved_clear(h, server, record, payload, t, rules):
         with _LS.contextlib.suppress(Exception):
             _mh_saved = list(record.own_hand) if _LS._manual_hand_active(record, t) else []
             record.hand_lock.reset(_mh_saved if _mh_saved else None)
+        # DS 1400 修复轮 R2（F3 矩阵缺口 E）：saved_clear 重置了 hand_lock，
+        # 旧证据链（hand_stabilizer / v2 hand_tracker）的手牌视图同步清空——
+        # 否则切回实时后续帧把视图差当出牌产假 discard。
+        # 默认关（MAHJONG_HAND_V2_MANUAL_RESET）时行为不变。
+        if os.environ.get("MAHJONG_HAND_V2_MANUAL_RESET", "0").strip().lower() \
+                not in ("0", "false", "off", "no", ""):
+            _mh_sync = _mh_saved
+            if record.hand_stabilizer is not None:
+                with _LS.contextlib.suppress(Exception):
+                    record.hand_stabilizer.reset(_mh_sync)
+            if getattr(record, "hand_tracker", None) is not None:
+                with _LS.contextlib.suppress(Exception):
+                    record.hand_tracker.reset(_mh_sync)
     message = (
         f"已清空本视频保存的识别记录（{removed['events']} 条事件、"
         f"{removed['hand_snapshots']} 条手牌快照），将重新识别"
