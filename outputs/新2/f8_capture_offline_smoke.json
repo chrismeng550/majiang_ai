@@ -1,0 +1,312 @@
+{
+ "per_source": [
+  {
+   "source": "shadow_tables:shadow_tables_dense_40_100.json",
+   "n_frames": null,
+   "duration_s": null,
+   "hints_total": 5,
+   "n_internal_excluded": 0,
+   "hints_consumed": 4,
+   "hints_expired": 1,
+   "hints_open": 0,
+   "expired_rate": 0.2,
+   "consumed_age_s": [
+    0.0,
+    0.0,
+    3.0,
+    0.0
+   ],
+   "age_buckets": {
+    "le_0.8": 3,
+    "0.8_1.5": 0,
+    "1.5_3.0": 1,
+    "gt_3.0": 0
+   },
+   "consumed_downweighted": 1,
+   "consumed_zero_weight": 1,
+   "consumed_should_anchor": 3,
+   "rate_per_min": null,
+   "expected_per_window_100s": null,
+   "windows_needed_for_target": null,
+   "target_hints": 60,
+   "window_s": 100.0,
+   "rows": [
+    {
+     "oid": 1,
+     "t": 66.7,
+     "tile": "发财",
+     "src": "external",
+     "consumed": true,
+     "expired": false,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false,
+     "zero_weight": false,
+     "should_anchor": true
+    },
+    {
+     "oid": 2,
+     "t": 76.0,
+     "tile": "白板",
+     "src": "external",
+     "consumed": true,
+     "expired": false,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false,
+     "zero_weight": false,
+     "should_anchor": true
+    },
+    {
+     "oid": 3,
+     "t": 80.5,
+     "tile": "5条",
+     "src": "external",
+     "consumed": true,
+     "expired": false,
+     "age_at_consume_s": 3.0,
+     "weight_at_consume": 0.0,
+     "downweighted": true,
+     "zero_weight": true,
+     "should_anchor": false
+    },
+    {
+     "oid": 4,
+     "t": 83.5,
+     "tile": "5条",
+     "src": "external",
+     "consumed": false,
+     "expired": true,
+     "age_at_consume_s": null,
+     "weight_at_consume": null,
+     "downweighted": false,
+     "zero_weight": false,
+     "should_anchor": null
+    },
+    {
+     "oid": 5,
+     "t": 100.0,
+     "tile": "4万",
+     "src": "external",
+     "consumed": true,
+     "expired": false,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false,
+     "zero_weight": false,
+     "should_anchor": true
+    }
+   ]
+  },
+  {
+   "source": "shadow_tables:shadow_tables_sparse_40_100.json",
+   "n_frames": null,
+   "duration_s": null,
+   "hints_total": 2,
+   "n_internal_excluded": 0,
+   "hints_consumed": 2,
+   "hints_expired": 0,
+   "hints_open": 0,
+   "expired_rate": 0.0,
+   "consumed_age_s": [
+    0.0,
+    0.0
+   ],
+   "age_buckets": {
+    "le_0.8": 2,
+    "0.8_1.5": 0,
+    "1.5_3.0": 0,
+    "gt_3.0": 0
+   },
+   "consumed_downweighted": 0,
+   "consumed_zero_weight": 0,
+   "consumed_should_anchor": 2,
+   "rate_per_min": null,
+   "expected_per_window_100s": null,
+   "windows_needed_for_target": null,
+   "target_hints": 60,
+   "window_s": 100.0,
+   "rows": [
+    {
+     "oid": 1,
+     "t": 77.8,
+     "tile": "白板",
+     "src": "external",
+     "consumed": true,
+     "expired": false,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false,
+     "zero_weight": false,
+     "should_anchor": true
+    },
+    {
+     "oid": 2,
+     "t": 84.1,
+     "tile": "5条",
+     "src": "external",
+     "consumed": true,
+     "expired": false,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false,
+     "zero_weight": false,
+     "should_anchor": true
+    }
+   ]
+  },
+  {
+   "source": "shadow_tables:shadow_tables_dense_100_145.json",
+   "n_frames": null,
+   "duration_s": null,
+   "hints_total": 0,
+   "n_internal_excluded": 0,
+   "hints_consumed": 0,
+   "hints_expired": 0,
+   "hints_open": 0,
+   "expired_rate": null,
+   "consumed_age_s": [],
+   "age_buckets": {
+    "le_0.8": 0,
+    "0.8_1.5": 0,
+    "1.5_3.0": 0,
+    "gt_3.0": 0
+   },
+   "consumed_downweighted": 0,
+   "consumed_zero_weight": 0,
+   "consumed_should_anchor": 0,
+   "rate_per_min": null,
+   "expected_per_window_100s": null,
+   "windows_needed_for_target": null,
+   "target_hints": 60,
+   "window_s": 100.0,
+   "rows": []
+  }
+ ],
+ "aggregate": {
+  "source": "aggregate",
+  "n_frames": null,
+  "duration_s": null,
+  "hints_total": 7,
+  "n_internal_excluded": 0,
+  "hints_consumed": 6,
+  "hints_expired": 1,
+  "hints_open": 0,
+  "expired_rate": 0.1429,
+  "consumed_age_s": [
+   0.0,
+   0.0,
+   3.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "age_buckets": {
+   "le_0.8": 5,
+   "0.8_1.5": 0,
+   "1.5_3.0": 1,
+   "gt_3.0": 0
+  },
+  "consumed_downweighted": 1,
+  "consumed_zero_weight": 1,
+  "consumed_should_anchor": 5,
+  "rate_per_min": null,
+  "expected_per_window_100s": null,
+  "windows_needed_for_target": null,
+  "target_hints": 60,
+  "window_s": 100.0,
+  "rows": [
+   {
+    "oid": 1,
+    "t": 66.7,
+    "tile": "发财",
+    "src": "external",
+    "consumed": true,
+    "expired": false,
+    "age_at_consume_s": 0.0,
+    "weight_at_consume": 1.0,
+    "downweighted": false,
+    "zero_weight": false,
+    "should_anchor": true
+   },
+   {
+    "oid": 2,
+    "t": 76.0,
+    "tile": "白板",
+    "src": "external",
+    "consumed": true,
+    "expired": false,
+    "age_at_consume_s": 0.0,
+    "weight_at_consume": 1.0,
+    "downweighted": false,
+    "zero_weight": false,
+    "should_anchor": true
+   },
+   {
+    "oid": 3,
+    "t": 80.5,
+    "tile": "5条",
+    "src": "external",
+    "consumed": true,
+    "expired": false,
+    "age_at_consume_s": 3.0,
+    "weight_at_consume": 0.0,
+    "downweighted": true,
+    "zero_weight": true,
+    "should_anchor": false
+   },
+   {
+    "oid": 4,
+    "t": 83.5,
+    "tile": "5条",
+    "src": "external",
+    "consumed": false,
+    "expired": true,
+    "age_at_consume_s": null,
+    "weight_at_consume": null,
+    "downweighted": false,
+    "zero_weight": false,
+    "should_anchor": null
+   },
+   {
+    "oid": 5,
+    "t": 100.0,
+    "tile": "4万",
+    "src": "external",
+    "consumed": true,
+    "expired": false,
+    "age_at_consume_s": 0.0,
+    "weight_at_consume": 1.0,
+    "downweighted": false,
+    "zero_weight": false,
+    "should_anchor": true
+   },
+   {
+    "oid": 1,
+    "t": 77.8,
+    "tile": "白板",
+    "src": "external",
+    "consumed": true,
+    "expired": false,
+    "age_at_consume_s": 0.0,
+    "weight_at_consume": 1.0,
+    "downweighted": false,
+    "zero_weight": false,
+    "should_anchor": true
+   },
+   {
+    "oid": 2,
+    "t": 84.1,
+    "tile": "5条",
+    "src": "external",
+    "consumed": true,
+    "expired": false,
+    "age_at_consume_s": 0.0,
+    "weight_at_consume": 1.0,
+    "downweighted": false,
+    "zero_weight": false,
+    "should_anchor": true
+   }
+  ]
+ }
+}

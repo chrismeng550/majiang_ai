@@ -1,0 +1,868 @@
+{
+ "criteria": {
+  "dense_100_145": {
+   "kind": "cache",
+   "n_frames": 151,
+   "t_range": [
+    100.0,
+    145.0
+   ],
+   "n_candidates": 8,
+   "tiers": {
+    "A": 0,
+    "B": 0,
+    "C": 8
+   },
+   "gang_kinds": {
+    "an_gang": 8
+   },
+   "gang_sources": {
+    "unknown_no_discard_evidence": 8
+   },
+   "evidence_counts": {
+    "hand_total_drop_ge3": 8
+   },
+   "status_counts": {
+    "dropped": 8
+   },
+   "tile_unknown": 8,
+   "deterministic": true,
+   "sha256_prefix": "dab2fa5299230046",
+   "run_ms": 95.07,
+   "candidates": [
+    {
+     "ceid": 1,
+     "t_first": 101.8,
+     "t_last": 101.8,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 2,
+     "t_first": 102.7,
+     "t_last": 102.7,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 3,
+     "t_first": 104.5,
+     "t_last": 104.5,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 4,
+     "t_first": 104.8,
+     "t_last": 104.8,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 5,
+     "t_first": 113.5,
+     "t_last": 113.5,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 6,
+     "t_first": 135.7,
+     "t_last": 135.7,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 7,
+     "t_first": 136.0,
+     "t_last": 136.0,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 8,
+     "t_first": 142.9,
+     "t_last": 142.9,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    }
+   ]
+  },
+  "dense_40_100_s3_t60_100": {
+   "kind": "cache",
+   "n_frames": 134,
+   "t_range": [
+    60.1,
+    100.0
+   ],
+   "n_candidates": 4,
+   "tiers": {
+    "A": 0,
+    "B": 0,
+    "C": 4
+   },
+   "gang_kinds": {
+    "an_gang": 4
+   },
+   "gang_sources": {
+    "unknown_no_discard_evidence": 4
+   },
+   "evidence_counts": {
+    "hand_total_drop_ge3": 4
+   },
+   "status_counts": {
+    "dropped": 4
+   },
+   "tile_unknown": 4,
+   "deterministic": true,
+   "sha256_prefix": "bf2ec9e7aed161fa",
+   "run_ms": 12.51,
+   "candidates": [
+    {
+     "ceid": 1,
+     "t_first": 73.3,
+     "t_last": 73.3,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 2,
+     "t_first": 86.5,
+     "t_last": 86.5,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 3,
+     "t_first": 86.8,
+     "t_last": 86.8,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 4,
+     "t_first": 88.9,
+     "t_last": 88.9,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    }
+   ]
+  },
+  "ledger_pass_00": {
+   "kind": "ledger",
+   "n_melds": 6,
+   "n_claimed": 0,
+   "n_gang_melds": 1,
+   "n_candidates": 1,
+   "tiers": {
+    "A": 0,
+    "B": 0,
+    "C": 1
+   },
+   "gang_kinds": {
+    "ming_gang_unknown_source": 1
+   },
+   "gang_sources": {
+    "duplicate_of_peng": 1
+   },
+   "evidence_counts": {
+    "same_time_peng_duplicate": 1,
+    "track_first_t_span_large": 1
+   },
+   "tile_unknown": 0,
+   "ledger_effects": {
+    "1": {
+     "discard_kept": false,
+     "rows": 0,
+     "reason_code": "gang_source:duplicate_of_peng"
+    }
+   },
+   "run_ms": 0.14,
+   "candidates": [
+    {
+     "ceid": 1,
+     "t_first": 98.766,
+     "gang_kind": "ming_gang_unknown_source",
+     "gang_tier": "C",
+     "gang_source": "duplicate_of_peng",
+     "evidence_codes": [
+      "same_time_peng_duplicate",
+      "track_first_t_span_large"
+     ],
+     "posterior": {
+      "南风": 1.0
+     },
+     "tile_unknown": false,
+     "status": "dropped",
+     "closed_reason": "contradiction:same_time_peng_duplicate,track_first_t_span_large",
+     "source": "ledger_meld",
+     "track_id": 81
+    }
+   ]
+  },
+  "ledger_pass_01": {
+   "kind": "ledger",
+   "n_melds": 9,
+   "n_claimed": 4,
+   "n_gang_melds": 1,
+   "n_candidates": 1,
+   "tiers": {
+    "A": 0,
+    "B": 0,
+    "C": 1
+   },
+   "gang_kinds": {
+    "ming_gang_unknown_source": 1
+   },
+   "gang_sources": {
+    "duplicate_of_peng": 1
+   },
+   "evidence_counts": {
+    "same_time_peng_duplicate": 1,
+    "track_first_t_span_small": 1
+   },
+   "tile_unknown": 0,
+   "ledger_effects": {
+    "1": {
+     "discard_kept": false,
+     "rows": 0,
+     "reason_code": "gang_source:duplicate_of_peng"
+    }
+   },
+   "run_ms": 0.12,
+   "candidates": [
+    {
+     "ceid": 1,
+     "t_first": 78.875,
+     "gang_kind": "ming_gang_unknown_source",
+     "gang_tier": "C",
+     "gang_source": "duplicate_of_peng",
+     "evidence_codes": [
+      "track_first_t_span_small",
+      "same_time_peng_duplicate"
+     ],
+     "posterior": {
+      "白板": 1.0
+     },
+     "tile_unknown": false,
+     "status": "dropped",
+     "closed_reason": "contradiction:same_time_peng_duplicate",
+     "source": "ledger_meld",
+     "track_id": 41
+    }
+   ]
+  }
+ },
+ "regression": {
+  "dense_40_100_s3": {
+   "kind": "cache",
+   "n_frames": 201,
+   "t_range": [
+    40.0,
+    100.0
+   ],
+   "n_candidates": 15,
+   "tiers": {
+    "A": 0,
+    "B": 0,
+    "C": 15
+   },
+   "gang_kinds": {
+    "an_gang": 15
+   },
+   "gang_sources": {
+    "unknown_no_discard_evidence": 15
+   },
+   "evidence_counts": {
+    "hand_total_drop_ge3": 15
+   },
+   "status_counts": {
+    "dropped": 15
+   },
+   "tile_unknown": 15,
+   "deterministic": true,
+   "sha256_prefix": "ebdb387537c6076c",
+   "run_ms": 23.95,
+   "candidates": [
+    {
+     "ceid": 1,
+     "t_first": 45.1,
+     "t_last": 45.1,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 2,
+     "t_first": 49.0,
+     "t_last": 49.0,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 3,
+     "t_first": 49.6,
+     "t_last": 49.6,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 4,
+     "t_first": 50.8,
+     "t_last": 50.8,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 5,
+     "t_first": 52.3,
+     "t_last": 52.3,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 6,
+     "t_first": 52.6,
+     "t_last": 52.6,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 7,
+     "t_first": 53.5,
+     "t_last": 53.5,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 8,
+     "t_first": 55.0,
+     "t_last": 55.0,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 9,
+     "t_first": 56.2,
+     "t_last": 56.2,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 10,
+     "t_first": 58.9,
+     "t_last": 58.9,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 11,
+     "t_first": 59.8,
+     "t_last": 59.8,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 12,
+     "t_first": 73.3,
+     "t_last": 73.3,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 13,
+     "t_first": 86.5,
+     "t_last": 86.5,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 14,
+     "t_first": 86.8,
+     "t_last": 86.8,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 15,
+     "t_first": 88.9,
+     "t_last": 88.9,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    }
+   ]
+  },
+  "sparse_40_100_v5": {
+   "kind": "cache",
+   "n_frames": 67,
+   "t_range": [
+    40.0,
+    99.4
+   ],
+   "n_candidates": 9,
+   "tiers": {
+    "A": 0,
+    "B": 0,
+    "C": 9
+   },
+   "gang_kinds": {
+    "an_gang": 9
+   },
+   "gang_sources": {
+    "unknown_no_discard_evidence": 9
+   },
+   "evidence_counts": {
+    "hand_total_drop_ge3": 9
+   },
+   "status_counts": {
+    "dropped": 9
+   },
+   "tile_unknown": 9,
+   "deterministic": true,
+   "sha256_prefix": "bb89f8008e6b7c28",
+   "run_ms": 5.32,
+   "candidates": [
+    {
+     "ceid": 1,
+     "t_first": 49.0,
+     "t_last": 49.0,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 2,
+     "t_first": 50.8,
+     "t_last": 50.8,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 3,
+     "t_first": 52.6,
+     "t_last": 52.6,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 4,
+     "t_first": 55.3,
+     "t_last": 55.3,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 5,
+     "t_first": 56.2,
+     "t_last": 56.2,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 6,
+     "t_first": 58.0,
+     "t_last": 58.0,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 7,
+     "t_first": 58.9,
+     "t_last": 58.9,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 8,
+     "t_first": 73.3,
+     "t_last": 73.3,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    },
+    {
+     "ceid": 9,
+     "t_first": 86.8,
+     "t_last": 86.8,
+     "gang_kind": "an_gang",
+     "gang_tier": "C",
+     "gang_source": "unknown_no_discard_evidence",
+     "evidence_codes": [
+      "hand_total_drop_ge3"
+     ],
+     "posterior": {},
+     "tile_unknown": true,
+     "status": "dropped",
+     "closed_reason": "weak_only:hand_total_drop_ge3",
+     "obs_frames": 1,
+     "source": "hand_multiset"
+    }
+   ]
+  }
+ },
+ "gt": {
+  "segment": "60-160s (labels_v4 副露带)",
+  "n_t_groups": 25,
+  "n_frames_with_meld_zone": 25,
+  "max_group_dist": {
+   "1": 3,
+   "2": 1,
+   "3": 21
+  },
+  "frames_with_group_ge4": 0,
+  "candidates_from_gt": 0
+ },
+ "notes": {
+  "criteria_definition": "60-160s 真机段/GT 段；dense_100_145=100-145s 全段在内；dense_40_100_s3@60-100 为其 [60,100] 子区间（同一缓存截取）；ledger_pass_00/01 = 真机 60-160s 内部账本",
+  "regression_definition": "40-100s 缓存整段（含 40-60，故只作回归，不作判据）",
+  "holdout": "280-320s 未读未用（脚本 assert 禁入）",
+  "generator_flag": "MAHJONG_GANG_CANDIDATE_SHADOW"
+ }
+}

@@ -1,0 +1,11 @@
+{"t": 0.0, "tracked_rows": [], "hand_tiles": ["5万", "9条", "白板", "2万", "3筒"], "hand_hint": null, "melds": [], "turn": null, "greedy_history": []}
+{"t": 1.0, "tracked_rows": [{"track_id": 11, "tile": "5万", "confirmed": true, "first_t": 1.0, "seq": 1}], "hand_tiles": ["9条", "白板", "2万", "3筒"], "hand_hint": "5万", "melds": [], "turn": null, "greedy_history": []}
+{"t": 30.0, "tracked_rows": [], "hand_tiles": ["9条", "白板", "2万", "3筒", "2万"], "hand_hint": "2万", "melds": [], "turn": null, "greedy_history": []}
+{"t": 32.0, "tracked_rows": [{"track_id": 21, "tile": "2万", "confirmed": true, "first_t": 32.0, "seq": 2}], "hand_tiles": ["9条", "白板", "2万", "3筒", "2万"], "hand_hint": null, "melds": [], "turn": null, "greedy_history": []}
+{"t": 40.0, "tracked_rows": [], "hand_tiles": ["9条", "白板", "2万", "3筒", "3筒"], "hand_hint": "3筒", "melds": [], "turn": null, "greedy_history": []}
+{"t": 45.0, "tracked_rows": [{"track_id": 31, "tile": "3筒", "confirmed": true, "first_t": 45.0, "seq": 3}], "hand_tiles": ["9条", "白板", "2万", "3筒", "3筒"], "hand_hint": null, "melds": [], "turn": null, "greedy_history": []}
+{"t": 50.0, "tracked_rows": [], "hand_tiles": ["9条", "白板", "2万", "3筒", "9条"], "hand_hint": "9条", "melds": [], "turn": null, "greedy_history": []}
+{"t": 52.0, "tracked_rows": [], "hand_tiles": ["9条", "白板", "2万", "3筒", "9条"], "hand_hint": null, "melds": [], "turn": null, "greedy_history": []}
+{"t": 54.0, "tracked_rows": [], "hand_tiles": ["9条", "白板", "2万", "3筒", "9条"], "hand_hint": null, "melds": [], "turn": null, "greedy_history": []}
+{"t": 56.0, "tracked_rows": [], "hand_tiles": ["9条", "白板", "2万", "3筒", "9条"], "hand_hint": null, "melds": [], "turn": null, "greedy_history": []}
+{"t": 60.0, "tracked_rows": [], "hand_tiles": ["9条", "白板", "2万", "3筒", "9条"], "hand_hint": null, "melds": [], "turn": null, "greedy_history": []}

@@ -1,0 +1,104 @@
+{
+ "shadow_hint": {
+  "per_file": {
+   "shadow_tables_dense_40_100.json": [
+    {
+     "t": 66.7,
+     "tile": "发财",
+     "consumed": true,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false
+    },
+    {
+     "t": 76.0,
+     "tile": "白板",
+     "consumed": true,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false
+    },
+    {
+     "t": 80.5,
+     "tile": "5条",
+     "consumed": true,
+     "age_at_consume_s": 3.0,
+     "weight_at_consume": 0.0,
+     "downweighted": true
+    },
+    {
+     "t": 83.5,
+     "tile": "5条",
+     "consumed": false,
+     "age_at_consume_s": null,
+     "weight_at_consume": null,
+     "downweighted": false
+    },
+    {
+     "t": 100.0,
+     "tile": "4万",
+     "consumed": true,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false
+    }
+   ],
+   "shadow_tables_sparse_40_100.json": [
+    {
+     "t": 77.8,
+     "tile": "白板",
+     "consumed": true,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false
+    },
+    {
+     "t": 84.1,
+     "tile": "5条",
+     "consumed": true,
+     "age_at_consume_s": 0.0,
+     "weight_at_consume": 1.0,
+     "downweighted": false
+    }
+   ],
+   "shadow_tables_dense_100_145.json": []
+  },
+  "hints_total": 7,
+  "hints_consumed": 6,
+  "hints_expired_no_candidate": 1,
+  "expired_rate": 0.1429,
+  "consumed_age_s": [
+   0.0,
+   0.0,
+   3.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "consumed_downweighted": 1,
+  "curve": {
+   "full_until_s": 0.8,
+   "zero_at_s": 3.0
+  }
+ },
+ "cache_hand_events_exploratory": {
+  "dense_40_100_s3": {
+   "frames": 201,
+   "hand_single_removal_events": 38,
+   "no_table_match_within_5s": 18,
+   "rate": 0.4737
+  },
+  "sparse_40_100_v5": {
+   "frames": 67,
+   "hand_single_removal_events": 15,
+   "no_table_match_within_5s": 8,
+   "rate": 0.5333
+  },
+  "dense_100_145_s3": {
+   "frames": 151,
+   "hand_single_removal_events": 19,
+   "no_table_match_within_5s": 7,
+   "rate": 0.3684
+  }
+ }
+}

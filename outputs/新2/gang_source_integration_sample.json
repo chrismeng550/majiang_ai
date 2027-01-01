@@ -1,0 +1,159 @@
+{
+ "passes": {
+  "ledger_pass_00": {
+   "n_melds": 6,
+   "n_gang_melds": 1,
+   "gang_items": [
+    {
+     "id": 5,
+     "t": 98.766,
+     "player": "下家",
+     "action": "gang",
+     "tile": "南风",
+     "n_tiles": 4,
+     "from_track_id": null,
+     "track_ids": [
+      81,
+      52,
+      61,
+      104
+     ],
+     "claimed_tiles": [],
+     "dd_current_dup": true,
+     "same_time_peng_duplicate_1s": true,
+     "prior_peng": false,
+     "track_first_t_span_s": 13.859,
+     "dd_current_call": {
+      "gang_source": "duplicate_of_peng",
+      "effect": {
+       "discard_kept": false,
+       "rows": 0,
+       "reason_code": "gang_source:duplicate_of_peng"
+      }
+     },
+     "recommended_call": {
+      "gang_source": "duplicate_of_peng",
+      "effect": {
+       "discard_kept": false,
+       "rows": 0,
+       "reason_code": "gang_source:duplicate_of_peng"
+      },
+      "evidence_codes": [
+       "same_time_peng_duplicate",
+       "track_first_t_span_large"
+      ],
+      "tier": "C"
+     }
+    }
+   ],
+   "dd_meld_ledger_rows_diff": {
+    "gate0_n_rows": 5,
+    "gate1_n_rows": 5,
+    "gate1_gang_skipped": [],
+    "gate0_has_gang_skipped": false,
+    "gate1_gang_rows": [],
+    "gate0_gang_rows": []
+   }
+  },
+  "ledger_pass_01": {
+   "n_melds": 9,
+   "n_gang_melds": 1,
+   "gang_items": [
+    {
+     "id": 1,
+     "t": 78.875,
+     "player": "上家",
+     "action": "ming_gang",
+     "tile": "白板",
+     "n_tiles": 4,
+     "from_track_id": null,
+     "track_ids": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "claimed_tiles": [
+      "南风",
+      "北风",
+      "4万",
+      "2万"
+     ],
+     "dd_current_dup": true,
+     "same_time_peng_duplicate_1s": true,
+     "prior_peng": false,
+     "track_first_t_span_s": 0.0,
+     "dd_current_call": {
+      "gang_source": "duplicate_of_peng",
+      "effect": {
+       "discard_kept": false,
+       "rows": 0,
+       "reason_code": "gang_source:duplicate_of_peng"
+      }
+     },
+     "recommended_call": {
+      "gang_source": "duplicate_of_peng",
+      "effect": {
+       "discard_kept": false,
+       "rows": 0,
+       "reason_code": "gang_source:duplicate_of_peng"
+      },
+      "evidence_codes": [
+       "track_first_t_span_small",
+       "same_time_peng_duplicate"
+      ],
+      "tier": "C"
+     }
+    }
+   ],
+   "dd_meld_ledger_rows_diff": {
+    "gate0_n_rows": 9,
+    "gate1_n_rows": 9,
+    "gate1_gang_skipped": [
+     {
+      "kind": "gang_skipped",
+      "meld_id": 1,
+      "action": "ming_gang",
+      "tile": "白板",
+      "by_player": "上家",
+      "reason_code": "gang_source:duplicate_of_peng",
+      "absorbed_track_id": null
+     }
+    ],
+    "gate0_has_gang_skipped": false,
+    "gate1_gang_rows": [
+     {
+      "kind": "gang_skipped",
+      "meld_id": 1,
+      "action": "ming_gang",
+      "tile": "白板",
+      "by_player": "上家",
+      "reason_code": "gang_source:duplicate_of_peng",
+      "absorbed_track_id": null
+     }
+    ],
+    "gate0_gang_rows": [
+     {
+      "kind": "absorbed",
+      "meld_id": 1,
+      "action": "ming_gang",
+      "tile": "白板",
+      "by_player": "上家",
+      "reason_code": "no_prev_evidence",
+      "absorbed_track_id": null
+     }
+    ]
+   }
+  }
+ },
+ "summary": {
+  "dd_current_call_sources": {
+   "duplicate_of_peng": 2
+  },
+  "recommended_call_sources": {
+   "duplicate_of_peng": 2
+  },
+  "finding_action_gang_not_in_claim_actions": "DD meld_ledger_rows 的 claim_actions=('chi','peng','ming_gang') 不含 'gang' → ledger_pass_00 的 action='gang' 在 gate0/gate1 都不出账（新2 的 gang_source 能判它，是否纳入账由 DD 裁决）",
+  "finding_dup_window": "DD 现行 _dup 未加时间窗；新2 提供 same_time_peng_duplicate(meld, melds, tol_s=1.0) 可直接替换"
+ }
+}

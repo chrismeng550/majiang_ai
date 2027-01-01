@@ -1,0 +1,234 @@
+{
+ "ledger_60_160": {
+  "files": [
+   "ledger_pass_00.json",
+   "ledger_pass_01.json"
+  ],
+  "n_melds": 15,
+  "by_action": {
+   "peng": 10,
+   "gang": 1,
+   "chi": 3,
+   "ming_gang": 1
+  },
+  "gang_records": [
+   {
+    "file": "ledger_pass_00.json",
+    "id": 5,
+    "t": 98.766,
+    "player": "下家",
+    "action": "gang",
+    "tile": "南风",
+    "n_tiles": 4,
+    "source": "meld_guard",
+    "uncertain": true,
+    "from_track_id": null,
+    "from_player_empty": true,
+    "claimed_discard_match": false,
+    "same_time_other_action_meld_ids": [
+     2
+    ],
+    "track_first_t_spread_s": 13.859,
+    "track_ids": [
+     81,
+     52,
+     61,
+     104
+    ],
+    "dup_track_ids_overlap": []
+   },
+   {
+    "file": "ledger_pass_01.json",
+    "id": 1,
+    "t": 78.875,
+    "player": "上家",
+    "action": "ming_gang",
+    "tile": "白板",
+    "n_tiles": 4,
+    "source": "meld_zone",
+    "uncertain": false,
+    "from_track_id": null,
+    "from_player_empty": true,
+    "claimed_discard_match": false,
+    "same_time_other_action_meld_ids": [
+     4
+    ],
+    "track_first_t_spread_s": 0.0,
+    "track_ids": [
+     41,
+     42,
+     43,
+     44
+    ],
+    "dup_track_ids_overlap": [
+     41,
+     43
+    ]
+   }
+  ],
+  "claimed_total": 4
+ },
+ "gt_60_160": {
+  "gt_rows_60_160": 1108,
+  "frames_with_meld_zone_labels": 25,
+  "max_group_size_hist": {
+   "1": 3,
+   "2": 1,
+   "3": 21
+  },
+  "max_group_size": 3,
+  "n_frames_with_4plus_group": 0,
+  "groups": {
+   "下家副露带|发财": 1,
+   "下家副露带|白板": 1,
+   "上家副露带|白板": 3,
+   "下家副露带|南风": 3,
+   "下家副露带|4万": 1,
+   "下家副露带|3万": 1,
+   "下家副露带|2万": 1
+  }
+ },
+ "caches_exploratory": {
+  "dense_40_100_s3": {
+   "frames": 201,
+   "t_range": [
+    40.0,
+    100.0
+   ],
+   "hand_total_removal_ge3": 15,
+   "hand_same_tile_removal_ge4": 0,
+   "meldzone_raw_4group_frames": 9,
+   "meldzone_dedup_4group_frames": 0,
+   "meldzone_dedup_3group_frames": 4,
+   "hand_single_removal_events": 38,
+   "hand_single_removal_no_table_match_5s": 18
+  },
+  "sparse_40_100_v5": {
+   "frames": 67,
+   "t_range": [
+    40.0,
+    99.4
+   ],
+   "hand_total_removal_ge3": 9,
+   "hand_same_tile_removal_ge4": 0,
+   "meldzone_raw_4group_frames": 3,
+   "meldzone_dedup_4group_frames": 0,
+   "meldzone_dedup_3group_frames": 1,
+   "hand_single_removal_events": 15,
+   "hand_single_removal_no_table_match_5s": 8
+  },
+  "dense_100_145_s3": {
+   "frames": 151,
+   "t_range": [
+    100.0,
+    145.0
+   ],
+   "hand_total_removal_ge3": 8,
+   "hand_same_tile_removal_ge4": 0,
+   "meldzone_raw_4group_frames": 82,
+   "meldzone_dedup_4group_frames": 0,
+   "meldzone_dedup_3group_frames": 134,
+   "hand_single_removal_events": 19,
+   "hand_single_removal_no_table_match_5s": 7
+  }
+ },
+ "shadow_melds": {
+  "shadow_tables_dense_40_100.json": {
+   "meld_rows": 3,
+   "meld_row_tiles": [
+    "白板",
+    "白板",
+    "南风"
+   ],
+   "hints_total": 5,
+   "hints_expired": 1
+  },
+  "shadow_tables_sparse_40_100.json": {
+   "meld_rows": 3,
+   "meld_row_tiles": [
+    "白板",
+    "南风",
+    "南风"
+   ],
+   "hints_total": 2,
+   "hints_expired": 0
+  },
+  "shadow_tables_dense_100_145.json": {
+   "meld_rows": 8,
+   "meld_row_tiles": [
+    "白板",
+    "南风",
+    "2万",
+    "2万",
+    "南风",
+    "发财",
+    "2万",
+    "北风"
+   ],
+   "hints_total": 0,
+   "hints_expired": 0
+  }
+ },
+ "shadow_hint_latency": {
+  "per_file": {
+   "shadow_tables_dense_40_100.json": [
+    {
+     "t": 66.7,
+     "tile": "发财",
+     "consumed": true,
+     "latency_s": 0.3
+    },
+    {
+     "t": 76.0,
+     "tile": "白板",
+     "consumed": true,
+     "latency_s": -0.3
+    },
+    {
+     "t": 80.5,
+     "tile": "5条",
+     "consumed": true,
+     "latency_s": 3.0
+    },
+    {
+     "t": 83.5,
+     "tile": "5条",
+     "consumed": false,
+     "latency_s": null
+    },
+    {
+     "t": 100.0,
+     "tile": "4万",
+     "consumed": true,
+     "latency_s": -0.3
+    }
+   ],
+   "shadow_tables_sparse_40_100.json": [
+    {
+     "t": 77.8,
+     "tile": "白板",
+     "consumed": true,
+     "latency_s": -0.9
+    },
+    {
+     "t": 84.1,
+     "tile": "5条",
+     "consumed": true,
+     "latency_s": -0.9
+    }
+   ],
+   "shadow_tables_dense_100_145.json": []
+  },
+  "consumed": 6,
+  "total": 7,
+  "latencies": [
+   0.3,
+   -0.3,
+   3.0,
+   -0.3,
+   -0.9,
+   -0.9
+  ],
+  "consumed_gt_1s": 1
+ }
+}

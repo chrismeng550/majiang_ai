@@ -1,0 +1,46 @@
+{
+ "new_flags_default": {
+  "MAHJONG_GANG_CANDIDATE_SHADOW": "0",
+  "MAHJONG_F8_HINT_DECAY_SHADOW": "0"
+ },
+ "ledger_gate_flag_default": "0",
+ "flag_lines_check": {
+  "counts": {
+   "MAHJONG_GANG_CANDIDATE_SHADOW": 1,
+   "MAHJONG_F8_HINT_DECAY_SHADOW": 1
+  },
+  "defaults": {
+   "MAHJONG_GANG_CANDIDATE_SHADOW": "0",
+   "MAHJONG_F8_HINT_DECAY_SHADOW": "0"
+  },
+  "ok": true
+ },
+ "payload_sha256": {
+  "unset": "495b7f246cf8bfa20ae27838c6a718d7867981b30ec54f6ebc62b44e0f057b6c",
+  "env_0": "495b7f246cf8bfa20ae27838c6a718d7867981b30ec54f6ebc62b44e0f057b6c",
+  "env_1": "495b7f246cf8bfa20ae27838c6a718d7867981b30ec54f6ebc62b44e0f057b6c",
+  "ledger_gate_on_my_0": "495b7f246cf8bfa20ae27838c6a718d7867981b30ec54f6ebc62b44e0f057b6c",
+  "ledger_gate_on_my_1": "495b7f246cf8bfa20ae27838c6a718d7867981b30ec54f6ebc62b44e0f057b6c"
+ },
+ "byte_identical": true,
+ "byte_identical_under_ledger_gate": true,
+ "prod_reference_check": {
+  "checked_files": 150,
+  "hits": [
+   {
+    "file": "mahjong\\tm_melds.py",
+    "line": 676,
+    "token": "gang_candidate",
+    "gated_by_ledger_flag": true
+   }
+  ],
+  "ungated_hits": [],
+  "clean_when_default_off": true
+ },
+ "run_shadow_flag_off_no_consume": {
+  "ok": true,
+  "error": ""
+ },
+ "note": "新模块零无条件生产调用点（唯一引用在 DD 默认关闸门 MAHJONG_GANG_SOURCE_LEDGER='0' 内）；默认关（'0'）与显式开（'1'）下 API payload 逐字节相同；默认关时 run_shadow 不迭代帧流（零消费）。",
+ "all_ok": true
+}

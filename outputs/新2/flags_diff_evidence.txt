@@ -1,0 +1,18 @@
+# 新2 r3 flags.py 存证（git diff，含其他角色在途行；新2 仅以下两行）
+# 时间: 2027-01-01 15:31:26
+
++    "MAHJONG_HAND_HINT_LOWER_BOUND": "0",   # DS 1400 修复轮 F1：_hint_active 补下界（hint 时刻之后的轨迹才可消费，负时间差返回 False）
++    "MAHJONG_HAND_HINT_PREDEAL_NO_CONSUME": "0",  # DS 1400 修复轮 F2：predeal（开局旧物）轨迹永不消费 hand hint（不变量，防发牌帧 hint 被旧轨迹偷走）
++    "MAHJONG_HAND_HINT_KEEP_FIRST": "0",    # DS 1400 修复轮 F4：连续 discard 不无条件 overwrite——未消费 hint 走惰性 FIFO 队列（keep-first）
++    "MAHJONG_HAND_HINT_LABEL_MATCH_CLEAR": "0",  # DS 1400 修复轮 F5/F6：hand 证据被轮转信任压制的分支只在牌名与轨迹一致时受控清 hint
++    "MAHJONG_HAND_V2_MANUAL_RESET": "0",    # DS 1400 修复轮 F3：POST /hand 手动改手牌后同步 reset v2 HandEvidenceTracker（防假 discard 误删真手牌）
++    "MAHJONG_HAND_V2_UNDO_SYNC": "0",    # DS 修复轮 R3：undo/event_delete 本家 discard/draw 后同步 reset v2 tracker（防 confirming 拖延链与假 discard 污染 hand 锚；hand_lock 不回滚）
++    "MAHJONG_GANG_SOURCE_LEDGER": "0",  # DD 1730 轮：meld_ledger_rows 对杠类 4 张组按 gang_source 五值枚举分账（新2 方案；仅 claimed_discard 记吸收行，其余 gang_skipped 审计行 0 笔；默认关=4a0dea1 逐字节等价）
++    "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）。门控说明：worker 侧由本环境变量控制（仅离线采集脚本子进程置 1）；前端侧与此变量无关，由 URL 参数 ?beatprobe=1 门控（glasses_js.py，生产 URL 不带参数时零额外逻辑）。
++    "MAHJONG_GT_REVIEW_TOOL": "0",   # 新3 1720轮：GT校对工具登记（tools/gt_review/ 纯离线CLI）；生产代码零消费点，仅工具内"打开视频"动作门控；默认关=生产链路逐字节等价
++    "MAHJONG_GANG_CANDIDATE_SHADOW": "0",  # 新2 C线探索：杠候选证据链影子（纯离线/无生产调用点；默认关=生产链路逐字节等价）
++    "MAHJONG_F8_HINT_DECAY_SHADOW": "0",   # 新2 C线探索：F8 hint 超时降权影子（无生产调用点；默认关=生产链路逐字节等价）
+
+## 新2 两行原文（grep 行号）
+192:    "MAHJONG_GANG_CANDIDATE_SHADOW": "0",  # 新2 C线探索：杠候选证据链影子（纯离线/无生产调用点；默认关=生产链路逐字节等价）
+193:    "MAHJONG_F8_HINT_DECAY_SHADOW": "0",   # 新2 C线探索：F8 hint 超时降权影子（无生产调用点；默认关=生产链路逐字节等价）

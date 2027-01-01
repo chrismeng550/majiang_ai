@@ -1,0 +1,88 @@
+{
+ "source": "evidence:evidence_smoke.jsonl",
+ "n_frames": 11,
+ "duration_s": 60.0,
+ "hints_total": 4,
+ "n_internal_excluded": 1,
+ "hints_consumed": 3,
+ "hints_expired": 1,
+ "hints_open": 0,
+ "expired_rate": 0.25,
+ "consumed_age_s": [
+  0.0,
+  2.0,
+  5.0
+ ],
+ "age_buckets": {
+  "le_0.8": 1,
+  "0.8_1.5": 0,
+  "1.5_3.0": 1,
+  "gt_3.0": 1
+ },
+ "consumed_downweighted": 2,
+ "consumed_zero_weight": 1,
+ "consumed_should_anchor": 2,
+ "rate_per_min": 4.0,
+ "expected_per_window_100s": 6.67,
+ "windows_needed_for_target": 9,
+ "target_hints": 60,
+ "window_s": 100.0,
+ "rows": [
+  {
+   "oid": 1,
+   "t": 1.0,
+   "tile": "5万",
+   "src": "external",
+   "consumed": true,
+   "expired": false,
+   "age_at_consume_s": 0.0,
+   "weight_at_consume": 1.0,
+   "downweighted": false,
+   "zero_weight": false,
+   "should_anchor": true
+  },
+  {
+   "oid": 3,
+   "t": 30.0,
+   "tile": "2万",
+   "src": "external",
+   "consumed": true,
+   "expired": false,
+   "age_at_consume_s": 2.0,
+   "weight_at_consume": 0.454545,
+   "downweighted": true,
+   "zero_weight": false,
+   "should_anchor": true
+  },
+  {
+   "oid": 4,
+   "t": 40.0,
+   "tile": "3筒",
+   "src": "external",
+   "consumed": true,
+   "expired": false,
+   "age_at_consume_s": 5.0,
+   "weight_at_consume": 0.0,
+   "downweighted": true,
+   "zero_weight": true,
+   "should_anchor": false
+  },
+  {
+   "oid": 5,
+   "t": 50.0,
+   "tile": "9条",
+   "src": "external",
+   "consumed": false,
+   "expired": true,
+   "age_at_consume_s": null,
+   "weight_at_consume": null,
+   "downweighted": false,
+   "zero_weight": false,
+   "should_anchor": null
+  }
+ ],
+ "t_range": [
+  0.0,
+  60.0
+ ]
+}
