@@ -1,0 +1,46 @@
+{
+ "probe": "r6_dense_reconcile_probe.py v2.2（R7 轮复跑 165-185s，同脚本同段；档位归属口径）",
+ "run": {
+  "seg": [165.0, 185.0],
+  "n_events": 7,
+  "n_aux_total": 14,
+  "aux_assigned": 14,
+  "aux_residual": [],
+  "n_grabs_total": 14,
+  "hist_hit_grabs": 14,
+  "grabbed_dist": {"2": 7},
+  "zero_grab_events": [],
+  "future_frame_violations": 0,
+  "RECONCILE": "CLOSED: aux_total(14) = grabs(14) + residual(0)",
+  "VERDICT": "CLOSED_OK"
+ },
+ "events_grab_detail": [
+  {"store_t": 168.016, "trig_t": 166.5, "lag": 0.89, "grabbed": 2, "grabs": [{"aux_ts": 165.9, "offset": -0.6}, {"aux_ts": 166.2, "offset": -0.3}]},
+  {"store_t": 169.813, "trig_t": 168.906, "lag": 0.609, "grabbed": 2, "grabs": [{"aux_ts": 168.306, "offset": -0.6}, {"aux_ts": 168.606, "offset": -0.3}]},
+  {"store_t": 171.922, "trig_t": 171.016, "lag": 0.609, "grabbed": 2, "grabs": [{"aux_ts": 170.416, "offset": -0.6}, {"aux_ts": 170.716, "offset": -0.3}]},
+  {"store_t": 174.031, "trig_t": 173.438, "lag": 0.61, "grabbed": 2, "grabs": [{"aux_ts": 172.838, "offset": -0.6}, {"aux_ts": 173.138, "offset": -0.3}]},
+  {"store_t": 177.985, "trig_t": 177.047, "lag": 0.937, "grabbed": 2, "grabs": [{"aux_ts": 176.447, "offset": -0.6}, {"aux_ts": 176.747, "offset": -0.3}]},
+  {"store_t": 180.422, "trig_t": 179.531, "lag": 0.313, "grabbed": 2, "grabs": [{"aux_ts": 178.931, "offset": -0.6}, {"aux_ts": 179.231, "offset": -0.3}]},
+  {"store_t": 182.547, "trig_t": 181.922, "lag": 1.203, "grabbed": 2, "grabs": [{"aux_ts": 181.322, "offset": -0.6}, {"aux_ts": 181.622, "offset": -0.3}]}
+ ],
+ "口径统一（任务 2 核心交付）": {
+  "唯一口径": "dense 链路三层计量（对齐 RT dense_计量口径定义_v1.md，outputs/handoff_1710/RT/）——",
+  "layer1_gap档位": "触发帧 dense 块 PLAY_DENSE_GAPS=(-0.6,-0.3) 两档迭代数（无论是否发起读取）；每事件≤2；代码审阅口径",
+  "layer2_aux尝试": "_aux_read 实际发起的 reader_aux.read_at 调用（含失败/None）；探针 wrapped_read_at seq>0 实例计数；每事件≤2",
+  "layer3_grabbed": "_aux_read 返回非 None 且 resize append 进 recent_frames 的成功帧；探针档位归属（aux ts == trig_t+k, k∈GAPS）逐事件对账；每事件≤2（=预算① PLAY_DENSE_MAX_FRAMES）",
+  "恒等式": "gap档位 >= aux尝试 >= grabbed；DS 探针 aux_log 计数的是 aux 尝试（layer2）——read_at 被调即记，未区分返回 None；本轮 14/14 全成功（aux尝试==grabbed），档位归属 14/14 对齐",
+  "三方数字对齐解释": {
+   "DS_R5(165-185)": "触发8/aux16/grabbed8——aux16=8事件×2档=layer1 gap档位口径；grabbed8=layer3；4事件0-grab（MIN_INTERVAL 配额占用，非 lag 拒绝）",
+   "DS_R6(165-185)": "触发6/aux11/grabbed11——本轮运行变异：6 触发全 grab（R6 verdict jsonl 行明细）；R5 的 8 触发含 2 个跨轮边界差异",
+   "DS_R7本轮(165-185)": "触发7/aux14/grabbed14——7 触发全 2 帧 grab；触发数 6/7/8 的轮间方差=触发判定链在段边界的运行变异（auto 采集时序），非口径差",
+   "RT_R6(165-185 recheck)": "触发6（r6_denseprobe_recheck_rows.jsonl）——与 DS_R6 同段触发数一致",
+   "RT_R6/R7 mini probe(160-260)": "aux_reads_total=50/48 含非 dense 调用（暂停探针/回看补帧），不可与 DS 的 dense 段 aux 直接对比；dense grabbed 23/29 与 DS layer3 同口径可比"
+  },
+  "统一表述规范": "引用追拍成功帧用 grabbed；引用档位尝试数注明 gap档位；引用 _aux_read 总调用注明含非 dense 调用（对齐 RT 口径定义 v1.0 §3）"
+ },
+ "判据": {
+  "同脚本同段复跑": "PASS（r6_dense_reconcile_probe.py，165-185，非好段非留出段）",
+  "探针口径闭合": "PASS（aux_total 14 = grabbed 14 + residual 0；档位对齐 14/14；未来帧违规 0）",
+  "三方数字方差解释": "PASS（触发数方差=运行变异；aux 口径差=layer1 vs layer2 vs 含非 dense 三种计数点，见上方对齐表）"
+ }
+}
