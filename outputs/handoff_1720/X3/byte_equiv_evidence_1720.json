@@ -1,0 +1,32 @@
+{
+ "round": "新3_1720",
+ "generated_at": "2027-01-01T14:25:31",
+ "flag": "MAHJONG_GT_REVIEW_TOOL",
+ "flags_py_sha256": "b8ac6aacee97bfc5eb8a7c28a7edb3340bf0be316a8d82706ce0ab2287e30e6a",
+ "e1_static_zero_consumers": {
+  "production_py_count": 153,
+  "consumers": [],
+  "ok": true
+ },
+ "e2_payload_byte_equal": {
+  "with": {
+   "bytes": 15515,
+   "sha256": "00fd9a30007b03aaec9d12eff15bfaa8f4ab2f7ad7f7ead38cdadb4f8890de7e"
+  },
+  "without": {
+   "bytes": 15515,
+   "sha256": "00fd9a30007b03aaec9d12eff15bfaa8f4ab2f7ad7f7ead38cdadb4f8890de7e"
+  },
+  "ok": true
+ },
+ "e3_describe_flags_diff": {
+  "only_with": [
+   "MAHJONG_GT_REVIEW_TOOL"
+  ],
+  "only_without": [],
+  "value_diff": [],
+  "ok": true
+ },
+ "flags_restore_ok": true,
+ "verdict": "PASS"
+}

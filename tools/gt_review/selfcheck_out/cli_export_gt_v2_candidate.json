@@ -1,0 +1,205 @@
+{
+ "gt_version": "gt_v2_candidate",
+ "derived_from": {
+  "gt_version": "gt_v1",
+  "src": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv",
+  "src_sha256": "080f09b843d84029cb81598a440ad2ad6b6b899888a0734e1d516d4c937d32fd"
+ },
+ "video": "",
+ "seg": [
+  60.0,
+  157.4
+ ],
+ "protocol": "半自动预标+用户校对(gt_review v1)；只标打牌事件(时间,打牌者,牌名)；每事件=一次打牌",
+ "review_meta": {
+  "reviewer": "冒烟",
+  "reviewed_at": "2027-01-01T14:25:38",
+  "tool": "tools/gt_review v1",
+  "counts": {
+   "total": 10,
+   "keep": 9,
+   "delete": 1,
+   "edit": 0,
+   "pending": 0,
+   "added": 0
+  }
+ },
+ "passes": {
+  "pass_00": {
+   "events": [
+    {
+     "t": 60.0,
+     "tile": "?",
+     "owner": "对家",
+     "owner_source": "turn",
+     "conf": "med",
+     "needs_tile": true,
+     "needs_owner_check": false
+    },
+    {
+     "t": 61.5,
+     "tile": "西风",
+     "owner": "下家",
+     "owner_source": "turn",
+     "conf": "med",
+     "needs_tile": false,
+     "needs_owner_check": false
+    },
+    {
+     "t": 66.0,
+     "tile": "北风",
+     "owner": "上家",
+     "owner_source": "turn_recovered",
+     "conf": "low",
+     "needs_tile": false,
+     "needs_owner_check": true
+    },
+    {
+     "t": 70.2,
+     "tile": "2万",
+     "owner": "我",
+     "owner_source": "hand",
+     "conf": "high",
+     "needs_tile": false,
+     "needs_owner_check": false
+    },
+    {
+     "t": 74.8,
+     "tile": "9条",
+     "owner": "下家",
+     "owner_source": "turn",
+     "conf": "med",
+     "needs_tile": false,
+     "needs_owner_check": false
+    }
+   ]
+  },
+  "pass_01": {
+   "events": [
+    {
+     "t": 63.1,
+     "tile": "东风",
+     "owner": "对家",
+     "owner_source": "turn",
+     "conf": "med",
+     "needs_tile": false,
+     "needs_owner_check": false
+    },
+    {
+     "t": 80.0,
+     "tile": "1筒",
+     "owner": "上家",
+     "owner_source": "turn",
+     "conf": "med",
+     "needs_tile": false,
+     "needs_owner_check": false
+    },
+    {
+     "t": 100.5,
+     "tile": "7万",
+     "owner": "我",
+     "owner_source": "hand",
+     "conf": "high",
+     "needs_tile": false,
+     "needs_owner_check": false
+    },
+    {
+     "t": 157.4,
+     "tile": "?",
+     "owner": "下家",
+     "owner_source": "det",
+     "conf": "low",
+     "needs_tile": true,
+     "needs_owner_check": true
+    }
+   ]
+  }
+ },
+ "changelog": [
+  {
+   "pass_id": "pass_00",
+   "src_index": 0,
+   "t_s": 60.0,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  },
+  {
+   "pass_id": "pass_00",
+   "src_index": 1,
+   "t_s": 61.5,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  },
+  {
+   "pass_id": "pass_00",
+   "src_index": 2,
+   "t_s": 63.55,
+   "action": "delete",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟",
+   "old": {
+    "t": 63.55,
+    "tile": "5筒",
+    "owner": "我"
+   }
+  },
+  {
+   "pass_id": "pass_00",
+   "src_index": 3,
+   "t_s": 66.0,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  },
+  {
+   "pass_id": "pass_00",
+   "src_index": 4,
+   "t_s": 70.2,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  },
+  {
+   "pass_id": "pass_00",
+   "src_index": 5,
+   "t_s": 74.8,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  },
+  {
+   "pass_id": "pass_01",
+   "src_index": 6,
+   "t_s": 63.1,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  },
+  {
+   "pass_id": "pass_01",
+   "src_index": 7,
+   "t_s": 80.0,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  },
+  {
+   "pass_id": "pass_01",
+   "src_index": 8,
+   "t_s": 100.5,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  },
+  {
+   "pass_id": "pass_01",
+   "src_index": 9,
+   "t_s": 157.4,
+   "action": "keep",
+   "at": "2027-01-01T14:25:38",
+   "reviewer": "冒烟"
+  }
+ ]
+}
