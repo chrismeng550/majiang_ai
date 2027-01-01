@@ -70,6 +70,15 @@ def run_child(out_jsonl: Path, out_summary: Path, start: float, end: float) -> N
             pick_wall = pend.pop("_pick_wall")
             store_end = pend.pop("_store_end_wall", None)
             pend["loop_gap_ms"] = round((now - pick_wall) * 1000.0, 2)
+            # R5 修复 s5 artifact：dense 追拍（read_at s5 计数）发生在 wrapped_store 构造
+            # pending 行之后、本 pick 之前——落行时从 cur 实时补取，不再用 store 时点快照。
+            # cur 尚未被 clear（clear 在下方），s5 键仍在。
+            if cur.get("s5_aux_read_n", 0) > 0:
+                pend["s5_aux_read_ms"] = round(cur.get("s5_aux_read_ms", 0.0), 2)
+                pend["s5_aux_read_n"] = cur.get("s5_aux_read_n", 0)
+                seg_sum_extra_s5 = pend["s5_aux_read_ms"]
+            else:
+                seg_sum_extra_s5 = 0.0
             # 精确归账：process = pick→store_end（帧内工作段）；post_store = store_end→下一 pick
             if store_end is not None:
                 pend["process_ms"] = round((store_end - pick_wall) * 1000.0, 2)
@@ -94,7 +103,7 @@ def run_child(out_jsonl: Path, out_summary: Path, start: float, end: float) -> N
                        + pend.get("pre_analyze_ms", 0.0) + pend["s3_analyze_ms"]
                        + pend.get("pre_mem_ms", 0.0) + pend["s3_memory_ms"]
                        + pend.get("pre_store_ms", 0.0) + pend["s4_store_ms"]
-                       + pend.get("s5_aux_read_ms", 0.0))
+                       + seg_sum_extra_s5)
             pend["seg_sum_ms"] = round(seg_sum, 2)
             pend["unaccounted_ms"] = round(max(0.0, pend["loop_gap_ms"] - seg_sum), 2)
             pend["unaccounted_pct"] = round(100.0 * pend["unaccounted_ms"] / max(1.0, pend["loop_gap_ms"]), 1)
@@ -369,11 +378,12 @@ def main() -> None:
     SLOT_DIR.mkdir(parents=True, exist_ok=True)
     if any(SLOT_DIR.iterdir()):
         raise SystemExit(f"CPU slot busy: {[p.name for p in SLOT_DIR.iterdir()]}")
-    jsonl_path = HERE / "beat_rows.jsonl"
-    summary_path = HERE / "beat_summary.json"
+    # R5 修复：--out-jsonl/--out-summary 此前被忽略（写死 beat_rows.jsonl），现按参数落盘
+    jsonl_path = Path(args.out_jsonl) if args.out_jsonl else HERE / "beat_rows.jsonl"
+    summary_path = Path(args.out_summary) if args.out_summary else HERE / "beat_summary.json"
     LOCK_PATH.write_text(json.dumps({
         "owner": "RT_1710_beat", "pid": os.getpid(), "ts": time.time(),
-        "seg": [START, END], "video": VIDEO,
+        "seg": [args.start, args.end], "video": VIDEO,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     try:
         env = dict(os.environ)
