@@ -1,13 +1,15 @@
-GT 校对工具自检 · 新3 · 2027-01-01T14:25:32
-Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
+GT 校对工具自检 · 新3 改版 v2 · 2027-01-01T16:26:54
+Python: 3.12.10  工作区: D:\AI-Projects\mahjong_ai_v1
 
 == S1 合成示例 CSV + init 只读导入 ==
-[OK] 导入 10 条预标 -> d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\sample_work
-     来源(只读未动): d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\sample_prelabel.csv
-     下一步: python tools/gt_review/gt_review.py review --work d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\sample_work
+[OK] 导入 10 条预标 -> D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\sample_work
+     来源(只读未动): D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\sample_prelabel.csv (gt_version=csv:noseg)
+     seg 分布: {'60-160': 10}
+     下一步: python tools/gt_review/gt_review.py review --work D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\sample_work
   [PASS] S1 导入条目数=10 :: n=10
   [PASS] S1 needs_tile 识别=2
   [PASS] S1 判定全空(未校)
+  [PASS] S1 无 seg 列时按 t_s 推断(全 60-160) :: ['60-160']
   [PASS] S1 示例源文件未被改动
 
 == S2 逐条校对动作（留/删/改/补漏） ==
@@ -23,16 +25,17 @@ Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
   [PASS] S3 重开会话改后值保留(第3条 owner=上家)
   [PASS] S3 进度文件 cursor/done/total :: done=11 total=11
 
-== S4 导出 gt_v2 候选（含变更记录） ==
-  [PASS] S4 导出 3 件套存在 :: export_A.json; export_A_gt_v2_candidate.json; export_A_校对后.csv
-  [PASS] S4 gt_version=gt_v2_candidate
+== S4 导出 gt_checked_v1（含变更记录与 owner 未核声明） ==
+  [PASS] S4 导出三件套存在 :: export_A.json; export_A_gt_checked_60-160_gt_v1.json; export_A_校对后.csv
+  [PASS] S4 文件名=gt_checked_{seg}_gt_v1(对齐 DS 引用) :: export_A_gt_checked_60-160_gt_v1.json
+  [PASS] S4 gt_version=gt_checked_v1(废止旧叫法) :: gt_checked_v1
   [PASS] S4 被删条目不在 GT 候选(原61.5s西风)
   [PASS] S4 改后值生效(63.55s 5条/上家)
   [PASS] S4 补漏条目进 GT 候选(95.5s 3万/上家)
-  [PASS] S4 事件字段与 GEMMA 对齐(t/tile/owner/owner_source/conf/needs_tile/needs_owner_check)
-  [PASS] S4 changelog 含 keep/delete/edit/add 记录 :: n=11
-  [PASS] S4 derived_from 指回 gt_v1 且带源 sha256
-  [PASS] S4 校对后 CSV 表头与 GEMMA 逐列一致
+  [PASS] S4 事件字段含协议 §5 基础字段+arb+owner_unverified
+  [PASS] S4 changelog 含 keep/delete/edit/kept_unverified 无漏记 :: n=11
+  [PASS] S4 derived_from 指回源版本且带源 sha256 :: csv:noseg
+  [PASS] S4 校对后 CSV 表头=协议首段 10 列+arb 回填列 :: ['pass', 't_s', 'tile', 'owner', 'owner_source', 'conf', 'needs_tile', 'needs_owner_check', '用户判定(留/删/改)', '改后值', 'arb']
   [PASS] S4 校对后 CSV 行数=11(10原始+1补漏) :: rows=11
   [PASS] S4 CSV 判定列已填(删/改可见)
   [PASS] S4 源示例 CSV 未被改动
@@ -44,33 +47,114 @@ Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
   [PASS] S5 owner 一致率=7/8(分母=双方都保留对) :: {'same': 7, 'total': 8, 'rate': 0.875, 'denominator_note': '分母=双方都保留(keep/edit)且对齐的条目对'}
   [PASS] S5 tile 一致率=7/8 :: {'same': 7, 'total': 8, 'rate': 0.875, 'denominator_note': '分母=双方都保留(keep/edit)且对齐的条目对'}
   [PASS] S5 小样本提示存在 :: 样本量小（<30 对），一致率仅作参考，不作为结论性数字
-  [PASS] S5 分歧含 original/added_only_B 两类 :: {'added_only_B', 'original', 'added'}
-  [PASS] S5 仲裁产物 4 件落盘 :: arbitration_decision.json; arbitrated.json; arbitrated_gt_v2_candidate.json; arbitrated_校对后.csv
-  [PASS] S5 仲裁决定文件含 arbitrate 记录(chosen=a) :: n=2
+  [PASS] S5 分歧含 original/added_only_B 两类 :: {'added_only_B', 'added', 'original'}
+  [PASS] S5 仲裁产物 4 件落盘 :: arbitration_decision.json; arbitrated.json; arbitrated_gt_checked_60-160_gt_v1.json; arbitrated_校对后.csv
+  [PASS] S5 仲裁版 GT 产物名=gt_checked_{seg}_gt_v1 :: arbitration_decision.json; arbitrated.json; arbitrated_gt_checked_60-160_gt_v1.json; arbitrated_校对后.csv
+  [PASS] S5 仲裁决定文件含 arbitrate 记录(chosen=a, arb=arbitrated) :: n=2
   [PASS] S5 仲裁取 A 侧(第3条 owner=上家)
   [PASS] S5 pick=a 时 B 侧单侧补漏不并入
   [PASS] S5 缺省仲裁并入 B 侧单侧补漏(120s 7万)
   [PASS] S5 缺省仲裁并入含 arbitrate_add_from_b 记录
-  [PASS] S5 仲裁版 gt_v2 候选可读
+  [PASS] S5 仲裁版 gt_checked 产物可读
 
 == S6 CLI 交互冒烟（真实 stdin 管道路径） ==
-  [PASS] S6 init 子进程退出码 0 :: on tools/gt_review/gt_review.py review --work d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\cli_smoke_work
+  [PASS] S6 init 子进程退出码 0 :: on tools/gt_review/gt_review.py review --work D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\cli_smoke_work
 
   [PASS] S6 review 子进程退出码 0
   [PASS] S6 交互判定落盘(第1条留/第3条删) :: v0=keep v2=delete
-  [PASS] S6 export 子进程退出码 0(其余条目按 allow-pending 拒绝→未决条目存在) :: 未决条目应阻断导出（保护机制生效）
+  [PASS] S6 export 子进程退出码 0(未决条目阻断导出→保护机制生效) :: 未决条目应阻断导出
   [PASS] S6 export --allow-pending 退出码 0
-  [PASS] S6 CLI 导出三件套存在
+  [PASS] S6 CLI 导出三件套存在(gt_checked 命名)
 
 == S7 真实 GEMMA 预标 CSV 只读冒烟（60–160s 判据段；原文件零改动） ==
-[OK] 导入 105 条预标 -> d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\real_smoke_work
-     来源(只读未动): d:\AI-Projects\mahjong_ai_v1\outputs\handoff_1610\GEMMA\gt_prelabel_60_160_gt_v1_校对清单.csv
-     下一步: python tools/gt_review/gt_review.py review --work d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\real_smoke_work
+[OK] 导入 105 条预标 -> D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\real_smoke_work
+     来源(只读未动): D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1610\GEMMA\gt_prelabel_60_160_gt_v1_校对清单.csv (gt_version=csv:noseg)
+     seg 分布: {'60-160': 105}
+     下一步: python tools/gt_review/gt_review.py review --work D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\real_smoke_work
   [PASS] S7 真实导入 105 条 :: n=105
   [PASS] S7 pass 分布 57/48 :: {'pass_00': 57, 'pass_01': 48}
   [PASS] S7 needs_tile=Y 12 条 / needs_owner_check=Y 5 条
+  [PASS] S7 留出段防线不触发(GEMMA 清单无封存窗条目)
   [PASS] S7 GEMMA 原文件 sha256 未变(只读未动)
   [PASS] S7 冒烟工作目录已清理(不留真实 GT 副本)
 
 == S8 纪律自证（剥离注释后的代码本体不得引用留出段） ==
   [PASS] S8 代码本体无留出段/序列化访问(零引用) :: 留出段仅以封存说明存在于文档字符串，无数据访问
+
+== S9 命名改版（gt_checked_v1 落地，旧叫法零残留） ==
+  [PASS] S9 工具源码+README 无旧叫法残留 :: 0 处
+  [PASS] S9 产物文件名与字段均为 gt_checked 命名 :: gt_checked_v1
+
+== S10 owner 未核防线（显式标记+声明，绝不静默） ==
+  [PASS] S10 文件头声明 kept_unverified_count=8(未校条目数) :: {'rule': '协议 v2 §2 owner 逐条核（无抽查豁免）；未核条目进候选但逐条标记 owner_unverified=true，不静默', 'owner_unverified_definition': '未校条目(allow-pending 保留)；或 GEMMA needs_owner_check=Y 而校对未改 owner 的条目', 'owner_unverified_count': 8, 'kept_unverified_count': 8, 'flagged_unverified_count': 0}
+  [PASS] S10 owner_unverified_count=8(全为未校条目；已校2条无待核标记) :: {'rule': '协议 v2 §2 owner 逐条核（无抽查豁免）；未核条目进候选但逐条标记 owner_unverified=true，不静默', 'owner_unverified_definition': '未校条目(allow-pending 保留)；或 GEMMA needs_owner_check=Y 而校对未改 owner 的条目', 'owner_unverified_count': 8, 'kept_unverified_count': 8, 'flagged_unverified_count': 0}
+  [PASS] S10 声明含规则与定义文字(可审计) :: 协议 v2 §2 owner 逐条核（无抽查豁免…
+  [PASS] S10 gt_checked 逐条标记 owner_unverified=True 条数=8 :: n=8/9
+  [PASS] S10 未校条目判定列留空(不伪造判定) :: 空判定=8
+  [PASS] S10 已校但待核未改条目计入 flagged_unverified_count=2(索引3/9) :: {'rule': '协议 v2 §2 owner 逐条核（无抽查豁免）；未核条目进候选但逐条标记 owner_unverified=true，不静默', 'owner_unverified_definition': '未校条目(allow-pending 保留)；或 GEMMA needs_owner_check=Y 而校对未改 owner 的条目', 'owner_unverified_count': 2, 'kept_unverified_count': 0, 'flagged_unverified_count': 2}
+
+== S11 扩段清单适配（gt_v2 扩段 CSV 只读冒烟 + seg 过滤） ==
+[OK] 导入 170 条预标 -> D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\ext_smoke_work
+     来源(只读未动): D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1610\GEMMA\gt_prelabel_ext_gt_v2_校对清单.csv (gt_version=csv:seg)
+     seg 分布: {'160-260': 117, '260-360': 53}
+     下一步: python tools/gt_review/gt_review.py review --work D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\ext_smoke_work
+  [PASS] S11 扩段导入 170 条 :: n=170
+  [PASS] S11 seg 分布 117/53(与 GEMMA 一致) :: {'160-260': 117, '260-360': 53}
+  [PASS] S11 表头扩展兼容(11 列含 seg)
+  [PASS] S11 留出段防线不触发(扩段预标已剔除封存窗事件)
+  [PASS] S11 --seg 过滤视图 117/53 :: 117/53
+  [PASS] S11 seg 过滤视图校对落盘(条目 verdict=keep)
+  [PASS] S11 扩段 CSV sha256 未变(只读未动)
+  [PASS] S11 扩段冒烟工作目录已清理(不留真实 GT 副本)
+
+== S12 独立事件计数（示例手算 + 真实预标口径冒烟） ==
+  [PASS] S12 存活事件=7 :: 7
+  [PASS] S12 跨趟配对=2(3万/?) :: 2
+  [PASS] S12 独立事件=5(手算一致) :: 5
+  [PASS] S12 边界 Δt=2.2s 不配(9条 各自独立)
+  [PASS] S12 count-events CLI 退出码 0(真实预标 105 条口径)
+  [PASS] S12 真实预标 alive=105 :: 105
+  [PASS] S12 独立事件 ≤ 存活事件(去重方向正确) :: pairs=13 unique=92
+
+== S13 交互仲裁（decisions 注入 + CLI stdin 管道 + 存疑路径） ==
+  [PASS] S13 注入 decisions 驱动仲裁落盘(决定数=2) :: 决定=3 总分歧=4
+  [PASS] S13 按B定案(第3条 owner=对家, arb=arbitrated) :: owner=对家 arb=arbitrated
+  [PASS] S13 存疑条目 owner=unknown(协议 §4 不强行二选一) :: owner=unknown
+  [PASS] S13 存疑条目 arb=disputed :: arb=disputed
+  [PASS] S13 存疑条目计入 counts.arb_disputed :: {'total': 12, 'keep': 10, 'delete': 1, 'edit': 1, 'added': 2, 'arb_disputed': 1, 'arb_arbitrated': 2}
+  [PASS] S13 CLI 交互仲裁退出码 0(stdin 管道)
+  [PASS] S13 CLI 仲裁产物含 gt_checked 命名
+  [PASS] S13 仲裁 CSV 含 arb 列 :: ['pass', 't_s', 'tile', 'owner', 'owner_source', 'conf', 'needs_tile', 'needs_owner_check', '用户判定(留/删/改)', '改后值', 'arb']
+  [PASS] S13 仲裁 CSV arb 列含 disputed 值 :: {'', 'arbitrated', 'disputed'}
+  [PASS] S13 CLI 交互仲裁 c 分支退出码 0(stdin 喂 c+改后值)
+  [PASS] S13 c 分支生效(第3条 edit 8万/我, arb=arbitrated) :: v=edit e={'tile': '8万', 'owner': '我'} arb=arbitrated
+  [PASS] S13 c 分支后第二条按 b(B 侧 delete) :: v=delete
+
+== S14 o 命令调用路径（mock os.startfile + 开关门控） ==
+  [PASS] S14 开关默认关时 o 不调用 startfile :: [提示] 打开视频动作默认关。设 MAHJONG_GT_REVIEW_TOOL=
+  [PASS] S14 开关开启时 startfile 收到视频路径 :: ['D:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv']
+  [PASS] S14 返回 [OK] 提示 :: [OK] 已用系统默认播放器打开: D:\AI-Projects\mahjong
+
+== S15 README 口径冻结与人工验证步骤 ==
+  [PASS] S15 README 含一致率分母口径冻结附录
+  [PASS] S15 README 含 o 命令人工验证步骤
+  [PASS] S15 README 含 gt 命名链说明(gt_v1/gt_v2/gt_checked_v1 不混用)
+
+== S16 DS 消费端对接冒烟（gt_checked_v1 -> 判读端） ==
+  [PASS] S16 消费端冒烟 CLI 退出码 0(示例 gt_checked) ::   arb=disputed 0 条（协议 §4 保守口径：分母含之、分子不含之）
+  可判读集（排除 owner_unverified）: 8
+  独立事件: 10
+  结论: PASS
+  [OK] 消费报告落盘: D:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\ds_consumer_sample_report.json
+
+  [PASS] S16 C1-C6 检查全 PASS :: {'C1_gt_version': True, 'C2_filename_pattern': True, 'C3_seg_present': True, 'C4_required_fields': True, 'C5_derived_from': True, 'C6_declaration_consistent': True}
+  [PASS] S16 存活事件=10(9原始存活+1补漏, 删1条不进) :: 10
+  [PASS] S16 可判读集=8(10存活-2条 owner_unverified) :: 8
+  [PASS] S16 owner 方位分布含 known 方位键 :: {'我': 2, '下家': 2, '对家': 2, '上家': 4, 'unknown': 0}
+  [PASS] S16 真实 gt_checked_60-160_gt_v1.json 待校对产物(工具就绪) :: 消费端脚本 ds_consumer_smoke.py 已就绪，DS 校对产物生成后即可对接
+  [PASS] S16 消费端拒收非 gt_checked_v1 产物(命名纪律)
+
+== S17 校对一页纸（陪跑材料） ==
+  [PASS] S17 一页纸存在 :: D:\AI-Projects\mahjong_ai_v1\tools\gt_review\校对一页纸.md
+  [PASS] S17 一页纸含协议 v2 四铁规(owner 逐条核/补漏优先/待补牌名/待核归属)
+  [PASS] S17 一页纸含 c 分支仲裁选项与 o 键验证

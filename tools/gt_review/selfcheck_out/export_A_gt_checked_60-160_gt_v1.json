@@ -1,28 +1,21 @@
 {
- "gt_version": "gt_v2_candidate",
+ "gt_version": "gt_checked_v1",
+ "checked_version": "gt_v1",
+ "file_naming": "gt_checked_<seg>_<checked_version>.json（协议 v2 §5，对齐 gt_checked_60-160_gt_v1.json）",
  "derived_from": {
-  "gt_version": "gt_v1",
-  "src": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv",
+  "gt_version": "csv:noseg",
+  "src": "D:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv",
   "src_sha256": "080f09b843d84029cb81598a440ad2ad6b6b899888a0734e1d516d4c937d32fd"
  },
  "video": "",
- "seg": [
-  60.0,
-  157.4
- ],
- "protocol": "半自动预标+用户校对(gt_review v1)；只标打牌事件(时间,打牌者,牌名)；每事件=一次打牌",
- "review_meta": {
-  "reviewer": "大脑仲裁",
-  "reviewed_at": "2027-01-01T14:25:35",
-  "tool": "tools/gt_review v1",
-  "counts": {
-   "total": 12,
-   "keep": 10,
-   "delete": 1,
-   "edit": 1,
-   "pending": 0,
-   "added": 2
-  }
+ "seg": "60-160",
+ "protocol": "半自动预标+用户校对(gt_review v2)；只标打牌事件(时间,打牌者,牌名)；每事件=一次打牌",
+ "owner_unverified_declaration": {
+  "rule": "协议 v2 §2 owner 逐条核（无抽查豁免）；未核条目进候选但逐条标记 owner_unverified=true，不静默",
+  "owner_unverified_definition": "未校条目(allow-pending 保留)；或 GEMMA needs_owner_check=Y 而校对未改 owner 的条目",
+  "owner_unverified_count": 2,
+  "kept_unverified_count": 0,
+  "flagged_unverified_count": 2
  },
  "passes": {
   "pass_00": {
@@ -34,7 +27,9 @@
      "owner_source": "turn",
      "conf": "med",
      "needs_tile": true,
-     "needs_owner_check": false
+     "needs_owner_check": false,
+     "arb": "",
+     "owner_unverified": false
     },
     {
      "t": 63.55,
@@ -44,6 +39,8 @@
      "conf": "med",
      "needs_tile": false,
      "needs_owner_check": true,
+     "arb": "",
+     "owner_unverified": false,
      "edited_fields": [
       "owner",
       "tile"
@@ -56,7 +53,9 @@
      "owner_source": "turn_recovered",
      "conf": "low",
      "needs_tile": false,
-     "needs_owner_check": true
+     "needs_owner_check": true,
+     "arb": "",
+     "owner_unverified": true
     },
     {
      "t": 70.2,
@@ -65,7 +64,9 @@
      "owner_source": "hand",
      "conf": "high",
      "needs_tile": false,
-     "needs_owner_check": false
+     "needs_owner_check": false,
+     "arb": "",
+     "owner_unverified": false
     },
     {
      "t": 74.8,
@@ -74,7 +75,9 @@
      "owner_source": "turn",
      "conf": "med",
      "needs_tile": false,
-     "needs_owner_check": false
+     "needs_owner_check": false,
+     "arb": "",
+     "owner_unverified": false
     },
     {
      "t": 95.5,
@@ -83,7 +86,9 @@
      "owner_source": "manual_add",
      "conf": "user",
      "needs_tile": false,
-     "needs_owner_check": false
+     "needs_owner_check": false,
+     "arb": "",
+     "owner_unverified": false
     }
    ]
   },
@@ -96,7 +101,9 @@
      "owner_source": "turn",
      "conf": "med",
      "needs_tile": false,
-     "needs_owner_check": false
+     "needs_owner_check": false,
+     "arb": "",
+     "owner_unverified": false
     },
     {
      "t": 80.0,
@@ -105,7 +112,9 @@
      "owner_source": "turn",
      "conf": "med",
      "needs_tile": false,
-     "needs_owner_check": false
+     "needs_owner_check": false,
+     "arb": "",
+     "owner_unverified": false
     },
     {
      "t": 100.5,
@@ -114,7 +123,9 @@
      "owner_source": "hand",
      "conf": "high",
      "needs_tile": false,
-     "needs_owner_check": false
+     "needs_owner_check": false,
+     "arb": "",
+     "owner_unverified": false
     },
     {
      "t": 157.4,
@@ -123,16 +134,9 @@
      "owner_source": "det",
      "conf": "low",
      "needs_tile": true,
-     "needs_owner_check": true
-    },
-    {
-     "t": 120.0,
-     "tile": "7万",
-     "owner": "对家",
-     "owner_source": "manual_add",
-     "conf": "user",
-     "needs_tile": false,
-     "needs_owner_check": false
+     "needs_owner_check": true,
+     "arb": "",
+     "owner_unverified": true
     }
    ]
   }
@@ -140,19 +144,23 @@
  "changelog": [
   {
    "pass_id": "pass_00",
+   "seg": "60-160",
    "src_index": 0,
    "t_s": 60.0,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁"
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A"
   },
   {
    "pass_id": "pass_00",
+   "seg": "60-160",
    "src_index": 1,
    "t_s": 61.5,
    "action": "delete",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁",
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A",
    "old": {
     "t": 61.5,
     "tile": "西风",
@@ -161,11 +169,13 @@
   },
   {
    "pass_id": "pass_00",
+   "seg": "60-160",
    "src_index": 2,
    "t_s": 63.55,
    "action": "edit",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁",
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A",
    "old": {
     "t": 63.55,
     "tile": "5筒",
@@ -179,86 +189,87 @@
   },
   {
    "pass_id": "pass_00",
+   "seg": "60-160",
    "src_index": 3,
    "t_s": 66.0,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁"
+   "owner_unverified": true,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A"
   },
   {
    "pass_id": "pass_00",
+   "seg": "60-160",
    "src_index": 4,
    "t_s": 70.2,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁"
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A"
   },
   {
    "pass_id": "pass_00",
+   "seg": "60-160",
    "src_index": 5,
    "t_s": 74.8,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁"
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A"
   },
   {
    "pass_id": "pass_01",
+   "seg": "60-160",
    "src_index": 6,
    "t_s": 63.1,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁"
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A"
   },
   {
    "pass_id": "pass_01",
+   "seg": "60-160",
    "src_index": 7,
    "t_s": 80.0,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁"
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A"
   },
   {
    "pass_id": "pass_01",
+   "seg": "60-160",
    "src_index": 8,
    "t_s": 100.5,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁"
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A"
   },
   {
    "pass_id": "pass_01",
+   "seg": "60-160",
    "src_index": 9,
    "t_s": 157.4,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁"
+   "owner_unverified": true,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A"
   },
   {
    "pass_id": "pass_00",
+   "seg": "60-160",
    "src_index": null,
    "t_s": 95.5,
    "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁",
+   "owner_unverified": false,
+   "at": "2027-01-01T16:26:55",
+   "reviewer": "校对人A",
    "new": {
     "t": 95.5,
     "tile": "3万",
     "owner": "上家",
-    "owner_source": "manual_add",
-    "conf": "user"
-   }
-  },
-  {
-   "pass_id": "pass_01",
-   "src_index": null,
-   "t_s": 120.0,
-   "action": "keep",
-   "at": "2027-01-01T14:25:35",
-   "reviewer": "大脑仲裁",
-   "new": {
-    "t": 120.0,
-    "tile": "7万",
-    "owner": "对家",
     "owner_source": "manual_add",
     "conf": "user"
    }

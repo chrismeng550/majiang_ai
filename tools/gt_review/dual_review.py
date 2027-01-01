@@ -1,19 +1,26 @@
 # -*- coding: utf-8 -*-
-"""双人校对支持（新3 · gt_review v1）—— 两份独立校对结果对比、分歧列表、仲裁落盘、一致率统计。
+"""双人校对支持（新3 · gt_review v2）—— 两份独立校对结果对比、分歧列表、仲裁落盘、一致率统计。
 
-匹配协议（与 GEMMA 20261231_2036 报告一致）
+改版 v2 要点
+------------
+- 仲裁位 arb 贯穿（协议 v2 §5）：定案条目 arb=arbitrated；存疑条目 arb=disputed 且
+  owner 置 unknown（协议 §4"不许强行二选一"）；仲裁版产物沿用 gt_checked_<seg>_<version> 命名。
+- 交互仲裁（缺省）：逐条分歧显示两侧，选 a/b/s(存疑)/c(自定义改后值)；--pick a|b 非交互全按一侧。
+- selfcheck 可注入 decisions 列表驱动交互逻辑（不依赖 stdin），CLI 再用 stdin 管道覆盖真实交互路径。
+
+匹配协议（与 GT校对协议_v2.md §1/§4 一致）
 ------------------------------------------
 - 原始预标条目：两人都从同一 GEMMA 清单 init，直接按 (pass_id, src_index) 一一对齐。
-- 补漏条目（src_index=None）：按 (牌名, t±2s) 一对一贪心最近匹配、带 used 标记（GEMMA 报告
-  §待验证.2 口径："（牌名, t±2s）一对一带 used 匹配"）；牌名同为 "?" 的补漏条目允许互配。
-- 统计口径：owner/tile 一致率的分母 = 双方都保留（keep/edit）且对齐成功的条目对；
-  事件级一致率的分母 = 全部对齐的原始条目。样本量小时输出会标注"小样本仅参考"。
+- 补漏条目（src_index=None）：按 (牌名, t±2s) 一对一贪心最近匹配、带 used 标记（协议 §1）；
+  牌名同为 "?" 的补漏条目允许互配。
+- 一致率口径（冻结，见 README 附录）：owner/tile 一致率的分母 = 双方都保留（keep/edit）且
+  对齐成功的条目对；事件级一致率的分母 = 全部对齐的原始条目。样本量 <30 对自动标注"仅参考"。
 
 用法
 ----
     对比+统计:  python tools/gt_review/dual_review.py compare --a A.json --b B.json [--report out.json]
     仲裁落盘:   python tools/gt_review/dual_review.py arbitrate --a A.json --b B.json --out <dir> [--pick a|b] [--reviewer 名字]
-                交互模式（不加 --pick）逐条分歧选 a/b/custom；仲裁产物再产出 gt_v2 候选三件套。
+                交互模式（不加 --pick）逐条分歧选 a/b/s(存疑)/c(自定义)；产出仲裁决定 JSON + gt_checked 三件套。
 """
 from __future__ import annotations
 
@@ -28,9 +35,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gt_review import ReviewSession, VERDICT_CN  # noqa: E402  复用导出三件套逻辑
+from gt_review import ReviewSession, VERDICT_CN, parse_edits  # noqa: E402  复用导出三件套逻辑
 
 MATCH_WINDOW_S = 2.0
+ARB_DISPUTED = "disputed"
+ARB_ARBITRATED = "arbitrated"
 
 
 def _final(it: dict) -> dict:
@@ -95,7 +104,6 @@ def compare_docs(a_path: str, b_path: str) -> dict:
     adds_a = [it for it in items_a if it.get("src_index") is None]
     adds_b = [it for it in items_b if it.get("src_index") is None]
     add_pairs = _match_adds(adds_a, adds_b)
-    add_unmatched_a = [a for a, _ in [] ]  # 占位，下面统一算
     matched_a = {id(a) for a, _ in add_pairs}
     matched_b = {id(b) for _, b in add_pairs}
     add_unmatched = ([a for a in adds_a if id(a) not in matched_a]
@@ -118,7 +126,8 @@ def compare_docs(a_path: str, b_path: str) -> dict:
                 reasons.append(f"tile 不同: A={fa['tile']} vs B={fb['tile']}")
         if reasons:
             disagreements.append({"kind": "original", "pass_id": ia["pass_id"],
-                                  "src_index": ia["src_index"], "t_s": ia["t_s"],
+                                  "src_index": ia["src_index"], "seg": ia.get("seg", ""),
+                                  "t_s": ia["t_s"],
                                   "a": {"verdict": ia["verdict"], "final": fa},
                                   "b": {"verdict": ib["verdict"], "final": fb},
                                   "reasons": reasons})
@@ -130,18 +139,20 @@ def compare_docs(a_path: str, b_path: str) -> dict:
             reasons.append(f"补漏 tile 不同: A={_final(a)['tile']} vs B={_final(b)['tile']}")
         if abs(a["t_s"] - b["t_s"]) > 0.5:
             reasons.append(f"补漏时间差较大: A={a['t_s']:g}s vs B={b['t_s']:g}s")
-        disagreements.append({"kind": "added", "pass_id": a["pass_id"], "t_s": a["t_s"],
+        disagreements.append({"kind": "added", "pass_id": a["pass_id"], "seg": a.get("seg", ""),
+                              "t_s": a["t_s"],
                               "a": {"verdict": "add", "final": _final(a)},
                               "b": {"verdict": "add", "final": _final(b)},
                               "reasons": reasons})
     for it in add_unmatched:
         side = "A" if it in adds_a else "B"
         disagreements.append({"kind": "added_only_" + side, "pass_id": it["pass_id"],
-                              "t_s": it["t_s"], "a": {"final": _final(it)} if side == "A" else {},
+                              "seg": it.get("seg", ""), "t_s": it["t_s"],
+                              "a": {"final": _final(it)} if side == "A" else {},
                               "b": {"final": _final(it)} if side == "B" else {},
                               "reasons": [f"仅 {side} 侧补漏，另一侧无此条（{MATCH_WINDOW_S:g}s 内无同牌名可配）"]})
 
-    # 4) 一致率统计（owner/tile 分字段）
+    # 4) 一致率统计（owner/tile 分字段；口径冻结见 README 附录）
     both_kept = [(ia, ib) for ia, ib in orig_pairs if _kept(ia) and _kept(ib)]
     owner_same = sum(1 for ia, ib in both_kept if _final(ia)["owner"] == _final(ib)["owner"])
     tile_same = sum(1 for ia, ib in both_kept if _final(ia)["tile"] == _final(ib)["tile"])
@@ -190,38 +201,71 @@ def cmd_compare(args) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 仲裁
+# 仲裁（协议 §4：定案 arb=arbitrated；存疑 arb=disputed + owner=unknown，不许强行二选一）
 # ---------------------------------------------------------------------------
 
+def _apply_decision(it: dict, b_items: list, key: tuple, decision: str) -> dict:
+    """把单个仲裁决定应用到合并条目，返回 arb_changelog 记录的增量信息。"""
+    chosen = {"a": "a", "b": "b"}.get(decision, decision)
+    if chosen == "b":
+        ib = next(x for x in b_items if (x["pass_id"], x.get("src_index")) == key)
+        it["verdict"], it["edited"] = ib["verdict"], dict(ib.get("edited", {}))
+        it["arb"] = ARB_ARBITRATED
+    elif chosen == "a":
+        it["arb"] = ARB_ARBITRATED
+    elif chosen == "s":      # 存疑：owner 置 unknown，不强行二选一（协议 §4）
+        it["verdict"] = "keep"
+        it["edited"] = {"owner": "unknown"}
+        it["arb"] = ARB_DISPUTED
+    elif chosen.startswith("custom:"):
+        it["verdict"] = "edit"
+        it["edited"] = parse_edits(chosen[len("custom:"):])
+        it["arb"] = ARB_ARBITRATED
+    else:
+        raise ValueError(f"未知仲裁决定: {decision!r}（允许 a/b/s/custom:tile=..;owner=..）")
+    return {"chosen": chosen, "arb": it.get("arb", "")}
+
+
 def arbitrate_docs(a_path: str, b_path: str, out_dir: str, pick: str = "",
-                   reviewer: str = "") -> list:
-    """仲裁：分歧条目逐条定 a/b/custom（pick 非空时全按该侧），非分歧条目取 A 侧为准。
-    落盘 <out_dir>/arbitrated.json（全量+仲裁changelog）并复用 export 三件套。纯交互由 CLI 包。"""
+                   reviewer: str = "", decisions: list | None = None,
+                   input_fn=None) -> tuple:
+    """仲裁：分歧条目逐条定案（pick 非空全按该侧；decisions 注入逐条决定；否则 input_fn 交互）。
+    非分歧条目取 A 侧为准。落盘 <out_dir>/arbitration_decision.json 并复用 export 三件套。
+    返回 (paths, arb_changelog)。"""
     cmp_result = compare_docs(a_path, b_path)
     A, B = _load(a_path), _load(b_path)
     merged = [dict(it) for it in A["items"]]          # 默认 A 侧
     arb_changelog = []
+    if input_fn is None:
+        input_fn = input
 
-    # 分歧索引映射：(pass_id, src_index) -> 原始分歧；补漏用 (tile,t) 近似定位
     disp_orig = {(d["pass_id"], d["src_index"]): d
                  for d in cmp_result["disagreements"] if d["kind"] == "original"}
-    disp_adds = [d for d in cmp_result["disagreements"] if d["kind"].startswith("added")]
 
-    for it in merged:
+    disp_items = [it for it in merged if (it["pass_id"], it.get("src_index")) in disp_orig]
+    for n, it in enumerate(disp_items):
         key = (it["pass_id"], it.get("src_index"))
-        if key in disp_orig:
-            d = disp_orig[key]
-            chosen = pick or "a"
-            if chosen == "b":
-                ib = next(x for x in B["items"]
-                          if (x["pass_id"], x.get("src_index")) == key)
-                it["verdict"], it["edited"] = ib["verdict"], dict(ib.get("edited", {}))
-            arb_changelog.append({"pass_id": it["pass_id"], "src_index": it["src_index"],
-                                  "t_s": it["t_s"], "action": "arbitrate",
-                                  "chosen": chosen,
-                                  "reasons": d["reasons"], "at": datetime.now().isoformat(timespec="seconds"),
-                                  "reviewer": reviewer})
-    # 补漏分歧：仅单侧补漏的 B 侧条目并入（交互/ pick=b 时）；A 侧保持
+        d = disp_orig[key]
+        if pick:
+            decision = pick
+        elif decisions is not None:
+            decision = decisions[n]
+        else:
+            print(f"\n[分歧 {n + 1}/{len(disp_items)}] [{it['pass_id']}#{it['src_index']}] "
+                  f"t={it['t_s']:g}s :: " + "; ".join(d["reasons"]))
+            print(f"  A 侧: {d['a']['verdict']} {d['a']['final']}")
+            print(f"  B 侧: {d['b']['verdict']} {d['b']['final']}")
+            decision = input_fn("仲裁 a(按A)/b(按B)/s(存疑owner=unknown)/c(自定义 tile=..;owner=..)> ").strip()
+            if decision in ("c", "C"):      # 交互自定义：追问改后值，拼 custom: 前缀（协议 §5 格式）
+                val = input_fn("改后值（格式 tile=3条;owner=上家，可只改一个；owner 存疑填 unknown）> ").strip()
+                decision = "custom:" + val
+        extra = _apply_decision(it, B["items"], key, decision)
+        arb_changelog.append({"pass_id": it["pass_id"], "src_index": it["src_index"],
+                              "seg": it.get("seg", ""), "t_s": it["t_s"], "action": "arbitrate",
+                              "reasons": d["reasons"],
+                              "at": datetime.now().isoformat(timespec="seconds"),
+                              "reviewer": reviewer, **extra})
+    # 补漏分歧：仅单侧补漏的 B 侧条目并入（pick=b 或缺省交互/注入模式；pick=a 不并入）
     add_a_keys = {(it["pass_id"], round(it["t_s"], 2), it["tile"]) for it in merged if it.get("src_index") is None}
     for it in B["items"]:
         if it.get("src_index") is not None:
@@ -230,9 +274,12 @@ def arbitrate_docs(a_path: str, b_path: str, out_dir: str, pick: str = "",
                    for k0, k1, k2 in add_a_keys)
         if not near and (pick == "b" or not pick):
             merged.append(dict(it))
+            merged[-1]["arb"] = ARB_ARBITRATED
             arb_changelog.append({"pass_id": it["pass_id"], "src_index": None,
-                                  "t_s": it["t_s"], "action": "arbitrate_add_from_b",
-                                  "chosen": "b", "at": datetime.now().isoformat(timespec="seconds"),
+                                  "seg": it.get("seg", ""), "t_s": it["t_s"],
+                                  "action": "arbitrate_add_from_b",
+                                  "chosen": "b", "arb": ARB_ARBITRATED,
+                                  "at": datetime.now().isoformat(timespec="seconds"),
                                   "reviewer": reviewer})
 
     os.makedirs(out_dir, exist_ok=True)
@@ -240,7 +287,9 @@ def arbitrate_docs(a_path: str, b_path: str, out_dir: str, pick: str = "",
     for v in ("keep", "delete", "edit"):
         counts[v] = sum(1 for it in merged if it["verdict"] == v)
     counts["added"] = sum(1 for it in merged if it.get("src_index") is None)
-    arb_doc = {"tool": "tools/gt_review dual arbitrate v1", "reviewer": reviewer,
+    counts["arb_disputed"] = sum(1 for it in merged if it.get("arb") == ARB_DISPUTED)
+    counts["arb_arbitrated"] = sum(1 for it in merged if it.get("arb") == ARB_ARBITRATED)
+    arb_doc = {"tool": "tools/gt_review dual arbitrate v2", "reviewer": reviewer,
                "arbitrated_at": datetime.now().isoformat(timespec="seconds"),
                "sources": {"a": a_path, "b": b_path}, "counts": counts,
                "items": merged, "changelog": arb_changelog,
@@ -249,25 +298,36 @@ def arbitrate_docs(a_path: str, b_path: str, out_dir: str, pick: str = "",
     with open(arb_path, "w", encoding="utf-8") as f:
         json.dump(arb_doc, f, ensure_ascii=False, indent=1)
 
-    # 复用 gt_review 导出三件套：把 merged 写成临时 work 目录再 export
+    # 复用 gt_review 导出三件套：把 merged 写成临时 work 目录再 export（自动 gt_checked 命名）
     work_dir = os.path.join(out_dir, "_arb_work")
     os.makedirs(work_dir, exist_ok=True)
+    has_seg = bool(A.get("has_seg")) or any(it.get("seg") for it in merged)
     with open(os.path.join(work_dir, "gt_items.json"), "w", encoding="utf-8") as f:
-        json.dump({"src_meta": A["src_meta"], "video": A.get("video", ""), "items": merged},
+        json.dump({"src_meta": A["src_meta"], "video": A.get("video", ""),
+                   "columns": A.get("columns") or None, "has_seg": has_seg, "items": merged},
                   f, ensure_ascii=False, indent=1)
     sess = ReviewSession(work_dir, video=A.get("video", ""))
     paths = sess.export(os.path.join(out_dir, "arbitrated"), reviewer=reviewer or "仲裁")
-    return [arb_path] + paths
+    return [arb_path] + paths, arb_changelog
+
+
+def _prompt_arbitrate() -> str:
+    return input("仲裁 a(按A)/b(按B)/s(存疑owner=unknown)/c(自定义 tile=..;owner=..)> ").strip()
 
 
 def cmd_arbitrate(args) -> None:
     if args.pick and args.pick not in ("a", "b"):
         raise SystemExit("[FAIL] --pick 只能是 a 或 b")
-    paths = arbitrate_docs(os.path.abspath(args.a), os.path.abspath(args.b),
-                           os.path.abspath(args.out), pick=args.pick, reviewer=args.reviewer)
     cmp_result = compare_docs(os.path.abspath(args.a), os.path.abspath(args.b))
-    print(f"[OK] 仲裁落盘（分歧 {cmp_result['stats']['disagreement_count']} 条，"
-          f"处理方式: {'全按' + args.pick + ' 侧' if args.pick else '全按 A 侧，B 侧单侧补漏并入'}）:")
+    n_disp = cmp_result["stats"]["disagreement_count"]
+    mode = (f"全按 {args.pick} 侧" if args.pick else "交互逐条（a/b/s存疑/c自定义）")
+    print(f"[仲裁] 分歧 {n_disp} 条，模式: {mode}")
+    paths, arb_changelog = arbitrate_docs(os.path.abspath(args.a), os.path.abspath(args.b),
+                                          os.path.abspath(args.out), pick=args.pick,
+                                          reviewer=args.reviewer)
+    n_disputed = sum(1 for r in arb_changelog if r.get("arb") == ARB_DISPUTED)
+    print(f"[OK] 仲裁落盘（定案 {len(arb_changelog) - n_disputed} / 存疑 {n_disputed}，"
+          f"存疑条目 owner=unknown 且 arb=disputed，协议 §4 不强行二选一）:")
     for p in paths:
         print(f"     {p}")
 
@@ -280,11 +340,11 @@ def main(argv=None) -> None:
     p.add_argument("--b", required=True, help="校对人 B 的导出 <prefix>.json")
     p.add_argument("--report", default="", help="对比报告 JSON 落盘路径（可选）")
     p.set_defaults(fn=cmd_compare)
-    p = sub.add_parser("arbitrate", help="仲裁落盘：分歧逐条定 a/b（--pick 全按一侧），产出仲裁版 gt_v2 候选")
+    p = sub.add_parser("arbitrate", help="仲裁落盘：交互逐条 a/b/s(存疑)/c(自定义)；--pick a|b 非交互；产出仲裁版 gt_checked 三件套")
     p.add_argument("--a", required=True)
     p.add_argument("--b", required=True)
     p.add_argument("--out", required=True, help="仲裁产物目录")
-    p.add_argument("--pick", default="", help="非交互：全按 a 或 b 侧仲裁（selfcheck 用；缺省=按 A + 并入 B 单侧补漏）")
+    p.add_argument("--pick", default="", help="非交互：全按 a 或 b 侧（selfcheck 简用；缺省=交互逐条）")
     p.add_argument("--reviewer", default="")
     p.set_defaults(fn=cmd_arbitrate)
     args = ap.parse_args(argv)

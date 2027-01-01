@@ -1,0 +1,368 @@
+{
+ "tool": "tools/gt_review dual arbitrate v2",
+ "reviewer": "大脑仲裁",
+ "arbitrated_at": "2027-01-01T16:27:04",
+ "sources": {
+  "a": "D:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\export_A.json",
+  "b": "D:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\export_B.json"
+ },
+ "counts": {
+  "total": 12,
+  "keep": 10,
+  "delete": 1,
+  "edit": 1,
+  "added": 2,
+  "arb_disputed": 1,
+  "arb_arbitrated": 2
+ },
+ "items": [
+  {
+   "pass_id": "pass_00",
+   "seg": "60-160",
+   "src_index": 0,
+   "t_s": 60.0,
+   "tile": "?",
+   "owner": "对家",
+   "owner_source": "turn",
+   "conf": "med",
+   "needs_tile": true,
+   "needs_owner_check": false,
+   "arb": "",
+   "verdict": "keep",
+   "edited": {}
+  },
+  {
+   "pass_id": "pass_00",
+   "seg": "60-160",
+   "src_index": 1,
+   "t_s": 61.5,
+   "tile": "西风",
+   "owner": "下家",
+   "owner_source": "turn",
+   "conf": "med",
+   "needs_tile": false,
+   "needs_owner_check": false,
+   "arb": "",
+   "verdict": "delete",
+   "edited": {}
+  },
+  {
+   "pass_id": "pass_00",
+   "seg": "60-160",
+   "src_index": 2,
+   "t_s": 63.55,
+   "tile": "5筒",
+   "owner": "我",
+   "owner_source": "turn",
+   "conf": "med",
+   "needs_tile": false,
+   "needs_owner_check": true,
+   "arb": "arbitrated",
+   "verdict": "edit",
+   "edited": {
+    "owner": "对家"
+   }
+  },
+  {
+   "pass_id": "pass_00",
+   "seg": "60-160",
+   "src_index": 3,
+   "t_s": 66.0,
+   "tile": "北风",
+   "owner": "上家",
+   "owner_source": "turn_recovered",
+   "conf": "low",
+   "needs_tile": false,
+   "needs_owner_check": true,
+   "arb": "disputed",
+   "verdict": "keep",
+   "edited": {
+    "owner": "unknown"
+   }
+  },
+  {
+   "pass_id": "pass_00",
+   "seg": "60-160",
+   "src_index": 4,
+   "t_s": 70.2,
+   "tile": "2万",
+   "owner": "我",
+   "owner_source": "hand",
+   "conf": "high",
+   "needs_tile": false,
+   "needs_owner_check": false,
+   "arb": "",
+   "verdict": "keep",
+   "edited": {}
+  },
+  {
+   "pass_id": "pass_00",
+   "seg": "60-160",
+   "src_index": 5,
+   "t_s": 74.8,
+   "tile": "9条",
+   "owner": "下家",
+   "owner_source": "turn",
+   "conf": "med",
+   "needs_tile": false,
+   "needs_owner_check": false,
+   "arb": "",
+   "verdict": "keep",
+   "edited": {}
+  },
+  {
+   "pass_id": "pass_01",
+   "seg": "60-160",
+   "src_index": 6,
+   "t_s": 63.1,
+   "tile": "东风",
+   "owner": "对家",
+   "owner_source": "turn",
+   "conf": "med",
+   "needs_tile": false,
+   "needs_owner_check": false,
+   "arb": "",
+   "verdict": "keep",
+   "edited": {}
+  },
+  {
+   "pass_id": "pass_01",
+   "seg": "60-160",
+   "src_index": 7,
+   "t_s": 80.0,
+   "tile": "1筒",
+   "owner": "上家",
+   "owner_source": "turn",
+   "conf": "med",
+   "needs_tile": false,
+   "needs_owner_check": false,
+   "arb": "",
+   "verdict": "keep",
+   "edited": {}
+  },
+  {
+   "pass_id": "pass_01",
+   "seg": "60-160",
+   "src_index": 8,
+   "t_s": 100.5,
+   "tile": "7万",
+   "owner": "我",
+   "owner_source": "hand",
+   "conf": "high",
+   "needs_tile": false,
+   "needs_owner_check": false,
+   "arb": "",
+   "verdict": "keep",
+   "edited": {}
+  },
+  {
+   "pass_id": "pass_01",
+   "seg": "60-160",
+   "src_index": 9,
+   "t_s": 157.4,
+   "tile": "?",
+   "owner": "下家",
+   "owner_source": "det",
+   "conf": "low",
+   "needs_tile": true,
+   "needs_owner_check": true,
+   "arb": "",
+   "verdict": "keep",
+   "edited": {}
+  },
+  {
+   "pass_id": "pass_00",
+   "seg": "60-160",
+   "src_index": null,
+   "t_s": 95.5,
+   "tile": "3万",
+   "owner": "上家",
+   "owner_source": "manual_add",
+   "conf": "user",
+   "needs_tile": false,
+   "needs_owner_check": false,
+   "arb": "",
+   "verdict": "keep",
+   "edited": {},
+   "note": "补漏新增"
+  },
+  {
+   "pass_id": "pass_01",
+   "seg": "60-160",
+   "src_index": null,
+   "t_s": 120.0,
+   "tile": "7万",
+   "owner": "对家",
+   "owner_source": "manual_add",
+   "conf": "user",
+   "needs_tile": false,
+   "needs_owner_check": false,
+   "arb": "arbitrated",
+   "verdict": "keep",
+   "edited": {},
+   "note": "B侧补漏"
+  }
+ ],
+ "changelog": [
+  {
+   "pass_id": "pass_00",
+   "src_index": 2,
+   "seg": "60-160",
+   "t_s": 63.55,
+   "action": "arbitrate",
+   "reasons": [
+    "owner 不同: A=上家 vs B=对家",
+    "tile 不同: A=5条 vs B=5筒"
+   ],
+   "at": "2027-01-01T16:27:04",
+   "reviewer": "大脑仲裁",
+   "chosen": "b",
+   "arb": "arbitrated"
+  },
+  {
+   "pass_id": "pass_00",
+   "src_index": 3,
+   "seg": "60-160",
+   "t_s": 66.0,
+   "action": "arbitrate",
+   "reasons": [
+    "判定不同: A=留 vs B=删"
+   ],
+   "at": "2027-01-01T16:27:04",
+   "reviewer": "大脑仲裁",
+   "chosen": "s",
+   "arb": "disputed"
+  },
+  {
+   "pass_id": "pass_01",
+   "src_index": null,
+   "seg": "60-160",
+   "t_s": 120.0,
+   "action": "arbitrate_add_from_b",
+   "chosen": "b",
+   "arb": "arbitrated",
+   "at": "2027-01-01T16:27:04",
+   "reviewer": "大脑仲裁"
+  }
+ ],
+ "stats": {
+  "original_aligned": 10,
+  "original_unmatched": 0,
+  "added_matched_pairs": 1,
+  "added_unmatched": 1,
+  "event_agreement": {
+   "same": 9,
+   "total": 10,
+   "rate": 0.9
+  },
+  "owner_agreement": {
+   "same": 7,
+   "total": 8,
+   "rate": 0.875,
+   "denominator_note": "分母=双方都保留(keep/edit)且对齐的条目对"
+  },
+  "tile_agreement": {
+   "same": 7,
+   "total": 8,
+   "rate": 0.875,
+   "denominator_note": "分母=双方都保留(keep/edit)且对齐的条目对"
+  },
+  "small_sample_note": "样本量小（<30 对），一致率仅作参考，不作为结论性数字",
+  "disagreement_count": 4
+ },
+ "disagreements": [
+  {
+   "kind": "original",
+   "pass_id": "pass_00",
+   "src_index": 2,
+   "seg": "60-160",
+   "t_s": 63.55,
+   "a": {
+    "verdict": "edit",
+    "final": {
+     "t": 63.55,
+     "tile": "5条",
+     "owner": "上家"
+    }
+   },
+   "b": {
+    "verdict": "edit",
+    "final": {
+     "t": 63.55,
+     "tile": "5筒",
+     "owner": "对家"
+    }
+   },
+   "reasons": [
+    "owner 不同: A=上家 vs B=对家",
+    "tile 不同: A=5条 vs B=5筒"
+   ]
+  },
+  {
+   "kind": "original",
+   "pass_id": "pass_00",
+   "src_index": 3,
+   "seg": "60-160",
+   "t_s": 66.0,
+   "a": {
+    "verdict": "keep",
+    "final": {
+     "t": 66.0,
+     "tile": "北风",
+     "owner": "上家"
+    }
+   },
+   "b": {
+    "verdict": "delete",
+    "final": {
+     "t": 66.0,
+     "tile": "北风",
+     "owner": "上家"
+    }
+   },
+   "reasons": [
+    "判定不同: A=留 vs B=删"
+   ]
+  },
+  {
+   "kind": "added",
+   "pass_id": "pass_00",
+   "seg": "60-160",
+   "t_s": 95.5,
+   "a": {
+    "verdict": "add",
+    "final": {
+     "t": 95.5,
+     "tile": "3万",
+     "owner": "上家"
+    }
+   },
+   "b": {
+    "verdict": "add",
+    "final": {
+     "t": 95.5,
+     "tile": "3万",
+     "owner": "上家"
+    }
+   },
+   "reasons": []
+  },
+  {
+   "kind": "added_only_B",
+   "pass_id": "pass_01",
+   "seg": "60-160",
+   "t_s": 120.0,
+   "a": {},
+   "b": {
+    "final": {
+     "t": 120.0,
+     "tile": "7万",
+     "owner": "对家"
+    }
+   },
+   "reasons": [
+    "仅 B 侧补漏，另一侧无此条（2s 内无同牌名可配）"
+   ]
+  }
+ ]
+}
