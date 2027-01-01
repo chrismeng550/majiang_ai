@@ -307,7 +307,10 @@ def test_tm_melds_change_surface_bounded():
 
     fb, fa = _funcs(tree_before), _funcs(tree_after)
     new_methods = set(fa) - set(fb)
-    assert new_methods == {"meld_ledger_rows"}, f"tm_melds 新增方法超出范围: {new_methods}"
+    # DD 1740 任务3：+meld_ledger_rows_observational（观测口径只读视图，对账专用）；
+    # DD 1740 任务1/2 改动在 meld_ledger_rows 内部（claim_actions 加 gang/claimed_tiles/1s 窗）。
+    assert new_methods == {"meld_ledger_rows", "meld_ledger_rows_observational"}, \
+        f"tm_melds 新增方法超出范围: {new_methods}"
     removed = set(fb) - set(fa)
     assert not removed, f"tm_melds 删除方法超出范围: {removed}"
     # 既有方法中只许 _detect_melds 变化（字段填充），其余逐字一致

@@ -99,6 +99,13 @@ def consume(src: str) -> tuple:
     n_disputed = sum(1 for it in items_flat if it["arb"] == "disputed")
     judged = [it for it in items_flat if not it["owner_unverified"]]
     unique = count_independent_events(items_flat)["independent_events"]
+    # 判读前置门（第五轮新增）：owner 逐条核未完成前判读不放行（协议 §2 owner 逐条核）
+    gate = {"owner_unverified_count": alive - len(judged),
+            "owner_verified_count": len(judged),
+            "status": "OPEN" if not items_flat or len(judged) == alive else "BLOCKED",
+            "rule": "DS 归属/账本判读前置门：owner_unverified 条目 >0 时 BLOCKED（判读可预跑看结构，"
+                    "归属指标出数必须等 OPEN）；注意可判读集是单产物口径，与双人对比的"
+                    "owner 一致率分母（README 附录 A）是两个不同概念，不得混用"}
     counts = {
         "alive_events": alive,
         "by_pass": by_pass,
@@ -106,8 +113,10 @@ def consume(src: str) -> tuple:
         "arb_disputed": n_disputed,
         "arb_disputed_note": "协议 §4 保守口径：分母含之、分子不含之",
         "judged_events_excluding_owner_unverified": len(judged),
+        "judged_events_note": "单产物可判读集口径（owner_unverified 过滤）；≠ 双人 owner 一致率分母",
         "independent_events": unique,
         "independent_event_rule": "协议 §1：跨 pass（牌名,t±2s）一对一带 used 最近匹配去重",
+        "gate": gate,
     }
     return checks, counts, items_flat
 
@@ -130,8 +139,11 @@ def main(argv=None) -> None:
     print(f"  arb=disputed {counts['arb_disputed']} 条（{counts['arb_disputed_note']}）")
     print(f"  可判读集（排除 owner_unverified）: {counts['judged_events_excluding_owner_unverified']}")
     print(f"  独立事件: {counts['independent_events']}")
+    print(f"  判读前置门: {counts['gate']['status']}"
+          f"（owner 已核 {counts['gate']['owner_verified_count']}/未核 {counts['gate']['owner_unverified_count']}）"
+          f"{'——归属指标暂不放行，等校对完成' if counts['gate']['status'] == 'BLOCKED' else ''}")
     verdict = "PASS" if n_fail == 0 else f"FAIL({n_fail})"
-    print(f"  结论: {verdict}")
+    print(f"  结构结论: {verdict}")
     if args.report:
         with open(os.path.abspath(args.report), "w", encoding="utf-8") as f:
             json.dump({"src": src, "checks": checks, "counts": counts,

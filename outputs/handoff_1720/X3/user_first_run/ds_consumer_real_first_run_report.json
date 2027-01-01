@@ -1,0 +1,57 @@
+{
+ "src": "d:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1720\\X3\\user_first_run\\gt_checked_export_gt_checked_60-160_gt_v1.json",
+ "checks": {
+  "C1_gt_version": {
+   "ok": true,
+   "detail": "gt_version='gt_checked_v1'"
+  },
+  "C2_filename_pattern": {
+   "ok": true,
+   "detail": "gt_checked_export_gt_checked_60-160_gt_v1.json"
+  },
+  "C3_seg_present": {
+   "ok": true,
+   "detail": "seg='60-160'"
+  },
+  "C4_required_fields": {
+   "ok": true,
+   "detail": "全部 105 条事件 9 字段齐备"
+  },
+  "C5_derived_from": {
+   "ok": true,
+   "detail": "derived_from.gt_version='csv:noseg'"
+  },
+  "C6_declaration_consistent": {
+   "ok": true,
+   "detail": "声明 owner_unverified_count=105 vs 逐条标记 105"
+  }
+ },
+ "counts": {
+  "alive_events": 105,
+  "by_pass": {
+   "pass_00": 57,
+   "pass_01": 48
+  },
+  "owner_distribution": {
+   "我": 35,
+   "下家": 24,
+   "对家": 20,
+   "上家": 23,
+   "unknown": 0,
+   "other": 3
+  },
+  "arb_disputed": 0,
+  "arb_disputed_note": "协议 §4 保守口径：分母含之、分子不含之",
+  "judged_events_excluding_owner_unverified": 0,
+  "judged_events_note": "单产物可判读集口径（owner_unverified 过滤）；≠ 双人 owner 一致率分母",
+  "independent_events": 92,
+  "independent_event_rule": "协议 §1：跨 pass（牌名,t±2s）一对一带 used 最近匹配去重",
+  "gate": {
+   "owner_unverified_count": 105,
+   "owner_verified_count": 0,
+   "status": "BLOCKED",
+   "rule": "DS 归属/账本判读前置门：owner_unverified 条目 >0 时 BLOCKED（判读可预跑看结构，归属指标出数必须等 OPEN）；注意可判读集是单产物口径，与双人对比的owner 一致率分母（README 附录 A）是两个不同概念，不得混用"
+  }
+ },
+ "verdict": "PASS"
+}

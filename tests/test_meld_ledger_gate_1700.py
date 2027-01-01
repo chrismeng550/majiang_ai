@@ -321,5 +321,129 @@ def test_gang_source_ledger_on_claimed_discard_still_absorbed(monkeypatch):
     assert not any(r["kind"] == "gang_skipped" for r in rows)
 
 
+# ---------------------------------------------------------------------------
+# DD 1740 任务1：action="gang"（原生 4 张组，非改标 ming_gang）纳入 claim_actions
+# ---------------------------------------------------------------------------
+
+def test_native_gang_off_gets_explicit_unknown_row(monkeypatch):
+    """默认关：原生 action="gang"（无 prev）记 1 行 no_prev_evidence 显式 unknown（与 chi/peng 同口径），
+    不再因不在 claim_actions 被静默跳过（R1 禁静默缺失）。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_gang_visual(mem)
+    if not any(m.get("action") in ("gang", "ming_gang") for m in mem.melds):
+        pytest.skip("合成局未凑成 gang")
+    # 把副露 action 改回原生 "gang"（模拟 _detect_melds 改标前的形态）→ 走 claim_actions 新成员分支
+    for m in mem.melds:
+        if m.get("action") == "ming_gang":
+            m["action"] = "gang"
+    rows = mem.meld_ledger_rows()
+    absorbed = [r for r in rows if r["kind"] == "absorbed"]
+    assert len(absorbed) == 1, f"原生 gang 必须恰 1 行显式 unknown，实际 {len(absorbed)}"
+    assert absorbed[0]["action"] == "gang"
+    assert absorbed[0]["owner"] is None
+    assert absorbed[0]["reason_code"] == "no_prev_evidence"
+
+
+def test_native_gang_on_becomes_gang_skipped(monkeypatch):
+    """开关开：原生 action="gang" 无 prev → gang_skipped 审计行（分账覆盖 gang 原生 action）。"""
+    monkeypatch.setenv("MAHJONG_GANG_SOURCE_LEDGER", "1")
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_gang_visual(mem)
+    if not any(m.get("action") in ("gang", "ming_gang") for m in mem.melds):
+        pytest.skip("合成局未凑成 gang")
+    for m in mem.melds:
+        if m.get("action") == "ming_gang":
+            m["action"] = "gang"
+    rows = mem.meld_ledger_rows()
+    assert not any(r["kind"] == "absorbed" for r in rows)
+    skipped = [r for r in rows if r["kind"] == "gang_skipped"]
+    assert len(skipped) == 1 and skipped[0]["action"] == "gang"
+
+
+# ---------------------------------------------------------------------------
+# DD 1740 任务2：claimed_tiles 第二证据 + same_time_peng_duplicate 1s 时间窗
+# ---------------------------------------------------------------------------
+
+def test_gang_source_on_claimed_tiles_hit_makes_claimed_discard(monkeypatch):
+    """开关开：无 from_track_id 但杠的牌名在 claimed 弃牌牌名表里 → claimed_discard → 记吸收行
+    （claimed_tiles 第二证据：弃牌被拿走但 track 关联丢失的形态）。"""
+    monkeypatch.setenv("MAHJONG_GANG_SOURCE_LEDGER", "1")
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_gang_visual(mem)
+    gangs = [m for m in mem.melds if m.get("action") in ("gang", "ming_gang")]
+    if not gangs:
+        pytest.skip("合成局未凑成 gang")
+    # 注入一条 claimed=True 的南风弃牌轨迹（模拟"被拿走但 from_track_id 关联丢失"）
+    tr = next(iter(mem._tracks.values()), None)
+    if tr is not None:
+        tr.label = "南风"
+        tr.claimed = True
+    rows = mem.meld_ledger_rows()
+    absorbed = [r for r in rows if r["kind"] == "absorbed"]
+    assert len(absorbed) == 1, "claimed_tiles 命中 → claimed_discard → 恰 1 行吸收行"
+    assert absorbed[0]["reason_code"] is None or absorbed[0]["reason_code"] == "from_player_unknown"
+
+
+def test_gang_source_on_duplicate_within_1s_window(monkeypatch):
+    """开关开：peng 与 gang 间隔 0.5s（同刻精确匹配会漏、1s 窗命中）→ duplicate_of_peng。"""
+    monkeypatch.setenv("MAHJONG_GANG_SOURCE_LEDGER", "1")
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_gang_visual(mem)
+    gangs = [m for m in mem.melds if m.get("action") in ("gang", "ming_gang")]
+    if not gangs:
+        pytest.skip("合成局未凑成 gang")
+    g = gangs[0]
+    # 注入 t 差 0.5s 的同玩家同牌 peng（旧精确同 t 判定不会命中，1s 窗命中）
+    mem.melds.append({"id": g["id"] + 100, "t": g["t"] + 0.5, "player": g["player"],
+                      "action": "peng", "tile": g["tile"], "tiles": [g["tile"]] * 3,
+                      "from_player": "", "from_tile": "", "source": "test",
+                      "uncertain": False, "track_ids": [], "from_track_id": None, "boxes": []})
+    rows = mem.meld_ledger_rows()
+    skipped = [r for r in rows if r["kind"] == "gang_skipped"]
+    assert len(skipped) == 1
+    assert skipped[0]["reason_code"] == "gang_source:duplicate_of_peng"
+
+
+# ---------------------------------------------------------------------------
+# DD 1740 任务3：观测口径只读视图（MAHJONG_MELD_LEDGER_OBS，默认关防误用）
+# ---------------------------------------------------------------------------
+
+def test_obs_view_closed_by_default_raises():
+    """默认关：调用观测视图直接 RuntimeError（防误用为守恒账）。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    with pytest.raises(RuntimeError, match="MAHJONG_MELD_LEDGER_OBS"):
+        mem.meld_ledger_rows_observational()
+
+
+def test_obs_view_on_emits_observational_rows(monkeypatch):
+    """开关开：观测口径落行（confirmed 全集 + tentative 显式区分），行字段带 track_id；
+    tentative 行 reason_code=tentative_unconfirmed（显式不静默）。"""
+    monkeypatch.setenv("MAHJONG_MELD_LEDGER_OBS", "1")
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    rows = mem.meld_ledger_rows_observational()
+    assert rows, "观测视图必须有行"
+    kinds = {r["kind"] for r in rows}
+    assert kinds <= {"obs_claimed", "obs_meld_member", "obs_predeal", "obs_tentative", "obs_river"}
+    assert all("track_id" in r for r in rows), "观测行带 track_id（对账 join 键）"
+    for r in rows:
+        if r["kind"] == "obs_tentative":
+            assert r["reason_code"] == "tentative_unconfirmed"
+
+
+def test_obs_view_does_not_touch_conservation_ledger(monkeypatch):
+    """守恒账与观测视图互不影响：obs 开关开时守恒账行不变（口径隔离）。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    rows_before = mem.meld_ledger_rows()
+    monkeypatch.setenv("MAHJONG_MELD_LEDGER_OBS", "1")
+    obs = mem.meld_ledger_rows_observational()
+    rows_after = mem.meld_ledger_rows()
+    assert rows_before == rows_after, "观测视图开关不得影响守恒账"
+    assert all(r["kind"] in ("absorbed", "river") for r in rows_after), \
+        "守恒账行 kind 只许 absorbed/river（观测行不混入）"
+
+
 if __name__ == "__main__":  # pragma: no cover
     raise SystemExit(pytest.main([__file__, "-q"]))

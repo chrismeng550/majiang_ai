@@ -614,21 +614,45 @@ def s16_ds_consumer() -> None:
                         capture_output=True, text=True, encoding="utf-8", timeout=60)
     check("S16 消费端拒收非 gt_checked_v1 产物(命名纪律)", r2.returncode != 0)
     os.remove(old_style)
+    # 判读前置门（第五轮新增）：严格语义（协议 §2 owner 逐条核无豁免）——只要 owner_unverified>0 即 BLOCKED
+    check("S16 示例产物前置门数字正确(BLOCKED: 已核 8/未核 2)",
+          rep["counts"]["gate"]["status"] == "BLOCKED"
+          and rep["counts"]["gate"]["owner_verified_count"] == 8
+          and rep["counts"]["gate"]["owner_unverified_count"] == 2,
+          f"{rep['counts']['gate']['status']} v={rep['counts']['gate']['owner_verified_count']} "
+          f"u={rep['counts']['gate']['owner_unverified_count']}")
+    real_first = os.path.join(ROOT, "outputs", "handoff_1720", "X3", "user_first_run",
+                              "ds_consumer_real_first_run_report.json")
+    if os.path.isfile(real_first):
+        with open(real_first, encoding="utf-8") as f:
+            rep_real = json.load(f)
+        check("S18 真实首跑产物消费冒烟 C1-C6 全 PASS",
+              all(c["ok"] for c in rep_real["checks"].values()))
+        check("S18 真实首跑前置门 BLOCKED(0/105 未核，归属指标不放行)",
+              rep_real["counts"]["gate"]["status"] == "BLOCKED"
+              and rep_real["counts"]["gate"]["owner_verified_count"] == 0
+              and rep_real["counts"]["alive_events"] == 105,
+              f"{rep_real['counts']['gate']['status']} alive={rep_real['counts']['alive_events']}")
+        check("S18 首跑独立事件=92(未校口径，与 S12 预标口径一致)",
+              rep_real["counts"]["independent_events"] == 92,
+              str(rep_real["counts"]["independent_events"]))
+    else:
+        check("S18 真实首跑产物报告存在", False, f"missing {real_first}")
 
 
 # ---------------------------------------------------------------------------
-# S17 校对一页纸（陪跑材料就位）
+# S19 校对一页纸（陪跑材料就位）
 # ---------------------------------------------------------------------------
 
-def s17_cheatsheet() -> None:
-    print("\n== S17 校对一页纸（陪跑材料） ==")
-    check("S17 一页纸存在", os.path.isfile(CHEATSHEET), CHEATSHEET)
+def s19_cheatsheet() -> None:
+    print("\n== S19 校对一页纸（陪跑材料） ==")
+    check("S19 一页纸存在", os.path.isfile(CHEATSHEET), CHEATSHEET)
     with open(CHEATSHEET, encoding="utf-8") as f:
         txt = f.read()
-    check("S17 一页纸含协议 v2 四铁规(owner 逐条核/补漏优先/待补牌名/待核归属)",
+    check("S19 一页纸含协议 v2 四铁规(owner 逐条核/补漏优先/待补牌名/待核归属)",
           "owner 每条都要核" in txt and "补漏优先" in txt and "待补牌名" in txt
           and "待核归属" in txt)
-    check("S17 一页纸含 c 分支仲裁选项与 o 键验证",
+    check("S19 一页纸含 c 分支仲裁选项与 o 键验证",
           "`c` 自定义" in txt and "MAHJONG_GT_REVIEW_TOOL=1" in txt)
 
 
@@ -656,7 +680,7 @@ def main() -> None:
         s14_open_video_mock()
         s15_readme_frozen()
         s16_ds_consumer()
-        s17_cheatsheet()
+        s19_cheatsheet()
     finally:
         sys.stdout = tee.stdout
     n_fail = sum(1 for _, ok, _ in RESULTS if not ok)

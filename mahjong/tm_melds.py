@@ -663,8 +663,17 @@ class TableMemoryMeldsMixin:
             # 与冻结基线 4a0dea1 逐字节等价。
             gang_source_ledger_on = str(os.environ.get("MAHJONG_GANG_SOURCE_LEDGER", "0")).strip().lower() not in (
                 "0", "false", "off", "no", "")
-            # 吸收行：claim 型副露（chi/peng/ming_gang）每个恰 1 行（gang 类受 gang_source 门控）
-            claim_actions = ("chi", "peng", "ming_gang")
+            # DD 1740 轮任务2：claimed_tiles = 曾被吃/碰/杠拿走的弃牌牌名表（claimed=True 轨迹）。
+            # gang_source_of 用它做 claimed_discard 判定的第二证据（from_track_id 之外）：
+            # 杠的第四张牌名若出现在被拿走弃牌里 → 有被拿走弃牌证据 → 真明杠记 1 笔。
+            claimed_tiles = sorted({str(tr.label or "") for tr in list(self._tracks.values()) + list(self._gone)
+                                    if getattr(tr, "claimed", False) and tr.label})
+            # 吸收行：claim 型副露（chi/peng/gang/ming_gang）每个恰 1 行（gang 类受 gang_source 门控）
+            # DD 1740 轮任务1：action="gang"（4 张组识别的原生 action，_detect_melds 里只在有
+            # prev 时才改标 ming_gang——见 410 区块注释）纳入 claim_actions，与 ming_gang 同处置：
+            # 默认关=gang 无 prev 也记 1 行 no_prev_evidence 显式 unknown（与 chi/peng 同口径）；
+            # 开关开=gang_source 五值分账。
+            claim_actions = ("chi", "peng", "gang", "ming_gang")
             for m in self.melds:
                 action = str(m.get("action") or "")
                 if action not in claim_actions:
@@ -673,15 +682,12 @@ class TableMemoryMeldsMixin:
                 from_player = str(m.get("from_player") or "")
                 from_tile = str(m.get("from_tile") or "")
                 if gang_source_ledger_on and action in ("gang", "ming_gang") and from_track_id is None:
-                    from mahjong.gang_candidate import gang_source_of, gang_ledger_effect
-                    # 同刻同玩家同牌另有 peng → duplicate_of_peng（新2 证据码 1）
-                    _dup = any(
-                        str(o.get("action") or "") == "peng"
-                        and str(o.get("player") or "") == str(m.get("player") or "")
-                        and str(o.get("tile") or "") == str(m.get("tile") or "")
-                        and o is not m
-                        for o in self.melds)
-                    src = gang_source_of(m, same_time_peng_duplicate=_dup)
+                    from mahjong.gang_candidate import gang_ledger_effect, gang_source_of, same_time_peng_duplicate
+                    # DD 1740 轮任务2：_dup 改用 gang_candidate.same_time_peng_duplicate——
+                    # 同刻从"精确同 t"放宽为 |Δt| ≤ 1.0s（LEDGER_PENG_TOL_S，与生成器容差一致）；
+                    # 同帧副露识别的 t 抖动（同一动作两帧识别）不再漏判重复副露。
+                    _dup = same_time_peng_duplicate(m, self.melds)
+                    src = gang_source_of(m, claimed_tiles=claimed_tiles, same_time_peng_duplicate=_dup)
                     effect = gang_ledger_effect(src)
                     if not effect["discard_kept"]:
                         rows.append({
@@ -715,7 +721,13 @@ class TableMemoryMeldsMixin:
                     # claim 型但没跟踪到弃牌（3 张可见 meld_visual / 杠类开关 0）：显式 unknown 行
                     owner = None
                     ev = "unknown"
-                    reason_code = "no_prev_evidence"
+                    if gang_source_ledger_on and action in ("gang", "ming_gang"):
+                        # DD 1740 任务2：gang_source 判定为 claimed_discard（claimed_tiles 命中，
+                        # from_track_id 关联丢失形态）→ 分账通过记吸收行，reason_code 用
+                        # from_player_unknown（有弃牌证据但归属查不到），不盖回 no_prev_evidence。
+                        reason_code = "from_player_unknown"
+                    else:
+                        reason_code = "no_prev_evidence"
                 rows.append({
                     "kind": "absorbed",
                     "meld_id": m.get("id"),
@@ -747,5 +759,61 @@ class TableMemoryMeldsMixin:
                     "account": "已识别归属" if known else "未识别归属(显式)",
                     "absorbed_track_id": None,
                     "by_player": None,
+                })
+            return rows
+
+    def meld_ledger_rows_observational(self) -> list[dict[str, Any]]:
+        """DD 1740 轮任务3：观测口径只读视图（对账专用，**禁止守恒账/生产消费**）。
+
+        MAHJONG_MELD_LEDGER_OBS 默认 "0"：关闭时抛 RuntimeError（防误用）；
+        开启时也只允许诊断/对账脚本调用——**不进热路径、不进任何判定、API 面零透出**。
+
+        与守恒账 meld_ledger_rows()（confirmed 入河口径）的差别：
+        - `_history()` 全集落行（confirmed 即可，不看 ghost_stale/predeal/meld_id/pending），
+          tentative 未确认轨迹也落行（kind="obs_tentative" 显式区分，不算打牌）；
+        - 观测口径对齐 Qwen 影子（曾上桌候选全落行），供入河层对账判据 1–4 复算；
+        - 行多算暴涨是**预期行为**（tentative 碎片轨/重复检测框都是感知噪声），
+          消费方只许做行数/口径对比，不许当打牌账用。
+        """
+        if str(os.environ.get("MAHJONG_MELD_LEDGER_OBS", "0")).strip().lower() in (
+                "0", "false", "off", "no", ""):
+            raise RuntimeError(
+                "meld_ledger_rows_observational 是对账专用观测口径视图（MAHJONG_MELD_LEDGER_OBS"
+                " 默认 0）——禁止当守恒账用；确需对账时显式开开关。")
+        with self._lock:
+            rows: list[dict[str, Any]] = []
+            # 观测口径：全部曾确认轨迹（_history 全集，含 ghost_stale/predeal/meld 成员）+ tentative 活体
+            hist = self._history()
+            live_all = [tr for tr in self._tracks.values() if tr not in hist]
+            claimed_tids = {id(tr) for tr in hist + live_all if getattr(tr, "claimed", False)}
+            for tr in hist + live_all:
+                tentative = tr not in hist
+                owner = str(tr.zone or "")
+                known = owner in ZONES and not tr.zone_uncertain and not tr.owner_unknown
+                if getattr(tr, "claimed", False):
+                    kind = "obs_claimed"          # 被吃/碰/杠拿走（守恒账记 absorbed 的对应物）
+                elif getattr(tr, "meld_id", None) is not None:
+                    kind = "obs_meld_member"      # 副露成员（守恒账不产行）
+                elif getattr(tr, "predeal", False):
+                    kind = "obs_predeal"          # 开局旧物（守恒账不产行）
+                elif tentative:
+                    kind = "obs_tentative"        # 未确认轨迹（影子观测口径的核心增量）
+                else:
+                    kind = "obs_river"            # 观测口径的入河行
+                rows.append({
+                    "kind": kind,
+                    "meld_id": getattr(tr, "meld_id", None),
+                    "t": round(float(tr.first_t), 3),
+                    "action": "meld_member" if kind == "obs_meld_member" else "discard",
+                    "tile": str(tr.label or getattr(tr, "det_tile", "") or "?"),
+                    "owner": owner if known else None,
+                    "evidence": (str(tr.zone_source or "") if known else "unknown"),
+                    "reason_code": None if known else ("tentative_unconfirmed" if tentative else "owner_unresolved"),
+                    "account": ("观测-" + {"obs_claimed": "已被拿走弃牌", "obs_meld_member": "副露成员",
+                                           "obs_predeal": "开局旧物", "obs_tentative": "未确认轨迹",
+                                           "obs_river": "入河弃牌"}[kind]),
+                    "absorbed_track_id": None,
+                    "by_player": getattr(tr, "claimed_by", "") or None,
+                    "track_id": getattr(tr, "track_id", None),
                 })
             return rows
