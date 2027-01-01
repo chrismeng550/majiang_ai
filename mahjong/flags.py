@@ -133,6 +133,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_HAND_HINT_LABEL_MATCH_CLEAR": "0",  # DS 1400 修复轮 F5/F6：hand 证据被轮转信任压制的分支只在牌名与轨迹一致时受控清 hint
     "MAHJONG_HAND_V2_MANUAL_RESET": "0",    # DS 1400 修复轮 F3：POST /hand 手动改手牌后同步 reset v2 HandEvidenceTracker（防假 discard 误删真手牌）
     "MAHJONG_HAND_V2_UNDO_SYNC": "0",    # DS 修复轮 R3：undo/event_delete 本家 discard/draw 后同步 reset v2 tracker（防 confirming 拖延链与假 discard 污染 hand 锚；hand_lock 不回滚）
+    "MAHJONG_HAND_HINT_TILE_CHECK": "0",    # DS 修复轮 R3：hint 牌名校验（1换1 形态判假 + 产出前 2s 手牌观测出现率<0.5 判假；假 hint 不喂锚；r3_hint_check_quant.py 判别力 3假全杀/1真保留）
     "MAHJONG_ORIGIN_CALIB": "",
     "MAHJONG_ORIGIN_V2": "",
     "MAHJONG_ORIGIN_WEAK_MODE": "",
@@ -186,6 +187,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_MELD_LEDGER": "0",       # DD 1610 轮：守恒账本 meld_ledger_rows()（纯读方法可调用，生产默认不挂热路径调用点）
     "MAHJONG_MELD_GANG_SOURCE_MARK": "0",  # DD 1610 轮：无弃牌证据的 4 张明牌杠标 gang_source="unknown"（只加字段，action 消费链零碰）
     "MAHJONG_GANG_SOURCE_LEDGER": "0",  # DD 1730 轮：meld_ledger_rows 对杠类 4 张组按 gang_source 五值枚举分账（新2 方案；仅 claimed_discard 记吸收行，其余 gang_skipped 审计行 0 笔；默认关=4a0dea1 逐字节等价）
+    "MAHJONG_MELD_LEDGER_OBS": "0",   # DD 1740 轮：meld_ledger_rows_observational() 观测口径只读视图门控（对账专用，默认关=调用即 RuntimeError 防误用为守恒账；开=观测行全落含 tentative；生产零调用点）
     "MAHJONG_EVENT_LAYER_SHADOW": "0",     # Qwen 1710 轮：事件层 A+D 影子只读钩子（四表 append-only；默认关生产逐字节等价）
     "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）。门控说明：worker 侧由本环境变量控制（仅离线采集脚本子进程置 1）；前端侧与此变量无关，由 URL 参数 ?beatprobe=1 门控（glasses_js.py，生产 URL 不带参数时零额外逻辑）。
     "MAHJONG_GT_REVIEW_TOOL": "0",   # 新3 1720轮：GT校对工具登记（tools/gt_review/ 纯离线CLI）；生产代码零消费点，仅工具内"打开视频"动作门控；默认关=生产链路逐字节等价
