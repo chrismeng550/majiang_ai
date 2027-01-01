@@ -55,6 +55,9 @@ def run_child(out_jsonl: Path, start: float, end: float) -> None:
 
     VideoFrameReader.read_at = wrapped_read_at
 
+    # R5 增强：记录每帧 run_t 近似值（store 的 t）供 aux 对齐——trig 行 t 即主帧 t
+    # 未来帧违规判定：aux(ts) 所属事件的触发帧 t_trig 需满足 ts <= t_trig + 1e-6
+
     # 1) 包装 dense 判据函数本体：记录每次调用入参/返回
     orig_new_discard = LS._has_new_discard_track
 

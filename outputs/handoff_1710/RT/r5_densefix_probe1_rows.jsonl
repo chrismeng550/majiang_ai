@@ -1,0 +1,18 @@
+{"t": 165.0, "fast": false, "target": 167.45300000000134, "wall": 1798799130.161}
+{"t": 167.45300000000134, "fast": true, "target": 168.65599999999904, "wall": 1798799131.215}
+{"t": 168.65599999999904, "fast": false, "target": 169.875, "wall": 1798799132.61}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 3, "min_first_t_diff": 0.0, "n_tracks": 54, "dense_triggered": 1, "t": 170.7970000000023, "fast": true, "target": 171.39099999999962, "wall": 1798799133.885}
+{"t": 171.39099999999962, "fast": false, "target": 171.98500000000058, "wall": 1798799134.635}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 1, "min_first_t_diff": 0.0, "n_tracks": 56, "dense_triggered": 1, "t": 172.39099999999962, "fast": false, "target": 173.2970000000023, "wall": 1798799135.979}
+{"t": 173.2970000000023, "fast": false, "target": 174.20300000000134, "wall": 1798799136.885}
+{"t": 174.20300000000134, "fast": false, "target": 175.1720000000023, "wall": 1798799137.699}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 1, "min_first_t_diff": 0.0, "n_tracks": 56, "dense_triggered": 1, "t": 175.46900000000096, "fast": false, "target": 176.4220000000023, "wall": 1798799138.995}
+{"t": 176.4220000000023, "fast": false, "target": 177.34400000000096, "wall": 1798799139.868}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 2, "min_first_t_diff": 0.0, "n_tracks": 58, "dense_triggered": 1, "t": 177.65599999999904, "fast": false, "target": 178.56300000000192, "wall": 1798799141.336}
+{"t": 178.56300000000192, "fast": false, "target": 179.7970000000023, "wall": 1798799142.338}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 4, "min_first_t_diff": 0.0, "n_tracks": 64, "dense_triggered": 1, "t": 179.7970000000023, "fast": false, "target": 181.03099999999904, "wall": 1798799143.605}
+{"t": 181.03099999999904, "fast": false, "target": 181.32800000000134, "wall": 1798799143.995}
+{"nd_call": 1, "nd_ret": false, "n_new_tracks": 0, "min_first_t_diff": 2.468, "n_tracks": 59, "t": 181.32800000000134, "fast": false, "target": 181.625, "wall": 1798799144.348}
+{"nd_call": 1, "nd_ret": false, "n_new_tracks": 0, "min_first_t_diff": 2.765, "n_tracks": 54, "t": 181.625, "fast": false, "target": 182.23500000000058, "wall": 1798799144.871}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 2, "min_first_t_diff": 0.0, "n_tracks": 49, "dense_triggered": 1, "t": 182.53099999999904, "fast": false, "target": 183.73500000000058, "wall": 1798799146.351}
+{"t": 183.73500000000058, "fast": false, "target": 184.34400000000096, "wall": 1798799147.061}

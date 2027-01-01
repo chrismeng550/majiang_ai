@@ -1,0 +1,24 @@
+{"t": 165.0, "fast": false, "target": 167.11000000000058, "wall": 1798799336.333}
+{"t": 167.11000000000058, "fast": true, "target": 167.71900000000096, "wall": 1798799337.024}
+{"t": 167.71900000000096, "fast": false, "target": 168.98500000000058, "wall": 1798799338.063}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 6, "min_first_t_diff": 0.0, "n_tracks": 46, "dense_triggered": 1, "t": 169.28200000000288, "fast": false, "target": 170.18800000000192, "wall": 1798799339.396}
+{"t": 170.18800000000192, "fast": false, "target": 171.11000000000058, "wall": 1798799340.337}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 7, "min_first_t_diff": 0.0, "n_tracks": 58, "dense_triggered": 1, "t": 171.40700000000288, "fast": false, "target": 172.2970000000023, "wall": 1798799341.339}
+{"t": 172.2970000000023, "fast": false, "target": 172.90700000000288, "wall": 1798799341.977}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 1, "min_first_t_diff": 0.0, "n_tracks": 58, "dense_triggered": 1, "t": 172.90700000000288, "fast": false, "target": 173.5, "wall": 1798799342.818}
+{"t": 173.5, "fast": false, "target": 174.11000000000058, "wall": 1798799343.313}
+{"t": 174.11000000000058, "fast": false, "target": 174.70400000000154, "wall": 1798799343.821}
+{"t": 174.70400000000154, "fast": false, "target": 175.31300000000192, "wall": 1798799344.485}
+{"nd_call": 1, "nd_ret": false, "n_new_tracks": 0, "min_first_t_diff": 1.797, "n_tracks": 54, "t": 175.31300000000192, "fast": false, "target": 175.90700000000288, "wall": 1798799345.038}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 2, "min_first_t_diff": 0.0, "n_tracks": 58, "dense_triggered": 1, "t": 176.21900000000096, "fast": false, "target": 176.81300000000192, "wall": 1798799345.901}
+{"t": 176.81300000000192, "fast": false, "target": 177.4220000000023, "wall": 1798799346.591}
+{"t": 177.4220000000023, "fast": false, "target": 178.01600000000326, "wall": 1798799347.188}
+{"nd_call": 1, "nd_ret": false, "n_new_tracks": 0, "min_first_t_diff": 0.609, "n_tracks": 57, "t": 178.01600000000326, "fast": false, "target": 178.625, "wall": 1798799347.853}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 3, "min_first_t_diff": 0.0, "n_tracks": 59, "dense_triggered": 1, "t": 178.9220000000023, "fast": false, "target": 179.51600000000326, "wall": 1798799348.835}
+{"t": 179.51600000000326, "fast": false, "target": 180.4220000000023, "wall": 1798799349.536}
+{"t": 180.4220000000023, "fast": false, "target": 181.03200000000288, "wall": 1798799350.09}
+{"nd_call": 1, "nd_ret": false, "n_new_tracks": 0, "min_first_t_diff": 1.5, "n_tracks": 57, "t": 181.03200000000288, "fast": false, "target": 181.32900000000154, "wall": 1798799350.472}
+{"nd_call": 1, "nd_ret": false, "n_new_tracks": 0, "min_first_t_diff": 2.11, "n_tracks": 55, "t": 181.32900000000154, "fast": false, "target": 181.625, "wall": 1798799350.934}
+{"nd_call": 1, "nd_ret": false, "n_new_tracks": 0, "min_first_t_diff": 2.407, "n_tracks": 49, "t": 181.625, "fast": false, "target": 182.23500000000058, "wall": 1798799351.377}
+{"nd_call": 1, "nd_ret": true, "n_new_tracks": 1, "min_first_t_diff": 0.0, "n_tracks": 21, "dense_triggered": 1, "t": 182.53200000000288, "fast": false, "target": 183.73500000000058, "wall": 1798799352.949}
+{"t": 183.73500000000058, "fast": false, "target": 184.64100000000326, "wall": 1798799353.728}
