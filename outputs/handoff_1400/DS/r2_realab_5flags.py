@@ -47,8 +47,13 @@ ARMS = {
     "A5": (1, 1, 0, 1, 1),   # 全开 - F4
     "A6": (0, 0, 0, 0, 1),   # 手动链单开 F3
 }
-# 主对 ABBA + 定位臂
-RUN_PLAN = ["A0", "A4", "A0", "A4", "A1", "A2", "A3", "A5", "A6"]
+# DS 修复轮 R4：A7 臂（大脑裁决采纳）——A4 基础上叠加 R3 两开关（hint 牌名校验 + undo 同步）
+EXTRA_FLAGS = {
+    "A7": {"MAHJONG_HAND_HINT_TILE_CHECK": "1", "MAHJONG_HAND_V2_UNDO_SYNC": "1"},
+}
+ARMS["A7"] = (1, 1, 1, 1, 1)   # 位图同 A4 + EXTRA_FLAGS 叠加
+# 主对 ABBA + 定位臂（R4：追加 A7 两趟——ABBA 主对照 A4/A7 差值即 TILE_CHECK+UNDO_SYNC 增量）
+RUN_PLAN = ["A0", "A4", "A0", "A4", "A1", "A2", "A3", "A5", "A6", "A7", "A7"]
 
 # DS 修复轮 R3 终版补充：定位臂加趟触发条件（派工单）——
 # 定位臂（A1/A2/A3/A5/A6）某项指标与 A0 的差落入 |Δ| ≤ 3pp 且跨臂判读线附近（±5pp）时，
@@ -71,10 +76,14 @@ def run_child(out_path: str, arm: str, start: float, end: float, video: str,
     bitmap = ARMS[arm]
     for (fname, bit) in zip(("F1", "F2", "F4", "F56", "F3"), bitmap):
         os.environ[FLAGS[fname]] = str(bit)
+    for k, v in (EXTRA_FLAGS.get(arm) or {}).items():   # R4：A7 叠加开关
+        os.environ[k] = str(v)
     rel = {str(k): str(v) for k, v in cpu_river_preset_env().items()}
     rel["MAHJONG_RELEASE_DRIFTED_LOCK"] = "1"
     for (fname, bit) in zip(("F1", "F2", "F4", "F56", "F3"), bitmap):
         rel[FLAGS[fname]] = str(bit)
+    for k, v in (EXTRA_FLAGS.get(arm) or {}).items():
+        rel[k] = str(v)
     rel["MAHJONG_USER_TIER"] = "intermediate"
     rel["MAHJONG_OWNER_ENABLED"] = "1"
     rel["MAHJONG_HAND_DISCARD_LABEL_HINT"] = "0"

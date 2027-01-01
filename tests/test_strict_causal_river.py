@@ -74,8 +74,11 @@ def test_hand_hint_would_stamp_without_none_guard_so_caller_must_pass_none():
     m_plain.update(10.0, [], hand_tiles=["5万"] * 10, hand_discard="9筒")
     assert m_plain._hand_hint is not None and m_plain._hand_hint[0] == "9筒"
     # 解耦后：归属证据常开（不再在调用方 None 化）；防剧透由 TableMemory._hand_label_hint_enabled 门控
+    # DS 修复轮 R3：喂锚值改为 _hint_feed 暂存变量（MAHJONG_HAND_HINT_TILE_CHECK 默认关时
+    # _hint_feed = hs.get("discard") 逐字同值；开时假 hint 置 None），断言按新喂锚形态登记。
     src = Path("mahjong/live_server.py").read_text(encoding="utf-8")
-    assert "hand_discard=hs.get(\"discard\")" in src
+    assert "_hint_feed = hs.get(\"discard\")" in src
+    assert "hand_discard=_hint_feed" in src
     from mahjong.flags import FLAG_DEFAULTS
     assert FLAG_DEFAULTS.get("MAHJONG_HAND_LABEL_HINT") == "0"
     assert FLAG_DEFAULTS.get("MAHJONG_HAND_DISCARD_LABEL_HINT") == "0"

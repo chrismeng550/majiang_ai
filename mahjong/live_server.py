@@ -962,6 +962,22 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 tile_voter.vote(t, hand_rows)
                 res["hand_tiles"] = [str(row.get("tile") or "") for row in hand_rows]
 
+        # 4.6) 手牌观测历史（DS 修复轮 R3，hint 牌名校验的证据源；零消费点时无行为差异）：
+        #      每帧记 (t, 本帧手牌观测牌名集合)，滑动窗 3s。仅供 MAHJONG_HAND_HINT_TILE_CHECK
+        #      的出现率判据查询；默认关时仍维护（几帧牌名的内存开销，无行为/输出差异）。
+        with contextlib.suppress(Exception):
+            if not hand_skipped:
+                _hist = getattr(record, "_hand_obs_hist", None)
+                if _hist is None:
+                    from collections import deque as _dq
+                    _hist = _dq()
+                    record._hand_obs_hist = _hist
+                _names = {str(r.get("tile") or "") for r in (res.get("hand") or [])
+                          if str(r.get("tile") or "")}
+                _hist.append((float(t), _names))
+                while _hist and float(t) - _hist[0][0] > 3.0:
+                    _hist.popleft()
+
         # 5) 手牌：未锁定时由稳定器去抖并尝试锁定；锁定后不再逐帧重认，只按事件更新
         hand_skipped = bool(res.get("hand_skipped"))
         hand_v2 = _hand_v2_enabled()
@@ -1048,6 +1064,36 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
         if len(res.get("hand") or []) != len(stable_tiles):
             res["hand"] = []
 
+        # 5.5) hint 牌名校验（DS 修复轮 R3，MAHJONG_HAND_HINT_TILE_CHECK 默认关）：
+        # r2_hint_supply_diag 诊断：v2 discard 产出的 hint 有假（误检牌长程残留，2/3 假）。
+        # 判据 V6（r3_hint_check_quant.py 两段缓存判别力：3 假全杀、1 真保留、1 未定保守杀）：
+        #   a) 1换1 形态（reason=discard 且 added 非空）→ 判假：真打牌是净减，1换1 是误检牌
+        #      被挤出 + 真缺口同时出现（白板@78.1 机理）；
+        #   b) 产出前 2.0s 手牌观测中出现率 < 0.5 → 判假：真打的牌一直在手里（发财 4/7=57%），
+        #      误检/抖动牌只闪现（9筒 3/7=43%、1筒 1/6=17%）；
+        # 判假的 discard 不喂锚（hand_discard 置 None），v2 状态不动（hint 队列/锚链零影响），
+        # 校验结果写 res['hand_evidence']['tile_check']（诊断面；开关关时整块跳过零字节差异）。
+        _hint_feed = hs.get("discard")
+        if _hint_feed and _env_flag("MAHJONG_HAND_HINT_TILE_CHECK", "0"):
+            _tc_reason = ""
+            if hs.get("reason") == "discard" and hs.get("added"):
+                _tc_reason = "form_1v1"
+            else:
+                _obs_hist = getattr(record, "_hand_obs_hist", None)
+                if _obs_hist is not None:
+                    _seen = sum(1 for ot, names in _obs_hist
+                                if t - ot <= 2.0 and _hint_feed in names)
+                    _total = sum(1 for ot, _ in _obs_hist if 0.0 <= t - ot <= 2.0)
+                    _rate = (_seen / _total) if _total else 0.0
+                    if _total and _rate < 0.5:
+                        _tc_reason = "obs_rate_low"
+            if _tc_reason:
+                with contextlib.suppress(Exception):
+                    res.setdefault("hand_evidence", {})["tile_check"] = {
+                        "tile": _hint_feed, "verdict": "rejected", "reason": _tc_reason,
+                    }
+                _hint_feed = None
+
         # 6) 牌桌记忆：跟踪 + 轮转/手来向归属 + 吃碰杠 + 规则纠错
         # 2026-12-31 归属证据解耦（DD R20，owner_shadow_design v5 方案①）：hand_discard 作为
         # 归属相位证据常开喂给 TableMemory（激活 _hand_hint→_hint_active→hand 强锚，重锚轮转）；
@@ -1061,7 +1107,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
             tracked = memory.update(
                 t, res.get("table") or [], motion=motion, fast=fast,
                 hand_tiles=stable_tiles,
-                hand_discard=hs.get("discard"),
+                hand_discard=_hint_feed,
             )
         # 6.1) 本家副露同步到手牌锁定：牌桌记忆识别出的本家吃/碰/杠（非待确认）→ 从锁定手牌移走
         #      相应张数（碰/吃 2 张、明杠 3 张…）。否则碰后手牌 13→11→10 张，HandLock 仍拿着

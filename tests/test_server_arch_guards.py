@@ -100,6 +100,7 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_CLAIM_TOMBSTONE",         # GEMMA 1600 轮：守恒 R2 牌河墓碑（纯显示字段，判定零碰）
         "MAHJONG_EVENT_LAYER_SHADOW",      # Qwen 1710 轮：事件层 A+D 影子只读钩子（默认关，影子不回写生产）
         "MAHJONG_HAND_V2_MANUAL_RESET",    # DS 1400 修复轮 F3：record.hand_tracker 暴露赋值（route 侧默认关块在 route 守卫登记）
+        "MAHJONG_HAND_HINT_TILE_CHECK",    # DS 修复轮 R3：hint 牌名校验（默认关不喂锚块 + 5.5 校验块；4.6 观测历史块按调用名白名单剥）
     )
 
     def strip_release_hook(fn_node):
@@ -122,6 +123,13 @@ def test_guarded_core_bodies_untouched():
                     # 剥离后与拆前逐字一致；按协议登记为白名单赋值。
                     and not (isinstance(s, ast.Assign)
                              and "record.hand_tracker = hand_tracker" in ast.unparse(s))
+                    # DS 修复轮 R3：4.6 手牌观测历史块（With 块，record._hand_obs_hist 维护，
+                    # hint 牌名校验的证据源；默认关时零行为差异）按调用名白名单剥。
+                    and not (isinstance(s, ast.With)
+                             and "record._hand_obs_hist" in ast.unparse(s))
+                    # DS 修复轮 R3：_hint_feed 暂存赋值（5.5 校验块归一后的残留喂锚中间变量）。
+                    and not (isinstance(s, ast.Assign)
+                             and "_hint_feed = hs.get" in ast.unparse(s))
                 ]
             for child in ast.iter_child_nodes(node):
                 _prune(child)
