@@ -40,6 +40,14 @@ hud_js_core = r"""<script>
   var phaseChip = document.getElementById('phase-chip');
 
   var T = START, playing = false, speed = 1.0, lastTs = performance.now(), lastPollTs = 0;
+  // RT 1710-R2 节拍埋点（默认关）：URL 带 ?beatprobe=1 才启用，生产 URL 不带参数时
+  // _RT_BP 为 null，poll/render 路径零额外逻辑（行为逐字节等价）。数据进 window.__RT_BEAT。
+  var _RT_BP = null;
+  if (/[?&]beatprobe=1/.test(location.search)) {
+    _RT_BP = [];
+    window.__RT_BEAT = _RT_BP;
+    window.__RT_BEAT_ON = true;
+  }
   var lastToast = '', pollBusy = false, seekDragging = false, lastView = null; var lastToastUnSerial = 0;
   var pollAgain = false;
   // 学习模式：识别到牌自动暂停 + 点击识别框直接纠正（写入学习库）
@@ -167,12 +175,14 @@ hud_js_core = r"""<script>
   function poll(){
     if (pollBusy) { pollAgain = true; return; }
     pollBusy = true;
+    var _bpT0 = (_RT_BP ? performance.now() : 0);
     fetch('/api/glasses/' + SID + '?t=' + T.toFixed(3), {cache: 'no-store'})
       .then(function(res){ return res.ok ? res.json() : null; })
-      .then(function(data){ if (data) render(data); })
+      .then(function(data){ if (data) { if (_RT_BP) { _RT_BP.push({ev:'resp', wall: performance.now(), t0: _bpT0}); } render(data); } })
       .catch(function(){ /* 忽略瞬时网络错误 */ })
       .then(function(){
         pollBusy = false;
+        if (_RT_BP) { _RT_BP.push({ev:'done', wall: performance.now(), t0: _bpT0, T: Number(T.toFixed(3))}); if (_RT_BP.length > 4096) _RT_BP.splice(0, _RT_BP.length - 4096); }
         if (pollAgain) { pollAgain = false; poll(); }
       });
   }
@@ -1437,6 +1447,7 @@ hud_js_diag = r"""  // ---------------- 识别诊断模式：检测/轨迹叠加
   }
   function render(data){
     lastView = data;
+    if (_RT_BP) { _RT_BP.push({ev:'render_end', wall: performance.now()}); }
     var rule = data.rule || {};
     $('rule-badge').textContent = (rule.name || '玩法') + ' · ' + (rule.tile_count || '?') + ' 张';
     var rec = data.recognition || {};

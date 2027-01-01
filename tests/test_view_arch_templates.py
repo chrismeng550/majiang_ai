@@ -47,8 +47,8 @@ def test_render_landing_page_byte_identical():
 
 def test_render_glasses_page_byte_identical():
     html = GP.render_glasses_page(SID, META)
-    assert _sha(TPL._GLASSES) == "df7f5b26959cf650dbe8027ad7ee85cfc591f9e584ed83f94baad853ccfa6459"
-    assert _sha(html) == "542a1da538c8aaf6f662bc5d4b2e11140dbfe8e99a8875126f1faaf1ac0c80cd"
+    assert _sha(TPL._GLASSES) == "f853c693a936443517ad818f13a7b96be0da69bf6c09f3757314333f198343e5"
+    assert _sha(html) == "88d7201386f528287ad7e295c85cb083280dc3036d3756f39989db19ebae9921"
     assert "__SID__" not in html and "__META__" not in html
     assert SID in html and '"video_name": "麻将素材1.mp4"' in html
     assert re.findall(r'(?:src|href)\s*=\s*["\']https?://[^"\']+', html) == []
