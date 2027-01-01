@@ -1,0 +1,12 @@
+collecting ... collected 8 items
+
+outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f1_hint_active_must_have_lower_bound PASSED [ 12%]
+outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f2_deal_frame_hint_must_reach_real_discard_track PASSED [ 25%]
+outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f3_manual_hand_change_must_not_fabricate_v2_discard PASSED [ 37%]
+outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f4_consecutive_discards_must_not_lose_first_hint PASSED [ 50%]
+outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f5_turn_certain_override_must_consume_hint PASSED [ 62%]
+outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f6_meld_override_same_frame_must_consume_hint PASSED [ 75%]
+outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f9_flag_truth_table_guard PASSED [ 87%]
+outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f10_reset_clears_hand_hint_guard PASSED [100%]
+
+============================== 8 passed in 0.63s ==============================

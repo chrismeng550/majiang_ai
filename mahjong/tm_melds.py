@@ -520,46 +520,69 @@ class TableMemoryMeldsMixin:
             # 保留打牌记账"+主线 r29 from_player 打架裁定"账行必须带证据字段，没证据显式标 unknown"。
             # absorbed_evidence 取 prev 被吸收前的归属证据强度（hand 锚最强，纯轮转最弱）：
             # from_player 的对错由该证据决定（hand 在→对，纯轮转→错），账本消费方按此权重采信。
-            absorbed_evidence = "unknown"
-            if prev is not None:
-                if prev.ev_hand or prev.zone_source == "hand":
-                    absorbed_evidence = "hand"
-                elif prev.user_fixed or prev.mark_key is not None or prev.event_frozen:
-                    absorbed_evidence = "user"
-                elif prev.owner_locked:
-                    absorbed_evidence = "locked"
-                elif prev.ev_origin or prev.zone_source == "origin":
-                    absorbed_evidence = "origin"
-                elif prev.zone_source == "claim":
-                    absorbed_evidence = "claim"
-                elif prev.zone in ZONES and not prev.zone_uncertain:
-                    absorbed_evidence = "turn"
-                elif prev.zone_source == "collision" or prev.collision:
-                    absorbed_evidence = "collision"
-            self.melds.append({
-                "id": meld_id,
-                "t": round(float(chosen[0].first_t), 3),
-                "player": player,
-                "action": action,
-                "tile": tile,
-                "tiles": list(tiles),
-                "from_player": (prev.zone or "") if prev is not None else "",
-                "from_tile": from_tile,
-                "source": source,
-                "uncertain": bool(uncertain),
-                "track_ids": [tr.track_id for tr in chosen],
-                "from_track_id": prev.track_id if prev is not None else None,
-                "boxes": [[round(float(v), 1) for v in tr.box] for tr in chosen],
-                # ---- 守恒账本字段（DD 1610，纯记录，不参与任何判定）----
-                # discard_kept：本副露是否吸收了 1 笔打牌（chi/peng/ming_gang=1；无弃牌证据的
-                # 4 张明牌杠在 MAHJONG_MELD_GANG_SOURCE_MARK=1 时标 gang_source="unknown" → 0 张）。
-                "discard_kept": prev is not None,
-                "gang_source": gang_source_mark,
-                "absorbed_track_id": prev.track_id if prev is not None else None,
-                "absorbed_tile": from_tile,
-                "absorbed_from_player": (prev.zone or "") if prev is not None else "",
-                "absorbed_evidence": absorbed_evidence,
-            })
+            #
+            # 主线 r30 纪律修复（判据①，2026-12-31）：吸收字段只许在 MAHJONG_MELD_LEDGER=1 时
+            # 写入 mem.melds——默认关时条目与基线 ef71950 逐字节等价（res["melds"] API 面形状不变）。
+            # 记账口径改由 meld_ledger_rows() 在读取时从 track_ids/from_track_id 反推（纯读方法，
+            # 不依赖存量字段），账本能力不因门控丢失。
+            if str(os.environ.get("MAHJONG_MELD_LEDGER", "0")).strip().lower() not in (
+                    "0", "false", "off", "no", ""):
+                absorbed_evidence = "unknown"
+                if prev is not None:
+                    if prev.ev_hand or prev.zone_source == "hand":
+                        absorbed_evidence = "hand"
+                    elif prev.user_fixed or prev.mark_key is not None or prev.event_frozen:
+                        absorbed_evidence = "user"
+                    elif prev.owner_locked:
+                        absorbed_evidence = "locked"
+                    elif prev.ev_origin or prev.zone_source == "origin":
+                        absorbed_evidence = "origin"
+                    elif prev.zone_source == "claim":
+                        absorbed_evidence = "claim"
+                    elif prev.zone in ZONES and not prev.zone_uncertain:
+                        absorbed_evidence = "turn"
+                    elif prev.zone_source == "collision" or prev.collision:
+                        absorbed_evidence = "collision"
+                self.melds.append({
+                    "id": meld_id,
+                    "t": round(float(chosen[0].first_t), 3),
+                    "player": player,
+                    "action": action,
+                    "tile": tile,
+                    "tiles": list(tiles),
+                    "from_player": (prev.zone or "") if prev is not None else "",
+                    "from_tile": from_tile,
+                    "source": source,
+                    "uncertain": bool(uncertain),
+                    "track_ids": [tr.track_id for tr in chosen],
+                    "from_track_id": prev.track_id if prev is not None else None,
+                    "boxes": [[round(float(v), 1) for v in tr.box] for tr in chosen],
+                    # ---- 守恒账本字段（DD 1610，MAHJONG_MELD_LEDGER=1 专属）----
+                    # discard_kept：本副露是否吸收了 1 笔打牌（chi/peng/ming_gang 有弃牌证据）。
+                    "discard_kept": prev is not None,
+                    "gang_source": gang_source_mark,
+                    "absorbed_track_id": prev.track_id if prev is not None else None,
+                    "absorbed_tile": from_tile,
+                    "absorbed_from_player": (prev.zone or "") if prev is not None else "",
+                    "absorbed_evidence": absorbed_evidence,
+                })
+            else:
+                # 默认关：条目形状与基线 ef71950 逐字节等价（无任何账本键）。
+                self.melds.append({
+                    "id": meld_id,
+                    "t": round(float(chosen[0].first_t), 3),
+                    "player": player,
+                    "action": action,
+                    "tile": tile,
+                    "tiles": list(tiles),
+                    "from_player": (prev.zone or "") if prev is not None else "",
+                    "from_tile": from_tile,
+                    "source": source,
+                    "uncertain": bool(uncertain),
+                    "track_ids": [tr.track_id for tr in chosen],
+                    "from_track_id": prev.track_id if prev is not None else None,
+                    "boxes": [[round(float(v), 1) for v in tr.box] for tr in chosen],
+                })
             if prev is not None:
                 self._add_fix(t, prev, from_tile,
                               f"Previous discard claimed as {player or '?'} {action} {tile}")
@@ -585,39 +608,92 @@ class TableMemoryMeldsMixin:
         纯读方法，不改任何状态、不进任何判定/热路径——调用方（诊断导出/对账工具/测试）显式
         调用时才产账。账行口径（docs/目标_归属守恒原子状态_20261231.md R1/R2/R3/R5）：
 
-        - 吸收行（每 discard_kept 的 meld 恰 1 行，R3"碰只算打出的 1 张"）：
-          account="被 {player} 的 {action} 吸收"；owner=被吸收弃牌当时的归属（absorbed_from_player）；
-          evidence=absorbed_evidence（hand/user/locked/origin/claim/turn/collision/unknown——
-          主线 r29 裁定：from_player 对错由证据决定，账行必须带证据，没证据显式 unknown）。
-        - 入河弃牌行（每张 meld_id is None 且 not claimed 的已确认轨迹 1 行）：
+        - 吸收行（每个 claim 型副露 chi/peng/ming_gang 恰 1 行，R3"碰只算打出的 1 张"）：
+          account="被 {player} 的 {action} 吸收"；owner=被吸收弃牌当时的归属（from_player，
+          查不到→None 显式 unknown）；evidence=absorbed_evidence（hand/user/locked/origin/
+          claim/turn/collision/unknown——主线 r29 裁定：from_player 对错由证据决定，账行必须
+          带证据，没证据显式 unknown）。
+          主线 r30 纪律修复（判据②，2026-12-31）：claim 型副露**没有 prev 证据也记 1 行
+          owner=None 的显式 unknown 行（reason_code="no_prev_evidence"），不再缺行**——
+          吃/碰/明杠必然吸收 1 张别人弃牌，弃牌没被跟踪到只是"归属未知"，不是"没打牌"；
+          旧口径 discard_kept=False 丢行制造 R1 静默丢失。账本字段在 MAHJONG_MELD_LEDGER=0
+          时不写入条目（判据①门控），本方法改从基线字段 from_track_id/from_player/from_tile
+          反推，开关 0 下账本能力不丢。
+        - 入河弃牌行（每张已确认入河且未被吸收的轨迹 1 行；claimed=True 的被吸收弃牌只记
+          absorbed 行，不重复记 river 行——R5 一牌一账，旧口径双重记账已修）：
           account="已识别归属"（zone 在 ZONES 且不确定=False）或 "未识别归属(显式)"
           （R1：不许静默消失——owner 为空也是一行账）。
 
         守恒公式（消费方核算）：打牌总数 = 入河行数 + 吸收行数；静默丢失 = 0 当且仅当
         每张打出的牌恰好落进两类之一。明牌 meld_id 轨迹不是打牌（副露成员），不产账行（R5 一牌一账）。
         """
+        def _evidence_tier(tr: Any) -> str:
+            """从轨迹现值重建吸收证据层级（与 _detect_melds 转正块写入 absorbed_evidence 同一判定序）。"""
+            if tr is None:
+                return "unknown"
+            if getattr(tr, "ev_hand", False) or getattr(tr, "zone_source", "") == "hand":
+                return "hand"
+            if getattr(tr, "user_fixed", False) or getattr(tr, "mark_key", None) is not None \
+                    or getattr(tr, "event_frozen", False):
+                return "user"
+            if getattr(tr, "owner_locked", False):
+                return "locked"
+            if getattr(tr, "ev_origin", False) or getattr(tr, "zone_source", "") == "origin":
+                return "origin"
+            if getattr(tr, "zone_source", "") == "claim":
+                return "claim"
+            if getattr(tr, "zone", "") in ZONES and not getattr(tr, "zone_uncertain", False):
+                return "turn"
+            if getattr(tr, "zone_source", "") == "collision" or getattr(tr, "collision", False):
+                return "collision"
+            return "unknown"
+
         with self._lock:
             rows: list[dict[str, Any]] = []
-            # 吸收行：melds 里 discard_kept=True 的（chi/peng/ming_gang 有弃牌证据）
+            # 吸收行：claim 型副露（chi/peng/ming_gang）每个恰 1 行
+            claim_actions = ("chi", "peng", "ming_gang")
             for m in self.melds:
-                if not m.get("discard_kept"):
+                action = str(m.get("action") or "")
+                if action not in claim_actions:
                     continue
-                owner = str(m.get("absorbed_from_player") or "")
-                ev = str(m.get("absorbed_evidence") or "unknown")
+                from_track_id = m.get("from_track_id")
+                from_player = str(m.get("from_player") or "")
+                from_tile = str(m.get("from_tile") or "")
+                reason_code: Optional[str] = None
+                if from_track_id is not None:
+                    # 有被吸收弃牌：owner 从 from_player 取（基线字段，开关 0 也在）；
+                    # evidence 优先存量 absorbed_evidence（开关 1），缺则从轨迹现值重建（同判定序）。
+                    owner = from_player if from_player in ZONES else None
+                    ev = str(m.get("absorbed_evidence") or "")
+                    if not ev:
+                        tr = self._tracks.get(int(from_track_id)) if str(from_track_id).isdigit() else None
+                        if tr is None:
+                            tr = next((x for x in self._gone
+                                       if int(getattr(x, "track_id", -1)) == int(from_track_id)), None)
+                        ev = _evidence_tier(tr)
+                    reason_code = None if owner is not None else "from_player_unknown"
+                else:
+                    # claim 型但没跟踪到弃牌（3 张可见 meld_visual / 4 张明牌杠）：显式 unknown 行
+                    owner = None
+                    ev = "unknown"
+                    reason_code = "no_prev_evidence"
                 rows.append({
                     "kind": "absorbed",
                     "meld_id": m.get("id"),
                     "t": m.get("t"),
-                    "action": m.get("action"),
-                    "tile": str(m.get("absorbed_tile") or m.get("tile") or ""),
-                    "owner": owner if owner in ZONES else None,
-                    "evidence": ev if owner in ZONES else "unknown",
-                    "account": f"被 {m.get('player') or '?'} 的 {m.get('action') or '?'} 吸收",
-                    "absorbed_track_id": m.get("absorbed_track_id"),
+                    "action": action,
+                    "tile": from_tile or str(m.get("tile") or "?"),
+                    "owner": owner,
+                    "evidence": ev,
+                    "reason_code": reason_code,
+                    "account": f"被 {m.get('player') or '?'} 的 {action} 吸收",
+                    "absorbed_track_id": from_track_id,
                     "by_player": m.get("player"),
                 })
-            # 入河弃牌行：确认过、进了牌河链的轨迹（_chain 已排 predeal/meld_id/pending_association/meld_zone）
+            # 入河弃牌行：确认过、进了牌河链、未被吸收的轨迹（claimed=True 已记 absorbed 行）
             for tr in self._chain():
+                if tr.claimed:
+                    continue
                 owner = str(tr.zone or "")
                 known = owner in ZONES and not tr.zone_uncertain and not tr.owner_unknown
                 rows.append({
@@ -628,6 +704,7 @@ class TableMemoryMeldsMixin:
                     "tile": str(tr.label or self._top(tr)[0] or "?"),
                     "owner": owner if known else None,
                     "evidence": (str(tr.zone_source or "") if known else "unknown"),
+                    "reason_code": None if known else "owner_unresolved",
                     "account": "已识别归属" if known else "未识别归属(显式)",
                     "absorbed_track_id": None,
                     "by_player": None,

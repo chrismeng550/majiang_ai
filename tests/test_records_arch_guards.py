@@ -169,11 +169,39 @@ def test_facade_has_no_implementation_and_no_reverse_import():
 def test_all_function_and_class_bodies_ast_identical_to_presplit():
     before = _top_defs(_pre_split_tree())
     owners = _owner_map()
+    # DS 1400 轮 F3：LiveSessionRecord 允许新增 dataclass 字段 hand_tracker
+    # （v2 HandEvidenceTracker 暴露到 record，POST /hand 手动改牌 reset 用——纯字段，
+    # 无方法体变化；其余方法/类体仍逐字一致）。按协议登记字段级豁免。
+    _ALLOWED_NEW_FIELDS = {"LiveSessionRecord": {"hand_tracker"}}
     for name, old_node in before.items():
         mod = importlib.import_module(f"mahjong.{owners[name]}")
         after = _top_defs(ast.parse(Path(mod.__file__).read_text(encoding="utf-8")))
         assert name in after, f"{name} missing in {mod.__name__}"
-        assert _norm(old_node) == _norm(after[name]), f"AST changed: {name}"
+        if isinstance(old_node, ast.ClassDef) and name in _ALLOWED_NEW_FIELDS:
+            new_fields = {
+                s.target.id for s in after[name].body
+                if isinstance(s, ast.AnnAssign) and isinstance(s.target, ast.Name)
+            }
+            old_fields = {
+                s.target.id for s in old_node.body
+                if isinstance(s, ast.AnnAssign) and isinstance(s.target, ast.Name)
+            }
+            assert new_fields - old_fields <= _ALLOWED_NEW_FIELDS[name], (
+                f"unexpected new fields in {name}: {sorted(new_fields - old_fields)}")
+            # 除豁免字段外，其余语句（方法体/其余注解赋值）仍逐字一致
+            kept_old = [s for s in old_node.body
+                        if not (isinstance(s, ast.AnnAssign)
+                                and isinstance(s.target, ast.Name)
+                                and s.target.id in _ALLOWED_NEW_FIELDS[name])]
+            kept_new = [s for s in after[name].body
+                        if not (isinstance(s, ast.AnnAssign)
+                                and isinstance(s.target, ast.Name)
+                                and s.target.id in _ALLOWED_NEW_FIELDS[name])]
+            assert len(kept_old) == len(kept_new)
+            for a, b in zip(kept_old, kept_new):
+                assert _norm(a) == _norm(b), f"AST changed: {name}"
+        else:
+            assert _norm(old_node) == _norm(after[name]), f"AST changed: {name}"
 
 
 def test_helper_bytecode_identical_to_presplit():
@@ -196,5 +224,19 @@ def test_class_method_bytecode_identical_to_presplit():
         b_methods = {k: v for k, v in b_cls.__dict__.items() if hasattr(v, "__code__")}
         assert set(a_methods) == set(b_methods), cls_name
         for method, a_fn in a_methods.items():
+            if cls_name == "LiveSessionRecord" and method in ("__init__", "__eq__", "__repr__"):
+                # DS 1400 轮 F3：dataclass 新增 hand_tracker 字段必然改生成方法
+                # （__init__ 参数表 / __eq__ __repr__ 字段元组各多一项，其余字节码一致）。
+                # 按协议登记字段级豁免：差异必须且仅为 hand_tracker 一项。
+                a_code, b_code = a_fn.__code__, b_methods[method].__code__
+                extra_vn = set(b_code.co_varnames) - set(a_code.co_varnames)
+                extra_nm = set(b_code.co_names) - set(a_code.co_names)
+                allowed = {"hand_tracker"}
+                assert extra_vn <= allowed and extra_nm <= allowed, (
+                    f"LiveSessionRecord.{method} 差异超出 hand_tracker 豁免: "
+                    f"varnames+={extra_vn - allowed} names+={extra_nm - allowed}")
+                assert not (set(a_code.co_varnames) - set(b_code.co_varnames)), \
+                    f"LiveSessionRecord.{method} 删除了参数（豁免只允许新增）"
+                continue
             assert _code_equal(a_fn.__code__, b_methods[method].__code__), f"{cls_name}.{method}"
             assert a_fn.__doc__ == b_methods[method].__doc__, f"{cls_name}.{method} doc"

@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "video": "麻将素材1.mp4",
+  "seg": [
+   60.0,
+   100.0
+  ],
+  "rows": 128,
+  "env": "CPU 1x preset (OpenVINO) + 网格栅格 + keyframe gate",
+  "driver": "父进程按前端节拍 300ms 推 target_t；真机前端 loop() 实测同款",
+  "probe": "MAHJONG_E2E_BEAT_PROBE=1（默认 0，关时逐字节等价）"
+ },
+ "s0_frontend_beat": {
+  "mean_ms": 300.8,
+  "p50": 297.0,
+  "p90": 312.0,
+  "note": "S0 前端节拍：与前端源码 300ms+rAF 一致；派工单 0.38s 注释不实，实为 ~0.30s"
+ },
+ "segments": {
+  "loop_gap_ms": {
+   "n": 128,
+   "mean": 241.71,
+   "p50": 219.0,
+   "p90": 375.0,
+   "max": 921.0
+  },
+  "target_lag_ms": {
+   "n": 128,
+   "mean": 113.2,
+   "p50": 0.0,
+   "p90": 312.0,
+   "max": 891.0
+  },
+  "s2_read_ms": {
+   "n": 128,
+   "mean": 25.27,
+   "p50": 16.0,
+   "p90": 32.0,
+   "max": 421.0,
+   "pct_of_frame": 10.5
+  },
+  "s3_analyze_ms": {
+   "n": 128,
+   "mean": 151.16,
+   "p50": 141.0,
+   "p90": 250.0,
+   "max": 453.0,
+   "pct_of_frame": 62.5
+  },
+  "s3_detect_ms": {
+   "n": 128,
+   "mean": 52.0,
+   "p50": 47.0,
+   "p90": 78.0,
+   "max": 126.0,
+   "pct_of_frame": 21.5
+  },
+  "s3_cls_ms": {
+   "n": 128,
+   "mean": 79.0,
+   "p50": 78.0,
+   "p90": 157.0,
+   "max": 266.0,
+   "pct_of_frame": 32.7
+  },
+  "s3_memory_ms": {
+   "n": 128,
+   "mean": 4.23,
+   "p50": 0.0,
+   "p90": 16.0,
+   "max": 109.0,
+   "pct_of_frame": 1.8
+  },
+  "s4_store_ms": {
+   "n": 128,
+   "mean": 0.0,
+   "p50": 0.0,
+   "p90": 0.0,
+   "max": 0.0,
+   "pct_of_frame": 0.0
+  },
+  "residual_ms": {
+   "n": 128,
+   "mean": 61.05,
+   "p50": 62.0,
+   "p90": 93.0,
+   "max": 188.0,
+   "pct_of_frame": 25.3
+  }
+ },
+ "cls_vs_detect_recheck": {
+  "claim": "Muse: cls 超 detect 50-64ms 需复算",
+  "detect_mean_ms": 52.0,
+  "cls_mean_ms": 79.0,
+  "cls_exceeds_detect_mean_ms": 27.0,
+  "pairwise_diff_mean_ms": 27.0,
+  "pairwise_diff_p50_ms": 31.0,
+  "frames_cls_gt_detect": "85/128",
+  "verdict": "复算不成立：1390 轮 cls 65.8 vs detect 54.7 的差（11.1ms）与本轮 27ms 均远低于 50-64ms 声称；cls 均值 79ms 由 11.8 张/帧 × 7.8ms/张 构成，detect 52ms 由 1.1 次/帧 构成。cls 贵是【张数×单价】结构性，非异常超标。"
+ },
+ "verdict_beat_owner": {
+  "frame_period_ms": {
+   "mean": 241.71,
+   "p50": 219.0,
+   "p90": 375.0
+  },
+  "frontend_push_ms": 300.8,
+  "hud_result_update_ms": {
+   "mean": 309,
+   "p50": 306,
+   "p90": 414
+  },
+  "telemetry_claim_ms": 780,
+  "conclusion": "回放链路 worker 端到端帧周期 mean 242ms（p50 219）：【处理主导】（s3 62.5% + s2 10.5% + residual 25.3% = 98%+，s4≈0）。前端推送 301ms > 帧周期 → worker 不构成瓶颈。HUD 结果更新节拍 306ms ≈ 前端推送节拍（300ms）——HUD 端到端节拍由【前端 poll 节拍】主导。遥测 0.78s 与回放 0.31s 差值在真机侧（网络/HTTP/眼镜渲染），不在 worker。"
+ },
+ "ten_pct_rule": {
+  "s2_read": "10.5% —— 边缘超 10%，p50 16ms 健康；大值 421ms 为 seek 跳转冷启动，不立项",
+  "s3_analyze": "62.5% —— 最大段（detect 21.5% + cls 32.7% + other）",
+  "s3_memory": "1.8% —— 低于 10%，禁调参",
+  "s4_store": "0.0% —— 低于 10%，禁调参",
+  "residual": "25.3% —— 超过 10%，构成为 store 后追拍段（PLAY_DENSE read×2+resize+origin）+循环尾；属 S5 追拍预算段"
+ }
+}

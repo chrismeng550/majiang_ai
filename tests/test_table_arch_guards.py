@@ -23,6 +23,14 @@ PINNED_R20_DIR = ROOT / "outputs" / "handoff_1390" / "DD"
 PINNED_STAY_R20 = {"_decide"}
 PINNED_INIT_R20 = ROOT / "outputs" / "handoff_1390" / "DD" / "tm_init_pinned_r20.py"
 PINNED_TABLE_R20 = ROOT / "outputs" / "handoff_1390" / "DD" / "table_memory_pinned_r20.py"
+# DS 1400 修复轮（2027-01-01）重钉：update（F4 keep-first hint 队列写入块）与 _decide
+# （F2 predeal 禁消费 / F4 队列消费 / F5F6 压制分支受控清 hint，均默认关）改比 r30 快照；
+# __init__ 未动（r20 快照继续作 __init__ 基准）。
+# 新快照 outputs/handoff_1400/DS/{table_memory,tm_init}_pinned_r30.py；未经评审再改将同样失败。
+PINNED_R30_DIR = ROOT / "outputs" / "handoff_1400" / "DS"
+PINNED_STAY_R30 = {"update", "_decide"}
+PINNED_TABLE_R30 = ROOT / "outputs" / "handoff_1400" / "DS" / "table_memory_pinned_r30.py"
+PINNED_INIT_R30 = ROOT / "outputs" / "handoff_1400" / "DS" / "tm_init_pinned_r30.py"
 STAY = ["update", "_decide", "_observe", "_chain", "_new_track", "_prune_duplicates"]
 INIT_MOVED = ["__init__", "_reset", "_reset_keep_ledger", "_call_lookup",
               "_apply_saved", "_restore", "_restore_by_tile"]
@@ -88,15 +96,21 @@ def test_stay_methods_verbatim_in_main_class():
     after = _funcs(ast.parse(Path(TM.__file__).read_text(encoding="utf-8")),
                    "TableMemory", set(STAY))
     assert set(after) == set(STAY) == set(before) & set(STAY)
-    # DD R20 重钉：_decide 与 r20 评审后快照逐字比对（hand 锚解耦），其余 STAY 仍比 01beb4a 基线
-    pinned_stay = (_funcs(ast.parse(PINNED_TABLE_R20.read_text(encoding="utf-8")),
-                          "TableMemory", PINNED_STAY_R20)
-                   if PINNED_TABLE_R20.exists() else {})
+    # DS 1400 修复轮重钉：update/_decide 改比 r30 评审后快照（F2/F4/F5/F6 修复，均默认关），
+    # 其余 STAY 仍比 01beb4a 基线；r20 快照仅作历史留档
+    pinned_stay = (_funcs(ast.parse(PINNED_TABLE_R30.read_text(encoding="utf-8")),
+                          "TableMemory", PINNED_STAY_R30)
+                   if PINNED_TABLE_R30.exists() else {})
+    pinned_stay_names = PINNED_STAY_R30 if PINNED_TABLE_R30.exists() else PINNED_STAY_R20
+    if not PINNED_TABLE_R30.exists():
+        pinned_stay = (_funcs(ast.parse(PINNED_TABLE_R20.read_text(encoding="utf-8")),
+                              "TableMemory", PINNED_STAY_R20)
+                       if PINNED_TABLE_R20.exists() else {})
     for name in STAY:
         assert name in TM.TableMemory.__dict__, f"{name} 不可搬出 TableMemory.__dict__"
-        if name in PINNED_STAY_R20:
+        if name in pinned_stay_names:
             assert pinned_stay.get(name) == after[name], (
-                f"STAY {name} 与 DD R20 评审后基准不一致（如需改动请重新评审并更新快照）")
+                f"STAY {name} 与评审后基准快照不一致（如需改动请重新评审并更新快照）")
         else:
             assert after[name] == before[name], f"STAY {name} AST 不一致"
 

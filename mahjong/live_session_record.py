@@ -49,6 +49,7 @@ class LiveSessionRecord:
     live_tracking: Optional[bool] = None        # 动态抗重复框/自动解除假碰撞/长期副露扫描开关（MAHJONG_LIVE_TRACKING，默认开；=0 回退）
     hand_stabilizer: Any = None
     hand_lock: Any = None
+    hand_tracker: Any = None   # DS 1400 轮 F3：手牌出牌证据 v2（HandEvidenceTracker）暴露到 record，route 手动改牌时同步 reset
     tile_voter: Any = None      # 跨帧牌名多数投票器（手牌；见 mahjong/tile_vote.py）
     region_lock: Any = None
     region_locked_t: float = 0.0

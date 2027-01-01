@@ -1,0 +1,7 @@
+{
+  "default_off_byte_equivalence": true,
+  "update_outputs_equal": true,
+  "state_equal": true,
+  "n_update_calls": 19,
+  "base_commit": "82bae32"
+}

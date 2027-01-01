@@ -10,7 +10,8 @@ sys.path.insert(0, str(ROOT))
 import mahjong.table_memory as TM  # noqa: E402
 import mahjong.tm_turn as TT  # noqa: E402
 
-MOVED = ["_hint_active", "_break_turn_recovery", "_maybe_recover_turn",
+MOVED = ["_hint_active", "_hint_matches_track", "_hint_clear_if_matched",
+         "_break_turn_recovery", "_maybe_recover_turn",
          "_last_strong_anchor", "_rot_advance", "_advance_turn", "_reattribute"]
 STAY = ["_decide", "update", "_chain"]  # _apply_copies_rule 已随 tm_melds 步骤移入 MeldsMixin
 

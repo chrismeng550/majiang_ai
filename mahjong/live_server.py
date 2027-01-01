@@ -648,6 +648,7 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
     hand_stab = HandStabilizer()
     record.hand_stabilizer = hand_stab
     hand_tracker = HandEvidenceTracker()   # Step 5A-R3：手牌出牌证据 v2（MAHJONG_HAND_V2=0 时不用）
+    record.hand_tracker = hand_tracker   # DS 1400 轮 F3：暴露给 POST /hand 手动改牌 reset 用
     hand_lock = HandLock()
     if record.own_hand:
         hand_lock.reset(record.own_hand, locked=True)

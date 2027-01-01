@@ -99,6 +99,7 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_KNOWN_MATCH_PROBE",       # RT 1500 轮：known 匹配探针（纯观测零判定，定位 K1 改容差头还是供给头）
         "MAHJONG_CLAIM_TOMBSTONE",         # GEMMA 1600 轮：守恒 R2 牌河墓碑（纯显示字段，判定零碰）
         "MAHJONG_EVENT_LAYER_SHADOW",      # Qwen 1710 轮：事件层 A+D 影子只读钩子（默认关，影子不回写生产）
+        "MAHJONG_HAND_V2_MANUAL_RESET",    # DS 1400 修复轮 F3：record.hand_tracker 暴露赋值（route 侧默认关块在 route 守卫登记）
     )
 
     def strip_release_hook(fn_node):
@@ -117,6 +118,10 @@ def test_guarded_core_bodies_untouched():
                 node.body = [
                     s for s in node.body
                     if not (isinstance(s, ast.If) and any(h in ast.unparse(s) for h in _DEFAULT_OFF_HOOKS))
+                    # DS 1400 修复轮 F3：record.hand_tracker 暴露赋值是纯字段暴露（route 默认关块消费），
+                    # 剥离后与拆前逐字一致；按协议登记为白名单赋值。
+                    and not (isinstance(s, ast.Assign)
+                             and "record.hand_tracker = hand_tracker" in ast.unparse(s))
                 ]
             for child in ast.iter_child_nodes(node):
                 _prune(child)

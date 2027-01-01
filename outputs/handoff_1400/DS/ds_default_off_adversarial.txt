@@ -1,0 +1,14 @@
+            "F6 坐实：meld override 定锚后 hint 未消费清空（残留=" f"{mem._hand_hint!r}）")
+E       AssertionError: F6 坐实：meld override 定锚后 hint 未消费清空（残留=('1万', 44.0)）
+E       assert ('1万', 44.0) is None
+E        +  where ('1万', 44.0) = <mahjong.table_memory.TableMemory object at 0x000001B87D57E9C0>._hand_hint
+
+outputs\handoff_1400\DS\adversarial_hand_anchor_tests.py:236: AssertionError
+=========================== short test summary info ===========================
+FAILED outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f1_hint_active_must_have_lower_bound
+FAILED outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f2_deal_frame_hint_must_reach_real_discard_track
+FAILED outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f3_manual_hand_change_must_not_fabricate_v2_discard
+FAILED outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f4_consecutive_discards_must_not_lose_first_hint
+FAILED outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f5_turn_certain_override_must_consume_hint
+FAILED outputs/handoff_1400/DS/adversarial_hand_anchor_tests.py::test_f6_meld_override_same_frame_must_consume_hint
+========================= 6 failed, 2 passed in 0.41s =========================

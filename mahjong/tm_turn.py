@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from typing import Any, Mapping, Optional, Sequence
 
+from .capabilities import env_flag_truthy
 from .tm_models import ZONES, TileTrack
 
 
@@ -20,7 +21,81 @@ class TableMemoryTurnMixin:
     """轮转推进与归属重排；被 `TableMemory` 继承。"""
 
     def _hint_active(self, t: float) -> bool:
-        return bool(self._hand_hint) and (float(t) - self._hand_hint[1]) <= self.hand_window
+        # DS 1400 轮 F4：MAHJONG_HAND_HINT_KEEP_FIRST=1 时 _hand_hint 是 FIFO 队列，
+        # 只看队首（最早未消费的）；过期项惰性剔除，全过期则清槽返回 False。
+        # 注意：过期剔除只在本方法做一次——队列的 t 必须按"本帧确认时刻"对齐（见下）。
+        if env_flag_truthy("MAHJONG_HAND_HINT_KEEP_FIRST", default=False) \
+                and isinstance(self._hand_hint, list):
+            q = self._hand_hint
+            while q and (float(t) - q[0][1]) > self.hand_window:
+                q.pop(0)
+            if not q:
+                self._hand_hint = None
+                return False
+            # F1 下界（队列模式）：早于队首 hint 时刻的轨迹不消费；晚于队首但早于
+            # 更晚 hint 的轨迹按队首消费（连打两张时第二张 hint 留给下一条轨迹）。
+            if env_flag_truthy("MAHJONG_HAND_HINT_LOWER_BOUND", default=False) \
+                    and float(t) < q[0][1]:
+                return False
+            return (float(t) - q[0][1]) <= self.hand_window
+        if not self._hand_hint:
+            return False
+        # DS 1400 轮 F1：hint 只能被"hint 时刻之后确认"的轨迹消费。负时间差（t < hint_t，
+        # confirm_t 更早的轨迹反向认领未来 hint）返回 False。默认关（MAHJONG_HAND_HINT_LOWER_BOUND）
+        # 时保持旧行为逐字节等价。
+        if env_flag_truthy("MAHJONG_HAND_HINT_LOWER_BOUND", default=False) \
+                and float(t) < self._hand_hint[1]:
+            return False
+        return (float(t) - self._hand_hint[1]) <= self.hand_window
+
+    def _hint_tile_of(self) -> str:
+        """消费点的牌名来源：KEEP_FIRST 队列模式取队首，单槽模式取唯一值（F4）。"""
+        hint = self._hand_hint
+        if env_flag_truthy("MAHJONG_HAND_HINT_KEEP_FIRST", default=False) \
+                and isinstance(hint, list):
+            hint = hint[0] if hint else None
+        return str(hint[0]) if hint else ""
+
+    def _hint_matches_track(self, tr: TileTrack) -> bool:
+        """DS 1400 轮 F5/F6：hand hint 与轨迹的牌名是否一致（外部审阅边界：匹配才清）。
+
+        证据优先级：锁定牌名 label → 投票池最高票牌名 votes（label 未锁时轨迹的实际牌名）。
+        hint 无牌名或轨迹无牌名证据视为不匹配（保守：宁可保留也不误清/误放）。
+        F4 队列模式：取队首 hint 比较。
+        """
+        hint = self._hand_hint
+        if env_flag_truthy("MAHJONG_HAND_HINT_KEEP_FIRST", default=False) \
+                and isinstance(hint, list):
+            hint = hint[0] if hint else None
+        if not hint or not hint[0]:
+            return False
+        hint_tile = str(hint[0])
+        tr_tile = str(getattr(tr, "label", None) or "")
+        if not tr_tile:
+            votes = getattr(tr, "votes", None) or {}
+            if votes:
+                tr_tile = str(max(votes.items(), key=lambda kv: kv[1])[0])
+        return bool(tr_tile) and tr_tile == hint_tile
+
+    def _hint_clear_if_matched(self, tr: TileTrack) -> None:
+        """DS 1400 轮 F5/F6：压制/早退分支的受控清 hint——牌名匹配才清，不匹配保留。
+
+        背景：hand 证据被轮转信任压制（turn_certain）或冲突（hand_conflict）的分支，
+        旧行为不消费 hint，残留窗口内可被后续无关轨迹认领（F5/F6 污染机制）。
+        修复语义：若当前轨迹的牌名恰好就是 hint 牌名（大概率就是这张），受控清掉防残留；
+        牌名不匹配（轮转判断对了、hint 是识别抖动）则保留 hint 给真正的轨迹。
+        默认关（MAHJONG_HAND_HINT_LABEL_MATCH_CLEAR）时不做任何事，行为逐字节等价。
+        """
+        if not env_flag_truthy("MAHJONG_HAND_HINT_LABEL_MATCH_CLEAR", default=False):
+            return
+        if self._hand_hint is not None and self._hint_matches_track(tr):
+            if env_flag_truthy("MAHJONG_HAND_HINT_KEEP_FIRST", default=False) \
+                    and isinstance(self._hand_hint, list):
+                self._hand_hint.pop(0)
+                if not self._hand_hint:
+                    self._hand_hint = None
+            else:
+                self._hand_hint = None
 
     def _break_turn_recovery(self) -> None:
         """打断“轮转链自洽恢复”的连续计数：遇到歧义/冲突/锚点/断链/撤回都必须清零。"""

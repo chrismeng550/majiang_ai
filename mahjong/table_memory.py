@@ -272,7 +272,16 @@ class TableMemory(TableMemoryStateMixin, TableMemoryTurnMixin, TableMemoryMeldsM
             self._chain_broken_t = None
             self._rot_advance(tr)   # Step5B-R5：锁定牌也占一个轮次槽位（重推时按链序计数）
             return
-        hand = tr.ev_hand if (replay and was_decided) else self._hint_active(t)
+        # DS 1400 轮 F2：predeal（开局旧物，筹码堆/骰子盘/发牌前残留）永不消费 hand hint。
+        # 发牌帧 update 先设 _hand_hint 再 _mark_deal，回溯补判的 predeal 旧轨迹若经 _hint_active
+        # 抢先消费，真 discard 新轨迹拿不到 hand 锚。不变量：predeal 轨迹不认领 hint。
+        # 默认关（MAHJONG_HAND_HINT_PREDEAL_NO_CONSUME）时保持旧行为逐字节等价。
+        _predeal_no_consume = (
+            env_flag_truthy("MAHJONG_HAND_HINT_PREDEAL_NO_CONSUME", default=False)
+            and self._is_predeal(tr)
+        )
+        hand = (tr.ev_hand if (replay and was_decided) else
+                (False if _predeal_no_consume else self._hint_active(t)))
         # “上一张弃牌被吃碰拿走”：漏检达到阈值时先当作这种可能，但归属仍受轮转约束（见下）。
         # live_tracking：视频里牌被手挡一下/被推走很常见，按“上一张消失=被吃碰”会把几乎每张新牌
         # 都带进 claim 待确认、轮转链永远恢复不了；动态链路只在真正识别出吃碰（meld/claimed）时用
@@ -456,11 +465,22 @@ class TableMemory(TableMemoryStateMixin, TableMemoryTurnMixin, TableMemoryMeldsM
                         or self._next_of(self._last_player) or "")
             if hand:
                 if expected != "我":
-                    if self._turn_certain:
+                    # DS 1400 轮 F4：KEEP_FIRST=1 且 hint 牌名与轨迹牌名一致时，hint 与轨迹
+                    # 互证（连打两张的真实场景：第一张 hand 锚确立 turn_certain 后 0.5s 内
+                    # 第二张 hint 到来）——压制分支的"识别抖动"假设不成立，放行 hand 锚。
+                    # 默认关时保持压制行为逐字节等价。
+                    _hint_corroborated = (
+                        env_flag_truthy("MAHJONG_HAND_HINT_KEEP_FIRST", default=False)
+                        and isinstance(self._hand_hint, list)
+                        and self._hint_matches_track(tr)
+                    )
+                    if self._turn_certain and not _hint_corroborated:
                         # 轮转本身可靠，手牌却说此刻我在出牌：没人能连出两张，多半是手牌识别抖动的假信号
                         hand = False
                         zone, source, uncertain = expected, "turn", False
-                    elif self.live_turn_recovery:
+                        # DS 1400 轮 F5：压制分支受控清 hint（牌名匹配才清，防残留被后续轨迹认领）
+                        self._hint_clear_if_matched(tr)
+                    elif self.live_turn_recovery or _hint_corroborated:
                         # live 恢复模式：不确定轮转链只是猜测，本家手牌减少是直接证据（强锚点最高优先），
                         # 直接判“我打的”并触发 _reattribute() 重排下游。
                         zone, source, uncertain = "我", "hand", False
@@ -468,6 +488,8 @@ class TableMemory(TableMemoryStateMixin, TableMemoryTurnMixin, TableMemoryMeldsM
                         # 轮转链本身不确定（上一张在碰撞区/归属未知）：手牌证据虽强，但与逆时针轮转
                         # 冲突时不能直接判“我打的”——留空标待确认，不让不可能的出牌顺序进入牌河。
                         zone, source, uncertain = "", "hand_conflict", True
+                        # DS 1400 轮 F6：hand_conflict 分支同样受控清 hint（牌名匹配才清）
+                        self._hint_clear_if_matched(tr)
                 else:
                     zone, source, uncertain = "我", "hand", False
             elif origin_ok:
@@ -554,9 +576,17 @@ class TableMemory(TableMemoryStateMixin, TableMemoryTurnMixin, TableMemoryMeldsM
             # 只有「牌名回填」（未翻亮先写 tr.label，防剧透）受 MAHJONG_HAND_LABEL_HINT 门控（默认关）。
             # 兼容：旧开关 MAHJONG_HAND_DISCARD_LABEL_HINT=1 也打开牌名回填（保留旧语义）。
             # hint 无论开关与否都消费清空——discard 只锚一次，防残留跨帧误锚。
-            if self._hand_label_hint_enabled and tr.label is None and not tr.user_fixed and self._hand_hint[0]:
-                tr.label, tr.label_source = self._hand_hint[0], "hand"
-            self._hand_hint = None
+            if self._hand_label_hint_enabled and tr.label is None and not tr.user_fixed \
+                    and self._hint_tile_of():
+                tr.label, tr.label_source = self._hint_tile_of(), "hand"
+            # DS 1400 轮 F4：KEEP_FIRST 队列模式消费队首；默认关保持单槽清空行为。
+            if env_flag_truthy("MAHJONG_HAND_HINT_KEEP_FIRST", default=False) \
+                    and isinstance(self._hand_hint, list):
+                self._hand_hint.pop(0)
+                if not self._hand_hint:
+                    self._hand_hint = None
+            else:
+                self._hand_hint = None
         if conflict:
             if self.live_turn_recovery:
                 self._break_turn_recovery()   # 同人连打：保持待确认，打断恢复计数
@@ -753,7 +783,16 @@ class TableMemory(TableMemoryStateMixin, TableMemoryTurnMixin, TableMemoryMeldsM
             self._frames += 1
             self._weight = self.fast_weight if fast else 1.0
             if hand_discard:
-                self._hand_hint = (str(hand_discard), t)
+                # DS 1400 轮 F4：MAHJONG_HAND_HINT_KEEP_FIRST=1 时 hint 走惰性 FIFO 队列——
+                # 前一条未消费则追加，不覆盖（连打两张的牌名提示都不丢）；过期项在读取时惰性剔除。
+                # 默认关时保持旧的单槽 overwrite 行为逐字节等价。
+                if env_flag_truthy("MAHJONG_HAND_HINT_KEEP_FIRST", default=False):
+                    if not isinstance(self._hand_hint, list):
+                        self._hand_hint = ([self._hand_hint]
+                                           if self._hand_hint is not None else [])
+                    self._hand_hint.append((str(hand_discard), t))
+                else:
+                    self._hand_hint = (str(hand_discard), t)
             if self._deal_t is None:
                 n_hand = len(hand_tiles or ())
                 if n_hand >= self.hand_seen_min:

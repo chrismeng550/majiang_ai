@@ -82,7 +82,7 @@ def _seed_round(mem: TableMemory) -> None:
                motion=None, fast=False, hand_tiles=["1万"] * 13)
 
 
-def test_ledger_peng_absorbs_one_discard_with_evidence():
+def test_ledger_peng_absorbs_one_discard_with_evidence(monkeypatch):
     def _zone_of(box):
         x = (box[0] + box[2]) / 2
         y = (box[1] + box[3]) / 2
@@ -94,6 +94,8 @@ def test_ledger_peng_absorbs_one_discard_with_evidence():
             return "我"
         return "对家"
 
+    # 账本字段在 MAHJONG_MELD_LEDGER=1 时才写入条目（r30 纪律修复判据①）
+    monkeypatch.setenv("MAHJONG_MELD_LEDGER", "1")
     mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
     _seed_round(mem)
     melds = [m for m in mem.melds if m.get("action") == "peng"]
@@ -112,9 +114,9 @@ def test_ledger_peng_absorbs_one_discard_with_evidence():
     assert a["absorbed_track_id"] == m["absorbed_track_id"]
     # evidence 字段必须存在（主线 r29 裁定：账行必须带证据字段）
     assert "evidence" in a
-    # R5 一牌一账：被吸收的 track 不得同时出现在 river 行
-    river_ids = {id(r) for r in rows if r["kind"] == "river"}
-    assert all(r["absorbed_track_id"] != m["absorbed_track_id"] for r in rows if r["kind"] == "river")
+    # R5 一牌一账：被吸收 track 已 claimed，不再出现在 river 行（r30 修复 R5 双重记账）
+    river_track_ids = {r.get("absorbed_track_id") for r in rows if r["kind"] == "river"}
+    assert m["absorbed_track_id"] not in river_track_ids
 
 
 def test_ledger_river_rows_three_states():
@@ -186,6 +188,7 @@ def test_gang_source_mark_off_by_default_no_field():
 def test_gang_source_mark_on_marks_unknown(monkeypatch):
     """开关 1：prev=None 的 4 张明牌杠 → gang_source="unknown"（只加字段，action 不变）。"""
     monkeypatch.setenv("MAHJONG_MELD_GANG_SOURCE_MARK", "1")
+    monkeypatch.setenv("MAHJONG_MELD_LEDGER", "1")  # 账本字段门控（r30 判据①）
 
     def _zone_of(box):
         y = (box[1] + box[3]) / 2

@@ -2,6 +2,8 @@
 """POST 手牌/纠错处理器（从 live_routes.py 逐字搬出）。"""
 from __future__ import annotations
 
+import os
+
 from . import live_server as _LS
 
 
@@ -45,6 +47,14 @@ def handle_post_hand(h, server, record, payload, t, rules):
             record.hand_lock.reset(
                 tiles, locked=bool(tiles), locked_t=float(t) if tiles else None,
             )
+    # DS 1400 轮 F3：手动改手牌后同步 reset v2 HandEvidenceTracker——否则 tracker 仍拿着
+    # 旧手牌基线，新观测与旧基线的 1换1 差异会被当成"出牌"产出假 discard，
+    # hand_lock.apply_discard 误删真手牌。默认关（MAHJONG_HAND_V2_MANUAL_RESET）时行为不变。
+    if os.environ.get("MAHJONG_HAND_V2_MANUAL_RESET", "0").strip().lower() \
+            not in ("0", "false", "off", "no", "") \
+            and getattr(record, "hand_tracker", None) is not None:
+        with _LS.contextlib.suppress(Exception):
+            record.hand_tracker.reset(tiles)
     message = (
         f"本家手牌已保存（{len(tiles)} 张，手动覆盖自动识别，仅作用于当前时间 ±{_LS.MANUAL_HAND_WINDOW:.0f} 秒）" if tiles
         else "本家手牌已清空（恢复自动识别）"

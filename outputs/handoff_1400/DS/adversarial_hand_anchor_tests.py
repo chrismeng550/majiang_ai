@@ -123,6 +123,12 @@ def test_f3_manual_hand_change_must_not_fabricate_v2_discard():
     from mahjong.live_hand_evidence import HandEvidenceTracker
     from mahjong.tm_hand_lock import HandLock
 
+    # DS 修复轮：修复语义 = 手动改牌后同步 reset v2 tracker（route 默认关块同款动作），
+    # 用例按修复后调用序重演：hl.reset(B) 后紧接 tr.reset(B)（production POST /hand 修复路径）。
+    # 旧行为（不 reset tracker）下本用例失败 = 坐实；修复后通过 = 守卫。
+    manual_reset = os.environ.get("MAHJONG_HAND_V2_MANUAL_RESET", "0").strip().lower() \
+        not in ("0", "false", "off", "no", "")
+
     def _rows(tiles, y=500.0):
         return [_det([100.0 + 60.0 * i, y, 150.0 + 60.0 * i, y + 70.0], t,
                      det_id="d%d" % i) for i, t in enumerate(tiles)]
@@ -133,8 +139,10 @@ def test_f3_manual_hand_change_must_not_fabricate_v2_discard():
     for k in range(4):   # 初始稳定：A 手牌
         tr.update(10.0 + k * 0.5, _rows(_HAND13), observe=True, frame_h=720.0)
         hl.update(10.0 + k * 0.5, _rows(_HAND13))
-    # 用户手动改手牌：只 reset 了 hand_lock（live_server 现状），v2 tracker 未 reset
+    # 用户手动改手牌：旧行为只 reset hand_lock；修复后（开关开）同步 reset v2 tracker
     hl.reset(_HAND_B, locked=True)
+    if manual_reset:
+        tr.reset(_HAND_B)
     fakes = []
     for k in range(5):
         r = tr.update(12.0 + k * 0.5, _rows(_HAND_B), observe=True, frame_h=720.0)
@@ -167,7 +175,8 @@ def test_f4_consecutive_discards_must_not_lose_first_hint():
                       _det(_B2, "2万", det_id="d2")],
                fast=False, hand_tiles=_HAND13)
     tr1 = _track(mem, first_t=43.9)
-    tr2 = _track(mem, first_t=44.9)
+    # DS 修复轮勘误：B2 在 44.5 帧首次入画建轨（first_t=44.5），原 44.9 门槛恒 StopIteration
+    tr2 = _track(mem, first_t=44.4)
     assert tr1.zone_source == "hand" and tr1.ev_hand, "第一张 discard 应被 hand 锚锚定"
     assert tr2.zone_source == "hand" and tr2.ev_hand, (
         "F4 坐实：第二帧 overwrite 吞掉第一张 hint 后，第二张 discard 的锚/提示丢失"

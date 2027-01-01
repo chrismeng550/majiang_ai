@@ -94,6 +94,27 @@ def test_facade_has_no_implementation_and_no_reverse_import():
 def test_all_function_and_table_bodies_ast_identical_to_presplit():
     import importlib
 
+    # DS 1400 轮 F3：handle_post_hand 允许显式新增的默认关钩子块
+    # （MAHJONG_HAND_V2_MANUAL_RESET，手动改手牌后同步 reset v2 HandEvidenceTracker）；
+    # 剔除该块后其余语句必须与拆前逐字一致。断言未放宽，只是按协议登记新豁免。
+    _DEFAULT_OFF_HOOKS = ("MAHJONG_HAND_V2_MANUAL_RESET",)
+
+    def _strip_hooks(fn_node: ast.AST) -> ast.AST:
+        c = ast.parse(ast.unparse(fn_node)).body[0]
+
+        def _prune(node: ast.AST) -> None:
+            if isinstance(node, (ast.FunctionDef, ast.If, ast.For, ast.While, ast.With, ast.Try)):
+                node.body = [
+                    s for s in node.body
+                    if not (isinstance(s, ast.If)
+                            and any(h in ast.unparse(s) for h in _DEFAULT_OFF_HOOKS))
+                ]
+            for child in ast.iter_child_nodes(node):
+                _prune(child)
+
+        _prune(c)
+        return c
+
     before = _top_defs(_pre_split_tree())
     owners = _owner_map()
     for name, old_node in before.items():
@@ -105,5 +126,7 @@ def test_all_function_and_table_bodies_ast_identical_to_presplit():
         if isinstance(old_node, ast.Assign):
             # 新模块可能有额外常量赋值在同文件，但目标赋值本身必须逐字一致
             assert any(_norm(old_node) == _norm(x) for x in new_tree.body if isinstance(x, ast.Assign)), name
+        elif name == "handle_post_hand":
+            assert _norm(old_node) == _norm(_strip_hooks(new_node)), f"AST changed: {name}"
         else:
             assert _norm(old_node) == _norm(new_node), f"AST changed: {name}"

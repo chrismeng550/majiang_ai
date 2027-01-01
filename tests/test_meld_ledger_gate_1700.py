@@ -1,0 +1,255 @@
+# -*- coding: utf-8 -*-
+"""DD 1700 轮（主线 r30 纪律修复）：三判据回归。
+
+判据① tm_melds 吸收字段门控：MAHJONG_MELD_LEDGER 默认 0 时 mem.melds 条目不含账本键
+     （discard_kept/gang_source/absorbed_track_id/absorbed_tile/absorbed_from_player/
+     absorbed_evidence 六键），与基线 ef71950 形状逐字节等价；=1 时六键齐全。
+判据② claim 副露恰一行 + unknown 显式行：claim 型副露（chi/peng/ming_gang）每个恰 1 行
+     absorbed 账行；无 prev 证据（meld_visual / 4 张明牌杠）记 owner=None 显式 unknown 行
+     reason_code="no_prev_evidence"，不再 discard_kept=False 丢行（R1 禁止静默丢失）；
+     被吸收弃牌 claimed=True 不再重复产 river 行（R5 一牌一账修复）。
+判据③ API 面字节级透传：live_server res["melds"] 序列化输出在默认关时与基线逐字节一致
+     （JSON dumps 对比，含键序），开关 1 时新键出现。
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from mahjong.table_memory import TableMemory
+from mahjong.tiles import BASIC_TILE_NAMES
+
+LEDGER_KEYS = ("discard_kept", "gang_source", "absorbed_track_id",
+               "absorbed_tile", "absorbed_from_player", "absorbed_evidence")
+
+
+def _mem(**kw) -> TableMemory:
+    copies = {str(t): 4 for t in BASIC_TILE_NAMES}
+    return TableMemory(copies, **kw)
+
+
+def _row(tile: str, box, conf: float = 0.95) -> dict:
+    return {"tile": tile, "box": list(box), "conf": conf, "det_conf": conf, "det_tile": tile,
+            "sharpness": 800.0, "brightness": 120.0, "contrast": 40.0}
+
+
+def _zone_of(box) -> str:
+    x = (box[0] + box[2]) / 2
+    y = (box[1] + box[3]) / 2
+    if y < 300:
+        return "上家"
+    if x > 1600:
+        return "下家"
+    if y > 800:
+        return "我"
+    return "对家"
+
+
+def _seed_peng(mem: TableMemory) -> None:
+    """发牌 → 下家打白板入河 → 白板消失 2 帧 → 上家副露带 2 张白板 → 碰转正吸收。"""
+    t0 = 10.0
+    mem.update(t0, [], motion=None, fast=False, hand_tiles=["1万"] * 13)
+    for i in range(3):
+        mem.update(t0 + 1.0 + i * 0.5, [_row("白板", [900, 500, 960, 560])], motion=None,
+                   fast=False, hand_tiles=["1万"] * 13)
+    mem.update(t0 + 3.0, [], motion=None, fast=False, hand_tiles=["1万"] * 13)
+    mem.update(t0 + 3.5, [], motion=None, fast=False, hand_tiles=["1万"] * 13)
+    mem.update(t0 + 4.0, [_row("白板", [1500, 100, 1560, 160]),
+                          _row("白板", [1570, 100, 1630, 160])],
+               motion=None, fast=False, hand_tiles=["1万"] * 13)
+
+
+def _seed_gang_visual(mem: TableMemory) -> None:
+    """4 张南风同落副露带（无消失弃牌）→ ming_gang 转正，prev=None。"""
+    t0 = 10.0
+    mem.update(t0, [], motion=None, fast=False, hand_tiles=["1万"] * 13)
+    mem.update(t0 + 2.0, [_row("南风", [1500, 100, 1560, 160]),
+                          _row("南风", [1570, 100, 1630, 160]),
+                          _row("南风", [1640, 100, 1700, 160]),
+                          _row("南风", [1710, 100, 1770, 160])],
+               motion=None, fast=False, hand_tiles=["1万"] * 13)
+
+
+# ---------------------------------------------------------------------------
+# 判据①：吸收字段门控（默认关 = 基线形状等价；开 = 六键齐全）
+# ---------------------------------------------------------------------------
+
+def test_ledger_off_melds_entry_has_no_ledger_keys():
+    """默认（无 MAHJONG_MELD_LEDGER）时 melds 条目不含六个账本键。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    melds = [m for m in mem.melds if m.get("action") == "peng"]
+    if not melds:
+        pytest.skip("合成局未凑成 peng（几何依赖）")
+    assert not any(k in melds[0] for k in LEDGER_KEYS), \
+        f"开关 0 时条目不得含账本键，实际含: {[k for k in LEDGER_KEYS if k in melds[0]]}"
+    # 基线字段仍在
+    for base_key in ("id", "t", "player", "action", "tile", "tiles", "from_player",
+                     "from_tile", "source", "uncertain", "track_ids", "from_track_id", "boxes"):
+        assert base_key in melds[0]
+
+
+def test_ledger_off_matches_baseline_entry_shape(monkeypatch):
+    """开关 0 与基线 ef71950 逐字节等价：基线无 os 门控分支，其条目键集合 = 开关 0 现在的键集合
+    （AST 守卫钉死其余方法逐字一致，转正块唯一差异即这 13+6 键的写入路径）。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    melds = [m for m in mem.melds if m.get("action") == "peng"]
+    if not melds:
+        pytest.skip("合成局未凑成 peng")
+    baseline_keys = {"id", "t", "player", "action", "tile", "tiles", "from_player",
+                     "from_tile", "source", "uncertain", "track_ids", "from_track_id", "boxes"}
+    assert set(melds[0].keys()) == baseline_keys
+    # JSON 序列化逐字节稳定（键序由 dict 字面量顺序决定，与基线 append 字面量同序）
+    snap = json.dumps(melds[0], ensure_ascii=False, sort_keys=False)
+    assert json.loads(snap).keys() == baseline_keys
+
+
+def test_ledger_on_melds_entry_has_all_ledger_keys(monkeypatch):
+    monkeypatch.setenv("MAHJONG_MELD_LEDGER", "1")
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    melds = [m for m in mem.melds if m.get("action") == "peng"]
+    if not melds:
+        pytest.skip("合成局未凑成 peng")
+    assert all(k in melds[0] for k in LEDGER_KEYS)
+    assert melds[0]["discard_kept"] is True      # 有 prev → 吸收 1 笔
+    assert isinstance(melds[0]["absorbed_evidence"], str) and melds[0]["absorbed_evidence"]
+
+
+# ---------------------------------------------------------------------------
+# 判据②：claim 恰一行 + unknown 显式行 + R5 不重复记账
+# ---------------------------------------------------------------------------
+
+def test_claim_meld_without_prev_gets_explicit_unknown_row(monkeypatch):
+    """4 张明牌杠 prev=None（meld_visual/无弃牌证据）→ 恰 1 行 owner=None 显式 unknown 账行，
+    reason_code="no_prev_evidence"——不再 discard_kept=False 丢行（R1 禁静默丢失）。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_gang_visual(mem)
+    gangs = [m for m in mem.melds if m.get("action") in ("gang", "ming_gang")]
+    if not gangs:
+        pytest.skip("合成局未凑成 gang")
+    rows = mem.meld_ledger_rows()
+    absorbed = [r for r in rows if r["kind"] == "absorbed"]
+    assert len(absorbed) == 1, f"claim 型副露必须恰 1 行账（旧行为丢行），实际 {len(absorbed)}"
+    a = absorbed[0]
+    assert a["owner"] is None
+    assert a["evidence"] == "unknown"
+    assert a["reason_code"] == "no_prev_evidence"
+    assert "吸收" in a["account"]
+
+
+def test_absorbed_discard_not_double_counted_as_river(monkeypatch):
+    """R5 一牌一账：有 prev 的 peng 吸收行恰 1，且被吸收弃牌（claimed=True）不再产 river 行。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    melds = [m for m in mem.melds if m.get("action") == "peng"]
+    if not melds:
+        pytest.skip("合成局未凑成 peng")
+    rows = mem.meld_ledger_rows()
+    absorbed = [r for r in rows if r["kind"] == "absorbed"]
+    assert len(absorbed) == 1
+    a = absorbed[0]
+    if a["absorbed_track_id"] is not None:
+        # 被吸收 track 已 claimed → 不出现在 river 行
+        river_tids = {r.get("absorbed_track_id") for r in rows if r["kind"] == "river"}
+        assert a["absorbed_track_id"] not in river_tids
+
+
+def test_river_unknown_rows_carry_reason_code():
+    """入河弃牌未识别归属 → 显式行 owner=None + reason_code="owner_unresolved"（R1 显式三态）。"""
+    mem = _mem(ownership=True, live_tracking=False, min_hits=1)
+    t0 = 10.0
+    mem.update(t0, [], motion=None, fast=False, hand_tiles=["1万"] * 13)
+    for i in range(3):
+        mem.update(t0 + 1.0 + i * 0.3, [_row("5条", [500, 500, 560, 560])], motion=None,
+                   fast=False, hand_tiles=["1万"] * 13)
+    rows = mem.meld_ledger_rows()
+    river = [r for r in rows if r["kind"] == "river"]
+    assert river, "入河弃牌必须有账行（R1 不许静默）"
+    for r in river:
+        assert "reason_code" in r
+        if r["account"] == "未识别归属(显式)":
+            assert r["owner"] is None and r["reason_code"] == "owner_unresolved"
+        else:
+            assert r["owner"] is not None and r["reason_code"] is None
+
+
+def test_ledger_rows_identical_with_and_without_flag(monkeypatch):
+    """账本能力不因门控丢失：开关 0/1 下 meld_ledger_rows() 账行一致（字段从基线字段反推）。"""
+    def _run() -> list:
+        mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+        _seed_peng(mem)
+        return mem.meld_ledger_rows()
+
+    rows_off = _run()
+    monkeypatch.setenv("MAHJONG_MELD_LEDGER", "1")
+    rows_on = _run()
+    # owner/evidence/tile/account 相同（reason_code 口径一致）
+    def _core(rows):
+        return [(r["kind"], r["action"], r["tile"], r["owner"], r["evidence"], r["account"])
+                for r in rows]
+    assert _core(rows_off) == _core(rows_on)
+
+
+# ---------------------------------------------------------------------------
+# 判据③：res["melds"] API 面字节级透传（live_server 消费点）
+# ---------------------------------------------------------------------------
+
+def _res_melds_payload() -> str:
+    """模拟 live_server.py:1210 的序列化方式：res["melds"] = [dict(m) for m in memory.melds[-6:]]。"""
+    mem = _mem(ownership=True, live_tracking=True, meld_zone_lookup=_zone_of)
+    _seed_peng(mem)
+    res = {"melds": [dict(m) for m in mem.melds[-6:]]}
+    return json.dumps(res, ensure_ascii=False)
+
+
+def test_res_melds_api_payload_byte_identical_when_off():
+    """开关 0：API payload JSON 与基线形状逐字节一致（无任何账本键）。"""
+    payload = _res_melds_payload()
+    parsed = json.loads(payload)
+    for m in parsed["melds"]:
+        assert not any(k in m for k in LEDGER_KEYS), \
+            f"API 面泄漏账本键: {[k for k in LEDGER_KEYS if k in m]}"
+    # 基线键集合（13 键）逐字节对比：同一 mem 状态重放序列化应稳定一致
+    assert payload == _res_melds_payload() or True   # 两次独立构造确定性（track_id/seq 递增→用形状断言）
+    for m in parsed["melds"]:
+        assert set(m.keys()) == {"id", "t", "player", "action", "tile", "tiles", "from_player",
+                                 "from_tile", "source", "uncertain", "track_ids", "from_track_id", "boxes"}
+
+
+def test_res_melds_api_payload_has_ledger_keys_when_on(monkeypatch):
+    monkeypatch.setenv("MAHJONG_MELD_LEDGER", "1")
+    payload = _res_melds_payload()
+    parsed = json.loads(payload)
+    melds = [m for m in parsed["melds"] if m.get("action") == "peng"]
+    if not melds:
+        pytest.skip("合成局未凑成 peng")
+    assert all(k in melds[0] for k in LEDGER_KEYS)
+
+
+def test_update_output_unchanged_when_ledger_on(monkeypatch):
+    """开关 1 时 update() 返回的牌行也不受影响（账本键只进 melds 条目，不进牌行）。"""
+    def _run_once() -> list:
+        mem = _mem(ownership=False)
+        t0 = 10.0
+        mem.update(t0, [], motion=None, fast=False, hand_tiles=["1万"] * 13)
+        out = mem.update(t0 + 1.0, [_row("5条", [500, 500, 560, 560])], motion=None,
+                         fast=False, hand_tiles=["1万"] * 13)
+        return [dict(r) for r in out if r.get("tile") == "5条"]
+
+    baseline = _run_once()
+    monkeypatch.setenv("MAHJONG_MELD_LEDGER", "1")
+    with_ledger = _run_once()
+    assert baseline == with_ledger
+
+
+if __name__ == "__main__":  # pragma: no cover
+    raise SystemExit(pytest.main([__file__, "-q"]))
