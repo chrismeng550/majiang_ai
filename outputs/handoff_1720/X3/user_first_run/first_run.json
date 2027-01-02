@@ -1,7 +1,7 @@
 {
  "tool": "tools/gt_review v2",
- "reviewer": "用户(第七~九轮,抽帧辅助)",
- "exported_at": "2027-01-02T11:32:42",
+ "reviewer": "用户(第七~十轮,帧条盲判)",
+ "exported_at": "2027-01-02T14:13:17",
  "src_meta": {
   "src": "d:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1610\\GEMMA\\gt_prelabel_60_160_gt_v1_校对清单.csv",
   "src_sha256": "334655f3e0e3b7a3d97740812b80ef6fbd403b39e1a6543c6659c55e0002630c",
@@ -25,17 +25,17 @@
  "has_seg": false,
  "counts": {
   "total": 105,
-  "keep": 0,
-  "delete": 15,
-  "edit": 8,
-  "pending": 82,
+  "keep": 1,
+  "delete": 94,
+  "edit": 10,
+  "pending": 0,
   "added": 0
  },
  "owner_unverified_declaration": {
   "rule": "协议 v2 §2 owner 逐条核（无抽查豁免）；未核条目进候选但逐条标记 owner_unverified=true，不静默",
   "owner_unverified_definition": "未校条目(allow-pending 保留)；或 GEMMA needs_owner_check=Y 而校对未改 owner 的条目",
-  "owner_unverified_count": 82,
-  "kept_unverified_count": 82,
+  "owner_unverified_count": 0,
+  "kept_unverified_count": 0,
   "flagged_unverified_count": 0
  },
  "items": [
@@ -48,12 +48,15 @@
    "owner": "对家",
    "owner_source": "turn",
    "conf": "med",
-   "needs_tile": true,
+   "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": "delete",
-   "edited": {},
-   "note": "用户判定(第九轮,时间条): 非打牌(我方理牌)"
+   "verdict": "edit",
+   "edited": {
+    "tile": "北",
+    "owner": "对家"
+   },
+   "note": "用户盲判(第十轮62条表): t60.00 留:北/对家(60.50s对家打北,牌河2→3张)——翻案第九轮\"非打牌\"判定,盲判帧级证据为准"
   },
   {
    "pass_id": "pass_00",
@@ -67,8 +70,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 60.0s真序列=我打西风→下家抓牌打西风→对家抓牌打北风;本条(西风/下家)时机与牌名不符,真实事件拟补漏"
   },
   {
    "pass_id": "pass_00",
@@ -162,8 +166,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 76.4s簇全删,真事件=白板/我(第12条已载)"
   },
   {
    "pass_id": "pass_00",
@@ -177,8 +182,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 76.4s簇全删,真事件=白板/我(第12条已载)"
   },
   {
    "pass_id": "pass_00",
@@ -192,8 +198,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 76.4s簇全删,真事件=白板/我(第12条已载)"
   },
   {
    "pass_id": "pass_00",
@@ -242,8 +249,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t79.61 理牌非打牌(早前文字\"抓了5条\"实为摸5条理牌,盲判为准)【翻案,原判=edit 5条/我】"
   },
   {
    "pass_id": "pass_00",
@@ -273,8 +280,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t87.58 不确定删:上家88.08s放牌入河但牌面被遮挡看不清(盲判归删类)"
   },
   {
    "pass_id": "pass_00",
@@ -304,8 +312,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 89.9s簇,真实序列无发财/下家(原idx错位纠偏补写)"
   },
   {
    "pass_id": "pass_00",
@@ -319,8 +328,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 89.9s簇,真实序列无4条/对家"
   },
   {
    "pass_id": "pass_00",
@@ -334,8 +344,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t91.55 不确定删:下家92.05s放牌中央牌名不清(与t91.08同一次,均不确定删)"
   },
   {
    "pass_id": "pass_00",
@@ -349,8 +359,12 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "tile": "四萬",
+    "owner": "我"
+   },
+   "note": "用户盲判(第十轮62条表): t98.77 留:四萬/我(手牌缺口确认),实际放牌约100.8s;与t101.83同一次,合并落此条"
   },
   {
    "pass_id": "pass_00",
@@ -364,8 +378,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打万字(牌名看不清),预标对家/下家全不符;真实事件拟补漏另议"
   },
   {
    "pass_id": "pass_00",
@@ -379,8 +394,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打万字(牌名看不清),预标对家/下家全不符;真实事件拟补漏另议"
   },
   {
    "pass_id": "pass_00",
@@ -394,8 +410,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 105.55s下家准备打牌(未出),真实事件拟补漏"
   },
   {
    "pass_id": "pass_00",
@@ -409,8 +426,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 105.9s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -424,8 +442,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 105.9s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -439,8 +458,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t107.12 摸牌/推墙,牌河无新增(早前文字\"对家打东风\"被盲判推翻)【翻案,原判=edit 东风/对家】"
   },
   {
    "pass_id": "pass_00",
@@ -454,8 +473,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.7s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -469,8 +489,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.7s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -484,8 +505,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.7s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -499,8 +521,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 109.08s上家抓牌"
   },
   {
    "pass_id": "pass_00",
@@ -530,8 +553,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t112.62 理牌插入非打牌(早前文字\"上家打七条\"被盲判推翻)【翻案,原判=edit 7条/上家】"
   },
   {
    "pass_id": "pass_00",
@@ -564,8 +587,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t122.97 下家码墙,牌河无新增(早前文字\"1万/对家\"被盲判推翻)【翻案,原判=edit 1万/对家】"
   },
   {
    "pass_id": "pass_00",
@@ -579,8 +602,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t124.14 扶墙码墙无放牌(早前文字\"下家/7筒\"被盲判推翻)【翻案,原判=edit 7筒/下家】"
   },
   {
    "pass_id": "pass_00",
@@ -610,8 +633,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 对家抓牌还没打出来,非我打2万"
   },
   {
    "pass_id": "pass_00",
@@ -625,8 +649,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t132.09 指向中央未持牌,码墙理牌,牌河无新增"
   },
   {
    "pass_id": "pass_00",
@@ -640,8 +665,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t132.50 不确定删:我手移向牌河但码墙/放牌不可辨(盲判归删类)"
   },
   {
    "pass_id": "pass_00",
@@ -655,8 +681,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打8筒我方摸牌,预标全不符;真实事件拟补漏(上家8筒)"
   },
   {
    "pass_id": "pass_00",
@@ -670,8 +697,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打8筒我方摸牌,预标全不符;真实事件拟补漏(上家8筒)"
   },
   {
    "pass_id": "pass_00",
@@ -685,8 +713,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打8筒我方摸牌,预标全不符;真实事件拟补漏(上家8筒)"
   },
   {
    "pass_id": "pass_00",
@@ -700,8 +729,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t133.28 摸牌压入手牌,非打牌"
   },
   {
    "pass_id": "pass_00",
@@ -715,8 +745,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t134.47 摸牌压入手牌,无打牌"
   },
   {
    "pass_id": "pass_00",
@@ -749,8 +780,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t139.22 推墙/下家取墙顶牌,无放牌入河"
   },
   {
    "pass_id": "pass_00",
@@ -764,8 +796,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t140.42 下家理牌未伸入牌河,无打牌"
   },
   {
    "pass_id": "pass_00",
@@ -779,8 +812,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t141.59 不确定删:下家放牌入牌列但牌面模糊看不清(盲判归删类)"
   },
   {
    "pass_id": "pass_00",
@@ -794,8 +828,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t144.34 插七万理牌,无打牌"
   },
   {
    "pass_id": "pass_00",
@@ -809,8 +844,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t145.52 上家伸墙副露区/下家理牌,无打牌"
   },
   {
    "pass_id": "pass_00",
@@ -842,8 +878,12 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "tile": "二筒",
+    "owner": "我"
+   },
+   "note": "用户盲判(第十轮62条表): t150.08 留:二筒/我,150.58s放下牌河,预标9万/对家双错"
   },
   {
    "pass_id": "pass_00",
@@ -857,8 +897,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t150.88 与t150.08同一事件(我打二筒@150.58),落GT只记一次,本条删(承载条=第52条)"
   },
   {
    "pass_id": "pass_00",
@@ -872,8 +913,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打4条我方碰吃,预标白板/下家不符;真实事件拟补漏(上家4条+我吃)"
   },
   {
    "pass_id": "pass_00",
@@ -887,8 +929,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t152.06 下家摸牌/我摸平放牌,无打牌无吃(早前文字\"吃4条打2筒\"实为150.58二筒事件,已由第52条承载)【翻案,原判=edit 2筒/我】"
   },
   {
    "pass_id": "pass_00",
@@ -902,8 +944,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 下家打8筒对家抓拍,预标全不符;真实事件拟补漏(下家8筒)"
   },
   {
    "pass_id": "pass_00",
@@ -917,8 +960,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 下家打8筒对家抓拍,预标全不符;真实事件拟补漏(下家8筒)"
   },
   {
    "pass_id": "pass_01",
@@ -932,8 +976,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t63.14 无打牌(推墙理牌)"
   },
   {
    "pass_id": "pass_01",
@@ -963,8 +1008,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "keep",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t67.86 留:发财/我,66.36s持发→67.11s牌河右侧新增发,与预标一致"
   },
   {
    "pass_id": "pass_01",
@@ -996,8 +1042,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t77.28 上家拿河中牌碰取,非放新牌"
   },
   {
    "pass_id": "pass_01",
@@ -1011,8 +1058,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t78.47 无打牌(摆副露/理牌)"
   },
   {
    "pass_id": "pass_01",
@@ -1026,8 +1074,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t79.27 无打牌(理牌)"
   },
   {
    "pass_id": "pass_01",
@@ -1075,8 +1124,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t89.89 推墙/摸墙端牌,牌河无新增(早前文字\"我打白板被碰\"实为76.41s事件)【翻案,原判=edit 白板/我】"
   },
   {
    "pass_id": "pass_01",
@@ -1090,8 +1139,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t90.67 对家推墙/下家整墙,牌河无新增"
   },
   {
    "pass_id": "pass_01",
@@ -1105,8 +1155,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t91.08 不确定删:下家放牌中央但牌面模糊(与t91.55同一次,均不确定删)"
   },
   {
    "pass_id": "pass_01",
@@ -1120,8 +1171,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t94.64 无打牌,下家整平牌上家空手(早前文字\"对家打9万\"被盲判推翻)【翻案,原判=edit 9万/对家】"
   },
   {
    "pass_id": "pass_01",
@@ -1135,8 +1186,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有对家打9万,无上家1条"
   },
   {
    "pass_id": "pass_01",
@@ -1150,8 +1202,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有对家打9万,我方2条非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1165,8 +1218,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t97.81 无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1180,8 +1234,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t101.83 不确定删:我放万字牌牌名不清——按用户建议与t98.77合并,四萬/我落第20条,本条删"
   },
   {
    "pass_id": "pass_01",
@@ -1195,8 +1250,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 我方此刻是碰二万(上家刚打的),非我打西风"
   },
   {
    "pass_id": "pass_01",
@@ -1210,8 +1266,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打2万被我碰,预标4万/上家不符;真实事件拟补漏"
   },
   {
    "pass_id": "pass_01",
@@ -1225,8 +1282,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t105.77 理牌非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1240,8 +1298,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.5s无人打牌,上家抓拍"
   },
   {
    "pass_id": "pass_01",
@@ -1255,8 +1314,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.5s无人打牌,上家抓拍"
   },
   {
    "pass_id": "pass_01",
@@ -1270,8 +1330,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.5s无人打牌,上家抓拍"
   },
   {
    "pass_id": "pass_01",
@@ -1285,8 +1346,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t112.06 理牌插入非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1300,8 +1362,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t114.44 理牌插入非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1315,8 +1378,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t115.22 摸牌理牌"
   },
   {
    "pass_id": "pass_01",
@@ -1330,8 +1394,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t119.95 收牌码墙"
   },
   {
    "pass_id": "pass_01",
@@ -1345,8 +1410,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t121.92 码墙"
   },
   {
    "pass_id": "pass_01",
@@ -1360,8 +1426,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t125.84 取走收牌非放牌"
   },
   {
    "pass_id": "pass_01",
@@ -1375,12 +1442,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": "edit",
-   "edited": {
-    "tile": "1万",
-    "owner": "对家"
-   },
-   "note": "用户判定(第九轮,时间条): 对家抓牌后打出1万,预标归属下家错"
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t128.11(窗口含128.23) 码墙翻牌无放牌,牌河无新增(第九轮\"对家打1万\"被盲判推翻)【翻案,原判=edit 1万/对家】"
   },
   {
    "pass_id": "pass_01",
@@ -1394,8 +1457,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t129.83 无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1409,8 +1473,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打8筒,预标我/下家/对家全不符;真实事件拟补漏"
   },
   {
    "pass_id": "pass_01",
@@ -1424,8 +1489,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打8筒,预标我/下家/对家全不符;真实事件拟补漏"
   },
   {
    "pass_id": "pass_01",
@@ -1439,8 +1505,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打8筒,预标我/下家/对家全不符;真实事件拟补漏"
   },
   {
    "pass_id": "pass_01",
@@ -1454,8 +1521,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t134.58 理牌无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1469,8 +1537,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t137.34 触牌理牌无新增"
   },
   {
    "pass_id": "pass_01",
@@ -1484,8 +1553,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t138.14 下家摸牌"
   },
   {
    "pass_id": "pass_01",
@@ -1499,8 +1569,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t139.31 推墙摸牌"
   },
   {
    "pass_id": "pass_01",
@@ -1514,8 +1585,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t140.51 下家理牌未放牌河"
   },
   {
    "pass_id": "pass_01",
@@ -1529,8 +1601,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t147.17 对家推墙无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1560,8 +1633,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t149.55 空手未抓牌,打牌在末帧150.55"
   },
   {
    "pass_id": "pass_01",
@@ -1575,8 +1649,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t151.51 整理牌河非打牌(二筒已于150.58放下)"
   },
   {
    "pass_id": "pass_01",
@@ -1590,8 +1665,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t153.08 条子牌放回手牌,理牌非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1605,8 +1681,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t153.86 插入对齐,纯理牌"
   },
   {
    "pass_id": "pass_01",
@@ -1620,8 +1697,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t155.03 下家空手,对家摸牌无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1664,13 +1742,18 @@
    "seg": "60-160",
    "src_index": 0,
    "t_s": 60.0,
-   "action": "delete",
+   "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 60.0,
     "tile": "?",
+    "owner": "对家"
+   },
+   "new": {
+    "t": 60.0,
+    "tile": "北",
     "owner": "对家"
    }
   },
@@ -1679,10 +1762,15 @@
    "seg": "60-160",
    "src_index": 1,
    "t_s": 60.0,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 60.0,
+    "tile": "西风",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1691,8 +1779,8 @@
    "t_s": 63.55,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 63.55,
     "tile": "北风",
@@ -1706,8 +1794,8 @@
    "t_s": 63.55,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 63.55,
     "tile": "8条",
@@ -1721,8 +1809,8 @@
    "t_s": 63.55,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 63.55,
     "tile": "红中",
@@ -1736,8 +1824,8 @@
    "t_s": 69.89,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 69.89,
     "tile": "发财",
@@ -1751,8 +1839,8 @@
    "t_s": 73.89,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 73.89,
     "tile": "?",
@@ -1764,30 +1852,45 @@
    "seg": "60-160",
    "src_index": 7,
    "t_s": 76.41,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 76.41,
+    "tile": "北风",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 8,
    "t_s": 76.41,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 76.41,
+    "tile": "西风",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 9,
    "t_s": 76.41,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 76.41,
+    "tile": "2条",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1796,8 +1899,8 @@
    "t_s": 76.41,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 76.41,
     "tile": "?",
@@ -1811,8 +1914,8 @@
    "t_s": 76.41,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 76.41,
     "tile": "北风",
@@ -1829,10 +1932,15 @@
    "seg": "60-160",
    "src_index": 12,
    "t_s": 79.61,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 79.61,
+    "tile": "9条",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1841,8 +1949,8 @@
    "t_s": 79.61,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 79.61,
     "tile": "?",
@@ -1854,10 +1962,15 @@
    "seg": "60-160",
    "src_index": 14,
    "t_s": 87.58,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 87.58,
+    "tile": "2万",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1866,8 +1979,8 @@
    "t_s": 87.58,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 87.58,
     "tile": "3条",
@@ -1879,140 +1992,215 @@
    "seg": "60-160",
    "src_index": 16,
    "t_s": 89.94,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 89.94,
+    "tile": "发财",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 17,
    "t_s": 89.94,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 89.94,
+    "tile": "4条",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 18,
    "t_s": 91.55,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 91.55,
+    "tile": "西风",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 19,
    "t_s": 98.77,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "edit",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 98.77,
+    "tile": "3筒",
+    "owner": "对家"
+   },
+   "new": {
+    "t": 98.77,
+    "tile": "四萬",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 20,
    "t_s": 98.77,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 98.77,
+    "tile": "北风",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 21,
    "t_s": 98.77,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 98.77,
+    "tile": "北风",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 22,
    "t_s": 105.55,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 105.55,
+    "tile": "4万",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 23,
    "t_s": 105.94,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 105.94,
+    "tile": "红中",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 24,
    "t_s": 105.94,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 105.94,
+    "tile": "9条",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 25,
    "t_s": 107.12,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 107.12,
+    "tile": "9条",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 26,
    "t_s": 108.69,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 108.69,
+    "tile": "东风",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 27,
    "t_s": 108.69,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 108.69,
+    "tile": "9万",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 28,
    "t_s": 108.69,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 108.69,
+    "tile": "9万",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 29,
    "t_s": 109.08,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 109.08,
+    "tile": "9万",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -2021,8 +2209,8 @@
    "t_s": 109.08,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 109.08,
     "tile": "?",
@@ -2034,10 +2222,15 @@
    "seg": "60-160",
    "src_index": 31,
    "t_s": 112.62,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 112.62,
+    "tile": "9条",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -2046,8 +2239,8 @@
    "t_s": 115.03,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 115.03,
     "tile": "东风",
@@ -2064,20 +2257,30 @@
    "seg": "60-160",
    "src_index": 33,
    "t_s": 122.97,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 122.97,
+    "tile": "东风",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 34,
    "t_s": 124.14,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 124.14,
+    "tile": "2条",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -2086,8 +2289,8 @@
    "t_s": 125.34,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 125.34,
     "tile": "西风",
@@ -2099,80 +2302,120 @@
    "seg": "60-160",
    "src_index": 36,
    "t_s": 128.11,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 128.11,
+    "tile": "2万",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 37,
    "t_s": 132.09,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 132.09,
+    "tile": "2条",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 38,
    "t_s": 132.5,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 132.5,
+    "tile": "红中",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 39,
    "t_s": 132.5,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 132.5,
+    "tile": "西风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 40,
    "t_s": 132.5,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 132.5,
+    "tile": "1条",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 41,
    "t_s": 132.5,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 132.5,
+    "tile": "8筒",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 42,
    "t_s": 133.28,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 133.28,
+    "tile": "西风",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 43,
    "t_s": 134.47,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 134.47,
+    "tile": "北风",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -2181,8 +2424,8 @@
    "t_s": 135.67,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 135.67,
     "tile": "?",
@@ -2199,50 +2442,75 @@
    "seg": "60-160",
    "src_index": 45,
    "t_s": 139.22,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 139.22,
+    "tile": "1万",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 46,
    "t_s": 140.42,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 140.42,
+    "tile": "西风",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 47,
    "t_s": 141.59,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 141.59,
+    "tile": "西风",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 48,
    "t_s": 144.34,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 144.34,
+    "tile": "西风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 49,
    "t_s": 145.52,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 145.52,
+    "tile": "1筒",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -2251,8 +2519,8 @@
    "t_s": 145.91,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 145.91,
     "tile": "?",
@@ -2269,70 +2537,110 @@
    "seg": "60-160",
    "src_index": 51,
    "t_s": 150.08,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "edit",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 150.08,
+    "tile": "9万",
+    "owner": "对家"
+   },
+   "new": {
+    "t": 150.08,
+    "tile": "二筒",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 52,
    "t_s": 150.88,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 150.88,
+    "tile": "7筒",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 53,
    "t_s": 152.06,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 152.06,
+    "tile": "白板",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 54,
    "t_s": 152.06,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 152.06,
+    "tile": "西风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 55,
    "t_s": 154.83,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 154.83,
+    "tile": "4条",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 56,
    "t_s": 154.83,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 154.83,
+    "tile": "1万",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 57,
    "t_s": 63.14,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 63.14,
+    "tile": "北风",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_01",
@@ -2341,8 +2649,8 @@
    "t_s": 63.55,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 63.55,
     "tile": "白板",
@@ -2354,10 +2662,10 @@
    "seg": "60-160",
    "src_index": 59,
    "t_s": 67.86,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "keep",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)"
   },
   {
    "pass_id": "pass_01",
@@ -2366,8 +2674,8 @@
    "t_s": 70.2,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 70.2,
     "tile": "1条",
@@ -2384,30 +2692,45 @@
    "seg": "60-160",
    "src_index": 61,
    "t_s": 77.28,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 77.28,
+    "tile": "红中",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 62,
    "t_s": 78.47,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 78.47,
+    "tile": "西风",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 63,
    "t_s": 79.27,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 79.27,
+    "tile": "2条",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
@@ -2416,8 +2739,8 @@
    "t_s": 87.14,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 87.14,
     "tile": "北风",
@@ -2431,8 +2754,8 @@
    "t_s": 87.53,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 87.53,
     "tile": "?",
@@ -2449,219 +2772,314 @@
    "seg": "60-160",
    "src_index": 66,
    "t_s": 89.89,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 89.89,
+    "tile": "北风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 67,
    "t_s": 90.67,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 90.67,
+    "tile": "南风",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 68,
    "t_s": 91.08,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 91.08,
+    "tile": "西风",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 69,
    "t_s": 94.64,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 94.64,
+    "tile": "北风",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 70,
    "t_s": 94.64,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 94.64,
+    "tile": "1条",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 71,
    "t_s": 94.64,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 94.64,
+    "tile": "2条",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 72,
    "t_s": 97.81,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 97.81,
+    "tile": "3筒",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 73,
    "t_s": 101.83,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 101.83,
+    "tile": "2条",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 74,
    "t_s": 104.98,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 104.98,
+    "tile": "4万",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 75,
    "t_s": 104.98,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 104.98,
+    "tile": "西风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 76,
    "t_s": 105.77,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 105.77,
+    "tile": "白板",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 77,
    "t_s": 108.52,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 108.52,
+    "tile": "9万",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 78,
    "t_s": 108.52,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 108.52,
+    "tile": "9万",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 79,
    "t_s": 108.52,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 108.52,
+    "tile": "9条",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 80,
    "t_s": 112.06,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 112.06,
+    "tile": "9条",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 81,
    "t_s": 114.44,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 114.44,
+    "tile": "9万",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 82,
    "t_s": 115.22,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 115.22,
+    "tile": "东风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 83,
    "t_s": 119.95,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 119.95,
+    "tile": "2条",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 84,
    "t_s": 121.92,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 121.92,
+    "tile": "7条",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 85,
    "t_s": 125.84,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 125.84,
+    "tile": "1万",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 86,
    "t_s": 128.23,
-   "action": "edit",
+   "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 128.23,
     "tile": "?",
     "owner": "下家"
-   },
-   "new": {
-    "t": 128.23,
-    "tile": "1万",
-    "owner": "对家"
    }
   },
   {
@@ -2669,100 +3087,150 @@
    "seg": "60-160",
    "src_index": 87,
    "t_s": 129.83,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 129.83,
+    "tile": "2条",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 88,
    "t_s": 131.81,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 131.81,
+    "tile": "西风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 89,
    "t_s": 131.81,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 131.81,
+    "tile": "东风",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 90,
    "t_s": 131.81,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 131.81,
+    "tile": "2万",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 91,
    "t_s": 134.58,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 134.58,
+    "tile": "1万",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 92,
    "t_s": 137.34,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 137.34,
+    "tile": "红中",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 93,
    "t_s": 138.14,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 138.14,
+    "tile": "7筒",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 94,
    "t_s": 139.31,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 139.31,
+    "tile": "1筒",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 95,
    "t_s": 140.51,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 140.51,
+    "tile": "发财",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 96,
    "t_s": 147.17,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 147.17,
+    "tile": "2万",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
@@ -2771,8 +3239,8 @@
    "t_s": 147.17,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 147.17,
     "tile": "?",
@@ -2784,50 +3252,75 @@
    "seg": "60-160",
    "src_index": 98,
    "t_s": 149.55,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 149.55,
+    "tile": "8条",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 99,
    "t_s": 151.51,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 151.51,
+    "tile": "2筒",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 100,
    "t_s": 153.08,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 153.08,
+    "tile": "1万",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 101,
    "t_s": 153.86,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 153.86,
+    "tile": "西风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 102,
    "t_s": 155.03,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
+   "old": {
+    "t": 155.03,
+    "tile": "发财",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
@@ -2836,8 +3329,8 @@
    "t_s": 155.81,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 155.81,
     "tile": "?",
@@ -2851,8 +3344,8 @@
    "t_s": 157.38,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T11:32:42",
-   "reviewer": "用户(第七~九轮,抽帧辅助)",
+   "at": "2027-01-02T14:13:17",
+   "reviewer": "用户(第七~十轮,帧条盲判)",
    "old": {
     "t": 157.38,
     "tile": "?",

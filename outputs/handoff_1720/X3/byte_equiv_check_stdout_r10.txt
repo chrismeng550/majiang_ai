@@ -1,0 +1,9 @@
+字节等价证据生成 · 新3 1720轮 · 2027-01-02T14:13:36
+E0 flags.py 原始 sha256 = a6f6dd355f578c0f…
+E1 生产代码(153 个 .py)中 MAHJONG_GT_REVIEW_TOOL 消费点: 零
+E0 flags.py 还原校验: 一致(sha256 相同)
+E2 TableMemory 场景 payload 两态字节对比: with=15515B/00fd9a30007b03aa… without=15515B/00fd9a30007b03aa… -> 逐字节全等
+E3 describe_flags 两态差异: 仅含行态多 ['MAHJONG_GT_REVIEW_TOOL'] / 仅无行态多 [] / 其余 key 值差异 [] -> 恰为登记行1项
+结论: PASS 默认关生产链路逐字节等价（E1+E2+E3+还原校验全过）
+产物: d:\AI-Projects\mahjong_ai_v1\outputs\handoff_1720\X3\byte_equiv_evidence_1720.json
+日志: d:\AI-Projects\mahjong_ai_v1\outputs\handoff_1720\X3\byte_equiv_check_stdout.txt

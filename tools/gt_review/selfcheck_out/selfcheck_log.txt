@@ -1,4 +1,4 @@
-GT 校对工具自检 · 新3 改版 v2 · 2027-01-02T11:32:52
+GT 校对工具自检 · 新3 改版 v2 · 2027-01-02T14:14:03
 Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
 
 == S1 合成示例 CSV + init 只读导入 ==
@@ -47,7 +47,7 @@ Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
   [PASS] S5 owner 一致率=7/8(分母=双方都保留对) :: {'same': 7, 'total': 8, 'rate': 0.875, 'denominator_note': '分母=双方都保留(keep/edit)且对齐的条目对'}
   [PASS] S5 tile 一致率=7/8 :: {'same': 7, 'total': 8, 'rate': 0.875, 'denominator_note': '分母=双方都保留(keep/edit)且对齐的条目对'}
   [PASS] S5 小样本提示存在 :: 样本量小（<30 对），一致率仅作参考，不作为结论性数字
-  [PASS] S5 分歧含 original/added_only_B 两类 :: {'added', 'original', 'added_only_B'}
+  [PASS] S5 分歧含 original/added_only_B 两类 :: {'original', 'added', 'added_only_B'}
   [PASS] S5 仲裁产物 4 件落盘 :: arbitration_decision.json; arbitrated.json; arbitrated_gt_checked_60-160_gt_v1.json; arbitrated_校对后.csv
   [PASS] S5 仲裁版 GT 产物名=gt_checked_{seg}_gt_v1 :: arbitration_decision.json; arbitrated.json; arbitrated_gt_checked_60-160_gt_v1.json; arbitrated_校对后.csv
   [PASS] S5 仲裁决定文件含 arbitrate 记录(chosen=a, arb=arbitrated) :: n=2
@@ -125,7 +125,7 @@ Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
   [PASS] S13 CLI 交互仲裁退出码 0(stdin 管道)
   [PASS] S13 CLI 仲裁产物含 gt_checked 命名
   [PASS] S13 仲裁 CSV 含 arb 列 :: ['pass', 't_s', 'tile', 'owner', 'owner_source', 'conf', 'needs_tile', 'needs_owner_check', '用户判定(留/删/改)', '改后值', 'arb']
-  [PASS] S13 仲裁 CSV arb 列含 disputed 值 :: {'', 'disputed', 'arbitrated'}
+  [PASS] S13 仲裁 CSV arb 列含 disputed 值 :: {'', 'arbitrated', 'disputed'}
   [PASS] S13 CLI 交互仲裁 c 分支退出码 0(stdin 喂 c+改后值)
   [PASS] S13 c 分支生效(第3条 edit 8万/我, arb=arbitrated) :: v=edit e={'tile': '8万', 'owner': '我'} arb=arbitrated
   [PASS] S13 c 分支后第二条按 b(B 侧 delete) :: v=delete
@@ -156,9 +156,9 @@ Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
   [PASS] S16 C2 精确匹配拒收前缀名产物(旧命名形态) :: 分母含之、分子不含之）   可判读集（排除 owner_unverified）: 8   独立事件: 10   判读前置门: BLOCKED（owner 已核 8/未核 2）——归属指标暂不放行，等校对完成   结构结论: FAIL(1) 
   [PASS] S16 示例产物前置门数字正确(BLOCKED: 已核 8/未核 2) :: BLOCKED v=8 u=2
   [PASS] S18 真实首跑产物(精确名)消费冒烟 C1-C6 全 PASS
-  [PASS] S18 真实首跑前置门 BLOCKED 且 verified+unverified=alive（自洽） :: BLOCKED v=8 u=82 alive=90
-  [PASS] S18 首跑独立事件在(0, 92]内(随删/补实算) :: 80
-  [PASS] S18 陪跑 3 条 owner=unknown 生效(unknown=3) :: {'我': 29, '下家': 22, '对家': 16, '上家': 20, 'unknown': 3}
+  [PASS] S18 真实首跑前置门双态自洽(OPEN:v=alive,u=0 / BLOCKED:v+u=alive) :: OPEN v=11 u=0 alive=11
+  [PASS] S18 首跑独立事件在(0, 92]内(随删/补实算) :: 11
+  [PASS] S18 陪跑 3 条 owner=unknown 生效(unknown=3) :: {'我': 6, '下家': 1, '对家': 1, '上家': 0, 'unknown': 3}
 
 == S19 校对一页纸（陪跑材料） ==
   [PASS] S19 一页纸存在 :: d:\AI-Projects\mahjong_ai_v1\tools\gt_review\校对一页纸.md

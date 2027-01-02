@@ -30,12 +30,15 @@
    "owner": "对家",
    "owner_source": "turn",
    "conf": "med",
-   "needs_tile": true,
+   "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": "delete",
-   "edited": {},
-   "note": "用户判定(第九轮,时间条): 非打牌(我方理牌)"
+   "verdict": "edit",
+   "edited": {
+    "tile": "北",
+    "owner": "对家"
+   },
+   "note": "用户盲判(第十轮62条表): t60.00 留:北/对家(60.50s对家打北,牌河2→3张)——翻案第九轮\"非打牌\"判定,盲判帧级证据为准"
   },
   {
    "pass_id": "pass_00",
@@ -49,8 +52,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 60.0s真序列=我打西风→下家抓牌打西风→对家抓牌打北风;本条(西风/下家)时机与牌名不符,真实事件拟补漏"
   },
   {
    "pass_id": "pass_00",
@@ -144,8 +148,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 76.4s簇全删,真事件=白板/我(第12条已载)"
   },
   {
    "pass_id": "pass_00",
@@ -159,8 +164,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 76.4s簇全删,真事件=白板/我(第12条已载)"
   },
   {
    "pass_id": "pass_00",
@@ -174,8 +180,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 76.4s簇全删,真事件=白板/我(第12条已载)"
   },
   {
    "pass_id": "pass_00",
@@ -224,8 +231,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t79.61 理牌非打牌(早前文字\"抓了5条\"实为摸5条理牌,盲判为准)【翻案,原判=edit 5条/我】"
   },
   {
    "pass_id": "pass_00",
@@ -255,8 +262,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t87.58 不确定删:上家88.08s放牌入河但牌面被遮挡看不清(盲判归删类)"
   },
   {
    "pass_id": "pass_00",
@@ -286,8 +294,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 89.9s簇,真实序列无发财/下家(原idx错位纠偏补写)"
   },
   {
    "pass_id": "pass_00",
@@ -301,8 +310,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 89.9s簇,真实序列无4条/对家"
   },
   {
    "pass_id": "pass_00",
@@ -316,8 +326,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t91.55 不确定删:下家92.05s放牌中央牌名不清(与t91.08同一次,均不确定删)"
   },
   {
    "pass_id": "pass_00",
@@ -331,8 +341,12 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "tile": "四萬",
+    "owner": "我"
+   },
+   "note": "用户盲判(第十轮62条表): t98.77 留:四萬/我(手牌缺口确认),实际放牌约100.8s;与t101.83同一次,合并落此条"
   },
   {
    "pass_id": "pass_00",
@@ -346,8 +360,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打万字(牌名看不清),预标对家/下家全不符;真实事件拟补漏另议"
   },
   {
    "pass_id": "pass_00",
@@ -361,8 +376,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打万字(牌名看不清),预标对家/下家全不符;真实事件拟补漏另议"
   },
   {
    "pass_id": "pass_00",
@@ -376,8 +392,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 105.55s下家准备打牌(未出),真实事件拟补漏"
   },
   {
    "pass_id": "pass_00",
@@ -391,8 +408,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 105.9s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -406,8 +424,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 105.9s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -421,8 +440,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t107.12 摸牌/推墙,牌河无新增(早前文字\"对家打东风\"被盲判推翻)【翻案,原判=edit 东风/对家】"
   },
   {
    "pass_id": "pass_00",
@@ -436,8 +455,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.7s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -451,8 +471,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.7s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -466,8 +487,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.7s簇全删"
   },
   {
    "pass_id": "pass_00",
@@ -481,8 +503,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 109.08s上家抓牌"
   },
   {
    "pass_id": "pass_00",
@@ -512,8 +535,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t112.62 理牌插入非打牌(早前文字\"上家打七条\"被盲判推翻)【翻案,原判=edit 7条/上家】"
   },
   {
    "pass_id": "pass_00",
@@ -546,8 +569,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t122.97 下家码墙,牌河无新增(早前文字\"1万/对家\"被盲判推翻)【翻案,原判=edit 1万/对家】"
   },
   {
    "pass_id": "pass_00",
@@ -561,8 +584,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t124.14 扶墙码墙无放牌(早前文字\"下家/7筒\"被盲判推翻)【翻案,原判=edit 7筒/下家】"
   },
   {
    "pass_id": "pass_00",
@@ -592,8 +615,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 对家抓牌还没打出来,非我打2万"
   },
   {
    "pass_id": "pass_00",
@@ -607,8 +631,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t132.09 指向中央未持牌,码墙理牌,牌河无新增"
   },
   {
    "pass_id": "pass_00",
@@ -622,8 +647,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t132.50 不确定删:我手移向牌河但码墙/放牌不可辨(盲判归删类)"
   },
   {
    "pass_id": "pass_00",
@@ -637,8 +663,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打8筒我方摸牌,预标全不符;真实事件拟补漏(上家8筒)"
   },
   {
    "pass_id": "pass_00",
@@ -652,8 +679,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打8筒我方摸牌,预标全不符;真实事件拟补漏(上家8筒)"
   },
   {
    "pass_id": "pass_00",
@@ -667,8 +695,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打8筒我方摸牌,预标全不符;真实事件拟补漏(上家8筒)"
   },
   {
    "pass_id": "pass_00",
@@ -682,8 +711,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t133.28 摸牌压入手牌,非打牌"
   },
   {
    "pass_id": "pass_00",
@@ -697,8 +727,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t134.47 摸牌压入手牌,无打牌"
   },
   {
    "pass_id": "pass_00",
@@ -731,8 +762,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t139.22 推墙/下家取墙顶牌,无放牌入河"
   },
   {
    "pass_id": "pass_00",
@@ -746,8 +778,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t140.42 下家理牌未伸入牌河,无打牌"
   },
   {
    "pass_id": "pass_00",
@@ -761,8 +794,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t141.59 不确定删:下家放牌入牌列但牌面模糊看不清(盲判归删类)"
   },
   {
    "pass_id": "pass_00",
@@ -776,8 +810,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t144.34 插七万理牌,无打牌"
   },
   {
    "pass_id": "pass_00",
@@ -791,8 +826,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t145.52 上家伸墙副露区/下家理牌,无打牌"
   },
   {
    "pass_id": "pass_00",
@@ -824,8 +860,12 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "tile": "二筒",
+    "owner": "我"
+   },
+   "note": "用户盲判(第十轮62条表): t150.08 留:二筒/我,150.58s放下牌河,预标9万/对家双错"
   },
   {
    "pass_id": "pass_00",
@@ -839,8 +879,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t150.88 与t150.08同一事件(我打二筒@150.58),落GT只记一次,本条删(承载条=第52条)"
   },
   {
    "pass_id": "pass_00",
@@ -854,8 +895,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打4条我方碰吃,预标白板/下家不符;真实事件拟补漏(上家4条+我吃)"
   },
   {
    "pass_id": "pass_00",
@@ -869,8 +911,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t152.06 下家摸牌/我摸平放牌,无打牌无吃(早前文字\"吃4条打2筒\"实为150.58二筒事件,已由第52条承载)【翻案,原判=edit 2筒/我】"
   },
   {
    "pass_id": "pass_00",
@@ -884,8 +926,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 下家打8筒对家抓拍,预标全不符;真实事件拟补漏(下家8筒)"
   },
   {
    "pass_id": "pass_00",
@@ -899,8 +942,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 下家打8筒对家抓拍,预标全不符;真实事件拟补漏(下家8筒)"
   },
   {
    "pass_id": "pass_01",
@@ -914,8 +958,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t63.14 无打牌(推墙理牌)"
   },
   {
    "pass_id": "pass_01",
@@ -945,8 +990,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "keep",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t67.86 留:发财/我,66.36s持发→67.11s牌河右侧新增发,与预标一致"
   },
   {
    "pass_id": "pass_01",
@@ -978,8 +1024,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t77.28 上家拿河中牌碰取,非放新牌"
   },
   {
    "pass_id": "pass_01",
@@ -993,8 +1040,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t78.47 无打牌(摆副露/理牌)"
   },
   {
    "pass_id": "pass_01",
@@ -1008,8 +1056,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t79.27 无打牌(理牌)"
   },
   {
    "pass_id": "pass_01",
@@ -1057,8 +1106,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t89.89 推墙/摸墙端牌,牌河无新增(早前文字\"我打白板被碰\"实为76.41s事件)【翻案,原判=edit 白板/我】"
   },
   {
    "pass_id": "pass_01",
@@ -1072,8 +1121,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t90.67 对家推墙/下家整墙,牌河无新增"
   },
   {
    "pass_id": "pass_01",
@@ -1087,8 +1137,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t91.08 不确定删:下家放牌中央但牌面模糊(与t91.55同一次,均不确定删)"
   },
   {
    "pass_id": "pass_01",
@@ -1102,8 +1153,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t94.64 无打牌,下家整平牌上家空手(早前文字\"对家打9万\"被盲判推翻)【翻案,原判=edit 9万/对家】"
   },
   {
    "pass_id": "pass_01",
@@ -1117,8 +1168,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有对家打9万,无上家1条"
   },
   {
    "pass_id": "pass_01",
@@ -1132,8 +1184,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有对家打9万,我方2条非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1147,8 +1200,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t97.81 无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1162,8 +1216,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t101.83 不确定删:我放万字牌牌名不清——按用户建议与t98.77合并,四萬/我落第20条,本条删"
   },
   {
    "pass_id": "pass_01",
@@ -1177,8 +1232,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 我方此刻是碰二万(上家刚打的),非我打西风"
   },
   {
    "pass_id": "pass_01",
@@ -1192,8 +1248,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 上家打2万被我碰,预标4万/上家不符;真实事件拟补漏"
   },
   {
    "pass_id": "pass_01",
@@ -1207,8 +1264,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t105.77 理牌非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1222,8 +1280,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.5s无人打牌,上家抓拍"
   },
   {
    "pass_id": "pass_01",
@@ -1237,8 +1296,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.5s无人打牌,上家抓拍"
   },
   {
    "pass_id": "pass_01",
@@ -1252,8 +1312,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 108.5s无人打牌,上家抓拍"
   },
   {
    "pass_id": "pass_01",
@@ -1267,8 +1328,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t112.06 理牌插入非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1282,8 +1344,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t114.44 理牌插入非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1297,8 +1360,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t115.22 摸牌理牌"
   },
   {
    "pass_id": "pass_01",
@@ -1312,8 +1376,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t119.95 收牌码墙"
   },
   {
    "pass_id": "pass_01",
@@ -1327,8 +1392,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t121.92 码墙"
   },
   {
    "pass_id": "pass_01",
@@ -1342,8 +1408,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t125.84 取走收牌非放牌"
   },
   {
    "pass_id": "pass_01",
@@ -1357,12 +1424,8 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": "edit",
-   "edited": {
-    "tile": "1万",
-    "owner": "对家"
-   },
-   "note": "用户判定(第九轮,时间条): 对家抓牌后打出1万,预标归属下家错"
+   "verdict": "delete",
+   "note": "用户盲判(第十轮62条表): t128.11(窗口含128.23) 码墙翻牌无放牌,牌河无新增(第九轮\"对家打1万\"被盲判推翻)【翻案,原判=edit 1万/对家】"
   },
   {
    "pass_id": "pass_01",
@@ -1376,8 +1439,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t129.83 无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1391,8 +1455,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打8筒,预标我/下家/对家全不符;真实事件拟补漏"
   },
   {
    "pass_id": "pass_01",
@@ -1406,8 +1471,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打8筒,预标我/下家/对家全不符;真实事件拟补漏"
   },
   {
    "pass_id": "pass_01",
@@ -1421,8 +1487,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第十轮): 只有上家打8筒,预标我/下家/对家全不符;真实事件拟补漏"
   },
   {
    "pass_id": "pass_01",
@@ -1436,8 +1503,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t134.58 理牌无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1451,8 +1519,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t137.34 触牌理牌无新增"
   },
   {
    "pass_id": "pass_01",
@@ -1466,8 +1535,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t138.14 下家摸牌"
   },
   {
    "pass_id": "pass_01",
@@ -1481,8 +1551,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t139.31 推墙摸牌"
   },
   {
    "pass_id": "pass_01",
@@ -1496,8 +1567,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t140.51 下家理牌未放牌河"
   },
   {
    "pass_id": "pass_01",
@@ -1511,8 +1583,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t147.17 对家推墙无打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1542,8 +1615,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t149.55 空手未抓牌,打牌在末帧150.55"
   },
   {
    "pass_id": "pass_01",
@@ -1557,8 +1631,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t151.51 整理牌河非打牌(二筒已于150.58放下)"
   },
   {
    "pass_id": "pass_01",
@@ -1572,8 +1647,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t153.08 条子牌放回手牌,理牌非打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1587,8 +1663,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t153.86 插入对齐,纯理牌"
   },
   {
    "pass_id": "pass_01",
@@ -1602,8 +1679,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户盲判(第十轮62条表): t155.03 下家空手,对家摸牌无打牌"
   },
   {
    "pass_id": "pass_01",

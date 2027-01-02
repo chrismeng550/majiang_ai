@@ -644,13 +644,16 @@ def s16_ds_consumer() -> None:
             rep_real = json.load(f)
         check("S18 真实首跑产物(精确名)消费冒烟 C1-C6 全 PASS",
               all(c["ok"] for c in rep_real["checks"].values()))
-        # gate 数字随用户校对进展变化（关系断言，非硬编码）：BLOCKED 且 verified+unverified=alive（删除只减 alive）
+        # gate 数字随用户校对进展变化（关系断言，非硬编码）：双态自洽——
+        # 全核完=OPEN(u=0,v=alive)，未核完=BLOCKED 且 verified+unverified=alive（删除只减 alive）
         g = rep_real["counts"]["gate"]
         alive = rep_real["counts"]["alive_events"]
-        check("S18 真实首跑前置门 BLOCKED 且 verified+unverified=alive（自洽）",
-              rep_real["counts"]["gate"]["status"] == "BLOCKED"
-              and g["owner_verified_count"] + g["owner_unverified_count"] == alive
-              and 85 <= alive <= 105,
+        check("S18 真实首跑前置门双态自洽(OPEN:v=alive,u=0 / BLOCKED:v+u=alive)",
+              (rep_real["counts"]["gate"]["status"] == "OPEN"
+               and g["owner_verified_count"] == alive and g["owner_unverified_count"] == 0
+               and alive > 0)
+              or (rep_real["counts"]["gate"]["status"] == "BLOCKED"
+                  and g["owner_verified_count"] + g["owner_unverified_count"] == alive),
               f"{rep_real['counts']['gate']['status']} "
               f"v={g['owner_verified_count']} u={g['owner_unverified_count']} alive={alive}")
         # 独立事件随删/补变化：上界=未校口径 92（第五轮实测），删除只减不增

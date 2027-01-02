@@ -1,7 +1,7 @@
 {
  "tool": "tools/gt_review dual arbitrate v2",
  "reviewer": "大脑仲裁",
- "arbitrated_at": "2027-01-02T11:32:57",
+ "arbitrated_at": "2027-01-02T14:14:07",
  "sources": {
   "a": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\export_A.json",
   "b": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\export_B.json"
@@ -213,7 +213,7 @@
     "owner 不同: A=上家 vs B=对家",
     "tile 不同: A=5条 vs B=5筒"
    ],
-   "at": "2027-01-02T11:32:57",
+   "at": "2027-01-02T14:14:07",
    "reviewer": "大脑仲裁",
    "chosen": "custom:tile=8万;owner=我",
    "arb": "arbitrated"
@@ -227,7 +227,7 @@
    "reasons": [
     "判定不同: A=留 vs B=删"
    ],
-   "at": "2027-01-02T11:32:57",
+   "at": "2027-01-02T14:14:07",
    "reviewer": "大脑仲裁",
    "chosen": "b",
    "arb": "arbitrated"
@@ -240,7 +240,7 @@
    "action": "arbitrate_add_from_b",
    "chosen": "b",
    "arb": "arbitrated",
-   "at": "2027-01-02T11:32:57",
+   "at": "2027-01-02T14:14:07",
    "reviewer": "大脑仲裁"
   }
  ],
