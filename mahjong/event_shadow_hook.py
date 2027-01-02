@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import tempfile
 import time
 from pathlib import Path
@@ -25,6 +26,16 @@ from .event_shadow import EventShadow
 
 _ENV_FLAG = "MAHJONG_EVENT_LAYER_SHADOW"
 _ENV_LOG_DIR = "MAHJONG_EVENT_SHADOW_LOG_DIR"
+_ENV_STRIDE = "MAHJONG_EVENT_SHADOW_STRIDE"
+
+
+def _env_stride(default: int = 1) -> int:
+    """降频步长（每 N 帧落证据+喂影子一次）。非法/缺省=1（逐帧，等价第八轮）。"""
+    try:
+        n = int(str(os.environ.get(_ENV_STRIDE, "")).strip() or default)
+    except (TypeError, ValueError):
+        return default
+    return max(1, n)
 
 
 class EventShadowHook:
@@ -44,6 +55,8 @@ class EventShadowHook:
         self.shadow_path = base / f"shadow_{tag}_{stamp}.jsonl"
         self.evidence_path.write_text("", encoding="utf-8")
         self.shadow = EventShadow(log_path=self.shadow_path)
+        self.stride = _env_stride()          # R9 降频 AB（1=逐帧=第八轮逐字节等价）
+        self._seen_frames = 0
         self._frames = 0
         self._error: str = ""
         self._dt_ms: list[float] = []
@@ -62,6 +75,10 @@ class EventShadowHook:
     ) -> None:
         _dt0 = time.perf_counter()
         try:
+            self._seen_frames += 1
+            if self.stride > 1 and (self._seen_frames - 1) % self.stride:
+                # 降频跳帧：不落证据、不喂影子、不计时（跳帧成本≈0，正是 AB 要测的省点）
+                return
             self._last_t = float(t)
             tracked = memory.rows()
             melds = [dict(m) for m in (getattr(memory, "melds", None) or ())]
@@ -134,6 +151,8 @@ class EventShadowHook:
         tables = self.shadow.dump_tables()
         return {
             "frames": self._frames,
+            "seen_frames": self._seen_frames,
+            "stride": self.stride,
             "error": self._error,
             "evidence_path": str(self.evidence_path),
             "shadow_path": str(self.shadow_path),

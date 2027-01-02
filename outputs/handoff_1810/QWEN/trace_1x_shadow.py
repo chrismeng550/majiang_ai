@@ -28,6 +28,8 @@ ap.add_argument("--mode", choices=("on", "off"), required=True)
 ap.add_argument("--start", type=float, default=60.0)
 ap.add_argument("--end", type=float, default=160.0)
 ap.add_argument("--out", required=True)
+ap.add_argument("--stride", type=int, default=1,
+                help="Qwen R9：影子降频步长（mode=on 时透传 MAHJONG_EVENT_SHADOW_STRIDE；off 趟恒 1 作吞吐基线）")
 args = ap.parse_args()
 
 start, end = float(args.start), float(args.end)
@@ -35,6 +37,8 @@ assert 60.0 <= start < end <= 160.0, "判据段封线：只许 60–160"
 assert not (280.0 <= start <= 320.0 or 280.0 <= end <= 320.0), "holdout 禁入"
 
 os.environ["MAHJONG_EVENT_LAYER_SHADOW"] = "1" if args.mode == "on" else "0"
+stride = int(args.stride) if args.mode == "on" else 1
+os.environ["MAHJONG_EVENT_SHADOW_STRIDE"] = str(max(1, stride))
 out_dir = Path(args.out).resolve()
 out_dir.mkdir(parents=True, exist_ok=True)
 if args.mode == "on":
@@ -151,6 +155,7 @@ out = {
     "seg": [start, end],
     "preset": "cpu_river_fast_rel",
     "flag_event_layer_shadow": os.environ.get("MAHJONG_EVENT_LAYER_SHADOW"),
+    "flag_event_shadow_stride": os.environ.get("MAHJONG_EVENT_SHADOW_STRIDE"),
     "auto_status0": status0,
     "wall_total_s": round(wall_total, 2),
     "n_poll": n_poll,

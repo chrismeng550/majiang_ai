@@ -1,0 +1,35 @@
+{
+ "generated": "2027-01-02 11:01:51",
+ "legs": {
+  "off": {
+   "mode": "off",
+   "stride": "1",
+   "frames": 251,
+   "wall_s": 100.02,
+   "fps": 2.51,
+   "hook_ms": {
+    "n": 0
+   },
+   "shadow_sha256": ""
+  },
+  "on_s2": {
+   "mode": "on",
+   "stride": "2",
+   "frames": 237,
+   "wall_s": 100.02,
+   "fps": 2.37,
+   "hook_ms": {
+    "n": 132,
+    "avg_ms": 22.385,
+    "p50_ms": 19.054,
+    "p95_ms": 50.425,
+    "p99_ms": 63.569,
+    "max_ms": 72.496,
+    "min_ms": 5.477
+   },
+   "shadow_sha256": "b1e4b6cdbfd7141e2c27086b3ac83d5264bba825d04c108323447066950cf6b4",
+   "fps_delta_pct_vs_off": -5.58
+  }
+ },
+ "note": "stride=2 AB 吞吐实测（真机 60-160）；脚本 --help 管道导致原 ab_summary.json 写入中断，本份为同数据重建；判读归交付报告（对照第八轮 stride1 -39.6%）"
+}

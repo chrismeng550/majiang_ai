@@ -1,0 +1,199 @@
+{
+ "mode": "on",
+ "seg": [
+  60.0,
+  160.0
+ ],
+ "preset": "cpu_river_fast_rel",
+ "flag_event_layer_shadow": "1",
+ "flag_event_shadow_stride": "2",
+ "auto_status0": "running",
+ "wall_total_s": 100.02,
+ "n_poll": 275,
+ "n_err": 0,
+ "n_worker_frames": 237,
+ "worker_fps": 2.37,
+ "greedy_final_t": 158.937,
+ "greedy_final": [
+  [
+   "1条",
+   110,
+   34,
+   74.969,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "8条",
+   45,
+   45,
+   77.859,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "8万",
+   111,
+   111,
+   93.469,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "东风",
+   219,
+   219,
+   109.109,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "红中",
+   281,
+   256,
+   118.578,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "东风",
+   334,
+   334,
+   132.344,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "1万",
+   340,
+   340,
+   133.437,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "7筒",
+   373,
+   373,
+   142.531,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "7筒",
+   426,
+   426,
+   151.625,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "2筒",
+   443,
+   443,
+   155.656,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "3条",
+   449,
+   449,
+   156.016,
+   false,
+   "",
+   "det"
+  ],
+  [
+   "9万",
+   454,
+   454,
+   158.203,
+   false,
+   "",
+   "det"
+  ]
+ ],
+ "hook": {
+  "frames": 132,
+  "seen_frames": 263,
+  "stride": 2,
+  "error": "",
+  "evidence_path": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1810\\QWEN\\trace1x_ab\\on_s2\\evidence_de59f07bf909_105748.jsonl",
+  "shadow_path": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1810\\QWEN\\trace1x_ab\\on_s2\\shadow_de59f07bf909_105748.jsonl",
+  "summary": {
+   "observations": 883,
+   "candidates": 220,
+   "rows_discard": 136,
+   "rows_discard_superseded": 10,
+   "rows_unknown": 1,
+   "rows_meld": 12,
+   "rows_dropped": 83,
+   "links": 115,
+   "owner_resolutions": 501,
+   "owner_covered_discards": 55,
+   "hints_total": 3,
+   "hints_external": 3,
+   "hints_internal": 0,
+   "hints_consumed": 3,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "anchor_rows_low_weight": 0,
+   "anchor_rows_external": 3,
+   "anchor_rows_any": 3,
+   "open_candidates": 0
+  },
+  "timing_ms": {
+   "n": 132,
+   "avg_ms": 22.385,
+   "p50_ms": 19.054,
+   "p95_ms": 50.425,
+   "p99_ms": 63.569,
+   "max_ms": 72.496,
+   "min_ms": 5.477
+  },
+  "shadow_tables_sha256": "b1e4b6cdbfd7141e2c27086b3ac83d5264bba825d04c108323447066950cf6b4"
+ },
+ "hook_timing_ms": {
+  "n": 132,
+  "avg_ms": 22.385,
+  "p50_ms": 19.054,
+  "p95_ms": 50.425,
+  "p99_ms": 63.569,
+  "max_ms": 72.496,
+  "min_ms": 5.477
+ },
+ "shadow_tables_sha256": "b1e4b6cdbfd7141e2c27086b3ac83d5264bba825d04c108323447066950cf6b4",
+ "shadow_summary": {
+  "observations": 883,
+  "candidates": 220,
+  "rows_discard": 136,
+  "rows_discard_superseded": 10,
+  "rows_unknown": 1,
+  "rows_meld": 12,
+  "rows_dropped": 83,
+  "links": 115,
+  "owner_resolutions": 501,
+  "owner_covered_discards": 55,
+  "hints_total": 3,
+  "hints_external": 3,
+  "hints_internal": 0,
+  "hints_consumed": 3,
+  "hints_expired": 0,
+  "hints_f8_expired": 0,
+  "anchor_rows_low_weight": 0,
+  "anchor_rows_external": 3,
+  "anchor_rows_any": 3,
+  "open_candidates": 0
+ }
+}

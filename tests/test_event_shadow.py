@@ -434,6 +434,77 @@ def test_hook_finalize_isomorphic_to_flushed_replay():
     assert fin2["shadow_tables_sha256"] == fin["shadow_tables_sha256"]
 
 
+# ---------------------------------------------------------------- Qwen R9：钩子降频 stride（AB 预备）
+def test_hook_stride_default_one_equivalent(monkeypatch):
+    """缺省与显式 1：逐帧（第八轮逐字节等价）；finalize 新增 seen/stride 字段。"""
+    import tempfile
+
+    from mahjong.event_shadow_hook import EventShadowHook
+
+    class _Mem0:
+        melds = []
+
+        def rows(self):
+            return []
+
+        def summary(self):
+            return {"last_player": "", "turn_certain": False}
+
+    monkeypatch.delenv("MAHJONG_EVENT_SHADOW_STRIDE", raising=False)
+    h1 = EventShadowHook(log_dir=tempfile.mkdtemp(prefix="mj_s1_"))
+    assert h1.stride == 1
+    monkeypatch.setenv("MAHJONG_EVENT_SHADOW_STRIDE", "1")
+    h2 = EventShadowHook(log_dir=tempfile.mkdtemp(prefix="mj_s1b_"))
+    assert h2.stride == 1
+    monkeypatch.setenv("MAHJONG_EVENT_SHADOW_STRIDE", "abc-bad")
+    h3 = EventShadowHook(log_dir=tempfile.mkdtemp(prefix="mj_s1c_"))
+    assert h3.stride == 1, "非法值回退 1（防御）"
+    for hook in (h1, h2):
+        for t in (1.0, 3.0, 5.0, 7.0):
+            hook.on_frame(t, memory=_Mem0(), stable_tiles=None, hand_hint=None, hist_out=[])
+    fin1, fin2 = h1.finalize(), h2.finalize()
+    assert fin1["frames"] == fin2["frames"] == 4
+    assert fin1["seen_frames"] == fin2["seen_frames"] == 4
+    assert fin1["stride"] == fin2["stride"] == 1
+    assert fin1["error"] == "" and fin2["error"] == ""
+    assert fin1["shadow_tables_sha256"] == fin2["shadow_tables_sha256"]
+
+
+def test_hook_stride2_downsample_evidence_and_replay_isomorphic(monkeypatch):
+    """stride=2：跳帧零证据零喂入；frames=evidence行数=ceil(n/2)；finalize 与按采样帧直喂重放同构。"""
+    import json
+    import tempfile
+
+    from mahjong.event_shadow import replay_log
+    from mahjong.event_shadow_hook import EventShadowHook
+
+    class _Mem1:
+        melds = []
+
+        def rows(self):
+            return [{"track_id": 401, "tile": "5万", "confirmed": True, "tentative": False,
+                     "predeal": False, "claimed": False, "claimed_by": "", "meld": False,
+                     "meld_id": None, "seq": 1, "first_t": 1.0, "box": [10.0, 10.0, 20.0, 20.0]}]
+
+        def summary(self):
+            return {"last_player": "上家", "turn_certain": True}
+
+    monkeypatch.setenv("MAHJONG_EVENT_SHADOW_STRIDE", "2")
+    hook = EventShadowHook(log_dir=tempfile.mkdtemp(prefix="mj_s2_"))
+    assert hook.stride == 2
+    ts = [1.0, 3.0, 5.0, 7.0, 9.0]
+    for t in ts:
+        hook.on_frame(t, memory=_Mem1(), stable_tiles=["5万"], hand_hint=None, hist_out=[])
+    fin = hook.finalize()
+    assert fin["seen_frames"] == 5 and fin["frames"] == 3, "每 2 帧喂一次（1,5,9 采样）"
+    assert fin["stride"] == 2 and fin["error"] == ""
+    lines = [json.loads(x) for x in hook.evidence_path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert len(lines) == 3 and [round(e["t"], 2) for e in lines] == [1.0, 5.0, 9.0]
+    # 同构：离线重放采样证据 = finalize 哈希（stride 不破坏确定性/同构）
+    rep = replay_log(hook.evidence_path)
+    assert EventShadow.dump_hash(rep.dump_tables()) == fin["shadow_tables_sha256"]
+
+
 # ---------------------------------------------------------------- F8 降权（1810 轮，新2 裁决）
 def test_f8_weight_curve_alignment_with_gang_candidate():
     """影子内置 F8 曲线与新2 gang_candidate.hint_timeout_weight 完全同式（阈值 0.8/3.0）。"""
@@ -642,3 +713,90 @@ def test_confirm_gate_on_zero_conf_anchor_rescued_row_also_excluded(monkeypatch)
     d601 = [r for r in sh.rows if r.kind == "discard" and r.track_id == 601]
     if d601:   # 该构造下 settled 需 ext_anchor 且 settle_delay 满足
         assert d601[0].lid not in got, "零确认证据（ext_anchor 救援）开门后必须出视图"
+
+
+# ---------------------------------------------------------------- Qwen R9：C4 空间一致性 alias 门
+#（MAHJONG_SHADOW_ALIAS_IOU，默认关=五表与 summary 逐字节等价；大脑 C4 空间口径裁决）
+# ---------------------------------------------------------------------------
+
+def _alias_pair(sh: EventShadow, box_a, box_b) -> None:
+    """track51(3筒,box_a) 落定 → track52(3筒,box_b,首刻窗内) 的 alias 场景喂帧。"""
+    sh.apply_frame(0.0)
+    sh.apply_frame(1.0, tracked_rows=[{"track_id": 51, "tile": "3筒", "confirmed": True,
+                                       "first_t": 1.0, "seq": 1, "box": box_a}])
+    for t in (3.0, 5.0):
+        sh.apply_frame(t)
+    sh.apply_frame(6.0, tracked_rows=[{"track_id": 52, "tile": "3筒", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1, "box": box_b}])
+    sh.apply_frame(8.0)
+
+
+def test_alias_iou_gate_default_off_equivalent_with_boxes(monkeypatch):
+    """默认关：带 box 也照旧归族（第八轮语义逐字节等价）；summary 无新增键。"""
+    monkeypatch.delenv("MAHJONG_SHADOW_ALIAS_IOU", raising=False)
+    sh = EventShadow()
+    _alias_pair(sh, [100.0, 100.0, 200.0, 200.0], [500.0, 500.0, 600.0, 600.0])  # IoU=0
+    assert len([r for r in sh.rows if r.tile == "3筒"]) == 1, "默认关必须与第八轮一致照常 alias"
+    assert any(l.kind == "alias_of" for l in sh.links)
+    s = sh.summary()
+    assert "alias_iou_gate" not in s and "alias_gate_rejects" not in s, \
+        "默认关 summary 形状不变（门开才增键）"
+    monkeypatch.setenv("MAHJONG_SHADOW_ALIAS_IOU", "0")
+    sh0 = EventShadow()
+    _alias_pair(sh0, [100.0, 100.0, 200.0, 200.0], [500.0, 500.0, 600.0, 600.0])
+    assert EventShadow.dump_hash(sh0.dump_tables()) == EventShadow.dump_hash(sh.dump_tables())
+
+
+def test_alias_iou_gate_on_spatial_mismatch_blocks_alias(monkeypatch):
+    """开=1：同名同刻但 box IoU=0（9筒簇复判定性场景）→ 不归族、各行其是、显式计数。"""
+    monkeypatch.setenv("MAHJONG_SHADOW_ALIAS_IOU", "1")
+    sh = EventShadow()
+    _alias_pair(sh, [100.0, 100.0, 200.0, 200.0], [500.0, 500.0, 600.0, 600.0])
+    assert len([r for r in sh.rows if r.tile == "3筒"]) == 2, "空间不一致不得归族（C4 判据语义）"
+    assert not any(l.kind == "alias_of" for l in sh.links)
+    assert sh.alias_gate_rejects >= 1
+    s = sh.summary()
+    assert s.get("alias_iou_gate") is True and s.get("alias_gate_rejects") == sh.alias_gate_rejects
+
+
+def test_alias_iou_gate_on_spatial_match_still_aliases(monkeypatch):
+    """开=1：box IoU≥0.55（同一张牌的重编号）→ 照旧 alias 恰 1 行。"""
+    monkeypatch.setenv("MAHJONG_SHADOW_ALIAS_IOU", "1")
+    sh = EventShadow()
+    _alias_pair(sh, [100.0, 100.0, 200.0, 200.0], [110.0, 105.0, 205.0, 210.0])  # IoU≈0.82
+    assert len([r for r in sh.rows if r.tile == "3筒"]) == 1
+    assert any(l.kind == "alias_of" and l.right[1] != 51 for l in sh.links)
+    assert sh.alias_gate_rejects == 0
+
+
+def test_alias_iou_gate_on_missing_box_unverifiable_rejects(monkeypatch):
+    """开=1：任一侧 box 缺失=不可验证 → 拒绝归族（不静默放行），计数记录。"""
+    monkeypatch.setenv("MAHJONG_SHADOW_ALIAS_IOU", "1")
+    sh = EventShadow()
+    sh.apply_frame(0.0)
+    sh.apply_frame(1.0, tracked_rows=[{"track_id": 51, "tile": "3筒", "confirmed": True,
+                                       "first_t": 1.0, "seq": 1}])  # 无 box
+    for t in (3.0, 5.0):
+        sh.apply_frame(t)
+    sh.apply_frame(6.0, tracked_rows=[{"track_id": 52, "tile": "3筒", "confirmed": True,
+                                       "first_t": 2.0, "seq": 1, "box": [100.0, 100.0, 200.0, 200.0]}])
+    sh.apply_frame(8.0)
+    assert not any(l.kind == "alias_of" for l in sh.links), "不可验证不得归族"
+    assert sh.alias_gate_rejects >= 1
+
+
+def test_boxes_iou_unit_sanity():
+    """boxes_iou：同 box=1.0、不相交=0.0、半重叠数值正确、缺失/非法=None。"""
+    from mahjong.event_shadow import boxes_iou
+    assert boxes_iou([0, 0, 10, 10], [0, 0, 10, 10]) == 1.0
+    assert boxes_iou([0, 0, 10, 10], [20, 20, 30, 30]) == 0.0
+    half = boxes_iou([0, 0, 10, 10], [5, 0, 15, 10])
+    assert half is not None and abs(half - 50.0 / 150.0) < 1e-9
+    assert boxes_iou(None, [0, 0, 10, 10]) is None
+    assert boxes_iou([0, 0, 10], [0, 0, 10, 10]) is None
+    assert boxes_iou([0, 0, 0, 0], [0, 0, 0, 0]) is None or boxes_iou([0, 0, 0, 0], [0, 0, 0, 0]) == 0.0
+
+
+def test_alias_iou_flag_registered_default_off():
+    from mahjong.flags import FLAG_DEFAULTS
+    assert FLAG_DEFAULTS["MAHJONG_SHADOW_ALIAS_IOU"] == "0"

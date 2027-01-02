@@ -56,6 +56,30 @@ ZONES_DEFAULT = ("我", "下家", "对家", "上家")  # 生产 tm_models.ZONES 
 CONFIRM_GATE_ENV = "MAHJONG_SHADOW_CONFIRM_GATE"
 CONFIRM_MIN_HITS = 2
 
+# Qwen R9（1810 第九轮，大脑裁决 C4 空间口径）：alias 归族的 box 空间一致性门（默认关）。
+# 背景：C4 两对 9筒 FAIL 复判证实系不同空间位置的感知错牌名（IoU=0），扩窗归族无效且有害。
+# 开=1 时 _find_alias 追加条件：新旧 track 首见 box 的 IoU ≥ ALIAS_IOU_MIN 才归族；
+# 任一侧 box 缺失按"不可验证"处理（不归族，显式计数）。阈值 0.55 沿用 meld_guard 去重惯例。
+# 默认关=行为与第八轮表逐字节等价（门零评估、零计数差异）。
+ALIAS_IOU_GATE_ENV = "MAHJONG_SHADOW_ALIAS_IOU"
+ALIAS_IOU_MIN = 0.55
+
+
+def boxes_iou(b1: Any, b2: Any) -> float | None:
+    """两 box [x1,y1,x2,y2] 的 IoU；任一侧缺失/非法返回 None（不可验证）。"""
+    try:
+        if not b1 or not b2 or len(b1) != 4 or len(b2) != 4:
+            return None
+        x1, y1, x2, y2 = (float(v) for v in b1)
+        x3, y3, x4, y4 = (float(v) for v in b2)
+        iw = max(0.0, min(x2, x4) - max(x1, x3))
+        ih = max(0.0, min(y2, y4) - max(y1, y3))
+        inter = iw * ih
+        union = (x2 - x1) * (y2 - y1) + (x4 - x3) * (y4 - y3) - inter
+        return inter / union if union > 0 else 0.0
+    except (TypeError, ValueError):
+        return None
+
 # F8 hint 超时降权（1810 轮接入，裁决=新2 采纳）：与新2 mahjong/gang_candidate.py 同式内置副本，
 # 影子保持零跨模块依赖；两库一致性由 tests/test_event_shadow.py 对齐断言守卫。
 F8_HINT_FULL_UNTIL_S = 0.8   # age≤0.8s 满权 1.0
@@ -205,6 +229,9 @@ class EventShadow:
         self.unknown_min_frames = int(unknown_min_frames)
         self.hand_inferred_min_alive_s = float(hand_inferred_min_alive_s)
         self.f8_weight_floor = float(f8_weight_floor)   # v2-F8（新2 裁决 0.3）
+        # Qwen R9：C4 空间一致性 alias 门（默认关=逐字节等价；构造时读一次会话级 env）
+        self.alias_iou_gate = os.environ.get(ALIAS_IOU_GATE_ENV, "0") not in ("0", "false", "off", "no", "")
+        self.alias_gate_rejects = 0   # 门开时：同名同刻但空间不可验证/IoU<0.55 被拒归族的显式计数
         self.turn_order = tuple(str(p) for p in turn_order)
         self.log_path = Path(log_path) if log_path else None
         if self.log_path:
@@ -394,7 +421,7 @@ class EventShadow:
             except (TypeError, ValueError):
                 first_hint = round(t, 3)
             if tile:
-                alias = self._find_alias(tid, tile, first_hint)
+                alias = self._find_alias(tid, tile, first_hint, r.get("box"))
                 if alias is not None:
                     ent, lid = alias
                     self._by_track[tid] = ent
@@ -510,16 +537,40 @@ class EventShadow:
         self._log({"tab": "ledger", **new_row.__dict__})
         self._track_tile_streak[tid] = (tile, 0)
 
-    def _find_alias(self, tid: int, tile: str, first_hint: float) -> tuple[CandidateEvent | LedgerRow, int | None] | None:
+    def _find_alias(self, tid: int, tile: str, first_hint: float,
+                    new_box: Any = None) -> tuple[CandidateEvent | LedgerRow, int | None] | None:
         for other_tid, ent in self._by_track.items():
             if other_tid == tid:
                 continue
+            hit: CandidateEvent | LedgerRow | None = None
+            hit_lid: int | None = None
             if isinstance(ent, LedgerRow):
                 if str(ent.tile) == tile and abs(float(ent.first_t) - float(first_hint)) <= 1.5:
-                    return ent, ent.lid
+                    hit, hit_lid = ent, ent.lid
             elif ent.status in ("open", "settled", "unknown"):
                 if tile in ent.posterior and abs(float(ent.t_first) - float(first_hint)) <= 1.5:
-                    return ent, None
+                    hit, hit_lid = ent, None
+            if hit is None:
+                continue
+            if self.alias_iou_gate:
+                # C4 空间口径（Qwen R9）：同名同首刻还必须空间一致（首见 box IoU≥0.55）；
+                # 任一侧 box 缺失=不可验证，拒绝归族并显式计数（不静默）。
+                iou = boxes_iou(new_box, self._entry_box(hit))
+                if iou is None or iou < ALIAS_IOU_MIN:
+                    self.alias_gate_rejects += 1
+                    continue
+            return hit, hit_lid
+        return None
+
+    def _entry_box(self, ent: CandidateEvent | LedgerRow) -> Any:
+        """track 实体的首见 box：CandidateEvent 直读；LedgerRow 经 evidence ceid 回查。"""
+        if isinstance(ent, CandidateEvent):
+            return ent.box
+        ce_by_id = {c.ceid: c for c in self.candidates}
+        for ceid in ent.evidence:
+            c = ce_by_id.get(ceid)
+            if c is not None and c.box:
+                return c.box
         return None
 
     def _meld_row(self, t: float, m: Mapping[str, Any]) -> None:
@@ -981,7 +1032,7 @@ class EventShadow:
         owner_covered = sum(1 for r in settled
                             if latest.get(r.lid) is not None and latest[r.lid].owner in self.turn_order
                             and not latest[r.lid].contradiction)
-        return {
+        summary = {
             "observations": len(self.observations),
             "candidates": len(self.candidates),
             "rows_discard": len(settled),
@@ -1005,6 +1056,11 @@ class EventShadow:
             "anchor_rows_any": len(any_anchored),
             "open_candidates": len([c for c in self.candidates if c.status == "open"]),
         }
+        if self.alias_iou_gate:
+            # 门开时才增键（默认关=summary 形状与第八轮逐字节一致）
+            summary["alias_iou_gate"] = True
+            summary["alias_gate_rejects"] = self.alias_gate_rejects
+        return summary
 
     def dump_tables(self) -> dict[str, Any]:
         return {

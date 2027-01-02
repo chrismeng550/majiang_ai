@@ -1,0 +1,158 @@
+{
+ "caliber": "判据段=真机60-160证据；C4 族口径(union-find)+首刻窗<1s；空间条件=首见box IoU>=0.55（ALIAS_IOU_MIN）",
+ "shadow_gate_off": {
+  "c4_old_criteria": {
+   "rows_discard_active": 115,
+   "dup_pairs_old": 2,
+   "dup_pairs_spatial": 0,
+   "dup_pairs_unverifiable": 0,
+   "pairs_old": [
+    {
+     "lid_a": 23,
+     "lid_b": 34,
+     "tile": "9筒",
+     "t_a": 78.453,
+     "t_b": 79.172,
+     "iou": 0.0
+    },
+    {
+     "lid_a": 46,
+     "lid_b": 31,
+     "tile": "9筒",
+     "t_a": 80.984,
+     "t_b": 81.703,
+     "iou": 0.0
+    }
+   ],
+   "pairs_spatial": [],
+   "pairs_unverifiable": []
+  },
+  "c4_spatial_criteria": {
+   "rows_discard_active": 115,
+   "dup_pairs_old": 2,
+   "dup_pairs_spatial": 0,
+   "dup_pairs_unverifiable": 0,
+   "pairs_old": [
+    {
+     "lid_a": 23,
+     "lid_b": 34,
+     "tile": "9筒",
+     "t_a": 78.453,
+     "t_b": 79.172,
+     "iou": 0.0
+    },
+    {
+     "lid_a": 46,
+     "lid_b": 31,
+     "tile": "9筒",
+     "t_a": 80.984,
+     "t_b": 81.703,
+     "iou": 0.0
+    }
+   ],
+   "pairs_spatial": [],
+   "pairs_unverifiable": []
+  }
+ },
+ "shadow_gate_on": {
+  "c4_spatial_criteria": {
+   "rows_discard_active": 129,
+   "dup_pairs_old": 8,
+   "dup_pairs_spatial": 0,
+   "dup_pairs_unverifiable": 0,
+   "pairs_old": [
+    {
+     "lid_a": 112,
+     "lid_b": 113,
+     "tile": "1万",
+     "t_a": 125.563,
+     "t_b": 125.563,
+     "iou": 0.0286
+    },
+    {
+     "lid_a": 154,
+     "lid_b": 155,
+     "tile": "3筒",
+     "t_a": 157.094,
+     "t_b": 157.094,
+     "iou": 0.0
+    },
+    {
+     "lid_a": 109,
+     "lid_b": 110,
+     "tile": "7筒",
+     "t_a": 124.844,
+     "t_b": 124.844,
+     "iou": 0.0
+    },
+    {
+     "lid_a": 27,
+     "lid_b": 38,
+     "tile": "9筒",
+     "t_a": 78.453,
+     "t_b": 79.172,
+     "iou": 0.0
+    },
+    {
+     "lid_a": 3,
+     "lid_b": 11,
+     "tile": "北风",
+     "t_a": 61.438,
+     "t_b": 61.438,
+     "iou": 0.4136
+    },
+    {
+     "lid_a": 58,
+     "lid_b": 59,
+     "tile": "北风",
+     "t_a": 95.594,
+     "t_b": 96.313,
+     "iou": 0.0829
+    },
+    {
+     "lid_a": 78,
+     "lid_b": 79,
+     "tile": "南风",
+     "t_a": 105.469,
+     "t_b": 105.469,
+     "iou": 0.0778
+    },
+    {
+     "lid_a": 4,
+     "lid_b": 15,
+     "tile": "西风",
+     "t_a": 61.438,
+     "t_b": 61.438,
+     "iou": 0.0
+    }
+   ],
+   "pairs_spatial": [],
+   "pairs_unverifiable": []
+  },
+  "rows_delta_vs_off": 14
+ },
+ "nine_tong_cluster": {
+  "old_pairs": [
+   {
+    "lid_a": 23,
+    "lid_b": 34,
+    "tile": "9筒",
+    "t_a": 78.453,
+    "t_b": 79.172,
+    "iou": 0.0
+   },
+   {
+    "lid_a": 46,
+    "lid_b": 31,
+    "tile": "9筒",
+    "t_a": 80.984,
+    "t_b": 81.703,
+    "iou": 0.0
+   }
+  ],
+  "spatial_pairs": [],
+  "unverifiable": []
+ },
+ "verdict": "旧口径 C4=2 对；空间口径 C4=0 对（不可验证 0 对单列）。9筒 簇旧口径 2 对 → 空间口径 0 对（第八轮复判 IoU=0 的定性在判据层生效：不同空间同名行不再计重复，改由 unverifiable/spatial 分层承载，归感知错牌诊断而非影子内部重复计数）。",
+ "note_default_off": "影子门默认关=五表/summary 与第八轮逐字节等价（tests 40→42 用例守卫 + 本脚本 auth 表口径不变）"
+}
