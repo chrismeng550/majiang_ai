@@ -1,0 +1,9 @@
+== r11 flags diff (expect empty) ==
+a0573b6 Qwen 1810第九轮(C4空间口径实施+stride AB+C1口径): ①C4空间一致性判据——event_shadow新增MAHJONG_SHADOW_ALIAS_IOU门(默认0, alias归族加box IoU>=0.55空间条件, 缺失=不可验证拒归族+alias_gate_rejects显式计数, _find_alias加new_box/_entry_box经ceid回查/summary门开才增键)+tests 34→42(默认关带box表哈希等价/IoU=0阻断/IoU0.82归族/缺失拒绝/boxes_iou单元)+判据层c4_spatial_recheck(真机60-160同证据三态: 旧口径2对→空间口径0对, 9筒簇{78.45,79.17}/{80.98,81.7}IoU=0全出列, 门开+新口径discard+14独立行旧口径8对=设计内自洽); byte_equiv_r9复跑BYTE_IDENTICAL_FLAG_OFF_EQUIVALENT含API面+smoke OK; ②stride AB——hook加MAHJONG_EVENT_SHADOW_STRIDE(默认1逐字节等价, 跳帧零证据零喂入)+trace_1x_shadow --stride+run_1x_ab_stride2协调器(CPU槽锁); 防呆缺陷如实报: 脚本无argparse致--help冒烟实际触发合法持锁实跑(off基线251帧2.51fps/on_s2 237帧2.37fps Δ-5.58%, 钩子自计avg22.4 p95 50.4 max 72.5 vs 第八轮stride1 -39.6% avg39.2——放大分量坍塌印证喂入次数相关成本归因), 趟已完成数字如实入报, 脚本已补argparse, 未实施常开; ③C1供给前置口径v1落档(C1a真机4条/百秒<建议线15 BLOCKED供给侧/C1b消费100%)+GT后owner复判待命命令; flags diff存证r9_flags_diff.txt(本线2行, HS_STABLE_MIN一行DS地盘并行在途随文件携行如实注明); 全量1796 passed 1 deselected 0 failed; 交付报告docs/交付报告/Qwen_20270102_1105.md
+== ABBA dry-run ==
+[dry-run] legs: [('leg1_off', 'off', 1), ('leg2_on_s2', 'on', 2), ('leg3_on_s2', 'on', 2), ('leg4_off', 'off', 1)]
+[dry-run] lock path: D:\AI-Projects\mahjong_ai_v1\outputs\pkg_live\_cpu_slot\MAIN.lock held now: False
+[dry-run] trace script: D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1810\QWEN\trace_1x_shadow.py exists: True
+[dry-run] segment: [60.0, 160.0]
+DRY RUN OK（未跑真机）
+AssertionError: 判据段封线：只许 60–160
