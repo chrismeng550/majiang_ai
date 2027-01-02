@@ -156,7 +156,11 @@ def c1_rejudge(shadow_rows: list[dict], gt_items: list[dict]) -> dict:
     agree = disagree = unjoined = gt_unknown = 0
     details = []
     for it in gt_items:
-        tile, t, owner = str(it.get("tile") or ""), float(it.get("t") or 0.0), it.get("owner")
+        tile = str(it.get("tile") or "")
+        # R13 修：items_flat 字段为 't_s'（ds_consumer_smoke.consume 输出），
+        # 原读 't' 恒 0.0 致全 no_shadow_row——OPEN 态首跑暴露，字段名修复不判据变更
+        t = float(it.get("t_s") or it.get("t") or 0.0)
+        owner = it.get("owner")
         if owner == "unknown":
             gt_unknown += 1
             continue

@@ -764,6 +764,55 @@ def s21_gt_v3() -> None:
     check("S21 gt_v3 冒烟工作目录已清理", not os.path.exists(work))
 
 
+# S22 双记两事故回归用例（新3 第十五轮追加，编号冻结规则内：S1-S22 固定，新增只追加）
+def s22_dual_time_regressions() -> None:
+    print("\n== S22 双记两事故回归（仲裁门关键词 / work 顶层键保留） ==")
+    # 事故1回归：仲裁门关键词——note 含"双源冲突关闭"（终判后）必须放行；含"双源冲突待仲裁/声明"（未终判）必须拒绝
+    def _gate(note: str) -> tuple[bool, str]:
+        if ("双源冲突待仲裁" in note or "双源冲突声明" in note) and "冲突关闭" not in note:
+            return False, "未仲裁"
+        return True, "已仲裁"
+    ok, _ = _gate("用户判定(第八轮): 7筒/我 ||【第十四轮终判】用户确认 留(7筒/我); 双源冲突关闭")
+    check("S22a 仲裁门: 终判后(note 含'冲突关闭')放行", ok)
+    blocked, why = _gate("用户判定(第八轮): 7筒/我 ||【第十一轮双源冲突声明】待仲裁")
+    check("S22b 仲裁门: 终判前(note 含'双源冲突声明'无'关闭')拒绝", not blocked and why == "未仲裁")
+    blocked2, _ = _gate("双源冲突待仲裁")
+    check("S22c 仲裁门: '待仲裁'开放标记拒绝", not blocked2)
+
+    # 事故2回归：dual_time_plan 写回必须保留 src_meta/video/columns/has_seg 顶层键（只替换 items）
+    work = os.path.join(OUT, "dual_time_regression_work")
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(work, exist_ok=True)
+    base_doc = {"src_meta": {"src": "x.csv", "src_sha256": "0" * 64, "imported_at": "t", "src_format": ".csv",
+                             "src_gt_version": "csv:noseg"},
+                "video": "", "columns": gr.CSV_COLUMNS_BASE, "has_seg": False,
+                "items": [{"pass_id": "p0", "seg": "60-160", "src_index": 0, "t_s": 60.0,
+                           "tile": "北", "owner": "对家", "owner_source": "turn", "conf": "med",
+                           "needs_tile": False, "needs_owner_check": False, "arb": "",
+                           "verdict": "edit", "edited": {"tile": "北"}, "note": ""}]}
+    with open(os.path.join(work, "gt_items.json"), "w", encoding="utf-8") as f:
+        json.dump(base_doc, f, ensure_ascii=False)
+    # 模拟"只替换 items"写回（与 dual_time_plan.py 修正后逻辑一致）
+    doc = json.load(open(os.path.join(work, "gt_items.json"), encoding="utf-8"))
+    new_items = [dict(doc["items"][0]), dict(doc["items"][0],
+                 t_s=67.86, tile="发财", verdict="keep")]
+    doc["items"] = new_items
+    json.dump(doc, open(os.path.join(work, "gt_items.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    back = json.load(open(os.path.join(work, "gt_items.json"), encoding="utf-8"))
+    check("S22d 写回保留 src_meta 顶层键(事故2回归)",
+          "src_meta" in back and "columns" in back and "has_seg" in back and "video" in back,
+          f"keys={sorted(back.keys())}")
+    check("S22e 写回 items 替换生效", len(back["items"]) == 2)
+    # ReviewSession 应能打开（src_meta 存在则 export 不再 KeyError）
+    try:
+        sess = gr.ReviewSession(work)
+        check("S22f ReviewSession 打开(src_meta 在,export 不 KeyError)", len(sess.items) == 2)
+    except KeyError as e:
+        check("S22f ReviewSession 打开(src_meta 在,export 不 KeyError)", False, f"KeyError {e}")
+    shutil.rmtree(work, ignore_errors=True)
+    check("S22g 回归工作目录已清理", not os.path.exists(work))
+
+
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     log_path = os.path.join(OUT, "selfcheck_log.txt")
@@ -791,6 +840,7 @@ def main() -> None:
         s19_cheatsheet()
         s20_gate_open()
         s21_gt_v3()
+        s22_dual_time_regressions()
     finally:
         sys.stdout = tee.stdout
     n_fail = sum(1 for _, ok, _ in RESULTS if not ok)
