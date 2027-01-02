@@ -813,6 +813,117 @@ def s22_dual_time_regressions() -> None:
     check("S22g 回归工作目录已清理", not os.path.exists(work))
 
 
+# ---------------------------------------------------------------------------
+# S23 盲判 strip 包生成接口冻结（新3 第十六轮追加，编号冻结规则内：新增只追加）
+# ---------------------------------------------------------------------------
+
+def s23_strip_pack() -> None:
+    print("\n== S23 盲判 strip 包接口（make_strips.py 冻结 v1；合成数据，不碰真实视频/work） ==")
+    import csv as _csv
+    import importlib.util
+    ms_path = os.path.join(HERE, "make_strips.py")
+    if not os.path.isfile(ms_path):
+        check("S23 make_strips.py 存在", False, f"missing {ms_path}")
+        return
+    spec = importlib.util.spec_from_file_location("make_strips_s23", ms_path)
+    ms = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(ms)
+    except SystemExit as e:  # opencv 缺失在 import 时不触发（软依赖惰性加载）
+        check("S23 make_strips 模块可加载", False, f"SystemExit {e}")
+        return
+    check("S23 make_strips 模块可加载", True)
+
+    # S23a 接口冻结面：默认值与判定表列契约
+    check("S23a 接口默认值冻结(62批/5帧/pending)",
+          ms.DEFAULTS["batch_size"] == 62 and ms.DEFAULTS["frames"] == 5
+          and ms.DEFAULTS["verdicts"] == "pending",
+          str(ms.DEFAULTS))
+    check("S23b 判定表列契约=apply_verdicts 九列逐字一致",
+          ms.JUDGE_COLUMNS == ["条号", "idx", "t_s", "预标牌名", "预标owner",
+                               "判定", "改后牌名", "改后owner", "note"],
+          str(ms.JUDGE_COLUMNS))
+    check("S23c 条图命名 strip_t<g>s.jpg",
+          ms.strip_name(101.83) == "strip_t101.83s.jpg" and ms.strip_name(60.0) == "strip_t60s.jpg")
+
+    # S23d 合成 work + 端到端 run()（无视频环境→退出码 2；有视频→闭环到判定表预填）
+    work = os.path.join(OUT, "strip_pack_work")
+    outdir = os.path.join(OUT, "strip_pack_out")
+    shutil.rmtree(work, ignore_errors=True)
+    shutil.rmtree(outdir, ignore_errors=True)
+    os.makedirs(work, exist_ok=True)
+    items = [
+        {"pass_id": "p0", "seg": "60-160", "src_index": 0, "t_s": 60.0, "tile": "北",
+         "owner": "对家", "owner_source": "turn", "conf": "med", "needs_tile": False,
+         "needs_owner_check": False, "arb": "", "verdict": None, "edited": {}},
+        {"pass_id": "p0", "seg": "60-160", "src_index": 1, "t_s": 63.55, "tile": "5筒",
+         "owner": "我", "owner_source": "turn", "conf": "med", "needs_tile": False,
+         "needs_owner_check": False, "arb": "", "verdict": "keep", "edited": {}},
+    ]
+    doc = {"src_meta": {"src": "x.csv", "src_sha256": "0" * 64, "imported_at": "t",
+                        "src_format": ".csv", "src_gt_version": "csv:noseg"},
+           "video": "", "columns": gr.CSV_COLUMNS_BASE, "has_seg": False, "items": items}
+    with open(os.path.join(work, "gt_items.json"), "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False)
+    try:
+        import cv2  # noqa: F401, PLC0415
+        has_cv2 = True
+    except ImportError:
+        has_cv2 = False
+    video = os.path.join(ROOT, "data", "uploads", "麻将素材1.mp4")
+    if has_cv2 and os.path.isfile(video):
+        rc = ms.main(["--work", work, "--video", video, "--out", outdir,
+                      "--batch-size", "1", "--limit", "1", "--verdicts", "pending"])
+        check("S23d 端到端 run() 退出码 0", rc == 0, f"rc={rc}")
+        b1 = os.path.join(outdir, "batch_1")
+        check("S23e 批目录产物三件套", os.path.isfile(os.path.join(b1, "判定表.csv"))
+              and os.path.isfile(os.path.join(b1, "README.txt"))
+              and any(n.startswith("strip_t") for n in os.listdir(b1)),
+              str(sorted(os.listdir(b1)) if os.path.isdir(b1) else "缺目录"))
+        with open(os.path.join(b1, "判定表.csv"), encoding="utf-8-sig") as f:
+            rows = list(_csv.DictReader(f))
+        check("S23f 判定表预填(条号=idx+1,前五列落位,后四列空)",
+              len(rows) == 1 and rows[0]["条号"] == "1" and rows[0]["idx"] == "0"
+              and rows[0]["t_s"] == "60" and rows[0]["预标牌名"] == "北"
+              and rows[0]["判定"] == "" and rows[0]["note"] == "",
+              str(rows[0] if rows else "无行"))
+        # 时间条尺寸：5 帧横拼 2560×288
+        import cv2 as _cv2  # noqa: PLC0415
+        strip_path = [os.path.join(b1, n) for n in os.listdir(b1) if n.startswith("strip_t")][0]
+        im = _cv2.imread(strip_path)
+        check("S23g 时间条尺寸 2560×288(5帧×512 横拼)", im.shape == (288, 2560, 3),
+              f"shape={im.shape}")
+        # work 只读：run 前后 gt_items.json 零变化
+        check("S23h work 只读(gt_items.json 未被写入)", gr.load_items(work)[0]["verdict"] is None)
+    else:
+        check("S23d 端到端 run()（跳过:无 opencv 或无视频）", True, "环境缺依赖")
+        check("S23e 批目录产物三件套（跳过）", True)
+        check("S23f 判定表预填（跳过）", True)
+        check("S23g 时间条尺寸（跳过）", True)
+        check("S23h work 只读（跳过）", True)
+
+    # S23i 防呆：work 缺文件 / out 落 work 内 / 留出段窗口条目（run() 返回非零退出码）
+    def _expect_reject(argv, why):
+        rc = ms.main(argv)
+        return rc != 0, f"{why}(rc={rc})"
+    ok, why = _expect_reject(["--work", os.path.join(OUT, "no_such_work"),
+                              "--video", "x.mp4", "--out", outdir], "缺 work")
+    check("S23i 防呆: work 缺 gt_items.json 拒绝", ok, why)
+    ok, why = _expect_reject(["--work", work, "--video", "x.mp4",
+                              "--out", os.path.join(work, "inner")], "out 在 work 内")
+    check("S23j 防呆: --out 落在 --work 内拒绝", ok, why)
+    items_h = [dict(items[0], t_s=300.0)]
+    doc_h = dict(doc, items=items_h)
+    with open(os.path.join(work, "gt_items.json"), "w", encoding="utf-8") as f:
+        json.dump(doc_h, f, ensure_ascii=False)
+    ok, why = _expect_reject(["--work", work, "--video", "x.mp4", "--out", outdir], "留出段")
+    check("S23k 留出段封存: 封存窗条目整体拒绝(防线复用 HOLDOUT_WINDOW)", ok, why)
+
+    shutil.rmtree(work, ignore_errors=True)
+    shutil.rmtree(outdir, ignore_errors=True)
+    check("S23l 冒烟目录已清理", not os.path.exists(work) and not os.path.exists(outdir))
+
+
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     log_path = os.path.join(OUT, "selfcheck_log.txt")
@@ -841,6 +952,7 @@ def main() -> None:
         s20_gate_open()
         s21_gt_v3()
         s22_dual_time_regressions()
+        s23_strip_pack()
     finally:
         sys.stdout = tee.stdout
     n_fail = sum(1 for _, ok, _ in RESULTS if not ok)

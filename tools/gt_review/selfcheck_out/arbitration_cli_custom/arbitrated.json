@@ -1,11 +1,11 @@
 {
  "tool": "tools/gt_review v2",
  "reviewer": "大脑仲裁",
- "exported_at": "2027-01-02T14:14:07",
+ "exported_at": "2027-01-02T18:18:17",
  "src_meta": {
   "src": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv",
   "src_sha256": "080f09b843d84029cb81598a440ad2ad6b6b899888a0734e1d516d4c937d32fd",
-  "imported_at": "2027-01-02T14:14:04",
+  "imported_at": "2027-01-02T18:18:14",
   "src_format": ".csv",
   "src_gt_version": "csv:noseg"
  },
@@ -233,7 +233,7 @@
    "t_s": 60.0,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁"
   },
   {
@@ -243,7 +243,7 @@
    "t_s": 61.5,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁",
    "old": {
     "t": 61.5,
@@ -258,7 +258,7 @@
    "t_s": 63.55,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁",
    "old": {
     "t": 63.55,
@@ -278,7 +278,7 @@
    "t_s": 66.0,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁",
    "old": {
     "t": 66.0,
@@ -293,7 +293,7 @@
    "t_s": 70.2,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁"
   },
   {
@@ -303,7 +303,7 @@
    "t_s": 74.8,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁"
   },
   {
@@ -313,7 +313,7 @@
    "t_s": 63.1,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁"
   },
   {
@@ -323,7 +323,7 @@
    "t_s": 80.0,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁"
   },
   {
@@ -333,7 +333,7 @@
    "t_s": 100.5,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁"
   },
   {
@@ -343,7 +343,7 @@
    "t_s": 157.4,
    "action": "keep",
    "owner_unverified": true,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁"
   },
   {
@@ -353,7 +353,7 @@
    "t_s": 95.5,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁",
    "new": {
     "t": 95.5,
@@ -370,7 +370,7 @@
    "t_s": 120.0,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T14:14:07",
+   "at": "2027-01-02T18:18:17",
    "reviewer": "大脑仲裁",
    "new": {
     "t": 120.0,
