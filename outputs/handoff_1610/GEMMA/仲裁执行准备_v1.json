@@ -1,6 +1,6 @@
 {
  "声明": "仲裁执行准备 v1（第十一轮任务②）——新3 返工 GT 定版后即跑并集+分歧优先，命令/输入/输出规格就绪",
- "落档时点": "2027-01-02T14:29:16",
+ "落档时点": "2027-01-02T14:55（v1.1 第十二轮）",
  "当前对账（侦察 14:23）": {
   "用户校对": "105/105 全判毕（delete 94 / edit 10 / keep 1；progress cursor=68 遍历完）",
   "新3 定版 GT": "outputs/handoff_1720/X3/user_first_run/gt_checked_60-160_gt_v1.json——alive 11 条（keep 1 + edit 10），owner_unverified=0，DS 消费门 gate=OPEN（ds_consumer_real_gate_report.json verdict=PASS，C1-C6 全过）",
@@ -19,5 +19,24 @@
   "分母冻结口径（预标侧）": "召回=首段并集 92、错锚=首段共同 13——基于预标两趟快照，仲裁前冻结不动",
   "定版 GT alive 11 条": "真值侧（用户判定后的存活事件），与预标侧分母不同层：alive 11 是 GT 真值集，compare 一致率分母是双人都判的条目集（README 附录 A），两者不混用",
   "未仲裁不出数": "基线首个数等 compare → 分歧仲裁 → gt_checked_v1 定稿后才出"
- }
+ },
+ "version_note": "v1.1：大脑第十二轮裁决——B 侧走标准 export（不直转 gt_items）；A 侧 91 未判算分歧进仲裁必看；compare 触发条件=GT 定版（第33条仲裁后）；GT 未定版前一切对照数字为预案数",
+ "B_侧输入": {
+  "裁决": "标准 export（不直转 gt_items）",
+  "命令": ".venv/Scripts/python.exe -X utf8 tools/gt_review/gt_review.py export --work tools/gt_review/user_first_run_work --out tools/gt_review/user_first_run_work/export_user --reviewer 用户名",
+  "产物": "export_user.json + export_user_gt_checked_60-160_gt_v1.json + export_user_校对后.csv（三件套，含变更记录与 owner 未核声明）",
+  "前置": "用户侧执行（或用户授权代跑 export 命令——只读工作区判定，不改变判定内容）",
+  "禁": "不直转 gt_items.json（changelog/导出声明缺位，仲裁产物可溯源性优先）"
+ },
+ "分歧口径_第十二轮": {
+  "A_侧91条未判": "算分歧，进仲裁必看（A verdict=None vs B 已判 = 双人判定缺失，仲裁必看补齐）",
+  "预期分歧构成": "A 未判 91 + A 已判 14 中与 B 不一致条目（compare 实跑确定）",
+  "compare_只出分歧清单": "不出数（一致率统计数字属预案数，GT 定版前不作首个数）"
+ },
+ "compare_触发条件": {
+  "条件": "GT 定版（第33条 t=115.03 7筒/我 双源冲突用户仲裁落定后，新3 侧 GT 定版提交）",
+  "现状": "第33条 note 已声明\"两源冲突待用户仲裁，暂维持 edit 不定版\"（gt_items.json）——GT 未定版",
+  "触发后动作": "B 侧 export → compare → 分歧清单（R1 并集+R2 分歧优先）→ 用户仲裁 → gt_checked_v1 定稿 → 基线首个数"
+ },
+ "预案数口径声明": "上轮（1430 报告）\"定版 GT alive 11/gate OPEN\"表述更正：该产物系第33条双源冲突未仲裁状态下的中间产物，其 11 条/分布/gate 均为预案数口径；GT 定版前不得作首个数"
 }

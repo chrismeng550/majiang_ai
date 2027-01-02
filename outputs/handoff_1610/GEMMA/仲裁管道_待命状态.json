@@ -1,6 +1,6 @@
 {
  "pipeline": "dual_review compare 待命",
- "status_at": "2027-01-02T14:30:00",
+ "status_at": "2027-01-02T14:55:00",
  "A_侧": {
   "path": "outputs/handoff_1610/GEMMA/work_gemma_r2pass/export_gemma_r2.json",
   "在位": true
@@ -26,6 +26,7 @@
  },
  "gt_v3_抽查总序": "gt_v3_仲裁抽查总序.csv（114 行逐行优先级）",
  "合并规则": "仲裁合并规则_v1.json（第十轮裁决：并集+分歧优先；首段 R4=compare分歧全过，扩段 R5=总序114∪分歧）",
- "状态": "READY（定版 GT 已出+gate OPEN；等 B 侧标准 export 或批准 gt_items 直转即跑 compare）",
- "定版GT对账": "新3 定版 alive 11（keep1+edit10）与 gt_items 105 判定账闭合；owner_unverified=0 gate OPEN"
+ "状态": "READY-WAIT（B 侧 export 规格已定；compare 等 GT 定版=第33条用户仲裁后）",
+ "定版GT对账": "新3 定版 alive 11（keep1+edit10）与 gt_items 105 判定账闭合；owner_unverified=0 gate OPEN",
+ "预案数口径": "GT 未定版（第33条 t=115.03 双源冲突待仲裁），一切对照数字（alive 11/gate OPEN/一致率）均为预案数，不作首个数"
 }
