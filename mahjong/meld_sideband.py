@@ -32,7 +32,8 @@ import os
 from collections import Counter
 from typing import Any, Iterable, Mapping, Optional
 
-__all__ = ["MELD_SIDEBAND_VERSION", "sideband_enabled", "events", "interface_frozen_fields"]
+__all__ = ["MELD_SIDEBAND_VERSION", "sideband_enabled", "events", "interface_frozen_fields",
+           "build_candidate_view"]
 
 MELD_SIDEBAND_VERSION = "meld_sideband_v1"   # 接口版本（docs/副露旁路接口_v1.md）
 
@@ -192,4 +193,81 @@ def events(mem: Any) -> dict[str, Any]:
         "candidate_note": ("an_gang_candidate/peng_gang/peng_pending 为画面不可分候选"
                           "（candidate=true），只上屏候选态不上屏实判"),
         "read_only": True,
+    }
+
+
+# ---------------------------------------------------------------------------
+# DD 第十六轮（HUD 候选接线）：显示层 v2 —— schema 冻结于 docs/副露候选HUD显示接口_v2.md
+# 纯函数：旁路事件 dict → 候选显示条目；不 gate（gate 在 worker If 门与 events()）、
+# 不持 mem 引用、不改判定。an_gang 不实判红线在此层落死（solid 判定只认两个 kind）。
+# ---------------------------------------------------------------------------
+
+_MELD_DISPLAY_VERSION = "meld_candidate_display_v2"
+_SOLID_KINDS = frozenset({"peng", "ming_gang"})
+_MAX_ITEMS = 8
+_KIND_LABEL = {"peng": "碰", "ming_gang": "明杠", "an_gang_candidate": "暗杠?",
+               "peng_gang": "加杠?", "peng_pending": "碰?"}
+
+
+def build_candidate_view(sideband: Mapping[str, Any], t_view: float) -> Optional[dict[str, Any]]:
+    """旁路事件 → HUD 候选显示（view["meld_candidate_display_v2"]）。
+
+    ``sideband``= v1 ``events(mem)`` 返回值（worker If 门已 gate；此处不重复 gate）。
+    返回 None=无可显示内容（视图侧不产键）。纯新建对象；越界（t>t_view）丢弃；
+    条数上限 8（超出截断并在 summary_note 记 truncated）。
+    """
+    if not isinstance(sideband, Mapping):
+        return None
+    rows = sideband.get("events") or []
+    items: list[dict[str, Any]] = []
+    truncated = False
+    for e in rows:
+        try:
+            t_ev = float(e.get("t") or 0.0)
+        except (TypeError, ValueError):
+            continue
+        if t_ev > float(t_view):
+            continue  # 严格因果：不回显未来事件
+        kind = str(e.get("kind") or "")
+        if kind not in _KIND_LABEL:
+            continue
+        solid = kind in _SOLID_KINDS
+        player = str(e.get("player") or "")
+        tile = str(e.get("tile") or "")
+        action = _KIND_LABEL[kind]
+        if solid:
+            label = f"{player} {action} {tile}" if player else f"{action} {tile}"
+        else:
+            who = player if player else "?"
+            tail = "（待第三张）" if kind == "peng_pending" else ""
+            label = f"{who} {action} {tile}{tail}"
+        items.append({
+            "kind": kind,
+            "solid": solid,
+            "player": player,
+            "tile": tile,
+            "boxes": [list(b) for b in (e.get("boxes") or []) if isinstance(b, (list, tuple))],
+            "label": label,
+            "candidate": not solid,
+            "meld_id": e.get("meld_id"),
+        })
+        if len(items) >= _MAX_ITEMS:
+            truncated = len(rows) > len(items)
+            break
+    if not items:
+        return None
+    counts = {"solid": sum(1 for i in items if i["solid"]),
+              "candidate": sum(1 for i in items if not i["solid"])}
+    cand_kinds = Counter(i["kind"] for i in items if not i["solid"])
+    tail = "" if not truncated else "（截断）"
+    note = (f"副露候选: solid {counts['solid']} / 候选 {counts['candidate']}"
+            f"（暗杠?{cand_kinds.get('an_gang_candidate', 0)}"
+            f" 加杠?{cand_kinds.get('peng_gang', 0)}"
+            f" 碰?{cand_kinds.get('peng_pending', 0)}）{tail}")
+    return {
+        "version": _MELD_DISPLAY_VERSION,
+        "t_view": round(float(t_view), 3),
+        "items": items,
+        "counts": counts,
+        "summary_note": note,
     }
