@@ -46,8 +46,8 @@ def arbitration_done(items) -> tuple[bool, str]:
     """第33条（idx 32）双源冲突声明是否已由用户仲裁关闭。"""
     it = items[32]
     note = it.get("note", "")
-    if "双源冲突" in note and it["verdict"] == "edit":
-        return False, "第33条仍带双源冲突声明（edit 7筒/我）——仲裁未落，拒绝 --final"
+    if ("双源冲突待仲裁" in note or "双源冲突声明" in note) and "冲突关闭" not in note:
+        return False, "第33条仍带双源冲突待仲裁声明（edit 7筒/我）——仲裁未落，拒绝 --final"
     return True, f"第33条 终态={it['verdict']} note={note[:50]}"
 
 
@@ -85,8 +85,10 @@ def main() -> int:
     print(f"\n[final] 仲裁门通过: {why}")
 
     # X+Y 落库
-    (WORK / "gt_items.json").write_text(
-        json.dumps({"items": items}, ensure_ascii=False, indent=1), encoding="utf-8")
+    doc_path = WORK / "gt_items.json"
+    doc = json.loads(doc_path.read_text(encoding="utf-8"))
+    doc["items"] = items  # 只替换 items，保留 src_meta/video/columns/has_seg 等顶层键
+    doc_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     print("[final] work 落库完成（note 双记X + actual_t_s 双记Y）")
 
     # 重导出

@@ -484,6 +484,8 @@ class ReviewSession:
                   "needs_owner_check": bool(it["needs_owner_check"]),
                   "arb": it.get("arb", ""),
                   "owner_unverified": owner_unverified(it)}
+            if it.get("actual_t_s") is not None:
+                ev["actual_t_s"] = it["actual_t_s"]  # 双记Y：实际打牌时刻（条名 t_s 之外，新3 第十三轮 X+Y 方案）
             if it["verdict"] == "edit":
                 ev["edited_fields"] = sorted(it["edited"].keys())
             seg_passes.setdefault(it["seg"], {}).setdefault(it["pass_id"], []).append(ev)
