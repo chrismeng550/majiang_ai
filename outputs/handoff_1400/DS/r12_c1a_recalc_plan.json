@@ -1,0 +1,78 @@
+{
+ "criteria": {
+  "线A": "线值 = 60% × 本段 GT 我打密度（事件数/段长×100×0.6）",
+  "线B计数": "事件级 join（每 GT 我打事件至多计1）+ 别名归一(四萬=4万) + 重复行去重(事件级天然) + 窗1.3s",
+  "达线对象": "combo 档（HS_STABLE_MIN=0 + HAND_HINT_TILE_CHECK=1 离线重放）",
+  "GT定版门": "第33条仲裁在途——无 --final 只出预案数不判达线；--final 显式确认定版后才出达线结论",
+  "不预判": "预案数非首个数；定版后实跑同脚本一键复算"
+ },
+ "plan_mode": true,
+ "gt_mine": [
+  [
+   67.86,
+   "发财"
+  ],
+  [
+   76.41,
+   "白板"
+  ],
+  [
+   98.77,
+   "四萬"
+  ],
+  [
+   115.03,
+   "7筒"
+  ],
+  [
+   135.67,
+   "1筒"
+  ],
+  [
+   150.08,
+   "二筒"
+  ]
+ ],
+ "segs": {
+  "dense_100_145": {
+   "duration_s": 45.0,
+   "gt_mine_n": 2,
+   "gt_mine_density_per_100s": 4.44,
+   "line_a_value_per_100s": 2.67,
+   "combo_raw_n": 3,
+   "combo_rejected_n": 4,
+   "line_b_effective_n": 0,
+   "line_b_effective_per_100s": 0.0,
+   "line_b_join_detail": [],
+   "line_b_meets_line_a": false
+  },
+  "dense_40_100": {
+   "duration_s": 60.0,
+   "gt_mine_n": 3,
+   "gt_mine_density_per_100s": 5.0,
+   "line_a_value_per_100s": 3.0,
+   "combo_raw_n": 4,
+   "combo_rejected_n": 3,
+   "line_b_effective_n": 2,
+   "line_b_effective_per_100s": 3.33,
+   "line_b_join_detail": [
+    {
+     "gt_t": 67.86,
+     "gt_tile": "发财",
+     "hint_t": 66.7,
+     "hint_tile": "发财",
+     "dt": -1.16
+    },
+    {
+     "gt_t": 98.77,
+     "gt_tile": "四萬",
+     "hint_t": 100.0,
+     "hint_tile": "4万",
+     "dt": 1.23
+    }
+   ],
+   "line_b_meets_line_a": true
+  }
+ },
+ "verdict": "预案数（GT 未定版，第 33 条仲裁在途）——不出达线结论"
+}
