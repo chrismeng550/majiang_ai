@@ -99,6 +99,7 @@ def test_guarded_core_bodies_untouched():
         "MAHJONG_KNOWN_MATCH_PROBE",       # RT 1500 轮：known 匹配探针（纯观测零判定，定位 K1 改容差头还是供给头）
         "MAHJONG_CLAIM_TOMBSTONE",         # GEMMA 1600 轮：守恒 R2 牌河墓碑（纯显示字段，判定零碰）
         "MAHJONG_EVENT_LAYER_SHADOW",      # Qwen 1710 轮：事件层 A+D 影子只读钩子（默认关，影子不回写生产）
+        "MAHJONG_OWNER_DISPLAY",           # Qwen 1810 R15：owner 归属显示数据层（影子转显示纯增量快照，判定零碰）
         "MAHJONG_HAND_V2_MANUAL_RESET",    # DS 1400 修复轮 F3：record.hand_tracker 暴露赋值（route 侧默认关块在 route 守卫登记）
         "MAHJONG_HAND_HINT_TILE_CHECK",    # DS 修复轮 R3：hint 牌名校验（默认关不喂锚块 + 5.5 校验块；4.6 观测历史块按调用名白名单剥）
     )

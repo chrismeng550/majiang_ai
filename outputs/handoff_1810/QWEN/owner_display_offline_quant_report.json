@@ -1,0 +1,275 @@
+{
+ "version": "owner_display_offline_quant_v1",
+ "generated_for": "Qwen 1810 第十五轮（接口冻结 §6-6）",
+ "based_on_commit_note": "影子 dump 只读，不跑新趟；扩段真机趟并入统一窗口",
+ "gt_file": "outputs\\handoff_1720\\X3\\user_first_run\\gt_checked_60-160_gt_v1.json",
+ "gt_sha256_16": "7e876951792313d2",
+ "gt_note": "定版 GT（第33条终判留7筒/我）；引用注 sha16，变更须新版本",
+ "gt_total": 11,
+ "gt_owner_nonunknown": 8,
+ "denom_small_sample_declaration": "join 命中与 tier 计数为显示口径小样本（定版 GT 11 条/非 unknown 8 条，settled join n<=3 << 60），无统计意义、不构成显示层或 owner 求解质量结论、不外推；分母扩大依赖扩段 GT（360–460 队列，待排期）。",
+ "sections": {
+  "live_60_160": {
+   "label": "live_60_160",
+   "tier_counts": {
+    "settled": 13,
+    "provisional": 102,
+    "unresolved": 10
+   },
+   "contradiction_count": 42,
+   "total_rows": 125,
+   "truncated": false,
+   "gt_join_settled": [
+    {
+     "gt_t": 67.86,
+     "gt_tile": "发财",
+     "gt_owner": "我",
+     "pass": "pass_01",
+     "row_key": "发财@67.25",
+     "row_t": 67.25,
+     "dt": 0.61,
+     "tier": "settled",
+     "display_owner": "我",
+     "source": "手锚(硬)",
+     "confidence": 1.0
+    },
+    {
+     "gt_t": 76.41,
+     "gt_tile": "白板",
+     "gt_owner": "我",
+     "pass": "pass_00",
+     "row_key": "白板@75.203",
+     "row_t": 75.203,
+     "dt": 1.207,
+     "tier": "settled",
+     "display_owner": "我",
+     "source": "手锚(硬)",
+     "confidence": 1.0
+    }
+   ],
+   "gt_join_settled_denom": 2,
+   "gt_join_settled_agree": 2,
+   "gt_join_provisional": [
+    {
+     "gt_t": 70.2,
+     "gt_tile": "1条",
+     "gt_owner": "下家",
+     "pass": "pass_01",
+     "row_key": "1条@69.406",
+     "row_t": 69.406,
+     "dt": 0.794,
+     "tier": "provisional",
+     "display_owner": "下家",
+     "source": "轮转推断",
+     "confidence": 0.5
+    }
+   ],
+   "owner_dist": {
+    "settled": {
+     "我": 1
+    },
+    "provisional": {
+     "下家": 2,
+     "对家": 2,
+     "上家": 2,
+     "我": 1
+    },
+    "unresolved": {}
+   }
+  },
+  "cache_dense_40_100": {
+   "label": "cache_dense_40_100",
+   "tier_counts": {
+    "settled": 5,
+    "provisional": 46,
+    "unresolved": 31
+   },
+   "contradiction_count": 19,
+   "total_rows": 82,
+   "truncated": false,
+   "gt_join_settled": [
+    {
+     "gt_t": 67.86,
+     "gt_tile": "发财",
+     "gt_owner": "我",
+     "pass": "pass_01",
+     "row_key": "发财@67.0",
+     "row_t": 67.0,
+     "dt": 0.86,
+     "tier": "settled",
+     "display_owner": "我",
+     "source": "手锚(硬)",
+     "confidence": 1.0
+    }
+   ],
+   "gt_join_settled_denom": 1,
+   "gt_join_settled_agree": 1,
+   "gt_join_provisional": [
+    {
+     "gt_t": 70.2,
+     "gt_tile": "1条",
+     "gt_owner": "下家",
+     "pass": "pass_01",
+     "row_key": "1条@69.1",
+     "row_t": 69.1,
+     "dt": 1.1,
+     "tier": "provisional",
+     "display_owner": "对家",
+     "source": "轮转推断",
+     "confidence": 0.5
+    }
+   ],
+   "owner_dist": {
+    "settled": {},
+    "provisional": {
+     "我": 2,
+     "下家": 2,
+     "对家": 2,
+     "上家": 1
+    },
+    "unresolved": {
+     "未决": 1
+    }
+   }
+  },
+  "cache_dense_100_145": {
+   "label": "cache_dense_100_145",
+   "tier_counts": {
+    "settled": 8,
+    "provisional": 98,
+    "unresolved": 1
+   },
+   "contradiction_count": 79,
+   "total_rows": 107,
+   "truncated": false,
+   "gt_join_settled": [],
+   "gt_join_settled_denom": 0,
+   "gt_join_settled_agree": 0,
+   "gt_join_provisional": [
+    {
+     "gt_t": 115.03,
+     "gt_tile": "7筒",
+     "gt_owner": "我",
+     "pass": "pass_00",
+     "row_key": "7筒@115.3",
+     "row_t": 115.3,
+     "dt": 0.27,
+     "tier": "provisional",
+     "display_owner": "下家",
+     "source": "轮转推断",
+     "confidence": 0.5
+    },
+    {
+     "gt_t": 135.67,
+     "gt_tile": "1筒",
+     "gt_owner": "我",
+     "pass": "pass_00",
+     "row_key": "1筒@136.0",
+     "row_t": 136.0,
+     "dt": 0.33,
+     "tier": "provisional",
+     "display_owner": "我",
+     "source": "轮转推断",
+     "confidence": 0.5
+    }
+   ],
+   "owner_dist": {
+    "settled": {
+     "下家": 1
+    },
+    "provisional": {
+     "对家": 2,
+     "上家": 3,
+     "我": 1
+    },
+    "unresolved": {
+     "未决": 1
+    }
+   }
+  },
+  "cache_sparse_40_100": {
+   "label": "cache_sparse_40_100",
+   "tier_counts": {
+    "settled": 5,
+    "provisional": 16,
+    "unresolved": 28
+   },
+   "contradiction_count": 0,
+   "total_rows": 49,
+   "truncated": false,
+   "gt_join_settled": [
+    {
+     "gt_t": 76.41,
+     "gt_tile": "白板",
+     "gt_owner": "我",
+     "pass": "pass_00",
+     "row_key": "白板@76.9",
+     "row_t": 76.9,
+     "dt": 0.49,
+     "tier": "settled",
+     "display_owner": "我",
+     "source": "手锚(硬)",
+     "confidence": 1.0
+    }
+   ],
+   "gt_join_settled_denom": 1,
+   "gt_join_settled_agree": 1,
+   "gt_join_provisional": [],
+   "owner_dist": {
+    "settled": {
+     "下家": 2
+    },
+    "provisional": {
+     "下家": 1,
+     "对家": 3,
+     "上家": 1,
+     "我": 1
+    },
+    "unresolved": {}
+   }
+  }
+ },
+ "arch_7tong_11503": {
+  "gt": {
+   "t": 115.03,
+   "tile": "7筒",
+   "owner": "我",
+   "source": "hand",
+   "conf": "high",
+   "edited_fields": [
+    "owner",
+    "tile"
+   ],
+   "prelabel_note": "GEMMA A 预标 东风/我/hand；B 改 7筒/我（owner 我全程未变，tile 东风→7筒）；校对判定 keep/edit 分歧（compare_分层_r14）"
+  },
+  "dense_lid48_unknown": {
+   "tile": "7筒",
+   "first_t": 113.8,
+   "kind": "unknown",
+   "reason": "hand_inferred_no_track",
+   "obs_frames": 3,
+   "confirmed_names": 0,
+   "meaning": "影子看见 7筒 离开我手（113.5 含/113.8 不含）但未接上桌行"
+  },
+  "dense_lid51_discard": {
+   "tile": "7筒",
+   "first_t": 115.3,
+   "track": 149,
+   "resolution_hist": "115.9 rotation 我 → 116.2 unresolved → 116.5 rotation 下家（最终）；127.6 下家 contra",
+   "anchors": "近邻固定锚= meld_relay 下家 lid32@106.0 与 meld_relay 下家 lid59@121.0，gap 段行数非 4 整倍 → 正反轮转相位冲突（owner_phase_offset 特征）"
+  },
+  "live_compare": {
+   "note": "live 趟 115.03 无 7筒 桌行（9筒@115.62 代）；我手 7筒 117.094 仍在、117.813 消失并出 hint → lid95 7筒@117.81 hand_anchor 我 settled；GT join ±2s 落空 dt=2.78（不在 agree 3/3 亦不在 disagree）"
+  },
+  "display_tiers": {
+   "lid51(dense)": "provisional ~下家(轮转 0.50)",
+   "lid48": "unresolved",
+   "lid95(live)": "settled →我(手锚硬)"
+  },
+  "hypotheses": [
+   "K1 手证据未接桌行（absorb 可救向）",
+   "K2 行身份错位（GT join 的行非我打）",
+   "K3 跑次感知漂移（115s 窗 7筒/9筒 不稳定）"
+  ]
+ }
+}

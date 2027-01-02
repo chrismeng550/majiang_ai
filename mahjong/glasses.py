@@ -187,7 +187,7 @@ def build_glasses_view(
 
     opponents = assemble_opponents(river_source, players, observer, rivers, hidden_inference)
 
-    return assemble_view_result(
+    view = assemble_view_result(
         meta, t, phase, auto, auto_available, auto_table, auto_melds,
         auto_hand_rows, hand_source, hand_locked, region, state, records,
         river_source, marked_rivers, counter, effective_own, checks,
@@ -195,6 +195,19 @@ def build_glasses_view(
         turn, order_check, opponents, notes, analysis, owner_enabled, rule_meta,
         mark_issues, observer, pending, rivers, unseen_total,
     )
+
+    # owner 归属显示数据层（Qwen 1810 第十五轮，影子转显示）：仅当 worker 侧开了
+    # MAHJONG_OWNER_DISPLAY 且有影子快照（auto["owner_display_inputs"]，默认关时该键不存在）
+    # 且归属功能开着才产 —— 默认关 view 键集合逐字节不变。纯显示：不参与本视图任何判定，
+    # 追加 notes 尾行 + 结构化键 owner_display_v1（schema 冻结于接口文档）。
+    _od_inputs = auto.get("owner_display_inputs") if auto_available else None
+    if owner_enabled and isinstance(_od_inputs, Mapping):
+        from .owner_display import build_owner_display
+        _od = build_owner_display(_od_inputs, t_view=float(t))
+        if _od is not None:
+            view["owner_display_v1"] = _od
+            view["notes"] = list(view["notes"]) + [str(_od.get("summary_note") or "")]
+    return view
 
 
 def normalize_hand_input(text_or_list: Any, rules: Mapping[str, Any]) -> list[str]:

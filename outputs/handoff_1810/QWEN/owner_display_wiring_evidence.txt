@@ -1,0 +1,5 @@
+关(无 flag/无影子): ["melds", "table_history", "table_tracks", "turn"]
+开+无影子钩子: ["melds", "table_history", "table_tracks", "turn"] 增键: []
+开+有影子: ["melds", "owner_display_inputs", "table_history", "table_tracks", "turn"]
+快照: {"rows": [{"lid": 1, "kind": "discard", "tile": "白板", "first_t": 75.2, "owner": "我", "owner_source": "hand_anchor", "confidence": 1.0, "contradiction": false}], "shadow_frames": 7}
+关+有影子钩子: ["melds", "table_history", "table_tracks", "turn"]

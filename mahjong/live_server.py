@@ -1306,6 +1306,20 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     hand_hint=(hs.get("discard") if isinstance(hs, dict) else None),
                     hist_out=(locals().get("_hist_out") or []),
                 )
+        # owner 归属显示数据层（Qwen 第十五轮，MAHJONG_OWNER_DISPLAY 默认 0）：影子转显示——
+        # 只读影子钩子五表（memory 的镜像，影子本身不回写生产）构建紧凑快照塞进
+        # res["owner_display_inputs"]，由 glasses 视图装配消费成 view["owner_display_v1"]（纯增量键）
+        # + notes 尾行；本块不参与任何判定。开关 0 时 If 门短路零调用、res 键集合逐字节等价；
+        # 开但无影子钩子（MAHJONG_EVENT_LAYER_SHADOW=0）时不增键（诚实：不造假数据）。
+        # （RT 70c9b12 验收期间临时剥离，本侧按其对留痕"可由 Qwen 线重放恢复"重放。）
+        if _ov_flag_tail(record, "MAHJONG_OWNER_DISPLAY", "0"):
+            with contextlib.suppress(Exception):
+                _esh_od = getattr(record, "_event_shadow_hook", None)
+                if _esh_od is not None:
+                    from .owner_display import snapshot_for_display
+                    _od_snap = snapshot_for_display(_esh_od)
+                    if _od_snap is not None:
+                        res["owner_display_inputs"] = _od_snap
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
         res["turn"] = memory.summary()
