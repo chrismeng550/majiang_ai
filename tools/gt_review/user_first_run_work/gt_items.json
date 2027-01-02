@@ -33,8 +33,9 @@
    "needs_tile": true,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第九轮,时间条): 非打牌(我方理牌)"
   },
   {
    "pass_id": "pass_00",
@@ -127,8 +128,9 @@
    "needs_tile": true,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第九轮,时间条): 抓拍,还没打"
   },
   {
    "pass_id": "pass_00",
@@ -187,8 +189,9 @@
    "needs_tile": true,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第九轮): 重复事件——本家打白板被上家碰,同刻第12条已载 白板/我"
   },
   {
    "pass_id": "pass_00",
@@ -236,8 +239,9 @@
    "needs_tile": true,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第九轮,时间条): 我方摸牌抓拍,还没出牌"
   },
   {
    "pass_id": "pass_00",
@@ -492,8 +496,9 @@
    "needs_tile": true,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第九轮,时间条): 上家摸牌,没人打牌"
   },
   {
    "pass_id": "pass_00",
@@ -704,11 +709,15 @@
    "owner": "下家",
    "owner_source": "collision",
    "conf": "low",
-   "needs_tile": true,
+   "needs_tile": false,
    "needs_owner_check": true,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "tile": "1筒",
+    "owner": "我"
+   },
+   "note": "用户判定(第九轮,时间条): 我方选牌后打1筒,预标归属下家错"
   },
   {
    "pass_id": "pass_00",
@@ -1345,11 +1354,15 @@
    "owner": "下家",
    "owner_source": "turn",
    "conf": "med",
-   "needs_tile": true,
+   "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "tile": "1万",
+    "owner": "对家"
+   },
+   "note": "用户判定(第九轮,时间条): 对家抓牌后打出1万,预标归属下家错"
   },
   {
    "pass_id": "pass_01",
@@ -1513,8 +1526,9 @@
    "needs_tile": true,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第九轮,时间条): 对家推牌/整理牌,没打牌"
   },
   {
    "pass_id": "pass_01",
@@ -1603,8 +1617,9 @@
    "needs_tile": true,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第九轮,时间条): 对家抓拍+我方摸牌,无打出"
   },
   {
    "pass_id": "pass_01",
