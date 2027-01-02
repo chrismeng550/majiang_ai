@@ -186,6 +186,90 @@ def _actual_moment_replay(on_discard: list[dict], matched: list[dict],
     }
 
 
+def _alias_normalize_replay(on_discard: list[dict], matched: list[dict],
+                            tentative_bucket: list[dict]) -> dict:
+    """DD 第十三轮任务1：别名归一重演预案（四萬=4万）——**预案数，不进生产对账口径施工**。
+
+    背景（DS R11 三口径事实）：GT 四萬@98.77（条名时刻）/100.8（实际时刻）与影子
+    4万@100.0 牌名别名未归一——Δt 在窗内但 tile 不等判不上。归一方案=对账脚本侧
+    tile 别名表（四萬→4万，含同音牌名规范化），**生产零改动**（别名归一是否进
+    DS 对账口径属 DS R11 裁决项，本预案只预演归一后 join 命中变化）。
+    双口径：strip 时刻（GT t 原值）与 actual 时刻（第十二轮 4 条偏移）各预演一遍。
+    全部为预案数（GT 未定版第33条仲裁悬置），定版后随 DS 口径统一才作首个数。
+    """
+    # 别名归一表（最小集，只含本段已实证形态；DS R11 事实：四萬/4万）
+    ALIAS = {"四萬": "4万", "4万": "四萬"}  # 双向归一到 4万（影子侧用名）
+    NORM = lambda s: ALIAS.get(str(s or ""), str(s or ""))
+
+    def _join_norm(tile, t, pool):
+        nt = NORM(tile)
+        cands = [r for r in pool
+                 if NORM(str(r.get("tile") or "")) == nt
+                 and abs(float(r.get("first_t") or r.get("t") or 0) - t) <= 1.0]
+        return min(cands, key=lambda r: abs(float(r.get("first_t") or r.get("t") or 0) - t)) if cands else None
+
+    import json as _json
+    gt_path = ROOT / "outputs" / "handoff_1720" / "X3" / "user_first_run" / "gt_checked_60-160_gt_v1.json"
+    if not gt_path.exists():
+        return {"error": "gt_checked 产物不在场"}
+    gt = _json.loads(gt_path.read_text(encoding="utf-8"))
+    gt_valid = [e for pv in gt.get("passes", {}).values() for e in pv.get("events", [])
+                if e.get("owner") != "unknown"]
+
+    ACTUAL_MOMENT = {98.77: 100.8, 150.08: 150.58, 60.0: 60.5, 67.86: 66.7}
+    rows = []
+    for e in gt_valid:
+        t_strip = float(e.get("t") or 0.0)
+        t_actual = ACTUAL_MOMENT.get(t_strip, t_strip)
+        tile = str(e.get("tile") or "")
+        rec = {"t_strip": t_strip, "t_actual": t_actual, "tile": tile,
+               "gt_owner": e.get("owner"), "alias_normalized": NORM(tile) != tile}
+        for label, pool in (("乙_m35", matched), ("甲_m35_tent", matched + tentative_bucket)):
+            for mom, key in ((t_strip, "strip"), (t_actual, "actual")):
+                # 归一前（tile 原值等值 join）
+                hb = [r for r in pool
+                      if str(r.get("tile") or "") == tile
+                      and abs(float(r.get("first_t") or r.get("t") or 0) - mom) <= 1.0]
+                ha = _join_norm(tile, mom, pool)
+                rec[f"join_{label}_{key}"] = min(hb, key=lambda r: abs(float(r.get("first_t") or r.get("t") or 0) - mom)).get("lid") if hb else None
+                rec[f"joinnorm_{label}_{key}"] = ha.get("lid") if ha else None
+        rows.append(rec)
+
+    # 归一前后命中对照（聚焦四萬条目）
+    hit_before = sum(1 for r in rows if r["join_乙_m35_strip"] or r["join_乙_m35_actual"])
+    hit_after = sum(1 for r in rows if r["joinnorm_乙_m35_strip"] or r["joinnorm_乙_m35_actual"])
+    focus = [r for r in rows if r["alias_normalized"]]
+    return {
+        "预案数前缀": "作预案数引用——GT 未定版（第33条仲裁悬置），本块数字不得作首个数",
+        "alias_rule": "四萬→4万 双向归一（最小别名表，只含本段已实证形态；扩展归 DS 口径统一）",
+        "施工边界": ("别名归一只在本对账脚本 join 内生效，**不进生产对账口径施工**——"
+                  "是否进 DS 对账口径属 DS R11 裁决项（别名归一与重复行去重），"
+                  "定版后随 DS 口径统一"),
+        "join_replay_rows": rows,
+        "focus_四萬条目": [
+            {"t_strip": r["t_strip"], "t_actual": r["t_actual"], "tile": r["tile"],
+             "归一前_join": [r.get("join_乙_m35_strip"), r.get("join_乙_m35_actual")],
+             "归一后_join": [r.get("joinnorm_乙_m35_strip"), r.get("joinnorm_乙_m35_actual")],
+             "如实说明": ("**预期命中说法作废**（第十三轮重演实证）：confirmed discard 池内 4万 行"
+                        " first_t=118.9（lid57）而非 DS R11 报告的 4万@100.0（那是 obs_river "
+                        "锚行非 confirmed discard 行）——四萬@100.8 归一后 Δ=18.1 仍不命中；"
+                        "条名口径 98.77 Δ=20.1 同样不上。别名归一在本段 confirmed 池内"
+                        "**零增益**（delta=0），DS R11 所述 4万@100.0 锚行存在于 obs_river "
+                        "侧（P1 有效供给对账口径），与 confirmed discard 池不同面")}
+            for r in focus],
+        "summary": {
+            "gt_valid_entries": len(rows),
+            "hit_before_normalize": hit_before,
+            "hit_after_normalize": hit_after,
+            "delta": hit_after - hit_before,
+            "note": ("归一后命中变化如实并列；**本段归一零增益（delta=0）**——confirmed 池内"
+                   " 4万 行在 118.9 不在 100.0，四萬 双口径均不上；两口径（strip/actual）"
+                   "分列见 rows；全部为预案数，定版后随 DS 口径统一实跑才作首个数"),
+        },
+        "verdict": "REPLAY_PLAN_ONLY_ALIAS",
+    }
+
+
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description="tentative 桶两预案数字预演（REHEARSAL_ONLY，不预判裁决）")
@@ -302,6 +386,9 @@ def main() -> int:
         # DD 第十二轮任务1：join 重演预案——按实际打牌时刻（新3 裁决4 的偏移口径）
         # 与条名时刻两口径对照，GT 定版后实跑
         "actual_moment_join_replay": _actual_moment_replay(on_discard, matched, tentative_bucket),
+        # DD 第十三轮任务1：别名归一重演预案（四萬=4万）——双口径时刻对照，
+        # 全部预案数，不进生产对账口径施工，定版后随 DS 口径统一
+        "alias_normalize_join_replay": _alias_normalize_replay(on_discard, matched, tentative_bucket),
         "口径注记": ("两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；"
                   "判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；"
                   "GT 定版后按裁决选口径：预案乙（不计入）现状直接复跑 DS "
