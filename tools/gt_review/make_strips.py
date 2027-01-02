@@ -65,7 +65,7 @@ if HERE not in sys.path:
 from gt_review import HOLDOUT_WINDOW, infer_seg  # noqa: E402  (复用封存窗口符号)
 
 # ---- 接口冻结常量（v1）----------------------------------------------------
-TOOL_VERSION = "strip_pack_v1"
+TOOL_VERSION = "strip_pack_v1"   # v1.1 增补 --time-anchor actual（增量参数，默认 entry 向后兼容 v1）
 FRAMES_LO = -1.5          # 窗口起点（秒，相对条目 t_s）
 FRAMES_HI = 1.0           # 窗口终点
 DEFAULT_BATCH_SIZE = 62   # 第九/十轮实测用户吞吐：62 张/批
@@ -106,10 +106,14 @@ def load_work(work: str) -> tuple:
 
 
 def select_items(items: list, args: argparse.Namespace) -> list:
-    """按 --seg/--verdicts/--start/--end 过滤条目（返回 (idx, it) 对，idx=work 全局序号）。"""
+    """按 --seg/--verdicts/--start/--end 过滤条目（返回 (idx, it) 对，idx=work 全局序号）。
+
+    --time-anchor actual 时：过滤/出图/命名均以 actual_t_s（双记真实打牌时刻）为锚，
+    无 actual_t_s 的条目跳过（不硬造锚点）。"""
     verdicts = {v.strip() for v in str(args.verdicts).split(",") if v.strip()}
     want_pending = "pending" in verdicts
     named = verdicts - {"pending", "all"}
+    anchor_actual = getattr(args, "time_anchor", "entry") == "actual"
     picked = []
     for i, it in enumerate(items):
         if args.seg and it.get("seg", "") != args.seg:
@@ -123,19 +127,31 @@ def select_items(items: list, args: argparse.Namespace) -> list:
             pass
         else:
             continue
-        if args.start is not None and it["t_s"] < float(args.start):
+        if anchor_actual and it.get("actual_t_s") is None:
             continue
-        if args.end is not None and it["t_s"] > float(args.end):
+        t_eff = float(it["actual_t_s"]) if anchor_actual else it["t_s"]
+        if args.start is not None and t_eff < float(args.start):
+            continue
+        if args.end is not None and t_eff > float(args.end):
             continue
         picked.append((i, it))
     return picked
 
 
-def reject_holdout_pairs(picked: list, out: str) -> None:
+def anchor_t(it: dict, time_anchor: str = "entry") -> float:
+    """条目出图锚时刻：entry=条名 t_s（v1 默认）；actual=双记真实打牌时刻（缺 actual 回退条名）。"""
+    if time_anchor == "actual" and it.get("actual_t_s") is not None:
+        return float(it["actual_t_s"])
+    return it["t_s"]
+
+
+def reject_holdout_pairs(picked: list, out: str, time_anchor: str = "entry") -> None:
     """留出段封存防线：任何待产出条目落入封存窗口即整体拒绝（不产任何文件）。
-    触发时抛 HoldoutError——run() 统一转拒绝退出码。"""
+    触发时抛 HoldoutError——run() 统一转拒绝退出码。
+    锚口径与出图一致（--time-anchor actual 按真实打牌时刻判窗，双保险两口径都查）。"""
     lo, hi = HOLDOUT_WINDOW
-    bad = [it for _, it in picked if lo <= it["t_s"] <= hi]
+    bad = [it for _, it in picked
+           if lo <= anchor_t(it, time_anchor) <= hi or lo <= it["t_s"] <= hi]
     if bad:
         raise HoldoutError(
             f"[FAIL] 留出段封存防线触发：{len(bad)} 条落在 [{lo:g},{hi:g}s] 封存窗口"
@@ -256,13 +272,16 @@ def write_judge_csv(path: str, rows: list) -> None:
 
 
 def write_readme(path: str, batch_dir_name: str, picked: list, args, video: str) -> None:
-    lo = picked[0][1]["t_s"] if picked else 0
-    hi = picked[-1][1]["t_s"] if picked else 0
+    time_anchor = getattr(args, "time_anchor", "entry")
+    lo = min(anchor_t(it, time_anchor) for _, it in picked) if picked else 0
+    hi = max(anchor_t(it, time_anchor) for _, it in picked) if picked else 0
+    anchor_txt = ("锚=双记真实打牌时刻 actual_t_s（条名时刻见判定表 t_s 列）"
+                  if time_anchor == "actual" else "锚=条名时刻 t_s")
     with open(path, "w", encoding="utf-8") as f:
         f.write(f"""盲判 strip 包 {batch_dir_name}（{TOOL_VERSION}，生成于 {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}）
 
-本批条目: {len(picked)} 条（t_s {lo:g}~{hi:g}s，seg 过滤={args.seg or "无"}，verdict 过滤={args.verdicts}）
-条图窗口: t-1.5s ~ t+1.0s 共 {args.frames} 帧（黄字时间戳，帧序时间递增）
+本批条目: {len(picked)} 条（锚时刻 {lo:g}~{hi:g}s，seg 过滤={args.seg or "无"}，verdict 过滤={args.verdicts}，{anchor_txt}）
+条图窗口: 锚-1.5s ~ 锚+1.0s 共 {args.frames} 帧（黄字时间戳，帧序时间递增）
 work 来源: {os.path.abspath(args.work)}（只读未动）
 视频: {os.path.abspath(video)}
 
@@ -304,6 +323,10 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--end", type=float, default=DEFAULTS["end"], help="只出 t_s≤end 的条目")
     ap.add_argument("--limit", type=int, default=DEFAULTS["limit"],
                     help="最多出多少条（0=不限；验收样例用）")
+    ap.add_argument("--time-anchor", choices=("entry", "actual"), default="entry",
+                    help="出图锚时刻（v1.1 增补，默认 entry=条名 t_s 向后兼容）："
+                         "actual=双记真实打牌时刻 actual_t_s（无该字段的条目跳过；"
+                         "条图命名/窗口/留出段判窗均按锚时刻，判定表 t_s 列仍=条名时刻防呆键不动）")
     return ap
 
 
@@ -326,13 +349,14 @@ def run(args: argparse.Namespace) -> int:
     items, meta = load_work(args.work)
     if items is None:
         return EXIT_REJECT
+    time_anchor = getattr(args, "time_anchor", "entry")
     picked = select_items(items, args)
     if not picked:
         print(f"[FAIL] 过滤后没有条目（verdicts={args.verdicts}, seg={args.seg or '无'}, "
-              f"start={args.start}, end={args.end}）。")
+              f"start={args.start}, end={args.end}, time_anchor={time_anchor}）。")
         return EXIT_REJECT
     try:
-        reject_holdout_pairs(picked, out_abs)
+        reject_holdout_pairs(picked, out_abs, time_anchor)
     except HoldoutError as e:
         print(str(e))
         return EXIT_REJECT
@@ -354,9 +378,10 @@ def run(args: argparse.Namespace) -> int:
         bdir = os.path.join(out_abs, f"batch_{bi}")
         os.makedirs(bdir, exist_ok=True)
         for i, it in batch:
-            grabbed = grab_frames(cv2, cap, it["t_s"], args.frames, fps, total)
+            t_anchor = anchor_t(it, time_anchor)
+            grabbed = grab_frames(cv2, cap, t_anchor, args.frames, fps, total)
             strip = compose_strip(cv2, grabbed, args.frames)
-            cv2.imwrite(os.path.join(bdir, strip_name(it["t_s"])), strip)
+            cv2.imwrite(os.path.join(bdir, strip_name(t_anchor)), strip)
             made += 1
         write_judge_csv(os.path.join(bdir, "判定表.csv"), judge_rows(batch))
         write_readme(os.path.join(bdir, "README.txt"), f"batch_{bi}", batch, args, args.video)

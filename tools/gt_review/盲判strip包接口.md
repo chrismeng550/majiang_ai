@@ -1,8 +1,18 @@
-# 盲判 strip 包生成工具 · 接口文档（接口冻结 v1）
+# 盲判 strip 包生成工具 · 接口文档（接口冻结 v1；v1.1 增补 --time-anchor）
 
-> 工具：`tools/gt_review/make_strips.py`（新3 第十六轮 · 并行上屏轮冻结）
+> 工具：`tools/gt_review/make_strips.py`（新3 第十六轮 · 并行上屏轮冻结；同轮接线冲刺增补 v1.1）
 > 用途：为盲判校对/中央评测/归属仲裁生成"5 帧时间条"图包 + 可直接落库的判定表。
-> 前身：第九/十轮 OpenCV 一次性脚本（strips_nt9/ strips_nt82/ 生成器，未入库），本轮 argparse 化冻结为 v1。
+> 前身：第九/十轮 OpenCV 一次性脚本（strips_nt9/ strips_nt82/ 生成器，未入库），第十六轮 argparse 化冻结为 v1。
+
+## 0. v1.1 增补声明（接线冲刺轮，向后兼容）
+
+- 新增唯一参数 `--time-anchor {entry,actual}`（默认 `entry` = v1 行为逐字节不变）：
+  - `actual` = 按双记真实打牌时刻 `actual_t_s` 出图/命名/判窗（无该字段的条目跳过不硬造锚点）；
+  - **判定表 t_s 列恒=条名时刻**（防呆键不动，四元断言不受锚切换影响）；
+  - 留出段判窗双保险：条名 t_s 与锚时刻**任一**落窗即整体拒绝。
+- 增补动机：中央盲判包需要覆盖"条名时刻 vs 实际打牌时刻"偏移最大的条目（四萬 Δ+2.03s），
+  entry 锚窗口（+1.0s 上界）够不着 actual 时刻的打牌动作帧。
+- 单测：S24（8 断言）追加，selfcheck 144→152。
 
 ## 1. 接口冻结承诺
 
@@ -50,6 +60,7 @@
 |---|---|---|
 | gt_v2 扩段盲判校对（B0 步） | `--work <扩段work> --seg 160-260`（或 260-360） | 默认 verdicts=pending 只出未决条目；170 条 ≈ 3 批 |
 | 中央评测存活条目复看 | `--verdicts keep,edit` | 只出存活事件的时间条（对照 GT 定版产物） |
+| 中央盲判包（接线冲刺实产） | `--verdicts keep,edit --frames 9 --batch-size 62` + 双包：默认（entry 锚）11 条 + `--time-anchor actual`（双记 4 条） | 产物 `outputs/handoff_1720/X3/central_blind_pack_r16/`；供 DS 框级 join / GEMMA 中央评测消费 |
 | 归属仲裁密集帧 | `--verdicts keep,edit --frames 9 --limit <n>` | 9 帧 3×3 网格 1536×864，窗口不变（±1.5/+1.0s）；第 33 条仲裁包（arb_c33_strip_A/B）即此形态前身 |
 
 ## 4. 真机打开方式（验收画面说明）
@@ -86,11 +97,17 @@
 
 ## 7. 自检
 
-`S23`（selfcheck 编号冻结规则内追加，S1–S22 基线 131 项不动）共 13 断言：
-模块可加载 / 接口默认值冻结 / 判定表九列契约 / 条图命名 / 端到端 run()（有 opencv+视频时）
-/ 批目录三件套 / 判定表预填 / 时间条尺寸 2560×288 / work 只读 / 缺 work 拒绝 /
-out∈work 拒绝 / 留出段拒绝 / 冒烟目录清理。
+`S23`（接口冻结 13 断言）+ `S24`（v1.1 actual 锚 8 断言：锚函数/actual 过滤/留出段双口径/端到端/锚命名/网格尺寸/判定表防呆键不动/清理）：
 
 ```
-.venv\Scripts\python.exe -X utf8 tools\gt_review\selfcheck.py   # 预期 144 PASS / 0 FAIL
+.venv\Scripts\python.exe -X utf8 tools\gt_review\selfcheck.py   # 预期 152 PASS / 0 FAIL
 ```
+
+## 8. 中央盲判包实产记录（接线冲刺轮，供 DS/GEMMA 量化消费）
+
+- 产物：`outputs/handoff_1720/X3/central_blind_pack_r16/`
+  - `batch_1/`（entry 锚）：定版 GT 存活 11 条（keep1+edit10），9 帧网格条 × 11 + 判定表.csv + README.txt；
+  - `actual_anchor/batch_1/`（actual 锚）：双记 4 条（北@60.5/发财@66.7/四萬@100.8/二筒@150.58），锚时刻命名 `strip_t60.5s.jpg` 等。
+- 窗口覆盖验证（帧级）：7筒@115.03 案 113.53→116.03s 持牌→离手→入河完整；四萬@100.8 案 99.30→101.80s 完整——DS 框级 join ±0.45s 逐帧需求满足（帧距 0.3125s）。
+- 判定表九列照旧：前五列 work 预填（条号/idx/t_s=条名时刻/预标牌名/预标owner），用户填判定四列；`meld_relay`（打后 1s 内被碰/吃）填 note 列声明（GEMMA 规格 §3 对位字段，九列契约不扩）。
+- 消费口径（声明）：本包为真值标注底稿，**判定收回前不产任何对照数字**；收回后由 DS/GEMMA 侧出数并带 denom 小样本声明（存活 11、双记 4，≪60 无统计意义）。

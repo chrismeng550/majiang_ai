@@ -4,7 +4,7 @@
  "file_naming": "gt_checked_<seg>_<checked_version>.json（协议 v2 §5，对齐 gt_checked_60-160_gt_v1.json）",
  "derived_from": {
   "gt_version": "csv:noseg",
-  "src": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv",
+  "src": "D:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\sample_prelabel.csv",
   "src_sha256": "080f09b843d84029cb81598a440ad2ad6b6b899888a0734e1d516d4c937d32fd"
  },
  "video": "",
@@ -134,7 +134,7 @@
    "t_s": 60.0,
    "action": "keep",
    "owner_unverified": false,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   },
   {
@@ -144,7 +144,7 @@
    "t_s": 61.5,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   },
   {
@@ -154,7 +154,7 @@
    "t_s": 63.55,
    "action": "delete",
    "owner_unverified": false,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟",
    "old": {
     "t": 63.55,
@@ -169,7 +169,7 @@
    "t_s": 66.0,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   },
   {
@@ -179,7 +179,7 @@
    "t_s": 70.2,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   },
   {
@@ -189,7 +189,7 @@
    "t_s": 74.8,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   },
   {
@@ -199,7 +199,7 @@
    "t_s": 63.1,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   },
   {
@@ -209,7 +209,7 @@
    "t_s": 80.0,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   },
   {
@@ -219,7 +219,7 @@
    "t_s": 100.5,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   },
   {
@@ -229,7 +229,7 @@
    "t_s": 157.4,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-02T18:18:15",
+   "at": "2027-01-02T19:13:10",
    "reviewer": "冒烟"
   }
  ]

@@ -924,6 +924,116 @@ def s23_strip_pack() -> None:
     check("S23l 冒烟目录已清理", not os.path.exists(work) and not os.path.exists(outdir))
 
 
+# ---------------------------------------------------------------------------
+# S24 中央盲判包（--time-anchor actual 增补断言；新3 第十六轮接线冲刺追加，只追加不改编号）
+# ---------------------------------------------------------------------------
+
+def s24_central_pack() -> None:
+    print("\n== S24 中央盲判包（actual_t_s 锚增补；合成数据） ==")
+    import importlib.util
+    ms_path = os.path.join(HERE, "make_strips.py")
+    spec = importlib.util.spec_from_file_location("make_strips_s24", ms_path)
+    ms = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ms)
+
+    work = os.path.join(OUT, "central_pack_work")
+    outdir = os.path.join(OUT, "central_pack_out")
+    shutil.rmtree(work, ignore_errors=True)
+    shutil.rmtree(outdir, ignore_errors=True)
+    os.makedirs(work, exist_ok=True)
+    items = [
+        # 条1: 条名 60.0 / actual 60.5（keep）
+        {"pass_id": "p0", "seg": "60-160", "src_index": 0, "t_s": 60.0, "tile": "北",
+         "owner": "对家", "owner_source": "turn", "conf": "med", "needs_tile": False,
+         "needs_owner_check": False, "arb": "", "verdict": "keep", "edited": {},
+         "actual_t_s": 60.5},
+        # 条2: 条名 63.55 无 actual（delete）
+        {"pass_id": "p0", "seg": "60-160", "src_index": 1, "t_s": 63.55, "tile": "5筒",
+         "owner": "我", "owner_source": "turn", "conf": "med", "needs_tile": False,
+         "needs_owner_check": False, "arb": "", "verdict": "delete", "edited": {}},
+        # 条3: 条名 98.77 / actual 100.8（edit，四萬案同构）
+        {"pass_id": "p0", "seg": "60-160", "src_index": 2, "t_s": 98.77, "tile": "3筒",
+         "owner": "对家", "owner_source": "turn", "conf": "med", "needs_tile": False,
+         "needs_owner_check": False, "arb": "", "verdict": "edit",
+         "edited": {"tile": "四萬", "owner": "我"}, "actual_t_s": 100.8},
+    ]
+    doc = {"src_meta": {"src": "x.csv", "src_sha256": "0" * 64, "imported_at": "t",
+                        "src_format": ".csv", "src_gt_version": "csv:noseg"},
+           "video": "", "columns": gr.CSV_COLUMNS_BASE, "has_seg": False, "items": items}
+    with open(os.path.join(work, "gt_items.json"), "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False)
+
+    # S24a 锚函数：entry=条名 / actual=双记时刻 / 无 actual 回退条名
+    check("S24a anchor_t entry=条名/actual=双记",
+          ms.anchor_t(items[0], "entry") == 60.0 and ms.anchor_t(items[0], "actual") == 60.5
+          and ms.anchor_t(items[1], "actual") == 63.55,
+          f"{ms.anchor_t(items[0], 'actual')}")
+
+    # S24b actual 过滤: keep,edit 下只取有 actual 的存活条目（条2 delete 被筛掉，与 actual 无关）
+    class A:
+        seg = ""
+        verdicts = "keep,edit"
+        start = None
+        end = None
+    a = A()
+    a.time_anchor = "actual"
+    picked = ms.select_items(items, a)
+    check("S24b actual 过滤存活条目(2条,均带 actual_t_s)",
+          [i for i, _ in picked] == [0, 2] and all(it.get("actual_t_s") is not None for _, it in picked),
+          f"idx={[i for i, _ in picked]}")
+
+    # S24c 留出段双口径判窗: 条名在窗外但 actual 在窗内 → 仍拒绝（双保险）
+    items_h = [dict(items[0], t_s=270.0, actual_t_s=300.0)]
+    doc_h = dict(doc, items=items_h)
+    with open(os.path.join(work, "gt_items.json"), "w", encoding="utf-8") as f:
+        json.dump(doc_h, f, ensure_ascii=False)
+    try:
+        ms.reject_holdout_pairs([(0, items_h[0])], outdir, "actual")
+        check("S24c 留出段双口径判窗(actual 落窗拒绝)", False, "未拒绝")
+    except ms.HoldoutError:
+        check("S24c 留出段双口径判窗(actual 落窗拒绝)", True)
+    # 恢复正常 items 供 S24d 端到端使用
+    with open(os.path.join(work, "gt_items.json"), "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False)
+
+    # S24d 端到端 actual 包（有视频环境时）
+    try:
+        import cv2  # noqa: F401, PLC0415
+        has_cv2 = True
+    except ImportError:
+        has_cv2 = False
+    video = os.path.join(ROOT, "data", "uploads", "麻将素材1.mp4")
+    if has_cv2 and os.path.isfile(video):
+        rc = ms.main(["--work", work, "--video", video, "--out", outdir,
+                      "--verdicts", "keep,edit", "--batch-size", "62",
+                      "--frames", "9", "--time-anchor", "actual"])
+        check("S24d actual 包端到端退出码 0", rc == 0, f"rc={rc}")
+        b1 = os.path.join(outdir, "batch_1")
+        names = sorted(os.listdir(b1)) if os.path.isdir(b1) else []
+        check("S24e actual 包条图按锚命名(60.5/100.8 两张)",
+              "strip_t60.5s.jpg" in names and "strip_t100.8s.jpg" in names, str(names))
+        import cv2 as _cv2  # noqa: PLC0415
+        im = _cv2.imread(os.path.join(b1, "strip_t100.8s.jpg")) if "strip_t100.8s.jpg" in names else None
+        check("S24f actual 包 9 帧网格 1536×864", im is not None and im.shape == (864, 1536, 3),
+              f"shape={im.shape if im is not None else 'None'}")
+        # 判定表 t_s 列仍=条名时刻（防呆键不动）
+        import csv as _csv
+        with open(os.path.join(b1, "判定表.csv"), encoding="utf-8-sig") as f:
+            rows = list(_csv.DictReader(f))
+        ts_col = [r["t_s"] for r in rows]
+        check("S24g 判定表 t_s 列仍=条名时刻(60/98.77, 防呆键不动)",
+              ts_col == ["60", "98.77"], str(ts_col))
+    else:
+        check("S24d actual 包端到端（跳过:无 opencv 或无视频）", True, "环境缺依赖")
+        check("S24e actual 包条图命名（跳过）", True)
+        check("S24f actual 包网格尺寸（跳过）", True)
+        check("S24g 判定表 t_s 防呆键（跳过）", True)
+
+    shutil.rmtree(work, ignore_errors=True)
+    shutil.rmtree(outdir, ignore_errors=True)
+    check("S24h 冒烟目录已清理", not os.path.exists(work) and not os.path.exists(outdir))
+
+
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     log_path = os.path.join(OUT, "selfcheck_log.txt")
@@ -953,6 +1063,7 @@ def main() -> None:
         s21_gt_v3()
         s22_dual_time_regressions()
         s23_strip_pack()
+        s24_central_pack()
     finally:
         sys.stdout = tee.stdout
     n_fail = sum(1 for _, ok, _ in RESULTS if not ok)
