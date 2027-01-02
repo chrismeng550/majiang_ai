@@ -1,0 +1,15 @@
+{
+ "seg": "dense_100_145",
+ "gate_status": "BLOCKED",
+ "gate": {
+  "owner_unverified_count": 91,
+  "owner_verified_count": 6,
+  "status": "BLOCKED",
+  "rule": "DS 归属/账本判读前置门：owner_unverified 条目 >0 时 BLOCKED（判读可预跑看结构，归属指标出数必须等 OPEN）；注意可判读集是单产物口径，与双人对比的owner 一致率分母（README 附录 A）是两个不同概念，不得混用"
+ },
+ "gt_src": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1720\\X3\\user_first_run\\gt_checked_60-160_gt_v1.json",
+ "gt_sha16": "09aef638162df22b",
+ "c1": null,
+ "纪律": "gate BLOCKED 时不出一致率数字（判读前置门）；OPEN 后本脚本直接复跑即出数",
+ "结论": "BLOCKED（已核 6/未核 91）——C1 复判继续挂起，脚本就绪待 OPEN"
+}

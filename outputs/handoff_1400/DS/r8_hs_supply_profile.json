@@ -1,0 +1,98 @@
+{
+ "seg": "dense_100_145",
+ "duration_s": 45.0,
+ "n_frames": 151,
+ "n_hand_obs_frames": 151,
+ "hand_obs_rate": 1.0,
+ "n_accept_calls": 24,
+ "accept_shape": {
+  "other": 17,
+  "less": 6,
+  "swap": 1
+ },
+ "gate_blocks": {
+  "BLOCK_SHAPE": 17,
+  "BLOCK_STABLE": 7
+ },
+ "hints_emitted": 0,
+ "hints_per_100s": 0.0,
+ "hints_detail": [],
+ "block_stable_sample": [
+  {
+   "t": 100.9,
+   "size": 12,
+   "stable": 1,
+   "removed": [
+    "3条"
+   ]
+  },
+  {
+   "t": 106.3,
+   "size": 10,
+   "stable": 0,
+   "removed": [
+    "5条"
+   ]
+  },
+  {
+   "t": 112.9,
+   "size": 11,
+   "stable": 0,
+   "removed": [
+    "白板"
+   ]
+  },
+  {
+   "t": 114.1,
+   "size": 11,
+   "stable": 0,
+   "removed": [
+    "7筒"
+   ]
+  },
+  {
+   "t": 114.7,
+   "size": 11,
+   "stable": 0,
+   "removed": [
+    "白板"
+   ]
+  },
+  {
+   "t": 115.3,
+   "size": 10,
+   "stable": 0,
+   "removed": [
+    "7条"
+   ]
+  },
+  {
+   "t": 123.1,
+   "size": 11,
+   "stable": 0,
+   "removed": [
+    "5筒"
+   ]
+  }
+ ],
+ "block_minhand_sample": [],
+ "stable_at_accept_hist": {
+  "0": 16,
+  "1": 2,
+  "2": 2,
+  "9": 1,
+  "16": 1,
+  "22": 1,
+  "35": 1
+ },
+ "size_at_accept_top": {
+  "10": 8,
+  "11": 6,
+  "9": 4,
+  "12": 3,
+  "13": 1,
+  "8": 1
+ },
+ "三门槛注记": "PASS 需同时过 stable_min=2 与 min_hand=10；BLOCK_STABLE/BLOCK_MIN_HAND 为形态 OK（1换1/净减1）但被对应门槛拦下的次数——供给提升空间即在这两栏",
+ "风险": "画像为 HS 单因素（不影响 mem.update 的 hand_discard 语义，喂的就是 hs 实际返回）；counters 在 _accept 内计数与 hints 有 1 帧粒度误差属可接受"
+}
