@@ -15,7 +15,7 @@
   },
   "C4_required_fields": {
    "ok": true,
-   "detail": "全部 97 条事件 9 字段齐备"
+   "detail": "全部 90 条事件 9 字段齐备"
   },
   "C5_derived_from": {
    "ok": true,
@@ -23,31 +23,31 @@
   },
   "C6_declaration_consistent": {
    "ok": true,
-   "detail": "声明 owner_unverified_count=91 vs 逐条标记 91"
+   "detail": "声明 owner_unverified_count=82 vs 逐条标记 82"
   }
  },
  "counts": {
-  "alive_events": 97,
+  "alive_events": 90,
   "by_pass": {
-   "pass_00": 51,
-   "pass_01": 46
+   "pass_00": 46,
+   "pass_01": 44
   },
   "owner_distribution": {
    "我": 29,
-   "下家": 25,
-   "对家": 19,
-   "上家": 21,
+   "下家": 22,
+   "对家": 16,
+   "上家": 20,
    "unknown": 3
   },
   "arb_disputed": 0,
   "arb_disputed_note": "协议 §4 保守口径：分母含之、分子不含之",
-  "judged_events_excluding_owner_unverified": 6,
+  "judged_events_excluding_owner_unverified": 8,
   "judged_events_note": "单产物可判读集口径（owner_unverified 过滤）；≠ 双人 owner 一致率分母",
-  "independent_events": 86,
+  "independent_events": 80,
   "independent_event_rule": "协议 §1：跨 pass（牌名,t±2s）一对一带 used 最近匹配去重",
   "gate": {
-   "owner_unverified_count": 91,
-   "owner_verified_count": 6,
+   "owner_unverified_count": 82,
+   "owner_verified_count": 8,
    "status": "BLOCKED",
    "rule": "DS 归属/账本判读前置门：owner_unverified 条目 >0 时 BLOCKED（判读可预跑看结构，归属指标出数必须等 OPEN）；注意可判读集是单产物口径，与双人对比的owner 一致率分母（README 附录 A）是两个不同概念，不得混用"
   }

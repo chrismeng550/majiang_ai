@@ -1,5 +1,5 @@
 {
- "src": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\export_A_gt_checked_60-160_gt_v1.json",
+ "src": "d:\\AI-Projects\\mahjong_ai_v1\\tools\\gt_review\\selfcheck_out\\exact\\gt_checked_60-160_gt_v1.json",
  "checks": {
   "C1_gt_version": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "C2_filename_pattern": {
    "ok": true,
-   "detail": "export_A_gt_checked_60-160_gt_v1.json"
+   "detail": "gt_checked_60-160_gt_v1.json（精确应为 gt_checked_60-160_gt_v1.json）"
   },
   "C3_seg_present": {
    "ok": true,

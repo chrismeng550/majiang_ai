@@ -1,4 +1,4 @@
-GT 校对工具自检 · 新3 改版 v2 · 2027-01-01T17:05:23
+GT 校对工具自检 · 新3 改版 v2 · 2027-01-02T11:32:52
 Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
 
 == S1 合成示例 CSV + init 只读导入 ==
@@ -47,7 +47,7 @@ Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
   [PASS] S5 owner 一致率=7/8(分母=双方都保留对) :: {'same': 7, 'total': 8, 'rate': 0.875, 'denominator_note': '分母=双方都保留(keep/edit)且对齐的条目对'}
   [PASS] S5 tile 一致率=7/8 :: {'same': 7, 'total': 8, 'rate': 0.875, 'denominator_note': '分母=双方都保留(keep/edit)且对齐的条目对'}
   [PASS] S5 小样本提示存在 :: 样本量小（<30 对），一致率仅作参考，不作为结论性数字
-  [PASS] S5 分歧含 original/added_only_B 两类 :: {'added_only_B', 'original', 'added'}
+  [PASS] S5 分歧含 original/added_only_B 两类 :: {'added', 'original', 'added_only_B'}
   [PASS] S5 仲裁产物 4 件落盘 :: arbitration_decision.json; arbitrated.json; arbitrated_gt_checked_60-160_gt_v1.json; arbitrated_校对后.csv
   [PASS] S5 仲裁版 GT 产物名=gt_checked_{seg}_gt_v1 :: arbitration_decision.json; arbitrated.json; arbitrated_gt_checked_60-160_gt_v1.json; arbitrated_校对后.csv
   [PASS] S5 仲裁决定文件含 arbitrate 记录(chosen=a, arb=arbitrated) :: n=2
@@ -153,12 +153,38 @@ Python: 3.12.10  工作区: d:\AI-Projects\mahjong_ai_v1
   [PASS] S16 owner 方位分布含 known 方位键 :: {'我': 2, '下家': 2, '对家': 2, '上家': 4, 'unknown': 0}
   [PASS] S16 真实 gt_checked_60-160_gt_v1.json 待校对产物(工具就绪) :: 消费端脚本 ds_consumer_smoke.py 已就绪，DS 校对产物生成后即可对接
   [PASS] S16 消费端拒收非 gt_checked_v1 产物(命名纪律)
+  [PASS] S16 C2 精确匹配拒收前缀名产物(旧命名形态) :: 分母含之、分子不含之）   可判读集（排除 owner_unverified）: 8   独立事件: 10   判读前置门: BLOCKED（owner 已核 8/未核 2）——归属指标暂不放行，等校对完成   结构结论: FAIL(1) 
   [PASS] S16 示例产物前置门数字正确(BLOCKED: 已核 8/未核 2) :: BLOCKED v=8 u=2
-  [PASS] S18 真实首跑产物消费冒烟 C1-C6 全 PASS
-  [PASS] S18 真实首跑前置门 BLOCKED(0/105 未核，归属指标不放行) :: BLOCKED alive=105
-  [PASS] S18 首跑独立事件=92(未校口径，与 S12 预标口径一致) :: 92
+  [PASS] S18 真实首跑产物(精确名)消费冒烟 C1-C6 全 PASS
+  [PASS] S18 真实首跑前置门 BLOCKED 且 verified+unverified=alive（自洽） :: BLOCKED v=8 u=82 alive=90
+  [PASS] S18 首跑独立事件在(0, 92]内(随删/补实算) :: 80
+  [PASS] S18 陪跑 3 条 owner=unknown 生效(unknown=3) :: {'我': 29, '下家': 22, '对家': 16, '上家': 20, 'unknown': 3}
 
 == S19 校对一页纸（陪跑材料） ==
   [PASS] S19 一页纸存在 :: d:\AI-Projects\mahjong_ai_v1\tools\gt_review\校对一页纸.md
   [PASS] S19 一页纸含协议 v2 四铁规(owner 逐条核/补漏优先/待补牌名/待核归属)
   [PASS] S19 一页纸含 c 分支仲裁选项与 o 键验证
+
+== S20 gate OPEN 机制实证（合成示例全核 -> OPEN） ==
+  [PASS] S20 全核后导出产物名为精确 gt_checked_60-160_gt_v1.json :: gt_checked_60-160_gt_v1.json
+  [PASS] S20 全核产物消费冒烟退出码 0 :: 事件: 10
+  判读前置门: OPEN（owner 已核 10/未核 0）
+  结构结论: PASS
+  [OK] 消费报告落盘: d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\ds_consumer_gate_open_report.json
+
+  [PASS] S20 gate=OPEN（owner_unverified=0 时放行归属指标） :: {'owner_unverified_count': 0, 'owner_verified_count': 10, 'status': 'OPEN', 'rule': 'DS 归属/账本判读前置门：owner_unverified 条目 >0 时 BLOCKED（判读可预跑看结构，归属指标出数必须等 OPEN）；注意可判读集是单产物口径，与双人对比的owner 一致率分母（README 附录 A）是两个不同概念，不得混用'}
+  [PASS] S20 OPEN 态可判读集=存活事件（全核） :: judged=10 alive=10
+
+== S21 gt_v3 抽查段适配（360-460，161 条 CSV 导入冒烟） ==
+  [PASS] S21 gt_v3 清单 161 条(10 列无 seg) :: n=161 cols=10
+  [PASS] S21 infer_seg 360-460 边界生效
+[OK] 导入 161 条预标 -> d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\gt_v3_smoke_work
+     来源(只读未动): d:\AI-Projects\mahjong_ai_v1\outputs\handoff_1610\GEMMA\gt_prelabel_360_460_gt_v3_校对清单.csv (gt_version=csv:noseg)
+     seg 分布: {'360-460': 161}
+     下一步: python tools/gt_review/gt_review.py review --work d:\AI-Projects\mahjong_ai_v1\tools\gt_review\selfcheck_out\gt_v3_smoke_work
+  [PASS] S21 gt_v3 导入 161 条 :: n=161
+  [PASS] S21 seg 全部 360-460(推断正确) :: {'360-460': 161}
+  [PASS] S21 gt_v3 JSON 导入 161 条(gt_version=gt_v3) :: n=161 gv=gt_v3
+  [PASS] S21 gt_v3 JSON seg 取顶层区间(360-460) :: {'360-460': 161}
+  [PASS] S21 gt_v3 CSV sha256 未变(只读未动)
+  [PASS] S21 gt_v3 冒烟工作目录已清理
