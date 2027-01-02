@@ -44,6 +44,10 @@ button,select,input{font-family:inherit}
   color:#d7f9f1;line-height:1.5;pointer-events:none}
 .tbox.meld{border-style:dashed;border-color:#94a3b8;background:rgba(148,163,184,.05)}
 .tbox.meld .tname{background:rgba(30,41,59,.85);color:#cbd5e1}
+/* RT 第十六轮死牌冻结显示表（接口 v2 §3）：灰边=冻结行，虚线灰边=漏检回填行（dead_refill） */
+.tbox.dead_frozen{border-color:#94a3b8;background:rgba(148,163,184,.07)}
+.tbox.dead_frozen .tname{background:rgba(30,41,59,.85);color:#e2e8f0}
+.tbox.dead_frozen.dead_refill{border-style:dashed}
 .recog-box{position:absolute;pointer-events:auto;cursor:pointer;border:2px solid var(--accent);
   border-radius:5px;background:rgba(94,234,212,.08);transition:background .15s,border-color .15s}
 .recog-box:hover{background:rgba(94,234,212,.28);border-color:#fff}

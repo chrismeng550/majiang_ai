@@ -207,6 +207,18 @@ def build_glasses_view(
         if _od is not None:
             view["owner_display_v1"] = _od
             view["notes"] = list(view["notes"]) + [str(_od.get("summary_note") or "")]
+    # 副露候选显示（DD 第十六轮，MAHJONG_MELD_SIDEBAND，schema 冻结于
+    # docs/副露候选HUD显示接口_v2.md）：仅当 worker 侧开了开关（auto 带
+    # meld_sideband_inputs，默认关时该键不存在）才产 —— 默认关 view 键集合逐字节
+    # 不变。纯显示：candidate=虚线框问号 / solid=实判 / an_gang 永不实判（红线在
+    # build_candidate_view 落死），不参与本视图任何判定；notes 尾行 + 结构化键。
+    _msb_inputs = auto.get("meld_sideband_inputs") if auto_available else None
+    if isinstance(_msb_inputs, Mapping):
+        from .meld_sideband import build_candidate_view
+        _msb_view = build_candidate_view(_msb_inputs, t_view=float(t))
+        if _msb_view is not None:
+            view["meld_candidate_display_v2"] = _msb_view
+            view["notes"] = list(view["notes"]) + [str(_msb_view.get("summary_note") or "")]
     return view
 
 

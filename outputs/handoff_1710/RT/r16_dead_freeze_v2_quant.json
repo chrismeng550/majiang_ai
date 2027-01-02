@@ -1,0 +1,93 @@
+{
+ "cache": "cache_dyn_40_100_s3.pkl",
+ "seg": [
+  40.0,
+  100.0
+ ],
+ "frames_n": 201,
+ "churn_sum": {
+  "off": 207,
+  "v1": 0,
+  "v2": 298
+ },
+ "churn_detail": {
+  "off": {
+   "transitions": 200,
+   "removed_events": 72,
+   "renamed_at_pos_events": 44,
+   "order_inversions": 91,
+   "order_inv_transitions": 19,
+   "removed_per_100_transitions": 36.0
+  },
+  "v1": {
+   "transitions": 200,
+   "removed_events": 0,
+   "renamed_at_pos_events": 0,
+   "order_inversions": 0,
+   "order_inv_transitions": 0,
+   "removed_per_100_transitions": 0.0
+  },
+  "v2": {
+   "transitions": 200,
+   "removed_events": 35,
+   "renamed_at_pos_events": 25,
+   "order_inversions": 238,
+   "order_inv_transitions": 18,
+   "removed_per_100_transitions": 17.5
+  }
+ },
+ "pr": {
+  "off": {
+   "precision": 0.7403,
+   "recall": 0.8196,
+   "top1": 0.9404
+  },
+  "v1": {
+   "precision": 0.1297,
+   "recall": 0.2232,
+   "top1": 0.2944
+  },
+  "v2": {
+   "precision": 0.151,
+   "recall": 0.2752,
+   "top1": 0.303
+  }
+ },
+ "stability": {
+  "off": {
+   "pairs": 1376,
+   "shakes": 25,
+   "shake_rate": 0.0182
+  },
+  "v1": {
+   "pairs": 2442,
+   "shakes": 0,
+   "shake_rate": 0.0
+  },
+  "v2": {
+   "pairs": 2442,
+   "shakes": 41,
+   "shake_rate": 0.0168
+  }
+ },
+ "stats": {
+  "v1": {
+   "added_n": 34,
+   "removed_n": 0,
+   "refill_n": 0
+  },
+  "v2": {
+   "added_n": 34,
+   "removed_n": 0,
+   "refill_n": 1355
+  }
+ },
+ "criteria_checks": {
+  "churn_v2_le_v1": false,
+  "P_v2_gt_v1": true,
+  "R_v2_gt_v1": true,
+  "shake_v2_le_v1p20": false
+ },
+ "criteria_pass": false,
+ "denom_note": "GT 快照源 labels_v4.jsonl（pkg_annot）与麻将 GT 校对链（sha16=7e876951792313d2）不同源，snap_times/gt_rows 分母小=离线预案"
+}

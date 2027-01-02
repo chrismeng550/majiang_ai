@@ -579,6 +579,34 @@ hud_js_overlay = r"""  // 普通模式桌面牌名叠加层：默认只画"当�
     layer.innerHTML = html;
   }
 
+  // RT 第十六轮：死牌冻结显示表渲染（接口 v2 §3 冻结项）。数据源 view["dead_freeze_v2"]
+  // （live 侧 MAHJONG_DEAD_FREEZE_VIEW=1 时由 _apply_river_tail_view→build_glasses_view 产出，
+  // 默认关时键不存在→清空返回零变化）。渲染于记牌方位层（table-overlay 同层，画在
+  // renderTableOverlay 之后不冲突：冻结行带 .dead_frozen 灰边；dead_refill=true 回填行虚线）。
+  function renderDeadFreeze(data){
+    var layer = $('table-overlay');
+    if (!layer) return;
+    var df = (data && data.dead_freeze_v2) || null;
+    if (!df || !df.enabled || !df.rows || !df.rows.length){ return; }
+    var rec = (data && data.recognition) || {};
+    var fw = rec.frame_w, fh = rec.frame_h;
+    if (!fw || !fh) return;
+    var html = '';
+    df.rows.forEach(function(row){
+      if (!row || !row.box || row.box.length < 4) return;
+      var r = boxToScreen(row.box, fw, fh);
+      if (!r || r.width < 3 || r.height < 3) return;
+      var cls = 'tbox dead_frozen' + (row.dead_refill ? ' dead_refill' : '');
+      var title = '死牌冻结' + (df.mode === 'v2' ? '·v2' : '') +
+        (row.dead_refill ? ' · 漏检回填' : '') +
+        (row.first_t != null ? ' · t=' + Number(row.first_t).toFixed(1) + 's' : '');
+      html += '<div class="' + cls + '" style="left:' + r.left.toFixed(1) + 'px;top:' + r.top.toFixed(1) +
+        'px;width:' + r.width.toFixed(1) + 'px;height:' + r.height.toFixed(1) + 'px" title="' + esc(title) +
+        '"><span class="tname">' + esc(row.tile || '?') + '</span></div>';
+    });
+    layer.insertAdjacentHTML('beforeend', html);
+  }
+
 """
 
 
@@ -1541,6 +1569,7 @@ hud_js_diag = r"""  // ---------------- 识别诊断模式：检测/轨迹叠加
     renderMarkedEvents(data);
     renderPlayerRivers(data);
     renderUnownedRiver(data);
+    renderDeadFreeze(data);
     renderHudModules(data);
     syncQuickPlayer(data);
     renderQuickBar();

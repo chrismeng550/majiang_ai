@@ -98,6 +98,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_CLUSTER_DUP": "1",
     "MAHJONG_DEAD_LEDGER_VIEW": "1",
     "MAHJONG_DEAD_FREEZE_VIEW": "0",  # RT 第十五轮：死牌冻结显示表（默认关；落账事件驱动零跳动，接口 dead_freeze_interface_v1.md）
+    "MAHJONG_DEAD_FREEZE_V2": "0",  # RT 第十六轮：死牌冻结双轨 v2（默认关；位置轻随动+漏检回填+HUD 消费键，接口 dead_freeze_interface_v2.md）
     "MAHJONG_DEAD_FREEZE_DELAY": "2.0",  # RT 第十五轮：死牌冻结观察窗秒（freeze_delay，默认 2.0 与 DeadSlotConfig.lock_delay_s 语义一致）
     "MAHJONG_DEAD_SLOT_LEDGER": "0",  # 2026-12-27 实测默认关：独立锁名+只增回填导致误检永久复活，P/Top1 崩落
     "MAHJONG_EXCLUDE_MELDZONE_LEDGER": "1",
@@ -200,6 +201,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_OWNER_DISPLAY": "0",          # Qwen 1810 R15：owner 归属显示数据层（影子转显示，两级 settled/provisional；默认关逐字节等价）
     "MAHJONG_SHADOW_CONFIRM_GATE": "0",  # DS R7 轮：影子 confirmed_rows 视图对齐 DD confirmed 状态机 2帧一致门（discard 行需 confirmed_names>=2；默认关=视图逐字节等价；清晰度门由输入面 confirmed 标志承载不重复加）
     "MAHJONG_SHADOW_ALIAS_IOU": "0",  # Qwen R9 轮（大脑 C4 空间口径裁决）：影子 alias 归族加 box IoU>=0.55 空间一致性门（同名同首刻还必须空间可验证一致才归族；任一侧 box 缺失=不可验证拒归族并显式计数 alias_gate_rejects；默认关=五表与 summary 逐字节等价、门零评估）
+    "MAHJONG_SHADOW_LATE_ABSORB": "0",  # Qwen R16 轮（K1 吸收时序修复）：unknown 先落定后晚到同名桌行仍可吸收手差分证据（late_absorb link + fixed 集特批 ("我","hand_internal_late",0.5) 软固定点阻断 gap 轮转；窗口 4.0s；默认关=零 link 零 fixed 零计数差异逐字节等价）
     "MAHJONG_EVENT_SHADOW_STRIDE": "1",  # Qwen R9 轮（钩子降频 AB 预备）：影子钩子降频采样步长（每 N 帧落证据+喂影子一次；默认 1=逐帧=第八轮逐字节等价；N>1 跳帧零证据零喂入，finalize flush 与离线重放仍同构；仅 AB 采集趟使用，非常开策略）
     "MAHJONG_E2E_BEAT_PROBE": "0",    # RT 1710 轮：端到端节拍六段埋点（S0前端节拍/S2读帧/S3处理/S4序列化/S5追拍；默认关逐字节等价）。门控说明：worker 侧由本环境变量控制（仅离线采集脚本子进程置 1）；前端侧与此变量无关，由 URL 参数 ?beatprobe=1 门控（glasses_js.py，生产 URL 不带参数时零额外逻辑）。
     "MAHJONG_GT_REVIEW_TOOL": "0",   # 新3 1720轮：GT校对工具登记（tools/gt_review/ 纯离线CLI）；生产代码零消费点，仅工具内"打开视频"动作门控；默认关=生产链路逐字节等价

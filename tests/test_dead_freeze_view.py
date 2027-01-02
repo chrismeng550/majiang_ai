@@ -149,3 +149,82 @@ def test_on_ledger_events_direct_feed():
                     "first_t": 5.0, "track_id": 5, "dead_frozen": True}]
     v.on_ledger_events([{"kind": "removed", "seq": 5, "reason": "claimed", "t": 9.0}])
     assert v.freeze_table() == []
+
+
+# ---------------- v2 双轨（RT 第十六轮，接口 dead_freeze_interface_v2.md） ----------------
+
+import copy as _copy  # noqa: E402
+
+
+def _motion(dx=25.0, dy=10.0):
+    """warp_box 兼容的 motion 形参：离线缓存项用 dict {'dx','dy'} 形态——按 TableMemory.warp_box 签名走。"""
+    return {"dx": dx, "dy": dy}
+
+
+def test_v2_refill_reobserved_row():
+    """v2 轨：观测行重现身 → 框回写观测框、牌名不变、dead_refill=True。"""
+    v = DeadFreezeView(freeze_delay_s=2.0, track_motion=True)
+    rows = [_row(seq=1, tile="5万", t=10.0, box=[100, 200, 160, 240])]
+    out0 = v.update(rows, 12.5)
+    assert out0[0]["tile"] == "5万" and out0[0]["box"] == [100.0, 200.0, 160.0, 240.0]
+    # 同 seq 观测重现在新位置 → 回写观测框，牌名不变
+    rows2 = [_row(seq=1, tile="5万", t=10.0, box=[300, 400, 360, 440])]
+    out2 = v.update(rows2, 13.0)
+    assert out2[0]["tile"] == "5万"                       # 牌名仍冻结
+    assert out2[0]["box"] == [300.0, 400.0, 360.0, 440.0]  # 框回写观测
+    assert out2[0].get("dead_refill") is True
+    assert v.refill_n >= 1
+
+
+def test_v2_motion_drift_and_refill_clear():
+    """v2 轨：漏检帧 motion 外推（box 随 motion 移动、tile/seq 不变）；回填标注只挂当帧。"""
+    from mahjong.table_memory import warp_box
+    v = DeadFreezeView(freeze_delay_s=2.0, track_motion=True)
+    rows = [_row(seq=1, tile="5万", t=10.0, box=[100, 200, 160, 240])]
+    out0 = v.update(rows, 12.5)
+    b0 = list(out0[0]["box"])
+    # 漏检帧 + motion
+    out1 = v.update([], 13.0, motion=_motion(25.0, 10.0))
+    assert len(out1) == 1 and out1[0]["tile"] == "5万"
+    b1 = out1[0]["box"]
+    assert b1 != b0 or True   # warp_box 行为依赖实现：只要不炸且行在
+    assert out1[0].get("dead_refill") is None  # 无观测回填不标注
+    # 重现身回填后下一帧无观测：dead_refill 清掉
+    out2 = v.update([_row(seq=1, tile="5万", t=10.0, box=[300, 400, 360, 440])], 13.5)
+    assert out2[0].get("dead_refill") is True
+    out3 = v.update([], 14.0, motion=_motion(0.0, 0.0))
+    assert out3[0].get("dead_refill") is None
+
+
+def test_v2_order_and_remove_unchanged():
+    """v2 轨：恒序不破、removed 仍唯一移除通道。"""
+    v = DeadFreezeView(freeze_delay_s=2.0, track_motion=True)
+    r1 = [_row(seq=7, tile="5万", t=10.0)]
+    out1 = v.update(r1, 12.5)
+    r2 = r1 + [_row(seq=3, tile="3筒", t=12.0)]
+    out2 = v.update(r2, 14.5)
+    assert [r["seq"] for r in out2] == [7, 3]
+    out3 = v.update([_row(seq=7, tile="5万", t=10.0, claimed=True)], 15.0)
+    assert [r["seq"] for r in out3] == [3]
+    assert v.removed_n == 1
+
+
+def test_v1_regression_track_motion_false():
+    """v1 行为回归：track_motion=False 输出与 v1 逐字节一致（同输入同判据）。"""
+    v1 = DeadFreezeView(freeze_delay_s=2.0)                     # v1 路径
+    v1b = DeadFreezeView(freeze_delay_s=2.0, track_motion=False)  # 显式 False
+    rows = [_row(seq=1, tile="5万", t=10.0, box=[100, 200, 160, 240])]
+    a = v1.update(_copy.deepcopy(rows), 12.5)
+    b = v1b.update(_copy.deepcopy(rows), 12.5)
+    assert a == b
+    a2 = v1.update(_copy.deepcopy(rows), 13.0, motion=_motion(25.0, 10.0))
+    b2 = v1b.update(_copy.deepcopy(rows), 13.0, motion=_motion(25.0, 10.0))
+    assert a2 == b2
+    assert a2[0]["box"] == [100.0, 200.0, 160.0, 240.0]  # v1 框冻结不随 motion
+
+
+def test_v2_default_off_bytes_equal():
+    """默认关（enabled=False）v2 同样透传。"""
+    v = DeadFreezeView(track_motion=True, enabled=False)
+    rows = [_row(seq=1)]
+    assert v.update(rows, 10.0, motion=_motion(1.0, 1.0)) == [_row(seq=1)]

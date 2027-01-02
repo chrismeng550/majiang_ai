@@ -36,11 +36,17 @@ def _row_t(r: Mapping[str, Any]) -> float:
 
 
 class DeadFreezeView:
-    """死牌冻结显示表：输入落账事件，输出冻结显示表。"""
+    """死牌冻结显示表：输入落账事件，输出冻结显示表。
 
-    def __init__(self, *, freeze_delay_s: float = 2.0, enabled: bool = True):
+    v2 双轨（track_motion=True，接口 dead_freeze_interface_v2.md）：牌名/顺序仍冻结，
+    位置随 motion 轻随动 + 同 seq 观测重现回填（dead_refill=True 标注，牌名不回改）。
+    """
+
+    def __init__(self, *, freeze_delay_s: float = 2.0, enabled: bool = True,
+                 track_motion: bool = False):
         self.freeze_delay_s = float(freeze_delay_s)
         self.enabled = bool(enabled)
+        self.track_motion = bool(track_motion)
         self._table: dict[int, dict[str, Any]] = {}   # seq -> 冻结行
         self._seq_order: list[int] = []               # slot 顺序（恒序）
         self._first_t_seen: dict[int, float] = {}     # seq -> 首次观测 t（freeze_delay 计时）
@@ -48,6 +54,7 @@ class DeadFreezeView:
         self.added_n = 0
         self.removed_n = 0
         self.rejected_n = 0
+        self.refill_n = 0
         self.tables_out_n = 0
 
     # ------------------------------------------------------------------
@@ -154,12 +161,54 @@ class DeadFreezeView:
         self._last_out = out
         return out
 
-    def update(self, rows: Sequence[Mapping[str, Any]], t: float) -> list[dict]:
-        """一步式：derive_events → on_ledger_events → freeze_table。"""
+    def update(self, rows: Sequence[Mapping[str, Any]], t: float, motion: Any = None) -> list[dict]:
+        """一步式：derive_events → on_ledger_events → freeze_table（v2 时 motion 随动+回填）。"""
         if not self.enabled:
             return [dict(r) for r in (rows or ()) if isinstance(r, Mapping)]
         self.on_ledger_events(self.derive_events(rows, t))
+        if self.track_motion:
+            self._apply_v2(rows, motion)
+            out = [dict(self._table[s], box=list(self._table[s]["box"])) for s in self._seq_order]
+            self.tables_out_n += 1
+            self._last_out = out
+            return out
         return self.freeze_table()
+
+    def _apply_v2(self, rows: Sequence[Mapping[str, Any]], motion: Any) -> None:
+        """v2 双轨：位置轻随动 + 同 seq 观测回填（牌名/顺序/移除通道不变）。"""
+        from .table_memory import warp_box
+        # 1) 位置轻随动：无观测回写的槽按 motion 外推
+        for s in self._seq_order:
+            e = self._table[s]
+            e.pop("dead_refill", None)
+            if motion is not None and e.get("box"):
+                try:
+                    wb = warp_box(e["box"], motion)
+                    if wb is not None:
+                        e["box"] = [float(v) for v in wb[:4]]
+                except Exception:
+                    pass
+        # 2) 同 seq 观测回填：观测框回写、牌名不回改、dead_refill 标注
+        for r in rows or ():
+            if not isinstance(r, Mapping):
+                continue
+            try:
+                seq = int(r.get("seq") if r.get("seq") is not None else r.get("track_id"))
+            except (TypeError, ValueError):
+                continue
+            if seq not in self._table:
+                continue
+            box = r.get("box")
+            if not _box_ok(box):
+                continue
+            e = self._table[seq]
+            nb = [float(v) for v in list(box)[:4]]
+            if e["box"] != nb:
+                e["box"] = nb
+                e["dead_refill"] = True
+                self.refill_n += 1
+            else:
+                e.pop("dead_refill", None)
 
     def reset(self) -> None:
         self._table.clear()

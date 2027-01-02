@@ -481,15 +481,32 @@ def _apply_river_tail_view(
             out = _dt.update(out, float(t))
     # RT 第十五轮：死牌冻结显示表（默认关）。落账事件驱动：仅落账事件改变显示表，
     # 无事件帧输出上一表深拷贝（零跳动）；开关 0 时 If 门短路不 import，输出逐字节一致。
+    # RT 第十六轮 v2 双轨（接口 dead_freeze_interface_v2.md）：V2=1 时 track_motion=
+    # True（牌名顺序仍冻结、框位置按 motion 轻随动、同 seq 观测重现回填 dead_refill
+    # 标注）；removed 仍唯一移除通道。开时产 res["dead_freeze_rows"] 增量键（glasses
+    # 消费成 view["dead_freeze_v2"]→HUD renderDeadFreeze）；默认关不加键。
+    # （并行披露：本块 v2 扩展首次落位后被 DS CENTRAL_REZOOM/DD MELD_SIDEBAND 块
+    # 同位写入覆盖丢失一次，按 R16 留痕重放恢复——与 DD 侧披露同型事故。）
     if _ov_flag_tail(record, "MAHJONG_DEAD_FREEZE_VIEW", "0"):
         from .dead_freeze_view import DeadFreezeView
         _dfv = getattr(record, "_dead_freeze_view", None)
         if _dfv is None:
             from .river_live_preset import ov_float as _rlf_dfv
-            _dfv = DeadFreezeView(freeze_delay_s=_rlf_dfv(record, "MAHJONG_DEAD_FREEZE_DELAY", 2.0))
+            _dfv = DeadFreezeView(
+                freeze_delay_s=_rlf_dfv(record, "MAHJONG_DEAD_FREEZE_DELAY", 2.0),
+                track_motion=_ov_flag_tail(record, "MAHJONG_DEAD_FREEZE_V2", "0") == "1",
+            )
             record._dead_freeze_view = _dfv
             record._river_epoch = int(getattr(record, "_river_epoch", 0) or 0) + 1
-        out = _dfv.update(out, float(t))
+        out = _dfv.update(out, float(t), motion=getattr(record, "_last_motion", None))
+        res["dead_freeze_rows"] = {
+            "enabled": True, "mode": "v2" if _dfv.track_motion else "v1",
+            "frozen_n": len(_dfv._table) if hasattr(_dfv, "_table") else 0,
+            "added_n": int(getattr(_dfv, "added_n", 0) or 0),
+            "removed_n": int(getattr(_dfv, "removed_n", 0) or 0),
+            "refill_n": int(getattr(_dfv, "refill_n", 0) or 0),
+            "rows": list(out) if isinstance(out, list) else [],
+        }
     return out
 
 
@@ -1320,6 +1337,52 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                     _od_snap = snapshot_for_display(_esh_od)
                     if _od_snap is not None:
                         res["owner_display_inputs"] = _od_snap
+        # 中央二次识别显示层（DS 第十五/十六轮，MAHJONG_CENTRAL_REZOOM 默认 0）：对当帧
+        # 中央区桌面行按行身份喂裁剪放大+多帧投票器，结果只写显示面 res["rezoom_debug"]
+        # （投票史可见，验收画面/glasses 消费用），判定零碰——不改行 tile/conf、不删行、
+        # 不换序。开关 0 时 If 门短路零调用、res 键集合逐字节等价；无 frame（回放态）跳过
+        # （诚实：不造假数据）；DEBUG_VIEW=0 时跑识别但不落键（成本面开关分离）。会话级
+        # voter 单例挂 record._rezoom_voter。
+        if _ov_flag_tail(record, "MAHJONG_CENTRAL_REZOOM", "0"):
+            with contextlib.suppress(Exception):
+                if frame is not None:
+                    _rzv = getattr(record, "_rezoom_voter", None)
+                    if _rzv is None:
+                        from .rezoom_vote import CentralRezoomVoter, rezoom_debug_view as _rz_debug_view
+                        _rzv = CentralRezoomVoter()
+                        record._rezoom_voter = _rzv
+                    _rz_dbg: dict[str, Any] = {}
+                    for _rz_row in visible:
+                        if _rz_row.get("meld") or _rz_row.get("claimed"):
+                            continue
+                        _rz_box = _rz_row.get("box")
+                        if not _rz_box or len(_rz_box) < 4:
+                            continue
+                        _rz_key = (f"{round(float(t), 3):.3f}:{round(float(_rz_box[0]))}:"
+                                   f"{round(float(_rz_box[1]))}")
+                        _rz_out = _rzv.update(
+                            frame, _rz_box, float(t), _rz_key,
+                            prior_tile=str(_rz_row.get("tile") or ""),
+                            prior_conf=float(_rz_row.get("conf") or 0.0),
+                        )
+                        if _rz_debug_view():
+                            _rz_dbg[_rz_key] = {
+                                "tile": _rz_out["tile"], "n_votes": _rz_out["n_votes"],
+                                "changed": _rz_out["changed"], "vote_hist": _rz_out["vote_hist"],
+                            }
+                    if _rz_dbg:
+                        res["rezoom_debug"] = _rz_dbg
+        # 副露候选显示数据层（DD 第十六轮，MAHJONG_MELD_SIDEBAND 默认 0）：旁路事件层
+        # （meld_sideband.events，v1 冻结 API）→ res["meld_sideband_inputs"] 紧凑 dict，
+        # 由 glasses 视图装配消费成 view["meld_candidate_display_v2"]（纯增量键）。
+        # 本块只读 mem 快照、不参与判定；开关 0 时 If 门短路零调用、res 键集合逐字节
+        # 等价（含 API 面）。schema 冻结于 docs/副露候选HUD显示接口_v2.md。
+        # （并行披露：本块首次插入于 OWNER_DISPLAY 块后，被 DS CENTRAL_REZOOM 块
+        # 同位插入覆盖丢失一次，本侧重放恢复——与 Qwen _auto_worker 块 RT 剥离重放同型。）
+        if _ov_flag_tail(record, "MAHJONG_MELD_SIDEBAND", "0"):
+            with contextlib.suppress(Exception):
+                from .meld_sideband import events as _msb_events
+                res["meld_sideband_inputs"] = _msb_events(memory)
         res["table_tracks"] = tracked
         res["auto_fixes"] = list(memory.fixes[-4:])
         res["turn"] = memory.summary()

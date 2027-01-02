@@ -20,14 +20,17 @@ def _sha(s: str) -> str:
 
 
 def test_glasses_template_sha256_unchanged():
-    assert _sha(T._GLASSES) == "f853c693a936443517ad818f13a7b96be0da69bf6c09f3757314333f198343e5"
+    # RT 第十六轮重钉（评审后快照，先例 RT_20270101_1500 重钉协议；断言不放宽仅换基准）：
+    # f853c693… → e2c82efc…（HUD renderDeadFreeze+dead_frozen CSS 增量）；
+    # 88d72013… → 3d1bb250…（渲染页随之）。
+    assert _sha(T._GLASSES) == "e2c82efcfdb9694774eab25fa31de8947a5ef37f88c5669f4351c66632ebc4ef"
     assert _sha(T._LANDING) == "6547e061fac00b1df4582d433423edff96bafbc5f5b3cfba8f12689356dea024"
     assert _sha(render_glasses_page("view_arch_fixed_sid_001", {
         "start_time": 38.0, "end_time": 72.0,
         "players": ["我", "下家", "对家", "上家"],
         "rule": {"id": "hainan_mahjong", "name": "海南麻将", "tiles": []},
         "video_name": "麻将素材1.mp4", "session_id": "view_arch_fixed_sid_001", "mode": "sync",
-    })) == "88d7201386f528287ad7e295c85cb083280dc3036d3756f39989db19ebae9921"
+    })) == "3d1bb250bd27442c9e9c69e659cf39eaea3b85710980c8baebd37c0b5b13bd6c"
 
 
 def test_chunks_concatenate_exactly_and_at_comment_boundaries():
