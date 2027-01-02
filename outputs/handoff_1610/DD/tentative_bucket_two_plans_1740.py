@@ -45,6 +45,87 @@ SEG = "dense_100_145"
 OUT = HERE / "tentative_bucket_two_plans_1740.json"
 
 
+def _gt_real_alignment(on_discard: list[dict], matched: list[dict],
+                       tentative_bucket: list[dict]) -> dict:
+    """DD 第十一轮任务2：两预案 × GT 真实分母对齐预案（只读真实 gt_checked 产物）。
+
+    shadow 行 ↔ GT 条目对齐三要素（与 DS c1_rejudge join 口径一致并显式化）：
+    - 时间段：(tile, |Δt|≤1.0s)——GT t 与影子行 first_t 容差 join（owner 对账接口同款）；
+    - 事件类型：GT owner='unknown' 的条目不进一致率分母（unknown 不背书）；
+      owner 非 unknown 的存活条目才参与 agree/disagree；
+    - 去重规则：GT 侧"同一次打牌"已由用户合并规则落库（第52条承载 t150.08+t150.88、
+      第20条承载 t98.77+t101.83）；影子侧每 confirmed 行恰一条（一牌一账）——
+      一条 GT 最多 join 一条影子行（取 Δt 最近），不重复计数。
+    真实分母个位数波动声明：GT 存活 11 条中 owner=unknown 3 条 → 候选分母至多 8；
+    join 命中数取决于 (tile,±1s) 实际匹配，个位数波动（±1~2 条/次重放或口径微调）
+    属预期形态，不构成口径漂移——每次实跑以当次数字为准并注明 GT sha16。
+    """
+    import json as _json
+    gt_path = ROOT / "outputs" / "handoff_1720" / "X3" / "user_first_run" / "gt_checked_60-160_gt_v1.json"
+    if not gt_path.exists():
+        return {"error": "gt_checked 产物不在场"}
+    gt = _json.loads(gt_path.read_text(encoding="utf-8"))
+    gt_items = []
+    for pv in gt.get("passes", {}).values():
+        for ev in pv.get("events", []):
+            gt_items.append(ev)
+    gt_total = len(gt_items)
+    gt_unknown = sum(1 for e in gt_items if e.get("owner") == "unknown")
+    gt_valid = [e for e in gt_items if e.get("owner") != "unknown"]
+
+    def _join(tile, t, pool):
+        cands = [r for r in pool
+                 if str(r.get("tile") or "") == tile
+                 and abs(float(r.get("first_t") or r.get("t") or 0) - t) <= 1.0]
+        return min(cands, key=lambda r: abs(float(r.get("first_t") or r.get("t") or 0) - t)) if cands else None
+
+    plans_real = {}
+    for plan, pool in (("甲", matched + tentative_bucket), ("乙", matched)):
+        agree = disagree = unjoined = gt_unknown_skip = 0
+        detail = []
+        for e in gt_valid:
+            tile, t, owner = str(e.get("tile") or ""), float(e.get("t") or 0.0), str(e.get("owner") or "")
+            best = _join(tile, t, pool)
+            if best is None:
+                unjoined += 1
+                detail.append({"t": t, "tile": tile, "gt_owner": owner, "join": "no_shadow_row"})
+                continue
+            # 影子行 owner 本段几乎全空（resolutions 未决）——预演只判 join 命中，
+            # agree/disagree 需真实 owner 回填（r8_c1_rejudge OPEN 实跑出真值）。
+            detail.append({"t": t, "tile": tile, "gt_owner": owner,
+                           "join": f"shadow_lid={best.get('lid')}", "owner_pending": True})
+            agree += 0  # 占位：真值由 DS OPEN 实跑出
+        plans_real[plan] = {
+            "join_pool_rows": len(pool),
+            "gt_valid_entries": len(gt_valid),
+            "join_hit": sum(1 for d in detail if str(d.get("join", "")).startswith("shadow_lid")),
+            "unjoined": unjoined,
+            "owner_pending_note": ("影子行 owner 空（owner_resolutions 未决）——agree/disagree "
+                                   "真值待 DS r8_c1_rejudge.py OPEN 实跑回填；本预案只锁"
+                                   " join 命中形态与分母候选界"),
+            "detail": detail[:20],
+        }
+    return {
+        "gt_source": str(gt_path),
+        "gt_total_entries": gt_total,
+        "gt_unknown_entries": gt_unknown,
+        "gt_valid_entries": len(gt_valid),
+        "denominator_candidate_note": (f"GT 存活 {gt_total} 条中 unknown {gt_unknown} 条 → "
+                                       f"候选分母至多 {len(gt_valid)}；join 命中个位数波动"
+                                       f"（±1~2 条）属预期形态非口径漂移，每次实跑以当次"
+                                       f"数字为准并注明 GT sha16"),
+        "alignment_rules": {
+            "时间段": "(tile, |Δt|≤1.0s)（owner 对账接口同款）",
+            "事件类型": "GT owner=unknown 不进分母；owner 非 unknown 才参与 agree/disagree",
+            "去重": ("GT 侧同一次打牌已由用户合并规则落库（第52条=150.08+150.88、"
+                   "第20条=98.77+101.83）；影子侧每 confirmed 行恰一条；一条 GT 最多"
+                   "join 一条影子行（Δt 最近），不重复计数"),
+        },
+        "plans_real": plans_real,
+        "verdict": "ALIGNMENT_PLAN_ONLY（join 形态预演；一致率真值待 DS OPEN 实跑）",
+    }
+
+
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description="tentative 桶两预案数字预演（REHEARSAL_ONLY，不预判裁决）")
@@ -134,8 +215,17 @@ def main() -> int:
                     "5 行排除在 owner 判读外（DD 未确认为正式弃牌，GT 不必背书）"),
         }
 
-    # 4) 真实 GT 现状对照（只读 BLOCKED 状态，不出一致率）
-    gt_status = "BLOCKED（已核 8/未核 82，DS R8/R9 转告口径；OPEN 后 r8_c1_rejudge.py 复跑即出真值）"
+    # 4) GT 进度口径（DD 第十一轮任务1 更新，勿沿用旧"已核8/未核82"）：
+    # 新3 第十轮（df016b5）82 条一次性盲判表落定 → 105/105 全核完 → 真实 gate OPEN
+    # （declaration=0，ds_consumer_real_gate_report.json 实跑 OPEN 已核 11/未核 0）。
+    # 62 张时间条盲判（留6/删50/不确定删6）是**判定过程**；判定表落库后 GT 产物
+    # 只保留真实事件（keep 1 + edit 10 = 存活 11，独立事件 11）——"62 张"是判定
+    # 表行数不是 GT 事件数，两者关系：62 判定 → 105 条全核 → 11 条存活进产物。
+    gt_status = ("OPEN（新3 第十轮 df016b5：105/105 全核完，declaration=0；"
+                 "DS ds_consumer_real_gate_report.json 实跑 OPEN 已核 11/未核 0；"
+                 "判定过程=62 张时间条盲判表 留6/删50/不确定删6，判定表落库后 "
+                 "keep 1 + edit 10 = 存活 11 条进 GT 产物，独立事件 11；"
+                 "62 张是判定表行数非 GT 事件数）")
 
     out = {
         "seg": SEG,
@@ -149,6 +239,8 @@ def main() -> int:
             "tentative_lids": sorted(b["lid"] for b in tentative_bucket),
         },
         "two_plans": plans,
+        # DD 第十一轮任务2：两预案与 GT 真实分母对齐预案（只读真实 GT 产物，不改判读）
+        "gt_real_denominator_alignment": _gt_real_alignment(on_discard, matched, tentative_bucket),
         "口径注记": ("两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；"
                   "判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；"
                   "真实 GT OPEN 后按裁决选口径：预案乙（不计入）现状直接复跑 DS "

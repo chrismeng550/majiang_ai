@@ -36,7 +36,138 @@
    "语义": "5 行排除在 owner 判读外（DD 未确认为正式弃牌，GT 不必背书）"
   }
  },
+ "gt_real_denominator_alignment": {
+  "gt_source": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1720\\X3\\user_first_run\\gt_checked_60-160_gt_v1.json",
+  "gt_total_entries": 11,
+  "gt_unknown_entries": 3,
+  "gt_valid_entries": 8,
+  "denominator_candidate_note": "GT 存活 11 条中 unknown 3 条 → 候选分母至多 8；join 命中个位数波动（±1~2 条）属预期形态非口径漂移，每次实跑以当次数字为准并注明 GT sha16",
+  "alignment_rules": {
+   "时间段": "(tile, |Δt|≤1.0s)（owner 对账接口同款）",
+   "事件类型": "GT owner=unknown 不进分母；owner 非 unknown 才参与 agree/disagree",
+   "去重": "GT 侧同一次打牌已由用户合并规则落库（第52条=150.08+150.88、第20条=98.77+101.83）；影子侧每 confirmed 行恰一条；一条 GT 最多join 一条影子行（Δt 最近），不重复计数"
+  },
+  "plans_real": {
+   "甲": {
+    "join_pool_rows": 40,
+    "gt_valid_entries": 8,
+    "join_hit": 1,
+    "unjoined": 7,
+    "owner_pending_note": "影子行 owner 空（owner_resolutions 未决）——agree/disagree 真值待 DS r8_c1_rejudge.py OPEN 实跑回填；本预案只锁 join 命中形态与分母候选界",
+    "detail": [
+     {
+      "t": 60.0,
+      "tile": "北",
+      "gt_owner": "对家",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 76.41,
+      "tile": "白板",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 98.77,
+      "tile": "四萬",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 115.03,
+      "tile": "7筒",
+      "gt_owner": "我",
+      "join": "shadow_lid=51",
+      "owner_pending": true
+     },
+     {
+      "t": 135.67,
+      "tile": "1筒",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 150.08,
+      "tile": "二筒",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 67.86,
+      "tile": "发财",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 70.2,
+      "tile": "1条",
+      "gt_owner": "下家",
+      "join": "no_shadow_row"
+     }
+    ]
+   },
+   "乙": {
+    "join_pool_rows": 35,
+    "gt_valid_entries": 8,
+    "join_hit": 1,
+    "unjoined": 7,
+    "owner_pending_note": "影子行 owner 空（owner_resolutions 未决）——agree/disagree 真值待 DS r8_c1_rejudge.py OPEN 实跑回填；本预案只锁 join 命中形态与分母候选界",
+    "detail": [
+     {
+      "t": 60.0,
+      "tile": "北",
+      "gt_owner": "对家",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 76.41,
+      "tile": "白板",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 98.77,
+      "tile": "四萬",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 115.03,
+      "tile": "7筒",
+      "gt_owner": "我",
+      "join": "shadow_lid=51",
+      "owner_pending": true
+     },
+     {
+      "t": 135.67,
+      "tile": "1筒",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 150.08,
+      "tile": "二筒",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 67.86,
+      "tile": "发财",
+      "gt_owner": "我",
+      "join": "no_shadow_row"
+     },
+     {
+      "t": 70.2,
+      "tile": "1条",
+      "gt_owner": "下家",
+      "join": "no_shadow_row"
+     }
+    ]
+   }
+  },
+  "verdict": "ALIGNMENT_PLAN_ONLY（join 形态预演；一致率真值待 DS OPEN 实跑）"
+ },
  "口径注记": "两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；真实 GT OPEN 后按裁决选口径：预案乙（不计入）现状直接复跑 DS r8_c1_rejudge.py 即出真值；预案甲（计入）需 DS 侧 join 池扩桶后复跑（DS 地盘，届时裁决后由 DS 施工）；本预演只落分母形态界，不预判裁决",
- "gt_status_now": "BLOCKED（已核 8/未核 82，DS R8/R9 转告口径；OPEN 后 r8_c1_rejudge.py 复跑即出真值）",
+ "gt_status_now": "OPEN（新3 第十轮 df016b5：105/105 全核完，declaration=0；DS ds_consumer_real_gate_report.json 实跑 OPEN 已核 11/未核 0；判定过程=62 张时间条盲判表 留6/删50/不确定删6，判定表落库后 keep 1 + edit 10 = 存活 11 条进 GT 产物，独立事件 11；62 张是判定表行数非 GT 事件数）",
  "verdict": "REHEARSAL_ONLY"
 }
