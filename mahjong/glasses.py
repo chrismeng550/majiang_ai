@@ -219,6 +219,21 @@ def build_glasses_view(
         if _msb_view is not None:
             view["meld_candidate_display_v2"] = _msb_view
             view["notes"] = list(view["notes"]) + [str(_msb_view.get("summary_note") or "")]
+    # RT 第十六轮：死牌冻结显示表 HUD 消费（默认关）。auto["dead_freeze_rows"] 仅在
+    # live 侧 MAHJONG_DEAD_FREEZE_VIEW=1 时由 _apply_river_tail_view 塞入 res；
+    # 默认关时键不存在、view 键集合逐字节不变。纯显示增量：不参与本视图任何判定。
+    # （并行披露：本块曾随 RT R16 交付后被 git restore 误回滚丢失一次，按留痕重放恢复。）
+    _dfr = auto.get("dead_freeze_rows") if auto_available else None
+    if isinstance(_dfr, Mapping) and _dfr.get("enabled"):
+        view["dead_freeze_v2"] = {
+            "enabled": True, "mode": _dfr.get("mode") or "v1",
+            "frozen_n": int(_dfr.get("frozen_n") or 0),
+            "added_n": int(_dfr.get("added_n") or 0), "removed_n": int(_dfr.get("removed_n") or 0),
+            "refill_n": int(_dfr.get("refill_n") or 0),
+            "rows": [{"tile": str(r.get("tile") or "?"), "seq": r.get("seq"),
+                      "box": r.get("box"), "first_t": r.get("first_t"),
+                      "dead_refill": bool(r.get("dead_refill"))} for r in (_dfr.get("rows") or [])],
+        }
     return view
 
 
