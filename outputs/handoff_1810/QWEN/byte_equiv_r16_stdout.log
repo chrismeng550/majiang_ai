@@ -1,0 +1,52 @@
+{
+ "baseline": "HEAD 82bae32 + v2 影子（本轮 mahjong/event_shadow.py）",
+ "flag": "MAHJONG_EVENT_LAYER_SHADOW",
+ "scenarios": {
+  "peng_absorb": {
+   "frames": 7,
+   "api_payloads_byte_identical_per_frame": true,
+   "hook_writeback_detections": 0,
+   "shadow_frames_consumed": 7,
+   "shadow_error": "",
+   "shadow_tables_sha256": "fd23df07e66a7b9a",
+   "byte_identical": true
+  },
+  "chi_absorb": {
+   "frames": 7,
+   "api_payloads_byte_identical_per_frame": true,
+   "hook_writeback_detections": 0,
+   "shadow_frames_consumed": 7,
+   "shadow_error": "",
+   "shadow_tables_sha256": "494b2b48a3a6d3ec",
+   "byte_identical": true
+  },
+  "gang_visual4": {
+   "frames": 2,
+   "api_payloads_byte_identical_per_frame": true,
+   "hook_writeback_detections": 0,
+   "shadow_frames_consumed": 2,
+   "shadow_error": "",
+   "shadow_tables_sha256": "fad624c20f2a3f34",
+   "byte_identical": true
+  },
+  "no_meld": {
+   "frames": 7,
+   "api_payloads_byte_identical_per_frame": true,
+   "hook_writeback_detections": 0,
+   "shadow_frames_consumed": 7,
+   "shadow_error": "",
+   "shadow_tables_sha256": "0e494fd73d241edc",
+   "byte_identical": true
+  },
+  "multi_meld": {
+   "frames": 15,
+   "api_payloads_byte_identical_per_frame": true,
+   "hook_writeback_detections": 0,
+   "shadow_frames_consumed": 15,
+   "shadow_error": "",
+   "shadow_tables_sha256": "dea09989b86da7af",
+   "byte_identical": true
+  }
+ },
+ "verdict": "BYTE_IDENTICAL_FLAG_OFF_EQUIVALENT"
+}

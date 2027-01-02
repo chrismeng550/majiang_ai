@@ -1,0 +1,123 @@
+{
+ "version": "k1_late_absorb_ab_v1",
+ "gt_sha256_16": "7e876951792313d2",
+ "denom_small_sample_declaration": "定版 GT 11 条/非 unknown 8 条，join n≤8 ≪ 60 无统计意义，off/on 对照只作方向证据不构成质量结论不外推。",
+ "runs": {
+  "off": {
+   "hash": "43e9944170a4ca86",
+   "summary_keys": {
+    "rows_discard": 88,
+    "rows_unknown": 11,
+    "rows_dropped": 156,
+    "owner_covered_discards": 16,
+    "late_absorb_links": null
+   },
+   "late_absorb_links_n": 0,
+   "late_absorb_links": [],
+   "target_7tong_1153": {
+    "lid": 51,
+    "kind": "discard",
+    "first_t": 115.3,
+    "owner": "下家",
+    "source": "rotation",
+    "confidence": 0.5,
+    "contradiction": "新轮转推断被既有高置信推翻（rotation）"
+   },
+   "gt_join": {
+    "n": 1,
+    "agree": 0,
+    "detail": [
+     {
+      "gt_t": 115.03,
+      "gt_tile": "7筒",
+      "gt_owner": "我",
+      "lid": 51,
+      "row_t": 115.3,
+      "dt": 0.27,
+      "owner": "下家",
+      "source": "rotation",
+      "agree": false
+     }
+    ]
+   }
+  },
+  "on": {
+   "hash": "cb3cf361cde654c5",
+   "summary_keys": {
+    "rows_discard": 88,
+    "rows_unknown": 11,
+    "rows_dropped": 156,
+    "owner_covered_discards": 19,
+    "late_absorb_links": 1
+   },
+   "late_absorb_links_n": 1,
+   "late_absorb_links": [
+    {
+     "linkid": 74,
+     "t": 115.9,
+     "left": [
+      "ledger",
+      48
+     ],
+     "right": [
+      "ledger",
+      51
+     ],
+     "kind": "late_absorb",
+     "reason": "手差分 unknown lid48@113.8 向晚到同名桌行 lid51@115.3 提供手证据链（行本体不改写）"
+    }
+   ],
+   "target_7tong_1153": {
+    "lid": 51,
+    "kind": "discard",
+    "first_t": 115.3,
+    "owner": "我",
+    "source": "hand_internal_late",
+    "confidence": 0.5,
+    "contradiction": ""
+   },
+   "gt_join": {
+    "n": 1,
+    "agree": 1,
+    "detail": [
+     {
+      "gt_t": 115.03,
+      "gt_tile": "7筒",
+      "gt_owner": "我",
+      "lid": 51,
+      "row_t": 115.3,
+      "dt": 0.27,
+      "owner": "我",
+      "source": "hand_internal_late",
+      "agree": true
+     }
+    ]
+   }
+  }
+ },
+ "inbase_off": {
+  "rows_discard": 99,
+  "target_7tong_1153": {
+   "lid": 51,
+   "owner": "下家",
+   "source": "rotation"
+  }
+ },
+ "verdict_lines": {
+  "L1_机制线触发": true,
+  "L2_目标线7筒归我": true,
+  "L3_副作用线_join退化": false,
+  "L3_agree_off_on": "0/1 -> 1/1",
+  "L3_翻转_regress": [],
+  "L3_翻转_gain": [
+   [
+    115.03,
+    "7筒"
+   ]
+  ],
+  "净变化_gain减regress": 1,
+  "L4_覆盖线降幅>5pp": false,
+  "cover_off_on": "16->19",
+  "放弃条款命中(任L1/L2不成立或L3/L4显形)": false
+ }
+}

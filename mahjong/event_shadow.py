@@ -64,6 +64,20 @@ CONFIRM_MIN_HITS = 2
 ALIAS_IOU_GATE_ENV = "MAHJONG_SHADOW_ALIAS_IOU"
 ALIAS_IOU_MIN = 0.55
 
+# Qwen R16（1810 第十六轮，大脑派工 K1 吸收时序修复）：unknown 先落定后桌行仍可吸收手锚。
+# 背景（outputs/handoff_1810/QWEN/7筒115.03归属考古_v1.md）：手差分候选按 unknown 门槛先落定
+# 关闭后，晚到的同名桌行两条既有吸收路径全失效（`_absorb_hand_provenance` 与 `_settle_pass`
+# 尾部 absorb 循环只吞 status=="open"），且 internal 0.5 软锚不进 `_owner_pass` 的 fixed 集，
+# 行落 gap 被轮转相位填充 → 我打的牌被判给邻座（7筒@115.3 实测判下家）。
+# 开=1 时两环同补：①桌 discard 行落定后向窗内（LATE_ABSORB_WINDOW_S）同名
+# `hand_inferred_no_track` unknown 行追加 link kind=late_absorb（不删行、不改写行本体、
+# 不回填 anchor 字段——v2 link-only 纪律保持）；②`_owner_pass` fixed 集特批收
+# 该桌行为 ("我","hand_internal_late",0.5) 软固定点，阻断 gap 轮转。
+# 默认关=零 link、零 fixed、零计数差异，表哈希与基线逐字节等价（同 ALIAS_IOU 门型）。
+LATE_ABSORB_GATE_ENV = "MAHJONG_SHADOW_LATE_ABSORB"
+LATE_ABSORB_WINDOW_S = 4.0   # 与既有 absorb 窗口 4.0s 同源常量
+
+
 
 def boxes_iou(b1: Any, b2: Any) -> float | None:
     """两 box [x1,y1,x2,y2] 的 IoU；任一侧缺失/非法返回 None（不可验证）。"""
@@ -129,7 +143,8 @@ DROP_REASONS: dict[str, str] = {
 KIND_OBS = ("hand_multiset", "hand_hint", "hand_hint_internal", "table_candidate", "meld_claim", "turn_state")
 KIND_ROW = ("discard", "meld", "unknown")
 KIND_LINK = ("provenance", "consumes_hint", "consumes_hint_internal", "claim", "supersedes",
-             "rename_supersedes", "alias_of", "dead_ledger_assoc", "hint_expired", "meld_from")
+             "rename_supersedes", "alias_of", "dead_ledger_assoc", "hint_expired", "meld_from",
+             "late_absorb")   # R16 K1 门开才产（默认关零产）；不入 _superseded_lids（非改名链）
 
 
 @dataclass
@@ -232,6 +247,9 @@ class EventShadow:
         # Qwen R9：C4 空间一致性 alias 门（默认关=逐字节等价；构造时读一次会话级 env）
         self.alias_iou_gate = os.environ.get(ALIAS_IOU_GATE_ENV, "0") not in ("0", "false", "off", "no", "")
         self.alias_gate_rejects = 0   # 门开时：同名同刻但空间不可验证/IoU<0.55 被拒归族的显式计数
+        # Qwen R16：K1 late-absorb 门（默认关=逐字节等价；构造时读一次会话级 env）
+        self.late_absorb_anchor = os.environ.get(LATE_ABSORB_GATE_ENV, "0") not in ("0", "false", "off", "no", "")
+        self.late_absorb_links = 0    # 门开时：unknown→桌行 late_absorb link 显式计数
         self.turn_order = tuple(str(p) for p in turn_order)
         self.log_path = Path(log_path) if log_path else None
         if self.log_path:
@@ -796,6 +814,35 @@ class EventShadow:
                         absorbed_cnt += 1
                         if absorbed_cnt >= 1:
                             break
+                # R16 K1（MAHJONG_SHADOW_LATE_ABSORB 门开）：上面既有 absorb 只吞 open 候选；
+                # 先落定关闭的 hand_inferred unknown 行改由本块向晚到桌行提供手证据链。
+                if self.late_absorb_anchor:
+                    self._late_absorb_unknown_rows(t, row, tile)
+
+    def _late_absorb_unknown_rows(self, t: float, row: LedgerRow, tile: str) -> None:
+        """R16 K1（门开才调用）：桌 discard 行向窗内已落定的同名 hand_inferred_no_track
+        unknown 行追加 late_absorb link。
+
+        边界（接口冻结 §3）：不删除/不改写 unknown 行本体、不回填桌行 anchor 字段
+        （v2 link-only 纪律）、不动 _key_taken/supersede/rename 链、每桌行至多吸 1 条；
+        late_absorb 不入 _superseded_lids（非改名链），unknown 行自身 owner 填充不变。
+        """
+        if row.track_id is None or not tile:
+            return
+        for u in reversed(self.rows):
+            if u is row or u.kind != "unknown" or u.track_id is not None:
+                continue
+            if u.reason_code != "hand_inferred_no_track" or str(u.tile) != str(tile):
+                continue
+            if abs(float(u.first_t) - float(row.first_t)) > LATE_ABSORB_WINDOW_S:
+                continue
+            if any(l.kind == "late_absorb" and l.right == ("ledger", row.lid) for l in self.links):
+                return   # 本桌行已吸收过一条
+            self._append_link(t, ("ledger", u.lid), ("ledger", row.lid), "late_absorb",
+                              f"手差分 unknown lid{u.lid}@{u.first_t} 向晚到同名桌行 "
+                              f"lid{row.lid}@{row.first_t} 提供手证据链（行本体不改写）")
+            self.late_absorb_links += 1
+            return
 
     def _key_taken(self, ce: CandidateEvent) -> int | None:
         if ce.track_id is not None:
@@ -904,6 +951,12 @@ class EventShadow:
             if lp in self.turn_order:
                 seed = self._next_of(lp)
         fixed: dict[int, tuple[str, str, float, str]] = {}
+        # R16 K1（门开）：late_absorb link 建 {桌行 lid: unknown lid} 映射，供 fixed 特批收软锚
+        la_map: dict[int, int] = {}
+        if self.late_absorb_anchor:
+            for l in self.links:
+                if l.kind == "late_absorb" and l.left[0] == "ledger" and l.right[0] == "ledger":
+                    la_map[int(l.right[1])] = int(l.left[1])
         for row in seq:
             if row.kind == "meld":
                 if row.owner in self.turn_order:
@@ -919,6 +972,17 @@ class EventShadow:
                         and prev.confidence >= 1.0 and prev.source not in ("hand_anchor", "meld_relay"):
                     contra = f"轮转/turn 期望 {prev.owner}，hand 锚硬约束重锚为 {a_owner}"
                 fixed[row.lid] = (a_owner, a_src, a_conf, contra)
+            elif self.late_absorb_anchor and row.lid in la_map:
+                # 特批口径（接口冻结 §4）：手差分证据（我手少一张该牌）+同名桌行 4s 窗 =
+                # "我打"软固定点（conf 0.5），阻断 gap 轮转相位填充。与 F8 病灶不同族：
+                # 内源证据即时自产、无超时把邻座牌锚成我的问题。既有 internal 软锚不进
+                # fixed 的缺口正是 K1 的一半，此处门控补上。
+                contra = ""
+                prev = latest.get(row.lid)
+                if prev is not None and prev.owner in self.turn_order and prev.owner != "我" \
+                        and prev.confidence >= 0.5 and prev.source not in ("hand_anchor", "meld_relay"):
+                    contra = f"轮转期望 {prev.owner}，late-absorb 手差分锚改判 我（软 0.5）"
+                fixed[row.lid] = ("我", "hand_internal_late", 0.5, contra)
         resolved: dict[int, tuple[str, str, float, str]] = dict(fixed)
         n = len(seq)
         i = 0
@@ -1060,6 +1124,10 @@ class EventShadow:
             # 门开时才增键（默认关=summary 形状与第八轮逐字节一致）
             summary["alias_iou_gate"] = True
             summary["alias_gate_rejects"] = self.alias_gate_rejects
+        if self.late_absorb_anchor:
+            # R16 K1 门开时才增键（默认关=summary 形状与 R15 逐字节一致）
+            summary["late_absorb_gate"] = True
+            summary["late_absorb_links"] = self.late_absorb_links
         return summary
 
     def dump_tables(self) -> dict[str, Any]:
