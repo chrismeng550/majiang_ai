@@ -1,0 +1,2 @@
+registered=138 consumed=159 exempt_param=22 exempt_legacy=0 placeholder=0 reserved=1 violations=0 zombies_unclassified=0
+OK: 未登记且未豁免的 MAHJONG_* 键为 0；僵尸键均在白名单内
