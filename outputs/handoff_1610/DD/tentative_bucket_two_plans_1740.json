@@ -167,7 +167,109 @@
   },
   "verdict": "ALIGNMENT_PLAN_ONLY（join 形态预演；一致率真值待 DS OPEN 实跑）"
  },
- "口径注记": "两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；真实 GT OPEN 后按裁决选口径：预案乙（不计入）现状直接复跑 DS r8_c1_rejudge.py 即出真值；预案甲（计入）需 DS 侧 join 池扩桶后复跑（DS 地盘，届时裁决后由 DS 施工）；本预演只落分母形态界，不预判裁决",
- "gt_status_now": "OPEN（新3 第十轮 df016b5：105/105 全核完，declaration=0；DS ds_consumer_real_gate_report.json 实跑 OPEN 已核 11/未核 0；判定过程=62 张时间条盲判表 留6/删50/不确定删6，判定表落库后 keep 1 + edit 10 = 存活 11 条进 GT 产物，独立事件 11；62 张是判定表行数非 GT 事件数）",
+ "actual_moment_join_replay": {
+  "actual_moment_source": "新3 第十轮盲判+第十一轮 note 时刻偏移声明 4 条（60.50/66.4-67.1/100.8/150.58）",
+  "条名时刻 vs 实际时刻": "口径A=GT t 字段原值（条名时刻，现状）；口径B=4 条已知偏移换用用户盲判实际打牌时刻重 join；时刻口径未定版（新3 裁决4 悬置）",
+  "join_replay_rows": [
+   {
+    "t_strip": 60.0,
+    "t_actual": 60.5,
+    "tile": "北",
+    "gt_owner": "对家",
+    "shifted": true,
+    "join_乙_m35_strip": null,
+    "join_乙_m35_actual": null,
+    "join_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null
+   },
+   {
+    "t_strip": 76.41,
+    "t_actual": 76.41,
+    "tile": "白板",
+    "gt_owner": "我",
+    "shifted": false,
+    "join_乙_m35_strip": null,
+    "join_乙_m35_actual": null,
+    "join_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null
+   },
+   {
+    "t_strip": 98.77,
+    "t_actual": 100.8,
+    "tile": "四萬",
+    "gt_owner": "我",
+    "shifted": true,
+    "join_乙_m35_strip": null,
+    "join_乙_m35_actual": null,
+    "join_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null
+   },
+   {
+    "t_strip": 115.03,
+    "t_actual": 115.03,
+    "tile": "7筒",
+    "gt_owner": "我",
+    "shifted": false,
+    "join_乙_m35_strip": 51,
+    "join_乙_m35_actual": 51,
+    "join_甲_m35_tent_strip": 51,
+    "join_甲_m35_tent_actual": 51
+   },
+   {
+    "t_strip": 135.67,
+    "t_actual": 135.67,
+    "tile": "1筒",
+    "gt_owner": "我",
+    "shifted": false,
+    "join_乙_m35_strip": null,
+    "join_乙_m35_actual": null,
+    "join_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null
+   },
+   {
+    "t_strip": 150.08,
+    "t_actual": 150.58,
+    "tile": "二筒",
+    "gt_owner": "我",
+    "shifted": true,
+    "join_乙_m35_strip": null,
+    "join_乙_m35_actual": null,
+    "join_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null
+   },
+   {
+    "t_strip": 67.86,
+    "t_actual": 66.7,
+    "tile": "发财",
+    "gt_owner": "我",
+    "shifted": true,
+    "join_乙_m35_strip": null,
+    "join_乙_m35_actual": null,
+    "join_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null
+   },
+   {
+    "t_strip": 70.2,
+    "t_actual": 70.2,
+    "tile": "1条",
+    "gt_owner": "下家",
+    "shifted": false,
+    "join_乙_m35_strip": null,
+    "join_乙_m35_actual": null,
+    "join_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null
+   }
+  ],
+  "summary": {
+   "gt_valid_entries": 8,
+   "shifted_entries": 4,
+   "any_join_hit_strip_moment": 1,
+   "any_join_hit_actual_moment": 1,
+   "note": "两口径 join 命中差异如实并列；全部为预案数（GT 未定版），定版后按裁决口径实跑才作首个数"
+  },
+  "verdict": "REPLAY_PLAN_ONLY"
+ },
+ "口径注记": "两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；GT 定版后按裁决选口径：预案乙（不计入）现状直接复跑 DS r8_c1_rejudge.py 即出真值；预案甲（计入）需 DS 侧 join 池扩桶后复跑（DS 地盘，届时裁决后由 DS 施工）；本预演只落分母形态界，不预判裁决；**GT 未定版（第33条仲裁悬置）前一切对照数字为预案数，不得作首个数**",
+ "gt_status_now": "OPEN 但未定版（gate 机制态 declaration=0 已核 11/未核 0；新3 第十一轮返工 2671ae1：第33条 7筒/我 双源冲突待用户仲裁，GT 不定版——定版条件=裁决 1-4 落定+重导出+DS 复跑留痕；本轮起 DD 全部对照数字按预案数口径标注，不得作首个数）",
  "verdict": "REHEARSAL_ONLY"
 }

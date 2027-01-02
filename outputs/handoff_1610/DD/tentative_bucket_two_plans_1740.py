@@ -126,6 +126,66 @@ def _gt_real_alignment(on_discard: list[dict], matched: list[dict],
     }
 
 
+def _actual_moment_replay(on_discard: list[dict], matched: list[dict],
+                          tentative_bucket: list[dict]) -> dict:
+    """DD 第十二轮任务1：join 重演预案——按实际打牌时刻 vs 条名时刻对照。
+
+    背景（新3 第十一轮返工裁决4）：GT 条目 t 字段现用**条名时刻**（预标/GEMMA 采集
+    时刻），用户盲判给出的是**实际打牌时刻**（4 条已落 note：60.50/66.4-67.1/100.8/
+    150.58）。时刻口径未定版（新3 裁决4 悬置），本预案两口径并列预演：
+    - 口径A（条名时刻，现状）：join 用 GT t 字段原值；
+    - 口径B（实际打牌时刻，偏移声明）：4 条已知偏移条目换用用户盲判时刻重 join。
+    全部为**预案数**（GT 未定版，第33条仲裁悬置），定版后实跑才作数。
+    """
+    # 实际打牌时刻（新3 十轮盲判+十一轮 note 已落）：条名 t → 实际 t
+    # （四萬 98.77→100.8；二筒 150.08→150.58；北 60.0→60.5；发财 67.86→66.4-67.1 区间取 66.7）
+    ACTUAL_MOMENT = {98.77: 100.8, 150.08: 150.58, 60.0: 60.5, 67.86: 66.7}
+    import json as _json
+    gt_path = ROOT / "outputs" / "handoff_1720" / "X3" / "user_first_run" / "gt_checked_60-160_gt_v1.json"
+    if not gt_path.exists():
+        return {"error": "gt_checked 产物不在场"}
+    gt = _json.loads(gt_path.read_text(encoding="utf-8"))
+    gt_valid = [e for pv in gt.get("passes", {}).values() for e in pv.get("events", [])
+                if e.get("owner") != "unknown"]
+
+    def _join(tile, t, pool):
+        cands = [r for r in pool
+                 if str(r.get("tile") or "") == tile
+                 and abs(float(r.get("first_t") or r.get("t") or 0) - t) <= 1.0]
+        return min(cands, key=lambda r: abs(float(r.get("first_t") or r.get("t") or 0) - t)) if cands else None
+
+    rows = []
+    for e in gt_valid:
+        t_strip = float(e.get("t") or 0.0)
+        t_actual = ACTUAL_MOMENT.get(t_strip, t_strip)
+        tile = str(e.get("tile") or "")
+        rec = {"t_strip": t_strip, "t_actual": t_actual, "tile": tile,
+               "gt_owner": e.get("owner"), "shifted": t_actual != t_strip}
+        for label, pool in (("乙_m35", matched), ("甲_m35_tent", matched + tentative_bucket)):
+            hit_strip = _join(tile, t_strip, pool)
+            hit_actual = _join(tile, t_actual, pool)
+            rec[f"join_{label}_strip"] = hit_strip.get("lid") if hit_strip else None
+            rec[f"join_{label}_actual"] = hit_actual.get("lid") if hit_actual else None
+        rows.append(rec)
+    hit_strip_cnt = sum(1 for r in rows if r["join_乙_m35_strip"] or r["join_甲_m35_tent_strip"])
+    hit_actual_cnt = sum(1 for r in rows if r["join_乙_m35_actual"] or r["join_甲_m35_tent_actual"])
+    return {
+        "actual_moment_source": "新3 第十轮盲判+第十一轮 note 时刻偏移声明 4 条（60.50/66.4-67.1/100.8/150.58）",
+        "条名时刻 vs 实际时刻": ("口径A=GT t 字段原值（条名时刻，现状）；口径B=4 条已知偏移换用"
+                          "用户盲判实际打牌时刻重 join；时刻口径未定版（新3 裁决4 悬置）"),
+        "join_replay_rows": rows,
+        "summary": {
+            "gt_valid_entries": len(rows),
+            "shifted_entries": sum(1 for r in rows if r["shifted"]),
+            "any_join_hit_strip_moment": hit_strip_cnt,
+            "any_join_hit_actual_moment": hit_actual_cnt,
+            "note": ("两口径 join 命中差异如实并列；全部为预案数（GT 未定版），"
+                   "定版后按裁决口径实跑才作首个数"),
+        },
+        "verdict": "REPLAY_PLAN_ONLY",
+    }
+
+
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description="tentative 桶两预案数字预演（REHEARSAL_ONLY，不预判裁决）")
@@ -215,17 +275,15 @@ def main() -> int:
                     "5 行排除在 owner 判读外（DD 未确认为正式弃牌，GT 不必背书）"),
         }
 
-    # 4) GT 进度口径（DD 第十一轮任务1 更新，勿沿用旧"已核8/未核82"）：
-    # 新3 第十轮（df016b5）82 条一次性盲判表落定 → 105/105 全核完 → 真实 gate OPEN
-    # （declaration=0，ds_consumer_real_gate_report.json 实跑 OPEN 已核 11/未核 0）。
-    # 62 张时间条盲判（留6/删50/不确定删6）是**判定过程**；判定表落库后 GT 产物
-    # 只保留真实事件（keep 1 + edit 10 = 存活 11，独立事件 11）——"62 张"是判定
-    # 表行数不是 GT 事件数，两者关系：62 判定 → 105 条全核 → 11 条存活进产物。
-    gt_status = ("OPEN（新3 第十轮 df016b5：105/105 全核完，declaration=0；"
-                 "DS ds_consumer_real_gate_report.json 实跑 OPEN 已核 11/未核 0；"
-                 "判定过程=62 张时间条盲判表 留6/删50/不确定删6，判定表落库后 "
-                 "keep 1 + edit 10 = 存活 11 条进 GT 产物，独立事件 11；"
-                 "62 张是判定表行数非 GT 事件数）")
+    # 4) GT 进度口径（DD 第十二轮任务3 更正："真实 OPEN/定版"表述降为预案数口径）：
+    # gate OPEN 是机制态（declaration=0），但 GT **未定版**——新3 第十一轮返工
+    # （2671ae1）第 33 条 7筒/我 双源冲突待用户仲裁（八轮文字 vs 盲判 t115.22 删），
+    # 此条不定版则 GT 不定版。**GT 定版前一切对照数字为预案数，不得作首个数**。
+    # 判定过程链维持：62 张时间条盲判表（判定表行数）→ 105 条全核 → 11 条存活进产物。
+    gt_status = ("OPEN 但未定版（gate 机制态 declaration=0 已核 11/未核 0；"
+                 "新3 第十一轮返工 2671ae1：第33条 7筒/我 双源冲突待用户仲裁，"
+                 "GT 不定版——定版条件=裁决 1-4 落定+重导出+DS 复跑留痕；"
+                 "本轮起 DD 全部对照数字按预案数口径标注，不得作首个数）")
 
     out = {
         "seg": SEG,
@@ -241,11 +299,15 @@ def main() -> int:
         "two_plans": plans,
         # DD 第十一轮任务2：两预案与 GT 真实分母对齐预案（只读真实 GT 产物，不改判读）
         "gt_real_denominator_alignment": _gt_real_alignment(on_discard, matched, tentative_bucket),
+        # DD 第十二轮任务1：join 重演预案——按实际打牌时刻（新3 裁决4 的偏移口径）
+        # 与条名时刻两口径对照，GT 定版后实跑
+        "actual_moment_join_replay": _actual_moment_replay(on_discard, matched, tentative_bucket),
         "口径注记": ("两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；"
                   "判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；"
-                  "真实 GT OPEN 后按裁决选口径：预案乙（不计入）现状直接复跑 DS "
+                  "GT 定版后按裁决选口径：预案乙（不计入）现状直接复跑 DS "
                   "r8_c1_rejudge.py 即出真值；预案甲（计入）需 DS 侧 join 池扩桶后复跑"
-                  "（DS 地盘，届时裁决后由 DS 施工）；本预演只落分母形态界，不预判裁决"),
+                  "（DS 地盘，届时裁决后由 DS 施工）；本预演只落分母形态界，不预判裁决；"
+                  "**GT 未定版（第33条仲裁悬置）前一切对照数字为预案数，不得作首个数**"),
         "gt_status_now": gt_status,
         "verdict": "REHEARSAL_ONLY",
     }
