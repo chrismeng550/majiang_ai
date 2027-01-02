@@ -97,6 +97,8 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_CLS_MODEL": "",
     "MAHJONG_CLUSTER_DUP": "1",
     "MAHJONG_DEAD_LEDGER_VIEW": "1",
+    "MAHJONG_DEAD_FREEZE_VIEW": "0",  # RT 第十五轮：死牌冻结显示表（默认关；落账事件驱动零跳动，接口 dead_freeze_interface_v1.md）
+    "MAHJONG_DEAD_FREEZE_DELAY": "2.0",  # RT 第十五轮：死牌冻结观察窗秒（freeze_delay，默认 2.0 与 DeadSlotConfig.lock_delay_s 语义一致）
     "MAHJONG_DEAD_SLOT_LEDGER": "0",  # 2026-12-27 实测默认关：独立锁名+只增回填导致误检永久复活，P/Top1 崩落
     "MAHJONG_EXCLUDE_MELDZONE_LEDGER": "1",
     "MAHJONG_FAST_BUCKET_FIX": "0",
@@ -195,6 +197,7 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_GANG_SOURCE_LEDGER": "0",  # DD 1730 轮：meld_ledger_rows 对杠类 4 张组按 gang_source 五值枚举分账（新2 方案；仅 claimed_discard 记吸收行，其余 gang_skipped 审计行 0 笔；默认关=4a0dea1 逐字节等价）
     "MAHJONG_MELD_LEDGER_OBS": "0",   # DD 1740 轮：meld_ledger_rows_observational() 观测口径只读视图门控（对账专用，默认关=调用即 RuntimeError 防误用为守恒账；开=观测行全落含 tentative；生产零调用点）
     "MAHJONG_EVENT_LAYER_SHADOW": "0",     # Qwen 1710 轮：事件层 A+D 影子只读钩子（四表 append-only；默认关生产逐字节等价）
+    "MAHJONG_OWNER_DISPLAY": "0",          # Qwen 1810 R15：owner 归属显示数据层（影子转显示，两级 settled/provisional；默认关逐字节等价）
     "MAHJONG_SHADOW_CONFIRM_GATE": "0",  # DS R7 轮：影子 confirmed_rows 视图对齐 DD confirmed 状态机 2帧一致门（discard 行需 confirmed_names>=2；默认关=视图逐字节等价；清晰度门由输入面 confirmed 标志承载不重复加）
     "MAHJONG_SHADOW_ALIAS_IOU": "0",  # Qwen R9 轮（大脑 C4 空间口径裁决）：影子 alias 归族加 box IoU>=0.55 空间一致性门（同名同首刻还必须空间可验证一致才归族；任一侧 box 缺失=不可验证拒归族并显式计数 alias_gate_rejects；默认关=五表与 summary 逐字节等价、门零评估）
     "MAHJONG_EVENT_SHADOW_STRIDE": "1",  # Qwen R9 轮（钩子降频 AB 预备）：影子钩子降频采样步长（每 N 帧落证据+喂影子一次；默认 1=逐帧=第八轮逐字节等价；N>1 跳帧零证据零喂入，finalize flush 与离线重放仍同构；仅 AB 采集趟使用，非常开策略）

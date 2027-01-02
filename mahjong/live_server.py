@@ -479,6 +479,17 @@ def _apply_river_tail_view(
                 )
                 record._display_tombstone = _dt
             out = _dt.update(out, float(t))
+    # RT 第十五轮：死牌冻结显示表（默认关）。落账事件驱动：仅落账事件改变显示表，
+    # 无事件帧输出上一表深拷贝（零跳动）；开关 0 时 If 门短路不 import，输出逐字节一致。
+    if _ov_flag_tail(record, "MAHJONG_DEAD_FREEZE_VIEW", "0"):
+        from .dead_freeze_view import DeadFreezeView
+        _dfv = getattr(record, "_dead_freeze_view", None)
+        if _dfv is None:
+            from .river_live_preset import ov_float as _rlf_dfv
+            _dfv = DeadFreezeView(freeze_delay_s=_rlf_dfv(record, "MAHJONG_DEAD_FREEZE_DELAY", 2.0))
+            record._dead_freeze_view = _dfv
+            record._river_epoch = int(getattr(record, "_river_epoch", 0) or 0) + 1
+        out = _dfv.update(out, float(t))
     return out
 
 

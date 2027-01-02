@@ -1,0 +1,49 @@
+{
+ "cache": "cache_dyn_40_100_s3.pkl",
+ "seg": [
+  40.0,
+  100.0
+ ],
+ "frames_n": 201,
+ "stats": {
+  "added_n": 34,
+  "removed_n": 0,
+  "rejected_n": 0,
+  "tables_out_n": 201
+ },
+ "off": {
+  "churn": {
+   "transitions": 200,
+   "removed_events": 72,
+   "renamed_at_pos_events": 44,
+   "order_inversions": 91,
+   "order_inv_transitions": 19,
+   "removed_per_100_transitions": 36.0
+  },
+  "churn_sum": 207,
+  "precision": 0.7403,
+  "recall": 0.8196,
+  "top1": 0.9404,
+  "snap_times": 39,
+  "gt_rows": 327
+ },
+ "on": {
+  "churn": {
+   "transitions": 200,
+   "removed_events": 0,
+   "renamed_at_pos_events": 0,
+   "order_inversions": 0,
+   "order_inv_transitions": 0,
+   "removed_per_100_transitions": 0.0
+  },
+  "churn_sum": 0,
+  "precision": 0.1297,
+  "recall": 0.2232,
+  "top1": 0.2944,
+  "snap_times": 39,
+  "gt_rows": 327
+ },
+ "removed_drop": 1.0,
+ "criteria_pass": true,
+ "denom_note": "denom 小样本声明：eval_frames GT 快照分母小（snap_times/gt_rows 见上），数字为离线预案非真机首个数；GT 源 labels_v4.jsonl（pkg_annot）与麻将 GT 校对链（gt_checked_60-160_gt_v1.json sha16=7e876951792313d2）不同源"
+}
