@@ -1,0 +1,420 @@
+{
+ "test": "test_representative_api_outputs_bit_identical_to_presplit",
+ "pairs": {
+  "bak_doc/new_doc": {
+   "field_diffs": [
+    {
+     "path": "created_at",
+     "a": "'2027-01-02T12:31:59+08:00'",
+     "b": "'2027-01-02T12:32:00+08:00'"
+    },
+    {
+     "path": "events[0].event_id",
+     "a": "'0df9a3d58ee9'",
+     "b": "'575fb22cee29'"
+    },
+    {
+     "path": "events[1].event_id",
+     "a": "'49458ab161be'",
+     "b": "'0b215af4771f'"
+    },
+    {
+     "path": "events[2].event_id",
+     "a": "'f3ecb76e2a12'",
+     "b": "'3220cef7f8b8'"
+    },
+    {
+     "path": "events[3].event_id",
+     "a": "'def381f40e0e'",
+     "b": "'3749d465dfb3'"
+    },
+    {
+     "path": "events[4].event_id",
+     "a": "'3e4155321152'",
+     "b": "'d090e375bfd4'"
+    },
+    {
+     "path": "events[5].event_id",
+     "a": "'847e0efaddfe'",
+     "b": "'159467adc403'"
+    },
+    {
+     "path": "events[6].event_id",
+     "a": "'beaa4e9e7a11'",
+     "b": "'75c9da4b8ced'"
+    },
+    {
+     "path": "events[7].event_id",
+     "a": "'b34d4c2e30b0'",
+     "b": "'a37e63a87e3c'"
+    },
+    {
+     "path": "events[8].event_id",
+     "a": "'2ed2150e42b9'",
+     "b": "'9dd2b5e6b113'"
+    },
+    {
+     "path": "events[9].event_id",
+     "a": "'600b3c1de56f'",
+     "b": "'f62918e04c7c'"
+    },
+    {
+     "path": "events[10].event_id",
+     "a": "'90ed0cd5fa71'",
+     "b": "'eabc4cd34dff'"
+    },
+    {
+     "path": "events[11].event_id",
+     "a": "'3d78096f8738'",
+     "b": "'f2ef5c265a26'"
+    },
+    {
+     "path": "events[12].event_id",
+     "a": "'94373f403898'",
+     "b": "'e4f4cea768d3'"
+    },
+    {
+     "path": "events[13].event_id",
+     "a": "'660f4a8378d3'",
+     "b": "'c6ddc923a3e6'"
+    },
+    {
+     "path": "events[14].event_id",
+     "a": "'bc4a6a39d29f'",
+     "b": "'367fb850097a'"
+    },
+    {
+     "path": "events[15].event_id",
+     "a": "'c88d493197a2'",
+     "b": "'c4e044283e6a'"
+    },
+    {
+     "path": "events[16].event_id",
+     "a": "'a568ffa16de5'",
+     "b": "'727658bb6906'"
+    },
+    {
+     "path": "events[17].event_id",
+     "a": "'776ebe0dd61a'",
+     "b": "'37817e203621'"
+    },
+    {
+     "path": "events[18].event_id",
+     "a": "'0a20e29c2956'",
+     "b": "'1c59a81de993'"
+    },
+    {
+     "path": "events[19].event_id",
+     "a": "'bf1d3a8184ae'",
+     "b": "'8d9055402cef'"
+    },
+    {
+     "path": "events[20].event_id",
+     "a": "'6d51683a1bf1'",
+     "b": "'39bf88c68d15'"
+    },
+    {
+     "path": "events[21].event_id",
+     "a": "'a5131435eac2'",
+     "b": "'f38c13d4f3f8'"
+    },
+    {
+     "path": "events[22].event_id",
+     "a": "'d5055e425386'",
+     "b": "'ad50ced0c2d6'"
+    },
+    {
+     "path": "events[23].event_id",
+     "a": "'4a61be34b7e7'",
+     "b": "'24dc4beb6d7b'"
+    },
+    {
+     "path": "events[24].event_id",
+     "a": "'082ab7a5fa95'",
+     "b": "'ba008ac79b1c'"
+    },
+    {
+     "path": "events[25].event_id",
+     "a": "'eef821e66b08'",
+     "b": "'71de2b8cdbd0'"
+    },
+    {
+     "path": "events[26].event_id",
+     "a": "'97da2e495eab'",
+     "b": "'8751c9a4a28f'"
+    },
+    {
+     "path": "events[27].event_id",
+     "a": "'7e2206939699'",
+     "b": "'9997bf007a6c'"
+    },
+    {
+     "path": "events[28].event_id",
+     "a": "'a9b2c432c185'",
+     "b": "'7f61aba0f129'"
+    },
+    {
+     "path": "events[29].event_id",
+     "a": "'de424fbd7ed2'",
+     "b": "'a3d73dfa2edc'"
+    },
+    {
+     "path": "events[30].event_id",
+     "a": "'19f5564a8fbb'",
+     "b": "'2464423acf0f'"
+    },
+    {
+     "path": "events[31].event_id",
+     "a": "'31c0d1ebb53f'",
+     "b": "'b42ae98c4820'"
+    },
+    {
+     "path": "events[32].event_id",
+     "a": "'d2418ae829bb'",
+     "b": "'93d1bdfa6036'"
+    },
+    {
+     "path": "events[33].event_id",
+     "a": "'2efcbf95462b'",
+     "b": "'5a5fd2fb3638'"
+    },
+    {
+     "path": "events[34].event_id",
+     "a": "'f5bf4b11d8f5'",
+     "b": "'5ee0b501453f'"
+    },
+    {
+     "path": "events[35].event_id",
+     "a": "'d9b696e98c19'",
+     "b": "'b00f2b36fe2d'"
+    },
+    {
+     "path": "events[36].event_id",
+     "a": "'40d696286a3a'",
+     "b": "'637baee3de90'"
+    },
+    {
+     "path": "events[37].event_id",
+     "a": "'bb2ccb8a6626'",
+     "b": "'53529e3474d8'"
+    },
+    {
+     "path": "events[38].event_id",
+     "a": "'9cde7d175a7f'",
+     "b": "'c0184c0e1341'"
+    },
+    {
+     "path": "events[39].event_id",
+     "a": "'c4dad56e60bc'",
+     "b": "'1334a19ffb49'"
+    },
+    {
+     "path": "events[40].event_id",
+     "a": "'516ab79f4619'",
+     "b": "'e28219f9946b'"
+    },
+    {
+     "path": "events[41].event_id",
+     "a": "'2ed847ef605d'",
+     "b": "'ce8f75bc2ec2'"
+    },
+    {
+     "path": "events[42].event_id",
+     "a": "'f2b2b9ab8572'",
+     "b": "'d318b2464f51'"
+    },
+    {
+     "path": "events[43].event_id",
+     "a": "'390fbf3e9ea2'",
+     "b": "'505faba0e204'"
+    },
+    {
+     "path": "events[44].event_id",
+     "a": "'4a5cc3a36c21'",
+     "b": "'cb3e4b310d10'"
+    },
+    {
+     "path": "events[45].event_id",
+     "a": "'8ec5ceb445a8'",
+     "b": "'262c9ccb0a9f'"
+    },
+    {
+     "path": "events[46].event_id",
+     "a": "'9939bb6f1c44'",
+     "b": "'f49eed50e6cc'"
+    },
+    {
+     "path": "events[47].event_id",
+     "a": "'fc669dcf01fd'",
+     "b": "'ecbae58c45e0'"
+    },
+    {
+     "path": "events[48].event_id",
+     "a": "'0f4eaaf4c6db'",
+     "b": "'0d5dcccecb19'"
+    },
+    {
+     "path": "events[49].event_id",
+     "a": "'0b70ae927fc6'",
+     "b": "'cde663df56f8'"
+    },
+    {
+     "path": "events[50].event_id",
+     "a": "'8e6cbc9c96e0'",
+     "b": "'036e39db8aa2'"
+    },
+    {
+     "path": "events[51].event_id",
+     "a": "'e21891441dbd'",
+     "b": "'54bc800b180a'"
+    },
+    {
+     "path": "events[52].event_id",
+     "a": "'a4b66df7e29c'",
+     "b": "'d37d04bd545c'"
+    },
+    {
+     "path": "events[53].event_id",
+     "a": "'07c4b361bc77'",
+     "b": "'43d4e644c6cf'"
+    },
+    {
+     "path": "events[54].event_id",
+     "a": "'5e37a9175e91'",
+     "b": "'fa6dece1daf8'"
+    },
+    {
+     "path": "events[55].event_id",
+     "a": "'513aebfdb895'",
+     "b": "'025beeb7e88c'"
+    },
+    {
+     "path": "events[56].event_id",
+     "a": "'9356a6062bb9'",
+     "b": "'6204d81fcf1f'"
+    },
+    {
+     "path": "events[57].event_id",
+     "a": "'a9d8b674e462'",
+     "b": "'adfbe7e8c864'"
+    },
+    {
+     "path": "events[58].event_id",
+     "a": "'84860cd753fb'",
+     "b": "'6946d5694ae0'"
+    },
+    {
+     "path": "events[59].event_id",
+     "a": "'b33fe5825afa'",
+     "b": "'77a45786b5f8'"
+    },
+    {
+     "path": "events[60].event_id",
+     "a": "'a56bedd07e51'",
+     "b": "'2853404a1e10'"
+    },
+    {
+     "path": "events[61].event_id",
+     "a": "'42066694beee'",
+     "b": "'dfa43e026c6f'"
+    },
+    {
+     "path": "events[62].event_id",
+     "a": "'8a09f5500d52'",
+     "b": "'b6e5b257366a'"
+    },
+    {
+     "path": "events[62].frame_index",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].frame_path",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].from_player",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].hand_index",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].note",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].player",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].seq",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].source",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].tile",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].tiles",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "events[62].timestamp",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "format_version",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "frame_manifest",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "game_id",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "metadata",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "notes",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "rules_id",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "rules_snapshot",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "schema",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "setup",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "updated_at",
+     "note": "TRUNCATED_MORE_DIFFS"
+    },
+    {
+     "path": "video",
+     "note": "TRUNCATED_MORE_DIFFS"
+    }
+   ],
+   "n_diffs": 86,
+   "bak_repr": "GameDocument(game_id='sim_0_60_61217', created_at='2027-01-02T12:31:59+08:00', updated_at='2027-01-02T12:31:59+08:00', rules_id='hainan_default_pending', rules_snapshot={'schema_version': '1.1', 'rule_id': 'hainan_default_pending', 'name': '海南麻将（待核实规则模板）', 'description': '可运行、可校验的规则配置骨架。顶层数值是当前程序运行所采用的“工作假设”，不代表已核实的海南麻将官方或视频玩法规则。verification 与 pending_questions 明确记录每项待确认内容；在全部确认前，本配置只能用于数据采集、复盘与测试，不得用于实战策略判断。', 'verification_status': 'pending', 'verified_against': None, 'source_video': {'url': 'https://www.bilibili.com/video/BV1hrNkeCEhr/', 'title': None, 'checked_at': None, 'evidence_notes': '仅作为待研究素材，未凭标题或标签认定任何规则。'}, 'players': 4, 'seats': ['我', '下家', '对家', '上家'], 'turn_order': ['我', '下家', '对家', '上家'], 'turn_direction_note': '工作假设：按“我 → 下家 → 对家 → 上家”逆时针轮转；具体方向与庄家关系待视频核实。', 'tile_set': 'basic_136', 'copies_per_tile': 4, 'initial_hand_size': 13, 'dealer': {'rule': 'pending', 'initial_extra_tile': False, 'first_draw': 'dealer_draws_first', 'note': '工作假设：四家均起手 13 张，庄家先摸第 14 张；是否庄家起手 14 张、是否连庄、如何定庄均待确认。'}, 'flowers': {'enabled': False, 'tile_names': ['春', '夏', '秋', '冬', '梅', '兰', '竹', '菊'], 'copies_per_tile': 1, 'replacement_draw': True, 'count_as_exposed': True, 'note': '当前 tile_set=basic_136，不启用花牌；若视频使用 8 花 144 张，请把 tile_set 改为 basic_136_plus_flowers_144 并同步更新 verification。'}, 'wildcards': {'enabled': None, 'tiles': [], 'note': '是否存在混牌、癞子、百搭或特殊万能牌尚未核实；null 表示未知，不等于“没有”。'}, 'allowed_actions': ['draw', 'discard', 'chi', 'peng', 'ming_gang', 'an_gang', 'bu_gang', 'gang', 'flower', 'hu', 'zimo', 'dianpao', 'pass', 'unknown'], 'meld_rules': {'chi': {'allowed': None, 'from_previous_only': None, 'status': 'pending'}, 'peng': {'allowed': None, 'status': 'pending'}, 'ming_gang': {'allowed': None, 'from_any_discard': None, 'status': 'pending'}, 'an_gang': {'allowed': None, 'status': 'pending'}, 'bu_gang': {'allowed': None, 'rob_kong_allowed': None, 'status': 'pending'}, 'flower': {'allowed': None, 'replacement_draw': None, 'status': 'pending'}}, 'win_rules': {'base_pattern': None, 'min_fan': None, 'zimo_allowed': None, 'dianpao_allowed': None, 'multiple_winners': None, 'seven_pairs': None, 'thirteen_orphans': None, 'must_have_flowers': None, 'status': 'pending'}, 'special_rules': {'gang_flower': None, 'rob_kong': None, 'last_tile_draw': None, 'last_tile_discard': None, 'heavenly_hand': None, 'earthly_hand': None, 'status': 'pending'}, 'scoring': {'system': None, 'base_score': None, 'fan_table': [], 'payment': None, 'status': 'pending'}, 'verification': {'tile_set': {'status': 'pending', 'source': None, 'note': '是否使用花牌/特殊牌/癞子尚未核实'}, 'copies_per_tile': {'status': 'pending', 'source': None, 'note': '每种牌 4 张只是基础假设'}, 'initial_hand_size': {'status': 'pending', 'source': None, 'note': '起手 13 张待核实'}, 'dealer': {'status': 'pending', 'source': None, 'note': '定庄、连庄、起手张数待核实'}, 'turn_order': {'status': 'pending', 'source': None, 'note': '摸打顺序待核实'}, 'chi': {'status': 'pending', 'source': None, 'note': '是否允许吃牌待核实'}, 'peng': {'status': 'pending', 'source': None, 'note': '碰牌限制待核实'}, 'gang': {'status': 'pending', 'source': None, 'note': '明杠/暗杠/补杠及抢杠规则待核实'}, 'flower': {'status': 'pending', 'source': None, 'note': '是否补花、如何补花待核实'}, 'win_condition': {'status': 'pending', 'source': None, 'note': '胡牌基本条件与特殊牌型待核实'}, 'zimo_dianpao': {'status': 'pending', 'source': None, 'note': '自摸/点炮/一炮多响待核实'}, 'special_rules': {'status': 'pending', 'source': None, 'note': '杠上开花、抢杠胡、海底等待核实'}, 'scoring': {'status': 'pending', 'source': None, 'note': '番型、计分与结算方式待核实'}, 'local_rules': {'status': 'pending', 'source': None, 'note': '地方性特殊规则待核实'}}, 'pending_questions': [{'id': 'Q01', 'question': '麻将牌的完整组成是什么？是否含花牌、特殊牌？', 'status': 'pending', 'answer': None, 'evidence': None}, {'id': 'Q02', 'question': '是否使用花牌？花牌有哪些、每种几张？', 'status': 'pending', 'answer': None, 'evidence': None}, {'id': 'Q03', 'question': '是否有混牌、癞子或特殊万能牌？', 'status': 'pending', 'answer': None, 'evidence': None}, {'id': 'Q04', 'question': '每位玩家的起手牌数量是多少？', 'status': 'pending', 'answer': None, 'evidence': None}, {'id': '",
+   "new_repr": "GameDocument(game_id='sim_0_60_61217', created_at='2027-01-02T12:32:00+08:00', updated_at='2027-01-02T12:32:00+08:00', rules_id='hainan_default_pending', rules_snapshot={'schema_version': '1.1', 'rule_id': 'hainan_default_pending', 'name': '海南麻将（待核实规则模板）', 'description': '可运行、可校验的规则配置骨架。顶层数值是当前程序运行所采用的“工作假设”，不代表已核实的海南麻将官方或视频玩法规则。verification 与 pending_questions 明确记录每项待确认内容；在全部确认前，本配置只能用于数据采集、复盘与测试，不得用于实战策略判断。', 'verification_status': 'pending', 'verified_against': None, 'source_video': {'url': 'https://www.bilibili.com/video/BV1hrNkeCEhr/', 'title': None, 'checked_at': None, 'evidence_notes': '仅作为待研究素材，未凭标题或标签认定任何规则。'}, 'players': 4, 'seats': ['我', '下家', '对家', '上家'], 'turn_order': ['我', '下家', '对家', '上家'], 'turn_direction_note': '工作假设：按“我 → 下家 → 对家 → 上家”逆时针轮转；具体方向与庄家关系待视频核实。', 'tile_set': 'basic_136', 'copies_per_tile': 4, 'initial_hand_size': 13, 'dealer': {'rule': 'pending', 'initial_extra_tile': False, 'first_draw': 'dealer_draws_first', 'note': '工作假设：四家均起手 13 张，庄家先摸第 14 张；是否庄家起手 14 张、是否连庄、如何定庄均待确认。'}, 'flowers': {'enabled': False, 'tile_names': ['春', '夏', '秋', '冬', '梅', '兰', '竹', '菊'], 'copies_per_tile': 1, 'replacement_draw': True, 'count_as_exposed': True, 'note': '当前 tile_set=basic_136，不启用花牌；若视频使用 8 花 144 张，请把 tile_set 改为 basic_136_plus_flowers_144 并同步更新 verification。'}, 'wildcards': {'enabled': None, 'tiles': [], 'note': '是否存在混牌、癞子、百搭或特殊万能牌尚未核实；null 表示未知，不等于“没有”。'}, 'allowed_actions': ['draw', 'discard', 'chi', 'peng', 'ming_gang', 'an_gang', 'bu_gang', 'gang', 'flower', 'hu', 'zimo', 'dianpao', 'pass', 'unknown'], 'meld_rules': {'chi': {'allowed': None, 'from_previous_only': None, 'status': 'pending'}, 'peng': {'allowed': None, 'status': 'pending'}, 'ming_gang': {'allowed': None, 'from_any_discard': None, 'status': 'pending'}, 'an_gang': {'allowed': None, 'status': 'pending'}, 'bu_gang': {'allowed': None, 'rob_kong_allowed': None, 'status': 'pending'}, 'flower': {'allowed': None, 'replacement_draw': None, 'status': 'pending'}}, 'win_rules': {'base_pattern': None, 'min_fan': None, 'zimo_allowed': None, 'dianpao_allowed': None, 'multiple_winners': None, 'seven_pairs': None, 'thirteen_orphans': None, 'must_have_flowers': None, 'status': 'pending'}, 'special_rules': {'gang_flower': None, 'rob_kong': None, 'last_tile_draw': None, 'last_tile_discard': None, 'heavenly_hand': None, 'earthly_hand': None, 'status': 'pending'}, 'scoring': {'system': None, 'base_score': None, 'fan_table': [], 'payment': None, 'status': 'pending'}, 'verification': {'tile_set': {'status': 'pending', 'source': None, 'note': '是否使用花牌/特殊牌/癞子尚未核实'}, 'copies_per_tile': {'status': 'pending', 'source': None, 'note': '每种牌 4 张只是基础假设'}, 'initial_hand_size': {'status': 'pending', 'source': None, 'note': '起手 13 张待核实'}, 'dealer': {'status': 'pending', 'source': None, 'note': '定庄、连庄、起手张数待核实'}, 'turn_order': {'status': 'pending', 'source': None, 'note': '摸打顺序待核实'}, 'chi': {'status': 'pending', 'source': None, 'note': '是否允许吃牌待核实'}, 'peng': {'status': 'pending', 'source': None, 'note': '碰牌限制待核实'}, 'gang': {'status': 'pending', 'source': None, 'note': '明杠/暗杠/补杠及抢杠规则待核实'}, 'flower': {'status': 'pending', 'source': None, 'note': '是否补花、如何补花待核实'}, 'win_condition': {'status': 'pending', 'source': None, 'note': '胡牌基本条件与特殊牌型待核实'}, 'zimo_dianpao': {'status': 'pending', 'source': None, 'note': '自摸/点炮/一炮多响待核实'}, 'special_rules': {'status': 'pending', 'source': None, 'note': '杠上开花、抢杠胡、海底等待核实'}, 'scoring': {'status': 'pending', 'source': None, 'note': '番型、计分与结算方式待核实'}, 'local_rules': {'status': 'pending', 'source': None, 'note': '地方性特殊规则待核实'}}, 'pending_questions': [{'id': 'Q01', 'question': '麻将牌的完整组成是什么？是否含花牌、特殊牌？', 'status': 'pending', 'answer': None, 'evidence': None}, {'id': 'Q02', 'question': '是否使用花牌？花牌有哪些、每种几张？', 'status': 'pending', 'answer': None, 'evidence': None}, {'id': 'Q03', 'question': '是否有混牌、癞子或特殊万能牌？', 'status': 'pending', 'answer': None, 'evidence': None}, {'id': 'Q04', 'question': '每位玩家的起手牌数量是多少？', 'status': 'pending', 'answer': None, 'evidence': None}, {'id': '"
+  }
+ }
+}

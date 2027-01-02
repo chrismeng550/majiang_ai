@@ -1,0 +1,4 @@
+同seed两次构造 strip后相等: True (期望True)
+volatile字段已剥除: True (期望True)
+变异真实字段(tile)后 strip后仍不等: True (期望True)
+变异真实字段(rules_id)后 strip后仍不等: True (期望True)

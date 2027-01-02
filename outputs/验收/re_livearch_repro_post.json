@@ -1,0 +1,11 @@
+{
+ "node": "tests/test_live_arch_guards.py::test_representative_api_outputs_bit_identical_to_presplit",
+ "n_planned": 200,
+ "n_run": 200,
+ "fails": [],
+ "diff_archives": [],
+ "fail_count": 0,
+ "duration_s": 345.5,
+ "basetemp_root": "outputs\\_pt_livearch_r10_post",
+ "plugin": "new1_faildump_plugin_v3"
+}

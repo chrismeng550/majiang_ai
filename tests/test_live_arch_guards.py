@@ -88,10 +88,20 @@ def _pre_split_bak():
     return module
 
 
+# 每次运行必然不同的"环境噪声"字段：event_id=随机 hex（原口径）；
+# created_at/updated_at=秒粒度挂钟构建戳（game_io._now_iso，bak/new 独立调用
+# 必然独立打戳，跨秒边界即假阳性——新1 第十轮 live_arch 专项钉死：N=200 修复前
+# 命中 1/200，野外字段级 diff 差异集合=created_at+updated_at+随机 event_id，
+# 剥除此三字段后 bak/new 逐位相等；确定性探针同证）。剥除仅为守卫降噪，
+# 其余所有字段仍逐位比对，守卫语义不弱化（结构行为等价性不受影响）。
+_VOLATILE_FIELDS = ("event_id", "created_at", "updated_at")
+
+
 def _strip_event_ids(value):
-    """剔除每次运行随机生成的 event_id，其余所有字段逐位保留用于严格比对。"""
+    """剔除每次运行随机生成的 event_id 与挂钟构建戳 created_at/updated_at，
+    其余所有字段逐位保留用于严格比对。"""
     if isinstance(value, dict):
-        return {k: _strip_event_ids(v) for k, v in value.items() if k != "event_id"}
+        return {k: _strip_event_ids(v) for k, v in value.items() if k not in _VOLATILE_FIELDS}
     if isinstance(value, list):
         return [_strip_event_ids(v) for v in value]
     if isinstance(value, tuple):

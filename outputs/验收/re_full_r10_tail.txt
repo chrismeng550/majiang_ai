@@ -1,0 +1,4 @@
+.....................................................................    [100%]
+1797 passed in 113.49s (0:01:53)
+[mov,mp4,m4a,3gp,3g2,mj2 @ 00000254a7a9bd00] moov atom not found
+[mov,mp4,m4a,3gp,3g2,mj2 @ 00000254a7a9bd00] moov atom not found
