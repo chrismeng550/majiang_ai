@@ -1,8 +1,8 @@
 {
  "round": "新3_1720",
- "generated_at": "2027-01-01T19:20:41",
+ "generated_at": "2027-01-01T22:46:24",
  "flag": "MAHJONG_GT_REVIEW_TOOL",
- "flags_py_sha256": "077c961e121c4b5e332190814a0b2e2ceaeb708206c0a1d11df94a1883fa2e6f",
+ "flags_py_sha256": "82d6128e4603d5d2df4d804061aacd702c8b2228535b29b5ef293da3a7fcb517",
  "e1_static_zero_consumers": {
   "production_py_count": 153,
   "consumers": [],

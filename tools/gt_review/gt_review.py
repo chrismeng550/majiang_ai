@@ -84,12 +84,25 @@ def _flag_open() -> bool:
 
 
 def infer_seg(t_s: float) -> str:
-    """seg 列缺省时按 t_s 推断（边界与 GEMMA 扩段一致：160 / 260）。"""
+    """seg 列缺省时按 t_s 推断（边界与 GEMMA 扩段一致：160/260/360/460）。"""
     if t_s < 160.0:
         return "60-160"
     if t_s < 260.0:
         return "160-260"
-    return "260-360"
+    if t_s < 360.0:
+        return "260-360"
+    if t_s < 460.0:
+        return "360-460"
+    return "460-560"
+
+
+def seg_from_range(seg_range) -> str:
+    """JSON 顶层 seg 数值区间 [360.0, 460.0] -> 段名 '360-460'。"""
+    try:
+        lo, hi = float(seg_range[0]), float(seg_range[1])
+        return f"{lo:g}-{hi:g}"
+    except (TypeError, ValueError, IndexError):
+        return ""
 
 
 def reject_holdout(items: list, src: str) -> None:
@@ -195,19 +208,23 @@ def _ev_to_item(ev: dict, pass_id: str, seg: str, i: int) -> dict:
 
 
 def load_gemma_json(path: str) -> tuple:
-    """读 GEMMA 预标 JSON。兼容两种结构（协议 v2 版本链）：
+    """读 GEMMA 预标 JSON。兼容三种结构（协议 v2 版本链）：
     gt_v1:      passes{pass_id: {events: [...]}}
     gt_v2 扩段: passes{pass_id: {seg: {events: [...]}}}
+    gt_v3 抽查: passes{pass_id: {events: [...]}} + 顶层 seg 数值区间 [360.0, 460.0]
     返回 (items, gt_version)。"""
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     gt_version = str(data.get("gt_version", ""))
+    # 顶层 seg 数值区间（gt_v3 形态）优先：平铺事件的段名取自它，不做 per-event 推断
+    top_seg = seg_from_range(data.get("seg")) if isinstance(data.get("seg"), (list, tuple)) else ""
     passes = data.get("passes", {})
     items = []
     for pass_id, block in passes.items():
-        if "events" in block:                      # gt_v1 平铺
+        if "events" in block:                      # gt_v1 / gt_v3 平铺
             for i, ev in enumerate(block["events"]):
-                items.append(_ev_to_item(ev, pass_id, infer_seg(float(ev["t"])), i))
+                seg = top_seg or infer_seg(float(ev["t"]))
+                items.append(_ev_to_item(ev, pass_id, seg, i))
         else:                                      # gt_v2 扩段：pass -> seg -> {events}
             for seg, sub in block.items():
                 for i, ev in enumerate(sub.get("events", [])):

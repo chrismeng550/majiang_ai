@@ -63,8 +63,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第七轮,抽帧辅助): 开局码牌段非打牌, 同刻4条全删"
   },
   {
    "pass_id": "pass_00",
@@ -78,8 +79,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第七轮,抽帧辅助): 开局码牌段非打牌, 同刻4条全删"
   },
   {
    "pass_id": "pass_00",
@@ -93,8 +95,9 @@
    "needs_tile": false,
    "needs_owner_check": true,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第七轮,抽帧辅助): 开局码牌段非打牌, 同刻4条全删"
   },
   {
    "pass_id": "pass_00",
@@ -108,8 +111,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第八轮,抽帧辅助): 非打牌"
   },
   {
    "pass_id": "pass_00",
@@ -198,8 +202,12 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "tile": "白板",
+    "owner": "我"
+   },
+   "note": "用户判定(第八轮): 实际打的是白板,预标牌名北风错"
   },
   {
    "pass_id": "pass_00",
@@ -258,8 +266,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第八轮,抽帧辅助): 非打牌"
   },
   {
    "pass_id": "pass_00",
@@ -513,8 +522,12 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "tile": "7筒",
+    "owner": "我"
+   },
+   "note": "用户判定(第八轮): 真实事件7筒/我,预标牌名东风错"
   },
   {
    "pass_id": "pass_00",
@@ -558,8 +571,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第八轮,抽帧辅助): 非打牌"
   },
   {
    "pass_id": "pass_00",
@@ -906,8 +920,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第七轮,抽帧辅助): 开局码牌段非打牌, 同刻4条全删"
   },
   {
    "pass_id": "pass_01",
@@ -936,8 +951,11 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "edit",
+   "edited": {
+    "owner": "下家"
+   },
+   "note": "用户判定(第八轮): 1条是下家打的,预标归属我错"
   },
   {
    "pass_id": "pass_01",
@@ -996,8 +1014,9 @@
    "needs_tile": false,
    "needs_owner_check": false,
    "arb": "",
-   "verdict": null,
-   "edited": {}
+   "verdict": "delete",
+   "edited": {},
+   "note": "用户判定(第八轮,抽帧辅助): 非打牌"
   },
   {
    "pass_id": "pass_01",

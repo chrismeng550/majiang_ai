@@ -644,16 +644,18 @@ def s16_ds_consumer() -> None:
             rep_real = json.load(f)
         check("S18 真实首跑产物(精确名)消费冒烟 C1-C6 全 PASS",
               all(c["ok"] for c in rep_real["checks"].values()))
-        check("S18 真实首跑前置门 BLOCKED(已核 3/未核 102，归属指标不放行)",
+        # gate 数字随用户校对进展变化（关系断言，非硬编码）：BLOCKED 且 verified+unverified=alive（删除只减 alive）
+        g = rep_real["counts"]["gate"]
+        alive = rep_real["counts"]["alive_events"]
+        check("S18 真实首跑前置门 BLOCKED 且 verified+unverified=alive（自洽）",
               rep_real["counts"]["gate"]["status"] == "BLOCKED"
-              and rep_real["counts"]["gate"]["owner_verified_count"] == 3
-              and rep_real["counts"]["gate"]["owner_unverified_count"] == 102
-              and rep_real["counts"]["alive_events"] == 105,
+              and g["owner_verified_count"] + g["owner_unverified_count"] == alive
+              and 85 <= alive <= 105,
               f"{rep_real['counts']['gate']['status']} "
-              f"v={rep_real['counts']['gate']['owner_verified_count']} "
-              f"u={rep_real['counts']['gate']['owner_unverified_count']}")
-        check("S18 首跑独立事件=92(未校口径，与 S12 预标口径一致)",
-              rep_real["counts"]["independent_events"] == 92,
+              f"v={g['owner_verified_count']} u={g['owner_unverified_count']} alive={alive}")
+        # 独立事件随删/补变化：上界=未校口径 92（第五轮实测），删除只减不增
+        check("S18 首跑独立事件在(0, 92]内(随删/补实算)",
+              0 < rep_real["counts"]["independent_events"] <= 92,
               str(rep_real["counts"]["independent_events"]))
         check("S18 陪跑 3 条 owner=unknown 生效(unknown=3)",
               rep_real["counts"]["owner_distribution"].get("unknown") == 3,
@@ -716,6 +718,49 @@ def s20_gate_open() -> None:
           f"alive={rep_open['counts']['alive_events']}")
 
 
+# ---------------------------------------------------------------------------
+# S21 gt_v3 抽查校对段适配（360-460，161 条；第七轮追加，编号冻结规则内）
+# ---------------------------------------------------------------------------
+
+def s21_gt_v3() -> None:
+    print("\n== S21 gt_v3 抽查段适配（360-460，161 条 CSV 导入冒烟） ==")
+    import csv as _csv
+    from collections import Counter
+    v3_csv = os.path.join(GEMMA_DIR, "gt_prelabel_360_460_gt_v3_校对清单.csv")
+    v3_json = os.path.join(GEMMA_DIR, "gt_prelabel_360_460_gt_v3.json")
+    if not os.path.isfile(v3_csv):
+        check("S21 gt_v3 CSV 存在", False, f"missing {v3_csv}")
+        return
+    sha_before = gr._sha256(v3_csv)
+    with open(v3_csv, encoding="utf-8-sig") as f:
+        rows = list(_csv.DictReader(f))
+    check("S21 gt_v3 清单 161 条(10 列无 seg)", len(rows) == 161 and "seg" not in rows[0],
+          f"n={len(rows)} cols={len(rows[0])}")
+    # infer_seg 扩展边界：360-460 段条目不再误判为 260-360
+    check("S21 infer_seg 360-460 边界生效",
+          gr.infer_seg(360.0) == "360-460" and gr.infer_seg(459.9) == "360-460"
+          and gr.infer_seg(460.0) == "460-560")
+    work = os.path.join(OUT, "gt_v3_smoke_work")
+    shutil.rmtree(work, ignore_errors=True)
+    gr.main(["init", "--src", v3_csv, "--work", work])
+    items = gr.load_items(work)
+    check("S21 gt_v3 导入 161 条", len(items) == 161, f"n={len(items)}")
+    check("S21 seg 全部 360-460(推断正确)",
+          Counter(i["seg"] for i in items) == {"360-460": 161},
+          str(dict(Counter(i["seg"] for i in items))))
+    # JSON 路径（顶层 seg 区间优先）
+    if os.path.isfile(v3_json):
+        jitems, gv = gr.load_gemma_json(v3_json)
+        check("S21 gt_v3 JSON 导入 161 条(gt_version=gt_v3)",
+              len(jitems) == 161 and gv == "gt_v3", f"n={len(jitems)} gv={gv}")
+        check("S21 gt_v3 JSON seg 取顶层区间(360-460)",
+              Counter(i["seg"] for i in jitems) == {"360-460": 161},
+              str(dict(Counter(i["seg"] for i in jitems))))
+    check("S21 gt_v3 CSV sha256 未变(只读未动)", gr._sha256(v3_csv) == sha_before)
+    shutil.rmtree(work, ignore_errors=True)
+    check("S21 gt_v3 冒烟工作目录已清理", not os.path.exists(work))
+
+
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     log_path = os.path.join(OUT, "selfcheck_log.txt")
@@ -742,6 +787,7 @@ def main() -> None:
         s16_ds_consumer()
         s19_cheatsheet()
         s20_gate_open()
+        s21_gt_v3()
     finally:
         sys.stdout = tee.stdout
     n_fail = sum(1 for _, ok, _ in RESULTS if not ok)

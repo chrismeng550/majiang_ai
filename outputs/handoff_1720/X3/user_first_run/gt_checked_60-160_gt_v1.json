@@ -13,8 +13,8 @@
  "owner_unverified_declaration": {
   "rule": "协议 v2 §2 owner 逐条核（无抽查豁免）；未核条目进候选但逐条标记 owner_unverified=true，不静默",
   "owner_unverified_definition": "未校条目(allow-pending 保留)；或 GEMMA needs_owner_check=Y 而校对未改 owner 的条目",
-  "owner_unverified_count": 102,
-  "kept_unverified_count": 102,
+  "owner_unverified_count": 91,
+  "kept_unverified_count": 91,
   "flagged_unverified_count": 0
  },
  "passes": {
@@ -37,50 +37,6 @@
      "owner": "下家",
      "owner_source": "turn",
      "conf": "med",
-     "needs_tile": false,
-     "needs_owner_check": false,
-     "arb": "",
-     "owner_unverified": true
-    },
-    {
-     "t": 63.55,
-     "tile": "北风",
-     "owner": "我",
-     "owner_source": "turn_recovered",
-     "conf": "med",
-     "needs_tile": false,
-     "needs_owner_check": false,
-     "arb": "",
-     "owner_unverified": true
-    },
-    {
-     "t": 63.55,
-     "tile": "8条",
-     "owner": "上家",
-     "owner_source": "turn",
-     "conf": "med",
-     "needs_tile": false,
-     "needs_owner_check": false,
-     "arb": "",
-     "owner_unverified": true
-    },
-    {
-     "t": 63.55,
-     "tile": "红中",
-     "owner": "对家",
-     "owner_source": "collision",
-     "conf": "low",
-     "needs_tile": false,
-     "needs_owner_check": true,
-     "arb": "",
-     "owner_unverified": true
-    },
-    {
-     "t": 69.89,
-     "tile": "发财",
-     "owner": "我",
-     "owner_source": "hand",
-     "conf": "high",
      "needs_tile": false,
      "needs_owner_check": false,
      "arb": "",
@@ -143,14 +99,18 @@
     },
     {
      "t": 76.41,
-     "tile": "北风",
+     "tile": "白板",
      "owner": "我",
      "owner_source": "hand",
      "conf": "high",
      "needs_tile": false,
      "needs_owner_check": false,
      "arb": "",
-     "owner_unverified": true
+     "owner_unverified": false,
+     "edited_fields": [
+      "owner",
+      "tile"
+     ]
     },
     {
      "t": 79.61,
@@ -180,17 +140,6 @@
      "owner": "下家",
      "owner_source": "turn",
      "conf": "med",
-     "needs_tile": false,
-     "needs_owner_check": false,
-     "arb": "",
-     "owner_unverified": true
-    },
-    {
-     "t": 87.58,
-     "tile": "3条",
-     "owner": "我",
-     "owner_source": "hand",
-     "conf": "high",
      "needs_tile": false,
      "needs_owner_check": false,
      "arb": "",
@@ -374,14 +323,18 @@
     },
     {
      "t": 115.03,
-     "tile": "东风",
+     "tile": "7筒",
      "owner": "我",
      "owner_source": "hand",
      "conf": "high",
      "needs_tile": false,
      "needs_owner_check": false,
      "arb": "",
-     "owner_unverified": true
+     "owner_unverified": false,
+     "edited_fields": [
+      "owner",
+      "tile"
+     ]
     },
     {
      "t": 122.97,
@@ -400,17 +353,6 @@
      "owner": "上家",
      "owner_source": "turn",
      "conf": "med",
-     "needs_tile": false,
-     "needs_owner_check": false,
-     "arb": "",
-     "owner_unverified": true
-    },
-    {
-     "t": 125.34,
-     "tile": "西风",
-     "owner": "我",
-     "owner_source": "hand",
-     "conf": "high",
      "needs_tile": false,
      "needs_owner_check": false,
      "arb": "",
@@ -666,17 +608,6 @@
      "owner_unverified": true
     },
     {
-     "t": 63.55,
-     "tile": "白板",
-     "owner": "上家",
-     "owner_source": "turn",
-     "conf": "med",
-     "needs_tile": false,
-     "needs_owner_check": false,
-     "arb": "",
-     "owner_unverified": true
-    },
-    {
      "t": 67.86,
      "tile": "发财",
      "owner": "我",
@@ -690,13 +621,16 @@
     {
      "t": 70.2,
      "tile": "1条",
-     "owner": "我",
+     "owner": "下家",
      "owner_source": "hand",
      "conf": "high",
      "needs_tile": false,
      "needs_owner_check": false,
      "arb": "",
-     "owner_unverified": true
+     "owner_unverified": false,
+     "edited_fields": [
+      "owner"
+     ]
     },
     {
      "t": 77.28,
@@ -726,17 +660,6 @@
      "owner": "我",
      "owner_source": "turn",
      "conf": "med",
-     "needs_tile": false,
-     "needs_owner_check": false,
-     "arb": "",
-     "owner_unverified": true
-    },
-    {
-     "t": 87.14,
-     "tile": "北风",
-     "owner": "我",
-     "owner_source": "hand",
-     "conf": "high",
      "needs_tile": false,
      "needs_owner_check": false,
      "arb": "",
@@ -1199,8 +1122,8 @@
    "t_s": 60.0,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1209,48 +1132,68 @@
    "t_s": 60.0,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 2,
    "t_s": 63.55,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 63.55,
+    "tile": "北风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 3,
    "t_s": 63.55,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 63.55,
+    "tile": "8条",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 4,
    "t_s": 63.55,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 63.55,
+    "tile": "红中",
+    "owner": "对家"
+   }
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 5,
    "t_s": 69.89,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 69.89,
+    "tile": "发财",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1259,8 +1202,8 @@
    "t_s": 73.89,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1269,8 +1212,8 @@
    "t_s": 76.41,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1279,8 +1222,8 @@
    "t_s": 76.41,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1289,8 +1232,8 @@
    "t_s": 76.41,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1299,18 +1242,28 @@
    "t_s": 76.41,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 11,
    "t_s": 76.41,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "edit",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 76.41,
+    "tile": "北风",
+    "owner": "我"
+   },
+   "new": {
+    "t": 76.41,
+    "tile": "白板",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1319,8 +1272,8 @@
    "t_s": 79.61,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1329,8 +1282,8 @@
    "t_s": 79.61,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1339,18 +1292,23 @@
    "t_s": 87.58,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 15,
    "t_s": 87.58,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 87.58,
+    "tile": "3条",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1359,8 +1317,8 @@
    "t_s": 89.94,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1369,8 +1327,8 @@
    "t_s": 89.94,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1379,8 +1337,8 @@
    "t_s": 91.55,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1389,8 +1347,8 @@
    "t_s": 98.77,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1399,8 +1357,8 @@
    "t_s": 98.77,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1409,8 +1367,8 @@
    "t_s": 98.77,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1419,8 +1377,8 @@
    "t_s": 105.55,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1429,8 +1387,8 @@
    "t_s": 105.94,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1439,8 +1397,8 @@
    "t_s": 105.94,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1449,8 +1407,8 @@
    "t_s": 107.12,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1459,8 +1417,8 @@
    "t_s": 108.69,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1469,8 +1427,8 @@
    "t_s": 108.69,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1479,8 +1437,8 @@
    "t_s": 108.69,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1489,8 +1447,8 @@
    "t_s": 109.08,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1499,8 +1457,8 @@
    "t_s": 109.08,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1509,18 +1467,28 @@
    "t_s": 112.62,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 32,
    "t_s": 115.03,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "edit",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 115.03,
+    "tile": "东风",
+    "owner": "我"
+   },
+   "new": {
+    "t": 115.03,
+    "tile": "7筒",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1529,8 +1497,8 @@
    "t_s": 122.97,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1539,18 +1507,23 @@
    "t_s": 124.14,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
    "seg": "60-160",
    "src_index": 35,
    "t_s": 125.34,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 125.34,
+    "tile": "西风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_00",
@@ -1559,8 +1532,8 @@
    "t_s": 128.11,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1569,8 +1542,8 @@
    "t_s": 132.09,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1579,8 +1552,8 @@
    "t_s": 132.5,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1589,8 +1562,8 @@
    "t_s": 132.5,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1599,8 +1572,8 @@
    "t_s": 132.5,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1609,8 +1582,8 @@
    "t_s": 132.5,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1619,8 +1592,8 @@
    "t_s": 133.28,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1629,8 +1602,8 @@
    "t_s": 134.47,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1639,8 +1612,8 @@
    "t_s": 135.67,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1649,8 +1622,8 @@
    "t_s": 139.22,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1659,8 +1632,8 @@
    "t_s": 140.42,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1669,8 +1642,8 @@
    "t_s": 141.59,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1679,8 +1652,8 @@
    "t_s": 144.34,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1689,8 +1662,8 @@
    "t_s": 145.52,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1699,8 +1672,8 @@
    "t_s": 145.91,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)",
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
    "old": {
     "t": 145.91,
     "tile": "?",
@@ -1719,8 +1692,8 @@
    "t_s": 150.08,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1729,8 +1702,8 @@
    "t_s": 150.88,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1739,8 +1712,8 @@
    "t_s": 152.06,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1749,8 +1722,8 @@
    "t_s": 152.06,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1759,8 +1732,8 @@
    "t_s": 154.83,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_00",
@@ -1769,8 +1742,8 @@
    "t_s": 154.83,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1779,18 +1752,23 @@
    "t_s": 63.14,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 58,
    "t_s": 63.55,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 63.55,
+    "tile": "白板",
+    "owner": "上家"
+   }
   },
   {
    "pass_id": "pass_01",
@@ -1799,18 +1777,28 @@
    "t_s": 67.86,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 60,
    "t_s": 70.2,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "edit",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 70.2,
+    "tile": "1条",
+    "owner": "我"
+   },
+   "new": {
+    "t": 70.2,
+    "tile": "1条",
+    "owner": "下家"
+   }
   },
   {
    "pass_id": "pass_01",
@@ -1819,8 +1807,8 @@
    "t_s": 77.28,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1829,8 +1817,8 @@
    "t_s": 78.47,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1839,18 +1827,23 @@
    "t_s": 79.27,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
    "seg": "60-160",
    "src_index": 64,
    "t_s": 87.14,
-   "action": "kept_unverified",
-   "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "action": "delete",
+   "owner_unverified": false,
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
+   "old": {
+    "t": 87.14,
+    "tile": "北风",
+    "owner": "我"
+   }
   },
   {
    "pass_id": "pass_01",
@@ -1859,8 +1852,8 @@
    "t_s": 87.53,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)",
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
    "old": {
     "t": 87.53,
     "tile": "?",
@@ -1879,8 +1872,8 @@
    "t_s": 89.89,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1889,8 +1882,8 @@
    "t_s": 90.67,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1899,8 +1892,8 @@
    "t_s": 91.08,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1909,8 +1902,8 @@
    "t_s": 94.64,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1919,8 +1912,8 @@
    "t_s": 94.64,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1929,8 +1922,8 @@
    "t_s": 94.64,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1939,8 +1932,8 @@
    "t_s": 97.81,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1949,8 +1942,8 @@
    "t_s": 101.83,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1959,8 +1952,8 @@
    "t_s": 104.98,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1969,8 +1962,8 @@
    "t_s": 104.98,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1979,8 +1972,8 @@
    "t_s": 105.77,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1989,8 +1982,8 @@
    "t_s": 108.52,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -1999,8 +1992,8 @@
    "t_s": 108.52,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2009,8 +2002,8 @@
    "t_s": 108.52,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2019,8 +2012,8 @@
    "t_s": 112.06,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2029,8 +2022,8 @@
    "t_s": 114.44,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2039,8 +2032,8 @@
    "t_s": 115.22,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2049,8 +2042,8 @@
    "t_s": 119.95,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2059,8 +2052,8 @@
    "t_s": 121.92,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2069,8 +2062,8 @@
    "t_s": 125.84,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2079,8 +2072,8 @@
    "t_s": 128.23,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2089,8 +2082,8 @@
    "t_s": 129.83,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2099,8 +2092,8 @@
    "t_s": 131.81,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2109,8 +2102,8 @@
    "t_s": 131.81,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2119,8 +2112,8 @@
    "t_s": 131.81,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2129,8 +2122,8 @@
    "t_s": 134.58,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2139,8 +2132,8 @@
    "t_s": 137.34,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2149,8 +2142,8 @@
    "t_s": 138.14,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2159,8 +2152,8 @@
    "t_s": 139.31,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2169,8 +2162,8 @@
    "t_s": 140.51,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2179,8 +2172,8 @@
    "t_s": 147.17,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2189,8 +2182,8 @@
    "t_s": 147.17,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2199,8 +2192,8 @@
    "t_s": 149.55,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2209,8 +2202,8 @@
    "t_s": 151.51,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2219,8 +2212,8 @@
    "t_s": 153.08,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2229,8 +2222,8 @@
    "t_s": 153.86,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2239,8 +2232,8 @@
    "t_s": 155.03,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2249,8 +2242,8 @@
    "t_s": 155.81,
    "action": "kept_unverified",
    "owner_unverified": true,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)"
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)"
   },
   {
    "pass_id": "pass_01",
@@ -2259,8 +2252,8 @@
    "t_s": 157.38,
    "action": "edit",
    "owner_unverified": false,
-   "at": "2027-01-01T18:36:36",
-   "reviewer": "用户首跑+陪跑3条(102待校)",
+   "at": "2027-01-01T22:45:02",
+   "reviewer": "用户(第七、八轮,抽帧辅助)",
    "old": {
     "t": 157.38,
     "tile": "?",
