@@ -2,7 +2,7 @@
 """四线接口冻结总表核验器 v1（新1 第十五轮，只读验收辅助，argparse 防呆）。
 
 核验四项：
-1. 冻结表 12 开关在 mahjong/flags.py 存在且默认值与 re_integration_freeze_v1.md §A 一致；
+1. 冻结表 12 开关在 mahjong/flags.py 存在且默认值与 re_integration_freeze_v2.md §A 一致；
 2. GT 定版文件 sha256 前 16 位硬校验（=7e876951792313d2，不符即拒——引用注 sha 纪律）；
 3. DS 首数 json plan_mode=false（定版态）；
 4. --strict：FLAG_DEFAULTS 全部键数与冻结时点快照（137）比对，漂移即报。
@@ -27,7 +27,7 @@ GT_JSON = ROOT / "outputs/handoff_1720/X3/user_first_run/gt_checked_60-160_gt_v1
 DS_FIRST_JSON = ROOT / "outputs/handoff_1400/DS/r12_c1a_recalc_plan.json"
 GT_SHA16_EXPECT = "7e876951792313d2"
 
-# 冻结表 §A 的 12 开关（键, 默认值）——与 re_integration_freeze_v1.md 同源，改表须同步改此清单并升版本
+# 冻结表 §A 的 18 开关（键, 默认值）——与 re_integration_freeze_v2.md 同源，改表须同步改此清单并升版本
 FREEZE_TABLE = [
     ("MAHJONG_EVENT_LAYER_SHADOW", "0"),
     ("MAHJONG_SHADOW_CONFIRM_GATE", "0"),
@@ -41,8 +41,15 @@ FREEZE_TABLE = [
     ("MAHJONG_GANG_CANDIDATE_SHADOW", "0"),
     ("MAHJONG_F8_HINT_DECAY_SHADOW", "0"),
     ("MAHJONG_GT_REVIEW_TOOL", "0"),
+    # v2 新增四线并行上屏四开关族（6 键）
+    ("MAHJONG_CENTRAL_REZOOM", "0"),
+    ("MAHJONG_REZOOM_DEBUG_VIEW", "0"),
+    ("MAHJONG_DEAD_FREEZE_VIEW", "0"),
+    ("MAHJONG_DEAD_FREEZE_DELAY", "2.0"),
+    ("MAHJONG_OWNER_DISPLAY", "0"),
+    ("MAHJONG_MELD_SIDEBAND", "0"),
 ]
-SNAPSHOT_KEY_COUNT = 137  # 冻结时点（12:16）FLAG_DEFAULTS 键数——仅作历史参考；strict 主判据=工作区 vs HEAD 提交态
+SNAPSHOT_KEY_COUNT = 143  # v2 冻结时点（18:41）FLAG_DEFAULTS 键数——历史参考；strict 主判据=工作区 vs HEAD 提交态
 
 
 def _keys_from_text(src: str) -> dict:
