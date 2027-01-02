@@ -35,3 +35,9 @@
 原始输出：`outputs/验收/re_livearch_repro_pre.json` / `re_livearch_repro_post.json` / `re_livearch_diff_iter148.json` / `re_livearch_clock_probe.json`。
 
 *补档生成：2027-01-02 14:35；新1 第十一轮。*
+
+## 5. 大脑裁决归档（2027-01-02 第十二轮）
+
+- **裁决：不补 N=600 窗**。定版表述采用 §3 三层合并口径（机制证据决定性 + 经验一致 + 回归证据），"定版表述建议"段落转为**正式定版表述**：
+  > "live_arch bit_identical flaky 的已钉死机制来源（created_at/updated_at 挂钟戳跨秒）已结构性消除；N=200 经验窗口 0 命中（95% CP 上界 p≤1.49%）与机制结论一致；修复A diff 存证 re_livearch_fixa.patch，守卫不弱化变异自检 4 项全过。"
+- 本 flaky 结案归档：faildump 插件 live_arch 家族保留至下一基线后可退役（大脑第十一轮裁决项③的自然延续）；rule_arch 家族不动。
