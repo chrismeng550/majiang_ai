@@ -113,6 +113,12 @@ def test_guarded_core_bodies_untouched():
                 for kw in nd.keywords:
                     if kw.arg == "hand_discard":
                         kw.value = ast.Constant(value="__HAND_DISCARD_KW__")
+            # DS R9 轮 P1：HandStabilizer 构造点 stable_min 覆盖（MAHJONG_HS_STABLE_MIN，默认
+            # ""→_hs_stable_min_env() 返回构造默认 2 逐字节等价）——归一化回拆前形态
+            # hand_stab = HandStabilizer()（不是剥除：剥掉会让赋值语句消失两侧不等）。
+            if (isinstance(nd, ast.Call) and getattr(nd.func, "id", "") == "HandStabilizer"
+                    and len(nd.args) == 0 and len(nd.keywords) == 1 and nd.keywords[0].arg == "stable_min"):
+                nd.keywords = []
 
         def _prune(node: ast.AST) -> None:
             if isinstance(node, (ast.FunctionDef, ast.If, ast.For, ast.While, ast.With, ast.Try)):

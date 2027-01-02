@@ -1,0 +1,181 @@
+{
+ "seg": "dense_100_145",
+ "gate": "MAHJONG_SHADOW_CONFIRM_GATE=1（对账标准态）",
+ "n_confirmed_discard_on": 40,
+ "ever_seen_tracks": 411,
+ "buckets": {
+  "matched_ok": {
+   "count": 35,
+   "detail": [
+    {
+     "lid": 2,
+     "track_id": 3,
+     "tile": "红中",
+     "dt": 0.0
+    },
+    {
+     "lid": 3,
+     "track_id": 5,
+     "tile": "3筒",
+     "dt": 0.0
+    },
+    {
+     "lid": 4,
+     "track_id": 6,
+     "tile": "发财",
+     "dt": 0.0
+    },
+    {
+     "lid": 5,
+     "track_id": 7,
+     "tile": "西风",
+     "dt": 0.0
+    },
+    {
+     "lid": 6,
+     "track_id": 8,
+     "tile": "9万",
+     "dt": 0.0
+    },
+    {
+     "lid": 8,
+     "track_id": 11,
+     "tile": "8条",
+     "dt": 0.0
+    },
+    {
+     "lid": 9,
+     "track_id": 12,
+     "tile": "1条",
+     "dt": 0.0
+    },
+    {
+     "lid": 10,
+     "track_id": 14,
+     "tile": "2万",
+     "dt": 0.0
+    },
+    {
+     "lid": 12,
+     "track_id": 17,
+     "tile": "9筒",
+     "dt": 0.0
+    },
+    {
+     "lid": 20,
+     "track_id": 54,
+     "tile": "2条",
+     "dt": 0.0
+    },
+    {
+     "lid": 21,
+     "track_id": 64,
+     "tile": "5筒",
+     "dt": 0.0
+    },
+    {
+     "lid": 29,
+     "track_id": 75,
+     "tile": "9万",
+     "dt": 0.0
+    },
+    {
+     "lid": 33,
+     "track_id": 93,
+     "tile": "南风",
+     "dt": 0.0
+    },
+    {
+     "lid": 37,
+     "track_id": 28,
+     "tile": "白板",
+     "dt": 0.9
+    },
+    {
+     "lid": 39,
+     "track_id": 102,
+     "tile": "东风",
+     "dt": 0.0
+    }
+   ]
+  },
+  "shadow_confirmed_dd_tentative": {
+   "count": 5,
+   "计分母": false,
+   "注记": "两侧确认门槛差真值残留（DD 全程 tentative），并报不计分母",
+   "detail": [
+    {
+     "lid": 15,
+     "track_id": 13,
+     "shadow_tile": "6万",
+     "dd_ever_tiles": [
+      "9筒"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ],
+     "first_t": 100.0
+    },
+    {
+     "lid": 49,
+     "track_id": 137,
+     "shadow_tile": "2条",
+     "dd_ever_tiles": [
+      "红中"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ],
+     "first_t": 113.2
+    },
+    {
+     "lid": 80,
+     "track_id": 252,
+     "shadow_tile": "南风",
+     "dd_ever_tiles": [
+      "北风"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ],
+     "first_t": 126.7
+    },
+    {
+     "lid": 85,
+     "track_id": 299,
+     "shadow_tile": "南风",
+     "dd_ever_tiles": [
+      "北风"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ],
+     "first_t": 130.6
+    },
+    {
+     "lid": 88,
+     "track_id": 305,
+     "shadow_tile": "2万",
+     "dd_ever_tiles": [
+      "1万"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ],
+     "first_t": 130.9
+    }
+   ]
+  },
+  "unmatched": {
+   "count": 0,
+   "detail": []
+  }
+ },
+ "criteria": {
+  "coverage": 1.0,
+  "coverage_verdict": "PASS",
+  "matched_ok_rate_excl_tentative": 0.875,
+  "ok_rate_verdict": "FAIL",
+  "unmatched_verdict": "PASS"
+ }
+}

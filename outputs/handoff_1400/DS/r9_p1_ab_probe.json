@@ -1,0 +1,279 @@
+{
+ "segs": {
+  "dense_100_145": {
+   "duration_s": 45.0,
+   "n_obs_river_everseen": 4726,
+   "off": {
+    "n_hints": 0,
+    "true": 0,
+    "false": 0,
+    "false_positive_rate": null,
+    "false_detail": [],
+    "hints_per_100s": 0.0,
+    "c1a_ge6": false,
+    "hints_detail": []
+   },
+   "on_0": {
+    "n_hints": 7,
+    "true": 2,
+    "false": 5,
+    "false_positive_rate": 0.7143,
+    "false_detail": [
+     {
+      "t": 100.9,
+      "tile": "3条"
+     },
+     {
+      "t": 106.3,
+      "tile": "5条"
+     },
+     {
+      "t": 112.9,
+      "tile": "白板"
+     },
+     {
+      "t": 114.1,
+      "tile": "7筒"
+     },
+     {
+      "t": 123.1,
+      "tile": "5筒"
+     }
+    ],
+    "hints_per_100s": 15.56,
+    "c1a_ge6": true,
+    "hints_detail": [
+     {
+      "t": 100.9,
+      "tile": "3条"
+     },
+     {
+      "t": 106.3,
+      "tile": "5条"
+     },
+     {
+      "t": 112.9,
+      "tile": "白板"
+     },
+     {
+      "t": 114.1,
+      "tile": "7筒"
+     },
+     {
+      "t": 114.7,
+      "tile": "白板"
+     },
+     {
+      "t": 115.3,
+      "tile": "7条"
+     },
+     {
+      "t": 123.1,
+      "tile": "5筒"
+     }
+    ]
+   },
+   "on_1": {
+    "n_hints": 1,
+    "true": 0,
+    "false": 1,
+    "false_positive_rate": 1.0,
+    "false_detail": [
+     {
+      "t": 100.9,
+      "tile": "3条"
+     }
+    ],
+    "hints_per_100s": 2.22,
+    "c1a_ge6": false,
+    "hints_detail": [
+     {
+      "t": 100.9,
+      "tile": "3条"
+     }
+    ]
+   }
+  },
+  "dense_40_100": {
+   "duration_s": 60.0,
+   "n_obs_river_everseen": 2814,
+   "off": {
+    "n_hints": 5,
+    "true": 2,
+    "false": 3,
+    "false_positive_rate": 0.6,
+    "false_detail": [
+     {
+      "t": 80.5,
+      "tile": "5条"
+     },
+     {
+      "t": 83.5,
+      "tile": "5条"
+     },
+     {
+      "t": 100.0,
+      "tile": "4万"
+     }
+    ],
+    "hints_per_100s": 8.33,
+    "c1a_ge6": true,
+    "hints_detail": [
+     {
+      "t": 66.7,
+      "tile": "发财"
+     },
+     {
+      "t": 76.0,
+      "tile": "白板"
+     },
+     {
+      "t": 80.5,
+      "tile": "5条"
+     },
+     {
+      "t": 83.5,
+      "tile": "5条"
+     },
+     {
+      "t": 100.0,
+      "tile": "4万"
+     }
+    ]
+   },
+   "on_0": {
+    "n_hints": 7,
+    "true": 2,
+    "false": 5,
+    "false_positive_rate": 0.7143,
+    "false_detail": [
+     {
+      "t": 77.2,
+      "tile": "5条"
+     },
+     {
+      "t": 80.5,
+      "tile": "5条"
+     },
+     {
+      "t": 82.0,
+      "tile": "9筒"
+     },
+     {
+      "t": 83.5,
+      "tile": "5条"
+     },
+     {
+      "t": 100.0,
+      "tile": "4万"
+     }
+    ],
+    "hints_per_100s": 11.67,
+    "c1a_ge6": true,
+    "hints_detail": [
+     {
+      "t": 66.7,
+      "tile": "发财"
+     },
+     {
+      "t": 76.0,
+      "tile": "白板"
+     },
+     {
+      "t": 77.2,
+      "tile": "5条"
+     },
+     {
+      "t": 80.5,
+      "tile": "5条"
+     },
+     {
+      "t": 82.0,
+      "tile": "9筒"
+     },
+     {
+      "t": 83.5,
+      "tile": "5条"
+     },
+     {
+      "t": 100.0,
+      "tile": "4万"
+     }
+    ]
+   },
+   "on_1": {
+    "n_hints": 6,
+    "true": 2,
+    "false": 4,
+    "false_positive_rate": 0.6667,
+    "false_detail": [
+     {
+      "t": 80.5,
+      "tile": "5条"
+     },
+     {
+      "t": 82.0,
+      "tile": "9筒"
+     },
+     {
+      "t": 83.5,
+      "tile": "5条"
+     },
+     {
+      "t": 100.0,
+      "tile": "4万"
+     }
+    ],
+    "hints_per_100s": 10.0,
+    "c1a_ge6": true,
+    "hints_detail": [
+     {
+      "t": 66.7,
+      "tile": "发财"
+     },
+     {
+      "t": 76.0,
+      "tile": "白板"
+     },
+     {
+      "t": 80.5,
+      "tile": "5条"
+     },
+     {
+      "t": 82.0,
+      "tile": "9筒"
+     },
+     {
+      "t": 83.5,
+      "tile": "5条"
+     },
+     {
+      "t": 100.0,
+      "tile": "4万"
+     }
+    ]
+   }
+  }
+ },
+ "判据": {
+  "供给目标": "C1a ≥6 条/百秒（派工单：真机 HS<6/百秒 → OPEN 后 C1a）",
+  "假阳性": "hint 牌名 ±1.2s 内无 DD obs_river (tile) 命中记假（obs_river=生产链确认入河行，ever_seen 累计口径）",
+  "A/B": "off=stable_min 2（默认）/ on=stable_min 0（P1 满豁免）/ mid=stable_min 1"
+ },
+ "conclusion": {
+  "dense_100_145": {
+   "off_supply": 0.0,
+   "on_supply": 15.56,
+   "on_false_rate": 0.7143,
+   "on1_supply": 2.22,
+   "on1_false_rate": 1.0
+  },
+  "dense_40_100": {
+   "off_supply": 8.33,
+   "on_supply": 11.67,
+   "on_false_rate": 0.7143,
+   "on1_supply": 10.0,
+   "on1_false_rate": 0.6667
+  }
+ }
+}

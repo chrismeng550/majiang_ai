@@ -482,6 +482,21 @@ def _apply_river_tail_view(
     return out
 
 
+def _hs_stable_min_env() -> int:
+    """DS R9#1（P1）：MAHJONG_HS_STABLE_MIN 解析（默认 ""→2 构造默认，逐字节等价）。
+
+    非法值回退 2（保守，不抛异常）。开关语义与 flags.py FLAG_DEFAULTS 登记一致。
+    """
+    raw = str(os.environ.get("MAHJONG_HS_STABLE_MIN", "") or "").strip()
+    if not raw:
+        return 2
+    try:
+        v = int(raw)
+    except ValueError:
+        return 2
+    return v if v >= 0 else 2
+
+
 def _auto_worker(record: "LiveSessionRecord") -> None:
     """持续识别 ``record.target_t`` 指向的画面，把结果写入 record.auto_result。
 
@@ -647,7 +662,15 @@ def _auto_worker(record: "LiveSessionRecord") -> None:
                 },
             )
     _sync_marks(record)   # 当前会话内的标记（历史回放默认已由铁律开关关闭）：能对上桌上已有的牌就绑上
-    hand_stab = HandStabilizer()
+    hand_stab = HandStabilizer(
+        # DS R9#1（P1）：stable_min 数值覆盖（MAHJONG_HS_STABLE_MIN，默认 ""→构造默认 2，
+        # 逐字节等价）。密集出牌段形态达标事件全被 stable_min=2 拦（r8_hs_supply_profile：
+        # 连续两帧手牌完全一致不可达），设 "1"/"0" 豁免稳定门提升外源 hint 供给，
+        # 假阳性由既有 MAHJONG_HAND_HINT_TILE_CHECK+F8 兜底。构造参数注入不动
+        # HandStabilizer 方法体（TABLE_arch 守卫钉住整类 AST，零侵入）；
+        # 本调用点关键词入 server 守卫 _DEFAULT_OFF_HOOKS 白名单（剥后与拆前逐字一致）。
+        stable_min=int(_hs_stable_min_env()),
+    )
     record.hand_stabilizer = hand_stab
     hand_tracker = HandEvidenceTracker()   # Step 5A-R3：手牌出牌证据 v2（MAHJONG_HAND_V2=0 时不用）
     record.hand_tracker = hand_tracker   # DS 1400 轮 F3：暴露给 POST /hand 手动改牌 reset 用
