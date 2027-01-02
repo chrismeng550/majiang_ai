@@ -1,0 +1,136 @@
+{
+ "gt_sha16": "7e876951792313d2",
+ "criteria": {
+  "准入": "窗内同名0框 且 框总数≥8",
+  "候选族": "top3 且 ≥窗框数8%",
+  "off": "族含GT(准入下恒0)",
+  "on": "代表框投票后族含GT",
+  "denom_decl": "准入案个位≪60 案例级证据",
+  "翻转0语义": "本线关闭上屏推进（用户令）"
+ },
+ "cases": [
+  {
+   "seg": "dense_40_100",
+   "gt_t": 60.0,
+   "gt_tile": "北",
+   "owner": "对家",
+   "boxes_n": 25,
+   "fam": [
+    "白板",
+    "西风",
+    "北风"
+   ],
+   "off_hit": false,
+   "on_hit": false,
+   "flipped": false,
+   "unflipped": false,
+   "fam_detail": [
+    {
+     "fam_tile": "白板",
+     "rep_t": 60.6,
+     "rep_conf": 0.973,
+     "on_tile": "白板",
+     "n_votes": 2
+    },
+    {
+     "fam_tile": "西风",
+     "rep_t": 60.0,
+     "rep_conf": 0.997,
+     "on_tile": "西风",
+     "n_votes": 2
+    },
+    {
+     "fam_tile": "北风",
+     "rep_t": 60.9,
+     "rep_conf": 0.998,
+     "on_tile": "北风",
+     "n_votes": 2
+    }
+   ]
+  },
+  {
+   "seg": "dense_40_100",
+   "gt_t": 98.77,
+   "gt_tile": "四萬",
+   "owner": "我",
+   "boxes_n": 122,
+   "fam": [
+    "白板",
+    "3筒",
+    "北风"
+   ],
+   "off_hit": false,
+   "on_hit": false,
+   "flipped": false,
+   "unflipped": false,
+   "fam_detail": [
+    {
+     "fam_tile": "白板",
+     "rep_t": 97.8,
+     "rep_conf": 1.0,
+     "on_tile": "白板",
+     "n_votes": 3
+    },
+    {
+     "fam_tile": "3筒",
+     "rep_t": 97.8,
+     "rep_conf": 0.999,
+     "on_tile": "3筒",
+     "n_votes": 3
+    },
+    {
+     "fam_tile": "北风",
+     "rep_t": 99.6,
+     "rep_conf": 0.991,
+     "on_tile": "北风",
+     "n_votes": 0
+    }
+   ]
+  },
+  {
+   "seg": "ext_145_160",
+   "gt_t": 150.08,
+   "gt_tile": "二筒",
+   "owner": "我",
+   "boxes_n": 234,
+   "fam": [
+    "2万",
+    "白板",
+    "3筒"
+   ],
+   "off_hit": false,
+   "on_hit": false,
+   "flipped": false,
+   "unflipped": false,
+   "fam_detail": [
+    {
+     "fam_tile": "2万",
+     "rep_t": 150.7,
+     "rep_conf": 0.998,
+     "on_tile": "2万",
+     "n_votes": 3
+    },
+    {
+     "fam_tile": "白板",
+     "rep_t": 149.2,
+     "rep_conf": 1.0,
+     "on_tile": "白板",
+     "n_votes": 3
+    },
+    {
+     "fam_tile": "3筒",
+     "rep_t": 150.7,
+     "rep_conf": 0.999,
+     "on_tile": "3筒",
+     "n_votes": 2
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "n_cases": 3,
+  "flips": 0,
+  "unflips": 0,
+  "denom_decl": "准入案个位≪60 案例级证据不构成指标级结论"
+ }
+}

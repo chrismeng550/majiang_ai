@@ -234,6 +234,23 @@ def build_glasses_view(
                       "box": r.get("box"), "first_t": r.get("first_t"),
                       "dead_refill": bool(r.get("dead_refill"))} for r in (_dfr.get("rows") or [])],
         }
+    # 中央二次识别显示（DS 第十六轮，MAHJONG_CENTRAL_REZOOM+REZOOM_DEBUG_VIEW）：worker 侧
+    # res["rezoom_debug"]（行键→投票结果+投票史）经 auto 透传，纯增量键 rezoom_v1 + notes
+    # 尾行，判定零碰；默认关时该键不存在、view 键集合逐字节不变。
+    _rz_dbg = auto.get("rezoom_debug") if auto_available else None
+    if isinstance(_rz_dbg, Mapping) and _rz_dbg:
+        _rz_rows = [
+            {"row_key": str(k), "tile": str(v.get("tile") or ""), "n_votes": int(v.get("n_votes") or 0),
+             "changed": bool(v.get("changed")), "vote_hist": list(v.get("vote_hist") or [])}
+            for k, v in _rz_dbg.items()
+        ]
+        _rz_changed = sum(1 for r in _rz_rows if r["changed"])
+        view["rezoom_v1"] = {
+            "version": "rezoom_v1",
+            "rows": _rz_rows,
+            "summary_note": f"二次识别: {len(_rz_rows)} 行, 改判 {_rz_changed} 行",
+        }
+        view["notes"] = list(view["notes"]) + [str(view["rezoom_v1"]["summary_note"])]
     return view
 
 
