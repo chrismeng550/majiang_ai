@@ -197,6 +197,12 @@ def main() -> None:
     out_file = HERE / ("qualitative_prefill_finalgt.json" if args.gt_final else "qualitative_prefill.json")
     out = {"prefill": True, "pending_review": True, "provisional": not args.gt_final,
            "gt_status": "finalized" if args.gt_final else "unfinalized(item33 pending)",
+           # R14 升格落档：GT 已定版（sha16 7e876951792313d2）→ 默认(预案措辞)版作废存档，
+           # 正式版=--gt-final 版。默认分支重跑仍带作废标记，避免覆盖落档标注。
+           **({} if args.gt_final else {
+               "archived_deprecated": True,
+               "deprecate_note": "R14 首数升格批准(GT定版 sha16 7e876951792313d2)：预案措辞作废存档；正式版=qualitative_prefill_finalgt.json；见 GT前缀升格落档_20270102.md",
+               "superseded_by": "qualitative_prefill_finalgt.json"}),
            "disclaimer": ("AI 预填：规则先行的确定性打分（规则全文见脚本 docstring），仅供抽查提速；"
                           "不进生产处置、不构成定性结论；大脑可逐条推翻；undecided 条目如实交仲裁。"),
            "rules_version": "r13-r1", "gt_tag": gt_tag, "pairs": [], "new_rows": [], "gone_rows": []}

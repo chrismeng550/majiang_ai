@@ -1,0 +1,33 @@
+== compile ==
+COMPILE_OK
+== trace: 默认封线保持(360-460 无 allow-ext 须拒) ==
+AssertionError: 判据段封线：只许 60–160
+== trace: holdout 默认拒 ==
+AssertionError: 判据段封线：只许 60–160
+== trace: allow-ext 越界拒(461) ==
+AssertionError: 扩段白名单：只许 60–160 或 360–460
+== trace: allow-ext 跨holdout拒(270-330) ==
+AssertionError: 扩段白名单：只许 60–160 或 360–460
+== ext壳: dry-run 360-460 ==
+   460.0
+  ]
+ ],
+ "holdout_forbidden": [
+  280.0,
+  320.0
+ ],
+ "trace_script": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1810\\QWEN\\trace_1x_shadow.py",
+ "out_root": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1810\\QWEN\\trace1x_ext",
+ "MAIN.lock held now": false
+}
+DRY RUN OK（未跑真机）
+== ext壳: 跨holdout拒 ==
+AssertionError: 段非法或跨越 holdout 280-320：270.0-330.0（白名单 ((60.0, 160.0), (360.0, 460.0))）
+== ext壳: 无flag拒 ==
+未指定 --run 也未 --dry-run：拒绝执行（argparse 防呆）。实跑须 --run 且真机窗口批准。
+== ext壳: bogus ==
+run_1x_shadow_ext.py: error: unrecognized arguments: --bogus
+== MAIN.lock 残留 ==
+0
+== prefill 默认版作废标记 ==
+archived: True superseded_by: qualitative_prefill_finalgt.json

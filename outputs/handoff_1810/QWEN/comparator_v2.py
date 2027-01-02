@@ -282,8 +282,16 @@ def judge(shadow_tables: dict, greedy_rows: list, gt: list[dict], *, label: str)
 
 def main() -> int:
     gt = gt_events()
+    # gt_note 动态读 declaration（R14 修正：原硬编码"102 条 owner 未校对"系 GT 滚动期陈旧文案，
+    # 定版后实际计数=0，随校对会话动态变化不得写死）。判据逻辑零改动。
+    _decl = _load(GT_CHECKED).get("owner_unverified_declaration") or {}
+    _unver = _decl.get("owner_unverified_count", "?")
+    _sha16 = __import__("hashlib").sha256(GT_CHECKED.read_bytes()).hexdigest()[:16]
     out: dict = {"gt_file": str(GT_CHECKED.relative_to(ROOT)), "gt_events_total": len(gt),
-                 "gt_note": "gt_checked_v1=用户校对首跑（102 条 owner 未校对逐条标注）；派工单口径 gt 命名合规：判据只用 gt_checked_v1，未混 gt_v1/gt_v2 预标",
+                 "gt_sha256_16": _sha16,
+                 "gt_note": (f"gt_checked_v1（GT 定版，sha16 {_sha16}）；owner_unverified_count={_unver}"
+                             f"（动态读 declaration）；派工单口径 gt 命名合规：判据只用 gt_checked_v1，"
+                             f"未混 gt_v1/gt_v2 预标"),
                  "sections": {}}
 
     # 1) 判据段：真机影子（60–160）。权威表=离线重放（带 flush，两遍哈希相等）；

@@ -1,0 +1,258 @@
+{
+ "gt_file": "outputs\\handoff_1720\\X3\\user_first_run\\gt_checked_60-160_gt_v1.json",
+ "gt_events_total": 11,
+ "gt_sha256_16": "7e876951792313d2",
+ "gt_note": "gt_checked_v1（GT 定版，sha16 7e876951792313d2）；owner_unverified_count=0（动态读 declaration）；派工单口径 gt 命名合规：判据只用 gt_checked_v1，未混 gt_v1/gt_v2 预标",
+ "sections": {
+  "live_60_160": {
+   "label": "live_60_160_vs_gt_checked_v1",
+   "rows_discard": 115,
+   "rows_unknown": 1,
+   "rows_meld": 9,
+   "rows_dropped": 108,
+   "hints_external": 4,
+   "hints_internal": 1,
+   "hints_consumed": 5,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "c1_ext_anchor_rows": 4,
+   "c1_ext_coverage": 0.0348,
+   "c1_any_anchor_rows": 4,
+   "c1_any_coverage": 0.0348,
+   "c1_target_ge_0.15_ext": false,
+   "c1_target_ge_0.15_any": false,
+   "c2_wrong_anchor_rows": 0,
+   "c2_wrong_anchor_rate": 0.0,
+   "c2_anchor_sample_n": 4,
+   "c2_statistically_meaningful": false,
+   "c2_target_le_0.05": true,
+   "c3_greedy_terminal_rows": 20,
+   "c3_row_silent_lost": 0,
+   "c3_row_lost_detail": [],
+   "c3_explicit_drop_hits": 1,
+   "c3_row_target_eq_0": true,
+   "c3_track_total": 20,
+   "c3_track_covered": 20,
+   "c3_track_coverage": 1.0,
+   "c4_dup_event_family_pairs": 2,
+   "c4_event_detail": [
+    [
+     23,
+     34,
+     "9筒",
+     78.453,
+     79.172
+    ],
+    [
+     46,
+     31,
+     "9筒",
+     80.984,
+     81.703
+    ]
+   ],
+   "c4_event_target_eq_0": false,
+   "c4_dup_legacy_tile_pairs": 2,
+   "c4_legacy_detail": [
+    [
+     23,
+     34,
+     "9筒",
+     78.453,
+     79.172
+    ],
+    [
+     46,
+     31,
+     "9筒",
+     80.984,
+     81.703
+    ]
+   ],
+   "c5_unknown_coded": 1,
+   "c5_reason_coverage": 1.0,
+   "c5_target_eq_1": true,
+   "owner_covered_discards": 105,
+   "owner_coverage": 0.913,
+   "owner_contradictions": 42,
+   "owner_agree_vs_gt_checked": 3,
+   "owner_agree_denom": 3,
+   "owner_agree_rate": 1.0,
+   "owner_agree_vs_gt_unverified": 0,
+   "owner_agree_unver_denom": 0,
+   "owner_agree_unverified_rate": null,
+   "owner_agree_resolved": 3,
+   "owner_agree_resolved_denom": 3,
+   "owner_agree_resolved_rate": 1.0,
+   "owner_detail": [
+    {
+     "lid": 10,
+     "tile": "1条",
+     "first_t": 69.406,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 70.2,
+     "gt_owner": "下家",
+     "gt_owner_unverified": false,
+     "agree": true
+    },
+    {
+     "lid": 13,
+     "tile": "发财",
+     "first_t": 67.25,
+     "owner": "我",
+     "source": "hand_anchor",
+     "conf": 1.0,
+     "gt_t": 67.86,
+     "gt_owner": "我",
+     "gt_owner_unverified": false,
+     "agree": true
+    },
+    {
+     "lid": 25,
+     "tile": "白板",
+     "first_t": 75.203,
+     "owner": "我",
+     "source": "hand_anchor",
+     "conf": 1.0,
+     "gt_t": 76.41,
+     "gt_owner": "我",
+     "gt_owner_unverified": false,
+     "agree": true
+    }
+   ],
+   "reason_breakdown": {
+    "hand_inferred_no_track": 1
+   },
+   "drop_breakdown": {
+    "transient_tentative": 108
+   },
+   "wall_total_s": 100.08,
+   "n_worker_frames": 145,
+   "worker_fps": 1.449,
+   "hook_timing_ms": {
+    "n": 152,
+    "avg_ms": 39.159,
+    "p50_ms": 21.856,
+    "p95_ms": 118.151,
+    "p99_ms": 152.229,
+    "max_ms": 255.89,
+    "min_ms": 4.485
+   }
+  },
+  "hook_overhead": {
+   "on_frames": 145,
+   "on_wall_s": 100.08,
+   "on_fps": 1.4488,
+   "off_frames": 240,
+   "off_wall_s": 100.02,
+   "off_fps": 2.3995,
+   "fps_delta_pct": -39.62,
+   "hook_self_ms": {
+    "n": 152,
+    "avg_ms": 39.159,
+    "p50_ms": 21.856,
+    "p95_ms": 118.151,
+    "p99_ms": 152.229,
+    "max_ms": 255.89,
+    "min_ms": 4.485
+   },
+   "note": "on 趟 hook 自计每帧耗时 + 两趟 worker 吞吐对比（同段同 preset）；单帧增量=自计值，系统增量=吞吐差"
+  },
+  "cache_dense_40_100": {
+   "label": "cache_dense_40_100(回归口径,非验收)",
+   "rows_discard": 47,
+   "rows_unknown": 32,
+   "rows_meld": 3,
+   "rows_dropped": 104,
+   "hints_external": 5,
+   "hints_internal": 5,
+   "hints_consumed": 9,
+   "hints_expired": 1,
+   "hints_f8_expired": 1,
+   "c1_ext_anchor_rows": 2,
+   "c1_ext_coverage": 0.0426,
+   "c1_any_anchor_rows": 4,
+   "c1_any_coverage": 0.0851,
+   "c1_target_ge_0.15_ext": false,
+   "c1_target_ge_0.15_any": false,
+   "c2_wrong_anchor_rows": 0,
+   "c2_wrong_anchor_rate": 0.0,
+   "c2_anchor_sample_n": 4,
+   "c2_statistically_meaningful": false,
+   "c2_target_le_0.05": true,
+   "c3_greedy_terminal_rows": 13,
+   "c3_row_silent_lost": 3,
+   "c3_row_lost_detail": [
+    [
+     "1筒",
+     11,
+     67.9
+    ],
+    [
+     "北风",
+     16,
+     74.8
+    ],
+    [
+     "1条",
+     31,
+     99.7
+    ]
+   ],
+   "c3_explicit_drop_hits": 2,
+   "c3_row_target_eq_0": false,
+   "c3_track_total": 13,
+   "c3_track_covered": 13,
+   "c3_track_coverage": 1.0,
+   "c4_dup_event_family_pairs": 0,
+   "c4_event_detail": [],
+   "c4_event_target_eq_0": true,
+   "c4_dup_legacy_tile_pairs": 0,
+   "c4_legacy_detail": [],
+   "c5_unknown_coded": 32,
+   "c5_reason_coverage": 1.0,
+   "c5_target_eq_1": true,
+   "owner_covered_discards": 36,
+   "owner_coverage": 0.766,
+   "owner_contradictions": 13,
+   "owner_agree_vs_gt_checked": 0,
+   "owner_agree_denom": 0,
+   "owner_agree_rate": null,
+   "owner_agree_vs_gt_unverified": 0,
+   "owner_agree_unver_denom": 0,
+   "owner_agree_unverified_rate": null,
+   "owner_agree_resolved": 0,
+   "owner_agree_resolved_denom": 0,
+   "owner_agree_resolved_rate": null,
+   "owner_detail": [],
+   "reason_breakdown": {
+    "hand_inferred_no_track": 32
+   },
+   "drop_breakdown": {
+    "transient_hand_diff": 30,
+    "transient_tentative": 74
+   }
+  },
+  "cache_sparse_40_100": {
+   "label": "cache_sparse_40_100(回归口径,非验收)",
+   "rows_discard": 31,
+   "rows_unknown": 15,
+   "rows_meld": 3,
+   "rows_dropped": 101,
+   "hints_external": 2,
+   "hints_internal": 6,
+   "hints_consumed": 8,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "c1_ext_anchor_rows": 2,
+   "c1_ext_coverage": 0.0645,
+   "c1_any_anchor_rows": 4,
+   "c1_any_coverage": 0.129,
+   "c1_target_ge_0.15_ext": false,
+   "c1_target_ge_0.15_any": false,
+   "c2_wrong_anchor_rows": 0,
+   "c2_wrong_anchor_rate": 0.0,
+   "c2_anchor_sample_n": 4,
+   

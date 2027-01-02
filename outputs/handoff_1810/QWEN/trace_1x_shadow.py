@@ -30,11 +30,19 @@ ap.add_argument("--end", type=float, default=160.0)
 ap.add_argument("--out", required=True)
 ap.add_argument("--stride", type=int, default=1,
                 help="Qwen R9：影子降频步长（mode=on 时透传 MAHJONG_EVENT_SHADOW_STRIDE；off 趟恒 1 作吞吐基线）")
+ap.add_argument("--allow-ext", action="store_true",
+                help="Qwen R14：扩段白名单（放行 360-460 扩段）；默认不开=判据段 60-160 封线逐字节不变")
 args = ap.parse_args()
 
 start, end = float(args.start), float(args.end)
-assert 60.0 <= start < end <= 160.0, "判据段封线：只许 60–160"
-assert not (280.0 <= start <= 320.0 or 280.0 <= end <= 320.0), "holdout 禁入"
+if args.allow_ext:
+    # 扩段白名单：{60-160 判据段} 或 {360-460 扩段}；严禁跨越 holdout 280-320（区间不得与 [280,320] 相交）
+    ok_seg = (60.0 <= start < end <= 160.0) or (360.0 <= start < end <= 460.0)
+    assert ok_seg, "扩段白名单：只许 60–160 或 360–460"
+    assert not (start < 320.0 and end > 280.0), "holdout 280-320 禁跨越"
+else:
+    assert 60.0 <= start < end <= 160.0, "判据段封线：只许 60–160"
+    assert not (280.0 <= start <= 320.0 or 280.0 <= end <= 320.0), "holdout 禁入"
 
 os.environ["MAHJONG_EVENT_LAYER_SHADOW"] = "1" if args.mode == "on" else "0"
 stride = int(args.stride) if args.mode == "on" else 1
