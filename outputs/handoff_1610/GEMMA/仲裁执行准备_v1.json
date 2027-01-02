@@ -1,0 +1,23 @@
+{
+ "声明": "仲裁执行准备 v1（第十一轮任务②）——新3 返工 GT 定版后即跑并集+分歧优先，命令/输入/输出规格就绪",
+ "落档时点": "2027-01-02T14:29:16",
+ "当前对账（侦察 14:23）": {
+  "用户校对": "105/105 全判毕（delete 94 / edit 10 / keep 1；progress cursor=68 遍历完）",
+  "新3 定版 GT": "outputs/handoff_1720/X3/user_first_run/gt_checked_60-160_gt_v1.json——alive 11 条（keep 1 + edit 10），owner_unverified=0，DS 消费门 gate=OPEN（ds_consumer_real_gate_report.json verdict=PASS，C1-C6 全过）",
+  "alive 对账": "105 判定 − 94 delete = 11 alive ✓ 吻合；定版与 gt_items 判定账闭合",
+  "注意": "定版 GT 由新3 侧产出（df016b5 轮），GEMMA 不动不覆盖；本声明只做对账与待命"
+ },
+ "compare_执行规格": {
+  "A_侧输入": "outputs/handoff_1610/GEMMA/work_gemma_r2pass/export_gemma_r2.json（reviewer=GEMMA-第二人先校，105 条，已判 14）",
+  "B_侧输入": "用户校对导出——工作区 gt_items.json 已 105 全判但【用户侧 export 命令产物未生成】；执行时二选一：①请用户跑 gt_review.py export --work tools/gt_review/user_first_run_work --out <前缀> --reviewer 名字 产出标准导出；②或大脑批准用 gt_items.json 直转（字段兼容：verdict/edited/t_s/tile/owner 齐备，多 note/seg/arb 三字段为超集）",
+  "命令": "python tools/gt_review/dual_review.py compare --a <A侧json> --b <B侧json> --report <分歧清单.json>",
+  "输出规格": "compare 报告 = 双人各条判定 + owner/tile 分字段一致率统计 + 分歧条目列表",
+  "仲裁命令": "python tools/gt_review/dual_review.py arbitrate --a <A> --b <B> --out <仲裁产物目录>（缺省交互逐条 a/b/s/c；--pick 非交互仅 selfcheck 简用不用）",
+  "合并规则": "仲裁合并规则_v1.json（R1 并集/R2 分歧优先）——compare 分歧排最前，非分歧按总序排后"
+ },
+ "口径分立声明": {
+  "分母冻结口径（预标侧）": "召回=首段并集 92、错锚=首段共同 13——基于预标两趟快照，仲裁前冻结不动",
+  "定版 GT alive 11 条": "真值侧（用户判定后的存活事件），与预标侧分母不同层：alive 11 是 GT 真值集，compare 一致率分母是双人都判的条目集（README 附录 A），两者不混用",
+  "未仲裁不出数": "基线首个数等 compare → 分歧仲裁 → gt_checked_v1 定稿后才出"
+ }
+}

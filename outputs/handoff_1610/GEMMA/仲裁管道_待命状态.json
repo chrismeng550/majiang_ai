@@ -1,6 +1,6 @@
 {
  "pipeline": "dual_review compare 待命",
- "status_at": "2027-01-02T12:16:00",
+ "status_at": "2027-01-02T14:30:00",
  "A_侧": {
   "path": "outputs/handoff_1610/GEMMA/work_gemma_r2pass/export_gemma_r2.json",
   "在位": true
@@ -9,13 +9,13 @@
  "compare_命令": "python tools/gt_review/dual_review.py compare --a <A侧json> --b <B侧json> --out <分歧清单>",
  "输出": "分歧清单 → 用户仲裁只看分歧 → gt_checked_v1 落盘 → 基线首个数（分母冻结口径 v1.1）",
  "进度标注时点": {
-  "cursor": 104,
-  "done": 23,
+  "cursor": 68,
+  "done": 105,
   "total": 105,
-  "未核": 82,
-  "updated_at": "2027-01-02T11:32:42",
-  "侦察时点": "2027-01-02T12:16",
-  "注": "视频判定 82/105 未完成（23 已判含陪跑规范化 3 条）；第九轮 12 条 ? 全部判毕（抓拍3删/理牌2删/推牌兼有/归属错3改）"
+  "未核": 0,
+  "updated_at": "2027-01-02T14:13:06",
+  "侦察时点": "2027-01-02T14:30",
+  "verdict": "delete 94 / edit 10 / keep 1"
  },
  "仲裁必看优先序": {
   "1": "独有 67 条（跨趟未证实，高优先）——gt_v3_抽查清单_独有67.csv",
@@ -25,5 +25,7 @@
   "裁决出处": "第九轮派工单：共同47 owner不一致21列仲裁必看（独有67后、一致26前）"
  },
  "gt_v3_抽查总序": "gt_v3_仲裁抽查总序.csv（114 行逐行优先级）",
- "合并规则": "仲裁合并规则_v1.json（第十轮裁决：并集+分歧优先；首段 R4=compare分歧全过，扩段 R5=总序114∪分歧）"
+ "合并规则": "仲裁合并规则_v1.json（第十轮裁决：并集+分歧优先；首段 R4=compare分歧全过，扩段 R5=总序114∪分歧）",
+ "状态": "READY（定版 GT 已出+gate OPEN；等 B 侧标准 export 或批准 gt_items 直转即跑 compare）",
+ "定版GT对账": "新3 定版 alive 11（keep1+edit10）与 gt_items 105 判定账闭合；owner_unverified=0 gate OPEN"
 }
