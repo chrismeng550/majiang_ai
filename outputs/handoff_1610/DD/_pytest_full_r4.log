@@ -1,0 +1,204 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+................................................................F....... [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 76%]
+........................................................................ [ 80%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 92%]
+........................................................................ [ 96%]
+..........................................................               [100%]
+================================== FAILURES ===================================
+________________________ test_all_python_files_compile ________________________
+
+file = 'D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1400\\DS\\r7_confirm_gate_recount.py'
+cfile = 'D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1400\\DS\\__pycache__\\r7_confirm_gate_recount.cpython-312.pyc'
+dfile = None, doraise = True, optimize = -1
+invalidation_mode = <PycInvalidationMode.TIMESTAMP: 1>, quiet = 0
+
+    def compile(file, cfile=None, dfile=None, doraise=False, optimize=-1,
+                invalidation_mode=None, quiet=0):
+        """Byte-compile one Python source file to Python bytecode.
+    
+        :param file: The source file name.
+        :param cfile: The target byte compiled file name.  When not given, this
+            defaults to the PEP 3147/PEP 488 location.
+        :param dfile: Purported file name, i.e. the file name that shows up in
+            error messages.  Defaults to the source file name.
+        :param doraise: Flag indicating whether or not an exception should be
+            raised when a compile error is found.  If an exception occurs and this
+            flag is set to False, a string indicating the nature of the exception
+            will be printed, and the function will return to the caller. If an
+            exception occurs and this flag is set to True, a PyCompileError
+            exception will be raised.
+        :param optimize: The optimization level for the compiler.  Valid values
+            are -1, 0, 1 and 2.  A value of -1 means to use the optimization
+            level of the current interpreter, as given by -O command line options.
+        :param invalidation_mode:
+        :param quiet: Return full output with False or 0, errors only with 1,
+            and no output with 2.
+    
+        :return: Path to the resulting byte compiled file.
+    
+        Note that it isn't necessary to byte-compile Python modules for
+        execution efficiency -- Python itself byte-compiles a module when
+        it is loaded, and if it can, writes out the bytecode to the
+        corresponding .pyc file.
+    
+        However, if a Python installation is shared between users, it is a
+        good idea to byte-compile all modules upon installation, since
+        other users may not be able to write in the source directories,
+        and thus they won't be able to write the .pyc file, and then
+        they would be byte-compiling every module each time it is loaded.
+        This can slow down program start-up considerably.
+    
+        See compileall.py for a script/module that uses this module to
+        byte-compile all installed files (or all files in selected
+        directories).
+    
+        Do note that FileExistsError is raised if cfile ends up pointing at a
+        non-regular file or symlink. Because the compilation uses a file renaming,
+        the resulting file would be regular and thus not the same type of file as
+        it was previously.
+        """
+        if invalidation_mode is None:
+            invalidation_mode = _get_default_invalidation_mode()
+        if cfile is None:
+            if optimize >= 0:
+                optimization = optimize if optimize >= 1 else ''
+                cfile = importlib.util.cache_from_source(file,
+                                                         optimization=optimization)
+            else:
+                cfile = importlib.util.cache_from_source(file)
+        if os.path.islink(cfile):
+            msg = ('{} is a symlink and will be changed into a regular file if '
+                   'import writes a byte-compiled file to it')
+            raise FileExistsError(msg.format(cfile))
+        elif os.path.exists(cfile) and not os.path.isfile(cfile):
+            msg = ('{} is a non-regular file and will be changed into a regular '
+                   'one if import writes a byte-compiled file to it')
+            raise FileExistsError(msg.format(cfile))
+        loader = importlib.machinery.SourceFileLoader('<py_compile>', file)
+        source_bytes = loader.get_data(file)
+        try:
+>           code = loader.source_to_code(source_bytes, dfile or file,
+                                         _optimize=optimize)
+E                                          File "D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1400\DS\r7_confirm_gate_recount.py", line 66
+E                                            cf_unknown = [r for r in confirmed unknown if r.get("kind") == "unknown"]
+E                                                                               ^^^^^^^
+E                                        SyntaxError: invalid syntax
+
+E:\Python\Python312\Lib\py_compile.py:144: SyntaxError
+
+During handling of the above exception, another exception occurred:
+
+    def test_all_python_files_compile():
+        files = _project_python_files()
+        assert len(files) >= 12
+        for path in files:
+>           py_compile.compile(str(path), doraise=True)
+
+tests\test_project.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+file = 'D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1400\\DS\\r7_confirm_gate_recount.py'
+cfile = 'D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1400\\DS\\__pycache__\\r7_confirm_gate_recount.cpython-312.pyc'
+dfile = None, doraise = True, optimize = -1
+invalidation_mode = <PycInvalidationMode.TIMESTAMP: 1>, quiet = 0
+
+    def compile(file, cfile=None, dfile=None, doraise=False, optimize=-1,
+                invalidation_mode=None, quiet=0):
+        """Byte-compile one Python source file to Python bytecode.
+    
+        :param file: The source file name.
+        :param cfile: The target byte compiled file name.  When not given, this
+            defaults to the PEP 3147/PEP 488 location.
+        :param dfile: Purported file name, i.e. the file name that shows up in
+            error messages.  Defaults to the source file name.
+        :param doraise: Flag indicating whether or not an exception should be
+            raised when a compile error is found.  If an exception occurs and this
+            flag is set to False, a string indicating the nature of the exception
+            will be printed, and the function will return to the caller. If an
+            exception occurs and this flag is set to True, a PyCompileError
+            exception will be raised.
+        :param optimize: The optimization level for the compiler.  Valid values
+            are -1, 0, 1 and 2.  A value of -1 means to use the optimization
+            level of the current interpreter, as given by -O command line options.
+        :param invalidation_mode:
+        :param quiet: Return full output with False or 0, errors only with 1,
+            and no output with 2.
+    
+        :return: Path to the resulting byte compiled file.
+    
+        Note that it isn't necessary to byte-compile Python modules for
+        execution efficiency -- Python itself byte-compiles a module when
+        it is loaded, and if it can, writes out the bytecode to the
+        corresponding .pyc file.
+    
+        However, if a Python installation is shared between users, it is a
+        good idea to byte-compile all modules upon installation, since
+        other users may not be able to write in the source directories,
+        and thus they won't be able to write the .pyc file, and then
+        they would be byte-compiling every module each time it is loaded.
+        This can slow down program start-up considerably.
+    
+        See compileall.py for a script/module that uses this module to
+        byte-compile all installed files (or all files in selected
+        directories).
+    
+        Do note that FileExistsError is raised if cfile ends up pointing at a
+        non-regular file or symlink. Because the compilation uses a file renaming,
+        the resulting file would be regular and thus not the same type of file as
+        it was previously.
+        """
+        if invalidation_mode is None:
+            invalidation_mode = _get_default_invalidation_mode()
+        if cfile is None:
+            if optimize >= 0:
+                optimization = optimize if optimize >= 1 else ''
+                cfile = importlib.util.cache_from_source(file,
+                                                         optimization=optimization)
+            else:
+                cfile = importlib.util.cache_from_source(file)
+        if os.path.islink(cfile):
+            msg = ('{} is a symlink and will be changed into a regular file if '
+                   'import writes a byte-compiled file to it')
+            raise FileExistsError(msg.format(cfile))
+        elif os.path.exists(cfile) and not os.path.isfile(cfile):
+            msg = ('{} is a non-regular file and will be changed into a regular '
+                   'one if import writes a byte-compiled file to it')
+            raise FileExistsError(msg.format(cfile))
+        loader = importlib.machinery.SourceFileLoader('<py_compile>', file)
+        source_bytes = loader.get_data(file)
+        try:
+            code = loader.source_to_code(source_bytes, dfile or file,
+                                         _optimize=optimize)
+        except Exception as err:
+            py_exc = PyCompileError(err.__class__, err, dfile or file)
+            if quiet < 2:
+                if doraise:
+>                   raise py_exc
+E                   py_compile.PyCompileError:   File "D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1400\DS\r7_confirm_gate_recount.py", line 66
+E                       cf_unknown = [r for r in confirmed unknown if r.get("kind") == "unknown"]
+E                                                          ^^^^^^^
+E                   SyntaxError: invalid syntax
+
+E:\Python\Python312\Lib\py_compile.py:150: PyCompileError
+=========================== short test summary info ===========================
+FAILED tests/test_project.py::test_all_python_files_compile - py_compile.PyCo...
+1 failed, 1785 passed in 114.43s (0:01:54)

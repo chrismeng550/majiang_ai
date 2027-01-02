@@ -21,12 +21,21 @@
    "unknown": 1,
    "total": 80
   },
+  "ds_confirmed_rows_gate_on": {
+   "discard": 40,
+   "unknown": 1,
+   "total": 41
+  },
   "criteria": {
    "c1_absorbed_layer": {
     "dd": 7,
     "shadow": 8,
     "verdict": "DIFF",
-    "note": "影子侧=v1 表 meld 行（claim 型副露全量）"
+    "note": "影子侧=v1 表 meld 行（claim 型副露全量）",
+    "dd_normalized": 8,
+    "gang_skipped_rows": 1,
+    "normalized_verdict": "PASS",
+    "normalized_note": "GANG_SOURCE_LEDGER=1 下 DD 杠类 0 笔审计行 gang_skipped 单独计数，归一式 absorbed+gang_skipped==meld（行数对齐）"
    },
    "c2_river_layer": {
     "dd": 41,
@@ -49,21 +58,162 @@
     "verdict": "PASS"
    }
   },
+  "criteria_gate_on": {
+   "c2_river_layer": {
+    "dd": 41,
+    "shadow": 40,
+    "delta": 1,
+    "tol": 5,
+    "verdict": "PASS",
+    "note": "MAHJONG_SHADOW_CONFIRM_GATE=1：影子侧=confirm 门开态 discard 面（confirmed_names≥2 对齐 DD 2帧一致门）"
+   },
+   "c3_conservation_obs": {
+    "dd": 44,
+    "shadow": 48,
+    "delta": -4,
+    "tol": 5,
+    "verdict": "PASS",
+    "note": "门开态：cf_on_discard+sh_meld"
+   },
+   "denominator_note": "分母不改纪律：门只收窄影子侧视图，DD obs 侧分母不动"
+  },
+  "planC_row_mapping": {
+   "source": "DS R8 r8_track_map_plan.md（行级映射标准，两侧行级 tid 同源）",
+   "total_confirmed_gate_on": 40,
+   "planC_matched": 35,
+   "planC_tile_match": 35,
+   "shadow_confirmed_dd_tentative": 5,
+   "unmatched": 0,
+   "coverage": 1.0,
+   "tile_consistency_rate": 1.0,
+   "tile_consistency_excl_tentative_bucket": 1.0,
+   "criteria": {
+    "coverage_pass": true,
+    "unmatched_zero": true,
+    "note": "覆盖率≥90% PASS；unmatched>0 即映射缺陷显式 FAIL；tentative 桶 5 行型=两侧确认门槛差真值残留（DS R8 §3 定性），归属指标分母是否计入留 GT OPEN 后 C1 复判裁决"
+   },
+   "tentative_bucket_detail": [
+    {
+     "lid": 15,
+     "track_id": 13,
+     "shadow_tile": "6万",
+     "dd_ever_tiles": [
+      "9筒"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ]
+    },
+    {
+     "lid": 49,
+     "track_id": 137,
+     "shadow_tile": "2条",
+     "dd_ever_tiles": [
+      "红中"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ]
+    },
+    {
+     "lid": 80,
+     "track_id": 252,
+     "shadow_tile": "南风",
+     "dd_ever_tiles": [
+      "北风"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ]
+    },
+    {
+     "lid": 85,
+     "track_id": 299,
+     "shadow_tile": "南风",
+     "dd_ever_tiles": [
+      "北风"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ]
+    },
+    {
+     "lid": 88,
+     "track_id": 305,
+     "shadow_tile": "2万",
+     "dd_ever_tiles": [
+      "1万"
+     ],
+     "dd_ever_kinds": [
+      "obs_tentative"
+     ]
+    }
+   ],
+   "unmatched_detail": []
+  },
   "owner_reconciliation": {
    "agree": 0,
    "disagree": 0,
    "dd_unknown": 42,
    "shadow_unjoined": 2,
    "disagree_detail": [],
-   "denominator_note": "分母=owner 有值行（agree+disagree+sh_unjoined）",
+   "denominator_note": "known 率分母=obs_river+obs_claimed 全行；agree 率分母=join 到影子 owner 有值的行",
    "dd_unknown_river": 40,
    "dd_unknown_claimed": 2,
-   "owner_known_denominator": 2,
-   "owner_known_rate": 0.0
+   "known_denominator": 44,
+   "known_rate": 0.0455,
+   "agree_denominator": 0,
+   "agree_rate": 0.0,
+   "known_rows_detail": [
+    {
+     "tile": "4万",
+     "t": 118.9,
+     "dd_owner": "下家",
+     "kind": "obs_river",
+     "join": "shadow_owner_empty"
+    },
+    {
+     "tile": "发财",
+     "t": 101.5,
+     "dd_owner": "下家",
+     "kind": "obs_claimed",
+     "join": "shadow_owner_empty"
+    }
+   ]
   },
   "attribution": {
-   "shadow_discard_no_dd_match": 52,
-   "note": "影子独有观测=影子口径比 DD _history 全集更宽（候选含 DD 侧已被 ghost/隐藏/重bind 吸收的）"
+   "shadow_discard_no_dd_match": 44,
+   "shadow_no_match_10s_bins": {
+    "100": 13,
+    "110": 6,
+    "120": 11,
+    "130": 13,
+    "140": 1
+   },
+   "dd_river_no_confirmed_match": 9,
+   "gate_on_shadow_discard_no_dd_match": 23,
+   "gate_on_dd_river_no_confirmed_match": 25,
+   "coverage_confirmed_to_obs": {
+    "matched": 35,
+    "total": 79,
+    "rate": 0.443
+   },
+   "coverage_obs_to_confirmed": {
+    "matched": 32,
+    "total": 41,
+    "rate": 0.7805
+   },
+   "coverage_gate_on_confirmed_to_obs": {
+    "matched": 17,
+    "total": 40,
+    "rate": 0.425
+   },
+   "coverage_gate_on_obs_to_confirmed": {
+    "matched": 16,
+    "total": 41,
+    "rate": 0.3902
+   },
+   "note": "两套 track 编号不同源（影子自建 ce.track_id）；默认关态影子 confirmed discard 79>DD 段尾 63（影子侧存在 DD 已废弃轨迹，归因 R3/R4 维持）。DD 第八轮：DS R7 confirm 门（MAHJONG_SHADOW_CONFIRM_GATE=1，confirmed_names≥2 对齐 DD 2帧一致门）开门后影子 discard 收窄至门开态新数，判据 2 门开态复算以此为准（对账标准态）；覆盖率与 Δ 并列展示不参与判定；判据 2 分母不改（方案丙已否决，不许口径差结案）"
   }
  }
 }
