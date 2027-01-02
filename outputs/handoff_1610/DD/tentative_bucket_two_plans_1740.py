@@ -1,6 +1,15 @@
 # -*- coding: utf-8 -*-
 """DD 第十轮任务1：tentative 桶 5 行 GT OPEN 后两预案数字预演（不预判裁决）。
 
+DD 第十四轮升级（定版 join 刷新）：GT 已定版（第 33 条用户终判留 7筒/我，
+gt_checked_60-160_gt_v1.json sha16=7e876951792313d2，引用注 sha，变更须新版本）。
+_finalized_join_refresh() 以定版 GT + actual_t_s 双记口径刷新 join（条名时刻/
+实际时刻双口径对照），别名归一引用 DS r13 共用表（outputs/handoff_1400/DS/
+r13_alias_table.json，不自建）；首数升格批准——定版块数字为首个数，同报 denom
+小样本声明。第十一~十三轮三预案块（gt_real_denominator_alignment /
+actual_moment_join_replay / alias_normalize_join_replay）转为历史存证注记
+（历史数字见 DD 报告 1426/1459/1528 与 git 历史 json，不再随定版 GT 刷新）。
+
 背景（DS R8 需裁决1 维持）：方案C 行级映射中 5 行 shadow_confirmed_dd_tentative
 （影子在 DD 仅 obs_tentative 的碎片轨上落定 discard，两侧确认门槛差真值残留）的
 归属指标分母计入与否，留 GT OPEN 后 C1 复判裁决。本轮派工单要求 DD 侧把两预案的
@@ -270,6 +279,121 @@ def _alias_normalize_replay(on_discard: list[dict], matched: list[dict],
     }
 
 
+def _finalized_join_refresh(on_discard: list[dict], matched: list[dict],
+                            tentative_bucket: list[dict]) -> dict:
+    """DD 第十四轮任务1：定版 GT join 刷新（首数升格）。
+
+    GT 定版依据：第 33 条用户终判留 7筒/我（arb_c33_strip_B 记录完整打牌过程），
+    gt_checked_60-160_gt_v1.json sha16=7e876951792313d2（引用注 sha，变更须新版本）。
+    刷新口径：
+    - 双记口径：条名时刻（GT t 原值）/实际时刻（actual_t_s 字段，缺省回退 t）；
+    - 别名归一：引用 DS r13 共用表 r13_alias_table.json（16 写法变体，不自建——
+      派工单任务3）；本段 confirmed 池零增益结论维持（DD 十三轮实证）；
+    - 首数升格：派工单批准，本块数字为首个数，同报 denom 小样本声明（GT 存活 7 条
+      6 条 owner 非 unknown，n 小不判线）。
+    """
+    import hashlib
+    import json as _json
+    gt_path = ROOT / "outputs" / "handoff_1720" / "X3" / "user_first_run" / "gt_checked_60-160_gt_v1.json"
+    alias_path = ROOT / "outputs" / "handoff_1400" / "DS" / "r13_alias_table.json"
+    if not gt_path.exists():
+        return {"error": "gt_checked 产物不在场", "gt_path": str(gt_path)}
+    if not alias_path.exists():
+        return {"error": "DS r13 别名表不在场", "alias_path": str(alias_path)}
+    raw = gt_path.read_bytes()
+    gt_sha16 = hashlib.sha256(raw).hexdigest()[:16]
+    if gt_sha16 != "7e876951792313d2":
+        return {"error": f"GT sha16 不符（实得 {gt_sha16}，预期 7e876951792313d2）——"
+                         "变更须新版本，本脚本只认定版 sha，拒跑", "gt_sha16": gt_sha16}
+    gt = _json.loads(raw.decode("utf-8"))
+    alias_doc = _json.loads(alias_path.read_text(encoding="utf-8"))
+    # DS r13 共用别名表（同物异名写法变体；感知错牌名在排除清单不救）
+    ALIAS = {str(k): str(v) for k, v in alias_doc.get("别名表", {}).items()}
+
+    def _norm(tile: str) -> str:
+        return ALIAS.get(str(tile or ""), str(tile or ""))
+
+    def _join(tile, t, pool, alias: bool):
+        nt = _norm(tile) if alias else str(tile or "")
+        cands = [r for r in pool
+                 if (_norm(str(r.get("tile") or "")) if alias else str(r.get("tile") or "")) == nt
+                 and abs(float(r.get("first_t") or r.get("t") or 0) - t) <= 1.0]
+        return min(cands, key=lambda r: abs(float(r.get("first_t") or r.get("t") or 0) - t)) if cands else None
+
+    gt_items = [e for pv in gt.get("passes", {}).values() for e in pv.get("events", [])]
+    gt_unknown = [e for e in gt_items if e.get("owner") == "unknown"]
+    gt_valid = [e for e in gt_items if e.get("owner") != "unknown"]
+
+    rows = []
+    for e in gt_valid:
+        t_strip = float(e.get("t") or 0.0)
+        ats = e.get("actual_t_s")
+        t_actual = float(ats) if ats is not None else t_strip
+        tile = str(e.get("tile") or "")
+        rec = {"t_strip": t_strip, "t_actual": t_actual,
+               "t_source": "actual_t_s" if ats is not None else "t(无双记，回退条名)",
+               "tile": tile, "gt_owner": e.get("owner")}
+        for label, pool in (("乙_m35", matched), ("甲_m35_tent", matched + tentative_bucket)):
+            for mom, key in ((t_strip, "strip"), (t_actual, "actual")):
+                hb = _join(tile, mom, pool, alias=False)
+                ha = _join(tile, mom, pool, alias=True)
+                rec[f"join_{label}_{key}"] = hb.get("lid") if hb else None
+                rec[f"join_alias_{label}_{key}"] = ha.get("lid") if ha else None
+        rows.append(rec)
+
+    hit_strip = sum(1 for r in rows if r["join_乙_m35_strip"] or r["join_甲_m35_tent_strip"])
+    hit_actual = sum(1 for r in rows if r["join_乙_m35_actual"] or r["join_甲_m35_tent_actual"])
+    hit_alias_strip = sum(1 for r in rows if r["join_alias_乙_m35_strip"] or r["join_alias_甲_m35_tent_strip"])
+    hit_alias_actual = sum(1 for r in rows if r["join_alias_乙_m35_actual"] or r["join_alias_甲_m35_tent_actual"])
+    focus_alias = [r for r in rows if r["tile"] != _norm(r["tile"])
+                   or any(r[f"join_alias_{lb}_{kk}"] != r[f"join_{lb}_{kk}"]
+                          for lb in ("乙_m35", "甲_m35_tent") for kk in ("strip", "actual"))]
+    return {
+        "gt_status": "FINALIZED（第 33 条用户终判留 7筒/我，arb_c33_strip_B 完整打牌过程）",
+        "gt_source": str(gt_path),
+        "gt_sha16": gt_sha16,
+        "gt_sha_note": "引用注 sha；GT 变更须新版本文件，本脚本硬校验 sha 不符即拒跑",
+        "gt_total_entries": len(gt_items),
+        "gt_unknown_entries": len(gt_unknown),
+        "gt_valid_entries": len(gt_valid),
+        "denom_小样本声明": (f"GT 存活 {len(gt_items)} 条中 owner 非 unknown 仅 {len(gt_valid)} 条"
+                        "（unknown 不进分母）——n 小不判线（C2 同款），本块数字为首个数"
+                        "但样本量不足以支撑指标级结论，只作分母/join 形态记录"),
+        "口径": {
+            "双记": "口径 strip=条名时刻（GT t 原值）；口径 actual=actual_t_s 字段（新3 双记 X+Y 落库），缺省回退条名时刻",
+            "别名": ("引用 DS r13 共用表 outputs/handoff_1400/DS/r13_alias_table.json"
+                   "（16 写法变体，不自建）——感知错牌名在排除清单不救；"
+                   "DD 十三轮实证本段 confirmed 池归一零增益维持"),
+            "两口径分开引用": ("confirmed 池零增益=DD 判据段 owner join 面（本块）；"
+                          "obs_river 锚行（4万@100.0）=P1 有效供给口径，归 DS 面复算——不得混用"),
+        },
+        "join_replay_rows": rows,
+        "summary": {
+            "hit_strip_moment": hit_strip,
+            "hit_actual_moment": hit_actual,
+            "hit_alias_strip": hit_alias_strip,
+            "hit_alias_actual": hit_alias_actual,
+            "两口径对照结论": ("strip/actual 双口径命中对照见上四数；别名归一后命中变化"
+                         "见 alias 两数（本段 confirmed 池预期零增益，DD 十三轮实证）"),
+        },
+        "focus_别名差异条目": focus_alias,
+        "verdict": "FINALIZED_FIRST_NUMBER（GT 定版 sha16=7e876951792313d2；首数升格批准；n 小不判线）",
+    }
+
+
+def _historical_plan_note() -> dict:
+    """DD 第十四轮：第十一~十三轮三预案块历史存证注记（不随定版 GT 刷新）。"""
+    return {
+        "说明": ("DD 第十一~十三轮三预案块（gt_real_denominator_alignment/"
+               "actual_moment_join_replay/alias_normalize_join_replay）已随 GT 定版"
+               "转为历史存证——历史数字见 DD 报告 DD_20270102_1426/1459/1528 与 git"
+               " 历史 json（commit 275c8d4/65a1e81/c7e4281），本落盘不再刷新该三块"
+               "（脚本函数保留但 main 不再调用，定版数字以 _finalized_join_refresh 为准）"),
+        "预案数前缀解除条件": "GT 定版（已达成，sha16=7e876951792313d2）——定版块数字为首数，历史块维持预案数标注",
+        "verdict": "HISTORICAL_ARCHIVE",
+    }
+
+
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description="tentative 桶两预案数字预演（REHEARSAL_ONLY，不预判裁决）")
@@ -359,15 +483,10 @@ def main() -> int:
                     "5 行排除在 owner 判读外（DD 未确认为正式弃牌，GT 不必背书）"),
         }
 
-    # 4) GT 进度口径（DD 第十二轮任务3 更正："真实 OPEN/定版"表述降为预案数口径）：
-    # gate OPEN 是机制态（declaration=0），但 GT **未定版**——新3 第十一轮返工
-    # （2671ae1）第 33 条 7筒/我 双源冲突待用户仲裁（八轮文字 vs 盲判 t115.22 删），
-    # 此条不定版则 GT 不定版。**GT 定版前一切对照数字为预案数，不得作首个数**。
-    # 判定过程链维持：62 张时间条盲判表（判定表行数）→ 105 条全核 → 11 条存活进产物。
-    gt_status = ("OPEN 但未定版（gate 机制态 declaration=0 已核 11/未核 0；"
-                 "新3 第十一轮返工 2671ae1：第33条 7筒/我 双源冲突待用户仲裁，"
-                 "GT 不定版——定版条件=裁决 1-4 落定+重导出+DS 复跑留痕；"
-                 "本轮起 DD 全部对照数字按预案数口径标注，不得作首个数）")
+    # 4) GT 进度口径（DD 第十四轮：GT 已定版——历史口径注释保留供追溯）：
+    # gate OPEN 是机制态（declaration=0）；旧口径（第十二轮）"OPEN 但未定版"
+    # 已随第 33 条用户终判（留 7筒/我，arb_c33_strip_B 完整打牌过程）解除——
+    # gt_status_now 改由下方 out 字典直接落定版表述；gt_status 局部变量退役。
 
     out = {
         "seg": SEG,
@@ -381,21 +500,18 @@ def main() -> int:
             "tentative_lids": sorted(b["lid"] for b in tentative_bucket),
         },
         "two_plans": plans,
-        # DD 第十一轮任务2：两预案与 GT 真实分母对齐预案（只读真实 GT 产物，不改判读）
-        "gt_real_denominator_alignment": _gt_real_alignment(on_discard, matched, tentative_bucket),
-        # DD 第十二轮任务1：join 重演预案——按实际打牌时刻（新3 裁决4 的偏移口径）
-        # 与条名时刻两口径对照，GT 定版后实跑
-        "actual_moment_join_replay": _actual_moment_replay(on_discard, matched, tentative_bucket),
-        # DD 第十三轮任务1：别名归一重演预案（四萬=4万）——双口径时刻对照，
-        # 全部预案数，不进生产对账口径施工，定版后随 DS 口径统一
-        "alias_normalize_join_replay": _alias_normalize_replay(on_discard, matched, tentative_bucket),
+        # DD 第十一~十三轮三预案块已转历史存证（定版后不再刷新，见 _historical_plan_note）
+        "historical_plan_note": _historical_plan_note(),
+        # DD 第十四轮任务1：定版 GT join 刷新（首数升格，双记口径+DS r13 共用别名表）
+        "finalized_join_refresh": _finalized_join_refresh(on_discard, matched, tentative_bucket),
         "口径注记": ("两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；"
                   "判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；"
-                  "GT 定版后按裁决选口径：预案乙（不计入）现状直接复跑 DS "
-                  "r8_c1_rejudge.py 即出真值；预案甲（计入）需 DS 侧 join 池扩桶后复跑"
-                  "（DS 地盘，届时裁决后由 DS 施工）；本预演只落分母形态界，不预判裁决；"
-                  "**GT 未定版（第33条仲裁悬置）前一切对照数字为预案数，不得作首个数**"),
-        "gt_status_now": gt_status,
+                  "GT 已定版（sha16=7e876951792313d2）——定版块数字为首数（首数升格批准），"
+                  "denom 小样本声明随报（GT 存活 11 条，owner 非 unknown 8 条，n 小不判线）；"
+                  "tentative 甲/乙维持不裁不施工"),
+        "gt_status_now": ("FINALIZED（第 33 条用户终判留 7筒/我，"
+                       "gt_checked_60-160_gt_v1.json sha16=7e876951792313d2，"
+                       "变更须新版本）"),
         "verdict": "REHEARSAL_ONLY",
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -36,391 +36,174 @@
    "语义": "5 行排除在 owner 判读外（DD 未确认为正式弃牌，GT 不必背书）"
   }
  },
- "gt_real_denominator_alignment": {
+ "historical_plan_note": {
+  "说明": "DD 第十一~十三轮三预案块（gt_real_denominator_alignment/actual_moment_join_replay/alias_normalize_join_replay）已随 GT 定版转为历史存证——历史数字见 DD 报告 DD_20270102_1426/1459/1528 与 git 历史 json（commit 275c8d4/65a1e81/c7e4281），本落盘不再刷新该三块（脚本函数保留但 main 不再调用，定版数字以 _finalized_join_refresh 为准）",
+  "预案数前缀解除条件": "GT 定版（已达成，sha16=7e876951792313d2）——定版块数字为首数，历史块维持预案数标注",
+  "verdict": "HISTORICAL_ARCHIVE"
+ },
+ "finalized_join_refresh": {
+  "gt_status": "FINALIZED（第 33 条用户终判留 7筒/我，arb_c33_strip_B 完整打牌过程）",
   "gt_source": "D:\\AI-Projects\\mahjong_ai_v1\\outputs\\handoff_1720\\X3\\user_first_run\\gt_checked_60-160_gt_v1.json",
+  "gt_sha16": "7e876951792313d2",
+  "gt_sha_note": "引用注 sha；GT 变更须新版本文件，本脚本硬校验 sha 不符即拒跑",
   "gt_total_entries": 11,
   "gt_unknown_entries": 3,
   "gt_valid_entries": 8,
-  "denominator_candidate_note": "GT 存活 11 条中 unknown 3 条 → 候选分母至多 8；join 命中个位数波动（±1~2 条）属预期形态非口径漂移，每次实跑以当次数字为准并注明 GT sha16",
-  "alignment_rules": {
-   "时间段": "(tile, |Δt|≤1.0s)（owner 对账接口同款）",
-   "事件类型": "GT owner=unknown 不进分母；owner 非 unknown 才参与 agree/disagree",
-   "去重": "GT 侧同一次打牌已由用户合并规则落库（第52条=150.08+150.88、第20条=98.77+101.83）；影子侧每 confirmed 行恰一条；一条 GT 最多join 一条影子行（Δt 最近），不重复计数"
+  "denom_小样本声明": "GT 存活 11 条中 owner 非 unknown 仅 8 条（unknown 不进分母）——n 小不判线（C2 同款），本块数字为首个数但样本量不足以支撑指标级结论，只作分母/join 形态记录",
+  "口径": {
+   "双记": "口径 strip=条名时刻（GT t 原值）；口径 actual=actual_t_s 字段（新3 双记 X+Y 落库），缺省回退条名时刻",
+   "别名": "引用 DS r13 共用表 outputs/handoff_1400/DS/r13_alias_table.json（16 写法变体，不自建）——感知错牌名在排除清单不救；DD 十三轮实证本段 confirmed 池归一零增益维持",
+   "两口径分开引用": "confirmed 池零增益=DD 判据段 owner join 面（本块）；obs_river 锚行（4万@100.0）=P1 有效供给口径，归 DS 面复算——不得混用"
   },
-  "plans_real": {
-   "甲": {
-    "join_pool_rows": 40,
-    "gt_valid_entries": 8,
-    "join_hit": 1,
-    "unjoined": 7,
-    "owner_pending_note": "影子行 owner 空（owner_resolutions 未决）——agree/disagree 真值待 DS r8_c1_rejudge.py OPEN 实跑回填；本预案只锁 join 命中形态与分母候选界",
-    "detail": [
-     {
-      "t": 60.0,
-      "tile": "北",
-      "gt_owner": "对家",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 76.41,
-      "tile": "白板",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 98.77,
-      "tile": "四萬",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 115.03,
-      "tile": "7筒",
-      "gt_owner": "我",
-      "join": "shadow_lid=51",
-      "owner_pending": true
-     },
-     {
-      "t": 135.67,
-      "tile": "1筒",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 150.08,
-      "tile": "二筒",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 67.86,
-      "tile": "发财",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 70.2,
-      "tile": "1条",
-      "gt_owner": "下家",
-      "join": "no_shadow_row"
-     }
-    ]
-   },
-   "乙": {
-    "join_pool_rows": 35,
-    "gt_valid_entries": 8,
-    "join_hit": 1,
-    "unjoined": 7,
-    "owner_pending_note": "影子行 owner 空（owner_resolutions 未决）——agree/disagree 真值待 DS r8_c1_rejudge.py OPEN 实跑回填；本预案只锁 join 命中形态与分母候选界",
-    "detail": [
-     {
-      "t": 60.0,
-      "tile": "北",
-      "gt_owner": "对家",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 76.41,
-      "tile": "白板",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 98.77,
-      "tile": "四萬",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 115.03,
-      "tile": "7筒",
-      "gt_owner": "我",
-      "join": "shadow_lid=51",
-      "owner_pending": true
-     },
-     {
-      "t": 135.67,
-      "tile": "1筒",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 150.08,
-      "tile": "二筒",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 67.86,
-      "tile": "发财",
-      "gt_owner": "我",
-      "join": "no_shadow_row"
-     },
-     {
-      "t": 70.2,
-      "tile": "1条",
-      "gt_owner": "下家",
-      "join": "no_shadow_row"
-     }
-    ]
-   }
-  },
-  "verdict": "ALIGNMENT_PLAN_ONLY（join 形态预演；一致率真值待 DS OPEN 实跑）"
- },
- "actual_moment_join_replay": {
-  "actual_moment_source": "新3 第十轮盲判+第十一轮 note 时刻偏移声明 4 条（60.50/66.4-67.1/100.8/150.58）",
-  "条名时刻 vs 实际时刻": "口径A=GT t 字段原值（条名时刻，现状）；口径B=4 条已知偏移换用用户盲判实际打牌时刻重 join；时刻口径未定版（新3 裁决4 悬置）",
   "join_replay_rows": [
    {
     "t_strip": 60.0,
     "t_actual": 60.5,
+    "t_source": "actual_t_s",
     "tile": "北",
     "gt_owner": "对家",
-    "shifted": true,
     "join_乙_m35_strip": null,
+    "join_alias_乙_m35_strip": null,
     "join_乙_m35_actual": null,
+    "join_alias_乙_m35_actual": null,
     "join_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null
+    "join_alias_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null,
+    "join_alias_甲_m35_tent_actual": null
    },
    {
     "t_strip": 76.41,
     "t_actual": 76.41,
+    "t_source": "t(无双记，回退条名)",
     "tile": "白板",
     "gt_owner": "我",
-    "shifted": false,
     "join_乙_m35_strip": null,
+    "join_alias_乙_m35_strip": null,
     "join_乙_m35_actual": null,
+    "join_alias_乙_m35_actual": null,
     "join_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null
+    "join_alias_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null,
+    "join_alias_甲_m35_tent_actual": null
    },
    {
     "t_strip": 98.77,
     "t_actual": 100.8,
+    "t_source": "actual_t_s",
     "tile": "四萬",
     "gt_owner": "我",
-    "shifted": true,
     "join_乙_m35_strip": null,
+    "join_alias_乙_m35_strip": null,
     "join_乙_m35_actual": null,
+    "join_alias_乙_m35_actual": null,
     "join_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null
+    "join_alias_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null,
+    "join_alias_甲_m35_tent_actual": null
    },
    {
     "t_strip": 115.03,
     "t_actual": 115.03,
+    "t_source": "t(无双记，回退条名)",
     "tile": "7筒",
     "gt_owner": "我",
-    "shifted": false,
     "join_乙_m35_strip": 51,
+    "join_alias_乙_m35_strip": 51,
     "join_乙_m35_actual": 51,
+    "join_alias_乙_m35_actual": 51,
     "join_甲_m35_tent_strip": 51,
-    "join_甲_m35_tent_actual": 51
-   },
-   {
-    "t_strip": 135.67,
-    "t_actual": 135.67,
-    "tile": "1筒",
-    "gt_owner": "我",
-    "shifted": false,
-    "join_乙_m35_strip": null,
-    "join_乙_m35_actual": null,
-    "join_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null
-   },
-   {
-    "t_strip": 150.08,
-    "t_actual": 150.58,
-    "tile": "二筒",
-    "gt_owner": "我",
-    "shifted": true,
-    "join_乙_m35_strip": null,
-    "join_乙_m35_actual": null,
-    "join_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null
-   },
-   {
-    "t_strip": 67.86,
-    "t_actual": 66.7,
-    "tile": "发财",
-    "gt_owner": "我",
-    "shifted": true,
-    "join_乙_m35_strip": null,
-    "join_乙_m35_actual": null,
-    "join_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null
-   },
-   {
-    "t_strip": 70.2,
-    "t_actual": 70.2,
-    "tile": "1条",
-    "gt_owner": "下家",
-    "shifted": false,
-    "join_乙_m35_strip": null,
-    "join_乙_m35_actual": null,
-    "join_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null
-   }
-  ],
-  "summary": {
-   "gt_valid_entries": 8,
-   "shifted_entries": 4,
-   "any_join_hit_strip_moment": 1,
-   "any_join_hit_actual_moment": 1,
-   "note": "两口径 join 命中差异如实并列；全部为预案数（GT 未定版），定版后按裁决口径实跑才作首个数"
-  },
-  "verdict": "REPLAY_PLAN_ONLY"
- },
- "alias_normalize_join_replay": {
-  "预案数前缀": "作预案数引用——GT 未定版（第33条仲裁悬置），本块数字不得作首个数",
-  "alias_rule": "四萬→4万 双向归一（最小别名表，只含本段已实证形态；扩展归 DS 口径统一）",
-  "施工边界": "别名归一只在本对账脚本 join 内生效，**不进生产对账口径施工**——是否进 DS 对账口径属 DS R11 裁决项（别名归一与重复行去重），定版后随 DS 口径统一",
-  "join_replay_rows": [
-   {
-    "t_strip": 60.0,
-    "t_actual": 60.5,
-    "tile": "北",
-    "gt_owner": "对家",
-    "alias_normalized": false,
-    "join_乙_m35_strip": null,
-    "joinnorm_乙_m35_strip": null,
-    "join_乙_m35_actual": null,
-    "joinnorm_乙_m35_actual": null,
-    "join_甲_m35_tent_strip": null,
-    "joinnorm_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null,
-    "joinnorm_甲_m35_tent_actual": null
-   },
-   {
-    "t_strip": 76.41,
-    "t_actual": 76.41,
-    "tile": "白板",
-    "gt_owner": "我",
-    "alias_normalized": false,
-    "join_乙_m35_strip": null,
-    "joinnorm_乙_m35_strip": null,
-    "join_乙_m35_actual": null,
-    "joinnorm_乙_m35_actual": null,
-    "join_甲_m35_tent_strip": null,
-    "joinnorm_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null,
-    "joinnorm_甲_m35_tent_actual": null
-   },
-   {
-    "t_strip": 98.77,
-    "t_actual": 100.8,
-    "tile": "四萬",
-    "gt_owner": "我",
-    "alias_normalized": true,
-    "join_乙_m35_strip": null,
-    "joinnorm_乙_m35_strip": null,
-    "join_乙_m35_actual": null,
-    "joinnorm_乙_m35_actual": null,
-    "join_甲_m35_tent_strip": null,
-    "joinnorm_甲_m35_tent_strip": null,
-    "join_甲_m35_tent_actual": null,
-    "joinnorm_甲_m35_tent_actual": null
-   },
-   {
-    "t_strip": 115.03,
-    "t_actual": 115.03,
-    "tile": "7筒",
-    "gt_owner": "我",
-    "alias_normalized": false,
-    "join_乙_m35_strip": 51,
-    "joinnorm_乙_m35_strip": 51,
-    "join_乙_m35_actual": 51,
-    "joinnorm_乙_m35_actual": 51,
-    "join_甲_m35_tent_strip": 51,
-    "joinnorm_甲_m35_tent_strip": 51,
+    "join_alias_甲_m35_tent_strip": 51,
     "join_甲_m35_tent_actual": 51,
-    "joinnorm_甲_m35_tent_actual": 51
+    "join_alias_甲_m35_tent_actual": 51
    },
    {
     "t_strip": 135.67,
     "t_actual": 135.67,
+    "t_source": "t(无双记，回退条名)",
     "tile": "1筒",
     "gt_owner": "我",
-    "alias_normalized": false,
     "join_乙_m35_strip": null,
-    "joinnorm_乙_m35_strip": null,
+    "join_alias_乙_m35_strip": null,
     "join_乙_m35_actual": null,
-    "joinnorm_乙_m35_actual": null,
+    "join_alias_乙_m35_actual": null,
     "join_甲_m35_tent_strip": null,
-    "joinnorm_甲_m35_tent_strip": null,
+    "join_alias_甲_m35_tent_strip": null,
     "join_甲_m35_tent_actual": null,
-    "joinnorm_甲_m35_tent_actual": null
+    "join_alias_甲_m35_tent_actual": null
    },
    {
     "t_strip": 150.08,
     "t_actual": 150.58,
+    "t_source": "actual_t_s",
     "tile": "二筒",
     "gt_owner": "我",
-    "alias_normalized": false,
     "join_乙_m35_strip": null,
-    "joinnorm_乙_m35_strip": null,
+    "join_alias_乙_m35_strip": null,
     "join_乙_m35_actual": null,
-    "joinnorm_乙_m35_actual": null,
+    "join_alias_乙_m35_actual": null,
     "join_甲_m35_tent_strip": null,
-    "joinnorm_甲_m35_tent_strip": null,
+    "join_alias_甲_m35_tent_strip": null,
     "join_甲_m35_tent_actual": null,
-    "joinnorm_甲_m35_tent_actual": null
+    "join_alias_甲_m35_tent_actual": null
    },
    {
     "t_strip": 67.86,
     "t_actual": 66.7,
+    "t_source": "actual_t_s",
     "tile": "发财",
     "gt_owner": "我",
-    "alias_normalized": false,
     "join_乙_m35_strip": null,
-    "joinnorm_乙_m35_strip": null,
+    "join_alias_乙_m35_strip": null,
     "join_乙_m35_actual": null,
-    "joinnorm_乙_m35_actual": null,
+    "join_alias_乙_m35_actual": null,
     "join_甲_m35_tent_strip": null,
-    "joinnorm_甲_m35_tent_strip": null,
+    "join_alias_甲_m35_tent_strip": null,
     "join_甲_m35_tent_actual": null,
-    "joinnorm_甲_m35_tent_actual": null
+    "join_alias_甲_m35_tent_actual": null
    },
    {
     "t_strip": 70.2,
     "t_actual": 70.2,
+    "t_source": "t(无双记，回退条名)",
     "tile": "1条",
     "gt_owner": "下家",
-    "alias_normalized": false,
     "join_乙_m35_strip": null,
-    "joinnorm_乙_m35_strip": null,
+    "join_alias_乙_m35_strip": null,
     "join_乙_m35_actual": null,
-    "joinnorm_乙_m35_actual": null,
+    "join_alias_乙_m35_actual": null,
     "join_甲_m35_tent_strip": null,
-    "joinnorm_甲_m35_tent_strip": null,
+    "join_alias_甲_m35_tent_strip": null,
     "join_甲_m35_tent_actual": null,
-    "joinnorm_甲_m35_tent_actual": null
-   }
-  ],
-  "focus_四萬条目": [
-   {
-    "t_strip": 98.77,
-    "t_actual": 100.8,
-    "tile": "四萬",
-    "归一前_join": [
-     null,
-     null
-    ],
-    "归一后_join": [
-     null,
-     null
-    ],
-    "如实说明": "**预期命中说法作废**（第十三轮重演实证）：confirmed discard 池内 4万 行 first_t=118.9（lid57）而非 DS R11 报告的 4万@100.0（那是 obs_river 锚行非 confirmed discard 行）——四萬@100.8 归一后 Δ=18.1 仍不命中；条名口径 98.77 Δ=20.1 同样不上。别名归一在本段 confirmed 池内**零增益**（delta=0），DS R11 所述 4万@100.0 锚行存在于 obs_river 侧（P1 有效供给对账口径），与 confirmed discard 池不同面"
+    "join_alias_甲_m35_tent_actual": null
    }
   ],
   "summary": {
-   "gt_valid_entries": 8,
-   "hit_before_normalize": 1,
-   "hit_after_normalize": 1,
-   "delta": 0,
-   "note": "归一后命中变化如实并列；**本段归一零增益（delta=0）**——confirmed 池内 4万 行在 118.9 不在 100.0，四萬 双口径均不上；两口径（strip/actual）分列见 rows；全部为预案数，定版后随 DS 口径统一实跑才作首个数"
+   "hit_strip_moment": 1,
+   "hit_actual_moment": 1,
+   "hit_alias_strip": 1,
+   "hit_alias_actual": 1,
+   "两口径对照结论": "strip/actual 双口径命中对照见上四数；别名归一后命中变化见 alias 两数（本段 confirmed 池预期零增益，DD 十三轮实证）"
   },
-  "verdict": "REPLAY_PLAN_ONLY_ALIAS"
+  "focus_别名差异条目": [
+   {
+    "t_strip": 98.77,
+    "t_actual": 100.8,
+    "t_source": "actual_t_s",
+    "tile": "四萬",
+    "gt_owner": "我",
+    "join_乙_m35_strip": null,
+    "join_alias_乙_m35_strip": null,
+    "join_乙_m35_actual": null,
+    "join_alias_乙_m35_actual": null,
+    "join_甲_m35_tent_strip": null,
+    "join_alias_甲_m35_tent_strip": null,
+    "join_甲_m35_tent_actual": null,
+    "join_alias_甲_m35_tent_actual": null
+   }
+  ],
+  "verdict": "FINALIZED_FIRST_NUMBER（GT 定版 sha16=7e876951792313d2；首数升格批准；n 小不判线）"
  },
- "口径注记": "两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；GT 定版后按裁决选口径：预案乙（不计入）现状直接复跑 DS r8_c1_rejudge.py 即出真值；预案甲（计入）需 DS 侧 join 池扩桶后复跑（DS 地盘，届时裁决后由 DS 施工）；本预演只落分母形态界，不预判裁决；**GT 未定版（第33条仲裁悬置）前一切对照数字为预案数，不得作首个数**",
- "gt_status_now": "OPEN 但未定版（gate 机制态 declaration=0 已核 11/未核 0；新3 第十一轮返工 2671ae1：第33条 7筒/我 双源冲突待用户仲裁，GT 不定版——定版条件=裁决 1-4 落定+重导出+DS 复跑留痕；本轮起 DD 全部对照数字按预案数口径标注，不得作首个数）",
+ "口径注记": "两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；GT 已定版（sha16=7e876951792313d2）——定版块数字为首数（首数升格批准），denom 小样本声明随报（GT 存活 11 条，owner 非 unknown 8 条，n 小不判线）；tentative 甲/乙维持不裁不施工",
+ "gt_status_now": "FINALIZED（第 33 条用户终判留 7筒/我，gt_checked_60-160_gt_v1.json sha16=7e876951792313d2，变更须新版本）",
  "verdict": "REHEARSAL_ONLY"
 }
