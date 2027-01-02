@@ -1,0 +1,103 @@
+{
+ "gt_sha16": "7e876951792313d2",
+ "criteria": {
+  "join": "(别名归一同牌名, |Δt|<=1.0s, 事件级至多计1)",
+  "off": "缓存行原 tile",
+  "on": "投票后 tile（±0.45s 喂帧, 票窗 2.0s）",
+  "denom_decl": "n≪60 小样本不构成指标级结论只作方向证据",
+  "c3": "维持候选不立判据"
+ },
+ "segs": {
+  "dense_100_145": {
+   "n": 2,
+   "off_hit": 2,
+   "on_hit": 2,
+   "off_rate": 100.0,
+   "on_rate": 100.0,
+   "delta_pp": 0.0,
+   "flips": [],
+   "detail": [
+    {
+     "gt_t": 115.03,
+     "gt_tile": "7筒",
+     "owner": "我",
+     "row_t": 115.0,
+     "row_tile": "7筒",
+     "dt": -0.03,
+     "off_hit": true,
+     "on_tile": "7筒",
+     "on_hit": true,
+     "flipped": false,
+     "n_votes": 3
+    },
+    {
+     "gt_t": 135.67,
+     "gt_tile": "1筒",
+     "owner": "我",
+     "row_t": 135.7,
+     "row_tile": "1筒",
+     "dt": 0.03,
+     "off_hit": true,
+     "on_tile": "1筒",
+     "on_hit": true,
+     "flipped": false,
+     "n_votes": 2
+    }
+   ]
+  },
+  "dense_40_100": {
+   "n": 3,
+   "off_hit": 3,
+   "on_hit": 3,
+   "off_rate": 100.0,
+   "on_rate": 100.0,
+   "delta_pp": 0.0,
+   "flips": [],
+   "detail": [
+    {
+     "gt_t": 67.86,
+     "gt_tile": "发财",
+     "owner": "我",
+     "row_t": 67.8,
+     "row_tile": "发财",
+     "dt": -0.06,
+     "off_hit": true,
+     "on_tile": "发财",
+     "on_hit": true,
+     "flipped": false,
+     "n_votes": 3
+    },
+    {
+     "gt_t": 70.2,
+     "gt_tile": "1条",
+     "owner": "下家",
+     "row_t": 70.2,
+     "row_tile": "1条",
+     "dt": 0.0,
+     "off_hit": true,
+     "on_tile": "1条",
+     "on_hit": true,
+     "flipped": false,
+     "n_votes": 2
+    },
+    {
+     "gt_t": 76.41,
+     "gt_tile": "白板",
+     "owner": "我",
+     "row_t": 76.5,
+     "row_tile": "白板",
+     "dt": 0.09,
+     "off_hit": true,
+     "on_tile": "白板",
+     "on_hit": true,
+     "flipped": false,
+     "n_votes": 3
+    }
+   ]
+  },
+  "ext_145_160": {
+   "n": 0,
+   "note": "无可 join 事件"
+  }
+ }
+}

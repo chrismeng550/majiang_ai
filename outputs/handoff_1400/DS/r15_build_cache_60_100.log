@@ -1,0 +1,17 @@
+配置: 段=[60.0,100.0] step=0.3 输出=cache_dyn_60_100_s03.pkl
+providers: default
+cache t=60.0 rows=5 elapsed=0.7s
+cache t=62.7 rows=5 elapsed=4.0s
+cache t=65.7 rows=6 elapsed=7.5s
+cache t=68.7 rows=6 elapsed=11.4s
+cache t=71.7 rows=9 elapsed=15.4s
+cache t=74.7 rows=9 elapsed=19.5s
+cache t=77.7 rows=9 elapsed=23.2s
+cache t=80.7 rows=11 elapsed=27.3s
+cache t=83.7 rows=14 elapsed=31.2s
+cache t=86.7 rows=6 elapsed=35.2s
+cache t=89.7 rows=13 elapsed=39.2s
+cache t=92.7 rows=16 elapsed=43.5s
+cache t=95.7 rows=18 elapsed=47.8s
+cache t=98.7 rows=19 elapsed=52.4s
+wrote D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1400\DS\cache_dyn_60_100_s03.pkl 134 frames, total 54.1 s
