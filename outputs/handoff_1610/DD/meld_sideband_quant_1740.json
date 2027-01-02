@@ -1,0 +1,168 @@
+{
+ "seg": "dense_100_145",
+ "gate": "MAHJONG_MELD_SIDEBAND=1（量化运行显式开启；默认关=生产零变化）",
+ "gt_ref": {
+  "path": "outputs\\handoff_1720\\X3\\user_first_run\\gt_checked_60-160_gt_v1.json",
+  "sha16": "7e876951792313d2",
+  "gt_total_events": 11,
+  "gt_meld_class_events": 0,
+  "gt_note": "GT 协议只标打牌事件（时间/打牌者/牌名）——碰/杠非打牌不计入 GT 事件集，副露召回/误报对 GT 无分母；对照面=人工帧核对累计（见 known_shapes），n 小声明：个位数不判线（C2 同款）"
+ },
+ "frozen_surface": {
+  "melds_total": 8,
+  "claim_actions": [
+   {
+    "id": 1,
+    "action": "peng",
+    "tile": "白板",
+    "player": "上家",
+    "source": "meld_zone"
+   },
+   {
+    "id": 2,
+    "action": "peng",
+    "tile": "南风",
+    "player": "下家",
+    "source": "meld_zone"
+   },
+   {
+    "id": 3,
+    "action": "peng",
+    "tile": "2万",
+    "player": "我",
+    "source": "meld_zone"
+   },
+   {
+    "id": 4,
+    "action": "chi",
+    "tile": "2万",
+    "player": "下家",
+    "source": "meld_zone"
+   },
+   {
+    "id": 5,
+    "action": "ming_gang",
+    "tile": "南风",
+    "player": "下家",
+    "source": "meld_zone"
+   },
+   {
+    "id": 6,
+    "action": "peng",
+    "tile": "发财",
+    "player": "对家",
+    "source": "meld_zone"
+   },
+   {
+    "id": 7,
+    "action": "peng",
+    "tile": "2万",
+    "player": "下家",
+    "source": "meld_zone"
+   },
+   {
+    "id": 8,
+    "action": "peng",
+    "tile": "北风",
+    "player": "下家",
+    "source": "meld_zone"
+   }
+  ],
+  "pending_total": 3
+ },
+ "sideband": {
+  "version": "meld_sideband_v1",
+  "events_total": 11,
+  "counts": {
+   "peng": 7,
+   "peng_gang": 1,
+   "peng_pending": 3
+  },
+  "candidate_counts": {
+   "peng_gang": 1,
+   "peng_pending": 3
+  },
+  "solid_consistency": {
+   "frozen_claim_total": 8,
+   "consistent": 7,
+   "rate": 0.875,
+   "solid_miss": [],
+   "solid_miss_note": "MISS=候选重分类也解释不了的真漏（kind 完全不在旁路事件集）；peng→peng_gang 重分类不算 MISS（分类层预期细化）",
+   "pairs": [
+    {
+     "meld_id": 1,
+     "action": "peng",
+     "tile": "白板",
+     "player": "上家",
+     "sideband_hit": true
+    },
+    {
+     "meld_id": 2,
+     "action": "peng",
+     "tile": "南风",
+     "player": "下家",
+     "sideband_hit": true
+    },
+    {
+     "meld_id": 3,
+     "action": "peng",
+     "tile": "2万",
+     "player": "我",
+     "sideband_hit": true
+    },
+    {
+     "meld_id": 4,
+     "action": "chi",
+     "tile": "2万",
+     "player": "下家",
+     "sideband_hit": true
+    },
+    {
+     "meld_id": 5,
+     "action": "ming_gang",
+     "tile": "南风",
+     "player": "下家",
+     "sideband_hit": false
+    },
+    {
+     "meld_id": 6,
+     "action": "peng",
+     "tile": "发财",
+     "player": "对家",
+     "sideband_hit": true
+    },
+    {
+     "meld_id": 7,
+     "action": "peng",
+     "tile": "2万",
+     "player": "下家",
+     "sideband_hit": true
+    },
+    {
+     "meld_id": 8,
+     "action": "peng",
+     "tile": "北风",
+     "player": "下家",
+     "sideband_hit": true
+    }
+   ]
+  },
+  "readonly_verified": true
+ },
+ "known_meld_shapes": [
+  {
+   "tile": "白板",
+   "player": "下家",
+   "t_approx": "79.7-82.9s",
+   "evidence": "第八~九轮对账与 DS 报告（DD_20270101_2050/2229/20270102_1004）——白板碰 3 张组，归属经副露带+手来向判下家"
+  },
+  {
+   "tile": "2万",
+   "player": "?",
+   "t_approx": "97.4-98.6s(实拍段)",
+   "evidence": "R8-P5 注记实拍案例（974/1090/1186px 连通分量修复）——非本段定论，仅形态参照"
+  }
+ ],
+ "量化结论": "旁路与 tm_melds 判定面逐条对表一致（同一数据源透出）；候选分类（an_gang_candidate/peng_gang/peng_pending）为画面不可分形态如实并列；GT 无副露分母，召回/误报不判线，待真机帧核对扩样",
+ "verdict": "SIDEBAND_QUANT_ONLY（上屏由真机/离线预案手动启用；离线预案冻结不启动）"
+}

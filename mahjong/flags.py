@@ -225,6 +225,9 @@ FLAG_DEFAULTS: dict[str, str] = {
     "MAHJONG_WHITE_FIX_DET": "0.25",
     "MAHJONG_WHITE_FIX_FACE": "0.40",
     "MAHJONG_WHITE_GUARD": "1",
+    "MAHJONG_MELD_SIDEBAND": "0",     # DD 第十五轮（副露线·并行上屏）：旁路副露事件层 meld_sideband.events()（纯读旁路，不 import/不写 TableMemory；默认关=模块全 API 调用即 RuntimeError 防误用；开=只读 mem 快照视图产碰/明杠/暗杠候选/加杠事件；生产零调用点，上屏由离线预案/真机手动启用）
+    "MAHJONG_CENTRAL_REZOOM": "0",   # DS 第十五轮：中央河牌二次识别线总开关（裁剪放大+多帧投票 mahjong/rezoom_vote.py；默认关=生产零消费点逐字节等价）
+    "MAHJONG_REZOOM_DEBUG_VIEW": "0",  # DS 第十五轮：二次识别验收画面字段（/diag 输出 rezoom_* 仅附加字段不改判定；默认关）
 }
 
 # 铁律相关开关：总闸 + 分开关，排查识别异常时优先看这些是否被误设
