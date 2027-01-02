@@ -1,0 +1,42 @@
+{
+ "seg": "dense_100_145",
+ "gate_standard": "MAHJONG_SHADOW_CONFIRM_GATE=1（对账标准态）",
+ "baseline_reconcile": "outputs/handoff_1610/DD/reconcile_1740.json（第九轮 planC_row_mapping）",
+ "crosscheck_with_archived": {
+  "n_confirmed_gate_on": true,
+  "n_tentative_bucket": true,
+  "n_matched": true,
+  "bucket_lids_same": true
+ },
+ "bucket_composition": {
+  "confirmed_gate_on_total": 40,
+  "matched": 35,
+  "tentative_bucket": 5,
+  "tentative_lids": [
+   15,
+   49,
+   80,
+   85,
+   88
+  ]
+ },
+ "two_plans": {
+  "甲": {
+   "join_pool": "matched 35 + tentative 5",
+   "joinable_shadow_rows": 40,
+   "denominator_upper_bound": 40,
+   "unjoinable_shadow_rows": 0,
+   "语义": "5 行参与 owner 一致率判读（GT 对其位置给 owner 即 agree/disagree）"
+  },
+  "乙": {
+   "join_pool": "matched 35（排除 tentative 桶）",
+   "joinable_shadow_rows": 35,
+   "denominator_upper_bound": 35,
+   "unjoinable_shadow_rows": 5,
+   "语义": "5 行排除在 owner 判读外（DD 未确认为正式弃牌，GT 不必背书）"
+  }
+ },
+ "口径注记": "两预案唯一差异=tentative 桶 5 行是否进 owner 一致率 join 池；判据 2/3 门开态 PASS 与分母不改不受影响（分母口径只在 owner 指标层）；真实 GT OPEN 后按裁决选口径：预案乙（不计入）现状直接复跑 DS r8_c1_rejudge.py 即出真值；预案甲（计入）需 DS 侧 join 池扩桶后复跑（DS 地盘，届时裁决后由 DS 施工）；本预演只落分母形态界，不预判裁决",
+ "gt_status_now": "BLOCKED（已核 8/未核 82，DS R8/R9 转告口径；OPEN 后 r8_c1_rejudge.py 复跑即出真值）",
+ "verdict": "REHEARSAL_ONLY"
+}

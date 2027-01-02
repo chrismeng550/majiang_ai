@@ -1,7 +1,7 @@
-# 原因码枚举表 v1.2（DD 账本线 × Qwen 影子映射，定版）
+# 原因码枚举表 v1.3（DD 账本线 × Qwen 影子映射，定版）
 
 日期：2027-01-01　作者：DD（账本线）　对齐：Qwen 影子 v2（event_shadow.py 工作区在途，snapshot 存 outputs/handoff_1810/QWEN/）
-版本：**v1.2 定版**（v1.1+Qwen §5 回填全文搬入；历史原文见 git 历史与本文件 §7）
+版本：**v1.3 定版**（v1.2+判据1归一口径文档化；历史原文见 git 历史与本文件 §7）
 
 口径基线不变：**每张牌恰好一行；缺席必须有显式 unknown 行和原因码；静默缺失比显式 unknown 更糟**。
 
@@ -49,6 +49,14 @@
 ## 4. 对账归一规则（v1.1 修订）
 
 1. 吸收层：DD absorbed 行数 == 影子 meld 行数（每 claim 型副露恰 1 行）。
+   **v1.3 补（DD 第十轮任务2，dense_100_145 实证定版）**：GANG_SOURCE_LEDGER=1 消费态下
+   归一式为 **DD absorbed + DD gang_skipped == 影子 meld**——DD 杠类 4 张组按五值枚举
+   分账，非 claimed_discard 的杠（本段 1 行 ming_gang unknown_no_discard_evidence）产
+   0 笔打牌审计行 `gang_skipped`（reason_code=`gang_source:<name>`），影子 v1 表 meld 行
+   =claim 型副露全量（含杠类）。实测 DD 7+1 == 影子 8 **PASS**（reconcile_1740.json
+   `criteria.c1_absorbed_layer.dd_normalized`）。此前判据 1 报 DIFF 7vs8 是审计行单列
+   造成的口径差，**非缺行**；默认关态（GANG_SOURCE=0）下 DD 杠类记 1 笔 absorbed
+   （no_prev_evidence），归一式退化为 absorbed 8==8，结论一致但构成路径不同（风险注记）。
 2. 入河层：**等值判据待大脑批准对账方案后施工**（二选一：影子 confirmed 过滤 / DD 观测口径只读视图）——方案见交付报告判据B。
 3. 粒度残差：DD owner_unresolved（confirmed 口径）与影子 unknown 族（观测口径）**各自统计**，不做跨口径断言（v1 §4-3 的"≥"断言作废）。
 4. 暗杠多记：GANG_SOURCE_LEDGER=1 时杠类 gang_skipped 行单独计数（dense_100_145 实测 1→0）；peng no_prev 行**不算多记**（v1 统计口径误并，v1.1 纠正）。
@@ -105,3 +113,4 @@ Qwen 影子 v2 按本表 §4-1/§4-2 请求完成拆档与字段补充（event_s
 - v1（2027-01-01）：DD 初稿，三码语义+映射表+对齐请求。
 - v1.1（2027-01-01 15:22）：Qwen 影子 v2 回填闭环（拆档两码+owner_reason 字段+multi_change_ambiguous 删除核验 10/10）；新增 gang_source:<name> 五值码（DD 1730）；peng no_prev 从"多记"统计口径中纠正剔除；定版。
 - v1.2（2027-01-01 第八轮）：Qwen §5 回填原文全文搬入（任务 2，源 handoff_1810/QWEN/dd_reason_codes_v1_qwen_feedback.md，逐条附 DD 侧回应）；hint_expired_f8 新码收录（§2/§3）；contradiction 字段注记收录（§3）；v1.1 原文见 git 历史。
+- v1.3（2027-01-02 第十轮）：判据 1 归一口径文档化（§4-1 补 absorbed+gang_skipped==meld 定版式，dense_100_145 实测 8==8 PASS，DIFF 口径差归因+默认关态退化形态注记）；版本号仅文档面，无码表变化。
