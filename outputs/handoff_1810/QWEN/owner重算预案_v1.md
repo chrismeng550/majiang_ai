@@ -52,3 +52,25 @@
 | 定性证据包全部 GT 近邻字段 | 预案数 | `【预案数·GT未定版】`（JSON 内 `provisional=true` 机读标记） |
 
 升格条件（预案数 → 首个数）：第33条仲裁 + 新3 五项裁决（补漏 3+真实事件候选/不确定删语义/偏移口径/unknown 3 条）落库、`gt_review export` 无 `--allow-pending` 重导出且 declaration 无未决项后，**同命令复跑**产出的数字方作首个数。历史报告不追溯改写，只在其被再次引用时按本表加前缀。
+
+## 5.1 定版里程碑（第十三轮实况追记，升格效力待裁决）
+
+**时间差如实声明**：本轮派工时点（2027-01-02 14:22）口径为"第33条待用户仲裁、GT 未定版"；本轮工作期间，并行会话新3 第十四轮 commit `ce52795` 已把第33条终判落定——**用户终判"留（7筒/我）"**（依据 arb_c33_strip_B 完整打牌过程），双源冲突关闭，`dual_time_plan --final` 落库（actual_t_s 四条：北 60.50/四萬 100.80/二筒 150.58/发财 66.70）并重导出。
+
+定版产物实测（本轮核对）：`gt_checked_60-160_gt_v1.json` **sha16 `7e876951792313d2`**、11 事件、keep1/delete94/edit10/pending0、`owner_unverified_declaration` 三项计数全 **0**。
+
+升格客观条件核查：①第33条仲裁 ✅ ②偏移口径 actual_t_s 落库 ✅ ③export 无 pending、declaration 无未决 ✅ → 客观条件**已达成**。但新3 R14 明确把"Qwen 前缀升格"列为待大脑裁决项，故本线**不单方面宣布升格**：
+
+- 默认产物仍按派工时点出**预案数措辞**（`qualitative_prefill.json`，`gt_status=unfinalized`、`provisional=true`）；
+- 另产 `--gt-final` **定版措辞对照版**（`qualitative_prefill_finalgt.json`，`gt_status=finalized`、GT 位前缀改【定版GT·第33条终判留7筒/我·新3 ce52795】），供大脑裁决通过后直接采用；
+- 两版标签/置信度/证据位**逐项全等**（本轮实测：定版前后 GT 近邻字段零漂移——第33条 7筒@115.03 不在任何 ±2.0s 匹配窗内），故升格与否不影响预填结论，只影响措辞合规。
+
+同命令定版复跑存证（供升格后作首个数）：`comparator_v3.py` 对定版 GT 复跑 → agree **3/3=1.0**、denom 3、coverage 0.913、C4 空间口径 0 对不变（`comparator_v3_stdout_r13_finalgt.log`）。相位分析 declaration 已动态读到未核 0（`owner_phase_offset_report.json` caveat "当前未核 0 条"）。
+
+| 数字 | 派工时点前缀 | 定版后前缀（大脑批准升格后生效） |
+|---|---|---|
+| `0.4688`（及 0.4194 前驱） | 【作废·GT滚动期口径】 | 【作废·GT滚动期口径】（不变，作废不因定版恢复） |
+| `agree 3/3=1.0`、GT 11 事件、denom 3、相位 n=3 | 【预案数·GT未定版】 | **免前缀（首个数）**——条件：大脑批准升格 + 同命令定版复跑（已备好） |
+| 影子内部口径（0.913/115/C3 0/C5 1.0/C4 0对） | 免前缀，标"影子内部口径" | 同左（不受定版影响） |
+| 证据包 GT 近邻字段 | 【预案数·GT未定版】/机读 provisional=true | 【定版GT】/机读 provisional=false（`--gt-final` 版） |
+

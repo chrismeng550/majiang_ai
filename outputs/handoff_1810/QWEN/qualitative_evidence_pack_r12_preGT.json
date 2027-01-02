@@ -1,0 +1,1453 @@
+{
+ "provisional": true,
+ "provisional_note": "GT 未定版（第33条待用户仲裁，新3 返工 2671ae1）：本包一切 GT 相关字段为预案数，不得作首个数。",
+ "caliber": "证据只列事实：几何（中心/面积/边贴/分区）、持久性（帧数/确认帧/中途改名=牌名稳定性）、两表链接触达、门关同身份对照、GT 近邻(±2.0s 预案)。新/失=active discard 身份差集（键 (tile, first_t 毫秒取整)）。AI 零代判。",
+ "counts": {
+  "gate_off_active": 115,
+  "gate_on_active": 129,
+  "new_idents": 20,
+  "gone_idents": 11,
+  "probe_pairs_gate_on": 8
+ },
+ "new_rows": [
+  {
+   "lid": 4,
+   "tile": "西风",
+   "first_t": 61.438,
+   "t_settled": 62.547,
+   "status_kind": "discard",
+   "track_id": 7,
+   "geo": {
+    "cx": 0.538,
+    "cy": 0.353,
+    "area_frac": 0.002,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 16,
+    "t_first": 61.438,
+    "t_last": 67.969,
+    "confirmed_frames": 15,
+    "tiles": {
+     "西风": 16
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 5,
+   "tile": "白板",
+   "first_t": 61.438,
+   "t_settled": 62.547,
+   "status_kind": "discard",
+   "track_id": 8,
+   "geo": {
+    "cx": 0.536,
+    "cy": 0.39,
+    "area_frac": 0.0028,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 23,
+    "t_first": 61.438,
+    "t_last": 70.484,
+    "confirmed_frames": 22,
+    "tiles": {
+     "2条": 1,
+     "白板": 22
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 15,
+   "tile": "西风",
+   "first_t": 61.438,
+   "t_settled": 70.859,
+   "status_kind": "discard",
+   "track_id": 23,
+   "geo": {
+    "cx": 0.6,
+    "cy": 0.386,
+    "area_frac": 0.0022,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 5,
+    "t_first": 70.859,
+    "t_last": 72.297,
+    "confirmed_frames": 5,
+    "tiles": {
+     "西风": 5
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 23,
+   "tile": "西风",
+   "first_t": 74.844,
+   "t_settled": 75.203,
+   "status_kind": "discard",
+   "track_id": 41,
+   "geo": {
+    "cx": 0.653,
+    "cy": 0.397,
+    "area_frac": 0.0027,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 7,
+    "t_first": 74.844,
+    "t_last": 77.0,
+    "confirmed_frames": 6,
+    "tiles": {
+     "西风": 7
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 29,
+   "tile": "白板",
+   "first_t": 76.641,
+   "t_settled": 79.906,
+   "status_kind": "discard",
+   "track_id": 49,
+   "geo": {
+    "cx": 0.672,
+    "cy": 0.426,
+    "area_frac": 0.0005,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 76.641,
+    "t_last": 76.641,
+    "confirmed_frames": 0,
+    "tiles": {
+     "白板": 1
+    }
+   },
+   "gt_near_provisional": {
+    "dt": 0.231,
+    "gt_t": 76.41,
+    "gt_owner": "我"
+   }
+  },
+  {
+   "lid": 36,
+   "tile": "9筒",
+   "first_t": 82.438,
+   "t_settled": 82.813,
+   "status_kind": "discard",
+   "track_id": 65,
+   "geo": {
+    "cx": 0.609,
+    "cy": 0.396,
+    "area_frac": 0.0026,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 10,
+    "t_first": 82.438,
+    "t_last": 99.609,
+    "confirmed_frames": 9,
+    "tiles": {
+     "9筒": 10
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 46,
+   "tile": "3筒",
+   "first_t": 87.984,
+   "t_settled": 88.703,
+   "status_kind": "discard",
+   "track_id": 88,
+   "geo": {
+    "cx": 0.63,
+    "cy": 0.33,
+    "area_frac": 0.002,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 66,
+    "t_first": 87.984,
+    "t_last": 143.188,
+    "confirmed_frames": 65,
+    "tiles": {
+     "3筒": 66
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 47,
+   "tile": "1条",
+   "first_t": 87.984,
+   "t_settled": 88.703,
+   "status_kind": "discard",
+   "track_id": 89,
+   "geo": {
+    "cx": 0.578,
+    "cy": 0.346,
+    "area_frac": 0.0021,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 63,
+    "t_first": 87.984,
+    "t_last": 158.203,
+    "confirmed_frames": 62,
+    "tiles": {
+     "1条": 63
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 50,
+   "tile": "北风",
+   "first_t": 88.703,
+   "t_settled": 90.172,
+   "status_kind": "discard",
+   "track_id": 90,
+   "geo": {
+    "cx": 0.486,
+    "cy": 0.384,
+    "area_frac": 0.0021,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 88.703,
+    "t_last": 88.703,
+    "confirmed_frames": 0,
+    "tiles": {
+     "北风": 1
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 59,
+   "tile": "北风",
+   "first_t": 96.313,
+   "t_settled": 96.672,
+   "status_kind": "discard",
+   "track_id": 125,
+   "geo": {
+    "cx": 0.456,
+    "cy": 0.393,
+    "area_frac": 0.0023,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 40,
+    "t_first": 96.313,
+    "t_last": 124.844,
+    "confirmed_frames": 39,
+    "tiles": {
+     "北风": 40
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 60,
+   "tile": "9万",
+   "first_t": 96.672,
+   "t_settled": 97.406,
+   "status_kind": "discard",
+   "track_id": 127,
+   "geo": {
+    "cx": 0.418,
+    "cy": 0.309,
+    "area_frac": 0.0019,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 6,
+    "t_first": 96.672,
+    "t_last": 99.609,
+    "confirmed_frames": 5,
+    "tiles": {
+     "9万": 6
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 62,
+   "tile": "3筒",
+   "first_t": 97.406,
+   "t_settled": 99.25,
+   "status_kind": "discard",
+   "track_id": 128,
+   "geo": {
+    "cx": 0.555,
+    "cy": 0.326,
+    "area_frac": 0.0024,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 97.406,
+    "t_last": 97.406,
+    "confirmed_frames": 0,
+    "tiles": {
+     "3筒": 1
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 76,
+   "tile": "北风",
+   "first_t": 106.563,
+   "t_settled": 106.938,
+   "status_kind": "discard",
+   "track_id": 169,
+   "geo": {
+    "cx": 0.461,
+    "cy": 0.622,
+    "area_frac": 0.0017,
+    "edge_contact": 0,
+    "zone": "near(0.52-0.67)/mid"
+   },
+   "superseded_by": null,
+   "links": [
+    {
+     "kind": "claim",
+     "left": [
+      "ledger",
+      76
+     ],
+     "right": [
+      "ledger",
+      151
+     ],
+     "t": 157.094,
+     "reason": "打牌行被副露认领（原行保留，副露另有恰 1 行；影子独有，链接码）"
+    }
+   ],
+   "durability": {
+    "frames": 55,
+    "t_first": 106.563,
+    "t_last": 158.203,
+    "confirmed_frames": 54,
+    "tiles": {
+     "北风": 55
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 82,
+   "tile": "9万",
+   "first_t": 106.938,
+   "t_settled": 107.656,
+   "status_kind": "discard",
+   "track_id": 174,
+   "geo": {
+    "cx": 0.572,
+    "cy": 0.626,
+    "area_frac": 0.0011,
+    "edge_contact": 0,
+    "zone": "near(0.52-0.67)/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 38,
+    "t_first": 106.938,
+    "t_last": 139.906,
+    "confirmed_frames": 37,
+    "tiles": {
+     "9万": 38
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 99,
+   "tile": "9万",
+   "first_t": 114.531,
+   "t_settled": 115.625,
+   "status_kind": "discard",
+   "track_id": 201,
+   "geo": {
+    "cx": 0.721,
+    "cy": 0.626,
+    "area_frac": 0.0011,
+    "edge_contact": 0,
+    "zone": "near(0.52-0.67)/right(>=0.70)"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 30,
+    "t_first": 114.531,
+    "t_last": 151.953,
+    "confirmed_frames": 29,
+    "tiles": {
+     "9条": 1,
+     "9万": 29
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 120,
+   "tile": "2条",
+   "first_t": 124.094,
+   "t_settled": 133.703,
+   "status_kind": "discard",
+   "track_id": 248,
+   "geo": {
+    "cx": 0.625,
+    "cy": 0.345,
+    "area_frac": 0.0022,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 23,
+    "t_first": 133.703,
+    "t_last": 158.203,
+    "confirmed_frames": 23,
+    "tiles": {
+     "2条": 23
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 116,
+   "tile": "西风",
+   "first_t": 130.391,
+   "t_settled": 131.484,
+   "status_kind": "discard",
+   "track_id": 238,
+   "geo": {
+    "cx": 0.539,
+    "cy": 0.438,
+    "area_frac": 0.0023,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 12,
+    "t_first": 130.391,
+    "t_last": 140.625,
+    "confirmed_frames": 11,
+    "tiles": {
+     "西风": 12
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 138,
+   "tile": "西风",
+   "first_t": 144.641,
+   "t_settled": 145.734,
+   "status_kind": "discard",
+   "track_id": 272,
+   "geo": {
+    "cx": 0.656,
+    "cy": 0.437,
+    "area_frac": 0.003,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 11,
+    "t_first": 144.641,
+    "t_last": 158.203,
+    "confirmed_frames": 10,
+    "tiles": {
+     "西风": 11
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 144,
+   "tile": "白板",
+   "first_t": 151.953,
+   "t_settled": 154.172,
+   "status_kind": "discard",
+   "track_id": 287,
+   "geo": {
+    "cx": 0.199,
+    "cy": 0.215,
+    "area_frac": 0.0018,
+    "edge_contact": 0,
+    "zone": "far(y<=0.22)/left(<=0.32)"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 5,
+    "t_first": 151.953,
+    "t_last": 158.203,
+    "confirmed_frames": 4,
+    "tiles": {
+     "白板": 5
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 149,
+   "tile": "1万",
+   "first_t": 154.172,
+   "t_settled": 155.281,
+   "status_kind": "discard",
+   "track_id": 297,
+   "geo": {
+    "cx": 0.806,
+    "cy": 0.465,
+    "area_frac": 0.003,
+    "edge_contact": 0,
+    "zone": "mid/right(>=0.70)"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 4,
+    "t_first": 154.172,
+    "t_last": 158.203,
+    "confirmed_frames": 3,
+    "tiles": {
+     "2万": 1,
+     "1万": 3
+    }
+   },
+   "gt_near_provisional": null
+  }
+ ],
+ "gone_rows": [
+  {
+   "lid": 3,
+   "tile": "白板",
+   "first_t": 60.0,
+   "t_settled": 62.547,
+   "status_kind": "discard",
+   "track_id": 3,
+   "geo": {
+    "cx": 0.501,
+    "cy": 0.366,
+    "area_frac": 0.0019,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 60.0,
+    "t_last": 60.0,
+    "confirmed_frames": 0,
+    "tiles": {
+     "2条": 1
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 25,
+   "tile": "白板",
+   "first_t": 75.203,
+   "t_settled": 79.906,
+   "status_kind": "discard",
+   "track_id": 42,
+   "geo": {
+    "cx": 0.459,
+    "cy": 0.325,
+    "area_frac": 0.0008,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 75.203,
+    "t_last": 75.203,
+    "confirmed_frames": 0,
+    "tiles": {
+     "白板": 1
+    }
+   },
+   "gt_near_provisional": {
+    "dt": 1.207,
+    "gt_t": 76.41,
+    "gt_owner": "我"
+   }
+  },
+  {
+   "lid": 31,
+   "tile": "9筒",
+   "first_t": 81.703,
+   "t_settled": 82.813,
+   "status_kind": "discard",
+   "track_id": 62,
+   "geo": {
+    "cx": 0.834,
+    "cy": 0.499,
+    "area_frac": 0.0094,
+    "edge_contact": 0,
+    "zone": "mid/right(>=0.70)"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 81.703,
+    "t_last": 81.703,
+    "confirmed_frames": 0,
+    "tiles": {
+     "9筒": 1
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 41,
+   "tile": "1条",
+   "first_t": 86.516,
+   "t_settled": 88.703,
+   "status_kind": "discard",
+   "track_id": 76,
+   "geo": {
+    "cx": 0.546,
+    "cy": 0.362,
+    "area_frac": 0.0013,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 86.516,
+    "t_last": 86.516,
+    "confirmed_frames": 0,
+    "tiles": {
+     "1条": 1
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 42,
+   "tile": "3筒",
+   "first_t": 87.234,
+   "t_settled": 89.438,
+   "status_kind": "discard",
+   "track_id": 81,
+   "geo": {
+    "cx": 0.463,
+    "cy": 0.33,
+    "area_frac": 0.0027,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 87.234,
+    "t_last": 87.234,
+    "confirmed_frames": 0,
+    "tiles": {
+     "3筒": 1
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 47,
+   "tile": "北风",
+   "first_t": 89.813,
+   "t_settled": 90.906,
+   "status_kind": "discard",
+   "track_id": 92,
+   "geo": {
+    "cx": 0.486,
+    "cy": 0.383,
+    "area_frac": 0.0022,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 10,
+    "t_first": 89.813,
+    "t_last": 94.875,
+    "confirmed_frames": 9,
+    "tiles": {
+     "北风": 10
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 55,
+   "tile": "9万",
+   "first_t": 95.594,
+   "t_settled": 97.406,
+   "status_kind": "discard",
+   "track_id": 117,
+   "geo": {
+    "cx": 0.439,
+    "cy": 0.279,
+    "area_frac": 0.001,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 95.594,
+    "t_last": 95.594,
+    "confirmed_frames": 0,
+    "tiles": {
+     "9万": 1
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 59,
+   "tile": "3筒",
+   "first_t": 98.141,
+   "t_settled": 99.25,
+   "status_kind": "discard",
+   "track_id": 132,
+   "geo": {
+    "cx": 0.555,
+    "cy": 0.326,
+    "area_frac": 0.0024,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 13,
+    "t_first": 98.141,
+    "t_last": 106.938,
+    "confirmed_frames": 12,
+    "tiles": {
+     "3筒": 13
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 91,
+   "tile": "9万",
+   "first_t": 113.813,
+   "t_settled": 115.625,
+   "status_kind": "discard",
+   "track_id": 199,
+   "geo": {
+    "cx": 0.773,
+    "cy": 0.627,
+    "area_frac": 0.0009,
+    "edge_contact": 0,
+    "zone": "near(0.52-0.67)/right(>=0.70)"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 113.813,
+    "t_last": 113.813,
+    "confirmed_frames": 0,
+    "tiles": {
+     "9条": 1
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 104,
+   "tile": "1万",
+   "first_t": 124.094,
+   "t_settled": 127.078,
+   "status_kind": "discard",
+   "track_id": 215,
+   "geo": {
+    "cx": 0.695,
+    "cy": 0.336,
+    "area_frac": 0.0017,
+    "edge_contact": 0,
+    "zone": "mid/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 28,
+    "t_first": 124.094,
+    "t_last": 158.203,
+    "confirmed_frames": 27,
+    "tiles": {
+     "2万": 2,
+     "3万": 26
+    }
+   },
+   "gt_near_provisional": null
+  },
+  {
+   "lid": 108,
+   "tile": "西风",
+   "first_t": 129.656,
+   "t_settled": 131.484,
+   "status_kind": "discard",
+   "track_id": 235,
+   "geo": {
+    "cx": 0.61,
+    "cy": 0.57,
+    "area_frac": 0.0015,
+    "edge_contact": 0,
+    "zone": "near(0.52-0.67)/mid"
+   },
+   "superseded_by": null,
+   "links": [],
+   "durability": {
+    "frames": 1,
+    "t_first": 129.656,
+    "t_last": 129.656,
+    "confirmed_frames": 0,
+    "tiles": {
+     "西风": 1
+    }
+   },
+   "gt_near_provisional": null
+  }
+ ],
+ "probe_pairs": [
+  {
+   "tile": "1万",
+   "t_a": 125.563,
+   "t_b": 125.563,
+   "iou": 0.0286,
+   "side_a": {
+    "lid": 112,
+    "tile": "1万",
+    "first_t": 125.563,
+    "t_settled": 127.078,
+    "status_kind": "discard",
+    "track_id": 224,
+    "geo": {
+     "cx": 0.745,
+     "cy": 0.472,
+     "area_frac": 0.0028,
+     "edge_contact": 0,
+     "zone": "mid/right(>=0.70)"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 18,
+     "t_first": 125.563,
+     "t_last": 143.906,
+     "confirmed_frames": 17,
+     "tiles": {
+      "1万": 18
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "side_b": {
+    "lid": 113,
+    "tile": "1万",
+    "first_t": 125.563,
+    "t_settled": 127.078,
+    "status_kind": "discard",
+    "track_id": 225,
+    "geo": {
+     "cx": 0.791,
+     "cy": 0.507,
+     "area_frac": 0.0026,
+     "edge_contact": 0,
+     "zone": "mid/right(>=0.70)"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 10,
+     "t_first": 125.563,
+     "t_last": 136.234,
+     "confirmed_frames": 9,
+     "tiles": {
+      "2万": 1,
+      "1万": 9
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "gateoff_same_identity": {
+    "a": 105,
+    "b": 105
+   }
+  },
+  {
+   "tile": "3筒",
+   "t_a": 157.094,
+   "t_b": 157.094,
+   "iou": 0.0,
+   "side_a": {
+    "lid": 154,
+    "tile": "3筒",
+    "first_t": 157.094,
+    "t_settled": 158.203,
+    "status_kind": "discard",
+    "track_id": 305,
+    "geo": {
+     "cx": 0.224,
+     "cy": 0.315,
+     "area_frac": 0.0025,
+     "edge_contact": 0,
+     "zone": "mid/left(<=0.32)"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 2,
+     "t_first": 157.094,
+     "t_last": 158.203,
+     "confirmed_frames": 1,
+     "tiles": {
+      "3筒": 2
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "side_b": {
+    "lid": 155,
+    "tile": "3筒",
+    "first_t": 157.094,
+    "t_settled": 158.203,
+    "status_kind": "discard",
+    "track_id": 306,
+    "geo": {
+     "cx": 0.546,
+     "cy": 0.295,
+     "area_frac": 0.0019,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 2,
+     "t_first": 157.094,
+     "t_last": 158.203,
+     "confirmed_frames": 1,
+     "tiles": {
+      "3筒": 2
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "gateoff_same_identity": {
+    "a": 142,
+    "b": 142
+   }
+  },
+  {
+   "tile": "7筒",
+   "t_a": 124.844,
+   "t_b": 124.844,
+   "iou": 0.0,
+   "side_a": {
+    "lid": 109,
+    "tile": "7筒",
+    "first_t": 124.844,
+    "t_settled": 125.563,
+    "status_kind": "discard",
+    "track_id": 220,
+    "geo": {
+     "cx": 0.636,
+     "cy": 0.387,
+     "area_frac": 0.0031,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 31,
+     "t_first": 124.844,
+     "t_last": 158.203,
+     "confirmed_frames": 30,
+     "tiles": {
+      "7筒": 31
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "side_b": {
+    "lid": 110,
+    "tile": "7筒",
+    "first_t": 124.844,
+    "t_settled": 125.563,
+    "status_kind": "discard",
+    "track_id": 221,
+    "geo": {
+     "cx": 0.609,
+     "cy": 0.461,
+     "area_frac": 0.0066,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 13,
+     "t_first": 124.844,
+     "t_last": 143.188,
+     "confirmed_frames": 12,
+     "tiles": {
+      "7筒": 13
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "gateoff_same_identity": {
+    "a": 102,
+    "b": 102
+   }
+  },
+  {
+   "tile": "9筒",
+   "t_a": 78.453,
+   "t_b": 79.172,
+   "iou": 0.0,
+   "side_a": {
+    "lid": 27,
+    "tile": "9筒",
+    "first_t": 78.453,
+    "t_settled": 79.172,
+    "status_kind": "discard",
+    "track_id": 53,
+    "geo": {
+     "cx": 0.24,
+     "cy": 0.619,
+     "area_frac": 0.0025,
+     "edge_contact": 0,
+     "zone": "near(0.52-0.67)/left(<=0.32)"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 91,
+     "t_first": 78.453,
+     "t_last": 154.172,
+     "confirmed_frames": 90,
+     "tiles": {
+      "9筒": 91
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "side_b": {
+    "lid": 38,
+    "tile": "9筒",
+    "first_t": 79.172,
+    "t_settled": 83.938,
+    "status_kind": "discard",
+    "track_id": 60,
+    "geo": {
+     "cx": 0.38,
+     "cy": 0.624,
+     "area_frac": 0.0015,
+     "edge_contact": 0,
+     "zone": "near(0.52-0.67)/mid"
+    },
+    "superseded_by": null,
+    "links": [
+     {
+      "kind": "rename_supersedes",
+      "left": [
+       "ledger",
+       32
+      ],
+      "right": [
+       "ledger",
+       38
+      ],
+      "t": 83.938,
+      "reason": "连续 3 帧确认改名 9万→9筒（旧行保留）"
+     },
+     {
+      "kind": "claim",
+      "left": [
+       "ledger",
+       38
+      ],
+      "right": [
+       "ledger",
+       49
+      ],
+      "t": 90.172,
+      "reason": "打牌行被副露认领（原行保留，副露另有恰 1 行；影子独有，链接码）"
+     }
+    ],
+    "durability": {
+     "frames": 44,
+     "t_first": 79.172,
+     "t_last": 145.734,
+     "confirmed_frames": 43,
+     "tiles": {
+      "9万": 9,
+      "9筒": 35
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "gateoff_same_identity": {
+    "a": 23,
+    "b": 34
+   }
+  },
+  {
+   "tile": "北风",
+   "t_a": 61.438,
+   "t_b": 61.438,
+   "iou": 0.4136,
+   "side_a": {
+    "lid": 3,
+    "tile": "北风",
+    "first_t": 61.438,
+    "t_settled": 62.547,
+    "status_kind": "discard",
+    "track_id": 6,
+    "geo": {
+     "cx": 0.482,
+     "cy": 0.357,
+     "area_frac": 0.0028,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 14,
+     "t_first": 61.438,
+     "t_last": 67.25,
+     "confirmed_frames": 13,
+     "tiles": {
+      "北风": 14
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "side_b": {
+    "lid": 11,
+    "tile": "北风",
+    "first_t": 61.438,
+    "t_settled": 68.328,
+    "status_kind": "discard",
+    "track_id": 19,
+    "geo": {
+     "cx": 0.466,
+     "cy": 0.367,
+     "area_frac": 0.0031,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 21,
+     "t_first": 68.328,
+     "t_last": 75.563,
+     "confirmed_frames": 21,
+     "tiles": {
+      "北风": 21
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "gateoff_same_identity": {
+    "a": 4,
+    "b": 4
+   }
+  },
+  {
+   "tile": "北风",
+   "t_a": 95.594,
+   "t_b": 96.313,
+   "iou": 0.0829,
+   "side_a": {
+    "lid": 58,
+    "tile": "北风",
+    "first_t": 95.594,
+    "t_settled": 96.313,
+    "status_kind": "discard",
+    "track_id": 116,
+    "geo": {
+     "cx": 0.497,
+     "cy": 0.374,
+     "area_frac": 0.0022,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 14,
+     "t_first": 95.594,
+     "t_last": 107.656,
+     "confirmed_frames": 13,
+     "tiles": {
+      "北风": 14
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "side_b": {
+    "lid": 59,
+    "tile": "北风",
+    "first_t": 96.313,
+    "t_settled": 96.672,
+    "status_kind": "discard",
+    "track_id": 125,
+    "geo": {
+     "cx": 0.456,
+     "cy": 0.393,
+     "area_frac": 0.0023,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 40,
+     "t_first": 96.313,
+     "t_last": 124.844,
+     "confirmed_frames": 39,
+     "tiles": {
+      "北风": 40
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "gateoff_same_identity": {
+    "a": 54,
+    "b": null
+   }
+  },
+  {
+   "tile": "南风",
+   "t_a": 105.469,
+   "t_b": 105.469,
+   "iou": 0.0778,
+   "side_a": {
+    "lid": 78,
+    "tile": "南风",
+    "first_t": 105.469,
+    "t_settled": 107.656,
+    "status_kind": "discard",
+    "track_id": 165,
+    "geo": {
+     "cx": 0.713,
+     "cy": 0.374,
+     "area_frac": 0.0023,
+     "edge_contact": 0,
+     "zone": "mid/right(>=0.70)"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 1,
+     "t_first": 105.469,
+     "t_last": 105.469,
+     "confirmed_frames": 0,
+     "tiles": {
+      "北风": 1
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "side_b": {
+    "lid": 79,
+    "tile": "南风",
+    "first_t": 105.469,
+    "t_settled": 107.656,
+    "status_kind": "discard",
+    "track_id": 166,
+    "geo": {
+     "cx": 0.697,
+     "cy": 0.348,
+     "area_frac": 0.0019,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 1,
+     "t_first": 105.469,
+     "t_last": 105.469,
+     "confirmed_frames": 0,
+     "tiles": {
+      "南风": 1
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "gateoff_same_identity": {
+    "a": 72,
+    "b": 72
+   }
+  },
+  {
+   "tile": "西风",
+   "t_a": 61.438,
+   "t_b": 61.438,
+   "iou": 0.0,
+   "side_a": {
+    "lid": 4,
+    "tile": "西风",
+    "first_t": 61.438,
+    "t_settled": 62.547,
+    "status_kind": "discard",
+    "track_id": 7,
+    "geo": {
+     "cx": 0.538,
+     "cy": 0.353,
+     "area_frac": 0.002,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 16,
+     "t_first": 61.438,
+     "t_last": 67.969,
+     "confirmed_frames": 15,
+     "tiles": {
+      "西风": 16
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "side_b": {
+    "lid": 15,
+    "tile": "西风",
+    "first_t": 61.438,
+    "t_settled": 70.859,
+    "status_kind": "discard",
+    "track_id": 23,
+    "geo": {
+     "cx": 0.6,
+     "cy": 0.386,
+     "area_frac": 0.0022,
+     "edge_contact": 0,
+     "zone": "mid/mid"
+    },
+    "superseded_by": null,
+    "links": [],
+    "durability": {
+     "frames": 5,
+     "t_first": 70.859,
+     "t_last": 72.297,
+     "confirmed_frames": 5,
+     "tiles": {
+      "西风": 5
+     }
+    },
+    "gt_near_provisional": null
+   },
+   "gateoff_same_identity": {
+    "a": null,
+    "b": null
+   }
+  }
+ ],
+ "prediction_matrix": {
+  "A_感知错牌": {
+   "predictions": [
+    "两侧 box 属不同牌河分区或一侧为异常形态（edge_contact>=1、area_frac 离群、高<=0.055H 细条）",
+    "持久性不对称：一侧 frames<=4 或 confirmed_frames=0（短暂幻象）",
+    "牌名稳定性破裂：track 在证据日志中途换牌名（tiles 字典多键）",
+    "rename/supersedes 链触达任一侧且旧牌名≠现牌名（改名即错名的机内痕迹）",
+    "GT 无同名近邻事件（预案数）"
+   ],
+   "falsified_if": "两侧均 durable(>=6帧且>=2确认)、牌名全程稳定、分区一致、无改名链，且 GT 有两条独立同名事件"
+  },
+  "B_独立真事件": {
+   "predictions": [
+    "两侧 durable（confirmed_frames>=2）且门开表内 status settled",
+    "两侧 owner resolution 均落定（可查 owner_resolutions 最新条）",
+    "GT 存在同名近邻事件覆盖两侧时刻（预案数；GT 存活仅 11 事件，覆盖弱）",
+    "分区不同且各自形态正常（无细条/边贴大框）"
+   ],
+   "falsified_if": "任一侧短暂幻象或改名链触达；或 GT 该牌名全段 0 事件（预案数）且无补漏候选"
+  },
+  "C_归族窗口可救": {
+   "predictions": [
+    "门关时两 track 曾被 alias_of/supersedes 归一（门关同身份对照存在 + links 触达）",
+    "IoU 处于灰带（0.2<=IoU<0.55）或 box 部分重叠/邻接（cx cy 接近）",
+    "track 生死互补：一侧 t_last ≈ 另一侧 first_t（感知重编号而非两次放牌）",
+    "两侧 owner 解析结果相同（若有）"
+   ],
+   "falsified_if": "门关时两行本就独立（门关 probe 不含该对）且 track 同时在别的帧各自出现（并生活动）"
+  }
+ },
+ "note_ai_zero_judgment": "本包不提供任何条目的 A/B/C 定性结论；对照位由大脑逐条勾选后回填。"
+}

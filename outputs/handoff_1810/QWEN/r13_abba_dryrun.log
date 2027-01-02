@@ -1,0 +1,6 @@
+== ABBA 维持复核 ==
+[dry-run] legs: [('leg1_off', 'off', 1), ('leg2_on_s2', 'on', 2), ('leg3_on_s2', 'on', 2), ('leg4_off', 'off', 1)]
+[dry-run] lock path: D:\AI-Projects\mahjong_ai_v1\outputs\pkg_live\_cpu_slot\MAIN.lock held now: False
+[dry-run] trace script: D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1810\QWEN\trace_1x_shadow.py exists: True
+[dry-run] segment: [60.0, 160.0]
+DRY RUN OK（未跑真机）

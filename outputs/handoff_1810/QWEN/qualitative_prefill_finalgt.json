@@ -1,0 +1,852 @@
+{
+ "prefill": true,
+ "pending_review": true,
+ "provisional": false,
+ "gt_status": "finalized",
+ "disclaimer": "AI 预填：规则先行的确定性打分（规则全文见脚本 docstring），仅供抽查提速；不进生产处置、不构成定性结论；大脑可逐条推翻；undecided 条目如实交仲裁。",
+ "rules_version": "r13-r1",
+ "gt_tag": "【定版GT·第33条终判留7筒/我·新3 ce52795】",
+ "pairs": [
+  {
+   "tile": "1万",
+   "t_a": 125.563,
+   "t_b": 125.563,
+   "iou": 0.0286,
+   "lids": [
+    112,
+    113
+   ],
+   "label": "A",
+   "confidence": 0.414,
+   "band": "med",
+   "scores": {
+    "A": 0.6,
+    "B": 0.4,
+    "C": 0.45
+   },
+   "evidence": [
+    "C:门关同lid=105（一行被门开拆两行）",
+    "C:两侧 first_t 全等",
+    "A:牌名稳定性破裂 trk225 {'2万': 1, '1万': 9}",
+    "A:IoU=0.0286 几何互斥",
+    "A:该牌名 GT 全段无匹配【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:两侧均持久(≥10帧且≥2确认)",
+    "B:两侧均无改名链"
+   ],
+   "comp_gap": null
+  },
+  {
+   "tile": "3筒",
+   "t_a": 157.094,
+   "t_b": 157.094,
+   "iou": 0.0,
+   "lids": [
+    154,
+    155
+   ],
+   "label": "C",
+   "confidence": 0.45,
+   "band": "med",
+   "scores": {
+    "A": 0.3,
+    "B": 0.25,
+    "C": 0.45
+   },
+   "evidence": [
+    "C:门关同lid=142（一行被门开拆两行）",
+    "C:两侧 first_t 全等",
+    "A:IoU=0.0 几何互斥",
+    "A:该牌名 GT 全段无匹配【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:两侧牌名全程稳定",
+    "B:两侧均无改名链"
+   ],
+   "comp_gap": null
+  },
+  {
+   "tile": "7筒",
+   "t_a": 124.844,
+   "t_b": 124.844,
+   "iou": 0.0,
+   "lids": [
+    109,
+    110
+   ],
+   "label": "B",
+   "confidence": 0.423,
+   "band": "med",
+   "scores": {
+    "A": 0.3,
+    "B": 0.55,
+    "C": 0.45
+   },
+   "evidence": [
+    "C:门关同lid=102（一行被门开拆两行）",
+    "C:两侧 first_t 全等",
+    "A:IoU=0.0 几何互斥",
+    "A:该牌名 GT 全段无匹配【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:两侧均持久(≥10帧且≥2确认)",
+    "B:两侧牌名全程稳定",
+    "B:两侧均无改名链"
+   ],
+   "comp_gap": null
+  },
+  {
+   "tile": "9筒",
+   "t_a": 78.453,
+   "t_b": 79.172,
+   "iou": 0.0,
+   "lids": [
+    27,
+    38
+   ],
+   "label": "A",
+   "confidence": 0.667,
+   "band": "high",
+   "scores": {
+    "A": 0.9,
+    "B": 0.45,
+    "C": 0.0
+   },
+   "evidence": [
+    "A:牌名稳定性破裂 trk60 {'9万': 9, '9筒': 35}",
+    "A:改名链触达 ['rename_supersedes']",
+    "A:IoU=0.0 几何互斥",
+    "A:该牌名 GT 全段无匹配【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:两侧均持久(≥10帧且≥2确认)",
+    "B:first_t 差 0.72s(独立放牌)"
+   ],
+   "comp_gap": null
+  },
+  {
+   "tile": "北风",
+   "t_a": 61.438,
+   "t_b": 61.438,
+   "iou": 0.4136,
+   "lids": [
+    3,
+    11
+   ],
+   "label": "C",
+   "confidence": 0.5,
+   "band": "med",
+   "scores": {
+    "A": 0.15,
+    "B": 0.55,
+    "C": 0.7
+   },
+   "evidence": [
+    "C:门关同lid=4（一行被门开拆两行）",
+    "C:IoU=0.4136 灰带",
+    "C:两侧 first_t 全等",
+    "A:该牌名 GT 全段无匹配【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:两侧均持久(≥10帧且≥2确认)",
+    "B:两侧牌名全程稳定",
+    "B:两侧均无改名链"
+   ],
+   "comp_gap": null
+  },
+  {
+   "tile": "北风",
+   "t_a": 95.594,
+   "t_b": 96.313,
+   "iou": 0.0829,
+   "lids": [
+    58,
+    59
+   ],
+   "label": "B",
+   "confidence": 0.824,
+   "band": "high",
+   "scores": {
+    "A": 0.15,
+    "B": 0.7,
+    "C": 0.0
+   },
+   "evidence": [
+    "A:该牌名 GT 全段无匹配【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:两侧均持久(≥10帧且≥2确认)",
+    "B:两侧牌名全程稳定",
+    "B:first_t 差 0.72s(独立放牌)",
+    "B:两侧均无改名链"
+   ],
+   "comp_gap": null
+  },
+  {
+   "tile": "南风",
+   "t_a": 105.469,
+   "t_b": 105.469,
+   "iou": 0.0778,
+   "lids": [
+    78,
+    79
+   ],
+   "label": "C",
+   "confidence": 0.636,
+   "band": "med",
+   "scores": {
+    "A": 0.15,
+    "B": 0.25,
+    "C": 0.7
+   },
+   "evidence": [
+    "C:门关同lid=72（一行被门开拆两行）",
+    "C:生死互补 gap=0.00s 重叠≤50%",
+    "C:两侧 first_t 全等",
+    "A:该牌名 GT 全段无匹配【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:两侧牌名全程稳定",
+    "B:两侧均无改名链"
+   ],
+   "comp_gap": 0.0
+  },
+  {
+   "tile": "西风",
+   "t_a": 61.438,
+   "t_b": 61.438,
+   "iou": 0.0,
+   "lids": [
+    4,
+    15
+   ],
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.3,
+    "B": 0.25,
+    "C": 0.1
+   },
+   "evidence": [
+    "C:两侧 first_t 全等",
+    "A:IoU=0.0 几何互斥",
+    "A:该牌名 GT 全段无匹配【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:两侧牌名全程稳定",
+    "B:两侧均无改名链"
+   ],
+   "comp_gap": null
+  }
+ ],
+ "new_rows": [
+  {
+   "lid": 4,
+   "tile": "西风",
+   "first_t": 61.438,
+   "track_id": 7,
+   "label": "B",
+   "confidence": 0.722,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.25
+   },
+   "evidence": [
+    "B:持久 f=16 c=15",
+    "B:牌名全程稳定",
+    "B:无改名链",
+    "C:同名±2s 存在另一 active 行"
+   ]
+  },
+  {
+   "lid": 5,
+   "tile": "白板",
+   "first_t": 61.438,
+   "track_id": 8,
+   "label": "B",
+   "confidence": 0.692,
+   "band": "high",
+   "scores": {
+    "A": 0.2,
+    "B": 0.45,
+    "C": 0.0
+   },
+   "evidence": [
+    "A:牌名稳定性破裂 trk8 {'2条': 1, '白板': 22} 异常帧占比 4%",
+    "B:持久 f=23 c=22",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 15,
+   "tile": "西风",
+   "first_t": 61.438,
+   "track_id": 23,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.25
+   },
+   "evidence": [
+    "A:账本 first_t=61.438 与 track 出生 70.859 差 9.42s(证据挂链异常)",
+    "B:牌名全程稳定",
+    "B:无改名链",
+    "C:同名±2s 存在另一 active 行"
+   ]
+  },
+  {
+   "lid": 23,
+   "tile": "西风",
+   "first_t": 74.844,
+   "track_id": 41,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.0,
+    "B": 0.3,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 29,
+   "tile": "白板",
+   "first_t": 76.641,
+   "track_id": 49,
+   "label": "B",
+   "confidence": 0.571,
+   "band": "med",
+   "scores": {
+    "A": 0.25,
+    "B": 0.6,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:GT 近邻 dt=0.231@76.41(我)【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 36,
+   "tile": "9筒",
+   "first_t": 82.438,
+   "track_id": 65,
+   "label": "B",
+   "confidence": 0.765,
+   "band": "high",
+   "scores": {
+    "A": 0.2,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "A:牌名属已知错牌簇 9筒（第八/九/十轮证伪链）【预案数】",
+    "B:持久 f=10 c=9",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 46,
+   "tile": "3筒",
+   "first_t": 87.984,
+   "track_id": 88,
+   "label": "B",
+   "confidence": 1.0,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:持久 f=66 c=65",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 47,
+   "tile": "1条",
+   "first_t": 87.984,
+   "track_id": 89,
+   "label": "B",
+   "confidence": 1.0,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:持久 f=63 c=62",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 50,
+   "tile": "北风",
+   "first_t": 88.703,
+   "track_id": 90,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 59,
+   "tile": "北风",
+   "first_t": 96.313,
+   "track_id": 125,
+   "label": "B",
+   "confidence": 1.0,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:持久 f=40 c=39",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 60,
+   "tile": "9万",
+   "first_t": 96.672,
+   "track_id": 127,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.0,
+    "B": 0.3,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 62,
+   "tile": "3筒",
+   "first_t": 97.406,
+   "track_id": 128,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 76,
+   "tile": "北风",
+   "first_t": 106.563,
+   "track_id": 169,
+   "label": "B",
+   "confidence": 0.812,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.15
+   },
+   "evidence": [
+    "B:持久 f=55 c=54",
+    "B:牌名全程稳定",
+    "B:无改名链",
+    "C:链触达 ['claim']"
+   ]
+  },
+  {
+   "lid": 82,
+   "tile": "9万",
+   "first_t": 106.938,
+   "track_id": 174,
+   "label": "B",
+   "confidence": 1.0,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:持久 f=38 c=37",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 99,
+   "tile": "9万",
+   "first_t": 114.531,
+   "track_id": 201,
+   "label": "B",
+   "confidence": 0.692,
+   "band": "high",
+   "scores": {
+    "A": 0.2,
+    "B": 0.45,
+    "C": 0.0
+   },
+   "evidence": [
+    "A:牌名稳定性破裂 trk201 {'9条': 1, '9万': 29} 异常帧占比 3%",
+    "B:持久 f=30 c=29",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 120,
+   "tile": "2条",
+   "first_t": 124.094,
+   "track_id": 248,
+   "label": "B",
+   "confidence": 0.722,
+   "band": "high",
+   "scores": {
+    "A": 0.25,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "A:账本 first_t=124.094 与 track 出生 133.703 差 9.61s(证据挂链异常)",
+    "B:持久 f=23 c=23",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 116,
+   "tile": "西风",
+   "first_t": 130.391,
+   "track_id": 238,
+   "label": "B",
+   "confidence": 1.0,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:持久 f=12 c=11",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 138,
+   "tile": "西风",
+   "first_t": 144.641,
+   "track_id": 272,
+   "label": "B",
+   "confidence": 1.0,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:持久 f=11 c=10",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 144,
+   "tile": "白板",
+   "first_t": 151.953,
+   "track_id": 287,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.0,
+    "B": 0.3,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 149,
+   "tile": "1万",
+   "first_t": 154.172,
+   "track_id": 297,
+   "label": "A",
+   "confidence": 0.8,
+   "band": "high",
+   "scores": {
+    "A": 0.4,
+    "B": 0.1,
+    "C": 0.0
+   },
+   "evidence": [
+    "A:牌名稳定性破裂 trk297 {'2万': 1, '1万': 3} 异常帧占比 25%",
+    "B:无改名链"
+   ]
+  }
+ ],
+ "gone_rows": [
+  {
+   "lid": 3,
+   "tile": "白板",
+   "first_t": 60.0,
+   "track_id": 3,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 25,
+   "tile": "白板",
+   "first_t": 75.203,
+   "track_id": 42,
+   "label": "B",
+   "confidence": 0.571,
+   "band": "med",
+   "scores": {
+    "A": 0.25,
+    "B": 0.6,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:GT 近邻 dt=1.207@76.41(我)【定版GT·第33条终判留7筒/我·新3 ce52795】",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 31,
+   "tile": "9筒",
+   "first_t": 81.703,
+   "track_id": 62,
+   "label": "A",
+   "confidence": 0.474,
+   "band": "med",
+   "scores": {
+    "A": 0.45,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "A:牌名属已知错牌簇 9筒（第八/九/十轮证伪链）【预案数】",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 41,
+   "tile": "1条",
+   "first_t": 86.516,
+   "track_id": 76,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 42,
+   "tile": "3筒",
+   "first_t": 87.234,
+   "track_id": 81,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 47,
+   "tile": "北风",
+   "first_t": 89.813,
+   "track_id": 92,
+   "label": "B",
+   "confidence": 1.0,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:持久 f=10 c=9",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 55,
+   "tile": "9万",
+   "first_t": 95.594,
+   "track_id": 117,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 59,
+   "tile": "3筒",
+   "first_t": 98.141,
+   "track_id": 132,
+   "label": "B",
+   "confidence": 1.0,
+   "band": "high",
+   "scores": {
+    "A": 0.0,
+    "B": 0.65,
+    "C": 0.0
+   },
+   "evidence": [
+    "B:持久 f=13 c=12",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 91,
+   "tile": "9万",
+   "first_t": 113.813,
+   "track_id": 199,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 104,
+   "tile": "1万",
+   "first_t": 124.094,
+   "track_id": 215,
+   "label": "B",
+   "confidence": 0.692,
+   "band": "high",
+   "scores": {
+    "A": 0.2,
+    "B": 0.45,
+    "C": 0.0
+   },
+   "evidence": [
+    "A:牌名稳定性破裂 trk215 {'2万': 2, '3万': 26} 异常帧占比 7%",
+    "B:持久 f=28 c=27",
+    "B:无改名链"
+   ]
+  },
+  {
+   "lid": 108,
+   "tile": "西风",
+   "first_t": 129.656,
+   "track_id": 235,
+   "label": "undecided",
+   "confidence": 0.3,
+   "band": "undecided",
+   "scores": {
+    "A": 0.25,
+    "B": 0.3,
+    "C": 0.2
+   },
+   "evidence": [
+    "A:瞬态(1帧0确认)",
+    "C:瞬态=门关 alias 挂靠残迹",
+    "B:牌名全程稳定",
+    "B:无改名链"
+   ]
+  }
+ ],
+ "pairs_label_tally": {
+  "A": 2,
+  "C": 3,
+  "B": 2,
+  "undecided": 1
+ },
+ "new_rows_label_tally": {
+  "B": 13,
+  "undecided": 6,
+  "A": 1
+ },
+ "gone_rows_label_tally": {
+  "undecided": 6,
+  "B": 4,
+  "A": 1
+ }
+}

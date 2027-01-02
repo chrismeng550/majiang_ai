@@ -1,0 +1,14 @@
+matched 3/115 active discard rows; unmatched=112
+offset_dist_all {"0": 3, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 3, "agree(0)": 1.0, "pm1(±1格)": 0.0, "opposite(+2)": 0.0}
+offset_dist_gt_verified {"0": 3, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 3, "agree(0)": 1.0, "pm1(±1格)": 0.0, "opposite(+2)": 0.0}
+offset_dist_gt_unverified {"0": 0, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 0}
+offset_dist_shadow_resolved {"0": 3, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 3, "agree(0)": 1.0, "pm1(±1格)": 0.0, "opposite(+2)": 0.0}
+offset_dist_contradiction_rows {"0": 1, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 1, "agree(0)": 1.0, "pm1(±1格)": 0.0, "opposite(+2)": 0.0}
+by_shadow_source:
+  hand_anchor {"0": 2, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 2, "agree(0)": 1.0, "pm1(±1格)": 0.0, "opposite(+2)": 0.0}
+  rotation {"0": 1, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 1, "agree(0)": 1.0, "pm1(±1格)": 0.0, "opposite(+2)": 0.0}
+by_gt_owner_source:
+  hand {"0": 2, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 2, "agree(0)": 1.0, "pm1(±1格)": 0.0, "opposite(+2)": 0.0}
+  turn {"0": 1, "1": 0, "2": 0, "3": 0, "off_+1(逆下家)": 0, "off_-1(逆上家)=+3": 0, "n": 1, "agree(0)": 1.0, "pm1(±1格)": 0.0, "opposite(+2)": 0.0}
+phase_runs: [{"offset": 0, "len": 3}]
+written: D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1810\QWEN\owner_phase_offset_report.json
