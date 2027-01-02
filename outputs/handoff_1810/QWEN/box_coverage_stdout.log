@@ -1,0 +1,99 @@
+{
+ "caliber": "box 有效率=合法 [x1,y1,x2,y2] 且 x2>x1,y2>y1；行级可验证=discard 行经 evidence ceid 回查 CandidateEvent.box；IoU 门阈值 ALIAS_IOU_MIN=0.55；判据段真机 60-160 双证据（stride1 权威腿 + AB on_s2 降频腿），缓存三表只作回归对照；holdout 禁入已断言。",
+ "evidence_layers": {
+  "live_stride1": {
+   "row_frames_total": 3625,
+   "no_box_total": 0,
+   "coverage_all": 1.0,
+   "confirmed_rows": 3347,
+   "confirmed_no_box": 0,
+   "coverage_confirmed": 1.0,
+   "tentative_rows": 289,
+   "tentative_no_box": 0,
+   "coverage_tentative": 1.0,
+   "per_tile_no_box": {},
+   "tiles_seen": 32
+  },
+  "ab_on_s2_stride2": {
+   "row_frames_total": 3781,
+   "no_box_total": 0,
+   "coverage_all": 1.0,
+   "confirmed_rows": 3568,
+   "confirmed_no_box": 0,
+   "coverage_confirmed": 1.0,
+   "tentative_rows": 222,
+   "tentative_no_box": 0,
+   "coverage_tentative": 1.0,
+   "per_tile_no_box": {},
+   "tiles_seen": 29
+  }
+ },
+ "shadow_table_layers": {
+  "live_auth_gate_off": {
+   "candidates_total": 225,
+   "candidates_no_box": 4,
+   "candidates_coverage": 0.982222,
+   "discard_rows_total": 133,
+   "discard_rows_active": 115,
+   "discard_no_recoverable_box": 2,
+   "discard_rows_coverage": 0.984962,
+   "dropped_candidates_total": 108,
+   "dropped_no_box": 108,
+   "dropped_box_note": "dropped_candidates dump schema 不携带 box 字段，no_box=total 为记录形态而非感知缺口"
+  },
+  "cache_dense_40_100": {
+   "candidates_total": 189,
+   "candidates_no_box": 68,
+   "candidates_coverage": 0.640212,
+   "discard_rows_total": 51,
+   "discard_rows_active": 47,
+   "discard_no_recoverable_box": 0,
+   "discard_rows_coverage": 1.0,
+   "dropped_candidates_total": 104,
+   "dropped_no_box": 104,
+   "dropped_box_note": "dropped_candidates dump schema 不携带 box 字段，no_box=total 为记录形态而非感知缺口"
+  },
+  "cache_sparse_40_100": {
+   "candidates_total": 153,
+   "candidates_no_box": 52,
+   "candidates_coverage": 0.660131,
+   "discard_rows_total": 36,
+   "discard_rows_active": 31,
+   "discard_no_recoverable_box": 1,
+   "discard_rows_coverage": 0.972222,
+   "dropped_candidates_total": 101,
+   "dropped_no_box": 101,
+   "dropped_box_note": "dropped_candidates dump schema 不携带 box 字段，no_box=total 为记录形态而非感知缺口"
+  },
+  "cache_dense_100_145": {
+   "candidates_total": 257,
+   "candidates_no_box": 28,
+   "candidates_coverage": 0.891051,
+   "discard_rows_total": 99,
+   "discard_rows_active": 88,
+   "discard_no_recoverable_box": 0,
+   "discard_rows_coverage": 1.0,
+   "dropped_candidates_total": 156,
+   "dropped_no_box": 156,
+   "dropped_box_note": "dropped_candidates dump schema 不携带 box 字段，no_box=total 为记录形态而非感知缺口"
+  }
+ },
+ "gate_on_live_replay": {
+  "alias_gate_rejects": 77,
+  "alias_pair_probe": {
+   "pairs_total_same_tile_same_window": 8,
+   "pairs_unverifiable": 0,
+   "pairs_iou_ge_055": 0,
+   "pairs_iou_lt_055": 8,
+   "pair_verifiability_rate": 1.0
+  },
+  "discard_rows_off": 133,
+  "discard_rows_on": 146,
+  "gate_auth_sha256_vs_reported": "0d140858b53f90eb",
+  "gate_on_tables_sha256": "8b0afe08919e06bc",
+  "caveat": "pair_probe 是判据层近似（同名+首刻窗<1s 的候选首见对），影子内部 _find_alias 还受 track/族状态影响，alias_gate_rejects 为影子实计，两者并列存证不互替。"
+ },
+ "verdict": "证据帧级覆盖率：stride1 1.0（confirmed 1.0 / tentative 1.0），stride2 对照 1.0——感知层 box 字段无缺口；影子 candidates 层缺口 4/225，discard 行不可回查 box 2/133。门开重放 alias_gate_rejects=77，probe 不可验证对 0/8。结论：可验证分母接近满覆盖，门常开的空间口径阻碍主要来自 IoU<0.55 的感知错牌对（转诊断），而非证据缺 box 导致的不可验证——门常开可行性在数据层成立，代价与回退条件见《影子门常开对账预案》(同目录)。",
+ "note": "只读统计：不跑真机、不持 CPU 槽锁、门维持默认关（重放只在本脚本进程内临时置 env，finally 即恢复）。"
+}
+written: D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1810\QWEN\box_coverage_report.json

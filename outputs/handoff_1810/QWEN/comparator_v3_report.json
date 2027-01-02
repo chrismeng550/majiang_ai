@@ -1,0 +1,921 @@
+{
+ "version": "v3",
+ "c4_caliber": "主判据=跨族同名首刻窗<1s且首见box IoU>=0.55；不可验证单列；旧口径(v2 族/牌名)保留对照",
+ "gt_file": "outputs\\handoff_1720\\X3\\user_first_run\\gt_checked_60-160_gt_v1.json",
+ "reuse": "judge/gt_events/_fam_map 全部 import 自 comparator_v2（判据零漂移）",
+ "sections": {
+  "live_60_160": {
+   "label": "live_60_160_vs_gt_checked_v1",
+   "rows_discard": 115,
+   "rows_unknown": 1,
+   "rows_meld": 9,
+   "rows_dropped": 108,
+   "hints_external": 4,
+   "hints_internal": 1,
+   "hints_consumed": 5,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "c1_ext_anchor_rows": 4,
+   "c1_ext_coverage": 0.0348,
+   "c1_any_anchor_rows": 4,
+   "c1_any_coverage": 0.0348,
+   "c1_target_ge_0.15_ext": false,
+   "c1_target_ge_0.15_any": false,
+   "c2_wrong_anchor_rows": 0,
+   "c2_wrong_anchor_rate": 0.0,
+   "c2_anchor_sample_n": 4,
+   "c2_statistically_meaningful": false,
+   "c2_target_le_0.05": true,
+   "c3_greedy_terminal_rows": 20,
+   "c3_row_silent_lost": 0,
+   "c3_row_lost_detail": [],
+   "c3_explicit_drop_hits": 1,
+   "c3_row_target_eq_0": true,
+   "c3_track_total": 20,
+   "c3_track_covered": 20,
+   "c3_track_coverage": 1.0,
+   "c4_dup_event_family_pairs": 2,
+   "c4_event_detail": [
+    [
+     23,
+     34,
+     "9筒",
+     78.453,
+     79.172
+    ],
+    [
+     46,
+     31,
+     "9筒",
+     80.984,
+     81.703
+    ]
+   ],
+   "c4_event_target_eq_0": false,
+   "c4_dup_legacy_tile_pairs": 2,
+   "c4_legacy_detail": [
+    [
+     23,
+     34,
+     "9筒",
+     78.453,
+     79.172
+    ],
+    [
+     46,
+     31,
+     "9筒",
+     80.984,
+     81.703
+    ]
+   ],
+   "c5_unknown_coded": 1,
+   "c5_reason_coverage": 1.0,
+   "c5_target_eq_1": true,
+   "owner_covered_discards": 105,
+   "owner_coverage": 0.913,
+   "owner_contradictions": 42,
+   "owner_agree_vs_gt_checked": 2,
+   "owner_agree_denom": 2,
+   "owner_agree_rate": 1.0,
+   "owner_agree_vs_gt_unverified": 13,
+   "owner_agree_unver_denom": 32,
+   "owner_agree_unverified_rate": 0.4062,
+   "owner_agree_resolved": 15,
+   "owner_agree_resolved_denom": 32,
+   "owner_agree_resolved_rate": 0.4688,
+   "owner_detail": [
+    {
+     "lid": 1,
+     "tile": "西风",
+     "first_t": 60.0,
+     "owner": "",
+     "source": "unresolved",
+     "conf": 0.0,
+     "gt_t": 60.0,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 4,
+     "tile": "北风",
+     "first_t": 61.438,
+     "owner": "",
+     "source": "unresolved",
+     "conf": 0.0,
+     "gt_t": 63.14,
+     "gt_owner": "对家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 10,
+     "tile": "1条",
+     "first_t": 69.406,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 70.2,
+     "gt_owner": "下家",
+     "gt_owner_unverified": false,
+     "agree": true
+    },
+    {
+     "lid": 13,
+     "tile": "发财",
+     "first_t": 67.25,
+     "owner": "我",
+     "source": "hand_anchor",
+     "conf": 1.0,
+     "gt_t": 67.86,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 21,
+     "tile": "西风",
+     "first_t": 77.734,
+     "owner": "对家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 78.47,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 24,
+     "tile": "2条",
+     "first_t": 75.922,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 76.41,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 25,
+     "tile": "白板",
+     "first_t": 75.203,
+     "owner": "我",
+     "source": "hand_anchor",
+     "conf": 1.0,
+     "gt_t": 76.41,
+     "gt_owner": "我",
+     "gt_owner_unverified": false,
+     "agree": true
+    },
+    {
+     "lid": 30,
+     "tile": "2条",
+     "first_t": 79.172,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 79.27,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 44,
+     "tile": "南风",
+     "first_t": 89.438,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 90.67,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 47,
+     "tile": "北风",
+     "first_t": 89.813,
+     "owner": "对家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 89.89,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 54,
+     "tile": "北风",
+     "first_t": 95.594,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 94.64,
+     "gt_owner": "对家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 59,
+     "tile": "3筒",
+     "first_t": 98.141,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 97.81,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 64,
+     "tile": "2条",
+     "first_t": 102.203,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 101.83,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 71,
+     "tile": "4万",
+     "first_t": 104.391,
+     "owner": "上家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 104.98,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 74,
+     "tile": "东风",
+     "first_t": 106.938,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 108.69,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 75,
+     "tile": "9条",
+     "first_t": 106.938,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 107.12,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 84,
+     "tile": "9条",
+     "first_t": 105.469,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 105.94,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 91,
+     "tile": "9万",
+     "first_t": 113.813,
+     "owner": "上家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 114.44,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 92,
+     "tile": "东风",
+     "first_t": 114.531,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 115.22,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 104,
+     "tile": "1万",
+     "first_t": 124.094,
+     "owner": "上家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 125.84,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 105,
+     "tile": "1万",
+     "first_t": 125.563,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 125.84,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 107,
+     "tile": "2万",
+     "first_t": 128.203,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 128.11,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 109,
+     "tile": "2万",
+     "first_t": 130.391,
+     "owner": "对家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 131.81,
+     "gt_owner": "对家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 110,
+     "tile": "2条",
+     "first_t": 130.391,
+     "owner": "上家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 129.83,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 111,
+     "tile": "东风",
+     "first_t": 131.484,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 131.81,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 112,
+     "tile": "红中",
+     "first_t": 133.703,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 132.5,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 114,
+     "tile": "白板",
+     "first_t": 106.563,
+     "owner": "对家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 105.77,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 115,
+     "tile": "1万",
+     "first_t": 135.141,
+     "owner": "上家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 134.58,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 116,
+     "tile": "西风",
+     "first_t": 138.453,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 140.42,
+     "gt_owner": "对家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 118,
+     "tile": "1万",
+     "first_t": 139.172,
+     "owner": "对家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 139.22,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 121,
+     "tile": "发财",
+     "first_t": 140.625,
+     "owner": "下家",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 140.51,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 126,
+     "tile": "西风",
+     "first_t": 143.188,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 144.34,
+     "gt_owner": "我",
+     "gt_owner_unverified": true,
+     "agree": true
+    },
+    {
+     "lid": 131,
+     "tile": "白板",
+     "first_t": 150.484,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 152.06,
+     "gt_owner": "下家",
+     "gt_owner_unverified": true,
+     "agree": false
+    },
+    {
+     "lid": 141,
+     "tile": "西风",
+     "first_t": 91.625,
+     "owner": "我",
+     "source": "rotation",
+     "conf": 0.5,
+     "gt_t": 91.55,
+     "gt_owner": "上家",
+     "gt_owner_unverified": true,
+     "agree": false
+    }
+   ],
+   "reason_breakdown": {
+    "hand_inferred_no_track": 1
+   },
+   "drop_breakdown": {
+    "transient_tentative": 108
+   },
+   "c4_v3": {
+    "iou_min": 0.55,
+    "c4_spatial_pairs": 0,
+    "c4_target_eq_0": true,
+    "c4_unverifiable_pairs": 0,
+    "c4_out_of_space_pairs": 2,
+    "spatial_detail": [],
+    "unverifiable_detail": [],
+    "out_of_space_detail": [
+     {
+      "lid_a": 23,
+      "lid_b": 34,
+      "tile": "9筒",
+      "t_a": 78.453,
+      "t_b": 79.172,
+      "iou": 0.0
+     },
+     {
+      "lid_a": 46,
+      "lid_b": 31,
+      "tile": "9筒",
+      "t_a": 80.984,
+      "t_b": 81.703,
+      "iou": 0.0
+     }
+    ]
+   },
+   "c4_v2_carryover": {
+    "dup_event_family": 2,
+    "dup_legacy_tile": 2
+   },
+   "wall_total_s": 100.08,
+   "n_worker_frames": 145,
+   "worker_fps": 1.449,
+   "hook_timing_ms": {
+    "n": 152,
+    "avg_ms": 39.159,
+    "p50_ms": 21.856,
+    "p95_ms": 118.151,
+    "p99_ms": 152.229,
+    "max_ms": 255.89,
+    "min_ms": 4.485
+   }
+  },
+  "hook_overhead": {
+   "on_fps": 1.4488,
+   "off_fps": 2.3995,
+   "fps_delta_pct": -39.62,
+   "hook_self_ms": {
+    "n": 152,
+    "avg_ms": 39.159,
+    "p50_ms": 21.856,
+    "p95_ms": 118.151,
+    "p99_ms": 152.229,
+    "max_ms": 255.89,
+    "min_ms": 4.485
+   },
+   "note": "stride=1 口径（第七轮趟）；stride=2 数字见 trace1x_ab 与 ABBA 轮"
+  },
+  "cache_dense_40_100": {
+   "label": "cache_dense_40_100(回归口径,非验收)",
+   "rows_discard": 47,
+   "rows_unknown": 32,
+   "rows_meld": 3,
+   "rows_dropped": 104,
+   "hints_external": 5,
+   "hints_internal": 5,
+   "hints_consumed": 9,
+   "hints_expired": 1,
+   "hints_f8_expired": 1,
+   "c1_ext_anchor_rows": 2,
+   "c1_ext_coverage": 0.0426,
+   "c1_any_anchor_rows": 4,
+   "c1_any_coverage": 0.0851,
+   "c1_target_ge_0.15_ext": false,
+   "c1_target_ge_0.15_any": false,
+   "c2_wrong_anchor_rows": 0,
+   "c2_wrong_anchor_rate": 0.0,
+   "c2_anchor_sample_n": 4,
+   "c2_statistically_meaningful": false,
+   "c2_target_le_0.05": true,
+   "c3_greedy_terminal_rows": 13,
+   "c3_row_silent_lost": 3,
+   "c3_row_lost_detail": [
+    [
+     "1筒",
+     11,
+     67.9
+    ],
+    [
+     "北风",
+     16,
+     74.8
+    ],
+    [
+     "1条",
+     31,
+     99.7
+    ]
+   ],
+   "c3_explicit_drop_hits": 2,
+   "c3_row_target_eq_0": false,
+   "c3_track_total": 13,
+   "c3_track_covered": 13,
+   "c3_track_coverage": 1.0,
+   "c4_dup_event_family_pairs": 0,
+   "c4_event_detail": [],
+   "c4_event_target_eq_0": true,
+   "c4_dup_legacy_tile_pairs": 0,
+   "c4_legacy_detail": [],
+   "c5_unknown_coded": 32,
+   "c5_reason_coverage": 1.0,
+   "c5_target_eq_1": true,
+   "owner_covered_discards": 36,
+   "owner_coverage": 0.766,
+   "owner_contradictions": 13,
+   "owner_agree_vs_gt_checked": 0,
+   "owner_agree_denom": 0,
+   "owner_agree_rate": null,
+   "owner_agree_vs_gt_unverified": 0,
+   "owner_agree_unver_denom": 0,
+   "owner_agree_unverified_rate": null,
+   "owner_agree_resolved": 0,
+   "owner_agree_resolved_denom": 0,
+   "owner_agree_resolved_rate": null,
+   "owner_detail": [],
+   "reason_breakdown": {
+    "hand_inferred_no_track": 32
+   },
+   "drop_breakdown": {
+    "transient_hand_diff": 30,
+    "transient_tentative": 74
+   },
+   "c4_v3": {
+    "iou_min": 0.55,
+    "c4_spatial_pairs": 0,
+    "c4_target_eq_0": true,
+    "c4_unverifiable_pairs": 0,
+    "c4_out_of_space_pairs": 0,
+    "spatial_detail": [],
+    "unverifiable_detail": [],
+    "out_of_space_detail": []
+   }
+  },
+  "cache_sparse_40_100": {
+   "label": "cache_sparse_40_100(回归口径,非验收)",
+   "rows_discard": 31,
+   "rows_unknown": 15,
+   "rows_meld": 3,
+   "rows_dropped": 101,
+   "hints_external": 2,
+   "hints_internal": 6,
+   "hints_consumed": 8,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "c1_ext_anchor_rows": 2,
+   "c1_ext_coverage": 0.0645,
+   "c1_any_anchor_rows": 4,
+   "c1_any_coverage": 0.129,
+   "c1_target_ge_0.15_ext": false,
+   "c1_target_ge_0.15_any": false,
+   "c2_wrong_anchor_rows": 0,
+   "c2_wrong_anchor_rate": 0.0,
+   "c2_anchor_sample_n": 4,
+   "c2_statistically_meaningful": false,
+   "c2_target_le_0.05": true,
+   "c3_greedy_terminal_rows": 6,
+   "c3_row_silent_lost": 1,
+   "c3_row_lost_detail": [
+    [
+     "9万",
+     15,
+     89.5
+    ]
+   ],
+   "c3_explicit_drop_hits": 0,
+   "c3_row_target_eq_0": false,
+   "c3_track_total": 6,
+   "c3_track_covered": 6,
+   "c3_track_coverage": 1.0,
+   "c4_dup_event_family_pairs": 1,
+   "c4_event_detail": [
+    [
+     24,
+     36,
+     "北风",
+     71.5,
+     72.4
+    ]
+   ],
+   "c4_event_target_eq_0": false,
+   "c4_dup_legacy_tile_pairs": 1,
+   "c4_legacy_detail": [
+    [
+     24,
+     36,
+     "北风",
+     71.5,
+     72.4
+    ]
+   ],
+   "c5_unknown_coded": 15,
+   "c5_reason_coverage": 1.0,
+   "c5_target_eq_1": true,
+   "owner_covered_discards": 15,
+   "owner_coverage": 0.4839,
+   "owner_contradictions": 0,
+   "owner_agree_vs_gt_checked": 0,
+   "owner_agree_denom": 0,
+   "owner_agree_rate": null,
+   "owner_agree_vs_gt_unverified": 0,
+   "owner_agree_unver_denom": 0,
+   "owner_agree_unverified_rate": null,
+   "owner_agree_resolved": 0,
+   "owner_agree_resolved_denom": 0,
+   "owner_agree_resolved_rate": null,
+   "owner_detail": [],
+   "reason_breakdown": {
+    "hand_inferred_no_track": 15
+   },
+   "drop_breakdown": {
+    "transient_hand_diff": 30,
+    "transient_tentative": 71
+   },
+   "c4_v3": {
+    "iou_min": 0.55,
+    "c4_spatial_pairs": 0,
+    "c4_target_eq_0": true,
+    "c4_unverifiable_pairs": 0,
+    "c4_out_of_space_pairs": 1,
+    "spatial_detail": [],
+    "unverifiable_detail": [],
+    "out_of_space_detail": [
+     {
+      "lid_a": 24,
+      "lid_b": 36,
+      "tile": "北风",
+      "t_a": 71.5,
+      "t_b": 72.4,
+      "iou": 0.3555
+     }
+    ]
+   }
+  },
+  "cache_dense_100_145": {
+   "label": "cache_dense_100_145(回归口径,非验收)",
+   "rows_discard": 88,
+   "rows_unknown": 11,
+   "rows_meld": 8,
+   "rows_dropped": 156,
+   "hints_external": 0,
+   "hints_internal": 2,
+   "hints_consumed": 2,
+   "hints_expired": 0,
+   "hints_f8_expired": 0,
+   "c1_ext_anchor_rows": 0,
+   "c1_ext_coverage": 0.0,
+   "c1_any_anchor_rows": 0,
+   "c1_any_coverage": 0.0,
+   "c1_target_ge_0.15_ext": false,
+   "c1_target_ge_0.15_any": false,
+   "c2_wrong_anchor_rows": 0,
+   "c2_wrong_anchor_rate": 0.0,
+   "c2_anchor_sample_n": 0,
+   "c2_statistically_meaningful": false,
+   "c2_target_le_0.05": true,
+   "c3_greedy_terminal_rows": 21,
+   "c3_row_silent_lost": 2,
+   "c3_row_lost_detail": [
+    [
+     "5筒",
+     22,
+     111.7
+    ],
+    [
+     "1条",
+     34,
+     136.9
+    ]
+   ],
+   "c3_explicit_drop_hits": 1,
+   "c3_row_target_eq_0": false,
+   "c3_track_total": 21,
+   "c3_track_covered": 19,
+   "c3_track_coverage": 0.9048,
+   "c4_dup_event_family_pairs": 4,
+   "c4_event_detail": [
+    [
+     72,
+     80,
+     "南风",
+     126.1,
+     126.7
+    ],
+    [
+     4,
+     17,
+     "发财",
+     100.0,
+     100.0
+    ],
+    [
+     37,
+     42,
+     "白板",
+     100.0,
+     100.9
+    ],
+    [
+     76,
+     79,
+     "红中",
+     126.1,
+     126.4
+    ]
+   ],
+   "c4_event_target_eq_0": false,
+   "c4_dup_legacy_tile_pairs": 4,
+   "c4_legacy_detail": [
+    [
+     72,
+     80,
+     "南风",
+     126.1,
+     126.7
+    ],
+    [
+     4,
+     17,
+     "发财",
+     100.0,
+     100.0
+    ],
+    [
+     37,
+     42,
+     "白板",
+     100.0,
+     100.9
+    ],
+    [
+     76,
+     79,
+     "红中",
+     126.1,
+     126.4
+    ]
+   ],
+   "c5_unknown_coded": 11,
+   "c5_reason_coverage": 1.0,
+   "c5_target_eq_1": true,
+   "owner_covered_discards": 88,
+   "owner_coverage": 1.0,
+   "owner_contradictions": 72,
+   "owner_agree_vs_gt_checked": 0,
+   "owner_agree_denom": 0,
+   "owner_agree_rate": null,
+   "owner_agree_vs_gt_unverified": 0,
+   "owner_agree_unver_denom": 0,
+   "owner_agree_unverified_rate": null,
+   "owner_agree_resolved": 0,
+   "owner_agree_resolved_denom": 0,
+   "owner_agree_resolved_rate": null,
+   "owner_detail": [],
+   "reason_breakdown": {
+    "hand_inferred_no_track": 10,
+    "expired_unsettled": 1
+   },
+   "drop_breakdown": {
+    "transient_hand_diff": 16,
+    "transient_tentative": 140
+   },
+   "c4_v3": {
+    "iou_min": 0.55,
+    "c4_spatial_pairs": 0,
+    "c4_target_eq_0": true,
+    "c4_unverifiable_pairs": 0,
+    "c4_out_of_space_pairs": 4,
+    "spatial_detail": [],
+    "unverifiable_detail": [],
+    "out_of_space_detail": [
+     {
+      "lid_a": 72,
+      "lid_b": 80,
+      "tile": "南风",
+      "t_a": 126.1,
+      "t_b": 126.7,
+      "iou": 0.0
+     },
+     {
+      "lid_a": 4,
+      "lid_b": 17,
+      "tile": "发财",
+      "t_a": 100.0,
+      "t_b": 100.0,
+      "iou": 0.0
+     },
+     {
+      "lid_a": 37,
+      "lid_b": 42,
+      "tile": "白板",
+      "t_a": 100.0,
+      "t_b": 100.9,
+      "iou": 0.0
+     },
+     {
+      "lid_a": 76,
+      "lid_b": 79,
+      "tile": "红中",
+      "t_a": 126.1,
+      "t_b": 126.4,
+      "iou": 0.0
+     }
+    ]
+   }
+  }
+ },
+ "verdict_line": "判据段 C4：v3 空间主口径 0 对（target 0：PASS）；v2 旧口径对照 2/2；不可验证 0；空间不一致转诊断 2。"
+}

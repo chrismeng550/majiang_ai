@@ -1,0 +1,22 @@
+COMPILE_OK
+--- help ---
+usage: run_1x_abba_stride2.py [-h] [--dry-run] [--start START] [--end END]
+                              [--pause-s PAUSE_S]
+
+stride=2 ABBA 四腿（off→on2→on2→off；持 CPU 槽锁；60-160 封线在 trace_1x_shadow 内断言）
+
+options:
+  -h, --help         show this help message and exit
+  --dry-run          只校验腿序/锁状态/脚本存在性，不实跑真机
+--- dry-run ---
+[dry-run] legs: [('leg1_off', 'off', 1), ('leg2_on_s2', 'on', 2), ('leg3_on_s2', 'on', 2), ('leg4_off', 'off', 1)]
+[dry-run] lock path: D:\AI-Projects\mahjong_ai_v1\outputs\pkg_live\_cpu_slot\MAIN.lock held now: False
+[dry-run] trace script: D:\AI-Projects\mahjong_ai_v1\outputs\handoff_1810\QWEN\trace_1x_shadow.py exists: True
+[dry-run] segment: [60.0, 160.0]
+DRY RUN OK（未跑真机）
+--- bogus ---
+                              [--pause-s PAUSE_S]
+run_1x_abba_stride2.py: error: unrecognized arguments: --bogus
+--- holdout-assert ---
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 判据段封线：只许 60–160
