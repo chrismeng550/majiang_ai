@@ -1,0 +1,415 @@
+{
+ "frames": 34,
+ "dense_triggered": 9,
+ "dense_triggered_rows_stale": 9,
+ "aux_attempts_total": 18,
+ "aux_ok_total": 18,
+ "seek_fail_total": 0,
+ "seek_fail_exc_types": [],
+ "gaps_env": [
+  -0.6,
+  -0.3
+ ],
+ "grabbed_total": 18,
+ "unresolved_n": 0,
+ "verdict_count": {
+  "all_ok": 9
+ },
+ "per_event": [
+  {
+   "t": 166.203,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 1203.0,
+   "lag_loop_ms": 1203.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 165.603,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 1516.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 165.903,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 1813.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    3
+   ]
+  },
+  {
+   "t": 168.609,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 907.0,
+   "lag_loop_ms": 907.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 168.009,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 907.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 168.309,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 1204.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    4
+   ]
+  },
+  {
+   "t": 170.719,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 594.0,
+   "lag_loop_ms": 594.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 170.119,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 594.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 170.419,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 906.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    3
+   ]
+  },
+  {
+   "t": 172.828,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 609.0,
+   "lag_loop_ms": 594.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 172.228,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 594.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 172.528,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 594.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    3
+   ]
+  },
+  {
+   "t": 175.234,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 609.0,
+   "lag_loop_ms": 297.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 174.634,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 297.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 174.934,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 297.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    3
+   ]
+  },
+  {
+   "t": 177.328,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 297.0,
+   "lag_loop_ms": 297.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 176.728,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 297.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 177.028,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 610.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    4
+   ]
+  },
+  {
+   "t": 179.453,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 594.0,
+   "lag_loop_ms": 594.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 178.853,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 594.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 179.153,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 594.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    5
+   ]
+  },
+  {
+   "t": 181.859,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 296.0,
+   "lag_loop_ms": 297.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 181.259,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 297.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 181.559,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 297.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    7
+   ]
+  },
+  {
+   "t": 183.953,
+   "grabbed": 2,
+   "verdict": "all_ok",
+   "lag_store_ms": 313.0,
+   "lag_loop_ms": 313.0,
+   "gaps": [
+    {
+     "k": -0.6,
+     "tt": 183.353,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 313.0,
+     "verdict": "ok"
+    },
+    {
+     "k": -0.3,
+     "tt": 183.653,
+     "attempted": true,
+     "ok": true,
+     "exc": null,
+     "attempt_lag_ms": 610.0,
+     "verdict": "ok"
+    }
+   ],
+   "win_dense_lens": [
+    3
+   ]
+  }
+ ],
+ "zero_grab": [],
+ "win_by_caller": {
+  "dense_block": {
+   "n": 9,
+   "ge3": 9
+  },
+  "main_frame_run": {
+   "n": 34,
+   "ge3": 5
+  }
+ },
+ "aux_attempts_raw": [
+  [
+   1798854484.657,
+   165.603,
+   true,
+   null
+  ],
+  [
+   1798854485.2363,
+   165.903,
+   true,
+   null
+  ],
+  [
+   1798854486.6074,
+   168.009,
+   true,
+   null
+  ],
+  [
+   1798854486.7932,
+   168.309,
+   true,
+   null
+  ],
+  [
+   1798854488.4072,
+   170.119,
+   true,
+   null
+  ],
+  [
+   1798854488.5623,
+   170.419,
+   true,
+   null
+  ],
+  [
+   1798854490.4567,
+   172.228,
+   true,
+   null
+  ],
+  [
+   1798854490.5534,
+   172.528,
+   true,
+   null
+  ],
+  [
+   1798854492.6245,
+   174.634,
+   true,
+   null
+  ],
+  [
+   1798854492.7381,
+   174.934,
+   true,
+   null
+  ],
+  [
+   1798854494.8035,
+   176.728,
+   true,
+   null
+  ],
+  [
+   1798854494.9065,
+   177.028,
+   true,
+   null
+  ],
+  [
+   1798854497.0822,
+   178.853,
+   true,
+   null
+  ],
+  [
+   1798854497.1804,
+   179.153,
+   true,
+   null
+  ],
+  [
+   1798854499.2038,
+   181.259,
+   true,
+   null
+  ],
+  [
+   1798854499.328,
+   181.559,
+   true,
+   null
+  ],
+  [
+   1798854501.415,
+   183.353,
+   true,
+   null
+  ],
+  [
+   1798854501.5295,
+   183.653,
+   true,
+   null
+  ]
+ ],
+ "target_sampler": {
+  "n": 1891,
+  "span_s": 20.15
+ }
+}
