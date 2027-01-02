@@ -1,0 +1,15 @@
+    
+>       assert _norm(strip_release_hook(before["_auto_worker"])) == _norm(strip_release_hook(after["_auto_worker"])), \
+            "_auto_worker changed beyond default-off release hook"
+E       AssertionError: _auto_worker changed beyond default-off release hook
+E       assert 'FunctionDef(...pe_params=[])' == 'FunctionDef(...pe_params=[])'
+E         
+E         Skipping 11869 identical leading characters in diff, use -v to show
+E         - [Name(id='_hs_stable_raw', ctx=Store())], value=Call(func=Attribute(value=Call(func=Name(id='str', ctx=Load()), args=[BoolOp(op=Or(), values=[Call(func=Attribute(value=Attribute(value=Name(id='os', ctx=Load()), attr='environ', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='MAHJONG_HS_STABLE_MIN'), Constant(value='')], keywords=[]), Constant(value='')])], keywords=[]), attr='strip', ctx=Load()), args=[], keywords=[])), If(test=Name(id='_hs_stable_raw', ctx=Load()), body=[With(items=[withite...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests\test_server_arch_guards.py:140: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_server_arch_guards.py::test_guarded_core_bodies_untouched
+1 failed, 1788 passed in 142.99s (0:02:22)
